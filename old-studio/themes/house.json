@@ -1,0 +1,402 @@
+{
+  "name": "Madav house",
+  "about": "The app's one look: the Madav House theme's values (the design system's tokens.json, synced 19 November 2026), in the portal's own shape. shadowSteps: every shadow the stylesheets ask for, by its step's name (tools/tokens.py). slides: the house's own Cover, Main and Closing slides and their look (a design theme's three canvases, templates/canvas.js; docs/canvas-contract.md), in inches, colours as the theme's tokens only, no words and no name.",
+  "accent": "#06AEFE",
+  "onAccent": "#FFFFFF",
+  "ink": "theme",
+  "faces": {
+    "light": {
+      "canvas": "rgb(252,251,248)",
+      "panel": "rgb(255,255,255)",
+      "panel2": "rgb(245,245,244)",
+      "line": "rgba(62,55,42,.12)",
+      "lineStrong": "rgba(62,55,42,.24)",
+      "text": "rgb(38,34,26)",
+      "text2": "rgb(92,85,74)",
+      "text3": "rgb(120,112,98)",
+      "focus": "rgb(6,174,254)",
+      "second": "rgb(217,89,38)",
+      "third": "rgb(25,158,112)",
+      "fourth": "rgb(130,80,223)",
+      "fifth": "rgb(120,112,98)",
+      "ok": "rgb(28,135,80)",
+      "warn": "rgb(150,105,0)",
+      "bad": "rgb(170,45,38)",
+      "good": "rgb(15,118,82)",
+      "shadow": "0 1px 2px rgba(62,55,42,.06),0 3px 8px rgba(62,55,42,.07)",
+      "shadowHover": "0 1px 2px rgba(62,55,42,.06),0 3px 8px rgba(62,55,42,.07)",
+      "shadowFloat": "0 12px 32px rgba(62,55,42,.16)",
+      "shadowFocus": "0 0 0 3px color-mix(in srgb,var(--acc) 22%,transparent)",
+      "glow": "none",
+      "pop": "initial",
+      "popLine": "initial",
+      "veil": "rgba(0,0,0,.45)"
+    },
+    "dark": {
+      "canvas": "rgb(23,21,18)",
+      "panel": "rgb(32,31,28)",
+      "panel2": "rgb(46,45,41)",
+      "line": "rgba(233,228,220,.11)",
+      "lineStrong": "rgba(233,228,220,.22)",
+      "text": "rgb(239,234,226)",
+      "text2": "rgb(170,163,150)",
+      "text3": "rgb(156,149,137)",
+      "focus": "rgb(6,174,254)",
+      "second": "rgb(217,89,38)",
+      "third": "rgb(25,158,112)",
+      "fourth": "rgb(163,113,247)",
+      "fifth": "rgb(156,149,137)",
+      "ok": "rgb(76,175,114)",
+      "warn": "rgb(255,209,102)",
+      "bad": "rgb(255,138,128)",
+      "good": "rgb(94,207,158)",
+      "shadow": "inset 0 1px 0 rgba(233,228,220,.05),0 3px 6px rgba(0,0,0,.35)",
+      "shadowHover": "inset 0 1px 0 rgba(233,228,220,.05),0 3px 6px rgba(0,0,0,.35)",
+      "shadowFloat": "0 12px 32px rgba(0,0,0,.45)",
+      "shadowFocus": "0 0 0 3px color-mix(in srgb,var(--acc) 22%,transparent)",
+      "glow": "none",
+      "pop": "rgb(46,44,40)",
+      "popLine": "rgba(233,228,220,.30)",
+      "veil": "rgba(0,0,0,.62)"
+    }
+  },
+  "fonts": {
+    "reading": {
+      "family": "Source Serif 4",
+      "fallback": "\"Segoe UI\", system-ui, sans-serif",
+      "files": [
+        {
+          "file": "themes/fonts/source-serif-4-roman.woff2",
+          "weight": "200 900",
+          "style": "normal"
+        }
+      ]
+    },
+    "title": {
+      "family": "Madav Display",
+      "fallback": "Georgia, \"Times New Roman\", serif",
+      "files": [
+        {
+          "file": "themes/fonts/fraunces-roman.woff2",
+          "weight": "340 640",
+          "style": "normal"
+        }
+      ]
+    },
+    "code": "ui-monospace, Consolas, \"Courier New\", monospace"
+  },
+  "sizes": {
+    "small": 12.5,
+    "text": 14,
+    "heading": 16,
+    "title": 30
+  },
+  "weights": {
+    "regular": 400,
+    "medium": 500,
+    "semibold": 600
+  },
+  "corners": {
+    "small": 6,
+    "box": 9,
+    "tile": 9,
+    "pill": 9,
+    "button": "9px",
+    "switch": 999
+  },
+  "space": {
+    "xs": 4,
+    "s": 8,
+    "m": 12,
+    "l": 16,
+    "xl": 24,
+    "xxl": 32
+  },
+  "control": {
+    "height": 32,
+    "row": 28,
+    "touch": 44
+  },
+  "motion": {
+    "fast": 120,
+    "normal": 200,
+    "ease": "cubic-bezier(.33,.02,.2,1)",
+    "spring": 360,
+    "springEase": "cubic-bezier(.3,1.32,.55,1)",
+    "lift": 0,
+    "glow": 0
+  },
+  "shadows": "theme",
+  "slides": {
+    "look": {
+      "size": "16:9",
+      "sizes": {
+        "title": 24,
+        "subtitle": 12,
+        "heading": 14,
+        "body": 11,
+        "small": 9
+      }
+    },
+    "cover": {
+      "objs": [
+        {
+          "id": "ocvlogo1",
+          "k": "logo",
+          "x": 0.5,
+          "y": 0.42,
+          "w": 1.1,
+          "h": 0.32,
+          "lg": -1,
+          "lock": 1
+        },
+        {
+          "id": "title",
+          "k": "title",
+          "x": 0.5,
+          "y": 2.2,
+          "w": 7.4,
+          "h": 1.2,
+          "role": "title",
+          "f": {
+            "pt": 40,
+            "c": "white",
+            "an": "b"
+          }
+        },
+        {
+          "id": "ocvline2",
+          "k": "text",
+          "x": 0.5,
+          "y": 3.72,
+          "w": 7.4,
+          "h": 0.36,
+          "role": "line2",
+          "paras": [],
+          "f": {
+            "pt": 14,
+            "pad": 0,
+            "c": "brand"
+          }
+        },
+        {
+          "id": "ocvby001",
+          "k": "text",
+          "x": 0.5,
+          "y": 4.6,
+          "w": 7.4,
+          "h": 0.3,
+          "role": "by",
+          "paras": [],
+          "f": {
+            "pt": 11,
+            "pad": 0,
+            "c": "white",
+            "op": 70
+          }
+        }
+      ],
+      "ground": {
+        "c": "deep"
+      },
+      "made": "scratch"
+    },
+    "main": {
+      "objs": [
+        {
+          "id": "title",
+          "k": "title",
+          "x": 0.5,
+          "y": 0.45,
+          "w": 9,
+          "h": 0.37,
+          "f": {
+            "c": "strong"
+          }
+        },
+        {
+          "id": "subtitle",
+          "k": "subtitle",
+          "x": 0.5,
+          "y": 0.92,
+          "w": 9,
+          "h": 0.24,
+          "f": {
+            "c": "grey"
+          }
+        },
+        {
+          "id": "main",
+          "k": "main",
+          "x": 0.5,
+          "y": 1.28,
+          "w": 9,
+          "h": 3.77
+        },
+        {
+          "id": "num",
+          "k": "num",
+          "x": 0.5,
+          "y": 5.23,
+          "w": 0.6,
+          "h": 0.2,
+          "reads": "n",
+          "f": {
+            "c": "grey"
+          }
+        },
+        {
+          "id": "omainlg1",
+          "k": "logo",
+          "x": 8.7,
+          "y": 5.17,
+          "w": 0.8,
+          "h": 0.3,
+          "lg": -1,
+          "lock": 1
+        }
+      ],
+      "ground": {
+        "c": "white"
+      }
+    },
+    "closing": {
+      "objs": [
+        {
+          "id": "title",
+          "k": "title",
+          "x": 3.8,
+          "y": 1.6,
+          "w": 5.6,
+          "h": 1.05,
+          "f": {
+            "pt": 44,
+            "c": "white",
+            "an": "b"
+          }
+        },
+        {
+          "id": "oclline2",
+          "k": "text",
+          "x": 3.8,
+          "y": 2.75,
+          "w": 5.6,
+          "h": 0.34,
+          "role": "line2",
+          "paras": [],
+          "f": {
+            "pt": 14,
+            "pad": 0,
+            "c": "brand"
+          }
+        },
+        {
+          "id": "oclcont1",
+          "k": "text",
+          "x": 3.8,
+          "y": 3.1,
+          "w": 5.6,
+          "h": 0.3,
+          "role": "contact",
+          "paras": [],
+          "f": {
+            "pt": 11,
+            "pad": 0,
+            "c": "white",
+            "op": 70
+          }
+        },
+        {
+          "id": "ocllogo1",
+          "k": "logo",
+          "x": 8.7,
+          "y": 5.0,
+          "w": 0.8,
+          "h": 0.3,
+          "lg": -1,
+          "lock": 1
+        }
+      ],
+      "ground": {
+        "c": "deep"
+      },
+      "made": "scratch"
+    }
+  },
+  "shadowSteps": {
+    "077d20": "0 4px 6px rgba(0,0,0,.35)",
+    "09579f": "0 0 0 1.5px var(--on-acc)",
+    "133bb8": "0 0 0 1.5px var(--acc-line)",
+    "138402": "0 0 0 5px color-mix(in srgb,var(--wim) 18%,transparent)",
+    "17cfb3": "inset 0 0 0 2px var(--acc)",
+    "17d358": "0 0 0 1px color-mix(in srgb,var(--line) 70%,transparent)",
+    "1af9c0": "0 0 0 4px rgba(255,45,61,.28),var(--shadow-float)",
+    "1f0b52": "0 0 0 4px rgba(var(--brand-rgb),.18),var(--shadow)",
+    "2604bc": "0 0 0 rgba(0,0,0,0)",
+    "28adc5": "inset 0 0 0 1px rgba(0,0,0,.14)",
+    "2c11e9": "0 0 0 4px rgba(233,161,0,.16)",
+    "3132fd": "0 0 0 var(--sp-4) var(--accent-tint)",
+    "3810ee": "0 0 0 3px color-mix(in srgb,var(--acc) 18%,transparent)",
+    "3a7a6b": "0 0 0 3px color-mix(in srgb,var(--wim) 12%,transparent)",
+    "3cbc05": "inset 0 0 0 1.5px color-mix(in srgb,var(--acc) 70%,transparent)",
+    "3ee006": "0 0 0 4px rgba(220,59,42,.14)",
+    "4a6fea": "inset 0 0 0 1px rgba(0,0,0,.08)",
+    "4ee177": "var(--shadow)",
+    "5194fc": "inset 0 0 0 1px rgba(0,0,0,.12)",
+    "53a2d8": "0 0 0 3px rgba(var(--brand-rgb),.45),var(--shadow-float)",
+    "589bfd": "0 0 0 2px var(--focus)",
+    "5db781": "0 0 0 2.5px var(--acc)",
+    "5ee820": "inset 0 -2px 0 var(--acc)",
+    "5f1628": "0 0 0 2px var(--panel)",
+    "6032df": "0 0 0 1200px var(--cl-000000-550)",
+    "60712d": "0 0 0 3px rgba(var(--brand-rgb),.14)",
+    "61575f": "inset 0 0 0 1px var(--acc)",
+    "6566b2": "inset 0 0 0 1px var(--line)",
+    "6ee7fb": "0 0 0 1px rgba(0,0,0,.4),var(--shadow)",
+    "753fbe": "0 0 0 2px rgba(var(--brand-rgb),.45),var(--shadow-float)",
+    "75b21e": "0 0 0 2px var(--acc)",
+    "78a787": "0 0 0 3px rgba(var(--bad-rgb),.14)",
+    "797664": "0 0 0 3px rgba(var(--brand-rgb),.16)",
+    "79af86": "0 0 0 1px var(--line-firm)",
+    "7a72a6": "inset 0 0 0 1.5px var(--acc)",
+    "841383": "0 0 0 3px rgba(var(--brand-rgb),.2)",
+    "843553": "0 0 0 1px var(--line)",
+    "843a92": "0 0 0 3px var(--acc)",
+    "890a7c": "0 0 0 3px rgba(var(--brand-rgb),.18)",
+    "8b12bf": "inset 2px 2px 3px rgba(255,255,255,.6),inset -2px -2px 3px rgba(0,0,0,.3)",
+    "8c31b3": "0 0 0 2px var(--pop,var(--panel)),0 0 0 4px var(--focus)",
+    "8c9f4b": "inset 0 0 0 1px rgba(0,0,0,.14),0 0 0 2px var(--panel),0 0 0 3.5px var(--tx)",
+    "91573d": "0 0 0 3px var(--acc-weak)",
+    "92f7fc": "inset 3px 0 0 var(--acc)",
+    "94d992": "0 0 0 4px rgba(var(--brand-rgb),.18)",
+    "961ea1": "0 0 0 5px rgba(220,59,42,.2)",
+    "97dd2d": "inset 0 0 0 1px rgba(var(--brand-rgb),.55)",
+    "9980c4": "0 0 0 3px rgba(var(--brand-rgb),.12)",
+    "9ddf20": "inset 0 0 0 1px rgba(0,0,0,.12),0 0 0 2px var(--bg),0 0 0 3px rgba(var(--brand-rgb),.45)",
+    "a1d2a0": "inset 0 1px 0 rgba(255,255,255,.5),inset 0 -4px 0 rgba(0,0,0,.2),var(--shadow)",
+    "a2a00b": "inset 0 0 0 2px var(--panel)",
+    "a93bfe": "inset 0 0 0 1px var(--line-firm)",
+    "acc7a5": "0 0 0 2px var(--c),var(--shadow)",
+    "ad2ebe": "0 0 0 2px var(--bg),0 0 0 4px var(--acc)",
+    "adf40c": "0 1px 2px rgba(62,55,42,.06),0 3px 8px rgba(62,55,42,.07)",
+    "b455ea": "0 0 0 1px var(--on-acc)",
+    "b6f886": "inset 0 0 0 1px var(--line2),var(--shadow)",
+    "b79f5b": "inset 0 0 0 1px rgba(0,0,0,.1)",
+    "b8d7b9": "0 0 6px 2px rgba(var(--brand-rgb),.55)",
+    "bbd708": "inset 0 0 0 1px rgba(0,0,0,.18)",
+    "bc564e": "inset 0 0 0 1px rgba(0,0,0,.14),0 0 0 2px var(--panel),0 0 0 3.5px var(--focus)",
+    "c5f9db": "inset 0 2px 3px rgba(0,0,0,.22)",
+    "d138d5": "inset 0 3px 5px rgba(0,0,0,.45)",
+    "d5ee78": "0 0 0 0 rgba(var(--brand-rgb),.45)",
+    "d85c35": "inset 0 0 0 2px var(--brand-key)",
+    "dbaa03": "0 0 0 2px var(--brand)",
+    "e31992": "0 0 0 14px rgba(var(--brand-rgb),0)",
+    "edc987": "0 0 0 3px color-mix(in srgb,var(--acc) 16%,transparent)",
+    "f31a05": "0 0 0 900px rgba(11,34,51,.72)",
+    "f72c94": "0 0 0 2px rgba(var(--brand-rgb),.35)",
+    "fa3b15": "0 0 0 3px var(--acc-weak),var(--shadow)",
+    "faa211": "inset 0 0 0 1px rgba(0,0,0,.14),0 0 0 2px var(--panel),0 0 0 4px var(--brand)",
+    "fbed52": "0 0 0 2px var(--panel),0 0 0 3.5px var(--c,var(--acc))",
+    "fdadeb": "inset 0 1px 0 rgba(255,255,255,.55),inset 0 -3px 0 rgba(0,0,0,.16),var(--shadow)"
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "source": {
+    "kind": "manual",
+    "name": "STC evolution slide",
+    "generated": "Nov 2026"
+  },
+  "title": "STCs have grown a long way over the last 18 years",
+  "rows": {
+    "headcount": "Headcount",
+    "priorities": "Priorities",
+    "achievements": "Certifications & savings secured",
+    "milestones": "Key milestones and initiatives"
+  },
+  "periods": [
+    {
+      "from": 2008,
+      "to": 2011,
+      "headcount": 240,
+      "priorities": [
+        "Keep the lights on"
+      ],
+      "certifications": [
+        {
+          "body": "Quality model",
+          "level": "Level 3",
+          "scope": "Services & projects"
+        }
+      ],
+      "milestones": [
+        "First global applications **moved to the hub**",
+        "Releases, testing & global infrastructure"
+      ]
+    },
+    {
+      "from": 2011,
+      "to": 2014,
+      "headcount": 520,
+      "priorities": [
+        "Global application run & project delivery"
+      ],
+      "certifications": [
+        {
+          "body": "ERP partner",
+          "level": "Bronze",
+          "scope": "Centre of Excellence"
+        },
+        {
+          "body": "Quality model",
+          "level": "Level 5",
+          "scope": "Services"
+        }
+      ],
+      "milestones": [
+        "New platforms taken on for planning, warehousing and sales",
+        "Opening of the **Mexico centre**"
+      ]
+    },
+    {
+      "from": 2014,
+      "to": 2017,
+      "headcount": 780,
+      "priorities": [
+        "Run digital practices",
+        "ERP solution design",
+        "Assurance & project delivery"
+      ],
+      "certifications": [
+        {
+          "body": "ERP partner",
+          "level": "Silver",
+          "scope": "Centre of Excellence"
+        }
+      ],
+      "milestones": [
+        "Web portals, marketing automation",
+        "Data hub (dashboards, in-memory ERP, data lake)",
+        "ERP solution design",
+        "Assurance services (monitoring)",
+        "Automation (bots, AI, ML)"
+      ]
+    },
+    {
+      "from": 2017,
+      "to": 2020,
+      "headcount": 690,
+      "note": "Teams handed back to the domains in a digital reorganization",
+      "priorities": [
+        "Run organized along end-to-end business processes"
+      ],
+      "certifications": [
+        {
+          "body": "ERP partner",
+          "level": "Gold",
+          "scope": "Centre of Excellence"
+        }
+      ],
+      "milestones": [
+        "**Kestrel programme**",
+        "Plant ERP merger",
+        "Regional ERP rollout",
+        "DevSecOps adopted",
+        "Capability leadership",
+        "ERP solution design",
+        "Customer digital CoE"
+      ]
+    },
+    {
+      "from": 2020,
+      "to": 2022,
+      "headcount": 1240,
+      "priorities": [
+        "Run savings at scale",
+        "Fewer, stronger suppliers"
+      ],
+      "efficiencies": [
+        {
+          "label": "Insourcing",
+          "amount": "€8.4M"
+        },
+        {
+          "label": "Run optimization",
+          "amount": "€10.9M"
+        }
+      ],
+      "milestones": [
+        "Opening of the **Valencia centre**",
+        "4 new CoEs (HR, Integration, Custom Apps, Digital Governance, Digital Adoption)",
+        "Run savings, second wave (2021-22)",
+        "**Plant support brought in-house**"
+      ]
+    },
+    {
+      "from": 2022,
+      "to": 2024,
+      "headcount": 1420,
+      "recent": true,
+      "priorities": [
+        "Carry the strategic programmes",
+        "Fusion; North America merger"
+      ],
+      "efficiencies": [
+        {
+          "label": "Insourcing",
+          "amount": "€0.9M"
+        },
+        {
+          "label": "Run optimization",
+          "amount": "€1.8M"
+        },
+        {
+          "label": "Contract & Capacity Optimization",
+          "amount": "€1.5M"
+        }
+      ],
+      "milestones": [
+        "**Main engine of Fusion**",
+        "One way of working across all STCs",
+        "North America merger",
+        "Mergers & acquisitions CoE set up",
+        "Innovation given a mandate and a budget"
+      ]
+    },
+    {
+      "from": 2024,
+      "to": 2026,
+      "headcount": 1800,
+      "approx": true,
+      "recent": true,
+      "priorities": [
+        "AI-first STCs",
+        "Ready for a fast Fusion rollout"
+      ],
+      "certifications": [
+        {
+          "body": "Quality model",
+          "level": "Level 3",
+          "scope": "Services"
+        }
+      ],
+      "tags": [
+        "AI-first STCs"
+      ],
+      "milestones": [
+        "AI-first change across people, process, architecture and data",
+        "Faster Fusion rollout",
+        "North America programme started and delivered",
+        "A wider range of services"
+      ]
+    }
+  ]
+}

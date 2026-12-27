@@ -1,0 +1,17 @@
+# JOIN: a group of reviewed steps joined, tested once and handed over for the merge
+
+**Not in force since 27 December 2026 (observation 595): each step goes in by itself, `docs/briefs/ALONE.md`, until the owner says "testing group". Groups 8 and 9, joined before that word, end by this brief.**
+
+Written 25 December 2026 by the coordinator, on the owner's choice (observation 536): steps that have passed their review go in together, after **one** full run. You are the **worker** of one group (`AGENTS.md`: "Everyone" and "Worker"): your message names its steps, each with its pull request and the head its reviewer passed. You build nothing new.
+
+## What you do
+1. **Your branch** `claude/step-group-<n>`, from the newest `main`. Merge each step's head in the order your message gives, by name (`git fetch origin <branch>`), never a squash: so each pull request counts as merged with yours.
+2. **Where they meet**: take both sides, line by line, by what each step's pull request says it does. `site/` is built fresh, never joined. `tests/points.json` is joined by value: each step's own points from its branch, everything else from `main`. `docs/points.md` as `main` has it. A name given twice in a script is the later step's to change. What cannot be joined without changing what a step does is asked of that step's builder, who is still there.
+3. **The targeted checks first**: a fresh build equals `site/`; tokens, rules, names; each step's own presses; the walk's blocks each step names. What is red now is a fault of the joining: mend it, or ask its builder. An older check is never changed by you alone: its step's reviewer decides it, in a comment (`Check behind: <file or point>: <the reason>`), or the merge is refused.
+4. **Push, open the pull request** (a draft: "Group <n>: <steps>"), and give the head to each step's reviewer at once. Each compares the step's own change before and after, presses what met and one point it had passed, and answers the coordinator in three lines: does it hold, what differs, what to watch.
+5. **The group's one run, beside them (shorter since 27 December 2026, observation 594)**: the whole unit suite in parts side by side, the budgets alone at the end; the walk's blocks of every step; `node tools/points.js <ids>` for the finished points of the parts the group touched: every point whose press goes through a file or a function the steps changed, and those the reviewers name; each red one again alone. List in the pull request which ran and which did not. The time of the first screen and its size beside `main`. **Every finished point (`points.js all`) is pressed once at the end of a round**, by a session of its own.
+6. **Red?** Alone and right: load, say so. Red alone: find whose it is by the step's own branch, and tell that builder and the coordinator. If its mend takes longer than about half an hour, **that step leaves the group** (the branch is made anew without it, the run goes again) and waits for the next one.
+7. **Report** to the coordinator in at most ten lines: the head, the counts, what is red and whose, what each step brings that the owner can try. The coordinator merges with a merge commit. Your session ends then.
+
+## What stays out
+A step whose reviewer has not said "passes". A mend of lost work that is ready first goes in alone and does not wait for a group. The run of the group stands in the place of the checker's run after every third merge.

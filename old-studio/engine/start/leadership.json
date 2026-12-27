@@ -1,0 +1,119 @@
+{
+ "source": {
+  "kind": "start",
+  "name": "",
+  "note": "An empty form: every text is a placeholder to fill in with the pencil, or in this file."
+ },
+ "start": true,
+ "title": "Leadership team",
+ "footer": "",
+ "people": {},
+ "head": {
+  "person": "",
+  "role": ""
+ },
+ "staff": [
+  {
+   "person": "",
+   "role": ""
+  },
+  {
+   "person": "",
+   "role": ""
+  }
+ ],
+ "hubLeaders": [
+  {
+   "hub": "",
+   "person": ""
+  },
+  {
+   "hub": "",
+   "person": ""
+  }
+ ],
+ "cioRelationship": [
+  {
+   "region": "",
+   "person": ""
+  },
+  {
+   "region": "",
+   "person": ""
+  },
+  {
+   "region": "",
+   "person": ""
+  },
+  {
+   "region": "",
+   "person": ""
+  }
+ ],
+ "pairLabel": "",
+ "domainLeaders": [
+  {
+   "person": ""
+  },
+  {
+   "person": ""
+  },
+  {
+   "person": ""
+  }
+ ],
+ "digitalLeaders": [
+  {
+   "person": ""
+  },
+  {
+   "person": ""
+  },
+  {
+   "person": ""
+  }
+ ],
+ "coes": [
+  {
+   "name": "",
+   "leader": ""
+  },
+  {
+   "name": "",
+   "leader": ""
+  },
+  {
+   "name": "",
+   "leader": ""
+  },
+  {
+   "name": "",
+   "leader": ""
+  }
+ ],
+ "erpCoes": [
+  {
+   "name": "",
+   "leader": ""
+  },
+  {
+   "name": "",
+   "leader": ""
+  }
+ ],
+ "platformLabel": "",
+ "platformCoes": [
+  {
+   "names": [
+    ""
+   ],
+   "leader": ""
+  },
+  {
+   "names": [
+    ""
+   ],
+   "leader": ""
+  }
+ ]
+}

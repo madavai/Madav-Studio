@@ -1,0 +1,14 @@
+{
+ "about": "Step FM2, points F713 and F733: a source's columns looked at in another order, and formulas that count places. Worked out by hand before the code (docs/briefs/FM2-rules.md): Item, Qty, Cost, Price in A to D, the formula in E2.",
+ "grid": [["Item", "Qty", "Cost", "Price", "Out", ""], ["Paris", "1", "10", "100", "", ""], ["Rome", "2", "20", "200", "", ""], ["Oslo", "3", "16", "300", "", ""]],
+ "orders": [[0, 1, 3, 2, 4, 5], [0, 3, 1, 2, 4, 5], [5, 4, 3, 2, 1, 0], [2, 0, 1, 3, 4, 5], [4, 1, 3, 0, 2, 5]],
+ "cases": [
+  ["=INDEX(3:3,4)", "200"], ["=INDEX($3:$3,1,3)", "20"], ["=MATCH(\"Price\",1:1,0)", "4"], ["=MATCH(\"Price\",$A$1:$D$1,0)", "4"], ["=INDEX(A2:D4,2,MATCH(\"Price\",1:1,0))", "200"],
+  ["=OFFSET(A2,1,3)", "200"], ["=OFFSET(D2,2,-1)", "16"], ["=SUM(OFFSET(B2,0,0,3,2))", "52"], ["=SUM(OFFSET(A2,0,1,1,3))", "111"], ["=INDIRECT(\"C2\")", "10"], ["=SUM(INDIRECT(\"B2:C4\"))", "52"], ["=INDIRECT(ADDRESS(3,4))", "200"],
+  ["=COLUMN(D2)", "4"], ["=COLUMN()", "5"], ["=COLUMN(B2)*10+COLUMN(C2)", "23"], ["=ADDRESS(2,COLUMN(C2))", "$C$2"], ["=COLUMNS(B2:D2)", "3"], ["=COLUMNS(B:C)", "2"], ["=ROW(D3)", "3"],
+  ["=SUM(B2:INDEX(A2:D4,1,3))", "11"], ["=SUM(B2:INDEX(A2:D4,3,3))", "52"], ["=SUM(B2:OFFSET(B2,2,1))", "52"], ["=SUM(INDEX(A2:D4,2,2):INDEX(A2:D4,3,4))", "541"], ["=SUM(B2:INDEX(3:3,4))", "333"],
+  ["=SUM(3:3)", "222"], ["=COUNT(2:4)", "9"], ["=COUNTA(1:1)", "5"], ["=SUMPRODUCT((B1:D1=\"Cost\")*(B3:D3))", "20"], ["=SUMPRODUCT((COLUMN(B2:D2)=4)*(B2:D2))", "100"], ["=HLOOKUP(\"Cost\",1:4,3,FALSE)", "20"],
+  ["=VLOOKUP(\"Rome\",A:D,4,FALSE)", "200"], ["=VLOOKUP(\"Rome\",A2:D4,COLUMN(C1),FALSE)", "20"], ["=XLOOKUP(\"Price\",1:1,3:3)", "200"], ["=CHOOSE(2,B2,C2,D2)", "10"], ["=TEXTJOIN(\"-\",TRUE,2:2)", "#CYCLE!"], ["=TEXTJOIN(\"-\",TRUE,3:3)", "Rome-2-20-200"],
+  ["=INDEX(B2:D4,2,2)", "20"], ["=AREAS(B2:D4)", "1"], ["=SUM(B2:C4 )", "52"], ["=COUNTA(INDEX(3:3,1):INDEX(3:3,3))", "3"], ["=LET(r,3:3,INDEX(r,3))", "20"], ["=SUM(OFFSET(A2,0,2,3,1))", "46"], ["=CELL(\"address\",D3)", "$D$3"]
+ ]
+}

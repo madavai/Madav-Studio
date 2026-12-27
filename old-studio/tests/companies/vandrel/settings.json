@@ -1,0 +1,15 @@
+{
+ "about": "A test company, invented for tests/test_host.py (step SC-co): no real company.",
+ "title": "Vandrel Works",
+ "company": {
+  "name": "Vandrel Works",
+  "short": "Vandrel",
+  "product": "Vandrel Works Studio",
+  "productShort": "Vandrel",
+  "colours": {
+   "brand": "#1E7A5A"
+  }
+ },
+ "data": "tests/companies/vandrel/data",
+ "roles": "tests/companies/vandrel/roles.json"
+}

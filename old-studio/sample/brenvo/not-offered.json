@@ -1,0 +1,637 @@
+[
+ {
+  "form": "spark",
+  "type": "Figure and trend",
+  "feature": "Calculation",
+  "setting": "calc = \"avg\"",
+  "why": "“calc” is off for this chart in the window",
+  "tile": "Trend against budget"
+ },
+ {
+  "form": "bullet",
+  "type": "Bullet",
+  "feature": "Calculation",
+  "setting": "calc = \"avg\"",
+  "why": "“calc” is off for this chart in the window",
+  "tile": "Bullet against budget"
+ },
+ {
+  "form": "score",
+  "type": "Scorecard",
+  "feature": "Calculation",
+  "setting": "calc = \"avg\"",
+  "why": "“calc” is off for this chart in the window",
+  "tile": "Scorecard in millions"
+ },
+ {
+  "form": "fcast",
+  "type": "Forecast to year end",
+  "feature": "Calculation",
+  "setting": "calc = \"avg\"",
+  "why": "“calc” is off for this chart in the window",
+  "tile": "Forecast of online sales"
+ },
+ {
+  "form": "combo",
+  "type": "Columns and line",
+  "feature": "Calculation",
+  "setting": "calc = \"share\"",
+  "why": "“calc” is off for this chart in the window",
+  "tile": "Columns and line, A–Z"
+ },
+ {
+  "form": "mix",
+  "type": "Combined",
+  "feature": "Calculation",
+  "setting": "calc = \"share\"",
+  "why": "“calc” is off for this chart in the window",
+  "tile": "Combined, A–Z in 3D"
+ },
+ {
+  "form": "fcast",
+  "type": "Forecast to year end",
+  "feature": "Formula / divided by",
+  "setting": "the tile",
+  "why": "the window's Add stays off: A forecast needs months and a measure that adds up from month to month, such as an amount or hours.",
+  "tile": "Forecast of margin"
+ },
+ {
+  "form": "pie",
+  "type": "Pie",
+  "feature": "Calculation",
+  "setting": "calc = \"share\"",
+  "why": "“calc” is off for this chart in the window",
+  "tile": "Pie of a formula"
+ },
+ {
+  "form": "ring",
+  "type": "Ring",
+  "feature": "Calculation",
+  "setting": "calc = \"share\"",
+  "why": "“calc” is off for this chart in the window",
+  "tile": "Ring, A–Z, own filter"
+ },
+ {
+  "form": "treemap",
+  "type": "Tree map",
+  "feature": "Calculation",
+  "setting": "calc = \"share\"",
+  "why": "“calc” is off for this chart in the window",
+  "tile": "Tree map of a formula"
+ },
+ {
+  "form": "sun",
+  "type": "Sunburst",
+  "feature": "Calculation",
+  "setting": "calc = \"share\"",
+  "why": "“calc” is off for this chart in the window",
+  "tile": "Sunburst, five at a time"
+ },
+ {
+  "form": "sun",
+  "type": "Sunburst",
+  "feature": "Formula / divided by",
+  "setting": "the tile",
+  "why": "the window's Add stays off: A sunburst needs a measure that adds up.",
+  "tile": "Sunburst of a formula"
+ },
+ {
+  "form": "pivot",
+  "type": "Pivot table",
+  "feature": "Calculation",
+  "setting": "calc = \"share\"",
+  "why": "“calc” is off for this chart in the window",
+  "tile": "Pivot per unit, A–Z"
+ },
+ {
+  "form": "heat",
+  "type": "Heat map",
+  "feature": "Calculation",
+  "setting": "calc = \"share\"",
+  "why": "“calc” is off for this chart in the window",
+  "tile": "Heat map per unit, 3D"
+ },
+ {
+  "form": "slicer",
+  "type": "Slicer",
+  "feature": "Calculation",
+  "setting": "calc = \"share\"",
+  "why": "“calc” is off for this chart in the window",
+  "tile": "Slicer, A–Z"
+ },
+ {
+  "form": "funnel",
+  "type": "Funnel",
+  "feature": "Deeper (drill)",
+  "setting": "drill = true",
+  "why": "“drill” is off for this chart in the window",
+  "tile": "Funnel, A–Z"
+ },
+ {
+  "form": "funnel",
+  "type": "Funnel",
+  "feature": "Calculation",
+  "setting": "calc = \"share\"",
+  "why": "“calc” is off for this chart in the window",
+  "tile": "Funnel, A–Z"
+ },
+ {
+  "form": "funnel",
+  "type": "Funnel",
+  "feature": "Formula / divided by",
+  "setting": "the tile",
+  "why": "the window's Add stays off: Revenue per unit has no stages that narrow, so it cannot be a funnel.",
+  "tile": "Funnel per unit"
+ },
+ {
+  "form": "pareto",
+  "type": "Pareto",
+  "feature": "Calculation",
+  "setting": "calc = \"share\"",
+  "why": "“calc” is off for this chart in the window",
+  "tile": "Pareto, ten at a time"
+ },
+ {
+  "form": "pareto",
+  "type": "Pareto",
+  "feature": "Formula / divided by",
+  "setting": "the tile",
+  "why": "the window's Add stays off: A Pareto chart needs parts that add up (amount, hours or lines) and a dimension other than month.",
+  "tile": "Pareto of a formula"
+ },
+ {
+  "form": "waterfall",
+  "type": "Waterfall",
+  "feature": "Calculation",
+  "setting": "calc = \"share\"",
+  "why": "“calc” is off for this chart in the window",
+  "tile": "Waterfall with gridlines"
+ },
+ {
+  "form": "waterfall",
+  "type": "Waterfall",
+  "feature": "Formula / divided by",
+  "setting": "the tile",
+  "why": "the window's Add stays off: A waterfall of anything but months needs a measure whose parts add up: amount, hours or lines.",
+  "tile": "Waterfall of a formula"
+ },
+ {
+  "form": "bridge",
+  "type": "What changed",
+  "feature": "Calculation",
+  "setting": "calc = \"share\"",
+  "why": "“calc” is off for this chart in the window",
+  "tile": "What changed, by country"
+ },
+ {
+  "form": "bridge",
+  "type": "What changed",
+  "feature": "Formula / divided by",
+  "setting": "the tile",
+  "why": "the window's Add stays off: What changed needs months and a measure that adds up from month to month, such as an amount or hours.",
+  "tile": "What changed in profit"
+ },
+ {
+  "form": "hist",
+  "type": "Histogram",
+  "feature": "Calculation",
+  "setting": "calc = \"share\"",
+  "why": "“calc” is off for this chart in the window",
+  "tile": "Histogram, own filter"
+ },
+ {
+  "form": "whisker",
+  "type": "Box and whisker",
+  "feature": "Calculation",
+  "setting": "calc = \"share\"",
+  "why": "“calc” is off for this chart in the window",
+  "tile": "Box and whisker, A–Z"
+ },
+ {
+  "form": "map",
+  "type": "Map",
+  "feature": "Calculation",
+  "setting": "calc = \"share\"",
+  "why": "“calc” is off for this chart in the window",
+  "tile": "Map per bicycle"
+ },
+ {
+  "form": "scatter",
+  "type": "Scatter",
+  "feature": "Calculation",
+  "setting": "calc = \"share\"",
+  "why": "“calc” is off for this chart in the window",
+  "tile": "Scatter per unit"
+ },
+ {
+  "form": "bubble",
+  "type": "Bubble",
+  "feature": "Calculation",
+  "setting": "calc = \"share\"",
+  "why": "“calc” is off for this chart in the window",
+  "tile": "Bubble per unit"
+ },
+ {
+  "form": "radar",
+  "type": "Radar",
+  "feature": "Calculation",
+  "setting": "calc = \"share\"",
+  "why": "“calc” is off for this chart in the window",
+  "tile": "Radar, A–Z"
+ },
+ {
+  "form": "timeline",
+  "type": "Timeline",
+  "feature": "Show N at a time",
+  "setting": "n = 8",
+  "why": "“n” is off for this chart in the window",
+  "tile": "Timeline of margin"
+ },
+ {
+  "form": "timeline",
+  "type": "Timeline",
+  "feature": "Order by name",
+  "setting": "sort = \"name\"",
+  "why": "“sort” is off for this chart in the window",
+  "tile": "Timeline of margin"
+ },
+ {
+  "form": "timeline",
+  "type": "Timeline",
+  "feature": "Calculation",
+  "setting": "calc = \"share\"",
+  "why": "“calc” is off for this chart in the window",
+  "tile": "Timeline of margin"
+ },
+ {
+  "form": "text",
+  "type": "Text",
+  "feature": "Text",
+  "setting": "m = \"m1\"",
+  "why": "no control for “m” here",
+  "tile": "A text from the chart window"
+ },
+ {
+  "form": "funnel",
+  "type": "Funnel",
+  "feature": "Order by name",
+  "setting": "sort = name",
+  "why": "the window shows Order: By name and takes the click, but the tile keeps Largest first (sort value) without a word",
+  "tile": "Funnel, A–Z"
+ },
+ {
+  "form": "pareto",
+  "type": "Pareto",
+  "feature": "Order by name",
+  "setting": "sort = name",
+  "why": "the window shows Order: By name and takes the click, but the tile keeps Largest first (sort value) without a word",
+  "tile": "Pareto in A–Z order"
+ },
+ {
+  "form": "treemap",
+  "type": "Tree map",
+  "feature": "Order by name",
+  "setting": "Order by name",
+  "why": "taken by the window, nothing drawn: Order: By name kept; the tiles are drawn largest first (City, Touring, Cargo...)",
+  "tile": "Tree map of a formula",
+  "nominal": true
+ },
+ {
+  "form": "sun",
+  "type": "Sunburst",
+  "feature": "Order by name",
+  "setting": "Order by name",
+  "why": "taken by the window, nothing drawn: Order: By name kept; drawn largest first (Bicycle before Accessory)",
+  "tile": "Sunburst, five at a time",
+  "nominal": true
+ },
+ {
+  "form": "sun",
+  "type": "Sunburst",
+  "feature": "Show N at a time",
+  "setting": "Show N at a time",
+  "why": "taken by the window, nothing drawn: Show: 5 at a time kept; every part is drawn, no pager",
+  "tile": "Sunburst, five at a time",
+  "nominal": true
+ },
+ {
+  "form": "slicer",
+  "type": "Slicer",
+  "feature": "Show N at a time",
+  "setting": "Show N at a time",
+  "why": "taken by the window, nothing drawn: Show: 8 at a time kept; all 14 countries are drawn, no pager",
+  "tile": "Slicer, A–Z",
+  "nominal": true
+ },
+ {
+  "form": "bridge",
+  "type": "What changed",
+  "feature": "Order by name",
+  "setting": "Order by name",
+  "why": "taken by the window, nothing drawn: Order: By name kept; the changes are drawn largest first (Germany, Netherlands, Poland...)",
+  "tile": "What changed, by country",
+  "nominal": true
+ },
+ {
+  "form": "bridge",
+  "type": "What changed",
+  "feature": "Show N at a time",
+  "setting": "Show N at a time",
+  "why": "taken by the window, nothing drawn: Show: 8 at a time kept; six countries and \"8 others\" are drawn",
+  "tile": "What changed, by country",
+  "nominal": true
+ },
+ {
+  "form": "hist",
+  "type": "Histogram",
+  "feature": "Order by name",
+  "setting": "Order by name",
+  "why": "taken by the window, nothing drawn: Order: By name kept; a histogram draws its bins by value, nothing to order",
+  "tile": "Histogram, own filter",
+  "nominal": true
+ },
+ {
+  "form": "hist",
+  "type": "Histogram",
+  "feature": "Show N at a time",
+  "setting": "Show N at a time",
+  "why": "taken by the window, nothing drawn: Show: 8 at a time kept; all ten bins are drawn",
+  "tile": "Histogram, own filter",
+  "nominal": true
+ },
+ {
+  "form": "whisker",
+  "type": "Box and whisker",
+  "feature": "Order by name",
+  "setting": "Order by name",
+  "why": "taken by the window, nothing drawn: Order: By name kept; the boxes are drawn largest first (DACH before Benelux and France)",
+  "tile": "Box and whisker, A–Z",
+  "nominal": true
+ },
+ {
+  "form": "whisker",
+  "type": "Box and whisker",
+  "feature": "Show N at a time",
+  "setting": "Show N at a time",
+  "why": "taken by the window, nothing drawn: Show: 5 at a time kept; not seen with four regions (no pager)",
+  "tile": "Box and whisker, A–Z",
+  "nominal": true
+ },
+ {
+  "form": "map",
+  "type": "Map",
+  "feature": "Order by name",
+  "setting": "Order by name",
+  "why": "taken by the window, nothing drawn: Order: By name kept; a map has no order to see",
+  "tile": "Map per bicycle",
+  "nominal": true
+ },
+ {
+  "form": "scatter",
+  "type": "Scatter",
+  "feature": "Order by name",
+  "setting": "Order by name",
+  "why": "taken by the window, nothing drawn: Order: By name kept; a scatter has no order to see",
+  "tile": "Scatter per unit",
+  "nominal": true
+ },
+ {
+  "form": "bubble",
+  "type": "Bubble",
+  "feature": "Order by name",
+  "setting": "Order by name",
+  "why": "taken by the window, nothing drawn: Order: By name kept; bubbles have no order to see",
+  "tile": "Bubble per unit",
+  "nominal": true
+ },
+ {
+  "form": "bubble",
+  "type": "Bubble",
+  "feature": "Show N at a time",
+  "setting": "Show N at a time",
+  "why": "taken by the window, nothing drawn: Show: 8 at a time kept; every country is drawn",
+  "tile": "Bubble per unit",
+  "nominal": true
+ },
+ {
+  "form": "radar",
+  "type": "Radar",
+  "feature": "Show N at a time",
+  "setting": "Show N at a time",
+  "why": "taken by the window, nothing drawn: Show: 5 at a time kept; not seen with four bicycles (no pager)",
+  "tile": "Radar, A–Z",
+  "nominal": true
+ },
+ {
+  "form": "funnel",
+  "type": "Funnel",
+  "feature": "Show N at a time",
+  "setting": "Show N at a time",
+  "why": "taken by the window, nothing drawn: Show: 8 at a time kept; not seen with four regions (no pager)",
+  "tile": "Funnel, A–Z",
+  "nominal": true
+ },
+ {
+  "form": "figs",
+  "type": "Figures in a row",
+  "feature": "Calculation",
+  "setting": "calc = \"avg\"",
+  "why": "“calc” is off for this chart in the window",
+  "tile": "Figures in a row"
+ },
+ {
+  "form": "keys",
+  "type": "List with columns",
+  "feature": "Calculation",
+  "setting": "calc = \"share\"",
+  "why": "“calc” is off for this chart in the window",
+  "tile": "List with columns, dealers"
+ },
+ {
+  "form": "lines",
+  "type": "Every line",
+  "feature": "Calculation",
+  "setting": "calc = \"avg\"",
+  "why": "“calc” is off for this chart in the window",
+  "tile": "Every line, bicycles"
+ },
+ {
+  "form": "flow",
+  "type": "Started and stopped",
+  "feature": "Calculation",
+  "setting": "calc = \"run\"",
+  "why": "“calc” is off for this chart in the window",
+  "tile": "Dealers started and stopped"
+ },
+ {
+  "form": "figs",
+  "type": "Figures in a row",
+  "feature": "Formula / divided by",
+  "setting": "kept",
+  "why": "the window took it; the tile draws one figure of the measure itself, in full, with no picker on the tile",
+  "tile": "Figures in a row, margin / Figures in a row",
+  "nominal": true
+ },
+ {
+  "form": "figs",
+  "type": "Figures in a row",
+  "feature": "Figures as (K, M, currency)",
+  "setting": "kept",
+  "why": "the window took it; the tile draws one figure of the measure itself, in full, with no picker on the tile",
+  "tile": "Figures in a row, margin / Figures in a row",
+  "nominal": true
+ },
+ {
+  "form": "figs",
+  "type": "Figures in a row",
+  "feature": "Decimals",
+  "setting": "kept",
+  "why": "the window took it; the tile draws one figure of the measure itself, in full, with no picker on the tile",
+  "tile": "Figures in a row, margin / Figures in a row",
+  "nominal": true
+ },
+ {
+  "form": "figs",
+  "type": "Figures in a row",
+  "feature": "Filter on the tile",
+  "setting": "kept",
+  "why": "the window took it; the tile draws one figure of the measure itself, in full, with no picker on the tile",
+  "tile": "Figures in a row, margin / Figures in a row",
+  "nominal": true
+ },
+ {
+  "form": "keys",
+  "type": "List with columns",
+  "feature": "Order by name",
+  "setting": "kept",
+  "why": "the window took it; the list stays largest first, in full figures, the measure itself",
+  "tile": "List with columns, dealers / margin",
+  "nominal": true
+ },
+ {
+  "form": "keys",
+  "type": "List with columns",
+  "feature": "Figures as (K, M, currency)",
+  "setting": "kept",
+  "why": "the window took it; the list stays largest first, in full figures, the measure itself",
+  "tile": "List with columns, dealers / margin",
+  "nominal": true
+ },
+ {
+  "form": "keys",
+  "type": "List with columns",
+  "feature": "Formula / divided by",
+  "setting": "kept",
+  "why": "the window took it; the list stays largest first, in full figures, the measure itself",
+  "tile": "List with columns, dealers / margin",
+  "nominal": true
+ },
+ {
+  "form": "lines",
+  "type": "Every line",
+  "feature": "Formula / divided by",
+  "setting": "kept",
+  "why": "the window took it; every line shows the same columns whatever the measure",
+  "tile": "Every line, per unit",
+  "nominal": true
+ },
+ {
+  "form": "flow",
+  "type": "Started and stopped",
+  "feature": "Formula / divided by",
+  "setting": "kept",
+  "why": "the window took it; the chart counts members started and stopped, its figures shown",
+  "tile": "Products started and stopped",
+  "nominal": true
+ },
+ {
+  "form": "flow",
+  "type": "Started and stopped",
+  "feature": "Figures off",
+  "setting": "kept",
+  "why": "the window took it; the chart counts members started and stopped, its figures shown",
+  "tile": "Products started and stopped",
+  "nominal": true
+ },
+ {
+  "form": "lines",
+  "type": "Every line",
+  "feature": "Figures as (K, M, currency)",
+  "setting": "kept",
+  "why": "the window took it; every line shows its figures in full, with their own two decimals (80975.86)",
+  "tile": "Every line, in thousands",
+  "nominal": true
+ },
+ {
+  "form": "lines",
+  "type": "Every line",
+  "feature": "Decimals",
+  "setting": "kept",
+  "why": "the window took it; every line shows its figures in full, with their own two decimals (80975.86)",
+  "tile": "Every line, in thousands",
+  "nominal": true
+ },
+ {
+  "form": "keys",
+  "type": "List with columns",
+  "feature": "Decimals",
+  "setting": "kept",
+  "why": "the window took it; the list shows whole figures and its share column whatever is set, and has no legend to show or hide",
+  "tile": "List with columns, decimals",
+  "nominal": true
+ },
+ {
+  "form": "keys",
+  "type": "List with columns",
+  "feature": "Figures off",
+  "setting": "kept",
+  "why": "the window took it; the list shows whole figures and its share column whatever is set, and has no legend to show or hide",
+  "tile": "List with columns, decimals",
+  "nominal": true
+ },
+ {
+  "form": "keys",
+  "type": "List with columns",
+  "feature": "Legend above / off",
+  "setting": "kept",
+  "why": "the window took it; the list shows whole figures and its share column whatever is set, and has no legend to show or hide",
+  "tile": "List with columns, decimals",
+  "nominal": true
+ },
+ {
+  "form": "flow",
+  "type": "Started and stopped",
+  "feature": "Show N at a time",
+  "setting": "kept",
+  "why": "the window took it; the chart draws months, not its members, and counts them in whole numbers (+1)",
+  "tile": "Products started and stopped, A–Z",
+  "nominal": true
+ },
+ {
+  "form": "flow",
+  "type": "Started and stopped",
+  "feature": "Order by name",
+  "setting": "kept",
+  "why": "the window took it; the chart draws months, not its members, and counts them in whole numbers (+1)",
+  "tile": "Products started and stopped, A–Z",
+  "nominal": true
+ },
+ {
+  "form": "flow",
+  "type": "Started and stopped",
+  "feature": "Figures as (K, M, currency)",
+  "setting": "kept",
+  "why": "the window took it; the chart draws months, not its members, and counts them in whole numbers (+1)",
+  "tile": "Products started and stopped, A–Z",
+  "nominal": true
+ },
+ {
+  "form": "flow",
+  "type": "Started and stopped",
+  "feature": "Decimals",
+  "setting": "kept",
+  "why": "the window took it; the chart draws months, not its members, and counts them in whole numbers (+1)",
+  "tile": "Products started and stopped, A–Z",
+  "nominal": true
+ }
+]

@@ -1,0 +1,448 @@
+{
+  "source": {
+    "kind": "manual",
+    "name": "STC services delivery slide",
+    "generated": "Nov 2026"
+  },
+  "title": "Shared Technology Centre – Services Delivery",
+  "lead": "How we work with our stakeholders and deliver their services",
+  "sources": [
+    {
+      "title": "Domains",
+      "icon": "building",
+      "tags": [
+        "SCM",
+        "ERP",
+        "HR",
+        "Finance",
+        "CDX etc."
+      ],
+      "text": "Own processes and platforms · strategy, budget"
+    },
+    {
+      "title": "Programs",
+      "icon": "rocket",
+      "tags": [
+        "Fusion",
+        "Kestrel etc."
+      ],
+      "text": "Company programmes bring their demand to the STC"
+    },
+    {
+      "title": "Business / Regional Teams",
+      "icon": "pin",
+      "tags": [
+        "North America",
+        "South America",
+        "Europe",
+        "Asia Pacific"
+      ],
+      "text": "Business needs · Project management · Budgets"
+    }
+  ],
+  "core": {
+    "title": "STC Services Delivery",
+    "steps": [
+      {
+        "title": "Design",
+        "icon": "design",
+        "note": "Done together",
+        "who": "Domains + STC",
+        "points": [
+          "Architecture",
+          "Outline solution design",
+          "First pilot"
+        ]
+      },
+      {
+        "title": "Build",
+        "icon": "build",
+        "points": [
+          "Clarifying the need",
+          "Functional & technical design",
+          "Development",
+          "Testing & sign-off",
+          "Change management"
+        ]
+      },
+      {
+        "title": "Run",
+        "icon": "run",
+        "points": [
+          "Release & deploy",
+          "Keeping up with business change",
+          "Access management",
+          "Incidents, problems & continuity",
+          "Handover & early-life support",
+          "Maintenance & upgrades"
+        ]
+      }
+    ]
+  },
+  "regions": {
+    "title": "Regions",
+    "icon": "pin",
+    "note": "Roll out & support locally",
+    "points": [
+      "Local business relationships",
+      "Regional rollout",
+      "Functional support"
+    ]
+  },
+  "stages": [
+    "Demand",
+    "Design",
+    "Build",
+    "Run",
+    "Regions"
+  ],
+  "story": [
+    {
+      "id": "delivery",
+      "title": "The flow",
+      "text": "From demand, through design, build and run, to the regions"
+    },
+    {
+      "id": "raci",
+      "title": "Who owns what",
+      "text": "The STC, demand owners, regions and suppliers"
+    },
+    {
+      "id": "internal",
+      "title": "Inside the STC",
+      "text": "Which STC role does what"
+    },
+    {
+      "id": "governance",
+      "title": "How it is governed",
+      "text": "The forums that review delivery"
+    }
+  ],
+  "legend": {
+    "title": "How to read this RACI — one Accountable owner per activity",
+    "roles": [
+      {
+        "key": "A",
+        "name": "Accountable",
+        "text": "The one owner of the result; signs the work off."
+      },
+      {
+        "key": "R",
+        "name": "Responsible",
+        "text": "Does the work itself."
+      },
+      {
+        "key": "C",
+        "name": "Consulted",
+        "text": "Gives advice and knowledge before the work is done."
+      },
+      {
+        "key": "I",
+        "name": "Informed",
+        "text": "Told how the work is going and what was decided."
+      }
+    ]
+  },
+  "raci": {
+    "title": "Service Delivery RACI",
+    "parties": [
+      {
+        "name": "STC"
+      },
+      {
+        "name": "Demand Owners",
+        "note": "Domains, Business, Programmes"
+      },
+      {
+        "name": "Regions"
+      },
+      {
+        "name": "Suppliers*"
+      }
+    ],
+    "rows": [
+      {
+        "name": "Business & IT strategy - The Why & What",
+        "cells": [
+          "C",
+          "A/R",
+          "C",
+          "-"
+        ]
+      },
+      {
+        "name": "Service Delivery Strategy - The How",
+        "cells": [
+          "A/R",
+          "I",
+          "I",
+          "-"
+        ]
+      },
+      {
+        "name": "Needs & Demand Management",
+        "cells": [
+          "C",
+          "A/R",
+          "R",
+          "I"
+        ]
+      },
+      {
+        "name": "Portfolio & Demand Priorities",
+        "cells": [
+          "C",
+          "A/R",
+          "C",
+          "-"
+        ]
+      },
+      {
+        "name": "Solution Design & Architecture",
+        "cells": [
+          "A/R",
+          "C",
+          "I",
+          "C"
+        ]
+      },
+      {
+        "name": "Build, Deliver, Change",
+        "cells": [
+          "A/R",
+          "I",
+          "I",
+          "C"
+        ]
+      },
+      {
+        "name": "Run & Support",
+        "cells": [
+          "A/R",
+          "I",
+          "C",
+          "C"
+        ]
+      },
+      {
+        "name": "Service Performance & SLAs",
+        "cells": [
+          "A/R",
+          "I",
+          "I",
+          "C"
+        ]
+      },
+      {
+        "name": "Continuous Service Improvement",
+        "cells": [
+          "A/R",
+          "C",
+          "I",
+          "C"
+        ]
+      }
+    ],
+    "note": "A/R = the STC is Accountable and Responsible: it builds and runs in-house; suppliers only add capacity under STC oversight or take on specific projects."
+  },
+  "internal": {
+    "title": "STC Internal Delivery RACI",
+    "parties": [
+      {
+        "name": "STC Leader"
+      },
+      {
+        "name": "CoE / Stream Leads"
+      },
+      {
+        "name": "Functional Leads"
+      },
+      {
+        "name": "Technical Leads"
+      },
+      {
+        "name": "Release Team"
+      },
+      {
+        "name": "Quality Team"
+      },
+      {
+        "name": "Monitoring Team"
+      },
+      {
+        "name": "Site Leads"
+      }
+    ],
+    "rows": [
+      {
+        "name": "STC Service & Delivery Strategy",
+        "cells": [
+          "A",
+          "R",
+          "C",
+          "C",
+          "C",
+          "C",
+          "C",
+          "C"
+        ]
+      },
+      {
+        "name": "Work Assignment & Capacity (per CoE)",
+        "cells": [
+          "C",
+          "A",
+          "R",
+          "R",
+          "C",
+          "I",
+          "C",
+          "C"
+        ]
+      },
+      {
+        "name": "Functional Design (needs → functional spec)",
+        "cells": [
+          "I",
+          "A",
+          "R",
+          "C",
+          "I",
+          "C",
+          "-",
+          "I"
+        ]
+      },
+      {
+        "name": "Technical Design & Build (technical spec, code)",
+        "cells": [
+          "I",
+          "A",
+          "C",
+          "R",
+          "I",
+          "C",
+          "-",
+          "I"
+        ]
+      },
+      {
+        "name": "Testing (integration / system / acceptance / regression)",
+        "cells": [
+          "I",
+          "A",
+          "R",
+          "C",
+          "C",
+          "C",
+          "-",
+          "I"
+        ]
+      },
+      {
+        "name": "Release & Deployment",
+        "cells": [
+          "I",
+          "A",
+          "C",
+          "C",
+          "R",
+          "C",
+          "-",
+          "I"
+        ]
+      },
+      {
+        "name": "Quality Assurance & QC audit",
+        "cells": [
+          "I",
+          "A",
+          "C",
+          "C",
+          "C",
+          "R",
+          "C",
+          "I"
+        ]
+      },
+      {
+        "name": "Run & Support (Incident / Problem / Monitoring)",
+        "cells": [
+          "I",
+          "A",
+          "R",
+          "R",
+          "I",
+          "I",
+          "R",
+          "C"
+        ]
+      },
+      {
+        "name": "Continuous Improvement",
+        "cells": [
+          "I",
+          "A",
+          "R",
+          "R",
+          "C",
+          "R",
+          "C",
+          "I"
+        ]
+      }
+    ]
+  },
+  "governance": {
+    "title": "Governance forums",
+    "intro": "The STC's forums look at service performance, risks, money, escalations and delivery issues on a set rhythm; decisions are written down and raised through a clear escalation path.",
+    "forums": [
+      {
+        "name": "Service / Operations review (per CoE)",
+        "cadence": "Monthly",
+        "icon": "service",
+        "reviews": "SLAs, ticket volumes, backlog, quality & delivery issues",
+        "outputs": "Causes, fix plans / Actions."
+      },
+      {
+        "name": "Programme Reviews (Fusion etc.)",
+        "cadence": "Weekly and Monthly",
+        "icon": "rocket",
+        "reviews": "Programme status, milestones, risks & dependencies",
+        "outputs": "Operational decisions"
+      },
+      {
+        "name": "Daily huddles / stand-ups",
+        "cadence": "Daily",
+        "icon": "clock",
+        "reviews": "Progress on run work and change requests, and what is in the way",
+        "outputs": "An owner for each fix, at once"
+      },
+      {
+        "name": "Quality Governance review",
+        "cadence": "Bi-Monthly",
+        "icon": "shield",
+        "reviews": "Process compliance, audits, improvement ideas, scorecard, quality system releases, quality model & continuity",
+        "outputs": "Decisions, Improvements & Actions"
+      }
+    ],
+    "note": "Each CoE's rhythm is part of the monitoring and engagement reviews set out in its service management plan."
+  },
+  "more": {
+    "label": "More detail",
+    "links": [
+      {
+        "id": "catalogue",
+        "title": "Service catalogue"
+      },
+      {
+        "id": "coverage",
+        "title": "Services by CoE"
+      },
+      {
+        "id": "sla",
+        "title": "Service level agreement"
+      }
+    ]
+  }
+}

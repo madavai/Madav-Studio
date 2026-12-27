@@ -1,0 +1,76 @@
+{
+  "source": {
+    "kind": "manual",
+    "name": "STC organization footprint slide",
+    "generated": "Nov 2026"
+  },
+  "title": "Shared Technology Centres – Organization Footprint",
+  "lead": "Where we work and how the hubs fit together",
+  "mapTitle": "Shared Technology Centres Global Presence",
+  "mapNote": "% of Headcount by Region",
+  "hubs": [
+    {
+      "id": "in",
+      "code": "IN",
+      "city": "Hyderabad",
+      "country": "India",
+      "share": 86,
+      "lat": 17.39,
+      "lon": 78.49,
+      "utc": 5.5,
+      "primary": true
+    },
+    {
+      "id": "mx",
+      "code": "MX",
+      "city": "Guadalajara",
+      "country": "Mexico",
+      "share": 7,
+      "lat": 20.67,
+      "lon": -103.35,
+      "utc": -6
+    },
+    {
+      "id": "es",
+      "code": "ESP",
+      "city": "Valencia",
+      "country": "Spain",
+      "share": 4,
+      "lat": 39.47,
+      "lon": -0.38,
+      "utc": 1
+    },
+    {
+      "id": "us",
+      "code": "US",
+      "city": "Charlotte",
+      "country": "United States",
+      "share": 3,
+      "lat": 35.23,
+      "lon": -80.84,
+      "utc": -5
+    }
+  ],
+  "workday": {
+    "from": 9,
+    "to": 18
+  },
+  "blocks": [
+    {
+      "title": "One Model, Many Hubs",
+      "points": [
+        "Several hubs handing work across time zones* so the clock is always covered",
+        "Global Centres of Excellence (CoEs) working hand in hand with business domains and regional teams",
+        "Regional teams stay close to users, adapt locally and approve changes"
+      ]
+    },
+    {
+      "title": "Always On",
+      "points": [
+        "A primary, a backup and a shadow hub for every critical application",
+        "People can move between hubs thanks to shared roles, skills and methods",
+        "Handover packs and regular continuity drills keep knowledge in more than one place"
+      ]
+    }
+  ]
+}

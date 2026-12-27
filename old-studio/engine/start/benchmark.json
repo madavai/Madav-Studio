@@ -1,0 +1,93 @@
+{
+ "source": {
+  "kind": "start",
+  "name": "",
+  "note": "An empty form: every text is a placeholder to fill in with the pencil, or in this file."
+ },
+ "start": true,
+ "title": "Benchmarking with peers",
+ "lead": "",
+ "statement": "",
+ "chart": {
+  "x": {
+   "label": "",
+   "bands": [
+    "",
+    "",
+    ""
+   ]
+  },
+  "y": {
+   "label": "",
+   "max": 50,
+   "step": 10
+  },
+  "note": "",
+  "legend": [
+   {
+    "kind": "best",
+    "name": ""
+   },
+   {
+    "kind": "peer",
+    "name": ""
+   },
+   {
+    "kind": "se",
+    "name": ""
+   }
+  ],
+  "bubbles": [],
+  "source": ""
+ },
+ "key": [
+  {
+   "id": "C1",
+   "text": ""
+  },
+  {
+   "id": "C2",
+   "text": ""
+  },
+  {
+   "id": "C3",
+   "text": ""
+  },
+  {
+   "id": "C4",
+   "text": ""
+  },
+  {
+   "id": "C5",
+   "text": ""
+  }
+ ],
+ "dtc": {
+  "blocks": [
+   {
+    "title": "",
+    "points": [
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "title": "",
+    "points": [
+     "",
+     "",
+     ""
+    ]
+   }
+  ]
+ },
+ "peers": {
+  "title": "",
+  "points": [
+   "",
+   "",
+   ""
+  ]
+ }
+}

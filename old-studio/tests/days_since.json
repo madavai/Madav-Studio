@@ -1,0 +1,40 @@
+{
+ "about": "What step FM2 answers otherwise than the engine recorded in days_before.json, worked out by hand, each by its formula and its list (from 0). `say`, list 3 (3-4, 1-2-26, 12-05-2026, 01-02-26, A-7 beside 1, 2, 4, 8, 16): the list holds codes, so 1-2-26 and 01-02-26 are two parts, which were counted and added up as one (F706), whether the cells wear the form Text or not. `form0`: a typed day, month or hour was no figure to ISNUMBER, though COUNT counts it (F704); not in a cell of the form Text, nor a quarter, which is its words. Everything else stays letter for letter.",
+ "say": {
+  "COUNTIF(A2:A6,\"1-2-26\")": {
+   "3": "1"
+  },
+  "COUNTIF(A2:A6,A3)": {
+   "3": "1"
+  },
+  "COUNTIF(A2:A6,A5)": {
+   "3": "1"
+  },
+  "COUNTIF(A2:A6,\"<>\"&A3)": {
+   "3": "4"
+  },
+  "SUMIF(A2:A6,A5,B2:B6)": {
+   "3": "8"
+  },
+  "SUMIFS(B2:B6,A2:A6,A3)": {
+   "3": "2"
+  }
+ },
+ "form0": {
+  "ISNUMBER(A2)": {
+   "0": "TRUE",
+   "2": "TRUE",
+   "4": "TRUE",
+   "5": "TRUE",
+   "6": "TRUE",
+   "7": "TRUE",
+   "8": "TRUE",
+   "9": "TRUE",
+   "10": "TRUE",
+   "12": "TRUE",
+   "13": "TRUE",
+   "14": "TRUE",
+   "15": "TRUE"
+  }
+ }
+}

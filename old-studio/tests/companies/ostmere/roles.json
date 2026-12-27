@@ -1,0 +1,9 @@
+{
+ "editors": [
+  "cleo.ostmere@example.org"
+ ],
+ "viewers": [
+  "dov.ostmere@example.org"
+ ],
+ "others": "viewer"
+}

@@ -1,0 +1,659 @@
+{
+  "source": {
+    "kind": "manual",
+    "name": "STC service catalogue, CoE summary and SLA slides",
+    "generated": "Nov 2026"
+  },
+  "catalogue": {
+    "title": "STCs Service Catalogue",
+    "lead": "The Service Catalogue lists the business technology services, and their service levels, that Orveno Group's Shared Technology Centres (STCs) deliver",
+    "offerLabel": "STCs Service Offerings",
+    "offer": "The STC organization delivers dependable digital services together with regional and digital stakeholders across domains, covering ERPs, platforms and applications, from its main locations in Hyderabad (India), Guadalajara & Charlotte (Americas) and Valencia (Spain).",
+    "families": [
+      {
+        "name": "Support Services",
+        "icon": "support",
+        "items": [
+          {
+            "name": "Incident Management",
+            "definition": "Getting the service back to normal as fast as possible when something breaks."
+          },
+          {
+            "name": "Service Requests",
+            "definition": "Handling standard user requests, such as information, access and other agreed tasks, that do not come from a failure."
+          },
+          {
+            "name": "Change Request Management",
+            "definition": "Asking for, weighing, approving, making and reviewing changes to services, systems and applications in a controlled way so that risk and disruption stay low."
+          },
+          {
+            "name": "Bug Fix",
+            "definition": "Correcting a fault in an application that makes it behave wrongly or miss what was expected of it."
+          },
+          {
+            "name": "Problem Management",
+            "definition": "Finding and removing the root cause of incidents that keep coming back."
+          },
+          {
+            "name": "Release Management",
+            "definition": "Planning, scheduling, testing and putting new or changed services, applications or features into production in a controlled way."
+          },
+          {
+            "name": "ETL (Extract, Transform, Load)",
+            "definition": "Designing, running and looking after the jobs that extract, reshape and load data, so that data moves between systems correctly and on time."
+          }
+        ]
+      },
+      {
+        "name": "Development Services",
+        "icon": "develop",
+        "items": [
+          {
+            "name": "Requirements Elicitation",
+            "definition": "Understanding, analysing and clarifying what the business and its users need from a project or system."
+          },
+          {
+            "name": "Functional Specification Preparation",
+            "definition": "Writing down in detail what the system must do to meet the business's needs."
+          },
+          {
+            "name": "Technical Specification Preparation",
+            "definition": "Setting out the technical design, the architecture and the details needed to build the solution."
+          },
+          {
+            "name": "Development / Customization / Implementation / Migration / Upgrade / Configuration",
+            "definition": "Building, changing, deploying, upgrading, configuring or moving systems and applications to meet the business's needs."
+          },
+          {
+            "name": "Testing (Unit, System Integration, Automated Regression, UAT, Performance)",
+            "definition": "Making sure the system works, meets its requirements, fits with other systems, performs well and is ready for production."
+          },
+          {
+            "name": "Release Management",
+            "definition": "Planning, coordinating and putting approved changes or new releases into production with as little risk and disruption as possible."
+          },
+          {
+            "name": "AI Solution Development",
+            "definition": ""
+          }
+        ]
+      },
+      {
+        "name": "Monitoring Services",
+        "icon": "monitor",
+        "items": [
+          {
+            "name": "Monitoring Operations",
+            "definition": "Watching the performance, availability and health of services, applications and systems all the time, to catch issues early, prevent failures and keep the service running smoothly."
+          }
+        ]
+      },
+      {
+        "name": "Transformation Services",
+        "icon": "transform",
+        "items": [
+          {
+            "name": "Quality Management Services",
+            "definition": "Making sure operations keep to the quality standards through compliance, measurement, audits and steady improvement."
+          },
+          {
+            "name": "Project Management Services",
+            "definition": "Planning and running projects: governance, stakeholder updates, risks and delivery tracking."
+          },
+          {
+            "name": "Workforce Operations",
+            "definition": "Supporting hiring requests, resource management and workforce management."
+          }
+        ]
+      }
+    ]
+  },
+  "sla": {
+    "title": "STCs Service Level Agreement",
+    "lead": "",
+    "columns": [
+      "Priority",
+      "SLAs",
+      "Adherence Goal"
+    ],
+    "scopes": [
+      {
+        "name": "IT Scope",
+        "groups": [
+          {
+            "name": "Incidents",
+            "icon": "incident",
+            "rows": [
+              {
+                "priority": "P1",
+                "sla": "4 hours",
+                "goal": 100
+              },
+              {
+                "priority": "P2",
+                "sla": "2 Biz days",
+                "goal": 92
+              },
+              {
+                "priority": "P3",
+                "sla": "4 Biz days",
+                "goal": 90
+              },
+              {
+                "priority": "P4",
+                "sla": "10 Biz days",
+                "goal": 90
+              }
+            ]
+          },
+          {
+            "name": "Service Request",
+            "icon": "request",
+            "rows": [
+              {
+                "priority": "All priorities",
+                "sla": "7 Biz days",
+                "goal": 90
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "HR Scope",
+        "groups": [
+          {
+            "name": "Case",
+            "icon": "case",
+            "rows": [
+              {
+                "priority": "P1",
+                "sla": "6 hours",
+                "goal": 100
+              },
+              {
+                "priority": "P2",
+                "sla": "2 Biz days",
+                "goal": 95
+              },
+              {
+                "priority": "P3",
+                "sla": "4 Biz days",
+                "goal": 95
+              },
+              {
+                "priority": "P4",
+                "sla": "6 Biz days",
+                "goal": 92
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "coverage": {
+    "title": "Summary by CoEs",
+    "lead": "",
+    "rowLabel": "CoEs",
+    "yes": "Applicable",
+    "na": "Not Applicable",
+    "coes": [
+      {
+        "name": "Global ERP CoE",
+        "cells": [
+          {
+            "on": "yes",
+            "note": ""
+          },
+          {
+            "on": "yes",
+            "note": ""
+          },
+          {
+            "on": "yes",
+            "note": ""
+          },
+          {
+            "on": "yes",
+            "note": ""
+          }
+        ]
+      },
+      {
+        "name": "European ERP CoE",
+        "cells": [
+          {
+            "on": "yes",
+            "note": ""
+          },
+          {
+            "on": "yes",
+            "note": ""
+          },
+          {
+            "on": "yes",
+            "note": ""
+          },
+          {
+            "on": "yes",
+            "note": ""
+          }
+        ]
+      },
+      {
+        "name": "Access Management & Security CoE",
+        "cells": [
+          {
+            "on": "yes",
+            "note": ""
+          },
+          {
+            "on": "yes",
+            "note": ""
+          },
+          {
+            "on": "yes",
+            "note": ""
+          },
+          {
+            "on": "yes",
+            "note": ""
+          }
+        ]
+      },
+      {
+        "name": "Kestrel CoE",
+        "cells": [
+          {
+            "on": "yes",
+            "note": ""
+          },
+          {
+            "on": "yes",
+            "note": ""
+          },
+          {
+            "on": "yes",
+            "note": ""
+          },
+          {
+            "on": "yes",
+            "note": ""
+          }
+        ]
+      },
+      {
+        "name": "Ledger ERP CoE",
+        "cells": [
+          {
+            "on": "yes",
+            "note": ""
+          },
+          {
+            "on": "yes",
+            "note": ""
+          },
+          {
+            "on": "yes",
+            "note": ""
+          },
+          {
+            "on": "yes",
+            "note": ""
+          }
+        ]
+      },
+      {
+        "name": "Enterprise Integration CoE",
+        "cells": [
+          {
+            "on": "yes",
+            "note": ""
+          },
+          {
+            "on": "yes",
+            "note": ""
+          },
+          {
+            "on": "yes",
+            "note": ""
+          },
+          {
+            "on": "yes",
+            "note": ""
+          }
+        ]
+      },
+      {
+        "name": "Customer Digital CoE",
+        "cells": [
+          {
+            "on": "yes",
+            "note": ""
+          },
+          {
+            "on": "yes",
+            "note": ""
+          },
+          {
+            "on": "yes",
+            "note": ""
+          },
+          {
+            "on": "yes",
+            "note": ""
+          }
+        ]
+      },
+      {
+        "name": "Supply Chain CoE",
+        "cells": [
+          {
+            "on": "yes",
+            "note": ""
+          },
+          {
+            "on": "yes",
+            "note": ""
+          },
+          {
+            "on": "yes",
+            "note": ""
+          },
+          {
+            "on": "yes",
+            "note": ""
+          }
+        ]
+      },
+      {
+        "name": "Finance Delivery CoE",
+        "cells": [
+          {
+            "on": "yes",
+            "note": ""
+          },
+          {
+            "on": "yes",
+            "note": ""
+          },
+          {
+            "on": "yes",
+            "note": ""
+          },
+          {
+            "on": "yes",
+            "note": ""
+          }
+        ]
+      },
+      {
+        "name": "ERP Data Factory CoE",
+        "cells": [
+          {
+            "on": "yes",
+            "note": ""
+          },
+          {
+            "on": "yes",
+            "note": ""
+          },
+          {
+            "on": "na",
+            "note": ""
+          },
+          {
+            "on": "yes",
+            "note": ""
+          }
+        ]
+      },
+      {
+        "name": "ERP Reporting CoE",
+        "cells": [
+          {
+            "on": "yes",
+            "note": ""
+          },
+          {
+            "on": "yes",
+            "note": ""
+          },
+          {
+            "on": "na",
+            "note": ""
+          },
+          {
+            "on": "yes",
+            "note": ""
+          }
+        ]
+      },
+      {
+        "name": "Digital Governance CoE",
+        "cells": [
+          {
+            "on": "yes",
+            "note": ""
+          },
+          {
+            "on": "yes",
+            "note": ""
+          },
+          {
+            "on": "na",
+            "note": ""
+          },
+          {
+            "on": "yes",
+            "note": ""
+          }
+        ]
+      },
+      {
+        "name": "Business Intelligence CoE",
+        "cells": [
+          {
+            "on": "yes",
+            "note": ""
+          },
+          {
+            "on": "yes",
+            "note": ""
+          },
+          {
+            "on": "na",
+            "note": ""
+          },
+          {
+            "on": "yes",
+            "note": ""
+          }
+        ]
+      },
+      {
+        "name": "Custom Apps CoE",
+        "cells": [
+          {
+            "on": "yes",
+            "note": ""
+          },
+          {
+            "on": "yes",
+            "note": ""
+          },
+          {
+            "on": "na",
+            "note": ""
+          },
+          {
+            "on": "yes",
+            "note": ""
+          }
+        ]
+      },
+      {
+        "name": "HR Applications & People Analytics CoE",
+        "cells": [
+          {
+            "on": "yes",
+            "note": ""
+          },
+          {
+            "on": "yes",
+            "note": ""
+          },
+          {
+            "on": "na",
+            "note": ""
+          },
+          {
+            "on": "yes",
+            "note": ""
+          }
+        ]
+      },
+      {
+        "name": "ERP Custom Code CoE",
+        "cells": [
+          {
+            "on": "yes",
+            "note": ""
+          },
+          {
+            "on": "yes",
+            "note": ""
+          },
+          {
+            "on": "na",
+            "note": ""
+          },
+          {
+            "on": "yes",
+            "note": ""
+          }
+        ]
+      },
+      {
+        "name": "Delivery Assurance",
+        "cells": [
+          {
+            "on": "yes",
+            "note": "Release Team (Releases)"
+          },
+          {
+            "on": "yes",
+            "note": "Test Automation"
+          },
+          {
+            "on": "yes",
+            "note": "Monitoring Team"
+          },
+          {
+            "on": "yes",
+            "note": ""
+          }
+        ]
+      },
+      {
+        "name": "Transformation CoE",
+        "cells": [
+          {
+            "on": "yes",
+            "note": "Workforce Ops. team (incidents & requests only)"
+          },
+          {
+            "on": "yes",
+            "note": "Project Management Team"
+          },
+          {
+            "on": "na",
+            "note": ""
+          },
+          {
+            "on": "yes",
+            "note": "Quality Management Team"
+          }
+        ]
+      },
+      {
+        "name": "AI & Automation CoE",
+        "cells": [
+          {
+            "on": "na",
+            "note": ""
+          },
+          {
+            "on": "yes",
+            "note": ""
+          },
+          {
+            "on": "na",
+            "note": ""
+          },
+          {
+            "on": "na",
+            "note": ""
+          }
+        ]
+      },
+      {
+        "name": "Fusion CoE",
+        "cells": [
+          {
+            "on": "yes",
+            "note": ""
+          },
+          {
+            "on": "yes",
+            "note": ""
+          },
+          {
+            "on": "yes",
+            "note": ""
+          },
+          {
+            "on": "yes",
+            "note": ""
+          }
+        ]
+      },
+      {
+        "name": "Digital Adoption CoE",
+        "cells": [
+          {
+            "on": "na",
+            "note": ""
+          },
+          {
+            "on": "yes",
+            "note": ""
+          },
+          {
+            "on": "na",
+            "note": ""
+          },
+          {
+            "on": "yes",
+            "note": ""
+          }
+        ]
+      }
+    ]
+  },
+  "pages": [
+    {
+      "id": "catalogue",
+      "title": "Service catalogue"
+    },
+    {
+      "id": "coverage",
+      "title": "Services by CoE"
+    },
+    {
+      "id": "sla",
+      "title": "Service level agreement"
+    }
+  ]
+}

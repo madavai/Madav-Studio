@@ -1,0 +1,152 @@
+{
+  "source": {
+    "kind": "manual",
+    "name": "STC capabilities slide",
+    "generated": "Nov 2026"
+  },
+  "title": "STCs run most of Orveno's digital capabilities from the India hub",
+  "who": "STCs",
+  "owners": {
+    "dtc": "Managed by STCs",
+    "other": "Managed by other technology teams"
+  },
+  "groups": [
+    {
+      "name": "Global ERPs",
+      "items": [
+        {
+          "name": "Global ERP Delivery",
+          "note": "Three ERP platforms & plant systems",
+          "by": "dtc"
+        },
+        {
+          "name": "Kestrel Build & Run",
+          "by": "dtc"
+        },
+        {
+          "name": "Fusion Rollout & Operations",
+          "by": "dtc"
+        }
+      ]
+    },
+    {
+      "name": "Platforms",
+      "items": [
+        {
+          "name": "Custom Applications",
+          "by": "other"
+        },
+        {
+          "name": "Enterprise Integrations",
+          "by": "dtc"
+        },
+        {
+          "name": "Data Platforms",
+          "by": "other"
+        },
+        {
+          "name": "Connected Products Platform",
+          "by": "other"
+        }
+      ]
+    },
+    {
+      "name": "Domains / CoEs",
+      "items": [
+        {
+          "name": "Finance",
+          "by": "dtc"
+        },
+        {
+          "name": "Global Supply Chain",
+          "by": "dtc"
+        },
+        {
+          "name": "Human Resources",
+          "by": "dtc"
+        },
+        {
+          "name": "Customer Digital Experience",
+          "by": "dtc"
+        },
+        {
+          "name": "Data, BI & ERP Reporting",
+          "by": "dtc"
+        },
+        {
+          "name": "Digital Governance",
+          "by": "dtc"
+        }
+      ]
+    },
+    {
+      "name": "Transversal Domains",
+      "items": [
+        {
+          "name": "Assurance",
+          "note": "Monitoring, Test Automation & Releases",
+          "by": "dtc"
+        },
+        {
+          "name": "Transformation",
+          "note": "Programme Office, Quality & Workforce Ops",
+          "by": "dtc"
+        },
+        {
+          "name": "Digital Mergers & Acquisitions",
+          "by": "dtc"
+        },
+        {
+          "name": "Digital Adoption",
+          "by": "dtc"
+        },
+        {
+          "name": "Artificial Intelligence & Analytics",
+          "by": "dtc"
+        },
+        {
+          "name": "Digital Workplace",
+          "by": "other"
+        }
+      ]
+    },
+    {
+      "name": "Transversal Services",
+      "items": [
+        {
+          "name": "Infrastructure",
+          "by": "other"
+        },
+        {
+          "name": "Data Delivery",
+          "by": "other"
+        },
+        {
+          "name": "Networks",
+          "by": "other"
+        },
+        {
+          "name": "Risk & Cybersecurity",
+          "by": "other"
+        }
+      ]
+    },
+    {
+      "name": "Solutions",
+      "items": [
+        {
+          "name": "AI Studio",
+          "by": "other"
+        },
+        {
+          "name": "Robotic Process Automation",
+          "by": "other"
+        },
+        {
+          "name": "Product Engineering",
+          "by": "other"
+        }
+      ]
+    }
+  ]
+}

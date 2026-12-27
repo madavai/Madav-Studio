@@ -1,0 +1,105 @@
+{
+ "about": "The words the dictionary holds twice with other French or Spanish words, as they stood on main when tests/test_wordsonce.py came in (step WK-A, 25 December 2026, main at ecbd3d6). Each waits for a step of its own: which of the two is right where, and the one way to say both. This list may only become shorter; a word is never added. The places are a note for whoever mends one, read by no check.",
+ "words": {
+  "Last year": [
+   "shell/languages.js line 15: L’an dernier | El año pasado",
+   "shell/languages.js line 30: L’an dernier | Año pasado"
+  ],
+  "The latest month on the month before": [
+   "shell/languages.js line 73: Le dernier mois sur le mois d’avant | El último mes frente al mes anterior",
+   "shell/languages.js line 1882: Le dernier mois sur le mois précédent | El último mes frente al anterior"
+  ],
+  "Go on": [
+   "shell/languages.js line 83: Reprendre | Continuar",
+   "tcards.js line 571: Continuer | Continuar"
+  ],
+  "Callouts": [
+   "shell/languages.js line 97: Bulles | Llamadas",
+   "shell/languages.js line 2406: Annotations | Anotaciones"
+  ],
+  "Tick": [
+   "shell/languages.js line 97: Coche | Marca",
+   "shell/languages.js line 2196: Cocher | Marcar"
+  ],
+  "Ungroup": [
+   "shell/languages.js line 97: Dissocier | Desagrupar",
+   "tcards.js line 578: Dégrouper | Desagrupar"
+  ],
+  "Shown again": [
+   "shell/languages.js line 187: Affiché à nouveau | Mostrado de nuevo",
+   "versdiff.js line 163: De nouveau affiché | Mostrado de nuevo"
+  ],
+  "No room for another slide: remove one first.": [
+   "shell/languages.js line 194: Plus de place pour une autre diapositive : retirez-en une d'abord. | No hay sitio para otra diapositiva: quite una primero.",
+   "shell/languages.js line 321: Pas de place pour une autre diapositive : retirez-en une d’abord. | No hay sitio para otra diapositiva: quite una primero."
+  ],
+  "Heading": [
+   "shell/languages.js line 370: Titre | Encabezado",
+   "shell/languages.js line 685: Intertitre | Encabezado"
+  ],
+  "What it counts": [
+   "shell/languages.js line 371: Ce qu’il compte | Lo que cuenta",
+   "shell/languages.js line 495: Ce qui est compté | Qué cuenta"
+  ],
+  "Other": [
+   "shell/languages.js line 411: Autre | Otra",
+   "shell/languages.js line 563: Autre | Otro"
+  ],
+  "Timeline": [
+   "shell/languages.js line 494: Chronologie | Línea de tiempo",
+   "shell/languages.js line 2305: Chronologie | Cronología"
+  ],
+  "Filter": [
+   "shell/languages.js line 520: Filtrer | Filtrar",
+   "shell/languages.js line 751: Filtre | Filtro"
+  ],
+  "New": [
+   "shell/languages.js line 526: Nouveaux | Nuevos",
+   "shell/languages.js line 538: Nouveau | Nuevo"
+  ],
+  "Yours": [
+   "shell/languages.js line 534: À vous | Suya",
+   "shell/languages.js line 550: À vous | Suyo"
+  ],
+  "Make it yours": [
+   "shell/languages.js line 538: Personnaliser | Hágalo suyo",
+   "shell/languages.js line 631: Personnalisez | Hágalo suyo"
+  ],
+  "Split": [
+   "shell/languages.js line 559: Fractionner | Dividir",
+   "shell/languages.js line 1868: Fragmenter | Fragmentar"
+  ],
+  "What moved this quarter, in short": [
+   "shell/languages.js line 653: Ce qui a bougé ce trimestre, en bref | Lo que cambió este trimestre, en resumen",
+   "shell/languages.js line 1332: Ce qui a bougé ce trimestre, en bref | Lo que cambió este trimestre, en breve"
+  ],
+  "+6% on last year": [
+   "shell/languages.js line 653: +6 % sur l'an dernier | +6 % sobre el año pasado",
+   "shell/languages.js line 1335: +6 % sur l’an dernier | +6 % sobre el año pasado"
+  ],
+  "empty on every row": [
+   "shell/languages.js line 669: vide sur chaque ligne | vacío en cada fila",
+   "shell/languages.js line 752: vide sur chaque ligne | vacía en cada fila"
+  ],
+  "Take out": [
+   "shell/languages.js line 797: Retirer | Quitar",
+   "gridsheet.js line 1254: Supprimer | Quitar"
+  ],
+  "Change it": [
+   "shell/languages.js line 858: La changer | Cambiarla",
+   "shell/languages.js line 1832: Le changer | Cambiarlo"
+  ],
+  "Top, bottom": [
+   "shell/languages.js line 1497: Haut, bas | Arriba, abajo",
+   "tcards.js line 601: Hauts, bas | Altos, bajos"
+  ],
+  "Together": [
+   "shell/languages.js line 1938: Ensemble | Juntos",
+   "shell/languages.js line 2006: Ensemble | Juntas"
+  ],
+  "One after another": [
+   "shell/languages.js line 1939: L’un après l’autre | Uno tras otro",
+   "shell/languages.js line 2006: L’une après l’autre | Una tras otra"
+  ]
+ }
+}

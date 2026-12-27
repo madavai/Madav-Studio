@@ -1,0 +1,109 @@
+# The parts of templates/editor.js, in their order (step RS7; engine/parts.py joins them as they are).
+# this device's choices, the theme as it is made, what is kept, the undo stack
+head.js
+# the screen, the dividers, a slide's strip, where the slide stands
+screen.js
+# a dashboard on the screen: its own tabs as the strip, the dashboard on the stage (plan step U1)
+dash.js
+# the home's band on the screen: its size, its ground by the fill's own rows, its two cards, its rail, its pop-up on a tablet (observation 458)
+hero.js
+# THE ONE CARD BACKGROUND: Solid, Linear, Radial or Picture on the band, a theme's three pages and a slide of one's own (observations 469, 471)
+ground.js
+# the insert bar, shapes of one's own, merge shapes, edit points, lines that stay joined
+insert.js
+# the drawing, a chart on a slide, what is chosen, lengths, the rulers
+drawing.js
+# the gestures, the list of everything on the page, smart guides
+gestures.js
+# typing in place, pictures, arranging
+typing.js
+# a table on a slide, a table changed, cells copied and typed, cells from a spreadsheet
+tables.js
+# a table's filters, tools and look, the Table panel
+tabletools.js
+# a chart that is a table: the card Colour by value over what it shows (step GF1b)
+figtable.js
+# what is done to the things chosen, steps on a slide, what a click does, the keys
+steps.js
+# Appears: with the slide, on the next press, after the one before; point by point; how it comes and goes, no strip needed (step PS1)
+appear.js
+# the speaker's notes under the slide, on a cover and a closing too (step PS1)
+saynotes.js
+# the footer of a theme's main page: its words, its date, and a slide's own switch (step PS1)
+foot.js
+# the steps made from the script or from the arrows: Steps from, Script, made again (plan steps TD2, TD5)
+stepsby.js
+# a chart's months as steps, a step that waits for a guess, record my pace (plan steps ST5, ST9, ST8)
+steptime.js
+# a story that forks, a step with a condition on the data, controllers wired by a formula (plan steps FX3, FX4, FX6)
+forks.js
+# a timeline of the steps: the band under the slide or the dashboard, rows reordered, the home of timing (plan step ST3)
+timeline.js
+# a step points at a part: a mark, a row or a member put in a step by a click, Points at and Point at the largest (plan step ST2)
+stepparts.js
+# a press on a part of a chart opens that part's card (step CP1a, point C4)
+chartpart.js
+# a spotlight step: its stop as a ring on the slide, its card, seeded round its things (plan step ST7)
+spotstep.js
+# the camera: a step moves the view; its frame on the slide, its card (plan steps FX1, F1)
+camstep.js
+# things that follow a driver: a controller placed, its card, a thing's Motion card (plan step L1)
+motion.js
+# recipes, "When … then …": the On click card grown, a recipe a line, the recipe chosen (plan step L2)
+recipes.js
+# looks: the same things arranged more than once, the Looks card, a step's look, the look in hand (plan step L3)
+looks.js
+# living blocks: the Blocks chip and its gallery, a block placed, its figures in the chart's own chooser, its card (plan step L4)
+blocks.js
+# the phrase box: a few words read by fixed rules into a block, one field at the top of the Blocks gallery (plan step L6)
+phrase.js
+# the Shapes window: every family in one scroll, the shape chosen with its options, placed (plan step SH1)
+shapes.js
+# any shape as a window: its card, its gallery, Into the shape (plan step SH8)
+window.js
+# the Steps window and the Controllers window: cards from the register, each playing, then placed or applied (plan step SG1)
+stepgal.js
+# ideas offered without annoying on a slide's thing: the marker, the preview on the real thing, Apply, the card "In words" (plan step RG2)
+ideas.js
+# a slide's page filters: the dashboard's filter bar above the slide, kept with it (plan step OL-3c)
+pagefilt.js
+# live figures in sentences: "Insert a figure" while a text is typed, its menu, the text's card Live figures (plan step Y1)
+figin.js
+# callouts on data points: the chosen chart's card Callouts, Add a callout and a click on a point (plan step Y2)
+notes.js
+# a living sentence: the chosen text's card Living sentence (plan step TD1)
+living.js
+# then and now: the chosen chart's card Then and now (plan step Y5)
+thennow.js
+# play through time: the chosen chart's card Play through time (plan step Y4)
+timeplay.js
+# depth, weight and material: the cards Depth and light, Material and a chart's With matter (group FR-I)
+matter.js
+# art made from the figures and a living miniature: two more kinds of With matter's Drawn as, and the art's rows (group FR-J)
+figart.js
+# sketch to slide: strokes read by fixed rules into shapes, a table, a text, charts filled with figures (plan step F17)
+sketch.js
+# a cover and a closing page, a theme with none, a slide's own panel
+ends.js
+# the card of slide layouts on a slide that stands, a press on an empty place (step SL1)
+layoutcard.js
+# a design theme's rail of sections, Basics and its overview, Follow Basics or Set its own (observation 430, step DT1)
+sections.js
+# a design theme's Preview: the band, a dashboard, the slide pages and a table with sample content, in one view (observation 474, step TH-G)
+preview.js
+# the Properties panel, a thing chosen, fill and line, styles of words
+panel.js
+# a dashboard tile's panel, Copy the look and the list of everything on a dashboard (plan step U3)
+dashpanel.js
+# several tiles chosen on a dashboard: their pane, the frame drawn round them (step PC1b)
+dashmany.js
+# a table on a dashboard as on a slide: drawn with the mouse, typed in place, the slide's Table panel (plan step U3b)
+dashtable.js
+# THE ONE PANE BUILDER: whatever is chosen on a slide or a dashboard, its cards from the one table (plan step OL1)
+pane.js
+# what is pasted: words with their look, a picture, cells, figures, things copied here; what was copied last comes (step PC1)
+pastein.js
+# where a thing or its words lead: a web address, a page, a slide; the common keys (step PC1)
+leads.js
+# a file on any slide, a spreadsheet's table brought in whole, the rest
+files.js

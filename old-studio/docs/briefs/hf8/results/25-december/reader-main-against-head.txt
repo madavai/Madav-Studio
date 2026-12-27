@@ -1,0 +1,4 @@
+{"compared":4736,"differ":0,"msA":52710,"msB":18134}
+{"compared":4738,"differ":0,"msA":44444,"msB":11435}
+{"compared":4726,"differ":0,"msA":26694,"msB":8197}
+{"compared":6,"differ":0,"msA":87197,"msB":38198}

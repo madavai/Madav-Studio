@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The data build: the whole journey (mock, 20 December 2026)</title>
+<meta name="claude:search" content="A mock of a data capability for a slides and dashboards app: seventeen screens from bringing a file in to cleaning steps, checks, business rules, master lists, links between data sources and a phone view. Drawn as app frames in a warm light theme with a dark switch, using a fictional bicycle maker's sales data. Also called a data preparation screen, a data quality tool or a spreadsheet-like data editor.">
+<style>
+@font-face{font-family:"Source Serif 4";src:url(fonts/source-serif-4-roman.woff2) format("woff2");font-weight:200 900}
+@font-face{font-family:"Madav Display";src:url(fonts/fraunces-roman.woff2) format("woff2");font-weight:340 640}
+:root{--bg:rgb(252,251,248);--panel:#fff;--tx:rgb(38,34,26);--tx2:rgb(120,112,98);--line:rgba(62,55,42,.12);--line2:rgba(62,55,42,.2);
+--acc:#06AEFE;--acc-ink:#047DB7;--tint:rgba(6,174,254,.14);--tint2:rgba(6,174,254,.07);--s2:rgb(217,89,38);--s2t:rgba(217,89,38,.12);
+--bad:rgb(170,45,38);--badt:rgba(170,45,38,.1);--warn:rgb(150,105,0);--warnt:rgba(220,160,20,.14);--ok:rgb(46,125,70);--okt:rgba(46,125,70,.12);
+--shadow:0 1px 2px rgba(62,55,42,.06),0 3px 8px rgba(62,55,42,.07);--float:0 10px 32px rgba(40,34,26,.16),0 2px 6px rgba(40,34,26,.08);
+--back:rgba(40,34,26,.32);--font:"Source Serif 4","Segoe UI",system-ui,sans-serif;--title:"Madav Display",Georgia,serif;--ctl:32px}
+[data-theme=dark]{--bg:rgb(23,21,18);--panel:rgb(32,31,28);--tx:rgb(239,234,226);--tx2:rgb(156,149,137);--line:rgba(233,228,220,.11);--line2:rgba(233,228,220,.2);
+--acc-ink:#06AEFE;--bad:rgb(255,138,128);--badt:rgba(255,138,128,.12);--warn:rgb(240,190,80);--ok:rgb(120,200,140);--okt:rgba(120,200,140,.12);--back:rgba(0,0,0,.5);
+--shadow:0 1px 2px rgba(0,0,0,.3),0 3px 8px rgba(0,0,0,.3)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.5 var(--font)}
+.doc{max-width:1360px;margin:0 auto;padding:28px 24px 80px}
+h1{font:500 34px/1.2 var(--title);margin:0 0 6px}
+h2{font:500 24px/1.25 var(--title);margin:56px 0 6px}
+.lead{color:var(--tx2);font-size:15px;max-width:980px}
+.top-tools{position:sticky;top:0;z-index:20;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.toc{display:flex;flex-wrap:wrap;gap:6px}
+.toc a{font-size:12.5px;color:var(--acc-ink);text-decoration:none;padding:3px 8px;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+.toc a:hover{background:var(--tint)}
+.note{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:10px 0 14px}
+.note div{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 12px;font-size:13px}
+.note div>b:first-child{display:block;font-size:12px;color:var(--tx2);font-weight:600;margin-bottom:2px}
+.note code,.lead code,p code{font:12px ui-monospace,Consolas,monospace;background:var(--tint2);padding:0 4px;border-radius:4px}
+/* the app's frame */
+.app{background:var(--bg);border:1px solid var(--line2);border-radius:9px;overflow:hidden;box-shadow:var(--shadow);position:relative}
+.bar{height:48px;display:flex;align-items:center;gap:8px;padding:0 16px;border-bottom:1px solid var(--line);background:var(--bg)}
+.bar .mark{height:32px}
+.bar .crumb{font-size:14px;margin-left:6px}
+.bar .sp{flex:1}
+.ib{width:32px;height:32px;border:1px solid var(--line2);border-radius:9px;background:var(--panel);display:inline-grid;place-items:center;color:var(--tx);position:relative;flex:none}
+.ib.on{background:var(--tint);border-color:var(--acc);color:var(--acc-ink)}
+.ib .dot{position:absolute;top:-6px;right:-6px;background:var(--bad);color:#fff;font-size:10px;border-radius:9px;padding:0 4px;line-height:14px}
+svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.btn{height:32px;border:1px solid var(--line2);border-radius:9px;background:var(--panel);display:inline-flex;align-items:center;gap:7px;padding:0 12px;font:14px var(--font);color:var(--tx);white-space:nowrap}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.link{border-color:transparent;background:none;color:var(--acc-ink);padding:0 6px}
+.btn.bad{color:var(--bad)}
+.btn.sm{height:28px;font-size:13px;padding:0 9px}
+.seg{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:9px;background:var(--panel)}
+.seg span{height:26px;display:inline-flex;align-items:center;gap:6px;padding:0 11px;border-radius:6px;font-size:13.5px;color:var(--tx);white-space:nowrap}
+.seg span.on{background:var(--acc);color:#fff}
+.seg span .n{font-size:11px;background:rgba(255,255,255,.25);border-radius:6px;padding:0 5px}
+.seg span:not(.on) .n{background:var(--tint);color:var(--acc-ink)}
+.field{height:32px;border:1px solid var(--line2);border-radius:9px;background:var(--panel);display:flex;align-items:center;gap:8px;padding:0 10px;color:var(--tx2);font-size:14px}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;padding:1px 8px;border-radius:6px;white-space:nowrap}
+.pill.yours{background:var(--s2t);color:var(--s2)}
+.pill.kind{background:var(--tint);color:var(--acc-ink)}
+.pill.ok{background:var(--okt);color:var(--ok)}
+.pill.warn{background:var(--warnt);color:var(--warn)}
+.pill.bad{background:var(--badt);color:var(--bad)}
+.pill i.d{width:6px;height:6px;border-radius:50%;background:currentColor;display:inline-block}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:9px;box-shadow:var(--shadow);padding:16px 18px}
+.tile.lit{border-color:var(--acc)}
+.tile h3{font:500 17px/1.3 var(--title);margin:0}
+.k-ic{width:36px;height:36px;border-radius:9px;background:var(--tint);color:var(--acc-ink);display:grid;place-items:center;flex:none}
+.big{font:400 32px/1.1 var(--title);color:var(--acc-ink);margin:12px 0 4px}
+.cap{font-size:13px;color:var(--tx2)}
+.rowb{display:grid;grid-template-columns:1fr 90px 50px;gap:8px;align-items:center;font-size:13px;margin:6px 0}
+.rowb .b{height:7px;border-radius:4px;background:linear-gradient(180deg,#2cc0ff,#0a96e0)}
+.foot{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line);margin-top:12px;padding-top:10px;font-size:13px;color:var(--tx2)}
+.foot .open{margin-left:auto;color:var(--acc-ink);font-size:14px;display:flex;gap:6px;align-items:center}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.menu{position:absolute;background:var(--panel);border:1px solid var(--line);border-radius:9px;box-shadow:var(--float);padding:6px;width:300px;z-index:5}
+.menu .r{display:flex;gap:10px;padding:8px 10px;border-radius:6px;align-items:flex-start}
+.menu .r.hi{background:var(--tint)}
+.menu .r small{display:block;color:var(--tx2);font-size:12.5px;line-height:1.3}
+.new-b{position:absolute;font:600 10px var(--font);background:var(--s2);color:#fff;border-radius:6px;padding:0 5px;margin-left:6px}
+/* a window */
+.shade{position:absolute;inset:48px 0 0 0;background:var(--back);display:flex;align-items:flex-start;justify-content:center;padding-top:28px}
+.win{background:var(--bg);border-radius:9px;box-shadow:var(--float);width:88%;max-width:1060px;overflow:hidden;border:1px solid var(--line)}
+.win-h{display:flex;align-items:flex-start;gap:14px;padding:18px 22px 12px}
+.win-h h4{font:500 19px/1.2 var(--title);margin:0}
+.win-h p{margin:2px 0 0;color:var(--tx2);font-size:14px}
+.win-b{padding:4px 22px 18px}
+.win-f{display:flex;gap:8px;justify-content:flex-end;padding:12px 22px;border-top:1px solid var(--line)}
+.drop{border:1.5px dashed var(--line2);border-radius:9px;padding:28px;text-align:center;color:var(--tx2);background:var(--panel)}
+/* the data page */
+.dp{display:grid;grid-template-columns:240px 1fr 340px;height:620px}
+.dp.wide{grid-template-columns:1fr 340px}
+.side{border-right:1px solid var(--line);background:var(--panel);overflow:hidden;display:flex;flex-direction:column}
+.side.r{border-right:0;border-left:1px solid var(--line)}
+.side-h{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line);font:500 15px var(--title)}
+.side-h .sp{flex:1}
+.pn{padding:10px 12px;overflow:hidden;display:flex;flex-direction:column;gap:10px}
+.card{border:1px solid var(--line);border-radius:9px;background:var(--bg)}
+.card-h{display:flex;align-items:center;gap:8px;padding:9px 12px;font-size:14px;font-weight:500}
+.card-h .v{margin-left:auto;color:var(--tx2);font-weight:400;font-size:12.5px}
+.card-b{padding:2px 12px 12px;font-size:13px}
+.prow{display:grid;grid-template-columns:96px 1fr;gap:8px;align-items:center;margin:6px 0}
+.prow .l{color:var(--tx2);font-size:12.5px}
+.step{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:6px;font-size:13px}
+.step.ro{color:var(--tx2)}
+.step.on{background:var(--tint);color:var(--acc-ink)}
+.step .n{width:18px;height:18px;border-radius:50%;border:1px solid var(--line2);font-size:10.5px;display:grid;place-items:center;flex:none;color:var(--tx2)}
+.step .sp{flex:1}
+.step.off{opacity:.55;text-decoration:line-through}
+.sec-t{font-size:12px;color:var(--tx2);font-weight:600;padding:8px 10px 2px}
+.main{display:flex;flex-direction:column;min-width:0}
+.dhead{padding:14px 18px 10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.dhead h5{font:400 28px/1.15 var(--title);margin:0}
+.dmeta{padding:0 18px 10px;font-size:13px;color:var(--tx2);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.gridw{margin:0 18px 14px;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--panel);flex:1;display:flex;flex-direction:column}
+.gtool{display:flex;gap:8px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--line)}
+table.g{border-collapse:separate;border-spacing:0;width:100%;font-size:13px}
+table.g th{text-align:left;font-weight:600;font-size:12.5px;padding:7px 10px;border-bottom:1px solid var(--line);white-space:nowrap;background:var(--panel);position:relative}
+table.g th .k{display:inline-block;margin-right:5px;color:var(--tx2);vertical-align:-3px}
+table.g th.sel{background:var(--tint);color:var(--acc-ink)}
+table.g th .hb{display:block;height:3px;border-radius:2px;margin-top:5px;background:var(--ok)}
+table.g th .hb.w{background:linear-gradient(90deg,var(--ok) 0 92%,var(--warn) 92%)}
+table.g th .hb.b{background:linear-gradient(90deg,var(--ok) 0 97%,var(--bad) 97%)}
+table.g td{padding:6px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.g td.n,table.g th.n{text-align:right}
+table.g td.sel{background:var(--tint2)}
+table.g td.chg{background:var(--warnt)}
+table.g td.chg s{color:var(--tx2);margin-right:6px}
+table.g td.err{box-shadow:inset 0 0 0 1.5px var(--bad);background:var(--badt)}
+table.g td.empty{color:var(--tx2);font-style:italic}
+table.g td.new{background:var(--okt)}
+table.g tr.rn td:first-child{color:var(--tx2);width:46px}
+.gfoot{margin-top:auto;padding:7px 10px;font-size:12.5px;color:var(--tx2);border-top:1px solid var(--line);display:flex;gap:12px}
+.hist{display:flex;align-items:flex-end;gap:3px;height:40px}
+.hist i{flex:1;background:linear-gradient(180deg,#2cc0ff,#0a96e0);border-radius:2px 2px 0 0}
+.kt{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.kt span{border:1px solid var(--line);border-radius:6px;padding:6px 2px 4px;text-align:center;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--tx2);background:var(--panel)}
+.kt span.on{border-color:var(--acc);background:var(--tint);color:var(--acc-ink)}
+.iss{display:flex;gap:8px;align-items:flex-start;padding:7px 0;border-top:1px solid var(--line);font-size:13px}
+.iss:first-child{border-top:0}
+.iss .t{flex:1}
+.iss small{display:block;color:var(--tx2);font-size:12px}
+.ring{width:54px;height:54px;border-radius:50%;background:conic-gradient(var(--ok) 0 94%,var(--warn) 94% 98%,var(--bad) 98%);display:grid;place-items:center;flex:none}
+.ring b{width:42px;height:42px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font:500 14px var(--title)}
+/* the rule builder */
+.sent{font-size:16px;line-height:2.3;padding:10px 14px;background:var(--panel);border:1px solid var(--line);border-radius:9px}
+.w{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--acc);background:var(--tint);color:var(--acc-ink);border-radius:6px;padding:0 8px;line-height:28px;font-size:14px;margin:0 2px}
+.w.v{border-color:var(--s2);background:var(--s2t);color:var(--s2)}
+.w.add{border-style:dashed;background:none;color:var(--tx2);border-color:var(--line2)}
+/* matching */
+.mt{display:grid;grid-template-columns:1.2fr 30px 1.2fr 1fr 90px;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:13.5px}
+.mt.h{font-size:12px;color:var(--tx2);font-weight:600;border-top:0}
+.why{font-size:12px;color:var(--tx2)}
+.sw{width:34px;height:20px;border-radius:10px;background:var(--acc);position:relative;display:inline-block;flex:none}
+.sw::after{content:"";position:absolute;width:16px;height:16px;border-radius:50%;background:#fff;top:2px;right:2px}
+.sw.off{background:var(--line2)}.sw.off::after{left:2px;right:auto}
+/* relations */
+.rel{position:relative;height:470px;background:var(--panel);border:1px solid var(--line);border-radius:9px;margin:0 18px 14px}
+.rbox{position:absolute;width:220px;background:var(--bg);border:1px solid var(--line);border-radius:9px;box-shadow:var(--shadow);font-size:13px}
+.rbox h6{margin:0;padding:8px 12px;font:500 14px var(--title);border-bottom:1px solid var(--line);display:flex;gap:8px;align-items:center}
+.rbox div{padding:4px 12px;display:flex;gap:6px;align-items:center}
+.rbox .id{color:var(--acc-ink);font-weight:600}
+.rbox .pa{color:var(--s2)}
+.rel svg.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+/* phone */
+.phones{display:flex;gap:28px;flex-wrap:wrap}
+.phone{width:390px;height:760px;border:1px solid var(--line2);border-radius:28px;overflow:hidden;background:var(--bg);position:relative;box-shadow:var(--shadow)}
+.ph-bar{height:56px;display:flex;align-items:center;gap:10px;padding:0 14px;border-bottom:1px solid var(--line)}
+.ph-tabs{position:absolute;left:0;right:0;bottom:0;height:56px;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);background:var(--bg);font-size:11.5px;color:var(--tx2)}
+.ph-tabs span{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.ph-tabs span.on{color:var(--acc-ink)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--bg);border-radius:16px 16px 0 0;box-shadow:var(--float);padding:8px 16px 20px}
+.grab{width:40px;height:4px;border-radius:2px;background:var(--line2);margin:0 auto 10px}
+.rcard{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 12px;margin:10px 14px;font-size:13px}
+.rcard .kv{display:grid;grid-template-columns:110px 1fr;gap:2px 8px}
+.rcard .kv span:nth-child(odd){color:var(--tx2)}
+/* Admin control */
+.adm{width:100%;border-collapse:collapse;font-size:13.5px}
+.adm th{text-align:center;font-size:12.5px;color:var(--tx2);font-weight:600;padding:8px;border-bottom:1px solid var(--line)}
+.adm th:first-child{text-align:left}
+.adm td{padding:8px;border-bottom:1px solid var(--line);text-align:center}
+.adm td:first-child{text-align:left}
+.adm tr.g td{font-weight:600;text-align:left;background:var(--bg)}
+.adm small{display:block;color:var(--tx2);font-size:12px}
+.adm .later{font-size:12px;color:var(--tx2)}
+.adm .dash{color:var(--tx2)}
+.adm th.data,.adm td.data{background:var(--tint2)}
+.callout{border-left:3px solid var(--s2);padding:6px 12px;background:var(--s2t);border-radius:0 9px 9px 0;font-size:13.5px;margin:10px 0}
+.decide{border:1px dashed var(--acc);border-radius:9px;padding:8px 12px;font-size:13px;margin:8px 0;background:var(--tint2)}
+.decide b{color:var(--acc-ink)}
+.chartbox{background:var(--panel);border:1px solid var(--line);border-radius:9px;box-shadow:var(--shadow);padding:14px 16px;position:relative}
+.cols{display:flex;align-items:flex-end;gap:10px;height:150px;padding-top:10px;border-bottom:1px solid var(--line)}
+.cols i{flex:1;background:linear-gradient(180deg,#2cc0ff,#0a96e0);border-radius:3px 3px 0 0}
+.mood{position:absolute;top:12px;right:118px;display:flex;gap:6px;align-items:center;font-size:12.5px;color:var(--warn);background:var(--warnt);border-radius:6px;padding:2px 8px}
+.pop{position:absolute;background:var(--panel);border:1px solid var(--line);border-radius:9px;box-shadow:var(--float);padding:12px 14px;font-size:13px;width:330px;z-index:4}
+.chain{display:flex;flex-direction:column;gap:6px}
+.chain div{display:flex;gap:8px;align-items:center}
+.chain .ln{width:1px;height:10px;background:var(--line2);margin-left:15px}
+</style>
+</head>
+<body>
+<div class="doc">
+<h1>The data build: the whole journey</h1>
+<p class="lead">A mock of every screen of the data capability, drawn with the app's own components as they stand on main on 20 December 2026
+(the top bar, the rail, the field, the tile, the side pane, the window, the panel's cards, the phone's sheet). Brenvo's real files and
+columns throughout. Nothing here is built. Each moment says what you see, which step builds it (DA0 to DA10, <code>docs/plan-data.md</code>
+Part A, <code>docs/briefs/DA.md</code>) and what of today's app it grows. Your choices of 20 December are in: <b>the Data screen is the data
+source's own page</b>, <b>Admin Control gets a third column, Data, where only the capabilities that belong to data have a switch</b>, the build
+runs <b>on its own branch on the new account, in parallel</b>, and <b>builds on until you say "I want a review"</b>.</p>
+<div class="top-tools">
+ <span class="btn sm" onclick="document.documentElement.dataset.theme=document.documentElement.dataset.theme==='dark'?'light':'dark'"><i data-i="moon"></i>Light or dark</span>
+ <div class="toc">
+  <a href="#m1">1 Home</a><a href="#m2">2 New data source</a><a href="#m3">3 What we read</a><a href="#m4">4 The data page</a><a href="#m5">5 A column</a>
+  <a href="#m6">6 Steps</a><a href="#m7">7 Checks</a><a href="#m8">8 On a dashboard</a><a href="#m9">9 Business rules</a><a href="#m10">10 Hand-kept</a>
+  <a href="#m11">11 Master lists</a><a href="#m12">12 Things and links</a><a href="#m13">13 Where it comes from</a><a href="#m14">14 Noticed</a>
+  <a href="#m15">15 Your data sources</a><a href="#m16">16 Admin Control</a><a href="#m17">17 Phone</a>
+ </div>
+</div>
+
+<!-- 1 -->
+<h2 id="m1">1. The home: Data beside Dashboards and Presentations</h2>
+<div class="note"><div><b>What you see</b>The kinds rail gains <b>Data</b>; each data source is a tile of the same look as a dashboard's, saying its rows, its file and how ready it is. New gains <b>New data source</b>.</div>
+<div><b>Built in</b>DA3 (the tile and the kind); DA5 (the "ready" mark).</div>
+<div><b>Grows</b><code>documents()</code> and the home's kinds (<code>KIND_IC</code>, <code>DV.kind</code>), the phone's tab bar, the New menu (<code>docs-new-src</code> stays "Your data sources"). The same records as Your data sources: no second list.</div></div>
+<div class="app">
+ <div class="bar"><img class="mark" src="data:image/png;base64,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" alt="Madav Studio"><span class="ib"><i data-i="back"></i></span><span class="ib"><i data-i="fwd"></i></span><span class="sp"></span><span class="ib"><i data-i="full"></i></span><span class="ib"><i data-i="moon"></i></span><span class="ib"><i data-i="set"></i></span></div>
+ <div style="padding:18px 16px 20px;position:relative">
+  <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+   <div class="field" style="width:380px"><i data-i="find"></i>Search your documents</div><span class="sp" style="flex:1"></span>
+   <span class="ib"><i data-i="pen"></i></span><span class="ib"><i data-i="present"></i></span><span class="ib"><i data-i="down"></i></span>
+   <div class="seg"><span><i data-i="list"></i>All</span><span><i data-i="dash"></i>Dashboards</span><span><i data-i="slides"></i>Presentations</span><span class="on"><i data-i="data"></i>Data</span></div>
+   <span class="btn pri"><i data-i="plus"></i>New</span>
+  </div>
+  <div class="menu" style="right:16px;top:60px">
+   <div class="r"><span class="k-ic" style="width:30px;height:30px"><i data-i="dash"></i></span><div>New dashboard<small>Start blank, or from a template</small></div></div>
+   <div class="r"><span class="k-ic" style="width:30px;height:30px"><i data-i="slides"></i></span><div>New presentation<small>Start blank, or from a template</small></div></div>
+   <div class="r hi"><span class="k-ic" style="width:30px;height:30px"><i data-i="data"></i></span><div>New data source<span class="new-b">New</span><small>A file, a folder, a drive, pasted or typed: cleaned and checked before any chart</small></div></div>
+   <div class="r"><span class="k-ic" style="width:30px;height:30px"><i data-i="spark"></i></span><div>Create with Madav<small>Describe it; Madav drafts it</small></div></div>
+   <div class="r"><span class="k-ic" style="width:30px;height:30px"><i data-i="db"></i></span><div>Your data sources<small>Every source, its file, what uses it</small></div></div>
+  </div>
+  <div class="grid4" style="margin-top:22px;grid-template-columns:repeat(2,330px)">
+   <div class="tile"><div style="display:flex;gap:10px;align-items:center"><span class="k-ic"><i data-i="data"></i></span><h3>Sales</h3><span style="flex:1"></span><span class="pill ok"><i class="d"></i>Ready 96%</span></div>
+    <div class="big">93,781</div><div class="cap">rows from sales-orders.xlsx · 24 columns · 4 steps</div>
+    <div class="rowb"><span>Used on</span><span class="cap">Sales, How to</span><span></span></div>
+    <div class="rowb"><span>Watching</span><span class="cap">Folder "Sales"</span><span></span></div>
+    <div class="foot"><span class="pill kind"><i data-i="data"></i>Data</span>Checked today<span class="open">Open <i data-i="arrow"></i></span></div></div>
+   <div class="tile"><div style="display:flex;gap:10px;align-items:center"><span class="k-ic"><i data-i="data"></i></span><h3>Suppliers</h3><span style="flex:1"></span><span class="pill warn"><i class="d"></i>3 issues</span></div>
+    <div class="big">18,153</div><div class="cap">rows from supplier-deliveries.xlsx · 18 columns</div>
+    <div class="rowb"><span>Used on</span><span class="cap">Suppliers, Production</span><span></span></div>
+    <div class="rowb"><span>Watching</span><span class="cap">—</span><span></span></div>
+    <div class="foot"><span class="pill kind"><i data-i="data"></i>Data</span>Checked 2 days ago<span class="open">Open <i data-i="arrow"></i></span></div></div>
+  </div>
+ </div>
+</div>
+
+<!-- 2 -->
+<h2 id="m2">2. New data source: every way in one row</h2>
+<div class="note"><div><b>What you see</b>One screen. Upload · Folder · Drive · Paste · Type in in one rail (your choice of observation 393: no second window). A click on the drop place opens the device's file chooser at once.</div>
+<div><b>Built in</b>DA3. Follows observations 393 to 396 as they are built by the slides round; whoever builds first, the other follows <code>PORTAL.bringin</code>.</div>
+<div><b>Grows</b><code>PORTAL.bringin</code>: a make of its own, <code>source</code> (today's make <code>data</code> means "a newer file"); its ways ask the core rows <code>up</code>, <code>fold</code>, <code>drive</code> on the Data surface.</div></div>
+<div class="app" style="height:520px">
+ <div class="bar"><img class="mark" src="data:image/png;base64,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" alt=""><span class="ib"><i data-i="back"></i></span><span class="crumb">New data source</span><span class="sp"></span><span class="ib"><i data-i="moon"></i></span><span class="ib"><i data-i="set"></i></span></div>
+ <div class="shade"><div class="win">
+  <div class="win-h"><span class="k-ic"><i data-i="data"></i></span><div><h4>New data source</h4><p>Bring the file once; the app reads it, you clean and check it, then any dashboard or slide can use it.</p></div><span style="flex:1"></span><span class="ib"><i data-i="full"></i></span></div>
+  <div class="win-b">
+   <div class="seg"><span class="on"><i data-i="up"></i>Upload</span><span><i data-i="fold"></i>Folder</span><span><i data-i="cloud"></i>Drive</span><span><i data-i="paste"></i>Paste</span><span><i data-i="grid"></i>Type in</span></div>
+   <div class="drop" style="margin-top:14px"><i data-i="up" style="display:inline-block;transform:scale(1.6)"></i><div style="margin-top:10px;color:var(--tx);font-size:15px">Drop a file here, or click to choose one</div><div class="cap">A spreadsheet, CSV, JSON or a table in HTML · up to 200,000 rows</div></div>
+   <div class="callout">Folder keeps the source fresh: the newest file saved there replaces the data and the steps run again. Replace · Add is chosen on the source's card, after.</div>
+  </div>
+  <div class="win-f"><span class="btn">Cancel</span></div>
+ </div></div>
+</div>
+
+<!-- 3 -->
+<h2 id="m3">3. What the app read, before anything is made</h2>
+<div class="note"><div><b>What you see</b>Bring your figures' column list as it is today (each column a row with its kind as icons), and above it, <b>what the app did by itself</b> as read-only steps. One profile fact per column. Create opens the data page.</div>
+<div><b>Built in</b>DA1 (one profile, read here and on About this data), DA3 (Create opens the data page, not a dashboard).</div>
+<div><b>Grows</b><code>brOpen</code>'s column lines, <code>BR_KINDS</code>, the reader's <code>notes</code> (<code>rowsOut</code>, <code>across</code>), <code>PORTAL.profile</code>.</div></div>
+<div class="app" style="height:600px">
+ <div class="bar"><img class="mark" src="data:image/png;base64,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" alt=""><span class="ib"><i data-i="back"></i></span><span class="crumb">New data source</span><span class="sp"></span><span class="ib"><i data-i="moon"></i></span><span class="ib"><i data-i="set"></i></span></div>
+ <div class="shade"><div class="win">
+  <div class="win-h"><span class="k-ic"><i data-i="data"></i></span><div><h4>sales-orders.xlsx</h4><p>93,781 rows · 24 columns · sheet "Orders" · read in 1.4 s</p></div><span style="flex:1"></span><div class="field" style="width:220px;color:var(--tx)">Sales</div></div>
+  <div class="win-b">
+   <div class="card" style="margin-bottom:10px"><div class="card-h"><i data-i="eye"></i>What the app did by itself<span class="v">read only · shown as the first steps</span></div>
+    <div class="card-b"><div class="step ro"><span class="n">a</span>Left out the title row "Brenvo order book 2025–2026"</div><div class="step ro"><span class="n">b</span>Left out 2 rows named "Total" (not counted)</div><div class="step ro"><span class="n">c</span>Read "Order date" as the month</div></div></div>
+   <table class="g"><tr><th>Column</th><th>Kind</th><th>Sample</th><th>Profile</th><th>Filter</th></tr>
+    <tr><td>Order ID</td><td><div class="seg"><span>⊞</span><span class="on">#ID</span><span>Σ</span><span>x̄</span><span>–</span></div></td><td class="cap">SO-100001, SO-100002</td><td class="cap">unique on every row · the ID of an order</td><td><span class="sw off"></span></td></tr>
+    <tr><td>Country</td><td><div class="seg"><span class="on">⊞</span><span>#ID</span><span>Σ</span><span>x̄</span><span>–</span></div></td><td class="cap">Denmark, Germany</td><td><span class="pill warn">212 empty</span> <span class="cap">14 values</span></td><td><span class="sw"></span></td></tr>
+    <tr><td>Revenue (EUR)</td><td><div class="seg"><span>⊞</span><span>#ID</span><span class="on">Σ</span><span>x̄</span><span>–</span></div></td><td class="cap">689, 3,899</td><td class="cap">0 to 22,480 · money in EUR</td><td></td></tr>
+    <tr><td>Days to deliver</td><td><div class="seg"><span>⊞</span><span>#ID</span><span>Σ</span><span class="on">x̄</span><span>–</span></div></td><td class="cap">4, 10, 8</td><td><span class="pill bad">3 below 0</span> <span class="cap">averaged: "days" per row</span></td><td></td></tr>
+   </table>
+   <div class="decide"><b>New kind on the rail:</b> "#ID", a column that names a thing (an order, a person, a dealer). Today such a column is a grouping; marking it an ID is what lets the same thing be found in another data source (DA9).</div>
+  </div>
+  <div class="win-f"><span class="btn">Cancel</span><span class="btn pri">Create the data source</span></div>
+ </div></div>
+</div>
+
+<!-- 4 -->
+<h2 id="m4">4. The data source's own page</h2>
+<div class="note"><div><b>What you see</b>A page like a dashboard's: the title on the top bar's row, the file and its folder under it, its tools as icons. Left, the <b>Steps</b>. Middle, <b>the one grid</b> of every row. Right, the side pane: with nothing chosen, the source's own cards (Health, Checks, Rules, Used on); a column chosen, its card.</div>
+<div><b>Built in</b>DA2 (the grid), DA3 (the page, route <code>#data-&lt;id&gt;</code>, view <code>views/data.js</code>), DA4 (Steps), DA5 (Health, Checks).</div>
+<div><b>Grows</b><code>PORTAL.grid</code> (today's <code>gridWith</code>, <code>openLines</code>, <code>openFigures</code> draw through it), <code>PORTAL.sidePane</code>, <code>PORTAL.panel.build</code>, <code>PORTAL.divider</code>, <code>PORTAL.history.make()</code>. The dashboard's "93,781 records" button opens this page.</div></div>
+<div class="app">
+ <div class="bar"><img class="mark" src="data:image/png;base64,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" alt=""><span class="ib"><i data-i="back"></i></span><span class="ib"><i data-i="fwd"></i></span><span class="crumb">Your documents › Sales</span><span class="sp"></span><span class="ib"><i data-i="undo"></i></span><span class="ib"><i data-i="redo"></i></span><span class="ib"><i data-i="down"></i></span><span class="ib"><i data-i="attn"></i><span class="dot">3</span></span><span class="ib"><i data-i="full"></i></span><span class="ib"><i data-i="moon"></i></span><span class="ib"><i data-i="set"></i></span></div>
+ <div class="dp">
+  <div class="side"><div class="side-h"><i data-i="steps"></i>Steps<span class="sp"></span><span class="ib" style="width:28px;height:28px"><i data-i="plus"></i></span></div>
+   <div class="pn" style="gap:2px">
+    <div class="sec-t">Read by the app</div>
+    <div class="step ro"><span class="n">a</span>Title row left out</div><div class="step ro"><span class="n">b</span>2 total rows left out</div><div class="step ro"><span class="n">c</span>Order date is the month</div>
+    <div class="sec-t">Yours</div>
+    <div class="step"><span class="n">1</span>Trim spaces · Dealer<span class="sp"></span><i data-i="eye"></i></div>
+    <div class="step on"><span class="n">2</span>Replace values · Country<span class="sp"></span><i data-i="eye"></i></div>
+    <div class="step"><span class="n">3</span>Group values · Dealer tier<span class="sp"></span><i data-i="eye"></i></div>
+    <div class="step"><span class="n">4</span>A formula · Margin %<span class="sp"></span><i data-i="eye"></i></div>
+    <div class="step" style="color:var(--acc-ink);margin-top:6px"><i data-i="plus"></i>Add a step</div>
+   </div></div>
+  <div class="main">
+   <div class="dhead"><h5>Sales</h5><span class="pill kind"><i data-i="data"></i>Data</span><span class="pill ok"><i class="d"></i>Ready 96%</span><span style="flex:1"></span>
+    <span class="ib"><i data-i="up"></i></span><span class="ib on"><i data-i="fold"></i></span><span class="ib"><i data-i="cloud"></i></span><span class="ib"><i data-i="chart"></i></span><span class="ib"><i data-i="dash"></i></span></div>
+   <div class="dmeta">sales-orders.xlsx · 93,781 rows · 25 columns (1 of yours) · watching folder "Sales" · brought in 15 Dec · <a style="color:var(--acc-ink)">Used on Sales, How to</a></div>
+   <div class="gridw">
+    <div class="gtool"><div class="field" style="width:260px"><i data-i="find"></i>Find in 93,781 rows</div><span class="btn sm"><i data-i="filter"></i>Country is empty</span><span style="flex:1"></span><span class="cap">Step 2 shown: 41 cells change</span></div>
+    <table class="g">
+     <tr><th style="width:46px"></th><th><span class="k">#</span>Order ID<span class="hb"></span></th><th><span class="k">▦</span>Order date<span class="hb"></span></th><th class="sel"><span class="k">⊞</span>Country<span class="hb w"></span></th><th><span class="k">⊞</span>Region<span class="hb"></span></th><th><span class="k">⊞</span>Dealer<span class="hb"></span></th><th><span class="k">⊞</span>Product<span class="hb"></span></th><th class="n"><span class="k">Σ</span>Revenue (EUR)<span class="hb"></span></th><th class="n"><span class="k">x̄</span>Days to deliver<span class="hb b"></span></th><th class="n"><span class="k">ƒ</span>Margin %<span class="hb"></span></th></tr>
+     <tr class="rn"><td>1</td><td>SO-100001</td><td>Jan 25</td><td class="sel">Denmark</td><td>Nordics and UK</td><td>Online</td><td>Spare battery</td><td class="n">689</td><td class="n">4</td><td class="n">53.3</td></tr>
+     <tr class="rn"><td>2</td><td>SO-100002</td><td>Jan 25</td><td class="chg"><s>Deutschland</s>Germany</td><td>DACH</td><td>Kelelby Radsport</td><td>Touring</td><td class="n">3,899</td><td class="n">10</td><td class="n">42.1</td></tr>
+     <tr class="rn"><td>3</td><td>SO-100003</td><td>Jan 25</td><td class="sel">Germany</td><td>DACH</td><td>Kelelby Radsport</td><td>City</td><td class="n">2,812</td><td class="n">8</td><td class="n">40.1</td></tr>
+     <tr class="rn"><td>4</td><td>SO-100004</td><td>Jan 25</td><td class="chg"><s>NL</s>Netherlands</td><td>Benelux and France</td><td>Vélos Ostoncu</td><td>Rack</td><td class="n">149</td><td class="n">3</td><td class="n">61.0</td></tr>
+     <tr class="rn"><td>5</td><td>SO-100005</td><td>Jan 25</td><td class="empty sel">empty</td><td>South and East</td><td>Cykler Renovar</td><td>Cargo</td><td class="n">5,240</td><td class="n err">−2</td><td class="n">38.7</td></tr>
+     <tr class="rn"><td>6</td><td>SO-100006</td><td>Feb 25</td><td class="sel">Spain</td><td>South and East</td><td>Showroom Vienna</td><td>Service plan</td><td class="n">390</td><td class="n">1</td><td class="n">72.4</td></tr>
+     <tr class="rn"><td>7</td><td>SO-100007</td><td>Feb 25</td><td class="sel">Austria</td><td>DACH</td><td>Showroom Vienna</td><td>Flagship</td><td class="n">7,990</td><td class="n">12</td><td class="n">35.9</td></tr>
+     <tr class="rn"><td>8</td><td>SO-100008</td><td>Feb 25</td><td class="sel">Belgium</td><td>Benelux and France</td><td>Velennick Atelier Vélo</td><td>Touring</td><td class="n">3,450</td><td class="n">9</td><td class="n">41.6</td></tr>
+    </table>
+    <div class="gfoot"><span>Rows 1 to 8 of 93,781 · drawn only where they show</span><span>Country: 212 empty · 14 values</span></div>
+   </div>
+  </div>
+  <div class="side r"><div class="side-h"><i data-i="data"></i>This data source<span class="sp"></span></div>
+   <div class="pn">
+    <div class="card"><div class="card-h"><i data-i="heart"></i>Health<span class="v">96% ready</span></div><div class="card-b" style="display:flex;gap:12px;align-items:center"><span class="ring"><b>96%</b></span><div>3 checks pass, 2 found something<br><span class="cap">Nothing blocks a chart: a mark shows where data is short.</span></div></div></div>
+    <div class="card"><div class="card-h"><i data-i="check"></i>Checks<span class="v">5</span></div><div class="card-b">
+     <div class="iss"><span class="pill warn">212</span><div class="t">Country is given<small>212 rows empty · Show them</small></div></div>
+     <div class="iss"><span class="pill bad">3</span><div class="t">Days to deliver is 0 or more<small>3 rows below 0 · Show them</small></div></div>
+     <div class="iss"><span class="pill ok">✓</span><div class="t">Order ID is unique</div></div></div></div>
+    <div class="card"><div class="card-h"><i data-i="rule"></i>Business rules<span class="v">1</span></div><div class="card-b cap">Large French orders need approval · 1,204 rows</div></div>
+    <div class="card"><div class="card-h"><i data-i="link"></i>Used on<span class="v">2 dashboards · 3 charts on slides</span></div></div>
+   </div></div>
+ </div>
+</div>
+
+<!-- 5 -->
+<h2 id="m5">5. A column chosen: its card</h2>
+<div class="note"><div><b>What you see</b>A click on a column's heading lights it and the side pane shows its card: its kind as the rail of today's Column kinds, its profile (empties, values, smallest and largest, the commonest with bars), the checks proposed for it, and <b>Make a chart</b> (the chart a column makes, placed on a dashboard or a slide).</div>
+<div><b>Built in</b>DA1 (the facts), DA3 (the card), DA5 (checks proposed).</div>
+<div><b>Grows</b><code>pgKinds</code>'s rail becomes this card's Kind row (a change is a step, DA4); <code>dictOf</code>'s commonest three; <code>PORTAL.inserts.column</code> and Send to (<code>PORTAL.sendto</code>).</div></div>
+<div class="app">
+ <div class="dp wide" style="height:560px">
+  <div class="main"><div class="dhead"><h5>Sales</h5><span class="pill kind">Data</span></div>
+   <div class="gridw"><table class="g"><tr><th>Order ID</th><th class="sel"><span class="k">x̄</span>Days to deliver</th><th>Product</th><th>Status</th></tr>
+    <tr><td>SO-100001</td><td class="n sel">4</td><td>Spare battery</td><td>Delivered</td></tr><tr><td>SO-100002</td><td class="n sel">10</td><td>Touring</td><td>Delivered</td></tr>
+    <tr><td>SO-100005</td><td class="n err">−2</td><td>Cargo</td><td>Delivered</td></tr><tr><td>SO-100007</td><td class="n sel">12</td><td>Flagship</td><td>Waiting</td></tr></table>
+    <div class="gfoot">93,781 rows</div></div></div>
+  <div class="side r"><div class="side-h"><span class="k-ic" style="width:28px;height:28px">x̄</span>Days to deliver<span class="sp"></span><span class="ib" style="width:28px;height:28px"><i data-i="x"></i></span></div>
+   <div class="pn">
+    <div class="card"><div class="card-h">Kind<span class="v">Figure, averaged</span></div><div class="card-b"><div class="kt"><span>▦<br>Month</span><span>⊞<br>Grouping</span><span>#<br>ID</span><span>Σ<br>Added</span><span class="on">x̄<br>Averaged</span></div></div></div>
+    <div class="card"><div class="card-h">Profile<span class="v">93,781 values</span></div><div class="card-b">
+     <div class="prow"><span class="l">Empty</span><span>0</span></div><div class="prow"><span class="l">Smallest</span><span style="color:var(--bad)">−2</span></div><div class="prow"><span class="l">Largest</span><span>30</span></div><div class="prow"><span class="l">Average</span><span>9.4</span></div>
+     <div class="hist"><i style="height:20%"></i><i style="height:55%"></i><i style="height:92%"></i><i style="height:100%"></i><i style="height:70%"></i><i style="height:38%"></i><i style="height:22%"></i><i style="height:12%"></i><i style="height:9%"></i><i style="height:14%"></i></div></div></div>
+    <div class="card"><div class="card-h"><i data-i="check"></i>Checks proposed<span class="v">from the profile</span></div><div class="card-b">
+     <div class="iss"><div class="t">Is 0 or more<small>3 rows would be marked</small></div><span class="btn sm">Add</span></div>
+     <div class="iss"><div class="t">Is between 0 and 60<small>every row passes today</small></div><span class="btn sm">Add</span></div></div></div>
+    <div class="card"><div class="card-b" style="padding-top:12px;display:flex;gap:8px"><span class="btn"><i data-i="chart"></i>Make a chart</span><span class="btn"><i data-i="send"></i>Place on…</span></div></div>
+   </div></div>
+ </div>
+</div>
+
+<!-- 6 -->
+<h2 id="m6">6. Steps: clean and shape, kept and replayed</h2>
+<div class="note"><div><b>What you see</b>Add a step offers the kinds as a gallery; a step chosen shows its preview in the grid (the cells it changes lit, the count said); each step can be switched off or removed; Undo takes any change back. A newer file, from Upload, the folder or the drive, runs the same steps.</div>
+<div><b>Built in</b>DA4 (may be DA4a, DA4b).</div>
+<div><b>Grows</b>Today's <code>calc</code> (Add a column: group, band, a formula) and <code>kinds</code> (Column kinds) <b>are read as steps</b>, nothing lost; <code>derive</code> asks <code>PORTAL.prep</code>; <code>PG_CARRY</code> keeps the steps through a newer file (<code>IN.page.align</code>, the watch, the drive).</div></div>
+<div class="app" style="height:520px">
+ <div class="dp" style="height:470px;grid-template-columns:240px 1fr">
+  <div class="side"><div class="side-h"><i data-i="steps"></i>Steps</div><div class="pn" style="gap:2px">
+   <div class="step"><span class="n">1</span>Trim spaces · Dealer</div><div class="step on"><span class="n">2</span>Replace values · Country</div><div class="step off"><span class="n">3</span>Group values · Dealer tier</div><div class="step"><span class="n">4</span>A formula · Margin %</div></div></div>
+  <div class="main" style="padding:16px 18px">
+   <div style="font:500 16px var(--title);margin-bottom:10px">Add a step</div>
+   <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px">
+    <div class="tile" style="padding:10px"><b>Trim spaces</b><div class="cap">"Kelelby  " → "Kelelby"</div></div>
+    <div class="tile" style="padding:10px"><b>Change case</b><div class="cap">"DENMARK" → "Denmark"</div></div>
+    <div class="tile lit" style="padding:10px"><b>Replace values</b><div class="cap">"Deutschland" → "Germany"</div></div>
+    <div class="tile" style="padding:10px"><b>Split a column</b><div class="cap">"Aarhus, DK" → two</div></div>
+    <div class="tile" style="padding:10px"><b>Merge columns</b><div class="cap">City + Country</div></div>
+    <div class="tile" style="padding:10px"><b>Fill down</b><div class="cap">a blank takes the one above</div></div>
+    <div class="tile" style="padding:10px"><b>Change kind</b><div class="cap">today's Column kinds</div></div>
+    <div class="tile" style="padding:10px"><b>Group values</b><div class="cap">today's Add a column</div></div>
+    <div class="tile" style="padding:10px"><b>In bands</b><div class="cap">0–5, 6–10, 11+</div></div>
+    <div class="tile" style="padding:10px"><b>A formula</b><div class="cap">Revenue − Cost</div></div>
+    <div class="tile" style="padding:10px"><b>Remove duplicates</b><div class="cap">by Order ID</div></div>
+    <div class="tile" style="padding:10px"><b>Leave rows out</b><div class="cap">Status is Returned</div></div>
+    <div class="tile" style="padding:10px"><b>Headings from a row</b><div class="cap">row 3 holds the names</div></div>
+    <div class="tile" style="padding:10px"><b>Match to a list</b><div class="cap">DA8</div></div>
+    <div class="tile" style="padding:10px"><b>From a rule</b><div class="cap">DA6</div></div>
+   </div>
+   <div class="card" style="margin-top:14px"><div class="card-h">Replace values · Country<span class="v">41 cells change</span></div><div class="card-b">
+    <div class="prow"><span class="l">"Deutschland"</span><span>→ Germany · 28 rows</span></div><div class="prow"><span class="l">"NL"</span><span>→ Netherlands · 13 rows</span></div>
+    <div style="display:flex;gap:8px;margin-top:6px"><span class="btn sm"><i data-i="plus"></i>Another value</span><span class="btn sm">Show as it stood</span><span class="btn sm bad">Remove the step</span></div></div></div>
+  </div>
+ </div>
+</div>
+<div class="decide"><b>Names:</b> on screen these are <b>Steps</b>; in the code <code>PORTAL.prep</code>. "Recipes" and "When … then" are the slides' interactions (<code>PORTAL.recipes</code>) and are not used for data.</div>
+
+<!-- 7 -->
+<h2 id="m7">7. Checks and the issues</h2>
+<div class="note"><div><b>What you see</b>Six kinds of check (given, unique, in a list, between, a pattern, a date), proposed from the profile; the issues, each with "Show them" (the grid filtered to those rows); the Health ring. <b>Bad data is marked, never blocks</b> (your choice h).</div>
+<div><b>Built in</b>DA5.</div>
+<div><b>Grows</b>About this data's Quality tab reads the same findings (<code>quality()</code> asks <code>PORTAL.datarules.check</code>), <code>PORTAL.ledger.twice</code> for duplicates, Needs attention's "In the data".</div></div>
+<div class="app" style="height:430px"><div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:16px">
+ <div class="tile"><div style="display:flex;gap:10px;align-items:center;margin-bottom:10px"><h3>Checks</h3><span style="flex:1"></span><span class="btn sm pri"><i data-i="plus"></i>Add a check</span></div>
+  <div class="iss"><span class="pill ok">✓</span><div class="t">Order ID is unique</div><span class="sw"></span></div>
+  <div class="iss"><span class="pill warn">212</span><div class="t">Country is given<small>Show them · 0.2% of rows</small></div><span class="sw"></span></div>
+  <div class="iss"><span class="pill bad">3</span><div class="t">Days to deliver is between 0 and 60<small>Show them</small></div><span class="sw"></span></div>
+  <div class="iss"><span class="pill ok">✓</span><div class="t">Status is in the list Delivered, Returned, Waiting</div><span class="sw"></span></div>
+  <div class="iss"><span class="pill ok">✓</span><div class="t">Order ID looks like SO-000000</div><span class="sw"></span></div>
+ </div>
+ <div class="tile"><h3 style="margin-bottom:10px">Add a check</h3>
+  <div class="prow"><span class="l">Column</span><div class="field" style="color:var(--tx)">Dealer tier</div></div>
+  <div class="prow"><span class="l">Kind</span><div class="seg"><span>Given</span><span>Unique</span><span class="on">In a list</span><span>Between</span><span>Pattern</span><span>Date</span></div></div>
+  <div class="prow"><span class="l">The list</span><div class="field" style="color:var(--tx)">Gold, Silver, Bronze</div></div>
+  <div class="prow"><span class="l">Proposed</span><span class="cap">"Not given" on 31% of rows: add it to the list, or mark it</span></div>
+  <div class="callout">Tried on the data: <b>29,102 rows</b> would be marked. Nothing is changed or hidden.</div>
+  <div style="display:flex;gap:8px;justify-content:flex-end"><span class="btn">Cancel</span><span class="btn pri">Add the check</span></div>
+ </div></div></div>
+
+<!-- 8 -->
+<h2 id="m8">8. On a dashboard and a slide: the mark, Needs attention, the way to the data</h2>
+<div class="note"><div><b>What you see</b>A chart drawn from a source with issues shows a quiet mark (a mood of the existing notices) saying how much of its data is short; a click shows which and leads to the data page. Needs attention gains "In the data". The dashboard's "records" button opens the data page.</div>
+<div><b>Built in</b>DA5 (the mark, Needs attention), DA3 (the button).</div>
+<div><b>Grows</b><code>PORTAL.notice</code> (<code>moods</code>, <code>lay</code>), <code>attention()</code>, the dashboard's tools on its title row; on a slide the same mark through the chart's own drawing (<code>PORTAL.farNode</code>).</div></div>
+<div class="app" style="height:470px">
+ <div class="bar"><img class="mark" src="data:image/png;base64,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" alt=""><span class="ib"><i data-i="back"></i></span><span class="crumb">Sales</span><span class="sp"></span><span class="ib"><i data-i="pen"></i></span><span class="ib"><i data-i="present"></i></span><span class="ib on"><i data-i="attn"></i><span class="dot">5</span></span><span class="ib"><i data-i="set"></i></span></div>
+ <div style="padding:14px 16px;position:relative">
+  <div style="display:flex;gap:10px;align-items:center"><span style="font:400 28px var(--title)">Sales</span><div class="seg" style="margin-left:14px"><span class="on">The year <span class="n">11</span></span><span>Products <span class="n">7</span></span><span>Countries and channels <span class="n">9</span></span></div><span style="flex:1"></span><span class="btn"><i data-i="data"></i>93,781 records · Data</span></div>
+  <div class="chartbox" style="margin-top:16px;width:62%"><div style="font:500 16px var(--title)">Days to deliver, month by month</div><span class="mood"><i data-i="attn"></i>3 rows short</span>
+   <div class="cols"><i style="height:30%"></i><i style="height:34%"></i><i style="height:32%"></i><i style="height:40%"></i><i style="height:92%"></i><i style="height:98%"></i><i style="height:62%"></i><i style="height:35%"></i><i style="height:33%"></i><i style="height:31%"></i></div>
+   <div class="pop" style="top:46px;right:-200px"><b>The data behind this chart</b><div class="cap" style="margin:4px 0 8px">Sales · 93,781 rows</div><div class="iss"><span class="pill bad">3</span><div class="t">Days to deliver below 0<small>left in, marked</small></div></div><div class="iss"><span class="pill warn">212</span><div class="t">Country empty<small>counted under "Not given"</small></div></div><span class="btn sm" style="margin-top:6px"><i data-i="data"></i>Open the data</span></div>
+  </div>
+  <div class="pop" style="top:10px;right:16px;width:300px"><b>Needs attention</b><div class="sec-t" style="padding-left:0">KPIs out of range</div><div class="cap">Days to deliver in 2026 · 13.4, in red</div><div class="sec-t" style="padding-left:0">In the data</div><div class="iss"><span class="pill bad">3</span><div class="t">Sales: Days to deliver below 0</div></div><div class="iss"><span class="pill warn">2</span><div class="t">Suppliers: a newer file has 2 new columns</div></div></div>
+ </div>
+</div>
+
+<!-- 9 -->
+<h2 id="m9">9. Business rules: "when this, then that"</h2>
+<div class="note"><div><b>What you see</b>A rule is a sentence of chosen words (each a small menu), across columns and across data sources, tried on the data before it is kept. Its result is a column of its own (a filter, a grouping, a colour on any chart) and a mark. Three outcomes: <b>mark</b>, <b>set a value</b>, <b>put in a group</b>.</div>
+<div><b>Built in</b>DA6.</div>
+<div><b>Grows</b>The register's sentence machinery (<code>PORTAL.register.sentence</code>, <code>choices</code>) and the phrase reader (<code>PORTAL.phrase</code>): the same way a slide's When … then reads as a sentence, never its code. The panel's cards.</div></div>
+<div class="app" style="height:470px"><div style="padding:16px;display:grid;grid-template-columns:1.6fr 1fr;gap:16px">
+ <div class="tile"><h3>Large French orders need approval</h3>
+  <div class="sent" style="margin-top:10px"><b>When</b> <span class="w">Revenue (EUR) ▾</span> <span class="w">is over ▾</span> <span class="w v">10,000</span><br><span class="w">and ▾</span> <span class="w">Country ▾</span> <span class="w">is ▾</span> <span class="w v">France</span> <span class="w add">+ a condition</span><br><b>then</b> <span class="w">mark ▾</span> <span class="w v">Needs approval</span> <span class="w add">+ another result</span></div>
+  <div class="callout">Tried on the data: <b>1,204 rows</b> match. A column "Needs approval" will be added (Yes / No), usable as a filter and a grouping.</div>
+  <div class="sec-t" style="padding-left:0">Across data sources</div>
+  <div class="sent" style="font-size:14px;line-height:2.1"><b>When</b> <span class="w">Dealer ▾</span> <span class="w">is not in ▾</span> <span class="w v">Dealers · Name</span> <b>then</b> <span class="w">put in group ▾</span> <span class="w v">Unknown dealer</span></div>
+  <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px"><span class="btn">Cancel</span><span class="btn pri">Keep the rule</span></div></div>
+ <div class="tile"><h3>Business rules</h3><div class="iss" style="margin-top:8px"><span class="sw"></span><div class="t">Large French orders need approval<small>1,204 rows · a column "Needs approval"</small></div></div>
+  <div class="iss"><span class="sw"></span><div class="t">Returns after 30 days are late<small>88 rows · marked</small></div></div>
+  <div class="iss"><span class="sw off"></span><div class="t">Unknown dealer<small>switched off</small></div></div>
+  <div class="decide"><b>Order:</b> rules run after the steps, in the order listed; a rule never changes a figure you brought in, it adds its own column.</div></div>
+</div></div>
+
+<!-- 10 -->
+<h2 id="m10">10. A hand-kept table</h2>
+<div class="note"><div><b>What you see</b>A data source typed by hand: typed columns (text, number, date, money, from a list), the same grid in edit mode, a form to add a row, the history of changes. Your choice a: a data source is from files or hand-kept, asked once.</div>
+<div><b>Built in</b>DA7.</div>
+<div><b>Grows</b>The grid's edit mode (today's <code>gridWith</code>: keys, paste from a spreadsheet), <code>typed</code> on the record, Edit the figures' limit of 59 by 12 raised.</div></div>
+<div class="app" style="height:380px"><div class="dp wide" style="height:380px">
+ <div class="main"><div class="dhead"><h5>Dealers</h5><span class="pill kind">Data · hand-kept</span><span class="pill" style="background:var(--tint2)">Master list</span></div>
+  <div class="gridw"><table class="g"><tr><th><span class="k">#</span>Dealer ID</th><th><span class="k">T</span>Name</th><th><span class="k">≡</span>Tier (a list)</th><th><span class="k">⊞</span>Country</th><th><span class="k">▦</span>Since (a date)</th></tr>
+   <tr><td>DL-001</td><td>Kelelby Radsport</td><td>Gold</td><td>Germany</td><td>2019-03-01</td></tr><tr><td>DL-002</td><td>Vélos Ostoncu</td><td>Silver</td><td>France</td><td>2021-06-15</td></tr>
+   <tr><td>DL-003</td><td class="sel" style="box-shadow:inset 0 0 0 2px var(--acc)">Cykler Renovar|</td><td>Bronze</td><td>Denmark</td><td>2022-01-10</td></tr><tr><td class="cap">+ a row</td><td></td><td></td><td></td><td></td></tr></table><div class="gfoot">265 rows · edited by you today</div></div></div>
+ <div class="side r"><div class="side-h"><i data-i="plus"></i>Add a row</div><div class="pn"><div class="prow"><span class="l">Dealer ID</span><div class="field">DL-266</div></div><div class="prow"><span class="l">Name</span><div class="field"></div></div><div class="prow"><span class="l">Tier</span><div class="seg"><span>Gold</span><span class="on">Silver</span><span>Bronze</span></div></div><div class="prow"><span class="l">Since</span><div class="field">2026-12-20</div></div><span class="btn pri" style="align-self:flex-end">Add</span>
+  <div class="card"><div class="card-h"><i data-i="undo"></i>History<span class="v">today</span></div><div class="card-b cap">10:42 Cykler Renovar's tier Silver → Bronze<br>10:40 a row added: DL-265</div></div></div></div>
+</div></div>
+
+<!-- 11 -->
+<h2 id="m11">11. Master lists: one name for each thing</h2>
+<div class="note"><div><b>What you see</b>A data source marked as a master list (the Dealers above). "Match to a list" on a column shows each name found with the name it most likely is, and why (fixed rules: case, spaces, accents, common short forms, a near spelling); accepted, it is a step; what has no match is said.</div>
+<div><b>Built in</b>DA8.</div>
+<div><b>Grows</b>Today's "Group values" (<code>calc</code> kind <code>group</code>: <code>{of, map, rest}</code>) is what a match is kept as, so every dashboard's grouping reads the matched names with no new rule.</div></div>
+<div class="app" style="height:420px"><div class="shade" style="inset:0;padding-top:20px"><div class="win" style="width:92%">
+ <div class="win-h"><span class="k-ic"><i data-i="match"></i></span><div><h4>Match Sales · Dealer to Dealers · Name</h4><p>265 names found · 241 the same · 19 proposed · 5 with no match</p></div></div>
+ <div class="win-b"><div class="mt h"><span>In Sales</span><span></span><span>In Dealers</span><span>Why</span><span>Take it</span></div>
+  <div class="mt"><span>Kelelby Radsport GmbH</span><span>→</span><span>Kelelby Radsport</span><span class="why">the same words, a company form</span><span class="sw"></span></div>
+  <div class="mt"><span>Velos Ostoncu</span><span>→</span><span>Vélos Ostoncu</span><span class="why">the same, without accents</span><span class="sw"></span></div>
+  <div class="mt"><span>Radsport Kelelby</span><span>→</span><span>Kelelby Radsport</span><span class="why">the same words, another order</span><span class="sw"></span></div>
+  <div class="mt"><span>Cykler Renovr</span><span>→</span><span>Cykler Renovar</span><span class="why">one letter apart</span><span class="sw off"></span></div>
+  <div class="mt"><span>Showroom Wien</span><span>?</span><span class="cap">no match</span><span class="why">add it to Dealers, or leave it</span><span class="btn sm">Add</span></div></div>
+ <div class="win-f"><span class="btn">Cancel</span><span class="btn pri">Keep as a step</span></div></div></div></div>
+
+<!-- 12 -->
+<h2 id="m12">12. Things, IDs, parents and links</h2>
+<div class="note"><div><b>What you see</b>Your data sources drawn as boxes: each its ID column (the thing it is about), the columns that point at another source's ID, a parent column (Region holds Country), links proposed with how much matched. A link kept is today's Link, grown to several columns and a report. Your three foundations of 13 December, so a later capability (projects, people, sales) finds its things.</div>
+<div><b>Built in</b>DA9.</div>
+<div><b>Grows</b><code>pgLink</code> / <code>links</code> / <code>linked</code>, <code>IN.budgetMeet</code> (plan beside actual), <code>kpiHost.joinOn</code>, the register's data words (people, countries, target, budget) for meanings.</div></div>
+<div class="app"><div class="dhead"><h5>How your data sources meet</h5><span style="flex:1"></span><div class="seg"><span class="on">Links</span><span>Meanings</span><span>Metrics</span></div></div>
+ <div class="rel">
+  <svg class="lines"><path d="M250 110 C 330 110, 330 70, 410 70" stroke="var(--acc)" stroke-width="2" fill="none"/><path d="M250 150 C 330 150, 330 300, 410 300" stroke="var(--acc)" stroke-width="2" fill="none" stroke-dasharray="5 4"/><path d="M630 300 C 700 300, 700 200, 760 200" stroke="var(--acc)" stroke-width="2" fill="none"/></svg>
+  <div class="rbox" style="left:30px;top:40px"><h6><i data-i="data"></i>Sales</h6><div class="id">#Order ID</div><div>→ Dealer</div><div>→ Salesperson</div><div class="pa">↑ Region holds Country</div><div class="cap">93,781 rows</div></div>
+  <div class="rbox" style="left:410px;top:30px"><h6><i data-i="data"></i>Dealers <span class="pill" style="background:var(--tint2);font-size:11px">list</span></h6><div class="id">#Dealer ID · Name</div><div class="cap">matched 98% of Sales · Dealer</div></div>
+  <div class="rbox" style="left:410px;top:250px"><h6><i data-i="data"></i>People roster</h6><div class="id">#Person ID · Name</div><div class="pa">↑ Manager is a Person</div><div class="cap">proposed: Sales · Salesperson ↔ Name, 176 of 182</div></div>
+  <div class="rbox" style="left:760px;top:150px"><h6><i data-i="data"></i>Revenue plan 2026</h6><div>plan beside Sales · Revenue</div><div class="cap">by month and Region</div></div>
+  <div class="pop" style="left:30px;top:330px;width:340px"><b>Proposed link</b><div class="cap">Sales · Salesperson and People roster · Name: 176 of 182 names meet (97%). 6 have no match.</div><div style="display:flex;gap:8px;margin-top:8px"><span class="btn sm pri">Link them</span><span class="btn sm">Show the 6</span></div></div>
+ </div></div>
+
+<!-- 13 -->
+<h2 id="m13">13. Where this comes from</h2>
+<div class="note"><div><b>What you see</b>On any chart, a dashboard's or a slide's: the way back to its data, step by step, as a short chain; each part a link.</div>
+<div><b>Built in</b>DA9.</div>
+<div><b>Grows</b><code>PORTAL.sources.of</code> (the source a page draws on), the chart's corner (<code>PORTAL.farCorner</code>) and three dots (<code>PORTAL.chead.dots</code>), Used on.</div></div>
+<div class="app" style="height:330px"><div style="padding:16px;position:relative"><div class="chartbox" style="width:52%"><div style="font:500 16px var(--title)">Revenue by region</div><div class="cols"><i style="height:80%"></i><i style="height:62%"></i><i style="height:48%"></i><i style="height:30%"></i></div></div>
+ <div class="pop" style="left:56%;top:16px"><b>Where this comes from</b><div class="chain" style="margin-top:8px"><div><span class="k-ic" style="width:30px;height:30px"><i data-i="file"></i></span>sales-orders.xlsx · folder "Sales" · 15 Dec</div><div class="ln"></div><div><span class="k-ic" style="width:30px;height:30px"><i data-i="steps"></i></span>4 steps · 1 rule</div><div class="ln"></div><div><span class="k-ic" style="width:30px;height:30px"><i data-i="data"></i></span>Sales · 96% ready</div><div class="ln"></div><div><span class="k-ic" style="width:30px;height:30px"><i data-i="chart"></i></span>This chart: Revenue (EUR) by Region</div></div><span class="btn sm" style="margin-top:10px"><i data-i="data"></i>Open the data</span></div></div></div>
+
+<!-- 14 -->
+<h2 id="m14">14. What the app notices by itself</h2>
+<div class="note"><div><b>What you see</b>When a newer file comes (by hand, a folder or a drive), a short line of what changed since the last one; likely duplicates, outliers, a link that could be made. Fixed rules; the same file always says the same things.</div>
+<div><b>Built in</b>DA10.</div>
+<div><b>Grows</b>Needs attention's "what moved" (<code>attention()</code>), U12's notice of a newer file in a folder, the register's ideas (<code>register.suggest</code>).</div></div>
+<div class="app" style="height:260px"><div style="padding:16px"><div class="tile"><div style="display:flex;gap:10px;align-items:center"><span class="k-ic"><i data-i="spark"></i></span><h3>Since the last file · Suppliers</h3><span style="flex:1"></span><span class="btn sm">Undo the newer file</span></div>
+ <div class="iss" style="margin-top:8px"><span class="pill kind">+1,204</span><div class="t">rows new (December's deliveries)</div></div>
+ <div class="iss"><span class="pill warn">2</span><div class="t">new columns: "Carrier", "Delay reason"<small>added as groupings · your 4 steps ran again</small></div></div>
+ <div class="iss"><span class="pill warn">40</span><div class="t">"DE" in Supplier country, never seen before<small>Replace with "Germany"? · a step</small></div></div>
+ <div class="iss"><span class="pill bad">1</span><div class="t">Average days late for Kjøedal Parts is 9 times its usual<small>an outlier · Show it</small></div></div></div></div></div>
+
+<!-- 15 -->
+<h2 id="m15">15. Your data sources: the same list, the way into each</h2>
+<div class="note"><div><b>What you see</b>Today's window, as it is, each source's line gaining its health and <b>Open the data</b>; its Upload, Folder, Drive act at once (observation 395, when built). No second list anywhere.</div>
+<div><b>Built in</b>DA3 (Open the data), DA5 (health).</div>
+<div><b>Grows</b><code>srcOpen</code>, <code>PORTAL.sources.line</code>; Column kinds and Link stay (they open the data page on that column and on Links).</div></div>
+<div class="app" style="height:330px"><div class="shade" style="inset:0;padding-top:16px"><div class="win">
+ <div class="win-h"><span class="k-ic"><i data-i="db"></i></span><div><h4>Your data sources</h4><p>Every source of figures this browser holds: what it holds, what draws on it, and what can be done with it.</p></div></div>
+ <div class="win-b"><div class="tile" style="display:flex;gap:14px"><span class="k-ic"><i data-i="file"></i></span><div style="flex:1"><div style="display:flex;gap:8px;align-items:center"><b>Sales</b><span class="pill ok"><i class="d"></i>96% ready</span><span class="pill kind">4 steps · 5 checks · 1 rule</span></div>
+  <div class="cap">sales-orders.xlsx · 93,781 rows · 7 figures · 16 groupings · by month · brought in 15 Dec 2026</div><div class="cap">Used on <a style="color:var(--acc-ink)">Sales</a>, <a style="color:var(--acc-ink)">How to</a></div>
+  <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><span class="btn sm pri"><i data-i="data"></i>Open the data</span><span class="btn sm"><i data-i="up"></i>Upload</span><span class="btn sm"><i data-i="fold"></i>Folder</span><span class="btn sm"><i data-i="cloud"></i>Drive</span><span class="btn sm"><i data-i="kinds"></i>Column kinds</span><span class="btn sm"><i data-i="link"></i>Link with another file</span><span class="btn sm bad"><i data-i="bin"></i>Remove</span></div></div></div></div></div></div></div>
+
+<!-- 16 -->
+<h2 id="m16">16. Admin Control: a third column, Data, only where it belongs</h2>
+<div class="note"><div><b>What you see</b>Your answer: a third column, <b>Data</b>; <b>not every capability belongs to data</b>, so a row that does not belong shows a dash there (the table's state <code>none</code>), never a switch. The data capabilities stand in their own group; where they do not belong on slides or dashboards, a dash.</div>
+<div><b>Built in</b>DA0 decides the shape (the third surface in <code>PORTAL.core</code>: <code>SURFACES</code>, <code>surface()</code>, the company's <code>admin</code> switches, the store's cleaner, all three changed together); each step adds its rows.</div>
+<div><b>Grows</b><code>templates/core.js</code>, <code>register.json</code>'s <code>core</code>, <code>shell/admin.js</code>, <code>tools/check-core.mjs</code>, <code>functions/api/store.js</code>, <code>engine/company.py</code>.</div></div>
+<div class="app" style="height:640px"><div class="shade" style="inset:0;padding-top:16px"><div class="win" style="width:80%">
+ <div class="win-h"><div><h4>Admin Control</h4><p>Choose where each capability can be used. Each one works the same way everywhere and sits in the same place.</p></div></div>
+ <div class="win-b"><div style="display:flex;gap:10px;margin-bottom:10px"><div class="field" style="width:280px">Find a capability</div><div class="seg"><span class="on">All</span><span>Not on all</span><span>New</span></div></div>
+  <table class="adm"><tr><th>Capability</th><th>Dashboard</th><th>Slides</th><th class="data">Data</th></tr>
+   <tr class="g"><td colspan="4">Add to the page (the bottom rail)</td></tr>
+   <tr><td>Text<small>Headings, paragraphs and lists</small></td><td><span class="sw"></span></td><td><span class="sw"></span></td><td class="data dash">—</td></tr>
+   <tr><td>Chart<small>Any chart from your data, the big figure first</small></td><td><span class="sw"></span></td><td><span class="sw"></span></td><td class="data"><span class="sw"></span><small>Make a chart from a column</small></td></tr>
+   <tr class="g"><td colspan="4">Bring data in</td></tr>
+   <tr><td>Upload a file</td><td><span class="sw"></span></td><td><span class="sw"></span></td><td class="data"><span class="sw"></span></td></tr>
+   <tr><td>Connect a folder</td><td><span class="sw"></span></td><td><span class="sw"></span></td><td class="data"><span class="sw"></span></td></tr>
+   <tr class="g"><td colspan="4">Work on data <span class="new-b" style="position:static">New</span></td></tr>
+   <tr><td>Profile<small>Each column's facts</small></td><td><span class="sw"></span><small>About this data</small></td><td class="dash">—</td><td class="data"><span class="sw"></span></td></tr>
+   <tr><td>Steps<small>Clean and shape, replayed on a newer file</small></td><td class="dash">—</td><td class="dash">—</td><td class="data"><span class="sw"></span></td></tr>
+   <tr><td>Checks<small>Marks on charts where data is short</small></td><td><span class="sw"></span><small>the mark</small></td><td><span class="sw off"></span><small>the mark</small></td><td class="data"><span class="sw"></span></td></tr>
+   <tr><td>Business rules</td><td class="dash">—</td><td class="dash">—</td><td class="data"><span class="later">Later · DA6</span></td></tr>
+   <tr><td>Master lists</td><td class="dash">—</td><td class="dash">—</td><td class="data"><span class="later">Later · DA8</span></td></tr>
+   <tr><td>Where this comes from</td><td><span class="sw"></span></td><td><span class="sw"></span></td><td class="data"><span class="later">Later · DA9</span></td></tr>
+  </table></div></div></div></div>
+<div class="decide"><b>To confirm when DA0 starts:</b> which of today's rows have a Data switch (proposed: Chart, Upload a file, Connect a folder, Connect a drive, Collect; every other row a dash), and whether "Checks" shows its mark on slides by default (proposed: on dashboards on, on slides off, as a chart's head starts).</div>
+
+<!-- 17 -->
+<h2 id="m17">17. On a phone</h2>
+<div class="note"><div><b>What you see</b>The data page in one column: the head, the issues, the rows as cards (observation 370's one row as a card), Steps and a column's card as sheets from below with a back key; the tab bar gains Data.</div>
+<div><b>Built in</b>DA3 to DA5, each for the phone in its own step.</div>
+<div><b>Grows</b><code>PORTAL.phoneSheet</code>, the phone's tab bar (<code>shell/bar.js</code>), observation 370's row card.</div></div>
+<div class="phones">
+ <div class="phone"><div class="ph-bar"><span class="ib"><i data-i="back"></i></span><b style="font:500 18px var(--title)">Sales</b><span style="flex:1"></span><span class="pill ok">96%</span><span class="ib"><i data-i="steps"></i></span></div>
+  <div style="padding:10px 14px"><div class="field"><i data-i="find"></i>Find in 93,781 rows</div><div class="iss" style="margin-top:8px"><span class="pill bad">3</span><div class="t">Days to deliver below 0<small>Show them</small></div></div></div>
+  <div class="rcard"><b>SO-100005</b> <span class="pill bad">1 issue</span><div class="kv" style="margin-top:6px"><span>Order date</span><span>Jan 25</span><span>Country</span><span class="cap">empty</span><span>Dealer</span><span>Cykler Renovar</span><span>Revenue (EUR)</span><span>5,240</span><span>Days to deliver</span><span style="color:var(--bad)">−2</span></div></div>
+  <div class="rcard"><b>SO-100006</b><div class="kv" style="margin-top:6px"><span>Order date</span><span>Feb 25</span><span>Country</span><span>Spain</span><span>Revenue (EUR)</span><span>390</span></div></div>
+  <div class="ph-tabs"><span><i data-i="home"></i>Home</span><span><i data-i="dash"></i>Dashboards</span><span><i data-i="slides"></i>Slides</span><span class="on"><i data-i="data"></i>Data</span><span><i data-i="set"></i>Settings</span></div></div>
+ <div class="phone"><div class="ph-bar"><span class="ib"><i data-i="back"></i></span><b style="font:500 18px var(--title)">Sales</b></div><div style="padding:14px;color:var(--tx2)">…</div>
+  <div class="sheet" style="height:520px"><div class="grab"></div><div style="display:flex;align-items:center;gap:8px"><span class="ib"><i data-i="back"></i></span><b style="font:500 17px var(--title)">Steps</b></div>
+   <div style="margin-top:10px"><div class="sec-t">Read by the app</div><div class="step ro"><span class="n">a</span>Title row left out</div><div class="step ro"><span class="n">b</span>2 total rows left out</div><div class="sec-t">Yours</div><div class="step"><span class="n">1</span>Trim spaces · Dealer</div><div class="step on"><span class="n">2</span>Replace values · Country</div><div class="step"><span class="n">3</span>Group values · Dealer tier</div><div class="step"><span class="n">4</span>A formula · Margin %</div><span class="btn pri" style="margin-top:10px;width:100%;justify-content:center"><i data-i="plus"></i>Add a step</span></div></div></div>
+</div>
+<p class="lead" style="margin-top:40px">Drawn 20 December 2026 for the data build (steps DA0 to DA10). Every colour, corner, height and font is the house theme's, read from the app;
+switch light and dark at the top. A step's own detail is in <code>docs/briefs/DA.md</code>.</p>
+</div>
+<script>
+var I={back:["M15 18l-6-6 6-6"],fwd:["M9 18l6-6-6-6"],full:["M4 9V4h5","M20 9V4h-5","M4 15v5h5","M20 15v5h-5"],moon:["M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"],set:["M4 6h10","M18 6h2","M4 18h4","M12 18h8","M14 4v4","M8 16v4"],find:["M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14z","M20 20l-4-4"],pen:["M4 20h4L19 9l-4-4L4 16z"],present:["M3 5h18v11H3z","M12 16v4","M8 20h8"],down:["M12 4v12","M7 11l5 5 5-5","M5 20h14"],up:["M12 16V5","M7 10l5-5 5 5","M5 19h14"],list:["M8 6h12","M8 12h12","M8 18h12","M4 6h.01","M4 12h.01","M4 18h.01"],dash:["M4 4h7v7H4z","M13 4h7v4h-7z","M13 10h7v10h-7z","M4 13h7v7H4z"],slides:["M3 4h18v12H3z","M8 20h8","M12 16v4"],data:["M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3z","M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6","M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"],db:["M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3z","M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6"],plus:["M12 5v14","M5 12h14"],spark:["M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"],arrow:["M5 12h14","M13 6l6 6-6 6"],fold:["M4 7h6l2 2h8v10H4z"],cloud:["M4 15h16l-2-9H6z","M4 15v3h16v-3"],paste:["M9 4h6v3H9z","M7 5H5v15h14V5h-2"],grid:["M4 4h16v16H4z","M4 10h16","M4 15h16","M10 4v16"],eye:["M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z","M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"],undo:["M9 14L4 9l5-5","M4 9h11a5 5 0 0 1 0 10h-3"],redo:["M15 14l5-5-5-5","M20 9H9a5 5 0 0 0 0 10h3"],attn:["M12 3l10 18H2z","M12 10v4","M12 17h.01"],steps:["M4 6h16","M4 12h10","M4 18h6"],chart:["M4 20V10","M10 20V4","M16 20v-8","M2 20h20"],filter:["M3 5h18l-7 8v6l-4-2v-4z"],heart:["M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"],check:["M5 12l5 5L20 7"],rule:["M4 6h10","M4 12h16","M4 18h7","M18 4l2 2-2 2"],link:["M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1","M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"],x:["M6 6l12 12","M18 6L6 18"],send:["M4 12l16-8-6 16-2-7z"],match:["M4 7h10","M4 17h10","M17 4l3 3-3 3","M17 14l3 3-3 3"],file:["M6 3h8l4 4v14H6z","M14 3v4h4"],kinds:["M4 6h4","M12 6h8","M4 12h8","M16 12h4","M4 18h2","M10 18h10"],bin:["M4 7h16","M9 7V4h6v3","M6 7l1 13h10l1-13"],home:["M3 11l9-7 9 7v9H3z"]};
+document.querySelectorAll("i[data-i]").forEach(function(e){var p=I[e.dataset.i]||[];e.outerHTML='<svg class="i" viewBox="0 0 24 24">'+p.map(function(d){return '<path d="'+d+'"/>'}).join("")+"</svg>";});
+</script>
+</body>
+</html>

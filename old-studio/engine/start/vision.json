@@ -1,0 +1,26 @@
+{
+ "source": {
+  "kind": "start",
+  "name": "",
+  "note": "An empty form: every text is a placeholder to fill in with the pencil, or in this file."
+ },
+ "start": true,
+ "title": "Vision and values",
+ "visionLabel": "",
+ "vision": "",
+ "valuesLabel": "",
+ "values": [
+  {
+   "icon": "spark",
+   "text": ""
+  },
+  {
+   "icon": "loop",
+   "text": ""
+  },
+  {
+   "icon": "grow",
+   "text": ""
+  }
+ ]
+}

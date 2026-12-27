@@ -1,0 +1,18 @@
+# Text files use LF on every system, so a build on Windows produces the same bytes as on macOS or Linux
+# and the tests that compare built files stay green after a clone.
+* text=auto eol=lf
+
+# Binary files: never touch line endings, never diff.
+*.jpg  binary
+*.jpeg binary
+*.png  binary
+*.gif  binary
+*.pptx binary
+*.xlsx binary
+*.pdf  binary
+*.gz   binary
+
+# Generated or very large files: no line-by-line diffs in pull requests.
+site/*.html          linguist-generated -diff
+data/chargeback.json linguist-generated -diff
+package-lock.json    linguist-generated

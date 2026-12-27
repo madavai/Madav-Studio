@@ -1,0 +1,17 @@
+{
+ "about": "Points that are no points: one right and one wrong look on every page a point may belong to, so that tests/test_points.py proves the pressing itself can fail (step DN1). right: whether the press must pass; because: what a wrong one says.",
+ "files": { "shops.csv": ["Shop,Units,Worth", "North,10,1.5", "South,20,2.5", "East,30,3.5", "North,40,4.5"] },
+ "points": [
+  { "id": "source", "state": "done", "right": true, "press": ["file shops.csv", "see a {\"cells\": {\"A2\": \"North\", \"B5\": \"40\"}}", "edit", "click B2", "type 15", "key Enter", "see a {\"cells\": {\"B2\": \"15\"}}", "key Control+z", "see e {\"cells\": {\"B2\": \"10\"}}", "click B2", "type 25", "key Enter", "save", "reload", "see b {\"cells\": {\"B2\": \"25\"}}", "dashboard", "see c {\"text\": {\"tile Units by shop\": \"North.*65.*East.*30.*South.*20\"}}"] },
+  { "id": "sheet-wrong", "state": "done", "right": false, "because": "(b) cells", "press": ["file shops.csv", "edit", "click B2", "type 25", "key Enter", "reload", "see b {\"cells\": {\"B2\": \"25\"}}"] },
+  { "id": "download", "state": "done", "right": true, "press": ["file shops.csv", "download With its values", "file the download", "see d {\"cells\": {\"A5\": \"North\", \"B5\": \"40\", \"C3\": \"2.5\"}}"] },
+  { "id": "download-wrong", "state": "done", "right": false, "because": "(d) cells", "press": ["file shops.csv", "download With its values", "file the download", "see d {\"cells\": {\"B5\": \"41\"}}"] },
+  { "id": "dash", "state": "done", "right": true, "press": ["go walk", "see a {\"text\": {\"tile Units\": \"3,952\"}, \"none\": {\"page\": \"NaN\"}}", "download HTML", "open the download", "see d {\"text\": {\"tile Units\": \"3,952\"}}"] },
+  { "id": "dash-wrong", "state": "done", "right": false, "because": "(c) tile Units", "press": ["go walk", "see c {\"text\": {\"tile Units\": \"3,953\"}}"] },
+  { "id": "file-wrong", "state": "done", "right": false, "because": "(d) tile Units", "press": ["go walk", "download HTML", "open the download", "see d {\"text\": {\"tile Units\": \"3,953\"}}"] },
+  { "id": "slide", "state": "done", "right": true, "press": ["go slide", "see a {\"text\": {\"page\": \"Words on a slide\"}}"] },
+  { "id": "slide-wrong", "state": "done", "right": false, "because": "(a) page", "press": ["go slide", "see a {\"none\": {\"page\": \"Words on a slide\"}}"] },
+  { "id": "home-wrong", "state": "done", "right": false, "because": "button Nothing of this name", "press": ["go home", "click button Nothing of this name"] },
+  { "id": "nothing-asked", "state": "done", "right": false, "because": "asks nothing", "press": ["go home", "see a {}"] }
+ ]
+}

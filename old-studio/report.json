@@ -1,0 +1,8 @@
+{
+ "enabled": false,
+ "to": [],
+ "from": "",
+ "subject": "",
+ "link": "https://dtckit.pages.dev",
+ "smtp": { "host": "", "port": 587, "user": "MAIL_USER", "password": "MAIL_PASSWORD" }
+}

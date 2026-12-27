@@ -1,0 +1,1066 @@
+{
+  "about": "The ceilings on counts of tools/perf/budget.js (plan step PF1; the deep review's D7). A count over its ceiling fails tests/test_budgets.py. Lower a ceiling as a step makes the work smaller; raise one only with the step that needs it, said in its build document. `made`: answers the engines' ledgers worked out; `asked`: questions put to them; `cube`, `figs0`, `drawPart`, `drawStage`, `redrawOne`: calls of the page's functions of that name; `called`: every call of the page. Since plan step PF2: `strKB`: the text made (JSON.stringify), `readKB`: what was read back from the browser's storage, both in KB rounded up; `drawOver`: the layer over the slide laid whole; `paneFrame`: a pane built from nothing; `slide.pickBack`: a thing chosen again after another. Since plan step PF2b: `slide.pickFirst` (a thing chosen for the first time: its open cards alone built), `slide.addTable` and `slide.remove` (the keyed stage: `drawStage` 0); the ceilings of PF2's steps lowered to what PF2b's work leaves. Since plan step PF4: the steps `dash.*` (Chargeback opened after the slides' steps, a mark clicked and again, a living block added on its editing screen and taken back); `cube0`: the passes over the lines, `sums`: the sums its book worked out (before PF4 a block added there ran `cube` 5,525 times). Since plan steps PF7 and PF8 (tools/perf/still.js): `frames` and `timers` asked and fired at rest; `redrawn` (1: the home drawn again on its return) and `parsedKB` (data read back from JSON); `nodes`, `listeners` (left a round by a gesture opened and shut) and `timers` (left alive); `styleKB` (stylesheet text copied into roots) and `sheets` (sheets parsed for them). Since plan step PF9 (exact decimals): `plain`, the additions `PORTAL.exact` could not make exactly (a figure that is no decimal of at most four places): 0 wherever a page's or a block's figures are worked out. Since plan step PF5: `dash.editForm`, `dash.editWidth`, `dash.editUndo` (a chart's form and width changed on Chargeback's editing screen and taken back): `tileDraw` 1 (the tiles the engines say they drew, `LIVE.eng[k].drawn()`), the tile changed drawn alone (9 before, counted then as calls of `kpi0`); `dash.open` raised to cube0 and sums 35, called 4,500,000: the slides' steps before it draw Chargeback out of sight for their small copies, and its tiles below the fold now wait for it to show, so their drawing moved into the opening (976,866 calls and no pass over the lines before, 3,695,357 and 30 now; the work is not more); `dash.unfilter` called 60,000: the second click now draws the page again from kept sums (47,825 calls, cube0 still 0; 211 before, when it drew nothing: why the same click differs is not found, said in docs/briefs/PF5-build.md). Since plan step PF11: every count by a function's name (`drawPart`, `redrawOne`, `drawStage`, `drawOver`, `paneFrame`, `cube`, `cube0`, `figs0`) is counted by the engine itself (`PORTAL.ledger.did`, read as `PORTAL.ledger.done`), never by the name the built page gives the function: PF10's shrinker shortens inner names, so from PF10 to PF11 each read 0 and passed without measuring. `works`: the counts each step is known to do (a reading of 0 there fails: the budget measures nothing). budget.js refuses a ceiling on a count it does not know. Fresh measurements (19 December 2026, twice, the same): slide.nudge and slide.undo drawPart 1, redrawOne 1; slide.pickFirst paneFrame 1; slide.addTable and slide.remove drawPart 1, drawStage 0; slide.addBlock cube 34 (ceiling lowered from 120 to 45), figs0 6 (40 to 10), made 18 (120 to 25), drawOver 5 (8 to 6), paneFrame 1; slide.blockNudge and slide.blockUndo drawPart 1, drawStage 1, drawOver 1, figs0 0, made 0; slide.pickBack drawOver 1, paneFrame 0; dash.open cube0 30; dash.filter cube0 36; dash.unfilter 0; dash.addBlock cube0 and sums 12 (24 to 16); dash.blockUndo cube0 and sums 0 (5 to 2). The other ceilings stand. Since plan step PF3b (tools/perf/save.js): `save.one`, one text changed on a slide of a presentation of forty slides with a picture of 30 KB each, kept through the shell's keep: `writeKB` what is handed to the browser's small store and to its database, two bytes a character (2,416 before PF3b, the whole presentation; 1 after, the slide alone). Since plan step PF12: `tileNow` (the tiles the engines drew in a click's own task, read in the task right after it); `dash.filterTop` and `dash.unfilterTop` (a month's column at the top of Chargeback clicked, the reader at the top, and the column lit clicked again): the tiles that stood below the fold wait at their height, so the click's task draws the 4 tiles in view of 8; `dash.open` strKB 1600 (the lines that stand twice found by the ledger's number, About this data's count: in calls.js the opening's text made fell from 5,831 to 3,002 KB, 56,060 to 16,227 texts); `file.filter`, `file.unfilter`, `file.refilter` (a dashboard made from the sample's largest file, a month's column clicked, again, and once more): its measures read its own lines, so a filter taken off and put back again finds its sums in the book (cube0 and sums 0; before, 35 passes each, 4.17 million calls for the filter taken off). Step NV1 (20 December 2026): the dashboards are measured on the made-up test company's figures (data/, tools/make-sample.py) since the first company's real data left; a living block added to its Chargeback passes over more lines (3,166,284 calls, the ceiling 2,600,000 -> 3,300,000; its Undo 1,202,470, 1,000,000 -> 1,250,000), the same code on other figures. Since plan step DA3p1 of the data build (the owner, 20 December 2026: 250,000 rows the guarded speed, never a ceiling): the steps `data.*`, on the own page of a data source of 250,000 rows and 12 columns made by tools/perf/volume-files.js and brought in as a person does. `gridCol`: a pass over every row for one column's values (PORTAL.grid `column`); `gridOrder`: the rows that show, worked out once (`order`); `profile`: the table's profile worked out; `checkCol` (step DA5a): a pass over every row for one column's checks (PORTAL.datarules `check`: `data.checks`, a column's card opened, since step CC1, when the card of every column's checks left: that column read once however many checks ask of it, 12 before, and the whole profile asked once). They hold that nothing passes over every row where it need not: a scroll asks no column, no order and under 60,000 calls (19,711 measured; a pass over the rows is 250,000 and more); a sort is one order and asks no column a second time; a column's filter asks the profile once, and opened again nothing (555 calls); a second key of the search asks no column again; a tile of the list Data sources reads no row (5,023 calls). `data.open`'s `gridCol` 5 is the total's line asking each of the file's five summed figures once as the page opens, and `data.search`'s 7 the other seven columns asked by the first key: step DA3p2 lowers them when the total's line waits for the rows to show. The times themselves are measured by tools/perf/volume.js, never held here. Since plan step DA3p2a of the data build (a data source kept in parts): `data.keep`, the source of 250,000 rows kept again as every save on its page keeps it. `partPut`: a part written to the browser's store, `partGet`: a part read from it (the store's own counts, templates/ingest.js). A save writes each part once (6: three of the rows, three of the grouping that has a value a row, the file's ID) and reads none back; it asks no column, no order and no profile. Since plan step DA3p2b of the data build (a source's rows read only when it is opened): `headGet`, a record's head read from the browser's store alone (`PORTAL.ingest.head`); `data.start`, the app opened afresh with ten sources of 250,000 rows kept and listed alone (the source and nine copies of its record; the small sources the run made before, read whole as the app opens, are taken off the list for this step), counted over the whole opening: each head read once and no part (`partGet` 0); `data.page`, the source's page opened then: its six parts read once; `data.pageAgain`, opened again after the home: no part read. Since plan step DA4i of the data build (Copy a data source): `data.copy`, the source of 250,000 rows copied as Another file source and its page opened: the copy kept in parts, each written once (6) and none read back, no head read (the app is not opened again), no profile; the copy's grid drawn twice (gridOrder 2, gridCol 10: its total's line asks the five summed figures each time, as `data.open`), because a data source's page opened from another one is drawn by the view's own hashchange and again by the router's show, as before this step (found, left). Since plan step DA4a2 of the data build (a handmade sheet on screen): the steps `sheet.*`, on a typed source's sheet filled by one paste to 4,990 rows by 199 columns (one line short of the sheet engine's limit of 5,000 by 200, so a row can be put in): the paste itself, the fill handle drawn over ten rows, a row put in by the menu. `sheetAct`: an act of PORTAL.cells taken by the grid (templates/grid.js `sheetEdit`): one a gesture, never a second pass; `sheetRows`: a row made an element: only the rows in view and a few around them (measured: see docs/reference/data-page.md), never the sheet's 4,990. Since step DA4b2 of the data build (a column with no width of its own as wide as its heading and its cells): `sheetFit`, a column measured for its width (every row of it read once): worked out once as the sheet is shown and then only for the columns an act changed and those holding a formula, never at a paint or a key; the paste of 4,990 rows by 199 columns measures each of its columns once (199), the fill handle its one column, a row put in none. Since plan step DA3p2d of the data build (the small mends of volume): `headPut`, a record's head written to the browser's store alone because the rows handed in are the very ones it holds (templates/ingest.js `putParted`); `data.save` (a column renamed) lowered from `partPut` 6 to 0 with `headPut` 1; `data.keep` now keeps the source with a new list of its rows, so it still writes each part once (6). Since plan step DA4a3 of the data build (the owner, 22 December 2026: \"No ceiling, 250,000 fast\"; the sheet's limit of 5,000 by 200 is gone): the steps `sheet.vol*`, on a typed source's sheet grown to 250,000 rows by 50 columns by five pastes of 50,000 rows: a key in a cell in its middle (`sheet.volKey`: one act, no row made an element, no column measured), a row put in and a column put in by the menu and Undo (`sheet.volInsert`, `sheet.volColumn`, `sheet.volUndo`: one act each, none for Undo; only the rows in view made again, never the 250,000; `sheetFit` 1 at most: the column typed in just before, measured as the next act lays the sheet out, and the one new column; each over a sheet's first 1,000 rows). Measured: sheetRows 42 for each of the three. The counts of the sheet's own rules at that size (a cell typed visits 1,284 values) are held by tools/check-cells.mjs part 13; the times by tools/perf/sheet.js. Second part of step DA3p2d: `gridFoot`, a total's line added up by the grid (templates/grid.js `work`): once as a page opens (`data.open` 1, after its first rows show) and never at a sort (`data.sort` and `data.sortAgain` 0: the rows that show are the same ones); `profileCol`, the facts of one column worked out alone (PORTAL.profile.one): a column's filter opened for the first time asks that (`data.filterOpen`: `profileCol` 1, `profile` lowered from 1 to 0). Since step SP5 (observation 476, cause 8: \"How to is a measured case\"): the steps `big.*`, counted by `node tools/perf/large.js hold` on the app as people open it (site/) with the example's largest dashboard, How to (twelve tabs, 168 tiles since step CL7 took four text tiles of what left the code out of the example, 172 before; 93,781 rows), at 1600 by 900: the app's start in a new browser (`big.start`), How to's first opening (`big.first`), a tab not seen and one seen before (`big.tabNew`, `big.tabSeen`), opened again from the home (`big.again`), at rest five seconds after what plays once began (`big.still`), and after a fresh load and in the browser opened again the opening and a tab (`big.freshStart`, `big.fresh`, `big.freshTab`, `big.reopened`, `big.reopenedTab`). `byLines`: the passes that did not run down the columns; `boards`: the boards drawn (1 an opening), `unseen`: those of dashboards that do not show; `figs0`: the story's tiles read from their figures (`alertRead`, the alerts read from figures, left the code with step CL7, observation 477); `layouts` and `styles`: the browser's own count at rest. Measured (23 December 2026, after step CL7): cube0 1, 383, 48, 2, 2, then 0, 4, 48, 4, 48; byLines 0, 78, 9, 0, 0, then 0, 0, 9, 0, 9 (before that step, with the alerts' readings: cube0 14, 394, 43, 2, 2, then 1, 4, 43, 4, 43; the readings of the dashboards that were not open were 13 of the start's 14 passes, and they had worked out a tab's sums before its first click, which makes 48 passes now where it made 43; the ceilings of `big.start` and `big.first` went down with them, none went up). A change of the example's How to moves them. `dash.addBlock` holds `tileDraw` 2, the block's own tile drawn as it comes and as it is changed: a window open over the page (`pop-still` on the page's root, observation 455) made every tile of the board be drawn again, twice, and its sums 18 over the ceiling of 16; 12 since. Since plan step TE2d of the data build (a data source's page is the one sheet, read and typed in alike): `sheetRows` holds that only the rows in view are elements as the page opens, is scrolled and is sorted; at rest nothing is put in order (`data.open` and `data.copy` gridOrder 1 and 2 -> 0; `data.copy` gridCol 10 -> 5, its page drawn once); `data.scroll`'s `called` 60,000 -> 95,000: each cell in view is now a field that is chosen, added up and copied, with its number, its look and its place, 30 calls or so each (it was a cell of words alone), over five screens of rows; what a column answers is asked once a column (its kind, the currency signs, a band's words down the record's list: 159,791 before that), still far under one pass over the 250,000 rows; `data.edit` and `data.editOut`, Edit pressed on a draft of 250,000 rows and left by Cancel: the very sheet that stood, so no column, no order, no total and no part is read again. Since step FX14 (observation 476, measured at the end: the first return from How to to the home stopped the page 0.16 to 0.23 s): `big.home`, that return; `brief`: a source's summary worked out from its rows for the home's tile, 0, since the one kept with those very rows is shown (1 before, a pass over 93,781 rows, 138 of the 182 ms). Step CL8 (23 December 2026: the built-in pages left the code, so no tool opens one): the slides' and the dashboards' steps are measured with the walk's own small dashboard, \"Walk sales\" (tools/walkdash.js, given to the browser before its page opens: a dashboard made from a file, ten tiles, three measures, five groupings, ten months, 360 rows; a presentation of three slides beside it), where Chargeback was measured: a living block added to a slide reads the walk's data source (the first page the app offers), and the steps `dash.*` open the walk's dashboard. `dash.filter` clicks a member's bar and `dash.unfilter` the bar lit, where it now stands (the click repeated at the same place missed it on Chargeback: 132 calls; a filter taken off now draws the page again from kept sums, 42,724 calls, no pass over the lines); `dash.filterTop` clicks a month's column where it is in view (the walk's chart by month stands across the fold at 900 pixels). The counts differ because the dashboard is another one, not the code: the same tool run on the app as it stood before the step (main at e3860f1, the walk's dashboard given to it) reads the same counts (dash.open cube0 44 and strKB 3,426; dash.filter 39; dash.addBlock cube0 19, made 11; slide.addBlock readKB 71, the walk's documents read back with the rest). A ceiling the new count does not fit under, and one the new count fell away from by more than a tenth, is set from the new count by the margin the old ceiling had over the count measured that day on Chargeback (old count -> new count, old ceiling -> new ceiling): slide.addBlock cube 34 -> 25, 45 -> 34; made 18 -> 10, 25 -> 14; called 1,967,578 -> 1,265,234, 16,000,000 -> 10,300,000; strKB 3,273 -> 1,968, 7,000 -> 4,300; readKB 36 -> 67, 60 -> 112; drawOver 5 -> 4, 6 -> 5. dash.open cube0 and sums 30 -> 44, 35 -> 52 (a first opening whole, ten tiles and their ideas: the slides' steps no longer draw the dashboard beforehand, since the block reads the data source); strKB 1,458 -> 3,408, 1,600 -> 3,800 (the text of each tile's list of ideas, about 340 KB a tile: Chargeback opened from the home in a new browser made 2,945 KB for eight tiles, the walk's 3,407 KB for ten); called 853,626 -> 554,130, 4,500,000 -> 3,000,000. dash.filter called 183,054 -> 53,324, 750,000 -> 220,000. dash.filterTop tileDraw 8 -> 10 (the dashboard's ten tiles), 8 -> 10; called 157,399 -> 49,449, 560,000 -> 180,000. dash.unfilterTop tileDraw 8 -> 10; cube0 and sums 7 -> 0, 10 -> 0 (the column lit clicked again shows the page as it stood: every sum from the book); called 51,763 -> 42,685, 100,000 -> 83,000. dash.addBlock cube0 and sums 12 -> 19, 16 -> 26; made 3 -> 11, 6 -> 22; called 3,117,064 -> 3,437,813, 3,300,000 -> 3,650,000 (the Blocks window draws its kinds from three measures and five groupings). dash.blockUndo called 1,190,069 -> 1,342,010, 1,250,000 -> 1,410,000. data.list readKB 79 -> 109, 100 -> 138 (the walk's dashboard and presentation are kept in the browser and read back with the rest as the home shows). The ceilings the new count still fits under stand, also where the count rose (slide.nudge readKB 1 -> 2 in two runs of three, the list of pages read back being longer; slide.blockNudge and slide.blockUndo called 254,020 -> 319,919 and 249,989 -> 315,450; slide.pickBack 221,345 -> 285,558; dash.filter and dash.filterTop cube0 36 -> 39; dash.unfilter called 132 -> 42,724 under 60,000), and so do those of the steps that read no dashboard and of `file.*`, the same file as before. tools/perf/still.js reads the same on the walk's two dashboards as on Chargeback and People (styleKB 0, sheets 3, parsedKB 1; nothing left behind): its ceilings stand. `tileNow` of dash.filterTop and dash.unfilterTop: plan step PF12's wait after a click at the top held on Chargeback, a built-in page (4 of its 8 tiles drawn in the click's task, the ceiling 5). A dashboard made from a file now waits the same way (its holder says where its tiles stand before it takes the page shown away, templates/views/lib/kpihost.js `drawNow`; the engine's `lateStood`): on the walk's dashboard 6 of its 10 tiles stand within the fold when the month's column is clicked (two of them begin 100 pixels under the window, inside the 200 the engine draws ahead) and 8 when the column lit is clicked again (filtered, the tiles are shorter), where the same dashboard on main draws all 10 both times. The ceilings are 6 and 8: what is measured on another dashboard, lower than main's on the same one; `tileNow` is held under `tileDraw` again (tests/test_budgets.py). Since step TE4a (with TE3b and PV1): `slide.addTable` `called` 165,000, where it was 140,000: a table added on a slide shows the one set of cards of every table, its Look and Number open, built and painted with it: about a hundred tiles and the chosen figure written in twelve forms, each the act itself on one cell (155,910 measured; 116,416 with the editing screen's own cards before; 164,525 until a sample of a row that does not show was no longer asked).",
+  "steps": {
+    "slide.nudge": {
+      "drawPart": 1,
+      "redrawOne": 1,
+      "drawStage": 0,
+      "cube": 0,
+      "made": 0,
+      "called": 30000,
+      "strKB": 34,
+      "readKB": 2,
+      "drawOver": 0,
+      "paneFrame": 0
+    },
+    "slide.undo": {
+      "drawPart": 1,
+      "redrawOne": 1,
+      "drawStage": 0,
+      "cube": 0,
+      "made": 0,
+      "called": 29000,
+      "strKB": 34,
+      "readKB": 2,
+      "drawOver": 0,
+      "paneFrame": 0
+    },
+    "slide.addBlock": {
+      "cube": 34,
+      "figs0": 10,
+      "made": 14,
+      "called": 10300000,
+      "strKB": 4300,
+      "readKB": 112,
+      "drawOver": 5,
+      "paneFrame": 2,
+      "plain": 0
+    },
+    "slide.blockNudge": {
+      "drawPart": 1,
+      "drawStage": 1,
+      "cube": 0,
+      "figs0": 1,
+      "made": 1,
+      "called": 360000,
+      "strKB": 300,
+      "readKB": 2,
+      "drawOver": 1,
+      "paneFrame": 0,
+      "plain": 0
+    },
+    "slide.blockUndo": {
+      "drawPart": 1,
+      "drawStage": 1,
+      "cube": 0,
+      "figs0": 1,
+      "made": 1,
+      "called": 360000,
+      "strKB": 300,
+      "readKB": 2,
+      "drawOver": 1,
+      "paneFrame": 0,
+      "plain": 0
+    },
+    "slide.pickBack": {
+      "paneFrame": 0,
+      "readKB": 1,
+      "strKB": 230,
+      "drawOver": 1,
+      "called": 340000
+    },
+    "slide.pickFirst": {
+      "called": 80000,
+      "strKB": 45,
+      "readKB": 1,
+      "paneFrame": 1,
+      "drawStage": 0
+    },
+    "slide.addTable": {
+      "drawStage": 0,
+      "drawPart": 1,
+      "called": 134000,
+      "readKB": 2
+    },
+    "slide.remove": {
+      "drawStage": 0,
+      "drawPart": 1,
+      "called": 65000,
+      "readKB": 2
+    },
+    "dash.open": {
+      "cube0": 52,
+      "sums": 52,
+      "called": 3000000,
+      "plain": 0,
+      "strKB": 3800
+    },
+    "dash.filter": {
+      "cube0": 40,
+      "sums": 40,
+      "called": 220000,
+      "plain": 0
+    },
+    "dash.unfilter": {
+      "cube0": 0,
+      "sums": 0,
+      "called": 60000,
+      "plain": 0
+    },
+    "dash.addBlock": {
+      "cube0": 26,
+      "sums": 26,
+      "made": 22,
+      "called": 1500000,
+      "plain": 0,
+      "tileDraw": 2
+    },
+    "dash.blockUndo": {
+      "cube0": 2,
+      "sums": 2,
+      "made": 2,
+      "called": 600000,
+      "plain": 0
+    },
+    "dash.editForm": {
+      "tileDraw": 1,
+      "called": 160000
+    },
+    "dash.editWidth": {
+      "tileDraw": 1,
+      "called": 160000
+    },
+    "dash.editUndo": {
+      "tileDraw": 1,
+      "called": 160000
+    },
+    "style.views": {
+      "styleKB": 40,
+      "sheets": 8
+    },
+    "still.dashboard": {
+      "frames": 0,
+      "timers": 0
+    },
+    "still.homeBack": {
+      "redrawn": 0,
+      "parsedKB": 20
+    },
+    "leak.dashedit": {
+      "nodes": 40,
+      "listeners": 10,
+      "timers": 0
+    },
+    "leak.editor": {
+      "nodes": 40,
+      "listeners": 10,
+      "timers": 0
+    },
+    "leak.gallery": {
+      "nodes": 40,
+      "listeners": 10,
+      "timers": 0
+    },
+    "save.one": {
+      "writeKB": 4
+    },
+    "dash.filterTop": {
+      "tileNow": 6,
+      "tileDraw": 10,
+      "cube0": 40,
+      "sums": 40,
+      "called": 180000,
+      "plain": 0
+    },
+    "dash.unfilterTop": {
+      "tileNow": 8,
+      "tileDraw": 10,
+      "cube0": 0,
+      "sums": 0,
+      "called": 83000,
+      "plain": 0
+    },
+    "file.filter": {
+      "cube0": 40,
+      "sums": 40,
+      "called": 310000,
+      "plain": 0
+    },
+    "file.unfilter": {
+      "cube0": 0,
+      "sums": 0,
+      "called": 120000,
+      "plain": 0
+    },
+    "file.refilter": {
+      "cube0": 0,
+      "sums": 0,
+      "called": 150000,
+      "plain": 0
+    },
+    "pivot.open": {
+      "pivot": 1,
+      "cube0": 6,
+      "called": 11500000,
+      "plain": 0
+    },
+    "pivot.shut": {
+      "pivot": 0,
+      "cube0": 0,
+      "called": 45000,
+      "plain": 0
+    },
+    "pivot.all": {
+      "pivot": 0,
+      "cube0": 0,
+      "called": 2500000,
+      "plain": 0
+    },
+    "pivot.order": {
+      "pivot": 0,
+      "cube0": 0,
+      "called": 1700000,
+      "plain": 0
+    },
+    "pivot.search": {
+      "pivot": 0,
+      "cube0": 0,
+      "called": 450000,
+      "plain": 0
+    },
+    "pivot.filter": {
+      "pivot": 1,
+      "cube0": 6,
+      "called": 1250000,
+      "plain": 0
+    },
+    "pivot.drag": {
+      "pivot": 1,
+      "cube0": 0,
+      "called": 2900000,
+      "plain": 0
+    },
+    "data.open": {
+      "gridOrder": 0,
+      "gridCol": 5,
+      "gridFoot": 1,
+      "profile": 0,
+      "sheetRows": 60
+    },
+    "data.scroll": {
+      "gridCol": 0,
+      "gridOrder": 0,
+      "profile": 0,
+      "called": 95000,
+      "sheetRows": 220
+    },
+    "data.sort": {
+      "gridCol": 0,
+      "gridOrder": 1,
+      "gridFoot": 0,
+      "profile": 0,
+      "sheetRows": 60
+    },
+    "data.sortAgain": {
+      "gridFoot": 0,
+      "gridCol": 0,
+      "gridOrder": 1,
+      "profile": 0,
+      "sheetRows": 60
+    },
+    "data.filterOpen": {
+      "profile": 0,
+      "profileCol": 1,
+      "gridCol": 0,
+      "gridOrder": 0
+    },
+    "data.filterAgain": {
+      "profile": 0,
+      "gridCol": 0,
+      "gridOrder": 0,
+      "called": 5000
+    },
+    "data.checks": {
+      "checkCol": 1,
+      "profile": 1,
+      "gridCol": 0,
+      "gridOrder": 0
+    },
+    "data.search": {
+      "gridOrder": 1,
+      "gridCol": 7,
+      "profile": 0
+    },
+    "data.searchNext": {
+      "gridOrder": 1,
+      "gridCol": 0,
+      "profile": 0
+    },
+    "data.keep": {
+      "partPut": 1,
+      "versPut": 1,
+      "versPart": 1,
+      "partGet": 0,
+      "gridCol": 0,
+      "gridOrder": 0,
+      "profile": 0
+    },
+    "data.save": {
+      "partGet": 0,
+      "headGet": 0,
+      "partPut": 0,
+      "headPut": 1,
+      "gridOrder": 2,
+      "gridCol": 12,
+      "profile": 0
+    },
+    "data.card": {
+      "uses": 1,
+      "profile": 0,
+      "profileMore": 1,
+      "partGet": 0,
+      "gridCol": 0,
+      "gridOrder": 0
+    },
+    "data.cardMore": {
+      "profileMore": 1,
+      "profile": 0,
+      "profileCol": 0,
+      "partGet": 0,
+      "gridCol": 0,
+      "gridOrder": 0
+    },
+    "data.cardAgain": {
+      "profileMore": 1,
+      "profile": 0,
+      "profileCol": 0,
+      "partGet": 0,
+      "gridCol": 0,
+      "gridOrder": 0
+    },
+    "data.lookSize": {
+      "gridOrder": 0,
+      "gridCol": 0,
+      "gridFoot": 0,
+      "profile": 0,
+      "profileCol": 0,
+      "partPut": 0,
+      "headPut": 1,
+      "lookFit": 0
+    },
+    "data.lookFit": {
+      "gridOrder": 0,
+      "gridCol": 0,
+      "gridFoot": 0,
+      "profile": 0,
+      "profileCol": 0,
+      "partPut": 0,
+      "headPut": 1,
+      "lookFit": 1
+    },
+    "data.lookMove": {
+      "gridOrder": 0,
+      "gridCol": 0,
+      "gridFoot": 0,
+      "profile": 0,
+      "profileCol": 0,
+      "partPut": 0,
+      "headPut": 1,
+      "lookFit": 0
+    },
+    "data.lookHide": {
+      "gridOrder": 0,
+      "gridCol": 0,
+      "gridFoot": 0,
+      "profile": 0,
+      "profileCol": 0,
+      "partPut": 0,
+      "headPut": 1,
+      "lookFit": 0
+    },
+    "data.lookRows": {
+      "gridOrder": 0,
+      "gridCol": 0,
+      "gridFoot": 0,
+      "profile": 0,
+      "profileCol": 0,
+      "partPut": 0,
+      "headPut": 1,
+      "lookFit": 0
+    },
+    "data.copy": {
+      "partGet": 0,
+      "headGet": 0,
+      "partPut": 6,
+      "gridOrder": 0,
+      "gridCol": 5,
+      "profile": 0
+    },
+    "data.edit": {
+      "gridOrder": 0,
+      "gridCol": 0,
+      "gridFoot": 0,
+      "profile": 0,
+      "partGet": 0,
+      "sheetRows": 120
+    },
+    "data.editOut": {
+      "gridOrder": 0,
+      "gridCol": 0,
+      "gridFoot": 0,
+      "profile": 0,
+      "partGet": 0,
+      "sheetRows": 120
+    },
+    "sheet.paste": {
+      "sheetAct": 1,
+      "sheetRows": 60,
+      "sheetFit": 200
+    },
+    "sheet.fill": {
+      "sheetAct": 1,
+      "sheetRows": 60,
+      "sheetFit": 2
+    },
+    "sheet.insert": {
+      "sheetAct": 1,
+      "sheetRows": 60,
+      "sheetFit": 0
+    },
+    "sheet.volKey": {
+      "sheetAct": 1,
+      "sheetRows": 0,
+      "sheetFit": 0
+    },
+    "sheet.volInsert": {
+      "sheetAct": 1,
+      "sheetRows": 90,
+      "sheetFit": 1
+    },
+    "sheet.volColumn": {
+      "sheetAct": 1,
+      "sheetRows": 90,
+      "sheetFit": 1
+    },
+    "sheet.volUndo": {
+      "sheetAct": 0,
+      "sheetRows": 90,
+      "sheetFit": 0
+    },
+    "sheet.volFitAll": {
+      "sheetAct": 1,
+      "sheetRows": 90,
+      "sheetFit": 0,
+      "sheetFitRun": 650
+    },
+    "sheet.volColumnChosen": {
+      "sheetAct": 0,
+      "sheetRows": 0,
+      "sheetFit": 0,
+      "sheetSum": 1,
+      "sheetRead": 13
+    },
+    "sheet.volChosenAgain": {
+      "sheetAct": 0,
+      "sheetRows": 0,
+      "sheetFit": 0,
+      "sheetSum": 1,
+      "sheetRead": 1
+    },
+    "sheet.volScrollChosen": {
+      "sheetAct": 0,
+      "sheetFit": 0,
+      "sheetSum": 0,
+      "sheetRead": 0
+    },
+    "sheet.volAim": {
+      "sheetAct": 0,
+      "sheetRows": 0,
+      "sheetAim": 40
+    },
+    "sheet.volAimScroll": {
+      "sheetAct": 0,
+      "sheetAim": 120
+    },
+    "sheet.volCells": {
+      "sheetAct": 0,
+      "sheetRows": 0,
+      "sheetFit": 0,
+      "sheetSum": 6,
+      "sheetRead": 6
+    },
+    "sheet.volHeads": {
+      "sheetAct": 0,
+      "sheetRows": 0,
+      "sheetFit": 0,
+      "sheetSum": 6,
+      "sheetRead": 46
+    },
+    "sheet.volPasted": {
+      "sheetAct": 1,
+      "sheetRows": 60,
+      "sheetFit": 3,
+      "sheetSum": 1,
+      "sheetRead": 13
+    },
+    "sheet.lookOpen": {
+      "sheetLook": 1800,
+      "sheetFacts": 60,
+      "sheetRows": 110,
+      "gridOrder": 0,
+      "sheetAct": 0
+    },
+    "sheet.lookScroll": {
+      "sheetLook": 3600,
+      "sheetFacts": 0,
+      "sheetRows": 230,
+      "gridOrder": 0,
+      "sheetAct": 0
+    },
+    "sheet.lookKey": {
+      "sheetLook": 500,
+      "sheetFacts": 0,
+      "sheetRows": 0,
+      "gridOrder": 0,
+      "sheetAct": 1
+    },
+    "sheet.lookRule": {
+      "sheetLook": 530,
+      "sheetFacts": 16,
+      "sheetRows": 0,
+      "gridOrder": 0,
+      "sheetAct": 1
+    },
+    "sheet.lookLines": {
+      "sheetLook": 2700,
+      "sheetFacts": 240,
+      "sheetRows": 130,
+      "gridOrder": 1,
+      "sheetAct": 0
+    },
+    "sheet.lookLinesScroll": {
+      "sheetLook": 4000,
+      "sheetFacts": 0,
+      "sheetRows": 230,
+      "gridOrder": 0,
+      "sheetAct": 0
+    },
+    "sheet.lookLinesKey": {
+      "sheetLook": 560,
+      "sheetFacts": 0,
+      "sheetRows": 32,
+      "gridOrder": 0,
+      "sheetAct": 1
+    },
+    "sheet.filter": {
+      "gridOrder": 2,
+      "sheetRows": 45,
+      "sheetAct": 1,
+      "sheetFit": 0
+    },
+    "sheet.filterScroll": {
+      "gridOrder": 0,
+      "sheetRows": 160,
+      "sheetAct": 0,
+      "sheetLook": 0
+    },
+    "sheet.filterKey": {
+      "gridOrder": 0,
+      "sheetRows": 45,
+      "sheetAct": 1,
+      "sheetFit": 1
+    },
+    "sheet.filterColour": {
+      "gridOrder": 0,
+      "sheetRows": 45,
+      "sheetAct": 1,
+      "sheetFit": 0
+    },
+    "sheet.headSort": {
+      "gridOrder": 1,
+      "sheetRows": 100,
+      "sheetAct": 1
+    },
+    "data.list": {
+      "gridCol": 0,
+      "gridOrder": 0,
+      "profile": 0,
+      "called": 50000,
+      "readKB": 138
+    },
+    "data.start": {
+      "partGet": 0,
+      "headGet": 10,
+      "gridCol": 0,
+      "profile": 0
+    },
+    "data.page": {
+      "partGet": 6,
+      "gridOrder": 1,
+      "profile": 0
+    },
+    "data.pageAgain": {
+      "gridOrder": 0,
+      "partGet": 0,
+      "profile": 0,
+      "sheetRows": 60
+    },
+    "big.start": {
+      "cube0": 3,
+      "byLines": 0,
+      "tileDraw": 0,
+      "boards": 0
+    },
+    "big.first": {
+      "cube0": 418,
+      "byLines": 89,
+      "tileDraw": 21,
+      "boards": 1,
+      "unseen": 0,
+      "figs0": 150
+    },
+    "big.tabNew": {
+      "cube0": 50,
+      "byLines": 10,
+      "tileDraw": 21,
+      "boards": 1,
+      "unseen": 0,
+      "tileNow": 6,
+      "figs0": 0
+    },
+    "big.tabSeen": {
+      "cube0": 4,
+      "byLines": 0,
+      "tileDraw": 21,
+      "boards": 1,
+      "unseen": 0,
+      "tileNow": 14,
+      "figs0": 0
+    },
+    "big.home": {
+      "cube0": 0,
+      "tileDraw": 0,
+      "boards": 0,
+      "brief": 0
+    },
+    "big.again": {
+      "cube0": 4,
+      "byLines": 0,
+      "tileDraw": 21,
+      "boards": 1,
+      "unseen": 0,
+      "figs0": 0
+    },
+    "big.still": {
+      "frames": 0,
+      "timers": 0,
+      "layouts": 0,
+      "styles": 0
+    },
+    "big.freshStart": {
+      "cube0": 3,
+      "byLines": 0,
+      "tileDraw": 0,
+      "boards": 0
+    },
+    "big.fresh": {
+      "cube0": 6,
+      "byLines": 0,
+      "tileDraw": 21,
+      "boards": 1,
+      "unseen": 0,
+      "figs0": 30
+    },
+    "big.freshTab": {
+      "cube0": 50,
+      "byLines": 10,
+      "tileDraw": 21,
+      "boards": 1,
+      "unseen": 0,
+      "tileNow": 6,
+      "figs0": 25
+    },
+    "big.reopened": {
+      "cube0": 6,
+      "byLines": 0,
+      "tileDraw": 21,
+      "boards": 1,
+      "unseen": 0,
+      "figs0": 30
+    },
+    "big.reopenedTab": {
+      "cube0": 50,
+      "byLines": 10,
+      "tileDraw": 21,
+      "boards": 1,
+      "unseen": 0,
+      "tileNow": 6,
+      "figs0": 25
+    },
+    "data.copyBig": {
+      "cellRule": 2400000,
+      "readHere": 0,
+      "partGet": 0
+    },
+    "data.saveBig": {
+      "cellRule": 2400000,
+      "readHere": 0,
+      "partGet": 0
+    }
+  },
+  "works": {
+    "slide.nudge": [
+      "drawPart",
+      "redrawOne",
+      "called"
+    ],
+    "slide.undo": [
+      "drawPart",
+      "redrawOne",
+      "called"
+    ],
+    "slide.pickFirst": [
+      "paneFrame",
+      "called"
+    ],
+    "slide.addTable": [
+      "drawPart",
+      "called"
+    ],
+    "slide.remove": [
+      "drawPart",
+      "called"
+    ],
+    "slide.addBlock": [
+      "cube",
+      "figs0",
+      "made",
+      "drawOver",
+      "paneFrame",
+      "called"
+    ],
+    "slide.blockNudge": [
+      "drawPart",
+      "drawStage",
+      "drawOver",
+      "called"
+    ],
+    "slide.blockUndo": [
+      "drawPart",
+      "drawStage",
+      "drawOver",
+      "called"
+    ],
+    "slide.pickBack": [
+      "drawOver",
+      "called"
+    ],
+    "dash.open": [
+      "cube0",
+      "sums",
+      "called"
+    ],
+    "dash.filter": [
+      "cube0",
+      "sums",
+      "called"
+    ],
+    "dash.addBlock": [
+      "cube0",
+      "sums",
+      "made",
+      "called"
+    ],
+    "dash.editForm": [
+      "tileDraw"
+    ],
+    "dash.editWidth": [
+      "tileDraw"
+    ],
+    "dash.editUndo": [
+      "tileDraw"
+    ],
+    "dash.filterTop": [
+      "tileNow",
+      "tileDraw",
+      "cube0",
+      "sums",
+      "called"
+    ],
+    "dash.unfilterTop": [
+      "tileNow",
+      "tileDraw",
+      "called"
+    ],
+    "file.filter": [
+      "cube0",
+      "sums",
+      "called"
+    ],
+    "file.unfilter": [
+      "tileDraw",
+      "called"
+    ],
+    "file.refilter": [
+      "tileDraw",
+      "called"
+    ],
+    "pivot.open": [
+      "pivot",
+      "called"
+    ],
+    "pivot.shut": [
+      "called"
+    ],
+    "pivot.all": [
+      "called"
+    ],
+    "pivot.order": [
+      "called"
+    ],
+    "pivot.search": [
+      "called"
+    ],
+    "pivot.filter": [
+      "pivot",
+      "called"
+    ],
+    "pivot.drag": [
+      "pivot",
+      "called"
+    ],
+    "data.open": [
+      "gridCol",
+      "gridFoot",
+      "sheetRows"
+    ],
+    "data.scroll": [
+      "called",
+      "sheetRows"
+    ],
+    "data.sort": [
+      "gridOrder"
+    ],
+    "data.sortAgain": [
+      "gridOrder"
+    ],
+    "data.filterOpen": [
+      "profileCol"
+    ],
+    "data.filterAgain": [
+      "called"
+    ],
+    "data.checks": [
+      "checkCol",
+      "profile"
+    ],
+    "data.search": [
+      "gridOrder",
+      "gridCol"
+    ],
+    "data.searchNext": [
+      "gridOrder"
+    ],
+    "data.keep": [
+      "partPut",
+      "versPut",
+      "versPart"
+    ],
+    "data.save": [
+      "headPut",
+      "gridOrder"
+    ],
+    "data.card": [
+      "uses"
+    ],
+    "data.cardMore": [
+      "profileMore"
+    ],
+    "data.lookSize": [
+      "headPut"
+    ],
+    "data.lookFit": [
+      "headPut",
+      "lookFit"
+    ],
+    "data.lookMove": [
+      "headPut"
+    ],
+    "data.lookHide": [
+      "headPut"
+    ],
+    "data.lookRows": [
+      "headPut"
+    ],
+    "data.copy": [
+      "partPut"
+    ],
+    "data.edit": [
+      "sheetRows"
+    ],
+    "data.editOut": [
+      "sheetRows"
+    ],
+    "sheet.paste": [
+      "sheetAct",
+      "sheetRows",
+      "sheetFit"
+    ],
+    "sheet.fill": [
+      "sheetAct"
+    ],
+    "sheet.insert": [
+      "sheetAct",
+      "sheetRows"
+    ],
+    "sheet.volKey": [
+      "sheetAct"
+    ],
+    "sheet.volInsert": [
+      "sheetAct",
+      "sheetRows"
+    ],
+    "sheet.volColumn": [
+      "sheetAct",
+      "sheetRows"
+    ],
+    "sheet.volUndo": [
+      "sheetRows"
+    ],
+    "sheet.volAim": [
+      "sheetAim"
+    ],
+    "sheet.volAimScroll": [
+      "sheetAim"
+    ],
+    "sheet.volFitAll": [
+      "sheetAct",
+      "sheetFitRun"
+    ],
+    "sheet.volColumnChosen": [
+      "sheetSum",
+      "sheetRead"
+    ],
+    "sheet.volChosenAgain": [
+      "sheetSum"
+    ],
+    "sheet.volCells": [
+      "sheetSum"
+    ],
+    "sheet.volHeads": [
+      "sheetSum"
+    ],
+    "sheet.volPasted": [
+      "sheetAct",
+      "sheetRows"
+    ],
+    "sheet.lookOpen": [
+      "sheetLook",
+      "sheetFacts"
+    ],
+    "sheet.lookScroll": [
+      "sheetLook"
+    ],
+    "sheet.lookKey": [
+      "sheetLook"
+    ],
+    "sheet.lookRule": [
+      "sheetLook",
+      "sheetFacts"
+    ],
+    "sheet.lookLines": [
+      "sheetLook",
+      "sheetFacts"
+    ],
+    "sheet.lookLinesScroll": [
+      "sheetLook"
+    ],
+    "sheet.lookLinesKey": [
+      "sheetLook"
+    ],
+    "sheet.filter": [
+      "gridOrder",
+      "sheetRows"
+    ],
+    "sheet.filterScroll": [
+      "sheetRows"
+    ],
+    "sheet.filterKey": [
+      "sheetAct"
+    ],
+    "sheet.filterColour": [
+      "sheetAct"
+    ],
+    "sheet.headSort": [
+      "sheetRows"
+    ],
+    "data.list": [
+      "called"
+    ],
+    "data.start": [
+      "headGet"
+    ],
+    "data.page": [
+      "partGet"
+    ],
+    "data.pageAgain": [
+      "sheetRows"
+    ],
+    "big.first": [
+      "tileDraw",
+      "cube0"
+    ],
+    "big.tabNew": [
+      "tileDraw",
+      "tileNow",
+      "cube0"
+    ],
+    "big.tabSeen": [
+      "tileDraw",
+      "tileNow"
+    ],
+    "big.again": [
+      "tileDraw"
+    ],
+    "big.fresh": [
+      "tileDraw"
+    ],
+    "big.freshTab": [
+      "tileDraw",
+      "tileNow",
+      "cube0"
+    ],
+    "big.reopened": [
+      "tileDraw"
+    ],
+    "big.reopenedTab": [
+      "tileDraw",
+      "tileNow",
+      "cube0"
+    ],
+    "big.start": [
+      "cube0"
+    ],
+    "data.copyBig": [
+      "cellRule",
+      "partPut"
+    ],
+    "data.saveBig": [
+      "cellRule",
+      "partPut"
+    ]
+  },
+  "shapes": {
+    "about": "Step HF8 (decision 10018): how many places the reader looks at for each question it asks of a cell, whatever the shape of the column, counted by tools/perf/shapes.js on thirteen made shapes: a column of a word, figures, the same word and codes had it walk every figure again for every code (thousands of looks a question).",
+    "looked": 4
+  },
+  "page": {
+    "about": "Plan step PF6 (the deep review's D5, the owner's Q4 \"Separate at web address\"): the page at the web address, in KB of its text, held by tests/test_split.py. pageKB: site/index.html itself (its data and styles; its scripts are files of their own); inlineScriptKB: the script text the page still writes in itself (boot alone); scriptFiles: the files beside it; beforeAppKB: what must arrive before the script that draws the first screen (shell-app) runs, the page and the scripts before it; afterAppKBMin: the scripts that wait until the page is read (defer), at least. Since plan step PF6b (D5's second half): the chargeback lines and the leadership block (afterAppPageKBMin: the page's text after shell-app, at least) and the Help's book (a waiting script) stand after the shell, so beforeAppKB fell from 12,929 to 7,819 KB. Step PF10 shrinks every script (engine/build/shrink.py): beforeAppKB 6,786 KB (ceiling lowered from 8300 to 7300) and the waiting scripts 3,267 KB (afterAppKBMin lowered from 3400 to 3100), the same scripts shorter. Plan step PF12: the map's land (`fo-data`, 56 KB) and the icons (`ic-data`, 360 KB) stand after the shell too, read through PORTAL.late() (boot's list names them first), so beforeAppKB fell from 6,841 to 6,427 KB (ceiling 7300 -> 6500) and the page's text after the shell grew from 3,071 to 3,488 KB (afterAppPageKBMin 2900 -> 3400). Observation 359 (BX4, 19 December 2026): main stood at 6,498.6 KB, 1.4 KB under the ceiling; one swipe and one grabber for every window on a phone and the Properties sheet add 2.45 KB (shell-app 1.73, its styles 0.72; comments are shrunk away, so the code itself), so the ceiling is raised 6500 -> 6510. Observation 365 (BX5, 19 December 2026): main stood at 6,501.4 KB after 360; a phone app's feel adds the touch feel, the pages that slide, the tab bar (6,511.0 KB after its third step) and its large titles and glass bars still to come (its fourth step, about 1.5 KB), all code and styles shown on a phone, so the ceiling is raised 6510 -> 6520. Observations 367 to 371 (BX5, 19 December 2026): the tablet's navigation, the phone's six fixes, Add, New, the logos and the back key on the phone's top bar brought the page to 6,520.04 KB (code and styles shown on a phone and a tablet), so the ceiling is raised 6520 -> 6530. Step NV1 (20 December 2026, the owner: \"Only Brenvo stays. No other company data stays\"): the app people open lists no built-in page and carries no company's data, so the page's text after the shell fell from about 3,500 to 362 KB (the chargeback lines and the leadership block are gone, the icons stay; the map's land was gone too, by mistake, until step FX6 made it a block of its own, `wm-data`, 49 KB after the shell): afterAppPageKBMin 3400 -> 300; the test company's page (.test/) is one file and not split. Step DC1 (23 December 2026, the owner's D-27): main stood at 6,528.2 KB, 1.8 KB under the ceiling; where a column is used, its formula and where it comes from add 15.9 KB of code, words in three languages and styles (the rules in shell-sources 7.0, the card in view-data 4.9, shell-app 3.3, styles 0.7), and the page measures 6,549.6 KB with step TE1b's table engine, under the 6,600 the owner allowed (docs/reference/data.md, \"The page's weight\"). Step WL1 (23 December 2026): the downloaded dashboard's viewer (viewer-src, 299 KB of text read only when a file is written) stands after the shell's blocks and six scripts the first screen never asks for (sketch, phrase, chooser, deckin, livecode, eyelist, 69 KB) right after shell-app, so beforeAppKB fell from 6,594 to 6,228 KB (ceiling 6600 -> 6430: the measure and 200 KB of room); the waiting scripts grew from 3,475 to 3,548 KB (afterAppKBMin 3100 -> 3400) and the page's text after the shell from 411 to 711 KB (afterAppPageKBMin 300 -> 600). Step SZ1 (25 December 2026, F555): the French and Spanish words (`shell-words`, 842 KB, out of shell-app) stand after the shell's two blocks, so beforeAppKB fell from 6,408 to 5,566 KB; its ceiling of 6430 stays; the scripts after the shell grew from 4,504 to 5,347 KB (afterAppKBMin 3400 -> 5200).",
+    "pageKB": 6000,
+    "inlineScriptKB": 60,
+    "scriptFiles": 120,
+    "beforeAppKB": 6430,
+    "afterAppKBMin": 5200,
+    "afterAppPageKBMin": 600
+  }
+}

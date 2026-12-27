@@ -1,0 +1,76 @@
+name: Who may sign in
+
+# Section 20, step M1. access.json (at the repository's root) is the one list of the emails allowed to sign in, each an editor or
+# a viewer. This job reads it, reads the sign-in service's policy (Cloudflare Access, which stands before the web address and sends
+# a one-time code by email), and says in its log who would be added and removed. Started with "apply", it replaces the policy's
+# single-email include rules with the list (every other rule is kept), then writes roles.json from the list, rebuilds the portal
+# and commits roles.json and site/ to main. No model is involved: `python -m engine access`.
+#
+# It needs one secret and three variables of this repository (Settings > Secrets and variables > Actions; docs/access.md):
+#   CF_ACCESS_TOKEN (secret): a Cloudflare API token with the one right "Access: Apps and Policies Edit".
+#   CF_ACCOUNT_ID, CF_ACCESS_APP_ID, CF_ACCESS_POLICY_ID (variables): which policy it sets.
+# With any of them missing, the job says what to add and does nothing. Nothing secret is printed.
+# What a step may hold (step SEC, the deep review's S7): the token is handed to the two steps that speak to the sign-in service
+# and to no other (not the checks, not the setup actions); the checkout leaves no token on disk, and the job's own token is
+# handed to the one step that publishes, for its one push, as a header that is never written to disk. Who may start this job
+# and from which branch is the host's setting (a protected environment bound to main: docs/access.md, the owner's list).
+# Started by hand only, until the owner has confirmed the first list.
+on:
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: "Set the list at the sign-in service and commit roles.json (off: a dry run that writes nothing)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: access
+  cancel-in-progress: false
+
+jobs:
+  access:
+    name: Set who may sign in
+    runs-on: ubuntu-latest
+    env:
+      CF_ACCOUNT_ID: ${{ vars.CF_ACCOUNT_ID }}
+      CF_ACCESS_APP_ID: ${{ vars.CF_ACCESS_APP_ID }}
+      CF_ACCESS_POLICY_ID: ${{ vars.CF_ACCESS_POLICY_ID }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Read the list and compare (a dry run)
+        if: ${{ !inputs.apply }}
+        env:
+          CF_ACCESS_TOKEN: ${{ secrets.CF_ACCESS_TOKEN }}
+        run: python -m engine access
+      - name: Set the list, write roles.json and build
+        if: ${{ inputs.apply }}
+        env:
+          CF_ACCESS_TOKEN: ${{ secrets.CF_ACCESS_TOKEN }}
+        run: python -m engine access --apply
+      - name: Check the result
+        if: ${{ inputs.apply }}
+        run: python -m unittest discover -s tests
+      - name: Publish, if anything changed
+        if: ${{ inputs.apply }}
+        env:
+          PUSH_TOKEN: ${{ github.token }}
+        run: |
+          git add roles.json site
+          if git diff --cached --quiet; then
+            echo "Nothing new: roles.json already follows the list."
+            exit 0
+          fi
+          git config user.name "Madav Studio access"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Who may sign in: roles.json from access.json"
+          basic="$(printf 'x-access-token:%s' "$PUSH_TOKEN" | base64 | tr -d '\n')"
+          echo "::add-mask::$basic"
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $basic" push origin "HEAD:${GITHUB_REF}"

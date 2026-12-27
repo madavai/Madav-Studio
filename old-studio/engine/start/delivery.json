@@ -1,0 +1,298 @@
+{
+ "source": {
+  "kind": "start",
+  "name": "",
+  "note": "An empty form: every text is a placeholder to fill in with the pencil, or in this file."
+ },
+ "start": true,
+ "title": "Services delivery",
+ "lead": "",
+ "sources": [
+  {
+   "title": "",
+   "icon": "building",
+   "tags": [
+    "",
+    ""
+   ],
+   "text": ""
+  },
+  {
+   "title": "",
+   "icon": "rocket",
+   "tags": [
+    "",
+    ""
+   ],
+   "text": ""
+  },
+  {
+   "title": "",
+   "icon": "pin",
+   "tags": [
+    "",
+    ""
+   ],
+   "text": ""
+  }
+ ],
+ "core": {
+  "title": "",
+  "steps": [
+   {
+    "title": "",
+    "icon": "design",
+    "note": "",
+    "who": "",
+    "points": [
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "title": "",
+    "icon": "build",
+    "note": "",
+    "who": "",
+    "points": [
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "title": "",
+    "icon": "run",
+    "note": "",
+    "who": "",
+    "points": [
+     "",
+     "",
+     ""
+    ]
+   }
+  ]
+ },
+ "regions": {
+  "title": "",
+  "icon": "pin",
+  "note": "",
+  "points": [
+   "",
+   "",
+   ""
+  ]
+ },
+ "stages": [
+  "",
+  "",
+  ""
+ ],
+ "story": [
+  {
+   "id": "delivery",
+   "title": "",
+   "text": ""
+  },
+  {
+   "id": "raci",
+   "title": "",
+   "text": ""
+  },
+  {
+   "id": "internal",
+   "title": "",
+   "text": ""
+  },
+  {
+   "id": "governance",
+   "title": "",
+   "text": ""
+  }
+ ],
+ "legend": {
+  "title": "",
+  "roles": [
+   {
+    "key": "R",
+    "name": "",
+    "text": ""
+   },
+   {
+    "key": "A",
+    "name": "",
+    "text": ""
+   },
+   {
+    "key": "C",
+    "name": "",
+    "text": ""
+   },
+   {
+    "key": "I",
+    "name": "",
+    "text": ""
+   }
+  ]
+ },
+ "raci": {
+  "title": "Who owns what",
+  "parties": [
+   {
+    "name": "",
+    "note": ""
+   },
+   {
+    "name": "",
+    "note": ""
+   },
+   {
+    "name": "",
+    "note": ""
+   },
+   {
+    "name": "",
+    "note": ""
+   }
+  ],
+  "rows": [
+   {
+    "name": "",
+    "cells": [
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "name": "",
+    "cells": [
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "name": "",
+    "cells": [
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "name": "",
+    "cells": [
+     "",
+     "",
+     ""
+    ]
+   }
+  ],
+  "note": ""
+ },
+ "internal": {
+  "title": "Roles inside the organization",
+  "parties": [
+   {
+    "name": ""
+   },
+   {
+    "name": ""
+   },
+   {
+    "name": ""
+   },
+   {
+    "name": ""
+   }
+  ],
+  "rows": [
+   {
+    "name": "",
+    "cells": [
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "name": "",
+    "cells": [
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "name": "",
+    "cells": [
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "name": "",
+    "cells": [
+     "",
+     "",
+     ""
+    ]
+   }
+  ]
+ },
+ "governance": {
+  "title": "Governance",
+  "intro": "",
+  "forums": [
+   {
+    "name": "",
+    "cadence": "",
+    "icon": "service",
+    "reviews": "",
+    "outputs": ""
+   },
+   {
+    "name": "",
+    "cadence": "",
+    "icon": "rocket",
+    "reviews": "",
+    "outputs": ""
+   },
+   {
+    "name": "",
+    "cadence": "",
+    "icon": "clock",
+    "reviews": "",
+    "outputs": ""
+   },
+   {
+    "name": "",
+    "cadence": "",
+    "icon": "shield",
+    "reviews": "",
+    "outputs": ""
+   }
+  ],
+  "note": ""
+ },
+ "more": {
+  "label": "",
+  "links": [
+   {
+    "id": "catalogue",
+    "title": ""
+   },
+   {
+    "id": "coverage",
+    "title": ""
+   },
+   {
+    "id": "sla",
+    "title": ""
+   }
+  ]
+ }
+}

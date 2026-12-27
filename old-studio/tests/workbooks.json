@@ -1,0 +1,265 @@
+{
+ "about": "What differs today between each made-up workbook (tools/workbooks.mjs; the twelve of tests/workbooks/ came as files) and what the app makes of it, a sheet and a kind, as `node tools/check-workbook.mjs` counts it (step WB1). A count may fall, never rise; the step that mends writes the list anew (--write) after reading what changed. A count here is a fault that waits for its step. The kind `result` (a formula alive here whose figure is not the file's) is held cell by cell, each with the file's figure and the app's (step WB1b): no other cell passes in its place, and `node tools/check-halves.mjs` holds each of those cells to its reason on paper. `refused`: a file the window does not take today, with its words.",
+ "why": {
+  "dead": "10-model-macros.xlsm, Loan model E5: a cell of a what-if table; the file itself holds its figure and no formula, so it stays a figure.",
+  "result": "01-budget-groups.xlsx, Budget FY27, 38 cells, each listed with the file's figure and the app's: since step WB1b the months read the named cell Inflation and are worked out here. Four of them (H11, H12, D17, O17) are ROUND(…, 0) of a figure that stands exactly on a half on paper: 155000/12*(1+0.025)*1.2 is 15887.5. Programs differ where a half is reached through fractions: one that rounds what its binary arithmetic gave (15887.499999999998) says 15887, which is what the file kept (a free spreadsheet program that works the file out anew says the same); the app rounds the fifteen digits a person is shown and says 15888, the answer on paper. The other 34 add those four up (by 1, 2 or 4, and six per cents). The app keeps the answer on paper; this is no fault that waits. Held by `node tools/check-halves.mjs`: each of the four in whole-number fractions, each of the 34 by the listed cell it reads, and the sheet's two other halves (E17, M17), where the file's arithmetic landed above the half and every program says the same."
+ },
+ "refused": {},
+ "books": {
+  "title-totals.xlsx": {
+   "Sales": {}
+  },
+  "two-tables.xlsx": {
+   "Side by side": {},
+   "One under the other": {}
+  },
+  "summary.xlsx": {
+   "List": {},
+   "By month": {},
+   "Beside": {}
+  },
+  "gaps.xlsx": {
+   "Gaps": {},
+   "Merged": {},
+   "Hidden": {}
+  },
+  "words.xlsx": {
+   "Words": {}
+  },
+  "days-1904.xlsx": {
+   "Days": {}
+  },
+  "formulas.xlsx": {
+   "Orders": {},
+   "Prices": {}
+  },
+  "fills.xlsx": {
+   "Fills": {}
+  },
+  "01-budget-groups.xlsx": {
+   "Budget FY27": {
+    "result": {
+     "H11": [
+      "15887",
+      "15888"
+     ],
+     "J11": [
+      "39719",
+      "39720"
+     ],
+     "S11": [
+      "158878",
+      "158879"
+     ],
+     "T11": [
+      "3878",
+      "3879"
+     ],
+     "U11": [
+      "0.0250193548387097",
+      "0.025025806451612904"
+     ],
+     "H12": [
+      "4817",
+      "4818"
+     ],
+     "J12": [
+      "12044",
+      "12045"
+     ],
+     "S12": [
+      "48177",
+      "48178"
+     ],
+     "T12": [
+      "1177",
+      "1178"
+     ],
+     "U12": [
+      "0.0250425531914894",
+      "0.02506382978723404"
+     ],
+     "H14": [
+      "92549",
+      "92551"
+     ],
+     "J14": [
+      "262276",
+      "262278"
+     ],
+     "S14": [
+      "1049107",
+      "1049109"
+     ],
+     "T14": [
+      "29107",
+      "29109"
+     ],
+     "U14": [
+      "0.0285362745098039",
+      "0.028538235294117646"
+     ],
+     "D17": [
+      "6457",
+      "6458"
+     ],
+     "F17": [
+      "21525",
+      "21526"
+     ],
+     "O17": [
+      "5022",
+      "5023"
+     ],
+     "R17": [
+      "19372",
+      "19373"
+     ],
+     "S17": [
+      "86100",
+      "86102"
+     ],
+     "T17": [
+      "2100",
+      "2102"
+     ],
+     "U17": [
+      "0.025",
+      "0.025023809523809525"
+     ],
+     "D18": [
+      "41432",
+      "41433"
+     ],
+     "F18": [
+      "129525",
+      "129526"
+     ],
+     "O18": [
+      "37947",
+      "37948"
+     ],
+     "R18": [
+      "124297",
+      "124298"
+     ],
+     "S18": [
+      "518100",
+      "518102"
+     ],
+     "T18": [
+      "14100",
+      "14102"
+     ],
+     "U18": [
+      "0.0279761904761905",
+      "0.02798015873015873"
+     ],
+     "D19": [
+      "169174",
+      "169175"
+     ],
+     "F19": [
+      "523002",
+      "523003"
+     ],
+     "H19": [
+      "184651",
+      "184653"
+     ],
+     "J19": [
+      "523003",
+      "523005"
+     ],
+     "O19": [
+      "158856",
+      "158857"
+     ],
+     "R19": [
+      "507526",
+      "507527"
+     ],
+     "S19": [
+      "2092013",
+      "2092017"
+     ],
+     "T19": [
+      "58013",
+      "58017"
+     ],
+     "U19": [
+      "0.0285216322517207",
+      "0.028523598820058997"
+     ]
+    }
+   },
+   "Assumptions": {}
+  },
+  "02-pl-months.xlsx": {
+   "YTD": {},
+   "Jan": {},
+   "Feb": {},
+   "Mar": {},
+   "Apr": {},
+   "May": {},
+   "Jun": {},
+   "Rates": {},
+   "Config": {}
+  },
+  "03-project-plan.xlsx": {
+   "Gantt": {},
+   "Days": {}
+  },
+  "04-timesheet-rates.xlsx": {
+   "Week": {},
+   "Rate card": {}
+  },
+  "05-headcount-table.xlsx": {
+   "People": {},
+   "Summary": {},
+   "Lists": {}
+  },
+  "06-stock-lookups.xlsx": {
+   "Stock": {},
+   "Items": {},
+   "Moves": {},
+   "Answers": {}
+  },
+  "07-dashboard.xlsx": {
+   "Dashboard": {},
+   "Data": {},
+   "Pivot": {}
+  },
+  "08-invoice-form.xlsx": {
+   "Invoice": {},
+   "Form": {}
+  },
+  "09-report-several-tables.xlsx": {
+   "Report": {},
+   "Crosstab": {},
+   "Printed list": {}
+  },
+  "10-model-macros.xlsm": {
+   "Loan model": {
+    "dead": 1
+   },
+   "Cash flow": {}
+  },
+  "11-orders-words-dates.xlsx": {
+   "Orders": {}
+  },
+  "12-dates-1904.xlsx": {
+   "Sheet": {}
+  },
+  "percents.xlsx": {
+   "Assumptions": {}
+  },
+  "printed-summary.xlsx": {
+   "By month": {}
+  },
+  "money.xlsx": {
+   "Paid": {},
+   "By month": {}
+  }
+ }
+}

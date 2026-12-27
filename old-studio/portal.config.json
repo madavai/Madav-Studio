@@ -1,0 +1,72 @@
+{
+  "title": "Madav Studio",
+  "pages": {
+    "index": {
+      "file": "site/index.html",
+      "artifactFile": "dtc-portal.html",
+      "artifact": "https://claude.ai/artifact/6U1MCtC7kwLZYehUKNJ8RF",
+      "capabilities": {
+        "db": {
+          "rules": [
+            {
+              "path": "leadership",
+              "read": "view",
+              "write": "admin"
+            },
+            {
+              "path": "photos",
+              "read": "view",
+              "write": "admin"
+            },
+            {
+              "path": "pages",
+              "read": "view",
+              "write": "admin"
+            }
+          ]
+        },
+        "user": {},
+        "sample": {},
+        "dictation": {},
+        "downloads": true
+      }
+    }
+  },
+  "retiredArtifacts": {
+    "leadership": "https://claude.ai/artifact/5mAdLe4Z85QJMRffvuDRtR",
+    "chargeback": "https://claude.ai/artifact/MWJgXQX5F5THxYLaL5iZpn",
+    "portalUntil2026-12-07": "https://claude.ai/artifact/4RB6Thu48QzR3THKMZe9uS",
+    "portalUntil2026-12-21": "https://claude.ai/artifact/99BSmM7c8T333prLU29rtF"
+  },
+  "app": {
+    "name": "Madav Studio",
+    "short_name": "Madav Studio",
+    "description": "Presentations and dashboards from your own figures."
+  },
+  "company": {
+    "pages": [],
+    "product": "Madav Studio",
+    "productShort": "Madav",
+    "icons": "assets/app",
+    "mark": "assets/app/mark.png",
+    "foot": {
+      "rights": "Madav PLLC"
+    },
+    "drives": [
+      {
+        "name": "Google Drive",
+        "way": "picker",
+        "client": "873084953921-54bhtdnomhj2e2ev231avlog8osr06c6.apps.googleusercontent.com",
+        "key": "AIzaSyDS07W05PdY-mnNIGWDBzFJfHPTssHftzU",
+        "project": "873084953921"
+      },
+      {
+        "name": "OneDrive",
+        "way": "graph",
+        "client": "",
+        "tenant": "common",
+        "site": ""
+      }
+    ]
+  }
+}

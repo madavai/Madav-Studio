@@ -1,0 +1,12 @@
+{
+  "name": "madav-studio",
+  "private": true,
+  "description": "Browser check for Madav Studio. The portal itself needs no Node: this is only for tools/check-served.js.",
+  "scripts": {
+    "check:browser": "node tools/check-served.js",
+    "check:start": "node tools/check-start.js"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}

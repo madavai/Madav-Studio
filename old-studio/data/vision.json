@@ -1,0 +1,25 @@
+{
+  "source": {
+    "kind": "manual",
+    "name": "STCs Vision and Values slide",
+    "generated": "Nov 2026"
+  },
+  "title": "STCs Vision and Values",
+  "visionLabel": "Our vision",
+  "vision": "Our vision is to be the **trusted, AI-first technology partner** behind Orveno's operations and its digital change, known for **reliable service at a fair cost**",
+  "valuesLabel": "Values",
+  "values": [
+    {
+      "icon": "spark",
+      "text": "Work **AI-first** by giving every colleague the tools and the time to learn, build and improve with AI."
+    },
+    {
+      "icon": "loop",
+      "text": "**Improve a little every week** so that our service gets faster, steadier and cheaper year after year"
+    },
+    {
+      "icon": "grow",
+      "text": "**Grow tomorrow's leaders** by spotting talent early, coaching it and opening real stretch roles to it"
+    }
+  ]
+}

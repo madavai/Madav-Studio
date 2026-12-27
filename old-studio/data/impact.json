@@ -1,0 +1,41 @@
+{
+  "source": {
+    "kind": "manual",
+    "name": "STCs power Orveno Group slide",
+    "generated": "Nov 2026"
+  },
+  "title": "STCs power Orveno Group's business",
+  "metrics": [
+    {
+      "value": "€18",
+      "unit": "Bn",
+      "text": "Approx. yearly sales flowing through the ERP platforms the STCs run"
+    },
+    {
+      "value": "7",
+      "unit": "Bn/Mo",
+      "text": "Data records moved each month to keep orders, plants and finance running"
+    },
+    {
+      "value": "~91%",
+      "unit": "",
+      "text": "User satisfaction over 140K tickets a year, with 99.8% uptime of key applications"
+    },
+    {
+      "value": "180+",
+      "unit": "Sites",
+      "text": "Plants and warehouses running on platforms the STCs look after"
+    },
+    {
+      "value": "60+",
+      "unit": "Countries",
+      "text": "96K colleagues, many legal entities, currencies, tax rules and 24 time zones"
+    },
+    {
+      "value": "~25",
+      "unit": "MEUR",
+      "text": "Savings delivered over the last five years through insourcing, automation and simpler operations."
+    }
+  ],
+  "footnote": "*Planned for 2026: 70 MEUR of work. Keeping Orveno's operations steady through supply and market shocks"
+}

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Every point and where it stands</title>
+<script>try{var t=localStorage.getItem("dd-theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){document.documentElement.dataset.theme="dark"}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,340..640;1,9..144,340..640&family=Source+Serif+4:opsz,wght@8..60,400..600&display=swap">
+<style>
+:root{--canvas:rgb(23,21,18);--panel:rgb(32,31,28);--under:rgb(43,42,39);--line:rgba(233,228,220,.11);--line-strong:rgba(233,228,220,.24);--text:rgb(239,234,226);--text-2:rgb(170,163,150);--accent:#06aefe;--accent-ink:#06aefe;--accent-down:rgb(5,139,203);--accent-tint:rgba(6,174,254,.16);--shadow:inset 0 1px 0 rgba(233,228,220,.05),0 3px 6px rgba(0,0,0,.35);--title:"Fraunces",Georgia,serif;--font:"Source Serif 4",Georgia,serif;--r:9px;color-scheme:dark}
+:root[data-theme="light"]{--canvas:rgb(252,251,248);--panel:rgb(255,255,255);--under:rgb(240,238,232);--line:rgba(62,55,42,.12);--line-strong:rgba(62,55,42,.26);--text:rgb(38,34,26);--text-2:rgb(92,85,74);--accent-ink:#0579b3;--accent-tint:rgba(6,174,254,.1);--shadow:0 1px 2px rgba(62,55,42,.06),0 3px 8px rgba(62,55,42,.07);color-scheme:light}
+*{box-sizing:border-box}body{margin:0;background:var(--canvas);color:var(--text);font:400 15px/1.5 var(--font);padding:36px 16px 64px}
+main{max-width:1080px;margin:0 auto;display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+h1{font:500 30px/1.2 var(--title);margin:0;text-wrap:balance}h1 em{color:var(--accent-ink)}p{margin:0}.sub{color:var(--text-2);margin-top:8px;max-width:74ch}
+header{display:flex;gap:16px;justify-content:space-between;align-items:flex-start}.acts{display:flex;gap:8px;flex:none}
+button,input,select{font:400 14px/1 var(--font);color:inherit;height:36px;border:1px solid var(--line-strong);border-radius:var(--r);background:var(--panel);padding:0 12px}button{cursor:pointer;white-space:nowrap}button:hover{background:var(--accent-tint)}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.main{background:var(--accent-down);border-color:var(--accent-down);color:#fff}.main:hover{background:var(--accent-ink)}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:16px}
+.bar{display:flex;gap:2px;height:12px;border-radius:6px;overflow:hidden;background:var(--under);margin:12px 0 14px}.bar i{background:var(--c)}
+.num{font:500 30px/1.2 var(--title)}.key{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.key button{display:grid;grid-template-columns:10px minmax(0,1fr);gap:0 8px;align-items:center;height:auto;text-align:left;border-color:transparent;background:none;padding:8px;white-space:normal;line-height:1.3}.key b{font:500 24px/1.2 var(--title);grid-column:2}
+.force{border:1px solid var(--accent);border-radius:var(--r);padding:9px 12px;margin-top:12px}.force b{font-weight:600}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
+.find{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px}.find input{width:100%}#said{color:var(--text-2);font-size:14px}
+.pt{border-top:1px solid var(--line)}summary{display:grid;grid-template-columns:44px minmax(0,1fr) 150px;gap:12px;padding:11px 4px;cursor:pointer;list-style:none;align-items:baseline;border-radius:6px}summary::-webkit-details-marker{display:none}summary:hover{background:var(--accent-tint)}
+.id,.ar{color:var(--text-2);font-size:13.5px}
+.in{display:grid;gap:6px;padding:2px 4px 16px 60px;color:var(--text-2);max-width:86ch}.in b{color:var(--text);font-weight:600}
+.sec{padding:0}.sec>summary{display:grid;grid-template-columns:10px minmax(0,1fr) auto 18px;gap:14px;padding:16px;align-items:center;border-radius:var(--r)}.sec h2{font:600 20px/1.3 var(--title);margin:0}.sec h2+span{color:var(--text-2)}.sec>summary>b{font:500 26px/1.2 var(--title)}.body{padding:0 16px 10px}
+.grp{border-top:1px solid var(--line)}.grp>summary{grid-template-columns:minmax(0,1fr) auto 18px;padding:12px 4px;align-items:center}.grp b{font-weight:600}.grp .see{display:block;color:var(--text-2);font-size:14px}.cnt{color:var(--text-2);font-size:14px;white-space:nowrap}.grp .grp{margin-left:20px}
+.arr{width:8px;height:8px;border-right:1.6px solid var(--text-2);border-bottom:1.6px solid var(--text-2);transform:rotate(45deg);margin:-4px 0 0 4px}details[open]>summary>.arr{transform:rotate(-135deg);margin-top:4px}
+section{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}[hidden]{display:none!important}
+@media(max-width:760px){header{flex-direction:column}.find{grid-template-columns:1fr 1fr}.find input{grid-column:1/-1}select{min-width:0;width:100%}button,input,select{height:44px}.key{grid-template-columns:1fr 1fr}.pt>summary{grid-template-columns:40px minmax(0,1fr);gap:2px 10px}.pt .ar{display:none}.in{padding-left:54px}.sec>summary{gap:10px;padding:14px 12px}.body{padding:0 12px 8px}.grp .grp{margin-left:8px}}
+</style>
+</head>
+<body>
+<main>
+<header><div><h1>Every point, and where it <em>stands.</em></h1><p class="sub" id="asof"></p></div><div class="acts"><button type="button" class="main" id="get">Download the workbook</button><button type="button" id="face">Light</button></div></header>
+<section class="box"><p id="sum"></p><div class="bar" id="bar" role="img"></div><div class="key" id="key"></div></section>
+<section><div class="find"><input id="q" type="search" placeholder="Search every point" aria-label="Search every point"><select id="ar" aria-label="Area"></select><select id="rd" aria-label="Round of the plan"></select></div><p id="said" role="status"></p><div id="four" style="display:grid;gap:14px"></div></section>
+</main>
+<script>
+var D=/*DATA*/null,B="/*BOOK*/",R=document.documentElement,$=function(i){return document.getElementById(i)},N={},C={},shut={};
+D.four.forEach(function(s){N[s[0]]=0;C[s[0]]="#"+s[2]});D.rows.forEach(function(r){N[r.four]++});
+var WHY={done:"Built, pressed by hand by someone who did not build it, and on your link.",now:"Being built or checked now.",next:"In the order of the plan: your priority.",off:"Rare, or rejected by you. Not built and not counted."};
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function dot(k){var i=el("i","dot");i.style.setProperty("--c",C[k]);return i}
+function face(){$("face").textContent=R.dataset.theme==="light"?"Dark":"Light"}face();
+$("face").onclick=function(){R.dataset.theme=R.dataset.theme==="light"?"dark":"light";try{localStorage.setItem("dd-theme",R.dataset.theme)}catch(e){}face()};
+$("asof").textContent="As of "+D.asof+". A point is one thing you can see or do.";
+if(D.force){var w=el("p","force");w.append(el("b","","The plan by your priority: "),D.force);$("asof").after(w)}
+$("sum").append(el("span","num",String(N.done))," of "+(N.done+N.now+N.next)+" points in the scope are done.");
+D.four.forEach(function(s){var k=s[0];if(k!=="off"){var i=el("i");i.style.setProperty("--c",C[k]);i.style.flex=N[k];$("bar").append(i)}
+var b=el("button");b.type="button";b.append(dot(k),el("span","",s[1]),el("b","",String(N[k])));b.onclick=function(){shut[k]=false;draw();$("s-"+k).scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"})};$("key").append(b)});
+$("bar").setAttribute("aria-label",D.four.map(function(s){return N[s[0]]+" "+s[1]}).join(", "));
+function opts(s,l,all){s.append(new Option(all,""));l.forEach(function(x){s.append(new Option(x,x))})}
+opts($("ar"),D.areas,"Every area");(function(){var g=document.createElement("optgroup"),l=[];g.label="One chart";D.rows.forEach(function(r){r.chart.forEach(function(c){if(c!=="Every chart"&&l.indexOf(c)<0)l.push(c)})});l.sort().forEach(function(c){g.append(new Option(c,"c:"+c))});$("ar").append(g)})();
+opts($("rd"),D.rows.map(function(r){return r.round}).filter(function(x,i,a){return x&&a.indexOf(x)===i}).sort(function(a,b){return parseInt(a)-parseInt(b)}),"Every round");
+function line(p,h,x){if(!x)return;var e=el("p");e.append(el("b","",h+" "),x);p.append(e)}
+function point(r){var d=el("details","pt"),m=el("summary");m.append(el("span","id",r.id),el("span","",r.what),el("span","ar",r.area));d.append(m);
+d.ontoggle=function(){if(!d.open||d.children.length>1)return;var i=el("div","in");line(i,"How to check it yourself",r.check);line(i,"When found",r.today);line(i,"What good looks like",r.good);line(i,"Where it is now",r.where);line(i,"Which chart",r.chart.join(", "));line(i,"Your word",r.word);line(i,"Step of the plan",r.piece);line(i,"How often people do it",r.often);d.append(i)};return d}
+function lazy(d,fill,open){var made=false;function f(){if(d.open&&!made){made=true;fill()}}d.ontoggle=f;d.open=open;f();return d}
+function group(name,l,open,inner,see){var d=el("details","grp"),m=el("summary"),n=el("span");n.append(el("b","",name));if(see)n.append(el("span","see",see));m.append(n,el("span","cnt",l.length+(l.length===1?" point":" points")),el("i","arr"));d.append(m);return lazy(d,function(){if(inner)split(l,inner).forEach(function(g){d.append(group(g[0],g[1],open))});else l.forEach(function(r){d.append(point(r))})},open)}
+function split(l,by){var k=[],o={};l.forEach(function(r){var n=by(r);if(!o[n]){o[n]=[];k.push(n)}o[n].push(r)});return k.map(function(n){return[n,o[n]]})}
+var turn=function(a,b){return a.turn-b.turn};
+function draw(){var q=$("q").value.toLowerCase().split(/\s+/).filter(Boolean),a=$("ar").value,s=$("rd").value,on=!!(q.length||a||s),all=0,box=$("four");
+var l=D.rows.filter(function(r){var t=(r.id+" "+r.what+" "+r.today+" "+r.good+" "+r.where+" "+r.check+" "+r.area+" "+r.round+" "+r.piece).toLowerCase();return(!a||r.area===a||(a.slice(0,2)==="c:"&&(r.chart.indexOf(a.slice(2))>=0||r.chart[0]==="Every chart")))&&(!s||r.round===s)&&q.every(function(w){return t.indexOf(w)>=0})});
+$("said").textContent=on?l.length+" of "+D.rows.length+" points":"";$("said").hidden=!on;box.textContent="";
+D.four.forEach(function(f){var k=f[0],m=l.filter(function(r){return r.four===k}),d=el("details","box sec"),h=el("summary"),n=el("div");d.id="s-"+k;n.append(el("h2","",f[1]),el("span","",WHY[k]));h.append(dot(k),n,el("b","",String(m.length)),el("i","arr"));d.append(h);
+h.onclick=function(){shut[k]=d.open};
+var w=el("div","body");d.append(w);lazy(d,function(){var few=on&&m.length<=40;
+if(!m.length)w.append(el("p","sub","None here."));
+else if(k==="now")split(m.sort(turn),function(r){return r.piece||"Other"}).forEach(function(g){w.append(group(g[0],g[1],true))});
+else if(k==="next")split(m.sort(turn),function(r){return r.round||"Not in the plan yet"}).forEach(function(g){w.append(group(g[0],g[1],few,function(r){return r.piece},D.first[g[0]]))});
+else if(k==="off")[["Rare","What one may meet once a year. It waits for your word.",function(r){return r.st!=="out"}],["Rejected by you","Taken off the list on your word.",function(r){return r.st==="out"}]].forEach(function(g){var x=m.filter(g[2]);if(x.length)w.append(group(g[0],x,few,null,g[1]))});
+else split(m,function(r){return r.area}).forEach(function(g){w.append(group(g[0],g[1],few))})},k in shut?!shut[k]:on?!!m.length:k==="now"||k==="next");box.append(d)})}
+["q","ar","rd"].forEach(function(i){$(i).addEventListener("input",function(){shut={};draw()})});draw();
+$("get").onclick=async function(){var b=$("get"),r=atob(B),u=new Uint8Array(r.length);for(var i=0;i<r.length;i++)u[i]=r.charCodeAt(i);var f=new Blob([u],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}),name="madav-points.xlsx";
+try{var c=window.claude&&claude.use?await claude.use("downloads"):null;if(c){await c.save({filename:name,data:f});return}}catch(e){if(e&&/declin|cancel|denied/i.test(String(e.code||e.message)))return}
+var a=el("a");a.href=URL.createObjectURL(f);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(function(){b.textContent="Download the workbook"},0)};
+</script>
+</body>
+</html>
