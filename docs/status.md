@@ -56,6 +56,13 @@ It took over from `session_01R7sWUJiS4t6Wjso1Si98Nv`, which has stopped: if the 
 - Step 244, a link where the owner sees the Studio (decision 56), is Ready and waits for step 3: when stage 1 has closed, the coordinator makes a new private artifact, the old Studio's way
   (`old-studio/.claude/skills/publish/SKILL.md`: `python3 -m engine artifact`, the example unpacked beside it), writes its link here and into `CLAUDE.md` only on the owner's yes, and has a session that did not make it try it.
   It is renewed after each stage, the same link. The old Studio's own link is another artifact and is not touched.
+- **Between stage 1 and stage 2, in this order (decision 59, the owner's words of 28 December 2026). Nothing that runs is stopped for it.**
+  1. Stage 1 closes as planned: step 3 merged, the red checks written as steps and their sorting shown to the owner (decisions 57, 58), all checks and the full walk by a session that did not build, the link of step 244.
+  2. The rules are updated from the template (the skill `update-rules`). The owner's yes to the change of `AGENTS.md` is given for this: a session is told at its start that its locks are on, and says so if they are not.
+  3. Does stage 2 need anything of `DTCKit/DTCKit` that is not in `old-studio/`? If it does, the owner is told before anything goes on.
+  4. Handover (the skill `handoff`) to a new coordinator, started with the Madav-Studio repository alone. This session has two (it added `DTCKit/DTCKit` at 07:14 UTC), and then the app does not run the project's own locks.
+  5. The new coordinator first tells the owner whether it was told "The locks are on". If it was not, it starts no worker and tells him.
+  6. Then it starts stage 2, as agreed. It and its workers add no second repository to their sessions: a brief never asks for one.
 - Stage 2, steps 9 to 28, is agreed and Ready (decision 53): it starts by itself once stage 1 has closed, with no word of the owner needed. Its steps are accepted when nothing green turns red (decision 51); nothing is put on a link (decision 52).
   Step 29 waits for step 28: its exact list is written then and read back to the owner.
   To know for step 9's brief: step 7 found that a script kept in parts is cut free of `parts.txt` before it is carried (`how-the-move-goes.md`); step 9 makes those lists one.
