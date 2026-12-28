@@ -54,8 +54,11 @@ It took over from `session_01R7sWUJiS4t6Wjso1Si98Nv`, which has stopped: if the 
   It is renewed after each stage, the same link. The old Studio's own link is another artifact and is not touched.
 - **Between stage 1 and stage 2, in this order (decision 59, the owner's words of 28 December 2026). Nothing that runs is stopped for it.**
   1. Stage 1 closes as planned: step 3 merged, the red checks written as steps and their sorting shown to the owner (decisions 57, 58), all checks and the full walk by a session that did not build, the link of step 244.
-  2. The rules are updated from the template (the skill `update-rules`). The owner's yes to the change of `AGENTS.md` is given for this: a session is told at its start that its locks are on, and says so if they are not.
-  3. Does stage 2 need anything of `DTCKit/DTCKit` that is not in `old-studio/`? If it does, the owner is told before anything goes on.
+  2. Done on 28 December 2026, while the walk ran (the owner's yes): the rules are updated from the template at `f227ac7`.
+     `AGENTS.md` has one new line under "Everyone" ("The locks are on") and two lines joined; `.claude/settings.json` tells a session and a subagent at their start that the locks are on; `tools/locks-on.test.mjs` is new.
+     `tools/gate.mjs` and `tools/setup.mjs` keep the project's lines; the template did not change them.
+  3. Checked on 28 December 2026: stage 2 needs nothing of `DTCKit/DTCKit` that is not in `old-studio/`. The copy lacks only `private/`; the old builder does not read it, and every check of step 3 ran without it.
+     The old Studio's main branch is still at `0bb31357`, the state of the copy. Its five paused pull requests are not needed for stage 2 (decision 13). The owner was told.
   4. Handover (the skill `handoff`) to a new coordinator, started with the Madav-Studio repository alone. This session has two (it added `DTCKit/DTCKit` at 07:14 UTC), and then the app does not run the project's own locks.
   5. The new coordinator first tells the owner whether it was told "The locks are on". If it was not, it starts no worker and tells him.
   6. Then it starts stage 2, as agreed. It and its workers add no second repository to their sessions: a brief never asks for one.
