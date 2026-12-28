@@ -16,7 +16,7 @@ Read the plan: open `docs/status-report.html`. It shows what is built, in which 
 
 `npm start` runs the small example the project was set up with. The first real part takes its place.
 
-`npm run build` makes the same example into a page for a browser. Then open `dist/main/index.html`: it says "Hello.".
+`npm run build` makes the same example into a page for a browser. Then open `dist/main/index.html`: it says "Hello.", in the colours, fonts and sizes of the Madav House theme.
 
 ## Where things are
 
@@ -27,6 +27,7 @@ Read the plan: open `docs/status-report.html`. It shows what is built, in which 
 | `docs/materials/` | What was found while the old Studio was read |
 | `packages/` | The parts of the Studio, one folder each. Today only an example |
 | `apps/` | What a person runs. Today only an example |
+| `design/house-theme/` | The Madav House theme: a copy of the one the project `madavai/madav-house-theme` publishes, never edited here |
 | `old-studio/` | The copy of the old Studio, unchanged. The parts are taken out of it one at a time, and it is removed when it is empty |
 | `tools/` | The checks, and the programs that keep the plan and the page |
 | `.claude/` | How the agents work here |
