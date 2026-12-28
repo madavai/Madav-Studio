@@ -382,7 +382,7 @@ These seem to serve nothing any more. Whether each is moved or left behind is th
 | `templates/oldlinks.js` | A one-time repair of slides made until 11 December 2026. |
 | `engine/ingest/leadership.py` | It reads back a page that has left the app; only an old file can be read. |
 | `engine/ingest/chr.py, incidents.py, projectplan.py, resources.py` | What they write is put on no page by the build. |
-| `templates/ingest.js, lines 970-1534` | Five fixed readers for which the reading found no caller in the app; the checks use them. |
+| `templates/ingest.js, lines 970-1534` as read; lines 1039-1513 and 1594-1683 in the copy | Five fixed readers for which the reading found no caller in the app; the checks use them. |
 | `engine/pull.py` | Its list of addresses is empty today, so it fetches nothing. |
 | `engine/report.py` | Switched off today, with no address to send to. |
 | `templates/styles/portal.css, lines 420-693` | Leftovers of pages that were removed. |
@@ -403,18 +403,38 @@ Seen by reading, not tried in the app.
 | `templates/ingest.js` | Line 1903: a name is never declared, so it is shared by the whole page. |
 | `templates/sortcard.js` | Two entries of its list of words are empty by a stray comma. |
 
-## Places that are still not certain
+## Places that were not certain
 
-| File | Placed for now | Why it is not certain |
-|---|---|---|
-| `templates/endless.js` | One door for every action | Knows no step and no surface: it is a watcher over the whole page. No ground part is named for drawing or motion; screen care fits only loosely. |
-| `templates/filelook.js` | Hand on | Four subjects in one file; only the third stretch is about a downloaded page. |
-| `templates/shell.css` | The shell | Split it; about 25 parts, no one owner. Cut: main blocks only. |
-| `templates/shell/archive.js` | The shell | Only the shelf is the shell's. |
-| `templates/shell/drive.js` | Bring in | More than half of it is keeping the work in a drive, not bringing a file in. |
-| `templates/shell/shared.js` | The shell | Seven subjects; the largest: the assistant. |
-| `templates/shell/views.js` | The shell | Four subjects; the last 290 lines write files. |
-| `templates/styles/portal.css` | Chart: what every chart shares | Split it; charts are only a part. Cut: main blocks only. |
+Decided by the owner on 28 December 2026, in step 4 (decision 47). The rows of `docs/reference/where-every-file-goes.md` say the same.
+
+| File | Placed by the reading | Why it was not certain | Decided |
+|---|---|---|---|
+| `templates/endless.js` | One door for every action | Knows no step and no surface: it is a watcher over the whole page. No ground part is named for drawing or motion; screen care fits only loosely. | `packages/ground-door` |
+| `templates/filelook.js` | Hand on | Four subjects in one file; only the third stretch is about a downloaded page. | `packages/tool-hand-on` |
+| `templates/shell.css` | The shell | Split it; about 25 parts, no one owner. Cut: main blocks only. | `apps/studio`, for what is left once every part's block is cut out |
+| `templates/shell/archive.js` | The shell | Only the shelf is the shell's. | `apps/studio` |
+| `templates/shell/drive.js` | Bring in | More than half of it is keeping the work in a drive, not bringing a file in. | `packages/ground-keeping`, with only choosing a file in the drive as a stretch of `tool-bring-in`: signing in to the drive serves keeping too, and the ground may not ask a tool |
+| `templates/shell/shared.js` | The shell | Seven subjects; the largest: the assistant. | `apps/studio` |
+| `templates/shell/views.js` | The shell | Four subjects; the last 290 lines write files. | `apps/studio` |
+| `templates/styles/portal.css` | Chart: what every chart shares | Split it; charts are only a part. Cut: main blocks only. | `packages/object-chart`, for what is left after the cuts |
+
+## Read again on 28 December 2026
+
+The copy is one day newer than the reading. The 38 files of `templates/` and `engine/` that changed were read again, whole, in step 4; what changed in each stands in `docs/reference/where-every-file-goes.md`, "What is newer than the reading".
+The numbers and tables above are those of the reading. What the second reading changes in them:
+
+| File | What is different now |
+|---|---|
+| `templates/ingest.js` | A new stretch for Values and their cleaners, lines 1514-1593: another table of a sheet counted, and what a person chose on it. It stands in the middle of the five fixed readers that are left behind. The second reader in the page builder has none of the new rules for two tables on a sheet, so the two readers are further apart. |
+| `templates/assist.js` | A new stretch for A place in a host product, lines 255-271: the app in Madav's window, speaking through the connector file. A second way of standing in a host, beside the messages. |
+| `templates/viewer.js` | Written twice, new: which rows a tile that compares two periods is counted on, beside the new `templates/views/lib/widgets/apiece.js`. |
+| `templates/assistant.json` | What an assistant is told now stands in it twice, for one with tools and one without: a rule changed in one is changed in the other by hand. |
+| `engine/build/assist.py` | The build now reads a file outside `templates/` and `engine/`: `madav/madav-connector.js`. Without it the build fails. |
+| `templates/views/lib/widgets/parts.txt` | The chart engine is joined from 52 parts, not 51: `apiece.js` is new, and the forms, lines, pivots and goals lean on it. |
+| `templates/shell/themes.js` | Two stretches of the reading began too early: sharing through the store is lines 517-614, what others may ask is lines 1005-1012. |
+
+Seen while reading again, not tried in the app, and not mended in the move: in `templates/ingest.js` the reader now calls itself while the table it found is kept in one shared name, so an inner call may leave another table for the outer one (line 2606);
+and line 3669 calls the workbook's `beside` where the unsaved typing seems to mean its own. Both are for the coordinator to write down as steps for Later, if they hold.
 
 ## How the reading was made
 

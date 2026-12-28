@@ -28,6 +28,7 @@ Today the old Studio lies in `old-studio/` as an unchanged copy, and of the new 
 | Beside the tiers | `docs/reference/beside-the-tiers.md` | When you need the page builder, the check programs, the unit checks or the content. |
 | What the first reading found | `docs/reference/what-the-first-reading-found.md` | For what the old Studio does not have, and what the first nine readers noticed. |
 | The copy, as it stands | `docs/reference/the-copy.md` | Before the copy is touched: where it is, what was checked and what was not. |
+| Where every file goes | `docs/reference/where-every-file-goes.md` | Before a file is moved: one row a file of the old Studio, with its place. Every step that moves something marks its own rows there, and no others. |
 | What this is, and is not | `docs/reference/what-this-is-and-is-not.md` | To know how far to trust these pages. |
 
 The pages were written on 27 December 2026, before anything was moved. They say what is planned, and what the old Studio holds today. Whoever changes how something works corrects its page in the same pull request.
