@@ -35,6 +35,8 @@ It took over from `session_01R7sWUJiS4t6Wjso1Si98Nv`, which has stopped: if the 
 - The close of stage 1: walkthrough `session_01R7sWUM7cdZ3fNRXMnogQqf`, started 19:50 UTC, `claude-opus-5-6` at `medium`. It runs this project's checks and `node tools/old-red.mjs` whole, about six and a half hours, on a fresh copy, and reports to the coordinator. It changes nothing.
 - Step 245, a red check (the block of the walk at line 827): worker `session_01R7sWUJJ2NSdjMVpk6KHLQf`, started 20:23 UTC, `claude-opus-5-6` at `medium`, branch `claude/step-245-a-red-check-the-page-s-kpis`. No pull request yet.
   It may change that one check inside `old-studio/`, and nothing of the app. It meets the other mend of a check in `tools/old-red-known.json`, `the-red-checks.md` and `the-copy.md`.
+- Step 265, a red check (the pressed point F516): worker `session_01R7sWUK1jcQYVwiUzo74dLm`, started 20:45 UTC, `claude-opus-5-6` at `medium`, branch `claude/step-265-a-red-check-f516`. No pull request yet.
+  It may change that one check inside `old-studio/`, and nothing of the app.
 
 ### When a reviewer says "passes"
 
@@ -55,7 +57,8 @@ It took over from `session_01R7sWUJiS4t6Wjso1Si98Nv`, which has stopped: if the 
   2. Done on 28 December 2026, while the walk ran (the owner's yes): the rules are updated from the template at `f227ac7`.
      `AGENTS.md` has one new line under "Everyone" ("The locks are on") and two lines joined; `.claude/settings.json` tells a session and a subagent at their start that the locks are on; `tools/locks-on.test.mjs` is new.
      `tools/gate.mjs` and `tools/setup.mjs` keep the project's lines; the template did not change them.
-  3. Does stage 2 need anything of `DTCKit/DTCKit` that is not in `old-studio/`? If it does, the owner is told before anything goes on.
+  3. Checked on 28 December 2026: stage 2 needs nothing of `DTCKit/DTCKit` that is not in `old-studio/`. The copy lacks only `private/`; the old builder does not read it, and every check of step 3 ran without it.
+     The old Studio's main branch is still at `0bb31357`, the state of the copy. Its five paused pull requests are not needed for stage 2 (decision 13). The owner was told.
   4. Handover (the skill `handoff`) to a new coordinator, started with the Madav-Studio repository alone. This session has two (it added `DTCKit/DTCKit` at 07:14 UTC), and then the app does not run the project's own locks.
   5. The new coordinator first tells the owner whether it was told "The locks are on". If it was not, it starts no worker and tells him.
   6. Then it starts stage 2, as agreed. It and its workers add no second repository to their sessions: a brief never asks for one.
