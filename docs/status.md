@@ -30,7 +30,7 @@ It took over from `session_01R7sWUJiS4t6Wjso1Si98Nv`, which has stopped: if the 
 - Step 3, the old Studio's checks run here: worker `session_01R7sWUJSLgTNCC2QAsKJSm3`, started 07:03 UTC, `claude-opus-5-6` at `high`, branch `claude/step-3-the-old-studio-s-checks-run-here`. No pull request yet.
   Its reviewer also decides on each check that tests the old project's rule pages and not the app: does it stay behind?
 - Step 4, every file has its place: worker `session_01R7sWUKRZLNnArDQBsxHey2`, started 07:11 UTC, `claude-fable-5-2` at `medium`, branch `claude/step-4-every-file-has-its-place`, pull request 27, ready at 07:24 UTC: 2,183 rows, its checks pass.
-  In review since 07:25 UTC: reviewer `session_01R7sWUKhNLfxatDWTqdx7U9`, `claude-fable-5-2` at `medium`. The worker changes seven rows by decision 48 meanwhile.
+  In review since 07:25 UTC: reviewer `session_01R7sWUKhNLfxatDWTqdx7U9`, `claude-fable-5-2` at `medium`. The worker changes seven rows by decision 50 meanwhile.
   It asked ten places at 07:16 UTC (the eight, the new `madav/`, the old project's own papers). The owner answered them all (decision 47), and the worker was told at 07:20 UTC.
   It has `docs/materials/changed-since-the-reading.md`, and the patch of `templates/` and `engine/` on the branch `claude/scratch-since-the-reading`: never merged, deleted when step 4 merges.
   The old Studio, `DTCKit/DTCKit`, is added to the coordinator's session to read. Names and those two folders alone were fetched.
@@ -49,8 +49,9 @@ It took over from `session_01R7sWUJiS4t6Wjso1Si98Nv`, which has stopped: if the 
   Step 8: its worker adds the repository `madavai/madav-house-theme` to read, and runs the skill `update-theme`. It reports the theme's date; the coordinator writes "The House theme" and "Screens" into `CLAUDE.md`. `old-studio/` is no screen for that check.
 - Each pull request of a worker is reviewed by a session of its own, tagged `reviewer`, before it merges. The step is Done when the reviewer has tried every line and it stands under "Tried".
 - The coordinator's own changes go on a branch `claude/coordinator-<number>`, a new one after each merge: a forced push is not allowed here.
-- The memory check counts wrongly, to 400,000 tokens, and is repaired in the template. No handover on its count: one compact is allowed, then a handover at 70% of the second round (decision 45).
-  If it refuses a new worker, wait for the repair on `main` and merge it in. Step 7 waits for steps 2 and 6.
+- The memory check is repaired (pull request 21, decision 48): it counts to where this session is compacted, and says when. One compaction is allowed; the handover is at 70% of the round after it, and at once after a second.
+  After its first compaction the coordinator tells the owner what `node tools/memory-check.mjs --show` says: he asked for it.
+- The papers of a merge go to `main` in one pull request (decision 49). Between merges the status file is kept on the coordinator's own branch.
 - The sessions of steps 2 and 5 (two workers, two reviewers) are archived.
 - The briefs: `docs/briefs/`, one a step, written before its worker starts. A worker is a session of its own, tagged `worker`; a reviewer too, tagged `reviewer`.
 - The old Studio is `DTCKit/DTCKit`, branch `main`. The owner paused it on 28 December 2026, 06:20 UTC ("Pause everything."). Its newest state then: `0bb31357`, 2,183 files outside `private/`.
@@ -73,7 +74,7 @@ It hands over at 66% of the memory check's count, with two reviews running: what
 
 ### Faults found since the last handover
 
-None in the product. In the tools: the memory check counts to 400,000 tokens, and this session's own setting compacts it near 900,000. The owner was told. It is the template's to mend, not this build's.
+None in the product. In the tools: the memory check counted wrongly. It is repaired on `main` (pull request 21).
 
 ### What the second coordinator found missing
 
@@ -98,7 +99,7 @@ None.
   New too: `madav/` (5 files) and `madav.product.json`. No page of the plan or the reference names them: they are read and given their place in step 4.
   Its reviewer adds: `docs/reference/the-copy.md` names only `madav/` and `madav.product.json` as new outside those two folders. More is new, among it 13 files in `tools/`, 14 in `tests/` and `site/madav-connector.js`. The command on that page lists them all.
 - For the brief of the step that builds the shell: the guard of step 5 refuses a name put together as it runs in `apps/` too.
-- For the brief of step 8: the old copy of the theme's values, `old-studio/themes/house.json`, stays behind (decision 48), and `engine/theme.py` reads it until the page builder is replaced.
+- For the brief of step 8: the old copy of the theme's values, `old-studio/themes/house.json`, stays behind (decision 50), and `engine/theme.py` reads it until the page builder is replaced.
 - For the briefs of steps 48 and 216: in the copy, the left-behind stretch of `ingest.js` is lines 1039-1513 and 1594-1683. A step names lines as read on 27 December; `where-every-file-goes.md` has the copy's lines.
 - For the brief of step 6: no short names for parts in `tsconfig.json` or in the tool that builds the page. The guard of step 5 does not see through them.
 - For the owner, after step 5 merges: one line for `CLAUDE.md`, under "Commands", proposed by its worker: "The guard of the tiers: `node tools/check-tiers.mjs` (the gate runs it too)".
