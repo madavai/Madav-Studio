@@ -1,0 +1,1578 @@
+{
+ "about": "Column kinds (step HF4, the point F339): a kind changed never changes what a cell holds. Each file is read, every column is given every other kind and set back (tools/check-kinds.mjs, run by tests/test_kinds.py). `lines`: a text file; `book`: a workbook, written by tools/workbooks.mjs (a cell with `s` wears that number form). `want`: answers worked out by hand, for a column under a figure's kind: how many true figures and their sum.",
+ "files": {
+  "scores": {
+   "lines": [
+    "Team,Score,Cost,Tax,Day,Units,Code",
+    "A,10,$10.50,25%,2026-01-05,3,x1",
+    "B,20,-$3.25,10%,2026-02-06,-2,x2",
+    "C,,$1.00,,2026-03-07,0,",
+    "D,n/a,,5%,soon,,x4",
+    "E,word,$0.00,7.5%,,5,x5",
+    "F,30,$2.00,0%,2026-04-08,1,x6"
+   ],
+   "want": {
+    "Score": {
+     "n": 3,
+     "sum": 60,
+     "average": 20,
+     "words": 1
+    },
+    "Cost": {
+     "n": 5,
+     "sum": 10.25
+    },
+    "Tax": {
+     "n": 5,
+     "sum": 47.5
+    },
+    "Units": {
+     "n": 5,
+     "sum": 7
+    },
+    "Code": {
+     "n": 0,
+     "sum": 0,
+     "words": 5
+    },
+    "Team": {
+     "n": 0,
+     "sum": 0,
+     "words": 6
+    },
+    "Day": {
+     "n": 0,
+     "sum": 0
+    }
+   }
+  },
+  "more": {
+   "lines": [
+    "Name,Weight,Euro,Cad,Real,Loss,When,Due,Note,Mix",
+    "a,5 kg,\"1.234,50 €\",CA$10.50,R$ 5,(12),2026-01-05 14:30,15/02/2026,-,5 kg",
+    "b,12 kg,\"-3,25 €\",CA$3.00,R$ 7,-4,2026-02-06,03/03/2026,ok,3 m",
+    "c,,\"0,00 €\",,R$ 0,0,,,,7 kg",
+    "d,n/a,\"7,00 €\",CA$1.25,,(3.5),2026-03-01,soon,#N/A,2 m",
+    "e,7 kg,,CA$0.00,R$ 1,8,later,01/04/2026,x,"
+   ],
+   "want": {
+    "Weight": {
+     "n": 3,
+     "sum": 24
+    },
+    "Euro": {
+     "n": 4,
+     "sum": 1238.25
+    },
+    "Loss": {
+     "n": 5,
+     "sum": -11.5
+    },
+    "Mix": {
+     "n": 0,
+     "sum": 0
+    },
+    "Note": {
+     "n": 0,
+     "sum": 0,
+     "words": 2
+    },
+    "Due": {
+     "n": 0,
+     "sum": 0
+    }
+   }
+  },
+  "codes": {
+   "about": "What a reviewer pressed: codes that read as figures (007, 0044, 1e5), a figure typed with a nought at its end (10.50), dates among words, two days of one month.",
+   "lines": [
+    "Shop,Code,Note,Seen",
+    "N,007,10.50,2026-01-05",
+    "S,010,abc,2026-01-20",
+    "N,A12,2026-02-03,soon",
+    "S,0044,,x",
+    "N,1234567890123456789,-5,y",
+    "S,1e5,x,z"
+   ],
+   "want": {
+    "Note": {
+     "n": 2,
+     "sum": 5.5,
+     "words": 3
+    }
+   }
+  },
+  "hours": {
+   "about": "A workbook's own number forms: hours (hh:mm), money shown with two decimals over a third, per cents, thousands apart. Set back to a figure, each column has its figures and its form again.",
+   "book": [
+    [
+     "Item",
+     "Hours",
+     "Paid",
+     "Share",
+     "Units"
+    ],
+    [
+     "Pens",
+     {
+      "v": 0.6041666666666666,
+      "s": "hours"
+     },
+     {
+      "v": 1239.903,
+      "s": "money"
+     },
+     {
+      "v": 0.25,
+      "s": "pct"
+     },
+     {
+      "v": 12000,
+      "s": "thousand"
+     }
+    ],
+    [
+     "Ink",
+     {
+      "v": 0.34375,
+      "s": "hours"
+     },
+     {
+      "v": -3.25,
+      "s": "money"
+     },
+     {
+      "v": 0.1,
+      "s": "pct"
+     },
+     {
+      "v": 3,
+      "s": "thousand"
+     }
+    ],
+    [
+     "Pads",
+     null,
+     {
+      "v": 1,
+      "s": "money"
+     },
+     null,
+     {
+      "v": 4500,
+      "s": "thousand"
+     }
+    ],
+    [
+     "Gum",
+     {
+      "v": 0.03125,
+      "s": "hours"
+     },
+     null,
+     {
+      "v": 0.05,
+      "s": "pct"
+     },
+     null
+    ],
+    [
+     "Caps",
+     "n/a",
+     {
+      "v": 0,
+      "s": "money"
+     },
+     {
+      "v": 0.075,
+      "s": "pct"
+     },
+     {
+      "v": -20,
+      "s": "thousand"
+     }
+    ],
+    [
+     "Tape",
+     {
+      "v": 0.9993055555555556,
+      "s": "hours"
+     },
+     {
+      "v": 2,
+      "s": "money"
+     },
+     {
+      "v": 0,
+      "s": "pct"
+     },
+     {
+      "v": 7,
+      "s": "thousand"
+     }
+    ]
+   ],
+   "want": {}
+  }
+ },
+ "hurt": {
+  "about": "A record as the rule before step HF4 left it: Score made a figure, the empty cell, n/a and the word written as 0, the word lost; the row of the word is still named, and n/a still stands beside its 0. Told: the word and n/a, two cells; the empty cell cannot be.",
+  "record": {
+   "title": "Scores",
+   "source": {
+    "file": "scores.csv",
+    "rows": 6
+   },
+   "dims": {
+    "d0": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F"
+    ]
+   },
+   "cols": [
+    "d0",
+    "m0"
+   ],
+   "sums": [
+    "m0"
+   ],
+   "labels": {
+    "d0": "Team",
+    "m0": "Score"
+   },
+   "month": "",
+   "rows": [
+    [
+     0,
+     10,
+     null
+    ],
+    [
+     1,
+     20,
+     null
+    ],
+    [
+     2,
+     0,
+     null
+    ],
+    [
+     3,
+     0,
+     "n/a"
+    ],
+    [
+     4,
+     0,
+     null
+    ],
+    [
+     5,
+     30,
+     null
+    ]
+   ],
+   "said": [
+    "m0"
+   ],
+   "words": {
+    "m0": [
+     4
+    ]
+   },
+   "avg": [
+    "m0"
+   ],
+   "kinds": {
+    "Score": "avg"
+   }
+  },
+  "said": "2 cells that held no figure stand as 0 since its kind was changed, and its empty cells may too. Upload the file again or bring back an earlier version to have them as they were.",
+  "typed": "2 cells that held no figure stand as 0 since its kind was changed, and its empty cells may too. Change a cell in Edit and save to have them read again.",
+  "n": 2,
+  "month": {
+   "about": "The month made a figure before step HF4: 0 on every row, the days still beside them.",
+   "record": {
+    "title": "Days",
+    "source": {
+     "file": "days.csv",
+     "rows": 4
+    },
+    "dims": {
+     "d0": [
+      "a",
+      "b",
+      "c",
+      "d"
+     ]
+    },
+    "cols": [
+     "d0",
+     "m0"
+    ],
+    "sums": [
+     "m0"
+    ],
+    "labels": {
+     "d0": "Item",
+     "m0": "Day"
+    },
+    "month": "",
+    "rows": [
+     [
+      0,
+      0,
+      46027
+     ],
+     [
+      1,
+      0,
+      46059
+     ],
+     [
+      2,
+      0,
+      "soon"
+     ],
+     [
+      3,
+      0,
+      null
+     ]
+    ],
+    "said": [
+     "m0"
+    ],
+    "kinds": {
+     "Day": "sum"
+    }
+   },
+   "n": 3
+  },
+  "null": {
+   "about": "A figure made a grouping before step HF4: its empty cells named null.",
+   "record": {
+    "title": "Costs",
+    "source": {
+     "file": "costs.csv",
+     "rows": 4
+    },
+    "dims": {
+     "d0": [
+      "a",
+      "b",
+      "c",
+      "d"
+     ],
+     "d1": [
+      "10.5",
+      "null",
+      "-3.25"
+     ]
+    },
+    "cols": [
+     "d0",
+     "d1"
+    ],
+    "sums": [],
+    "labels": {
+     "d0": "Item",
+     "d1": "Cost"
+    },
+    "month": "",
+    "rows": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    "kinds": {
+     "Cost": "dim"
+    }
+   },
+   "n": 2,
+   "said": "2 empty cells are named null since its kind was changed. Upload the file again or bring back an earlier version to have them as they were."
+  }
+ },
+ "reread": {
+  "about": "What the second reviewer pressed: codes a figure and dates among words the month while the sheet is saved or a newer file comes in. 7+7+44+100000 = 100058.",
+  "lines": [
+   "Ref,Sales,Seen,Ver",
+   "007,100,2026-03-02,1.10",
+   "7,200,2026-03-19,1.1",
+   "0044,5,soon,1.2",
+   "1e5,7,x,2"
+  ],
+  "sum": 100058,
+  "more": [
+   "010,1,2026-03-28,3",
+   "10.50,2,2026-04-01,4"
+  ],
+  "plain": [
+   "Ref,Sales,Seen,Ver",
+   "10.50,1,2026-03-05,1",
+   "10.5,2,2026-03-06,2",
+   "8,3,2026-03-07,3"
+  ],
+  "ways": [
+   [],
+   [
+    "save"
+   ],
+   [
+    "newer"
+   ],
+   [
+    "save",
+    "newer"
+   ],
+   [
+    "newer",
+    "save"
+   ],
+   [
+    "save",
+    "save"
+   ],
+   [
+    "add"
+   ],
+   [
+    "save",
+    "add"
+   ],
+   [
+    "newer",
+    "add"
+   ],
+   [
+    "add",
+    "save"
+   ],
+   [
+    "add",
+    "add"
+   ]
+  ],
+  "pool": [
+   "007",
+   "7",
+   "1.10",
+   "1.1",
+   "1e5",
+   "10.50",
+   "0.0",
+   "0",
+   "-5",
+   "(12)",
+   "1,200.50",
+   "1.234,50",
+   "5 kg",
+   "$10.50",
+   "$7",
+   "10.50 €",
+   "25%",
+   "7.5%",
+   "n/a",
+   "-",
+   "",
+   "word",
+   "soon",
+   "2026-03-02",
+   "2 Mar 2026",
+   "02/03/2026",
+   "2026-03",
+   "Mar 2026",
+   "March 2026",
+   "2026-03-02 14:30",
+   "14:30",
+   "#N/A",
+   "1.2k",
+   "null",
+   "A12",
+   "20260302",
+   "2026"
+  ],
+  "bookways": [
+   [
+    "newer"
+   ],
+   [
+    "add"
+   ],
+   [
+    "newer",
+    "add"
+   ],
+   [
+    "add",
+    "add"
+   ]
+  ],
+  "cells": [
+   {
+    "v": 0.25,
+    "s": "pct"
+   },
+   {
+    "v": 0.075,
+    "s": "pct"
+   },
+   {
+    "v": 0.1,
+    "s": "pct"
+   },
+   {
+    "v": 10.5,
+    "s": "money"
+   },
+   {
+    "v": 7,
+    "s": "money"
+   },
+   {
+    "v": -3.25,
+    "s": "money"
+   },
+   7,
+   10.5,
+   0,
+   "tbd",
+   "open",
+   "n/a",
+   "007",
+   "$7",
+   "25%",
+   "1.10",
+   null,
+   {
+    "v": 0.3125,
+    "s": "hours"
+   },
+   {
+    "v": 12000,
+    "s": "thousand"
+   }
+  ],
+  "signs": [
+   [
+    "$10.50",
+    "$7.00",
+    "$30.00"
+   ],
+   [
+    "€30.00",
+    "€5.00"
+   ],
+   [
+    "$7",
+    "$30"
+   ],
+   [
+    "25%",
+    "10%"
+   ],
+   [
+    "7.5%",
+    "25%"
+   ],
+   [
+    "5",
+    "12"
+   ],
+   [
+    "1.5",
+    "10.50"
+   ],
+   [
+    "\"$1,234.50\"",
+    "$10.00"
+   ],
+   [
+    "\"1,200\"",
+    "300"
+   ],
+   [
+    "£3.10"
+   ],
+   [
+    "tbd",
+    "n/a",
+    ""
+   ],
+   [
+    "-$3.25",
+    "($4.00)"
+   ]
+  ]
+ },
+ "added": [
+  {
+   "what": "per cents among words averaged: 25% is one name of 140",
+   "old": {
+    "lines": [
+     "Shop,Rate,Sales",
+     "s,25%,100",
+     "s,10%,50",
+     "s,tbd,1",
+     "s,open,2",
+     "s,later,3"
+    ]
+   },
+   "more": {
+    "lines": [
+     "Shop,Rate,Sales",
+     "s,25%,40",
+     "s,10%,1"
+    ]
+   },
+   "col": "Rate",
+   "kind": "avg",
+   "says": [
+    "25%",
+    "10%",
+    "tbd",
+    "open",
+    "later",
+    "25%",
+    "10%"
+   ],
+   "tot": {
+    "n": 4,
+    "sum": 70
+   },
+   "sales": {
+    "25%": 140,
+    "10%": 51,
+    "tbd": 1,
+    "open": 2,
+    "later": 3
+   },
+   "form": {
+    "k": "pct",
+    "d": 0
+   }
+  },
+  {
+   "what": "money among words added up, decimals apart: $7 and $7.00 stay two names",
+   "old": {
+    "lines": [
+     "Shop,Paid,Sales",
+     "s,$10.50,100",
+     "s,$7,50",
+     "s,tbd,1",
+     "s,open,2"
+    ]
+   },
+   "more": {
+    "lines": [
+     "Shop,Paid,Sales",
+     "s,$10.50,40",
+     "s,$7.00,1"
+    ]
+   },
+   "col": "Paid",
+   "kind": "sum",
+   "says": [
+    "$10.50",
+    "$7",
+    "tbd",
+    "open",
+    "$10.50",
+    "$7.00"
+   ],
+   "tot": {
+    "n": 4,
+    "sum": 35
+   },
+   "sales": {
+    "$10.50": 140,
+    "$7": 50,
+    "tbd": 1,
+    "open": 2,
+    "$7.00": 1
+   }
+  },
+  {
+   "what": "a file without a sign added to per cents among words: 25 and 25% stay two",
+   "old": {
+    "lines": [
+     "Shop,Rate,Sales",
+     "s,25%,100",
+     "s,x,1",
+     "s,y,2"
+    ]
+   },
+   "more": {
+    "lines": [
+     "Shop,Rate,Sales",
+     "s,25,40"
+    ]
+   },
+   "col": "Rate",
+   "kind": "avg",
+   "says": [
+    "25%",
+    "x",
+    "y",
+    "25"
+   ],
+   "tot": {
+    "n": 2,
+    "sum": 50
+   },
+   "sales": {
+    "25": 40,
+    "25%": 100,
+    "x": 1,
+    "y": 2
+   }
+  },
+  {
+   "what": "a plain money column, no kind changed, keeps its $",
+   "old": {
+    "lines": [
+     "Shop,Paid",
+     "a,$10.50",
+     "b,$7.00"
+    ]
+   },
+   "more": {
+    "lines": [
+     "Shop,Paid",
+     "c,$30.00"
+    ]
+   },
+   "col": "Paid",
+   "says": [
+    "$10.50",
+    "$7.00",
+    "$30.00"
+   ],
+   "tot": {
+    "n": 3,
+    "sum": 47.5
+   },
+   "form": {
+    "k": "cur",
+    "cur": "USD",
+    "d": 2
+   }
+  },
+  {
+   "what": "a plain column of per cents keeps its %",
+   "old": {
+    "lines": [
+     "Shop,Rate",
+     "a,25%",
+     "b,10%"
+    ]
+   },
+   "more": {
+    "lines": [
+     "Shop,Rate",
+     "c,7.5%"
+    ]
+   },
+   "col": "Rate",
+   "says": [
+    "25%",
+    "10%",
+    "7.5%"
+   ],
+   "tot": {
+    "n": 3,
+    "sum": 42.5
+   },
+   "form": {
+    "k": "pct"
+   }
+  },
+  {
+   "what": "dollars and euros: no one sign, each cell its own",
+   "old": {
+    "lines": [
+     "Shop,Paid",
+     "a,$10.50",
+     "b,$7.00"
+    ]
+   },
+   "more": {
+    "lines": [
+     "Shop,Paid",
+     "c,\"€30.00\""
+    ]
+   },
+   "col": "Paid",
+   "says": [
+    "$10.50",
+    "$7.00",
+    "€30.00"
+   ],
+   "tot": {
+    "n": 0,
+    "sum": 0
+   },
+   "form": null
+  },
+  {
+   "what": "plain figures met by money: the 5 stays a 5",
+   "old": {
+    "lines": [
+     "Shop,Paid",
+     "a,5",
+     "b,6"
+    ]
+   },
+   "more": {
+    "lines": [
+     "Shop,Paid",
+     "c,$30.00"
+    ]
+   },
+   "col": "Paid",
+   "says": [
+    "5",
+    "6",
+    "$30.00"
+   ],
+   "tot": {
+    "n": 3,
+    "sum": 41
+   },
+   "form": null
+  },
+  {
+   "what": "a workbook's money and no kind changed",
+   "old": {
+    "book": [
+     [
+      "Shop",
+      "Paid"
+     ],
+     [
+      "a",
+      {
+       "v": 10.5,
+       "s": "money"
+      }
+     ],
+     [
+      "b",
+      {
+       "v": 7,
+       "s": "money"
+      }
+     ]
+    ]
+   },
+   "more": {
+    "book": [
+     [
+      "Shop",
+      "Paid"
+     ],
+     [
+      "c",
+      {
+       "v": 30,
+       "s": "money"
+      }
+     ]
+    ]
+   },
+   "col": "Paid",
+   "says": [
+    "$10.50",
+    "$7.00",
+    "$30.00"
+   ],
+   "tot": {
+    "n": 3,
+    "sum": 47.5
+   }
+  },
+  {
+   "what": "a workbook's hours stay hours",
+   "old": {
+    "book": [
+     [
+      "Shop",
+      "Spent"
+     ],
+     [
+      "a",
+      {
+       "v": 0.3125,
+       "s": "hours"
+      }
+     ],
+     [
+      "b",
+      {
+       "v": 0.5,
+       "s": "hours"
+      }
+     ]
+    ]
+   },
+   "more": {
+    "book": [
+     [
+      "Shop",
+      "Spent"
+     ],
+     [
+      "c",
+      {
+       "v": 0.25,
+       "s": "hours"
+      }
+     ]
+    ]
+   },
+   "col": "Spent",
+   "says": [
+    "7:30",
+    "12:00",
+    "6:00"
+   ],
+   "tot": {
+    "n": 3,
+    "sum": 1.0625
+   }
+  },
+  {
+   "what": "a workbook's per cents among words averaged",
+   "old": {
+    "book": [
+     [
+      "Shop",
+      "Rate",
+      "Sales"
+     ],
+     [
+      "s",
+      {
+       "v": 0.25,
+       "s": "pct"
+      },
+      100
+     ],
+     [
+      "s",
+      {
+       "v": 0.1,
+       "s": "pct"
+      },
+      50
+     ],
+     [
+      "s",
+      "tbd",
+      1
+     ],
+     [
+      "s",
+      "open",
+      2
+     ],
+     [
+      "s",
+      "later",
+      3
+     ]
+    ]
+   },
+   "more": {
+    "book": [
+     [
+      "Shop",
+      "Rate",
+      "Sales"
+     ],
+     [
+      "s",
+      {
+       "v": 0.25,
+       "s": "pct"
+      },
+      40
+     ]
+    ]
+   },
+   "col": "Rate",
+   "kind": "avg",
+   "says": [
+    "25%",
+    "10%",
+    "tbd",
+    "open",
+    "later",
+    "25%"
+   ],
+   "tot": {
+    "n": 3,
+    "sum": 60
+   },
+   "sales": {
+    "25%": 140,
+    "10%": 50,
+    "tbd": 1,
+    "open": 2,
+    "later": 3
+   },
+   "names": [
+    "25%",
+    "10%",
+    "tbd",
+    "open",
+    "later",
+    "25%"
+   ]
+  },
+  {
+   "what": "a column of two signs stays one of two: dollars, euros and euros again",
+   "old": {
+    "lines": [
+     "Shop,Paid",
+     "s,$10.50",
+     "s,$7.00",
+     "s,€30.00"
+    ]
+   },
+   "more": {
+    "lines": [
+     "Shop,Paid",
+     "s,€5.00"
+    ]
+   },
+   "col": "Paid",
+   "says": [
+    "$10.50",
+    "$7.00",
+    "€30.00",
+    "€5.00"
+   ],
+   "tot": null,
+   "form": null
+  },
+  {
+   "what": "and met by dollars alone: the euros stay euros",
+   "old": {
+    "lines": [
+     "Shop,Paid",
+     "s,$10.50",
+     "s,$7.00",
+     "s,€30.00"
+    ]
+   },
+   "more": {
+    "lines": [
+     "Shop,Paid",
+     "s,$7.00"
+    ]
+   },
+   "col": "Paid",
+   "says": [
+    "$10.50",
+    "$7.00",
+    "€30.00",
+    "$7.00"
+   ],
+   "tot": null,
+   "form": null
+  },
+  {
+   "what": "dollars met by a file of two signs",
+   "old": {
+    "lines": [
+     "Shop,Paid",
+     "s,$10.50",
+     "s,$7.00"
+    ]
+   },
+   "more": {
+    "lines": [
+     "Shop,Paid",
+     "s,$7.00",
+     "s,€30.00"
+    ]
+   },
+   "col": "Paid",
+   "says": [
+    "$10.50",
+    "$7.00",
+    "$7.00",
+    "€30.00"
+   ],
+   "tot": {
+    "n": 0,
+    "sum": 0
+   },
+   "form": null
+  },
+  {
+   "what": "money and a per cent: 25% is never $0.25",
+   "old": {
+    "lines": [
+     "Shop,Paid",
+     "s,$10.50",
+     "s,25%",
+     "s,$7.00"
+    ]
+   },
+   "more": {
+    "lines": [
+     "Shop,Paid",
+     "s,$7.00"
+    ]
+   },
+   "col": "Paid",
+   "says": [
+    "$10.50",
+    "25%",
+    "$7.00",
+    "$7.00"
+   ],
+   "tot": {
+    "n": 4,
+    "sum": 49.5
+   },
+   "form": null
+  },
+  {
+   "what": "a form that hides decimals never costs the figure: 1.10 among $7 is no $1",
+   "old": {
+    "lines": [
+     "Shop,Paid",
+     "s,1.10",
+     "s,$7",
+     "s,$7"
+    ]
+   },
+   "more": {
+    "lines": [
+     "Shop,Paid",
+     "s,25%",
+     "s,$7"
+    ]
+   },
+   "col": "Paid",
+   "says": [
+    "$1.1",
+    "$7",
+    "$7",
+    "25%",
+    "$7"
+   ],
+   "tot": {
+    "n": 5,
+    "sum": 47.1
+   },
+   "form": null
+  }
+ ],
+ "mixbook": {
+  "book": [
+   [
+    "Shop",
+    "Paid",
+    "Sales"
+   ],
+   [
+    "a",
+    {
+     "v": 10.5,
+     "s": "money"
+    },
+    1
+   ],
+   [
+    "b",
+    {
+     "v": 3,
+     "s": "money"
+    },
+    2
+   ],
+   [
+    "c",
+    7,
+    3
+   ],
+   [
+    "d",
+    "tbd",
+    4
+   ],
+   [
+    "e",
+    "open",
+    5
+   ]
+  ]
+ },
+ "grouped": [
+  {
+   "what": "per cents",
+   "old": {
+    "book": [
+     [
+      "Shop",
+      "Rate"
+     ],
+     [
+      "s",
+      {
+       "v": 0.25,
+       "s": "pct"
+      }
+     ],
+     [
+      "s",
+      {
+       "v": 0.075,
+       "s": "pct"
+      }
+     ],
+     [
+      "s",
+      null
+     ],
+     [
+      "s",
+      {
+       "v": -0.1,
+       "s": "pct"
+      }
+     ]
+    ]
+   },
+   "more": {
+    "book": [
+     [
+      "Shop",
+      "Rate"
+     ],
+     [
+      "s",
+      {
+       "v": 0.25,
+       "s": "pct"
+      }
+     ],
+     [
+      "s",
+      {
+       "v": 0.1,
+       "s": "pct"
+      }
+     ]
+    ]
+   },
+   "col": "Rate",
+   "names": [
+    "25%",
+    "7.5%",
+    "",
+    "-10%",
+    "25%",
+    "10%"
+   ],
+   "tot": {
+    "n": 5,
+    "sum": 57.5
+   },
+   "shows": [
+    "25%",
+    "7.5%",
+    "",
+    "-10%",
+    "25%",
+    "10%"
+   ]
+  },
+  {
+   "what": "money",
+   "old": {
+    "book": [
+     [
+      "Shop",
+      "Paid"
+     ],
+     [
+      "s",
+      {
+       "v": 10.5,
+       "s": "money"
+      }
+     ],
+     [
+      "s",
+      {
+       "v": 7,
+       "s": "money"
+      }
+     ]
+    ]
+   },
+   "more": {
+    "book": [
+     [
+      "Shop",
+      "Paid"
+     ],
+     [
+      "s",
+      {
+       "v": 10.5,
+       "s": "money"
+      }
+     ],
+     [
+      "s",
+      {
+       "v": 3,
+       "s": "money"
+      }
+     ]
+    ]
+   },
+   "col": "Paid",
+   "names": [
+    "$10.50",
+    "$7.00",
+    "$10.50",
+    "$3.00"
+   ],
+   "tot": {
+    "n": 4,
+    "sum": 31
+   },
+   "shows": [
+    "$10.50",
+    "$7.00",
+    "$10.50",
+    "$3.00"
+   ]
+  },
+  {
+   "what": "hours",
+   "old": {
+    "book": [
+     [
+      "Shop",
+      "Spent"
+     ],
+     [
+      "s",
+      {
+       "v": 0.3125,
+       "s": "hours"
+      }
+     ],
+     [
+      "s",
+      {
+       "v": 0.5,
+       "s": "hours"
+      }
+     ]
+    ]
+   },
+   "more": {
+    "book": [
+     [
+      "Shop",
+      "Spent"
+     ],
+     [
+      "s",
+      {
+       "v": 0.5,
+       "s": "hours"
+      }
+     ]
+    ]
+   },
+   "col": "Spent",
+   "names": [
+    "7:30",
+    "12:00",
+    "12:00"
+   ],
+   "tot": {
+    "n": 3,
+    "sum": 1.3125
+   },
+   "shows": [
+    "7:30",
+    "12:00",
+    "12:00"
+   ]
+  }
+ ],
+ "shown": {
+  "book": [
+   [
+    "Shop",
+    "Rate",
+    "Fee",
+    "Spent",
+    "Mix"
+   ],
+   [
+    "a",
+    {
+     "v": 0.25,
+     "s": "pct"
+    },
+    {
+     "v": 10.5,
+     "s": "money"
+    },
+    {
+     "v": 0.3125,
+     "s": "hours"
+    },
+    {
+     "v": 10.5,
+     "s": "money"
+    }
+   ],
+   [
+    "b",
+    {
+     "v": 0.075,
+     "s": "pct"
+    },
+    {
+     "v": 7,
+     "s": "money"
+    },
+    {
+     "v": 0.5,
+     "s": "hours"
+    },
+    7
+   ],
+   [
+    "c",
+    "tbd",
+    "free",
+    "soon",
+    "tbd"
+   ],
+   [
+    "d",
+    "open",
+    "late",
+    "x",
+    "open"
+   ],
+   [
+    "e",
+    "later",
+    "none so far",
+    "y",
+    "z"
+   ]
+  ],
+  "tot": [
+   {
+    "n": 2,
+    "sum": 32.5
+   },
+   {
+    "n": 2,
+    "sum": 17.5
+   },
+   {
+    "n": 2,
+    "sum": 0.8125
+   },
+   {
+    "n": 2,
+    "sum": 17.5
+   }
+  ],
+  "shows": [
+   [
+    "25%",
+    "7.5%",
+    "tbd",
+    "open",
+    "later"
+   ],
+   [
+    "$10.50",
+    "$7.00",
+    "free",
+    "late",
+    "none so far"
+   ],
+   [
+    "7:30",
+    "12:00",
+    "soon",
+    "x",
+    "y"
+   ],
+   [
+    "$10.50",
+    "7",
+    "tbd",
+    "open",
+    "z"
+   ]
+  ],
+  "names": [
+   [
+    "25%",
+    "7.5%",
+    "tbd",
+    "open",
+    "later"
+   ],
+   [
+    "$10.50",
+    "$7.00",
+    "free",
+    "late",
+    "none so far"
+   ],
+   [
+    "7:30",
+    "12:00",
+    "soon",
+    "x",
+    "y"
+   ],
+   [
+    "$10.50",
+    "7",
+    "tbd",
+    "open",
+    "z"
+   ]
+  ]
+ }
+}

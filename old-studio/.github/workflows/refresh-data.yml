@@ -1,0 +1,59 @@
+name: Refresh data
+
+# Since step NV1 (20 December 2026; the owner: "Only Brenvo stays. No other company data stays") this job reads no other
+# repository: the first company's data files (DTCKit/OpsData) are no longer fetched, so no night can put real data back. It asks
+# the connectors listed in connectors.json (none today) and reads this repository's own inbox/, rebuilds and commits the result.
+# The app lists no built-in page, so what the inbox brings is the test company's (data/), never shown at the web address.
+# No model is involved: the same scripts as `python3 -m engine ingest` and `python3 -m engine build`.
+#
+# What a step may hold (plan step PF0): no checkout leaves its token on disk; the job's own token is handed to the one step that
+# publishes; a connector's secret is named on the step that asks the connectors, one line each, never all of them together.
+#
+# Started by hand alone since 23 December 2026 (the owner: "Yes, switch off the two scheduled GitHub jobs"): it ran every night before, with no
+# connector listed and nothing new in the inbox. Actions > Refresh data > Run workflow; a nightly run comes back with its `schedule` when a tool is connected.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-data
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    name: Load the newest file and republish
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0          # the newest file is the one committed last
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      # Connectors (connectors.json) are asked first; a kind without one is read from its folder as before. A connector
+      # signs in with a secret of this repository, named in connectors.json: each such secret is named here under `env`,
+      # one line a secret (NAME: the secret of that name), and nothing else is handed to this step. connectors.json lists
+      # no connector today, so no secret is named. Nothing is printed.
+      - name: Ask the connectors, read the inbox and build the portal
+        run: python -m engine pull
+      - name: Check the result
+        run: python -m unittest discover -s tests
+      # the job's own token, for this step alone and never written to disk: it is given to the one push as a header
+      - name: Publish, if anything changed
+        env:
+          PUSH_TOKEN: ${{ github.token }}
+        run: |
+          git add data site
+          if git diff --cached --quiet; then
+            echo "Nothing new: the portal already shows this data."
+            exit 0
+          fi
+          git config user.name "Madav Studio data refresh"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh the data"
+          basic="$(printf 'x-access-token:%s' "$PUSH_TOKEN" | base64 | tr -d '\n')"
+          echo "::add-mask::$basic"
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $basic" push origin "HEAD:${GITHUB_REF}"

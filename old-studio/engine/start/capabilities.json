@@ -1,0 +1,96 @@
+{
+ "source": {
+  "kind": "start",
+  "name": "",
+  "note": "An empty form: every text is a placeholder to fill in with the pencil, or in this file."
+ },
+ "start": true,
+ "title": "Capabilities",
+ "who": "",
+ "owners": {
+  "dtc": "",
+  "other": ""
+ },
+ "groups": [
+  {
+   "name": "",
+   "items": [
+    {
+     "name": "",
+     "note": "",
+     "by": "dtc"
+    },
+    {
+     "name": "",
+     "note": "",
+     "by": "dtc"
+    },
+    {
+     "name": "",
+     "note": "",
+     "by": "dtc"
+    }
+   ]
+  },
+  {
+   "name": "",
+   "items": [
+    {
+     "name": "",
+     "note": "",
+     "by": "dtc"
+    },
+    {
+     "name": "",
+     "note": "",
+     "by": "dtc"
+    },
+    {
+     "name": "",
+     "note": "",
+     "by": "dtc"
+    }
+   ]
+  },
+  {
+   "name": "",
+   "items": [
+    {
+     "name": "",
+     "note": "",
+     "by": "dtc"
+    },
+    {
+     "name": "",
+     "note": "",
+     "by": "dtc"
+    },
+    {
+     "name": "",
+     "note": "",
+     "by": "dtc"
+    }
+   ]
+  },
+  {
+   "name": "",
+   "items": [
+    {
+     "name": "",
+     "note": "",
+     "by": "dtc"
+    },
+    {
+     "name": "",
+     "note": "",
+     "by": "dtc"
+    },
+    {
+     "name": "",
+     "note": "",
+     "by": "dtc"
+    }
+   ]
+  }
+ ]
+}

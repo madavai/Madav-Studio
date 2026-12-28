@@ -1,0 +1,98 @@
+{
+ "source": {
+  "kind": "manual",
+  "name": "Vandrel Works overview"
+ },
+ "start": false,
+ "title": "Overview",
+ "short": "Vandrel",
+ "tagline": [
+  {
+   "text": "Vandrel Works at Tarnow yard",
+   "accent": true
+  },
+  {
+   "text": "",
+   "accent": true
+  },
+  {
+   "text": "",
+   "accent": true
+  }
+ ],
+ "overview": {
+  "label": "",
+  "heading": "Overview",
+  "points": [
+   {
+    "title": "Tarnow yard",
+    "text": "4817 people at Tarnow yard"
+   },
+   {
+    "title": "",
+    "text": ""
+   },
+   {
+    "title": "",
+    "text": ""
+   }
+  ]
+ },
+ "highlights": {
+  "label": "",
+  "items": [
+   {
+    "icon": "globe",
+    "value": "4817",
+    "unit": "",
+    "lead": "People at Tarnow yard",
+    "note": "",
+    "go": "",
+    "chips": [
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "icon": "people",
+    "value": "",
+    "unit": "",
+    "lead": "",
+    "note": "",
+    "go": "",
+    "chips": [
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "icon": "pin",
+    "value": "",
+    "unit": "",
+    "lead": "",
+    "note": "",
+    "go": "",
+    "chips": [
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "icon": "building",
+    "value": "",
+    "unit": "",
+    "lead": "",
+    "note": "",
+    "go": "",
+    "chips": [
+     "",
+     "",
+     ""
+    ]
+   }
+  ]
+ }
+}

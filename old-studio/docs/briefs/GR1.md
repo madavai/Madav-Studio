@@ -1,0 +1,22 @@
+# GR1: groups that fold with + and − (the worker's brief)
+
+Written 24 December 2026 by the data build's fifth coordinator (`session_01AxkzwaS5fEBkp1SgDSqFz3`). The point is D55 in `tests/points.json`. Read `AGENTS.md` ("Everyone", "Worker"), `docs/briefs/dive/done.md`, `docs/briefs/WB1.md` (its first part), the rules `data-sheet.md` (TE1c, TE2b, PV1), `data-page.md`. Decisions 9824 to 9831.
+
+**The owner (24 December 2026, about 04:00 UTC)**: "I realized we haven't built into data source cells the concept of the plus button, expand, and hide. What is your recommendation? Should we build that? Something extensively used in [a spreadsheet program]." Told him what stands below, "yes, build it, but keep it small"; he answered: "**Build the groups**". It was one of the 55 dropped on 23 December ("I don't want to overcomplicate our studio"): so nothing beyond this page.
+
+## What good looks like
+
+Rows 5 to 9 chosen, Group pressed: a fine line stands at the left of their numbers with a − at its end; pressed, the five rows fold away and a + stands there; pressed again they are back, just as they were. A group inside it folds by itself; small 1, 2, 3 at the corner fold or open a whole level. Columns the same, over their letters. The room for it is there only where a group is. After Save, leaving and a reload it stands as it was left. Totals, formulas, charts, filters and the downloaded file count every row, folded or not. It is Madav's own look (the house theme), clear in light and dark, and a finger can press it.
+
+## How (each as recommended; say in your first message what you see otherwise)
+
+1. **A group is a line of values of the sheet**: from, to, rows or columns, folded or not; one inside another, never two that cross. Kept beside the hidden lines and read through the inserts, deletes and moves since, as merged cells and hidden rows are (rule 9302). A fold is no `hide`: opening a group never shows a row hidden by hand.
+2. **Acts of `PORTAL.cells`**: group, ungroup, fold, unfold, level; each one step of Undo; a refusal in words (a group that would cross another, a merged cell half in it). A row put in between grows its group, one taken out shrinks it, the last one takes it away.
+3. **Where it is pressed**: the card Rows and columns, under Group: "Chosen rows" (or columns), beside "By column", Open all, Shut all; Ungroup; the right click on a number or a letter; the quick bar's list; Alt, Shift and the right or left arrow. One row chosen, or a cell alone: it asks rows or columns as Insert does.
+4. **In the view too**, without Edit: folding is a look, kept as the look is (`pages.look`), also for a source in use (OE1). Making and undoing a group is Edit's.
+5. **With what stands**: "By column" and groups by hand do not stand at once (the second says so and offers to take the first away). Sorted in the view, groups stand aside and come back with the file's order; a sort in Edit across a group is refused in words. A filter leaves the group with the rows that show. Search goes to a folded row by opening its group, and says so. Copying takes the folded rows along, as they do elsewhere.
+6. **A file's own groups** come in as they are, folded or open, at any depth it holds, their button before or after the group as the file says; the downloaded workbook writes them back. A summary sheet (a pivot table of the file) gets a group for each of its outer names, the button at its first row. **This part waits for WB1**: build 1 to 5 first, as a pull request of its own.
+7. **One engine**: the rules in `templates/cells.js`, the drawing in the one plan of lines (`plan`, `draws`), never a second way of hiding. A table on a slide or a dashboard does not offer it yet; say what it would take, no more.
+8. **Volume**: 250,000 rows with 5,000 groups in three depths: folding a level, scrolling and a key held by counts; nothing asked of a row that does not show.
+
+Checks: D55's press to all its ends, red before; `check-cells`, `check-sheetface`, `check-grid`, `check-help` (its entry in the Help, three languages), tokens; the blocks TE2b, TE2c, TE2d, TE3, PV1, PV5, XH1 and one of its own; a phone, dark, a finger; the whole suite once. Another builder holds `gridsheet.js`, `cells.js` and `tcards.js` at the same time (OE1, XH1, RC1): small lines, `main` taken in late. No product name of another company in any file. A draft pull request, ready when the checks pass; report to the coordinator. Do not merge.

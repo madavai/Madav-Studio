@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formulas made friendly</title>
+<meta name="claude:search" content="A mock of the formula panel in Madav Studio. Press the formula sign over a small sheet and the right panel is for formulas alone: choose what you want to work out, fill in a sentence, see the answer on the cells before keeping it, and read how it works in plain words under it.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,340..640;1,9..144,340..640&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400..600&display=swap">
+<style>
+:root{
+  --canvas:rgb(23,21,18);--panel:rgb(32,31,28);--raise:rgba(233,228,220,.07);--tint:rgba(233,228,220,.07);
+  --line:rgba(233,228,220,.11);--line-strong:rgba(233,228,220,.22);
+  --text:rgb(239,234,226);--text-2:rgb(170,163,150);--text-3:rgb(156,149,137);
+  --accent:#06aefe;--on-accent:#fff;--accent-tint:rgba(6,174,254,.16);--accent-down:rgb(5,139,203);
+  --ok:rgb(76,175,114);--warn:rgb(255,209,102);--bad:rgb(255,138,128);--scrim:rgba(0,0,0,.45);
+  --shadow-rest:inset 0 1px 0 rgba(233,228,220,.05),0 3px 6px rgba(0,0,0,.35);--shadow:0 12px 32px rgba(0,0,0,.45);
+  --sw1:#06aefe;--sw2:rgb(217,89,38);--sw3:rgb(25,158,112);--sw4:rgb(201,133,0);--sw5:rgb(232,123,164);--sw6:rgb(150,128,235);
+  --font-title:"Fraunces","Madav Display",Georgia,"Times New Roman",serif;
+  --font:"Source Serif 4","Inter","Segoe UI",system-ui,sans-serif;
+  --size-title:30px;--size-heading:16px;--size-text:14px;--size-small:12.5px;
+  --radius:9px;--radius-small:6px;--control:32px;--list-row:28px;
+  --fast:120ms;--normal:220ms;--ease:cubic-bezier(.33,.02,.2,1);
+  color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --canvas:rgb(252,251,248);--panel:rgb(255,255,255);--raise:rgba(255,255,255,0);--tint:rgba(62,55,42,.05);
+  --line:rgba(62,55,42,.12);--line-strong:rgba(62,55,42,.24);
+  --text:rgb(38,34,26);--text-2:rgb(92,85,74);--text-3:rgb(110,102,90);
+  --accent-tint:rgba(6,174,254,.1);--ok:rgb(28,135,80);--warn:rgb(150,105,0);--bad:rgb(170,45,38);--scrim:rgba(62,55,42,.28);
+  --shadow-rest:0 1px 2px rgba(62,55,42,.06),0 3px 8px rgba(62,55,42,.07);--shadow:0 12px 32px rgba(62,55,42,.16);
+  --sw5:rgb(194,61,114);--sw6:rgb(110,86,207);color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--canvas);color:var(--text);font:400 var(--size-text)/1.5 var(--font);padding:32px 16px}
+.page{max-width:1280px;margin:0 auto;display:flex;flex-direction:column;gap:32px}
+h1{font:500 var(--size-title)/1.25 var(--font-title);margin:0;text-wrap:balance}
+h1 em{color:var(--accent)}
+h2{font:600 var(--size-heading)/1.25 var(--font-title);margin:0}
+h3{font:500 var(--size-text)/1.25 var(--font-title);margin:0}
+.sub{color:var(--text-2);margin:4px 0 0;max-width:72ch}
+section{display:flex;flex-direction:column;gap:12px}
+.head{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-rest)}
+button,select,input{font:400 var(--size-text)/1 var(--font);color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+svg.ic{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* the house's rail, icon button, field, stepper, switch */
+.seg{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);height:var(--control)}
+.seg button{border:0;background:none;border-radius:var(--radius-small);padding:0 10px;min-width:26px;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:100%;white-space:nowrap}
+.seg button:hover{background:var(--accent-tint)}
+.seg button.on{background:var(--accent);color:var(--on-accent)}
+.seg.tight button{padding:0 5px}
+.ib{width:var(--control);height:var(--control);display:inline-grid;place-items:center;border:1px solid var(--line);border-radius:var(--radius);background:var(--raise);padding:0;transition:background var(--fast) var(--ease)}
+.ib:hover{background:var(--accent-tint)}
+.ib.on{border-color:var(--accent);background:var(--accent-tint)}
+.ib.bare{border-color:transparent;background:none}
+.ib.bare:hover{background:var(--accent-tint)}
+.ib.sm{width:28px;height:28px}
+.field{height:var(--control);border:1px solid var(--line-strong);border-radius:var(--radius);background:var(--panel);padding:0 10px;min-width:0}
+.field:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-tint)}
+.step{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:var(--radius);height:var(--control);overflow:hidden}
+.step button{width:30px;height:100%;border:0;background:var(--raise)}
+.step button:hover{background:var(--accent-tint)}
+.step output{min-width:48px;text-align:center;font-variant-numeric:tabular-nums}
+.btn{height:var(--control);padding:0 12px;border:1px solid var(--line-strong);border-radius:var(--radius);background:var(--raise);font-weight:500;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn:hover{background:var(--accent-tint)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.pri:hover{background:var(--accent-down)}
+
+
+.opts{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+.opt{display:flex;align-items:center;gap:8px}.opt>span{color:var(--text-2);font-size:var(--size-small)}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 400px;overflow:hidden;height:760px}
+.work{min-width:0;display:flex;flex-direction:column;border-right:1px solid var(--line)}
+.fx{display:flex;align-items:center;gap:8px;padding:12px}
+.fx .at{min-width:48px;height:var(--control);display:grid;place-items:center;border:1px solid var(--line);border-radius:var(--radius);color:var(--text-2);font-size:var(--size-small)}
+.fx .bar{flex:1;height:var(--control);border:1px solid var(--line-strong);border-radius:var(--radius);display:flex;align-items:center;padding:0 10px;min-width:0;overflow:hidden;white-space:nowrap;font-size:var(--size-small)}
+.sheet{overflow:auto;flex:1;padding:0 12px 12px}
+table{border-collapse:separate;border-spacing:0;width:100%;min-width:520px;font-variant-numeric:tabular-nums}
+th,td{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:0 10px;height:32px;text-align:left;font-weight:400;white-space:nowrap}
+thead th{background:var(--tint);color:var(--text-2);cursor:pointer}thead th:hover{background:var(--accent-tint)}
+tr>*:first-child{border-left:1px solid var(--line);width:36px;color:var(--text-3);text-align:center;background:var(--tint);font-size:var(--size-small)}
+thead tr:first-child th{border-top:1px solid var(--line);font-size:var(--size-small);height:24px;text-align:center;cursor:default}
+td.n,th.n{text-align:right}
+td.use{background:var(--accent-tint)}td.off{opacity:.38}
+td.hand{outline:2px solid var(--accent);outline-offset:-2px}
+td.ghost{color:var(--accent);font-style:italic}
+td.kept{font-weight:600}
+.pn{display:flex;flex-direction:column;min-height:0}
+.ph{display:flex;align-items:center;gap:8px;padding:12px;border-bottom:1px solid var(--line)}
+.ph h2{flex:1}.ph .fi{color:var(--accent);display:grid}
+.top{padding:12px;display:flex;flex-direction:column;gap:12px;overflow:auto;flex:1;min-height:0}
+.pn.has .top{flex:none;max-height:62%}
+.low{flex:1;min-height:0;overflow:auto;border-top:1px solid var(--line);background:var(--tint);padding:12px;display:flex;flex-direction:column;gap:12px}
+.lab{color:var(--text-2);font-size:var(--size-small);margin:0 0 4px}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:64px;padding:4px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);font-size:var(--size-small);line-height:1.15;text-align:center;min-width:0;transition:background var(--fast) var(--ease)}
+.tile:hover{background:var(--accent-tint)}
+.tile .pl{width:26px;height:26px;border-radius:var(--radius-small);display:grid;place-items:center;color:var(--accent);background:var(--accent-tint);font-weight:600;flex:none}
+.say{font-size:var(--size-heading);line-height:2.1}
+.say select,.say input{height:30px;border:1px solid var(--accent);border-radius:var(--radius-small);background:var(--accent-tint);color:var(--text);padding:0 6px;font-weight:600;max-width:150px}
+.say input{width:76px}
+.ans{display:flex;align-items:baseline;gap:8px;padding:8px 12px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel)}
+.ans b{font:500 22px/1.2 var(--font-title);font-variant-numeric:tabular-nums}
+.ans span{color:var(--text-2);font-size:var(--size-small)}
+.code{color:var(--text-3);font-size:var(--size-small);overflow-wrap:anywhere;margin:0}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.what{margin:0}
+ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;counter-reset:s}
+ol li{counter-increment:s;display:grid;grid-template-columns:24px 1fr;gap:8px;align-items:start}
+ol li::before{content:counter(s);width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--accent-tint);color:var(--accent);font-size:var(--size-small);font-weight:600}
+.pic{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 12px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);font-variant-numeric:tabular-nums;font-size:var(--size-small)}
+.pic i{font-style:normal;padding:2px 8px;border-radius:var(--radius-small);background:var(--accent-tint)}
+.pic i.no{background:var(--tint);color:var(--text-3);text-decoration:line-through}
+.pic b{color:var(--accent)}
+.tip{margin:0;color:var(--text-2);font-size:var(--size-small)}
+.tabs{display:none}.app.tabbed .tabs{display:inline-flex;margin:12px 12px 0}
+.app.tabbed .pn.has .top{max-height:none;flex:1}.app.tabbed .low{border-top:0;background:none}
+.app.tabbed .pn.build .low,.app.tabbed .pn.learn .top{display:none}
+.app.tabbed .pn:not(.has) .tabs{display:none}
+.hide{display:none!important}
+@media (max-width:860px){.app{grid-template-columns:1fr;height:auto}.work{border-right:0;border-bottom:1px solid var(--line)}.sheet{max-height:300px}.pn.has .top{max-height:none}}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="head">
+ <div><h1>Formulas made <em>friendly</em></h1>
+ <p class="sub">Press the formula sign over the cells: the right panel is for formulas alone. Say what you want in a sentence, see the answer on the cells before you keep it, and read how it works right under it.</p></div>
+ <div class="opts">
+  <div class="opt"><span>How it works</span><div class="seg" id="ly"><button class="on" data-v="">Under the formula</button><button data-v="tabbed">On its own tab</button></div></div>
+  <div class="opt"><span>Theme</span><div class="seg" id="th"><button class="on" data-v="dark">Dark</button><button data-v="light">Light</button></div></div>
+ </div>
+</header>
+<div class="box app" id="app">
+ <div class="work">
+  <div class="fx"><span class="at" id="at">F2</span><button class="ib on" id="go" title="Formulas" aria-label="Formulas"><svg class="ic" viewBox="0 0 24 24"><path d="M9 20c2 0 2.5-1.5 3-4l1.5-8c.5-2.5 1-4 3-4"/><path d="M8 11h7"/></svg></button><div class="bar" id="bar"></div></div>
+  <div class="sheet"><table id="tb"></table></div>
+ </div>
+ <aside class="pn build" id="pn" aria-label="Formulas"></aside>
+</div>
+</div>
+<script>
+var H=["Country","Product","Units","Price","Result"],D=[["France","Desk lamp",120,18.5],["Spain","Floor lamp",40,64],["France","Shade",310,7.25],["Italy","Desk lamp",85,18.5],["France","Bulb",900,5.9],["Spain","Desk lamp",60,18.5],["Italy","Shade",150,7.25],["France","Floor lamp",25,64]];
+var LIST={"Desk lamp":["Lighting",12],"Floor lamp":["Lighting",41],"Shade":["Parts",3.1],"Bulb":["Parts",2.2]};
+var kept=null,cur="",st={},shown=true;
+function $(i){return document.getElementById(i)}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function num(v){return typeof v==="number"?v.toLocaleString("en-US",{maximumFractionDigits:2}):v}
+function col(n){return H.indexOf(n)}
+function vals(n){return D.map(function(r){return r[col(n)]})}
+function letter(n){return String.fromCharCode(65+col(n))}
+function rng(n){return letter(n)+"2:"+letter(n)+"9"}
+function sel(k,l){return '<select data-k="'+k+'" aria-label="'+k+'">'+l.map(function(x){return '<option'+(String(st[k])===String(x)?" selected":"")+">"+esc(x)+"</option>"}).join("")+"</select>"}
+function inp(k){return '<input data-k="'+k+'" aria-label="'+k+'" value="'+esc(st[k])+'">'}
+var FIG=["Units","Price"],WORD=["Country","Product"];
+function uniq(n){return vals(n).filter(function(v,i,a){return a.indexOf(v)===i})}
+function sum(a){return a.reduce(function(x,y){return x+y},0)}
+var I={sum:"\u03a3",avg:"x\u0304",cnt:"#",whr:"\u03a3?",cw:"#?",mul:"\u00d7",share:"%",look:"\u2315",iff:"?",join:"AB"};
+var F={
+ sum:{g:"Add and count",n:"Add up",w:["total","sum","plus","all together"],d:{c:"Units"},say:function(){return "Add up "+sel("c",FIG)},one:1,run:function(){return sum(vals(st.c))},code:function(){return "=SUM("+rng(st.c)+")"},use:function(){return[st.c]},
+  what:"It adds every number in a column, like adding up a till receipt.",steps:function(){return["Choose the column with the numbers: <b>"+st.c+"</b>.","The app adds all 8 rows.","The total goes into the cell you chose."]},pic:function(){return vals(st.c).slice(0,3).map(function(v){return"<i>"+num(v)+"</i>"}).join("+")+"+ \u2026 = <b>"+num(this.run())+"</b>"},tip:"A cell with words in it is left out, so nothing breaks."},
+ avg:{g:"Add and count",n:"Average",w:["mean","typical","middle"],d:{c:"Price"},say:function(){return "The average of "+sel("c",FIG)},one:1,run:function(){return sum(vals(st.c))/8},code:function(){return "=AVERAGE("+rng(st.c)+")"},use:function(){return[st.c]},
+  what:"It tells you the typical value: everything added up, then shared equally.",steps:function(){return["Choose the column: <b>"+st.c+"</b>.","The app adds all 8 rows: "+num(sum(vals(st.c)))+".","It divides by 8, the number of rows."]},pic:function(){return"<i>"+num(sum(vals(st.c)))+"</i> \u00f7 <i>8 rows</i> = <b>"+num(this.run())+"</b>"},tip:"Empty cells do not count as zero."},
+ whr:{g:"Add and count",n:"Add up where",w:["sumif","only","filter","condition","total for"],d:{c:"Units",w:"Country",v:"France"},say:function(){return "Add up "+sel("c",FIG)+" where "+sel("w",WORD)+" is "+sel("v",uniq(st.w))},one:1,rows:function(r){return r[col(st.w)]===st.v},run:function(){return sum(D.filter(this.rows).map(function(r){return r[col(st.c)]}))},code:function(){return "=SUMIF("+rng(st.w)+',"'+st.v+'",'+rng(st.c)+")"},use:function(){return[st.c,st.w]},
+  what:"It adds only the rows you care about and skips the rest.",steps:function(){var n=D.filter(F.whr.rows).length;return["Choose what to add: <b>"+st.c+"</b>.","Choose which rows count: <b>"+st.w+"</b> is <b>"+st.v+"</b>. That is "+n+" of 8 rows, lit in the sheet.","Only those are added."]},pic:function(){return D.slice(0,4).map(function(r){return'<i class="'+(F.whr.rows(r)?"":"no")+'">'+r[col(st.w)]+" "+num(r[col(st.c)])+"</i>"}).join("")+" \u2026 = <b>"+num(this.run())+"</b>"},tip:"Capitals do not matter: france and France are the same."},
+ cw:{g:"Add and count",n:"Count where",w:["countif","how many"],d:{w:"Country",v:"France"},say:function(){return "Count the rows where "+sel("w",WORD)+" is "+sel("v",uniq(st.w))},one:1,rows:function(r){return r[col(st.w)]===st.v},run:function(){return D.filter(this.rows).length},code:function(){return "=COUNTIF("+rng(st.w)+',"'+st.v+'")'},use:function(){return[st.w]},
+  what:"It answers \u201chow many?\u201d.",steps:function(){return["Choose the column to look in: <b>"+st.w+"</b>.","Choose what to count: <b>"+st.v+"</b>.","The app counts the rows that match, lit in the sheet."]},pic:function(){return D.slice(0,5).map(function(r){return'<i class="'+(F.cw.rows(r)?"":"no")+'">'+r[col(st.w)]+"</i>"}).join("")+" \u2026 = <b>"+this.run()+"</b>"},tip:"It counts rows, not the numbers in them."},
+ mul:{g:"For every row",n:"Multiply",w:["times","revenue","product","amount"],d:{a:"Units",b:"Price"},say:function(){return sel("a",FIG)+" times "+sel("b",FIG)},run:function(r){return r[col(st.a)]*r[col(st.b)]},code:function(){return "="+letter(st.a)+"2*"+letter(st.b)+"2"},use:function(){return[st.a,st.b]},
+  what:"It multiplies two columns, one row at a time. Units times Price gives the amount sold.",steps:function(){return["Choose the first column: <b>"+st.a+"</b>.","Choose the second: <b>"+st.b+"</b>.","Every row gets its own answer, shown in blue before you keep it."]},pic:function(){return"<i>"+num(D[0][col(st.a)])+"</i> \u00d7 <i>"+num(D[0][col(st.b)])+"</i> = <b>"+num(this.run(D[0]))+"</b>"},tip:"New rows get their answer by themselves."},
+ share:{g:"For every row",n:"Share of total",w:["percent","percentage","part of"],d:{c:"Units"},say:function(){return "Each row\u2019s share of all "+sel("c",FIG)},run:function(r){return Math.round(r[col(st.c)]/sum(vals(st.c))*1000)/10+"%"},code:function(){return "="+letter(st.c)+"2/SUM("+rng(st.c).replace(/(\d)/g,"$$$1")+")"},use:function(){return[st.c]},
+  what:"It shows how big each row is next to the whole, like a slice of a cake.",steps:function(){return["Choose the column: <b>"+st.c+"</b>.","The app adds it all up: "+num(sum(vals(st.c)))+".","Each row is divided by that total."]},pic:function(){return"<i>"+num(D[0][col(st.c)])+"</i> of <i>"+num(sum(vals(st.c)))+"</i> = <b>"+this.run(D[0])+"</b>"},tip:"All the shares together make 100%."},
+ iff:{g:"For every row",n:"If \u2026 then",w:["condition","label","when","otherwise"],d:{c:"Units",x:100,y:"Big",z:"Small"},say:function(){return "If "+sel("c",FIG)+" is more than "+inp("x")+" say "+inp("y")+" otherwise "+inp("z")},run:function(r){return r[col(st.c)]>+st.x?st.y:st.z},code:function(){return "=IF("+letter(st.c)+"2>"+st.x+',"'+st.y+'","'+st.z+'")'},use:function(){return[st.c]},
+  what:"It makes a choice for you: one answer when something is true, another when it is not.",steps:function(){return["Say what to check: is <b>"+st.c+"</b> more than <b>"+esc(st.x)+"</b>?","Say what to write when it is: <b>"+esc(st.y)+"</b>.","Say what to write when it is not: <b>"+esc(st.z)+"</b>."]},pic:function(){return"<i>"+num(D[0][col(st.c)])+" &gt; "+esc(st.x)+"</i> "+(D[0][col(st.c)]>+st.x?"yes":"no")+" \u2192 <b>"+esc(this.run(D[0]))+"</b>"},tip:"Exactly "+100+" is not more than 100."},
+ look:{g:"Find something",n:"Look up",w:["vlookup","xlookup","find","match","bring"],d:{k:"Product",b:"Category"},say:function(){return "Find "+sel("k",["Product"])+" in the data source <b>Price list</b> and bring its "+sel("b",["Category","Cost"])},run:function(r){return LIST[r[1]][st.b==="Category"?0:1]},code:function(){return "=XLOOKUP(B2,'Price list'[Product],'Price list'["+st.b+"])"},use:function(){return[st.k]},
+  what:"It is like a phone book: you know the name, it finds the number.",steps:function(){return["Say what you know: the <b>Product</b> in this row.","The app finds the same name in <b>Price list</b>.","It brings back the <b>"+st.b+"</b> that stands beside it."]},pic:function(){return"<i>"+D[0][1]+"</i> \u2192 Price list \u2192 <b>"+num(this.run(D[0]))+"</b>"},tip:"A name that is not in the list gives an empty cell, and the app says how many were not found."},
+ join:{g:"Find something",n:"Join words",w:["concat","combine","merge text"],d:{a:"Product",b:"Country"},say:function(){return "Write "+sel("a",WORD)+" and "+sel("b",WORD)+" together"},run:function(r){return r[col(st.a)]+", "+r[col(st.b)]},code:function(){return "="+letter(st.a)+'2&", "&'+letter(st.b)+"2"},use:function(){return[st.a,st.b]},
+  what:"It puts two pieces of text into one cell.",steps:function(){return["Choose the first: <b>"+st.a+"</b>.","Choose the second: <b>"+st.b+"</b>.","They are written with a comma between them."]},pic:function(){return"<i>"+D[0][col(st.a)]+"</i> + <i>"+D[0][col(st.b)]+"</i> = <b>"+this.run(D[0])+"</b>"},tip:"The two columns stay as they are."}
+};
+function sheet(){
+ var f=F[cur],use=f&&shown?f.use():[],h='<thead><tr><th></th>'+["A","B","C","D","E"].map(function(l){return"<th>"+l+"</th>"}).join("")+"</tr><tr><th>1</th>"+H.map(function(n,i){return'<th data-h="'+n+'" class="'+(i>1&&i<4?"n":"")+'">'+n+"</th>"}).join("")+"</tr></thead><tbody>";
+ D.forEach(function(r,i){var lit=!f||!f.rows||f.rows(r);h+="<tr><td>"+(i+2)+"</td>"+r.map(function(v,c){var u=use.indexOf(H[c])>=0;return'<td class="'+(c>1?"n ":"")+(u&&lit?"use":u||(f&&shown&&f.rows)?"off":"")+'">'+num(v)+"</td>"}).join("");
+  var g="",k="";if(kept&&(!kept.one||i===0)){g=num(kept.v[kept.one?0:i]);k="kept"}else if(f&&shown&&(!f.one||i===0)){g=num(f.one?f.run():f.run(r));k="ghost"}
+  h+='<td class="'+(i===0?"hand ":"")+k+'">'+esc(g)+"</td></tr>"});
+ $("tb").innerHTML=h+"</tbody>";$("at").textContent="E2";$("bar").textContent=f&&shown?f.code():kept?kept.code:"";
+}
+function tile(k){return'<button class="tile" data-f="'+k+'"><span class="pl">'+I[k]+"</span><span>"+F[k].n+"</span></button>"}
+function list(q){
+ q=(q||"").trim().toLowerCase();var ks=Object.keys(F).filter(function(k){return !q||(F[k].n+" "+F[k].w.join(" ")).toLowerCase().indexOf(q)>=0}),gs=[];ks.forEach(function(k){if(gs.indexOf(F[k].g)<0)gs.push(F[k].g)});
+ return gs.length?gs.map(function(g){return'<div><p class="lab">'+g+'</p><div class="tiles">'+ks.filter(function(k){return F[k].g===g}).map(tile).join("")+"</div></div>"}).join(""):'<p class="tip">Nothing by that word yet. Try \u201ctotal\u201d, \u201chow many\u201d or \u201cfind\u201d.</p>';
+}
+function pane(){
+ var f=F[cur],p=$("pn");p.classList.toggle("has",!!f);
+ if(!shown){p.innerHTML='<div class="ph"><h2>Cell E2</h2></div><div class="top"><p class="what">Look, Number and the other cards stand here. Press the formula sign over the cells to work with formulas.</p></div>';sheet();return}
+ if(!f){p.innerHTML='<div class="ph"><span class="fi"><svg class="ic" viewBox="0 0 24 24"><path d="M9 20c2 0 2.5-1.5 3-4l1.5-8c.5-2.5 1-4 3-4"/><path d="M8 11h7"/></svg></span><h2>Formulas</h2><button class="ib bare" id="x" title="Back to the other cards" aria-label="Back to the other cards"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="top"><div><h3>What do you want to work out?</h3></div><input class="field" id="q" placeholder="Say it in your words: total, how many, find" aria-label="What do you want to work out"><div id="ls" style="display:flex;flex-direction:column;gap:12px">'+list("")+"</div></div>";$("q").oninput=function(){$("ls").innerHTML=list(this.value)};sheet();return}
+ var a=f.one?f.run():f.run(D[0]);
+ p.innerHTML='<div class="ph"><button class="ib bare" id="bk" title="All formulas" aria-label="All formulas"><svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2>'+f.n+'</h2><button class="ib bare" id="x" title="Back to the other cards" aria-label="Back to the other cards"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="seg tabs" id="tabs"><button data-t="build" class="'+(p.classList.contains("build")?"on":"")+'">The formula</button><button data-t="learn" class="'+(p.classList.contains("learn")?"on":"")+'">How it works</button></div>'
+ +'<div class="top"><div class="say">'+f.say()+'</div><div class="ans"><b>'+esc(num(a))+'</b><span>'+(f.one?"the answer":"for the first row; every row is shown in the sheet")+'</span></div><p class="code">Written as '+esc(f.code())+'</p><div class="acts"><button class="btn pri" id="keep">'+(f.one?"Put it in E2":"Fill the whole column")+'</button><button class="btn" id="no">Start again</button></div></div>'
+ +'<div class="low"><h3>How it works</h3><p class="what">'+f.what+'</p><ol>'+f.steps().map(function(s){return"<li><span>"+s+"</span></li>"}).join("")+'</ol><div><p class="lab">With your own numbers</p><div class="pic">'+f.pic()+'</div></div><p class="tip"><b>Good to know:</b> '+f.tip+"</p></div>";
+ sheet();
+}
+function choose(k){cur=k;st=Object.assign({},F[k].d);kept=null;$("pn").classList.add("build");$("pn").classList.remove("learn");pane()}
+$("pn").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;if(b.dataset.f)choose(b.dataset.f);else if(b.dataset.t){this.classList.toggle("build",b.dataset.t==="build");this.classList.toggle("learn",b.dataset.t==="learn");pane()}else if(b.id==="bk"||b.id==="no"){cur="";kept=null;pane()}else if(b.id==="x"){shown=false;$("go").classList.remove("on");pane()}else if(b.id==="keep"){var f=F[cur];kept={one:f.one,v:f.one?[f.run()]:D.map(function(r){return f.run(r)}),code:f.code()};sheet();b.textContent="Kept"}});
+$("pn").addEventListener("change",function(e){var k=e.target.dataset.k;if(!k)return;st[k]=e.target.value;if(k==="w")st.v=uniq(st.w)[0];kept=null;pane()});
+$("go").onclick=function(){shown=!shown;this.classList.toggle("on",shown);pane()};
+$("tb").addEventListener("click",function(e){var h=e.target.closest("[data-h]"),f=F[cur];if(!h||!f||!shown)return;var n=h.dataset.h,k=Object.keys(st).filter(function(k){return(FIG.indexOf(n)>=0?FIG:WORD).indexOf(st[k])>=0})[0];if(k&&n!=="Result"){st[k]=n;if(k==="w")st.v=uniq(n)[0];kept=null;pane()}});
+function seg(id,fn){$(id).addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;[].forEach.call(this.children,function(x){x.classList.toggle("on",x===b)});fn(b.dataset.v)})}
+seg("th",function(v){document.documentElement.dataset.theme=v});seg("ly",function(v){$("app").className="box app "+v});
+pane();
+</script>
+</body></html>

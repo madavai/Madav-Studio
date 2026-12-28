@@ -1,0 +1,352 @@
+{
+  "title": "Shared Technology Centres Leadership Team",
+  "footer": "Property of Orveno Group",
+  "people": {
+    "ilvar": {
+      "name": "Ilvar Brennomat",
+      "photo": ""
+    },
+    "teodric": {
+      "name": "Teodric Vanshollow",
+      "photo": "",
+      "country": "IN"
+    },
+    "mirela": {
+      "name": "Mirela Tovaskin",
+      "photo": ""
+    },
+    "rafe": {
+      "name": "Rafe Ondrecht",
+      "photo": "",
+      "country": "ES"
+    },
+    "corwin": {
+      "name": "Corwin Halvestro",
+      "photo": "",
+      "country": "US"
+    },
+    "anselm": {
+      "name": "Anselm Druvekka",
+      "photo": "",
+      "country": "IN"
+    },
+    "kasimir": {
+      "name": "Kasimir Pelloway",
+      "photo": "",
+      "country": "IN"
+    },
+    "oriel": {
+      "name": "Oriel Fanstrade",
+      "photo": ""
+    },
+    "bastien": {
+      "name": "Bastien Quorrelle",
+      "photo": ""
+    },
+    "liesl": {
+      "name": "Liesl Marrowick",
+      "photo": ""
+    },
+    "tobiah": {
+      "name": "Tobiah Grenvault",
+      "photo": ""
+    },
+    "evander": {
+      "name": "Evander Solquist",
+      "photo": ""
+    },
+    "ysolde": {
+      "name": "Ysolde Karnefell",
+      "photo": ""
+    },
+    "jorvik": {
+      "name": "Jorvik Ammerlane",
+      "photo": ""
+    },
+    "dalia": {
+      "name": "Dalia Fennistrau",
+      "photo": ""
+    },
+    "percival": {
+      "name": "Percival Orrindale",
+      "photo": ""
+    },
+    "nerissa": {
+      "name": "Nerissa Velkamond",
+      "photo": ""
+    },
+    "caspian": {
+      "name": "Caspian Thornedge",
+      "photo": ""
+    },
+    "marisol": {
+      "name": "Marisol Ebbersley",
+      "photo": ""
+    },
+    "quillon": {
+      "name": "Quillon Ravestock",
+      "photo": ""
+    },
+    "sarvik": {
+      "name": "Sarvik Mendorath",
+      "photo": ""
+    },
+    "elowen": {
+      "name": "Elowen Paskari",
+      "photo": "",
+      "country": "IN"
+    },
+    "dravin": {
+      "name": "Dravin Kolluset",
+      "photo": "",
+      "country": "IN"
+    },
+    "ottaline": {
+      "name": "Ottaline Brevick",
+      "photo": "",
+      "country": "IN"
+    },
+    "hadrin": {
+      "name": "Hadrin Velustra",
+      "photo": "",
+      "country": "IN"
+    },
+    "sabine": {
+      "name": "Sabine Ortavelle",
+      "photo": "",
+      "country": "IN"
+    },
+    "lucan": {
+      "name": "Lucan Feyridge",
+      "photo": "",
+      "country": "IN"
+    },
+    "maelis": {
+      "name": "Maelis Drostavan",
+      "photo": "",
+      "country": "IN"
+    },
+    "tarquin": {
+      "name": "Tarquin Selloway",
+      "photo": "",
+      "country": "IN"
+    },
+    "vespera": {
+      "name": "Vespera Kalmindt",
+      "photo": "",
+      "country": "IN"
+    },
+    "rowan": {
+      "name": "Rowan Ishkavel",
+      "photo": "",
+      "country": "IN"
+    },
+    "zinnia": {
+      "name": "Zinnia Morvaunt",
+      "photo": "",
+      "country": "IN"
+    }
+  },
+  "head": {
+    "person": "ilvar",
+    "role": "Head of Shared Technology Centres"
+  },
+  "staff": [
+    {
+      "person": "teodric",
+      "role": "Chief Of Staff"
+    },
+    {
+      "person": "mirela",
+      "role": "Executive Assistant"
+    }
+  ],
+  "hubLeaders": [
+    {
+      "hub": "Valencia",
+      "person": "rafe"
+    },
+    {
+      "hub": "US & Mexico",
+      "person": "corwin"
+    }
+  ],
+  "cioRelationship": [
+    {
+      "region": "Americas",
+      "person": "corwin"
+    },
+    {
+      "region": "Intl. Ops.",
+      "person": "teodric"
+    },
+    {
+      "region": "Europe",
+      "person": "anselm"
+    },
+    {
+      "region": "Asia Pacific",
+      "person": "kasimir"
+    }
+  ],
+  "pairLabel": "Partner Pairs",
+  "domainLeaders": [
+    {
+      "span": 3
+    },
+    {
+      "person": "oriel"
+    },
+    {
+      "person": "bastien"
+    },
+    {
+      "person": "liesl"
+    },
+    {
+      "person": "tobiah"
+    },
+    {
+      "person": "evander"
+    },
+    {
+      "person": "ysolde"
+    },
+    {
+      "person": "jorvik"
+    },
+    {
+      "person": "dalia"
+    }
+  ],
+  "digitalLeaders": [
+    {
+      "person": "percival",
+      "span": 3
+    },
+    {
+      "person": "percival",
+      "span": 2
+    },
+    {
+      "person": "nerissa"
+    },
+    {
+      "person": "caspian"
+    },
+    {
+      "person": "percival"
+    },
+    {
+      "person": "marisol"
+    },
+    {
+      "person": "quillon"
+    },
+    {
+      "person": "sarvik"
+    }
+  ],
+  "coes": [
+    {
+      "name": "ERP CoE",
+      "span": 3,
+      "leader": "elowen"
+    },
+    {
+      "name": "Fusion",
+      "leader": "elowen"
+    },
+    {
+      "name": "Finance",
+      "leader": "dravin"
+    },
+    {
+      "name": "Customer Digital",
+      "leader": "ottaline"
+    },
+    {
+      "name": "Kestrel & DevOps",
+      "leader": "hadrin"
+    },
+    {
+      "name": "Supply Chain",
+      "leader": "sabine"
+    },
+    {
+      "name": "Digital M&A",
+      "leader": "lucan"
+    },
+    {
+      "name": "Digital Governance",
+      "leader": "maelis"
+    },
+    {
+      "name": "HR & People Analytics",
+      "leader": "kasimir"
+    }
+  ],
+  "erpCoes": [
+    {
+      "name": "Global ERPs & ERP Data Factory",
+      "leader": "tarquin"
+    },
+    {
+      "name": "European ERPs, Fusion Run & ERP Reporting",
+      "leader": "anselm"
+    },
+    {
+      "name": "Fusion Rollout",
+      "leader": "vespera"
+    },
+    {
+      "name": "North America ERP",
+      "leader": "corwin"
+    },
+    {
+      "name": "Ledger ERP",
+      "leader": "sabine"
+    },
+    {
+      "name": "ERP Custom Code",
+      "leader": "rowan"
+    }
+  ],
+  "platformLabel": "Platform / Transversal CoEs",
+  "platformCoes": [
+    {
+      "names": [
+        "Access Mgt. & Security"
+      ],
+      "leader": "zinnia"
+    },
+    {
+      "names": [
+        "Delivery Assurance",
+        "Transformation"
+      ],
+      "leader": "teodric"
+    },
+    {
+      "names": [
+        "Business Intelligence",
+        "Custom Apps",
+        "Enterprise Integration"
+      ],
+      "leader": "maelis"
+    },
+    {
+      "names": [
+        "AI & Automation"
+      ],
+      "leader": "lucan"
+    },
+    {
+      "names": [
+        "Digital Adoption"
+      ],
+      "leader": "rafe"
+    }
+  ],
+  "updated": "2026-12-01T09:00:00Z"
+}

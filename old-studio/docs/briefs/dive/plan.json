@@ -1,0 +1,1015 @@
+{
+ "asof": "26 December 2026",
+ "force": "In force since 26 December 2026, for this and every later coordinator, on your word. You approved the build of it: at most five sessions at a time, in this order, and no point is added until all of these are finished.",
+ "rounds": [
+  {
+   "name": "Wrong results",
+   "why": "Everything that shows or works out something that is not right: figures, formulas, totals, filters, names. FF1, FF2 and FF3 are on your link; the rare ones come last (your word of 26 December).",
+   "steps": [
+    {
+     "k": "R-Form-3",
+     "name": "Very large figures, empty cells and a shorter newer file",
+     "see": "A formula answers right, or says why it cannot.",
+     "points": "F462 F625 F688",
+     "from": "docs/briefs/R-Form-3.md; after R-Form-2",
+     "ask": "",
+     "state": "Paused on your word"
+    },
+    {
+     "k": "R-Rare-F1",
+     "name": "Rare: days typed, the latest and the sum of them",
+     "see": "A sum over typed days is one answer for one day and for several; the latest day and the day after say a day; a column's days stand in one form.",
+     "points": "F274 F276 F307",
+     "from": "docs/briefs/R-RARE.md; observation 559",
+     "ask": "",
+     "state": "Paused on your word"
+    },
+    {
+     "k": "R-Rare-F2",
+     "name": "Rare: a formula answers with a day, and one of the file that cannot live here",
+     "see": "A kept formula over days shows a day on a slide too; the file's last figure stands, marked, where its formula can't be worked out here.",
+     "points": "F694 F695 D109",
+     "from": "docs/briefs/R-RARE.md; observation 559",
+     "ask": ""
+    },
+    {
+     "k": "R-Rare-F3",
+     "name": "Rare: sums and counts that take the wrong cells",
+     "see": "One sum everywhere, also over very large figures; a word is left out of a sum however its cell is picked; empty cells are no words.",
+     "points": "F500 F578 F92",
+     "from": "docs/briefs/R-RARE.md; observation 559",
+     "ask": ""
+    },
+    {
+     "k": "R-Rare-F4",
+     "name": "Rare: words that look like ticks, and a figure that looks like a year",
+     "see": "A word of the file stays a word; TRUE typed is not the word TRUE; a row that moved is said.",
+     "points": "F601 F602 F666",
+     "from": "docs/briefs/R-RARE.md; observation 559",
+     "ask": ""
+    },
+    {
+     "k": "R-Rare-D1",
+     "name": "Rare: edit with rows out of sight",
+     "see": "A hidden or folded row is never emptied, filled or deleted in silence; the counts are true; the Total row follows what is typed.",
+     "points": "F404 F405 F669",
+     "from": "docs/briefs/R-RARE.md; observation 559",
+     "ask": ""
+    },
+    {
+     "k": "R-Rare-D2",
+     "name": "Rare: columns that hold more than one kind",
+     "see": "One total before and after a Save; each day keeps its own figure; a file added lands in the column of its name.",
+     "points": "F508 F518 F540",
+     "from": "docs/briefs/R-RARE.md; observation 559",
+     "ask": ""
+    },
+    {
+     "k": "R-Rare-D3",
+     "name": "Rare: words and days of a file on their way in and out",
+     "see": "Any word of a file stands as it is; days go out as days; a name says what the file says.",
+     "points": "F341 F622 F671",
+     "from": "docs/briefs/R-RARE.md; observation 559",
+     "ask": ""
+    },
+    {
+     "k": "R-Rare-D4",
+     "name": "Rare: an earlier version whose formulas answer otherwise today",
+     "see": "It is said, with a way to see the version as it was.",
+     "points": "F674",
+     "from": "docs/briefs/R-RARE.md; observation 559",
+     "ask": ""
+    },
+    {
+     "k": "R-Rare-C1",
+     "name": "Rare: a figure missing or misspelt in a downloaded chart",
+     "see": "The page shows the figures the app shows, every time; no undefined, no -0.",
+     "points": "F271 F303 F304",
+     "from": "docs/briefs/R-RARE.md; observation 559",
+     "ask": "",
+     "state": "Paused on your word"
+    },
+    {
+     "k": "R-Rare-C2",
+     "name": "Rare: months in their order, a newer file from another tab, the strip under a page filter",
+     "see": "Charts by a second column of days run in order; an open dashboard takes the newer file; the small picture shows what the slide shows.",
+     "points": "F285 F305 F644",
+     "from": "docs/briefs/R-RARE.md; observation 559",
+     "ask": "",
+     "state": "Paused on your word"
+    },
+    {
+     "k": "R-Rare-C3",
+     "name": "Rare: small things that lag behind",
+     "see": "The trend follows a what-if, page numbers follow a move, a goal is read as meant.",
+     "points": "F208 F415",
+     "from": "docs/briefs/R-RARE.md; observation 559",
+     "ask": "",
+     "state": "Paused on your word"
+    }
+   ]
+  },
+  {
+   "name": "Nothing you made is lost",
+   "why": "Work that goes away, most of it without a word.",
+   "steps": [
+    {
+     "k": "L-Tabs",
+     "name": "The same thing open in two browser tabs",
+     "see": "Neither tab takes the other's work, or the app says what gave way and how to get it back.",
+     "points": "D87 F54 F336 F517 F523 F532 F521",
+     "from": "docs/history/check-points-1-2026-12-26.md, The last word",
+     "ask": ""
+    },
+    {
+     "k": "L-Table",
+     "name": "Typing in a table on a dashboard",
+     "see": "A click after a formula no longer writes over the heading, and the last row is kept.",
+     "points": "F89 F91 F279",
+     "from": "tests/points.json",
+     "ask": ""
+    },
+    {
+     "k": "L-Source",
+     "name": "Columns, sheets and cells of a data source",
+     "see": "Your own columns, a sheet taken out and typed cells can always be brought back.",
+     "points": "F284 F150 F402 F445 F551",
+     "from": "tests/points.json",
+     "ask": ""
+    },
+    {
+     "k": "L-Words",
+     "name": "Words in a diagram, and stickers",
+     "see": "Words typed in one part of a diagram leave the other parts alone; a sticker is still there after a reload.",
+     "points": "P66 F188 B62 F198",
+     "from": "docs/history/check-points-1-2026-12-26.md, The last word",
+     "ask": ""
+    }
+   ]
+  },
+  {
+   "name": "What does not do its job",
+   "why": "A button that does nothing, a step that is refused, a thing that lands in the wrong place. What you do every day first.",
+   "steps": [
+    {
+     "k": "W-Daily-B1",
+     "name": "Resize a tile and the others stay put",
+     "see": "A tile gets wider, narrower, higher or lower by its edges, and it alone changes.",
+     "points": "B8",
+     "from": "docs/briefs/EVERYDAY.md",
+     "ask": ""
+    },
+    {
+     "k": "W-Daily-B2",
+     "name": "Dashboards, every day: the rest, last year, 24 months",
+     "see": "The ten largest with the rest beside them; against last year; 24 months you can read.",
+     "points": "B28 F200 B48 F201 F207",
+     "from": "docs/briefs/EVERYDAY.md; after W-Daily-B1",
+     "ask": ""
+    },
+    {
+     "k": "W-Daily-P",
+     "name": "Slides, every day",
+     "see": "A new presentation is ready to type in; the colour dropper picks the true colour; Present from the start or from this slide.",
+     "points": "P1 F195 P56 F192 P76",
+     "from": "docs/history/check-points-1-2026-12-26.md, The last word",
+     "ask": ""
+    },
+    {
+     "k": "W-Daily-D",
+     "name": "Saving one cell in a very large data source",
+     "see": "It no longer takes about 6 seconds.",
+     "points": "F490",
+     "from": "tests/points.json",
+     "ask": ""
+    },
+    {
+     "k": "W-Beaut",
+     "name": "Make it beautiful",
+     "see": "An uploaded presentation gets your theme without losing its boxes, colours and drawings.",
+     "points": "P6",
+     "from": "docs/briefs/OP1.md",
+     "ask": ""
+    },
+    {
+     "k": "W-Charts",
+     "name": "Charts and tiles",
+     "see": "Press several bars; the panel belongs to the chart you see; tiles land where you drop them.",
+     "points": "B39 F199 F205 F413 F420 F468 F495 F685 F708",
+     "from": "tests/points.json",
+     "ask": ""
+    },
+    {
+     "k": "W-Slides",
+     "name": "Slides and the show",
+     "see": "The theme reaches the cover too; charts no longer land on top of each other; words large enough to read.",
+     "points": "P25 F191 P34 F120 F164 F193 F332 F344 F427 F442 F509",
+     "from": "tests/points.json; docs/history/check-points-1-2026-12-26.md, The last word; P34 is only pressed once more; decided by recommendation, to review: F164: does \"+ Sticker\" stay in a show? It was built on purpose.",
+     "ask": ""
+    },
+    {
+     "k": "W-Sheet",
+     "name": "The sheet: choose, copy, tidy, sort",
+     "see": "Copy copies; the row you press is the row chosen; Split starts at the right sign; it works on a phone.",
+     "points": "D75 F206 D85 F125 F275 F128 F403 F457 F482 F545 F483 F488",
+     "from": "tests/points.json",
+     "ask": ""
+    },
+    {
+     "k": "W-File",
+     "name": "Newer files and earlier versions say what happened",
+     "see": "The messages name the real changes: which cell, which column, which version.",
+     "points": "F151 F278 F299 F446",
+     "from": "tests/points.json",
+     "ask": ""
+    },
+    {
+     "k": "W-Work",
+     "name": "A workbook comes in and leaves as it is",
+     "see": "Its look, its filter and its folded rows come along, what did not come along is named, and the download holds the sheets as they stand.",
+     "points": "D10 F297 D92 D103 D105 D106 F298 F501 F524",
+     "from": "docs/briefs/WB1.md, MS1b.md; claude/da-ms1a-next, #1096; docs/history/check-points-1-2026-12-26.md, The last word",
+     "ask": ""
+    },
+    {
+     "k": "W-Join",
+     "name": "Join two data sources",
+     "see": "The joined columns appear in the sheet, and rows without a match are named.",
+     "points": "D76",
+     "from": "docs/briefs/dive/steps.md, step 10",
+     "ask": ""
+    },
+    {
+     "k": "W-Mon-B",
+     "name": "Dashboards, met about monthly",
+     "see": "Controls, scrolling and steering do what they say.",
+     "points": "F461 F471 F480 F683 F722 F743 F744",
+     "from": "tests/points.json",
+     "ask": ""
+    },
+    {
+     "k": "W-Mon-P",
+     "name": "Slides, met about monthly",
+     "see": "Edit the figures opens; the Help and the strip stand where they should.",
+     "points": "F528 F475 F476 F477 F652",
+     "from": "tests/points.json",
+     "ask": ""
+    },
+    {
+     "k": "W-Mon-D",
+     "name": "Data sources, met about monthly",
+     "see": "Saves that are refused for no reason, messages that come late, small things of the sheet.",
+     "points": "F525 F536 F447 F463 F464 F465 F467 F484 F485 F489 F546 F668",
+     "from": "tests/points.json",
+     "ask": ""
+    }
+   ]
+  },
+  {
+   "name": "The same everywhere",
+   "why": "One function behaves the same on slides, dashboards and data sources, on a phone and in every language.",
+   "steps": [
+    {
+     "k": "S-Name",
+     "name": "A figure looks the same wherever it stands",
+     "see": "25% is 25% in the sheet, on the chart, in the table and in the download; months, money and thousands too.",
+     "points": "F410 F412 F478 F487 F515 F570 F571 F583 F613",
+     "from": "tests/points.json",
+     "ask": ""
+    },
+    {
+     "k": "S-Undo",
+     "name": "Undo, copy, paste and Send to",
+     "see": "They work the same way in every place.",
+     "points": "F90 F432 F474 F664 F755",
+     "from": "tests/points.json",
+     "ask": ""
+    },
+    {
+     "k": "S-Menu",
+     "name": "Menus, filters and the phone",
+     "see": "The same menu opens on a right click or a held finger; a press filters the same way.",
+     "points": "F424 F448 F453 F454 F740 D53",
+     "from": "tests/points.json",
+     "ask": ""
+    },
+    {
+     "k": "S-Lang",
+     "name": "French and Spanish",
+     "see": "Everything the app says is in the language chosen; your own words stay as they are.",
+     "points": "B86 F580",
+     "from": "docs/history/check-points-1-2026-12-26.md, The last word",
+     "ask": ""
+    },
+    {
+     "k": "S-Colour",
+     "name": "One colour for one member on every chart",
+     "see": "Germany keeps its colour on every chart of a page.",
+     "points": "B53",
+     "from": "docs/history/check-points-1-2026-12-26.md, The last word",
+     "ask": ""
+    },
+    {
+     "k": "S-Panel",
+     "name": "One right panel and one gallery of charts",
+     "see": "The dashboard's own panel and the home have the new form too.",
+     "points": "B87 C56",
+     "from": "docs/briefs/PV1.md",
+     "ask": ""
+    },
+    {
+     "k": "S-Table",
+     "name": "One table everywhere",
+     "see": "A table on a slide or a dashboard works like the sheet; no size limit; on a dashboard it is a view of a data source.",
+     "points": "D112 D113 D111",
+     "from": "docs/briefs/TE4b.md, TE.md; decided by recommendation, to review: The ceilings of size where the 60 by 12 limit ends (docs/briefs/TE.md).",
+     "ask": ""
+    },
+    {
+     "k": "S-Vers",
+     "name": "Earlier versions for dashboards and presentations too",
+     "see": "Go back to an earlier version, as data sources can today.",
+     "points": "B72 P96",
+     "from": "docs/history/check-points-1-2026-12-26.md, The last word",
+     "ask": ""
+    }
+   ]
+  },
+  {
+   "name": "New, for every day",
+   "why": "New features come last (your word of 26 December). First the four you would use daily.",
+   "steps": [
+    {
+     "k": "RC1",
+     "name": "The right click in the sheet",
+     "see": "What people use every day, where the mouse is.",
+     "points": "D24 D25",
+     "from": "claude/da-pv5-next, #1063, docs/briefs/RC1.md",
+     "state": "Partly built",
+     "ask": ""
+    },
+    {
+     "k": "PC1",
+     "name": "Several texts restyled at once",
+     "see": "Size, font and colour of several texts together.",
+     "points": "P32",
+     "from": "docs/briefs/PC1.md (after RC1)",
+     "ask": ""
+    },
+    {
+     "k": "N-Fx",
+     "name": "Help while you type a formula",
+     "see": "The function's name and its parts are offered as you type.",
+     "points": "D66",
+     "from": "docs/briefs/dive/steps.md, step 10",
+     "ask": ""
+    }
+   ]
+  },
+  {
+   "name": "New, for every week",
+   "why": "What you would use about weekly. What others build on comes first.",
+   "steps": [
+    {
+     "k": "N-DA4",
+     "name": "Columns by picking, and corrections that stay",
+     "see": "Your own columns without a formula; a correction is played again on a newer file.",
+     "points": "D13 D116 D117",
+     "from": "docs/history/handover-data-build-2026-12-24.md, docs/briefs/DA.md",
+     "ask": ""
+    },
+    {
+     "k": "DA10",
+     "name": "What changed since the last file",
+     "see": "Rows and values that are new, gone or odd, each with what to do about it.",
+     "points": "D126",
+     "from": "docs/briefs/DA.md, DA10",
+     "ask": ""
+    },
+    {
+     "k": "DA5c",
+     "name": "DA5c: The mark on a chart whose data is short",
+     "see": "A quiet mark, hidden while presenting.",
+     "points": "D119",
+     "from": "docs/briefs/DA.md, DA5",
+     "ask": ""
+    },
+    {
+     "k": "DA9",
+     "name": "DA9: How data sources are connected",
+     "see": "IDs, parents, links with how much matched; Where this comes from on any chart.",
+     "points": "B49 B52 D124 D125",
+     "from": "docs/briefs/DA.md, DA9; decided by recommendation, to review: Who sees how the sources are connected.",
+     "ask": ""
+    },
+    {
+     "k": "DA6",
+     "name": "DA6: Business rules",
+     "see": "Rules as sentences of chosen words, across data sources.",
+     "points": "D120",
+     "from": "docs/briefs/DA.md, DA6; decided by recommendation, to review: The three results of a rule: mark, set a value, put in a group.",
+     "ask": "",
+     "state": "Partly built"
+    },
+    {
+     "k": "N-Hand",
+     "name": "A table kept by hand, with a form",
+     "see": "A form to add a row.",
+     "points": "D122",
+     "from": "docs/briefs/DA.md, DA7",
+     "ask": ""
+    },
+    {
+     "k": "N-WB",
+     "name": "More of a workbook",
+     "see": "Its rules, lists, notes and links; hidden sheets; text written upwards.",
+     "points": "D11 D104 D108",
+     "from": "claude/da-ms1a-next, #1096, docs/briefs/WB1.md, MS1b.md",
+     "ask": ""
+    },
+    {
+     "k": "N-Sheet",
+     "name": "More in the sheet",
+     "see": "Files put one under the other, fill by example, several colour rules, lists and limits for a cell, notes, links, locked cells, names.",
+     "points": "D14 D22 D48 D49 D57 D58 D60 D61 D62 D63 D71 D72",
+     "from": "docs/briefs/dive/steps.md, step 10",
+     "ask": ""
+    },
+    {
+     "k": "PV3 PV4",
+     "name": "The panel tries a choice, and opens large",
+     "see": "Point at a style and the cells show it; a card opened as a window or a tray.",
+     "points": "D114 D115",
+     "from": "docs/briefs/PV3.md, PV4.md",
+     "ask": ""
+    },
+    {
+     "k": "N-Every",
+     "name": "Choices for every chart",
+     "see": "An axis's title and limits, where the figures stand, the table under a chart, average lines and curved trends.",
+     "points": "C5 C6 C10 C11 C8 C9",
+     "from": "docs/briefs/CP1.md, docs/briefs/charts-list.md",
+     "ask": ""
+    },
+    {
+     "k": "19-1",
+     "name": "Charts that answer",
+     "see": "The hint's fields, small charts for every member, a press that lights up, zoom on time, tiny charts in a table.",
+     "points": "C52 C53 C54",
+     "from": "docs/plan-editor.md, section 19, C5, C6, C8",
+     "ask": ""
+    },
+    {
+     "k": "SL2",
+     "name": "Ready designs and ready dashboards",
+     "see": "Not decided yet.",
+     "points": "B3 P3 P24 P26",
+     "from": "docs/briefs/dive/steps.md, step 4; decided by recommendation, to review: Which of the four you want: ready-made presentations, several masters in a theme, ready colour sets, ready dashboards by subject.",
+     "ask": ""
+    },
+    {
+     "k": "N-Reuse",
+     "name": "Slides of another presentation",
+     "see": "New slide offers them, and you choose whether they keep their look.",
+     "points": "P15",
+     "from": "docs/history/check-points-1-2026-12-26.md, The last word",
+     "ask": ""
+    }
+   ]
+  },
+  {
+   "name": "New, for now and then",
+   "why": "Each chart's own finer choices, new kinds of chart, and what you would use about monthly.",
+   "steps": [
+    {
+     "k": "N-CP1",
+     "name": "Each chart's own choices",
+     "see": "Slices pulled out, bins of a histogram, the far points of a box, and the rest, chart by chart.",
+     "points": "C12 C13 C14 C15 C16 C17 C18 C19 C21 C22 C23 C24 C25 C26 C27 C29 C30 C31 C32 C33 C34 C35 C36",
+     "from": "docs/briefs/CP1.md, docs/briefs/charts-list.md",
+     "ask": ""
+    },
+    {
+     "k": "CP2",
+     "name": "The map with filled countries, and a surface chart",
+     "see": "Countries, regions and cities coloured by a figure.",
+     "points": "C38",
+     "from": "claude/da-cp2-next, #1076; the filled map merged in #1144",
+     "state": "Partly built",
+     "ask": ""
+    },
+    {
+     "k": "19-2",
+     "name": "Chart types people expect",
+     "see": "Lollipop, dumbbell, slope, bump, a calendar, Gantt, Sankey, a map of points, waffle, pictogram.",
+     "points": "C46 C47 C48 C49",
+     "from": "docs/plan-editor.md, section 19, C9, C10",
+     "ask": ""
+    },
+    {
+     "k": "N-Move",
+     "name": "Move rows by hand",
+     "see": "A row dragged to its place.",
+     "points": "D118",
+     "from": "docs/history/handover-data-build-2026-12-24.md, docs/briefs/DA.md",
+     "ask": ""
+    },
+    {
+     "k": "N-Hist",
+     "name": "Who changed what, and the stage of a row",
+     "see": "A history for each row.",
+     "points": "D121",
+     "from": "docs/briefs/DA.md, DA7",
+     "ask": ""
+    },
+    {
+     "k": "DA8",
+     "name": "DA8: Master lists",
+     "see": "Names written differently matched to one list.",
+     "points": "D123",
+     "from": "docs/briefs/DA.md, DA8; decided by recommendation, to review: Which lists come first.",
+     "ask": "",
+     "state": "Partly built"
+    }
+   ]
+  },
+  {
+   "name": "The last look",
+   "why": "Everything pressed once more by people who built none of it.",
+   "steps": [
+    {
+     "k": "Again",
+     "name": "Every point pressed again, and a new deep dive from nothing",
+     "see": "Every chart by hand, in the app and in every download; then the second full walk; then the complete list of what section 17 and the data build brought.",
+     "points": "",
+     "from": "docs/briefs/dive/done.md, point 7; docs/history/section-17-merged.md; decided by recommendation, to review: Your yes for the second full walk.",
+     "ask": ""
+    },
+    {
+     "k": "Work",
+     "name": "The way of working",
+     "see": "The coordinator's room lasts, so a build is not handed over every hour. Nothing to build: watched until the end.",
+     "points": "W6",
+     "from": "docs/handoff.md, section 6",
+     "ask": ""
+    }
+   ]
+  },
+  {
+   "name": "Rare: not built now",
+   "why": "What you may meet once a year, and that says no wrong result. Not part of the scope: not built and not looked at during the build (26 December, observations 545, 559 and 582).",
+   "steps": [
+    {
+     "k": "Rare-S",
+     "name": "Rare faults of slides, dashboards and the home",
+     "see": "Small things put right: a word in another language, a button that opens in the wrong corner.",
+     "points": "F315 F327 F328 F329 F331 F533 F567 F591 F592 F593 F604 F605 F607 F608 F609 F612 F614 F617 F629 F646 F647 F649 F653 F654 F655 F677 F679 F680 F681 F693 F710 F711 F712 F715 F723 F725 F726 F727 F729 F734 F736 F737 F741 F754 F756 F757 P101",
+     "from": "tests/points.json; observation 536",
+     "ask": ""
+    },
+    {
+     "k": "Rare-D",
+     "name": "Rare faults of data sources",
+     "see": "Unusual files, days and money written in unusual ways.",
+     "points": "F748 F751 B82 C50 C51 D55 F46 F55 F56 F130 F152 F165 F203 F272 F277 F287 F288 F296 F300 F302 F308 F309 F390 F391 F393 F395 F396 F397 F399 F400 F401 F472 F514 F541 F543 F547 F553 F596 F618 F620 F621 F623 F656 F657 F658 F662 F663 F673 F675 F676 F689 F696 F697 F699 F700 F705 F730 F731 F739 F752 F753 F392",
+     "from": "tests/points.json; observation 536",
+     "ask": ""
+    }
+   ],
+   "rare": 1
+  },
+  {
+   "name": "Ideas for later: no points, not counted",
+   "why": "Not part of the scope. Agreed long ago, nothing started. They wait for your word.",
+   "steps": [
+    {
+     "k": "PT1",
+     "name": "The pivot table, second part",
+     "see": "Days by week and by day; its look on a slide; worked in a downloaded page; easy to find when you add a chart.",
+     "points": "",
+     "from": "docs/briefs/PT1.md",
+     "ask": ""
+    },
+    {
+     "k": "CL9",
+     "name": "The old built-in pages leave the code",
+     "see": "Nothing on screen; the app gets smaller.",
+     "points": "",
+     "from": "docs/briefs/CL9.md",
+     "ask": ""
+    },
+    {
+     "k": "19-3",
+     "name": "Specialist chart types",
+     "see": "Marimekko, violin, stream, control chart, cohorts, chord, network, word cloud, decomposition tree and more.",
+     "points": "",
+     "from": "docs/plan-editor.md, section 19, C11, C12",
+     "ask": ""
+    },
+    {
+     "k": "19-4",
+     "name": "Six older chart faults looked at again, and the close",
+     "see": "Legends cut or spilled on narrow tiles, a tree map in one tint, reversed colours of a waterfall, a hint that stays, a funnel's shares: whatever is still wrong then is mended. The walk of section 19 and its complete list.",
+     "points": "",
+     "from": "docs/history/handover-section-17-2026-12-22.md, \"the coordinator's checklist\"; docs/plan-editor.md, S20",
+     "ask": ""
+    },
+    {
+     "k": "FR-A",
+     "name": "A slide you can question",
+     "see": "Press a figure in a show: the slide is staged again around why. A pressed figure offers Why, Compared to what, and Since when.",
+     "points": "",
+     "from": "docs/history/groups-after-section-19.md; docs/plan-editor.md, section 17's table and section 22",
+     "ask": ""
+    },
+    {
+     "k": "FR-C",
+     "name": "Direct this slide",
+     "see": "Three whole stagings of a slide by fixed rules, one kept; draw your guess, with the gap counted.",
+     "points": "",
+     "from": "docs/history/groups-after-section-19.md; docs/plan-editor.md, section 17's table and section 22",
+     "ask": ""
+    },
+    {
+     "k": "FR-E",
+     "name": "The audience on their phones",
+     "see": "The audience on their phones (a vote or an answer drawn live), a wall screen that runs by itself, each reader sees their own figures.",
+     "points": "",
+     "from": "docs/history/groups-after-section-19.md; docs/plan-editor.md, section 17's table and section 22",
+     "ask": ""
+    },
+    {
+     "k": "FR-F",
+     "name": "The room on phones",
+     "see": "The whole room as one controller; everyone holds their own view; the control passed to a named person's phone; a map the room makes itself.",
+     "points": "",
+     "from": "docs/history/groups-after-section-19.md; docs/plan-editor.md, section 17's table and section 22",
+     "ask": ""
+    },
+    {
+     "k": "FR-H",
+     "name": "A presentation that writes itself, and a film",
+     "see": "Fixed rules pick the week's three things at each new file; a presentation that plays itself, saved as a video.",
+     "points": "",
+     "from": "docs/history/groups-after-section-19.md; docs/plan-editor.md, section 17's table and section 22",
+     "ask": ""
+    },
+    {
+     "k": "FR-K",
+     "name": "The sound of the figures",
+     "see": "A line as a melody, a step's sound; off unless switched on.",
+     "points": "",
+     "from": "docs/history/groups-after-section-19.md; docs/plan-editor.md, section 17's table and section 22",
+     "ask": ""
+    },
+    {
+     "k": "FR-M",
+     "name": "A look from a picture, and a design conscience",
+     "see": "A photo's colours become a theme; a score for each slide with a one-press mend; Make it clearer, press by press.",
+     "points": "",
+     "from": "docs/history/groups-after-section-19.md; docs/plan-editor.md, section 17's table and section 22",
+     "ask": ""
+    },
+    {
+     "k": "FR-P",
+     "name": "A recorded tour, and a rehearsal coach",
+     "see": "The pointer and the voice played again on live figures; timing and advice for a rehearsal.",
+     "points": "",
+     "from": "docs/history/groups-after-section-19.md; docs/plan-editor.md, section 17's table and section 22",
+     "ask": ""
+    },
+    {
+     "k": "FR-Q",
+     "name": "A presentation with memory, and the forecast game",
+     "see": "What was decided last time and what changed since; the team guesses next month and is scored.",
+     "points": "",
+     "from": "docs/history/groups-after-section-19.md; docs/plan-editor.md, section 17's table and section 22",
+     "ask": ""
+    },
+    {
+     "k": "FR-R",
+     "name": "The year, wrapped, and a morning briefing",
+     "see": "A playful story of the year's records; sixty spoken seconds on what changed since yesterday.",
+     "points": "",
+     "from": "docs/history/groups-after-section-19.md; docs/plan-editor.md, section 17's table and section 22",
+     "ask": ""
+    },
+    {
+     "k": "Y-E",
+     "name": "Animated maps and flows of your own data",
+     "see": "A brainstorm with you comes first.",
+     "points": "",
+     "ask": "The brainstorm on places and flows.",
+     "from": "docs/history/groups-after-section-19.md; docs/plan-editor.md, section 17's table and section 22"
+    }
+   ],
+   "rare": 1
+  }
+ ],
+ "hold": [
+  [
+   "The app for iPhone and iPad",
+   "Stopped by you on 13 December: it reaches the phone through Madav's own app."
+  ],
+  [
+   "The repository moved to its new home",
+   "Waits for your word."
+  ],
+  [
+   "Madav Studio for very many people, on servers of its own",
+   "A proposal of 15 December. Nothing decided."
+  ],
+  [
+   "A Preview button in the Hero section",
+   "Proposed, not chosen."
+  ],
+  [
+   "Charts one can change in a presentation file",
+   "Left out by you on 23 December."
+  ],
+  [
+   "55 points of the deep dive",
+   "Left out by you on 23 December: \"I don't want to overcomplicate our studio\". They stand in the tracker as left out."
+  ]
+ ],
+ "phases": [
+  [
+   "First",
+   "What is not right",
+   [
+    1,
+    2,
+    3
+   ]
+  ],
+  [
+   "Second",
+   "The same everywhere",
+   [
+    4
+   ]
+  ],
+  [
+   "Last",
+   "New features",
+   [
+    5,
+    6,
+    7
+   ]
+  ],
+  [
+   "At the end",
+   "The last look",
+   [
+    8
+   ]
+  ],
+  [
+   "Waits",
+   "For your word",
+   [
+    9,
+    10
+   ]
+  ]
+ ],
+ "data": [
+  [
+   "DA0 to DA3",
+   "A home for your data",
+   "Done",
+   "Your data has its own place, Data Factory. A data source opens as its own page, with the whole sheet and facts about each column.",
+   "",
+   [],
+   []
+  ],
+  [
+   "DA4",
+   "Work in the sheet, and correct it",
+   "Partly done",
+   "Done: typing, formulas, formats, hiding and sizing columns, download with formulas.",
+   "Still to come: make a column by picking instead of writing a formula; correct a value once, and it stays corrected when a newer file arrives; move rows by hand.",
+   [
+    " spain",
+    "SPAIN",
+    "Spian"
+   ],
+   [
+    "Spain",
+    "Spain",
+    "Spain"
+   ]
+  ],
+  [
+   "DA5",
+   "Checks on your data",
+   "Partly done",
+   "Done: a data source tells you what is missing or does not fit.",
+   "Still to come: a chart shows a small mark when its data is not complete. The mark is hidden while you present.",
+   [
+    "Revenue 4.2 M"
+   ],
+   [
+    "Revenue 4.2 M",
+    "3 amounts are missing"
+   ]
+  ],
+  [
+   "DA6",
+   "Business rules in plain sentences",
+   "To come",
+   "You make a rule by choosing words. No formula.",
+   "The result is a column you can filter, group and colour by.",
+   [
+    "When Revenue is over 10,000",
+    "and Country is France"
+   ],
+   [
+    "Needs approval"
+   ]
+  ],
+  [
+   "DA7",
+   "Tables you keep by hand, with history",
+   "To come",
+   "A table that is yours and comes from no file, with a form to add a row.",
+   "Each row can have a stage, and you see who changed what, and when.",
+   [
+    "Request 118: New"
+   ],
+   [
+    "Request 118: Done",
+    "changed by Ana, 3 March"
+   ]
+  ],
+  [
+   "DA8",
+   "One name for one thing",
+   "To come",
+   "The same customer or country is often written in different ways. You keep one list of the right names.",
+   "The app proposes which name belongs to which; you accept.",
+   [
+    "Germany",
+    "Deutschland",
+    "GER"
+   ],
+   [
+    "Germany"
+   ]
+  ],
+  [
+   "DA9",
+   "Data sources that know each other",
+   "To come",
+   "Orders know their customers, a plan knows its actual figures.",
+   "One press on any chart says where its figures come from.",
+   [
+    "Orders: customer 4711"
+   ],
+   [
+    "Customers: 4711 is Harbour Café, Lyon"
+   ]
+  ],
+  [
+   "DA10",
+   "What changed since the last file",
+   "To come",
+   "When you bring in a newer file, the app says what is different.",
+   "For each difference it says what you can do about it.",
+   [
+    "February's file",
+    "March's file"
+   ],
+   [
+    "12 rows are new",
+    "3 rows are gone",
+    "1 figure is far off"
+   ]
+  ]
+ ],
+ "s19": [
+  [
+   "Charts people expect",
+   "Built first",
+   [
+    [
+     "lollipop",
+     "Lollipop"
+    ],
+    [
+     "dumbbell",
+     "Dumbbell"
+    ],
+    [
+     "slope",
+     "Slope"
+    ],
+    [
+     "bump",
+     "Bump, ranks over time"
+    ],
+    [
+     "calendar",
+     "Calendar, every day"
+    ],
+    [
+     "gantt",
+     "Gantt, a plan over time"
+    ],
+    [
+     "sankey",
+     "Sankey, what flows where"
+    ],
+    [
+     "points",
+     "Map of points"
+    ],
+    [
+     "waffle",
+     "Waffle"
+    ],
+    [
+     "pictogram",
+     "Pictogram"
+    ]
+   ]
+  ],
+  [
+   "Charts for specialists",
+   "Built after those",
+   [
+    [
+     "marimekko",
+     "Marimekko"
+    ],
+    [
+     "violin",
+     "Violin"
+    ],
+    [
+     "stream",
+     "Stream"
+    ],
+    [
+     "control",
+     "Control chart"
+    ],
+    [
+     "cohort",
+     "Cohort table"
+    ],
+    [
+     "radial",
+     "Radial bars"
+    ],
+    [
+     "parallel",
+     "Parallel lines"
+    ],
+    [
+     "chord",
+     "Chord"
+    ],
+    [
+     "network",
+     "Network"
+    ],
+    [
+     "cloud",
+     "Word cloud"
+    ],
+    [
+     "tree",
+     "Decomposition tree"
+    ]
+   ]
+  ],
+  [
+   "Charts that answer you",
+   "For every chart, old and new",
+   [
+    [
+     "hint",
+     "You choose what the hint says"
+    ],
+    [
+     "many",
+     "A small chart for each member"
+    ],
+    [
+     "light",
+     "A press lights up a part"
+    ],
+    [
+     "zoom",
+     "Zoom into a time"
+    ],
+    [
+     "tiny",
+     "Tiny charts in a table"
+    ]
+   ]
+  ]
+ ]
+}

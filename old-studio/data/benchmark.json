@@ -1,0 +1,151 @@
+{
+  "source": {
+    "kind": "manual",
+    "name": "STC benchmarking slide (an advisory firm's 2026 benchmark of capability centres)",
+    "generated": "Dec 2026",
+    "note": "Positions and bubble sizes are read off the owner's slide: x is the maturity level (0 to 4, one unit per level), y the tenure in years, size the bubble's radius as a percentage of the chart's width."
+  },
+  "title": "STCs Benchmarking with Peers",
+  "lead": "",
+  "statement": "The STCs have **moved up faster than their peers**, from doing the work to owning it. What made the move possible: **a talent mix built for what comes next, a real stake in the big programmes** and **a calm, steady run**",
+  "chart": {
+    "x": {
+      "label": "Levels of maturity (based on current scope of work)",
+      "bands": [
+        "Operations hub",
+        "Delivery hub",
+        "Capability hub",
+        "Transformation hub"
+      ]
+    },
+    "y": {
+      "label": "Tenure of the Global Capability Centre (years)",
+      "max": 50,
+      "step": 10
+    },
+    "note": "Scores from primary and secondary research; the size of a bubble shows headcount",
+    "legend": [
+      {
+        "kind": "best",
+        "name": "Best-in-class"
+      },
+      {
+        "kind": "peer",
+        "name": "Direct peers"
+      },
+      {
+        "kind": "se",
+        "name": "Orveno STC"
+      }
+    ],
+    "bubbles": [
+      {
+        "name": "C2",
+        "kind": "peer",
+        "x": 2.31,
+        "y": 37.5,
+        "size": 3.4
+      },
+      {
+        "name": "C3",
+        "kind": "peer",
+        "x": 2.57,
+        "y": 29.2,
+        "size": 3.8
+      },
+      {
+        "name": "C5",
+        "kind": "peer",
+        "x": 2.36,
+        "y": 22.6,
+        "size": 3.7
+      },
+      {
+        "name": "C4",
+        "kind": "peer",
+        "x": 1.74,
+        "y": 18.9,
+        "size": 1.7,
+        "label": "right"
+      },
+      {
+        "name": "C1",
+        "kind": "best",
+        "x": 3.21,
+        "y": 31.4,
+        "size": 5.8
+      },
+      {
+        "name": "STC",
+        "kind": "se",
+        "x": 2.05,
+        "y": 12.3,
+        "size": 2.6,
+        "sub": "2021"
+      },
+      {
+        "name": "STC",
+        "kind": "se",
+        "x": 2.88,
+        "y": 17.1,
+        "size": 3.3,
+        "sub": "2025"
+      }
+    ],
+    "path": [
+      5,
+      6
+    ],
+    "source": "Source: an advisory firm's 2026 benchmark of capability centres"
+  },
+  "key": [
+    {
+      "id": "C1",
+      "text": "Nordic process-automation capability centre"
+    },
+    {
+      "id": "C2",
+      "text": "Japanese electronics capability centre"
+    },
+    {
+      "id": "C3",
+      "text": "North American building-systems capability centre"
+    },
+    {
+      "id": "C4",
+      "text": "Korean power-equipment capability centre"
+    },
+    {
+      "id": "C5",
+      "text": "Dutch industrial-machinery capability centre"
+    }
+  ],
+  "dtc": {
+    "blocks": [
+      {
+        "title": "What changed since 2021?",
+        "points": [
+          "The STCs took a seat in the strategic programmes",
+          "A talent pyramid shaped for the scale ahead",
+          "Valued for more than low cost, with some CoEs owning or co-owning outcomes"
+        ]
+      },
+      {
+        "title": "How did it change?",
+        "points": [
+          "Leadership in technology and in Orveno's own processes",
+          "The talent pyramid treated as a lever for change",
+          "Steady investment in skills"
+        ]
+      }
+    ]
+  },
+  "peers": {
+    "title": "Peer comparison",
+    "points": [
+      "The best peers hold more global roles, measure the whole organization the same way and move people between teams more easily",
+      "Some peers keep more work close to home for continuity, cost and overlapping hours",
+      "More cross-cutting teams let peers move people where the work is"
+    ]
+  }
+}

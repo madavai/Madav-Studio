@@ -1,0 +1,47 @@
+---
+paths:
+  - "engine/**"
+  - "templates/shell.html"
+  - "templates/**/parts.txt"
+  - "site/**"
+  - ".github/workflows/**"
+  - "portal.config.json"
+  - "package.json"
+---
+
+# The build, the app and its files
+
+The binding rules, each by its owner's words in short. The full text, word for word as it stood in the instruction file, is `docs/reference/build.md`: read the part you change there before changing it. A step writes its rules into both (the reference in full, here the rule in one line).
+
+## How it fits together
+- **1. **Sources** (`sources/`, later connectors)**: then the data (`data/*.json`), the templates (`templates/`, the page code in parts) and the site (`site/index.html`); the parts one by one are in the reference.
+- `engine/ingest/` turns a source into a data file. `engine/build/portal.py` composes the parts, fills the data blocks and writes `site/index.html`. A view never reads a source, and an adapter never writes page code.
+
+## Rules
+- **Never hand-edit a data block.** Change `data/` (or the adapter) and run the build.
+- **Only real data in pages.** Never invent figures. A section without a source shows an empty state that says what will appear. Statuses: Data ready, Needs data. What works carries no label (the owner removed "Live").
+- **The app's icon is the company's emblem (or its own icons), written into the manifest itself** (`engine/build/app.py`: data URIs). As separate files behind the sign-in the icons did not reach the browser and the installed app showed a letter.
+- `site/chargeback-detail.html` is the owner's own stand-alone chargeback page, copied as it is (one back link added). It is a separate file and is not part of the published artifact.
+- **The portal stays self-contained**.
+- **Installable as an app, "Madav Studio"**.
+- **The figures in short, by email, on a schedule**: fixed patterns, no model (the Executive summary that shared them left with step CL8); the server's user and password are only ever the NAMES of two secrets of the repository.
+- **Earlier months: a snapshot of the portal per month**: named after the latest month charged in the data, never after today's date.
+- **Keep the `<!--page-->` markers** in `shell.html`. The artifact step and "Download HTML" depend on them.
+- **The five largest scripts are folders of parts (step RS7)**: `templates/shell/`, `editor/`, `canvas/`, `present/`, `views/lib/widgets/`, each part an area cut at the file's own headings, in the order of the folder's `parts.txt`; one rule joins them, `engine/parts.py` `read`, and every reader goes through it (the build, the tests, the Node checks by `python3 -m engine.parts <name>`); never a second way of joining; the built page stays byte for byte what the one file gave.
+- **The offline copy never keeps a signed-in person's answers (plan step PF0, the deep review's S9)**: the worker (`WORKER` in `engine/build/app.py`) leaves `/api/` and `/cdn-cgi/` to the network alone, gives a kept answer only for the very question it answered, and the page as the fallback of a page alone (`tools/check-offline.mjs`, `tests/test_doors.py`).
+- **A part of values is written without its indentation (plan step OL-3c, observation 257)**: a `.json` part a script takes (`register.json`, `help/manual.json`) goes into the page through `lean.data`: the same values, no indentation, no line breaks; a check reads values from the page, never their spacing.
+- **The page's headers and the copy at sign-out (step SEC)**: `site/_headers` from `headers()` in `engine/build/app.py` (the script rule enforced since 19 December 2026, `ENFORCE_SCRIPTS = True`); no `eval` and no file runner (`PORTAL.run` deleted by step PF10: the build shrinks, `engine/build/shrink.py`); the library by its integrity value; the worker clears the copy at `/cdn-cgi/access/logout`, the page when another person signs in (`tests/test_sec.py`, `tools/check-offline.mjs`).
+- **The page at the web address with its scripts as files (plan step PF6, Q4 "Separate at web address")**: one file made, taken apart for `site/` alone (`engine/build/split.py`: `site/js/<id>.<hash>.js`, same order, only what came after `shell-app` deferred), put back byte for byte by `whole`; the artifact, snapshots, `--company` and downloads stay one file; a script's text only through `PORTAL.code(id)`; `/js/*` kept a year, the worker answers them from the copy and keeps the page once; checks read the one file (`split.built()`, `tools/whole.js`), `tools/check-split.mjs`, budgets "page".
+- **What the first screen does not need stands after the shell (plan step PF6b)**: the Help (`shell-help`, deferred at the address) after `shell-app` (`cb-data` and `lt-data` too, until step CL8); `PORTAL.late()` (boot) says when the blocks have come, its list equal to the blocks after the shell; the first route waits for it; the Help offered from the start, F1 and "?" open it once it stands; budgets "page".
+- **The map's land and the icons after the shell too (plan step PF12)**: `wm-data`, `ic-data` after `shell-app`, `PORTAL.late()`'s list; `PORTAL.icons.ready()` and the map's land wait for them; `fp-data` stays before (the shell reads it as it starts).
+- **The example beside the page, the test company apart (step NV1)**: `python3 -m engine build` copies `sample/brenvo/example.json.gz` to `site/example/brenvo.json.gz` (`portal.example`), never into the page, the artifact's one file, a snapshot or another company's build; a company that lists no page is built as an empty start; `python3 -m engine build --test` writes the app with every page on `data/` (the test company) into `.test/`.
+- **The map's land is the engine's own block (step FX6)**: `wm-data` (`engine/build/worldmap.py`) in every build, never tied to a page the company lists (never in `FOR`); read by `PORTAL.land()` alone (`widgets/model.js`).
+- **The countries' borders (step CP2b)**: the block `bo-data` (`engine/build/borders.py`, from `data/borders.json`) in every build, after the shell: `.claude/rules/kpi.md`.
+- **What the first screen never uses comes after it (step WL1)**: a downloaded dashboard's viewer (`viewer-slice`, `viewer-src`) stands after the shell's blocks and before the waiting scripts (never after them: a phone paints later); six scripts (sketch, phrase, chooser, deckin, livecode, eyelist) stand right after `shell-app`, before the blocks; budgets "page".
+- **A script what is kept is cleaned by never moves after the shell (step WL1)**: the camera, the scenes, the stickers, the figure-made surfaces: read without it, a record loses that part; nor one drawn with a dashboard, nor `shell-bringin` (the file chooser opens for the press itself).
+- **One rule for "not here yet" (step WL1)**: `PORTAL.late` (boot): `comes(id)` there or still to come, `of(id)` a promise, `ask(id, fn)` what a press does, at once or once it has come, `due(id)` still to come; never a guard or a DOMContentLoaded of a place's own (`tools/check-late.mjs`).
+- **The words of the languages come after the first screen (step SZ1)**: `shell-words` (`templates/shell/languages.js`: the lists alone, a new word is added there as before), after `ic-data`, handed in by `PORTAL.shell.lang.give`; a first screen in French or Spanish waits for it (`begin`), so it is read where it stands (`split.SOON`), never `defer`; how a language is spoken is the shell's part `speak.js`; what is painted once and needs a script still to come is painted again when it has come (`PORTAL.late.of`: the pill Add); a slide's shapes are drawn by `PORTAL.shapeArt` (`templates/shapeart.js`), before the shell.
+- **There as soon as its page is (step HF10)**: what is drawn with a page and needs a script still to come says which (`data-due` on what stands in its place) and its holder is told once it stands (`PORTAL.farNode`), never its own page alone; a cover from a file by `dkEndMini`.
+- **Have the slides been read? One question (step HF10)**: an answer not there yet is never taken for an empty one; the app begins once their database has answered (`cvReady`; said by `cvHold` after a second), after fifteen seconds without them. An act on slides asks `slAsk()` (refused in words, Read again), what runs by itself waits for `cvIn`, a file asks `slAnswered()`; dashboards and data sources are used as ever, but a source that stood here counts as read by a slide (`pgUnread`); slides that come later never draw over a hand (`cvLand`); the guard: `tools/check-direct.mjs`.
+- **The same question for what is kept beside the slides (step HF12, F630, F631)**: a cover's or a closing's own files (`deckend:`), a theme's (`theme:`), the default theme's (`company`) and the band (`hero`) are asked in the same place, by `recRead` (what is drawn: it waits, `data-due`, and fills itself) and `recSure` (whoever writes a record anew: refused in words after fifteen seconds or where the reading fails); never `IN.kept(kind)` for something that is then written, which says "none" for a reading that failed (`IN.kept(kind, true)` fails); the store itself writes over no record whose reading failed; `tools/check-records.mjs`.
+- **What is still on its way is never taken for missing (step HF11, F588)**: a downloaded page names the blocks after its shell (`data-comes`), so `PORTAL.late.comes` and `due` are true for them while it loads; an answer that is not there yet is never kept as none; a form that waits for a block writes its name (`data-due`) and `PORTAL.farNode` has the chart drawn again; `tools/check-fileslow.mjs`.

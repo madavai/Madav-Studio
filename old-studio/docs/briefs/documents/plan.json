@@ -1,0 +1,2322 @@
+{
+ "asof": "25 December 2026",
+ "rounds": [
+  {
+   "name": "Write with live data",
+   "why": "Your first version: write, add charts, tables and live figures, print and send. At its end a person can use Documents every day.",
+   "steps": [
+    {
+     "k": "DOC1",
+     "name": "A column for Documents",
+     "size": "S",
+     "needs": [],
+     "see": "Settings, Admin Control shows a fourth column, Documents. Each tool says there whether documents have it.",
+     "good": "Every switch of today works as before. A tool that comes later says Later and has no switch.",
+     "do": [
+      "Add the surface to the table's rules and to the three places that clean the switches",
+      "Give each of the table's rows its word for Documents: later with its step, or none for what is about presenting",
+      "Show the column in Admin Control, on a phone too",
+      "Bring the checks up to four surfaces, and write the rule down"
+     ],
+     "uses": [
+      "The one table of tools (register.json, core.js) and Admin Control, which draws itself from it"
+     ],
+     "files": [
+      "templates/register.json",
+      "templates/core.js",
+      "templates/shell/admin.js",
+      "engine/company.py",
+      "functions/api/store.js"
+     ],
+     "check": "check-core.mjs, test_core.py, test_company.py, check-store.mjs",
+     "no": "no tool is switched on yet"
+    },
+    {
+     "k": "DOC2a",
+     "name": "What a document is, and how it is kept",
+     "size": "M",
+     "needs": [
+      "DOC1"
+     ],
+     "see": "Nothing to see yet: the rule everything else stands on.",
+     "good": "500 documents drawn at random and the hostile ones come out clean; one kept and read again is the same, value for value.",
+     "do": [
+      "Write the values of a document and their one cleaner: page, paragraphs, things, filter",
+      "Keep the record in the store for large things, the list of names in the small one",
+      "The same cleaner beside the shared store",
+      "Make, rename, duplicate, remove as rules",
+      "The check in Node"
+     ],
+     "uses": [
+      "The store that keeps large data sources in the browser, part by part",
+      "The canvas's own cleaning of paragraphs and things"
+     ],
+     "files": [
+      "templates/canvas/flow.js (new)",
+      "templates/shell/folios.js (new)",
+      "functions/api/store.js"
+     ],
+     "check": "check-flow.mjs (new)",
+     "no": "no page, no button"
+    },
+    {
+     "k": "DOC2b",
+     "name": "A document on your home",
+     "size": "M",
+     "needs": [
+      "DOC2a"
+     ],
+     "see": "Documents stands beside Presentations. New document opens the start screen you know.",
+     "good": "New, New document, Create: an empty document under its name. After a reload it is there. Rename, folder, duplicate, bin and Undo as for a presentation.",
+     "do": [
+      "Add the kind to the home's one list of kinds: the row, New's menu, a phone's bar",
+      "Add it to the start screen: empty, or from one you have",
+      "Its address, its tile with the first lines, its icon",
+      "Folder, duplicate, bin and Undo by the ways that are there",
+      "\"Your documents\" and \"Search your documents\" on the home mean every kind today: they become \"Your work\" and \"Search your work\", in three languages"
+     ],
+     "uses": [
+      "The home, its folders and search, the start screen, the bin (shell/archive.js)"
+     ],
+     "files": [
+      "templates/homeplan.js",
+      "templates/views/home.js",
+      "templates/shell/templates.js",
+      "templates/shell/archive.js",
+      "templates/shell/folios.js"
+     ],
+     "check": "check-homeplan.mjs, the walk's home and start blocks",
+     "no": "opening shows the text only, not to be typed in"
+    },
+    {
+     "k": "DOC3a",
+     "name": "Typing in the editing screen",
+     "size": "M",
+     "needs": [
+      "DOC2b"
+     ],
+     "see": "A document opens in the screen of your slides and you type as long as you like.",
+     "good": "Forty pages pasted and typed in without a lag. Done, reload: all there. Undo goes back word by word, then out of the typing. A Japanese keyboard and an accent type right.",
+     "do": [
+      "Open the screen for a document: its store stands in for the slides', as a dashboard's does",
+      "Draw one long text on a white sheet, by the drawing a slide's text has",
+      "Hand it to the typing engine and lift the limit of 2,000 letters there, for documents alone",
+      "Join the words' Undo with the document's",
+      "Hide what a document has not: Steps, Notes, Preview's steps"
+     ],
+     "uses": [
+      "The typing engine (editor/typing.js): caret, words chosen, Undo, lists, other keyboards",
+      "The way a dashboard opens in this screen (dashSL): its own store stands in for the slides'"
+     ],
+     "files": [
+      "templates/editor/folio.js (new)",
+      "templates/editor/head.js",
+      "templates/editor/typing.js",
+      "templates/canvas/renderer.js",
+      "templates/canvas/model.js"
+     ],
+     "check": "check-canvas.mjs unchanged; the walk's typing blocks on a slide",
+     "no": "one endless sheet, no pages; the panel shows the text as on a slide"
+    },
+    {
+     "k": "DOC3b",
+     "name": "A style for each paragraph, and the card Document",
+     "size": "M",
+     "needs": [
+      "DOC3a"
+     ],
+     "see": "Title, Heading, Body and the others for the paragraph you stand in. With nothing chosen: the card Document.",
+     "good": "A heading set: the paragraph after it stays Body. Another theme, or a style changed in it: every heading follows.",
+     "do": [
+      "A paragraph keeps its style by name",
+      "Its look read from the theme, what is set by hand on top",
+      "The cards Styles, Typography, Paragraph and Lists act on the paragraphs chosen",
+      "Clear the look",
+      "The card Document: theme, ground, name"
+     ],
+     "uses": [
+      "The text's cards: Styles, Typography, Paragraph, Lists, Letters",
+      "The design theme's text styles"
+     ],
+     "files": [
+      "templates/canvas/model.js",
+      "templates/canvas/slides.js",
+      "templates/editor/panel.js",
+      "templates/editor/pane.js",
+      "templates/editor/folio.js"
+     ],
+     "check": "check-canvas.mjs, the panel blocks of a slide's text",
+     "no": "the filter comes with DOC6b, words counted with DOC16b"
+    },
+    {
+     "k": "DOC3c",
+     "name": "Saving a long text, measured",
+     "size": "S",
+     "needs": [
+      "DOC3a"
+     ],
+     "see": "Nothing new to see: a long document opens, types and saves fast.",
+     "good": "100,000 letters: a key, a new line, Undo, saving and opening each under a limit written down, on a computer and slowed to a phone.",
+     "do": [
+      "Save only the part that changed",
+      "The measured case, kept for good",
+      "Two windows on one document: the later one says so, nothing is lost",
+      "What does not hold the limit is mended here"
+     ],
+     "uses": [
+      "The browser's store and its parts",
+      "tools/perf, the measured cases"
+     ],
+     "files": [
+      "templates/canvas/flow.js",
+      "templates/shell/folios.js",
+      "tools/perf/"
+     ],
+     "check": "The new case in tests/test_budgets.py",
+     "no": ""
+    },
+    {
+     "k": "DOC4a",
+     "name": "Pages under the text",
+     "size": "M",
+     "needs": [
+      "DOC3a"
+     ],
+     "see": "The text stands on A4 pages while you type and goes on to the next by itself.",
+     "good": "A line added on page 2 of 50: the pages after it move at once. The caret and a choice of words go over a page's end.",
+     "do": [
+      "The rule that says what stands on which page, given the heights: values in, values out",
+      "Worked out from the changed paragraph on, never from the start",
+      "The sheets behind the text, the room between pages inside it",
+      "A paragraph that does not fit goes to the next page whole"
+     ],
+     "uses": [
+      "The room a list's number has inside a text today, which the typing engine passes over (skip in typing.js)"
+     ],
+     "files": [
+      "templates/canvas/flow.js",
+      "templates/editor/folio.js",
+      "templates/editor/typing.js"
+     ],
+     "check": "check-flow.mjs on pages worked out beforehand",
+     "no": "A4 with fixed margins; a paragraph is not cut"
+    },
+    {
+     "k": "DOC4b",
+     "name": "The card Page, the pages at the left, the theme's parts",
+     "size": "M",
+     "needs": [
+      "DOC4a",
+      "DOC3b"
+     ],
+     "see": "A4, A5, Letter, own size, margins. The pages small at the left. Footer, date, page number and cover of your theme.",
+     "good": "Letter with wide margins: cut anew at once. The footer stands on every page but the cover.",
+     "do": [
+      "The card Page",
+      "The strip shows pages, small, and goes to the one pressed",
+      "Ruler and zoom for the page in view",
+      "The theme's ground, logo, footer, date and number on every page",
+      "Add cover page"
+     ],
+     "uses": [
+      "A page of any size, rulers, the strip of slides, zoom",
+      "The theme's ground, logo, footer, date, page number, cover"
+     ],
+     "files": [
+      "templates/editor/panel.js",
+      "templates/editor/screen.js",
+      "templates/editor/folio.js",
+      "templates/canvas/flow.js"
+     ],
+     "check": "The walk's strip and ruler blocks on a slide",
+     "no": ""
+    },
+    {
+     "k": "DOC4c",
+     "name": "The trial: does typing on pages feel right?",
+     "size": "S",
+     "needs": [
+      "DOC4b",
+      "DOC3c"
+     ],
+     "see": "You try it yourself, on your computer and your phone.",
+     "good": "Fifty pages: each measured limit of DOC3c holds with pages. A person who did not build it types for half an hour and writes down what disturbs.",
+     "do": [
+      "Measure the 50-page case on both",
+      "Arrow keys, Home, End, Page down, a choice across ten pages, by mouse and by finger",
+      "Mend what disturbs",
+      "Write yes or no, with the figures, and show the owner"
+     ],
+     "uses": [
+      "The measured cases of DOC3c"
+     ],
+     "files": [
+      "templates/editor/folio.js",
+      "templates/canvas/flow.js",
+      "templates/editor/typing.js"
+     ],
+     "check": "The measured case with pages",
+     "no": "nothing is built on it before the yes"
+    },
+    {
+     "k": "DOC5a",
+     "name": "A table and a chart between paragraphs",
+     "size": "M",
+     "needs": [
+      "DOC4c"
+     ],
+     "see": "Table and Chart on the rail put it where the caret stands. It moves with the text.",
+     "good": "Words typed above push it down, over a page's end too. One Delete takes it, one Undo brings it back. Its panel is the one it has on a slide.",
+     "do": [
+      "A paragraph that holds a thing: for the typing engine one letter",
+      "Draw the thing in its place by the canvas's drawing",
+      "Choose it, and show its cards",
+      "Table and Chart on the rail, with their windows",
+      "Switch both on in the table of tools"
+     ],
+     "uses": [
+      "The one table engine, the one chart engine, Add a chart, their cards"
+     ],
+     "files": [
+      "templates/canvas/flow.js",
+      "templates/editor/folio.js",
+      "templates/editor/insert.js",
+      "templates/editor/drawing.js",
+      "templates/register.json"
+     ],
+     "check": "The table and chart blocks of the walk on a slide",
+     "no": "whole width only"
+    },
+    {
+     "k": "DOC5b",
+     "name": "The card Place: size, side, cut and paste",
+     "size": "M",
+     "needs": [
+      "DOC5a"
+     ],
+     "see": "A thing in the middle, at the left, at the right or as wide as the text, made larger with the mouse, cut, copied and dragged.",
+     "good": "A chart cut on page 1 and pasted on page 4 is the same chart. From a slide into a document and back too.",
+     "do": [
+      "The card Place",
+      "The handles, inside the text's width",
+      "Cut, copy, paste, duplicate, from and to a slide",
+      "Drag it to another paragraph"
+     ],
+     "uses": [
+      "Handles, guides and sizing (editor/gestures.js)",
+      "Cut, copy, paste and Undo of things"
+     ],
+     "files": [
+      "templates/editor/panel.js",
+      "templates/editor/gestures.js",
+      "templates/editor/folio.js"
+     ],
+     "check": "The walk's gesture blocks on a slide",
+     "no": "words do not run beside it: DOC11"
+    },
+    {
+     "k": "DOC5c",
+     "name": "The rest of the rail",
+     "size": "M",
+     "needs": [
+      "DOC5a"
+     ],
+     "see": "Blocks, Picture, Shape, Icon, Logo, Text box and Controller work in a document.",
+     "good": "Each pressed once, chosen, changed in its card, kept after a reload, in light, dark and on a phone.",
+     "do": [
+      "One tool after the other, each by the way a slide has",
+      "A picture pasted or dropped in",
+      "What is far from view is drawn when it comes near",
+      "Switch each on in the table of tools"
+     ],
+     "uses": [
+      "Blocks, Picture, Shape, Icon, Logo, Text box, Controller, with their galleries and cards"
+     ],
+     "files": [
+      "templates/editor/insert.js",
+      "templates/editor/folio.js",
+      "templates/register.json"
+     ],
+     "check": "Each tool's own block of the walk; 50 pages with 40 things measured",
+     "no": ""
+    },
+    {
+     "k": "DOC6a",
+     "name": "Live figures in a sentence",
+     "size": "S",
+     "needs": [
+      "DOC5a"
+     ],
+     "see": "Insert a figure on the rail, or type =.",
+     "good": "The figure is the dashboard's; a newer file in the data source and it follows. More and less follow it.",
+     "do": [
+      "= at the start of a word opens the list of figures",
+      "The figure in the text as in a slide's text",
+      "The card Living sentence",
+      "A table from a data source"
+     ],
+     "uses": [
+      "Live figures and the living sentence (figs.js, editor/figin.js)"
+     ],
+     "files": [
+      "templates/editor/figin.js",
+      "templates/editor/folio.js"
+     ],
+     "check": "check-figs.mjs",
+     "no": ""
+    },
+    {
+     "k": "DOC6b",
+     "name": "One filter over the document",
+     "size": "M",
+     "needs": [
+      "DOC6a",
+      "DOC5c"
+     ],
+     "see": "A filter at the top turns the whole document to one country or month.",
+     "good": "Spain, Poland (no earlier year) and all: every figure, word, table and chart against figures worked out beforehand.",
+     "do": [
+      "The filter row over the page, kept on the document",
+      "Handed to every figure, table, chart and block",
+      "A thing with a filter of its own stands apart, and says so",
+      "The filter's place in the card Document"
+     ],
+     "uses": [
+      "Page filters (editor/pagefilt.js, filters.js)"
+     ],
+     "files": [
+      "templates/editor/pagefilt.js",
+      "templates/editor/folio.js",
+      "templates/canvas/flow.js"
+     ],
+     "check": "check-filters.mjs",
+     "no": ""
+    },
+    {
+     "k": "DOC7a",
+     "name": "Read it, print it, PDF",
+     "size": "M",
+     "needs": [
+      "DOC5c"
+     ],
+     "see": "Done shows the document as a reader sees it. Download gives a PDF and paper.",
+     "good": "The PDF has the pages of the screen and the figures of the day; a word is found in it.",
+     "do": [
+      "The reading view, on a phone without pages",
+      "The document's pages as sheets for the one print",
+      "The Download window with a document's own kinds",
+      "Links and headings in the PDF"
+     ],
+     "uses": [
+      "The one Download window, the print of slides (present/paper.js)"
+     ],
+     "files": [
+      "templates/present/paper.js",
+      "templates/present/deck.js",
+      "templates/shell/folios.js"
+     ],
+     "check": "The PDF's pages counted and read, light and dark",
+     "no": ""
+    },
+    {
+     "k": "DOC7b",
+     "name": "A web page that stays alive",
+     "size": "M",
+     "needs": [
+      "DOC7a",
+      "DOC6b"
+     ],
+     "see": "One file that opens in any browser, with no internet, and still filters.",
+     "good": "The downloaded file beside the app: the same figures, after a filter too.",
+     "do": [
+      "The document in the file, with only what it uses",
+      "The viewer reads a document",
+      "Its filters and charts work there",
+      "The size measured"
+     ],
+     "uses": [
+      "The viewer in a downloaded page (viewer.js), its filters"
+     ],
+     "files": [
+      "templates/viewer.js",
+      "templates/shell/folios.js",
+      "engine/build/lean.py"
+     ],
+     "check": "check-filecut, check-fileplay",
+     "no": ""
+    }
+   ]
+  },
+  {
+   "name": "Everything a word processor has",
+   "why": "Now it becomes a full word processor. Most of these steps can run side by side.",
+   "steps": [
+    {
+     "k": "DOC8a",
+     "name": "A paragraph over two pages",
+     "size": "M",
+     "needs": [
+      "DOC5a"
+     ],
+     "see": "A long paragraph goes on over the page's end. New page on the rail.",
+     "good": "No line cut in two, no lonely line, no heading alone at the foot; the same in the PDF.",
+     "do": [
+      "Cut a paragraph at a line: the room between pages inside it",
+      "Two lines at least on each side",
+      "A heading goes with the text under it",
+      "New page here"
+     ],
+     "uses": [
+      "The pages of DOC4a"
+     ],
+     "files": [
+      "templates/canvas/flow.js",
+      "templates/editor/folio.js"
+     ],
+     "check": "Pages worked out beforehand, line by line",
+     "no": ""
+    },
+    {
+     "k": "DOC8b",
+     "name": "A table over many pages",
+     "size": "M",
+     "needs": [
+      "DOC8a"
+     ],
+     "see": "A long table goes on, its heading row on each page.",
+     "good": "80 rows: none cut, the total at the end, the same on screen and in the PDF.",
+     "do": [
+      "Cut a table at a row",
+      "Repeat the heading row, only drawn",
+      "A row higher than a page",
+      "Cells chosen across pages"
+     ],
+     "uses": [
+      "The table engine's drawing (canvas/tables.js)"
+     ],
+     "files": [
+      "templates/canvas/flow.js",
+      "templates/canvas/tables.js",
+      "templates/editor/folio.js"
+     ],
+     "check": "The table blocks on a slide stay green",
+     "no": ""
+    },
+    {
+     "k": "DOC9",
+     "name": "Sideways pages and columns: the card Part",
+     "size": "M",
+     "needs": [
+      "DOC8b"
+     ],
+     "see": "One wide page among upright ones; a part of the text in two columns.",
+     "good": "Page 4 sideways, 3 and 5 upright, on screen, in the PDF and printed.",
+     "do": [
+      "A part of a document begins at a paragraph and has its page and columns",
+      "The card Part",
+      "The pages worked out part by part",
+      "The PDF's page sizes"
+     ],
+     "uses": [
+      "Columns of a text, any page size"
+     ],
+     "files": [
+      "templates/canvas/flow.js",
+      "templates/editor/panel.js",
+      "templates/present/paper.js"
+     ],
+     "check": "check-flow.mjs, the PDF's page sizes",
+     "no": ""
+    },
+    {
+     "k": "DOC10a",
+     "name": "Lists as you type",
+     "size": "S",
+     "needs": [
+      "DOC4c"
+     ],
+     "see": "\"1. \" or \"- \" begins a list; Tab goes a level in; the first line can stand in.",
+     "good": "One Undo turns the list back into what was typed. On a slide's text the same.",
+     "do": [
+      "The rule for what typed signs become",
+      "The act and its Undo",
+      "First line in, the others out, in the card Paragraph",
+      "The same on slides"
+     ],
+     "uses": [
+      "Bullets, numbers and five levels, the indent values"
+     ],
+     "files": [
+      "templates/canvas/model.js",
+      "templates/editor/typing.js",
+      "templates/editor/panel.js"
+     ],
+     "check": "The rule in Node; the slide's list blocks",
+     "no": ""
+    },
+    {
+     "k": "DOC10b",
+     "name": "Headings numbered 1.1, tabs",
+     "size": "M",
+     "needs": [
+      "DOC10a",
+      "DOC4b"
+     ],
+     "see": "Headings count 1, 1.1, 1.2. Tabs on the ruler.",
+     "good": "A chapter moved to the front: every number is right.",
+     "do": [
+      "Numbers that count through levels",
+      "Their switch in the card Document",
+      "Tab stops in a paragraph",
+      "Set and moved on the ruler"
+     ],
+     "uses": [
+      "How a number is written and where it starts (marksOf in model.js)",
+      "The ruler"
+     ],
+     "files": [
+      "templates/canvas/model.js",
+      "templates/editor/screen.js",
+      "templates/editor/typing.js"
+     ],
+     "check": "The rule in Node",
+     "no": ""
+    },
+    {
+     "k": "DOC11",
+     "name": "Words around a thing",
+     "size": "M",
+     "needs": [
+      "DOC8a",
+      "DOC5b"
+     ],
+     "see": "A picture, a chart or a box stands at the side and the words run past it.",
+     "good": "Also over a page's end, moved by hand, in the PDF.",
+     "do": [
+      "A thing at the side of its paragraph, kept as values",
+      "The lines beside it shorter",
+      "The pages worked out with it",
+      "Left and right in the card Place"
+     ],
+     "uses": [
+      "Moving and sizing a thing, guides"
+     ],
+     "files": [
+      "templates/canvas/flow.js",
+      "templates/editor/folio.js",
+      "templates/editor/gestures.js"
+     ],
+     "check": "The lines beside it, screen and PDF",
+     "no": ""
+    },
+    {
+     "k": "DOC12a",
+     "name": "Headings at the left",
+     "size": "S",
+     "needs": [
+      "DOC4c",
+      "DOC3b"
+     ],
+     "see": "The strip shows pages or headings, to press and to drag.",
+     "good": "A chapter dragged up moves with all that stands in it; one Undo.",
+     "do": [
+      "Pages or Headings over the strip",
+      "The headings read from the text, by level",
+      "Press: go there",
+      "Drag a chapter"
+     ],
+     "uses": [
+      "The strip, its sections, dragging in it (sorter.js)"
+     ],
+     "files": [
+      "templates/editor/screen.js",
+      "templates/editor/folio.js",
+      "templates/canvas/flow.js"
+     ],
+     "check": "The strip of a presentation as before",
+     "no": ""
+    },
+    {
+     "k": "DOC12b",
+     "name": "A contents page",
+     "size": "M",
+     "needs": [
+      "DOC12a",
+      "DOC8a"
+     ],
+     "see": "Contents on the rail makes the list with its page numbers.",
+     "good": "A heading renamed or moved: the contents say so. A line leads there, in the PDF too.",
+     "do": [
+      "The contents as a thing in the text",
+      "Worked out again when pages change, without a circle",
+      "The card Contents",
+      "Links to a heading"
+     ],
+     "uses": [
+      "Links that lead to a page"
+     ],
+     "files": [
+      "templates/canvas/flow.js",
+      "templates/editor/folio.js",
+      "templates/editor/panel.js"
+     ],
+     "check": "Page numbers against the pages",
+     "no": ""
+    },
+    {
+     "k": "DOC15a",
+     "name": "Slides and dashboards inside",
+     "size": "M",
+     "needs": [
+      "DOC5b"
+     ],
+     "see": "Two new keys on the rail, Dashboard and Slide.",
+     "good": "The slide is changed in its presentation: the document shows it. One that was taken out says so.",
+     "do": [
+      "A slide as a thing, by its small drawing",
+      "A tile, or a whole dashboard",
+      "The window to choose from",
+      "The card with the way to open it"
+     ],
+     "uses": [
+      "The small drawing of a slide",
+      "A tile that lives anywhere"
+     ],
+     "files": [
+      "templates/editor/insert.js",
+      "templates/shell/decks.js",
+      "templates/editor/folio.js"
+     ],
+     "check": "check-anywhere.mjs",
+     "no": ""
+    },
+    {
+     "k": "DOC15b",
+     "name": "Send to a document",
+     "size": "S",
+     "needs": [
+      "DOC15a"
+     ],
+     "see": "Send to, on a tile and on a slide, offers your documents.",
+     "good": "Sent, it stands at the end of the document chosen. A slide can lead to a document.",
+     "do": [
+      "Documents in the list of Send to",
+      "Where it lands, and its Undo",
+      "Documents in Leads to, on slides and dashboards"
+     ],
+     "uses": [
+      "Send to (sendto.js), Leads to"
+     ],
+     "files": [
+      "templates/sendto.js",
+      "templates/shell/decks.js",
+      "templates/shell/documents.js"
+     ],
+     "check": "check-sendto.mjs",
+     "no": ""
+    },
+    {
+     "k": "DOC16a",
+     "name": "Header line, a box around a paragraph",
+     "size": "S",
+     "needs": [
+      "DOC4b"
+     ],
+     "see": "A line at the head of the page, and a ground or a line around a paragraph.",
+     "good": "The header stands on every page but the first, if you choose so.",
+     "do": [
+      "The header as the footer is, in the card Document",
+      "The box around a paragraph, over a page's end",
+      "Both in the PDF"
+     ],
+     "uses": [
+      "The theme's footer",
+      "A text box's Box card"
+     ],
+     "files": [
+      "templates/editor/foot.js",
+      "templates/editor/panel.js",
+      "templates/canvas/flow.js"
+     ],
+     "check": "The theme's footer on slides as before",
+     "no": ""
+    },
+    {
+     "k": "DOC16b",
+     "name": "Words counted, symbols, quotes, text to table",
+     "size": "M",
+     "needs": [
+      "DOC5a"
+     ],
+     "see": "Words counted, a small window with signs, quotes put right, text into a table and back, words dragged.",
+     "good": "Each pressed once, with Undo, in light, dark and on a phone.",
+     "do": [
+      "Words, letters and pages counted, of all and of what is chosen",
+      "The window with signs",
+      "Quotes and dashes by the language, with one Undo",
+      "Text into a table and back",
+      "Chosen words dragged"
+     ],
+     "uses": [
+      "The table engine",
+      "The panel's rows"
+     ],
+     "files": [
+      "templates/editor/folio.js",
+      "templates/editor/typing.js",
+      "templates/editor/panel.js"
+     ],
+     "check": "Each its own press",
+     "no": ""
+    },
+    {
+     "k": "DOC17a",
+     "name": "Find and replace",
+     "size": "S",
+     "needs": [
+      "DOC5a"
+     ],
+     "see": "Ctrl+F in a document.",
+     "good": "Replace all, then one Undo; found in tables too.",
+     "do": [
+      "A document's own rules for the one find bar",
+      "The word brought into view and marked",
+      "Replace one, replace all"
+     ],
+     "uses": [
+      "The one find bar (findbar.js) and its rules for a presentation"
+     ],
+     "files": [
+      "templates/findbar.js",
+      "templates/editor/folio.js"
+     ],
+     "check": "The find blocks of a presentation",
+     "no": ""
+    },
+    {
+     "k": "DOC17b",
+     "name": "Earlier versions",
+     "size": "M",
+     "needs": [
+      "DOC3c",
+      "DOC5c"
+     ],
+     "see": "Yesterday's version, what was changed since, and Bring back.",
+     "good": "Words added and taken out are marked; Bring back, then Undo.",
+     "do": [
+      "A document in the one engine of versions",
+      "What differs between two, paragraph by paragraph",
+      "Both side by side in the one list"
+     ],
+     "uses": [
+      "The one engine and the one list of versions (versions.js, verslist.js, versdiff.js)"
+     ],
+     "files": [
+      "templates/versions.js",
+      "templates/versdiff.js",
+      "templates/verslist.js",
+      "templates/shell/folios.js"
+     ],
+     "check": "check-versions.mjs",
+     "no": ""
+    },
+    {
+     "k": "DOC17c",
+     "name": "Templates",
+     "size": "S",
+     "needs": [
+      "DOC5c"
+     ],
+     "see": "Save as a template; start from one: report, minutes, offer, agreement, letter.",
+     "good": "Minutes started: the day of today, the company's theme.",
+     "do": [
+      "A document kept as a template",
+      "In the one Templates screen",
+      "Five of Madav's own, in three languages"
+     ],
+     "uses": [
+      "The one Templates screen (gallery.js, chooser.js)"
+     ],
+     "files": [
+      "templates/gallery.js",
+      "templates/shell/templates.js",
+      "engine/build/gallery.py"
+     ],
+     "check": "test_gallery.py",
+     "no": ""
+    }
+   ]
+  },
+  {
+   "name": "Files of others",
+   "why": "A Word file in and out. The reader is a rule without a screen, so it can be built beside round 1. Importing a PDF was dropped by you for now; saving as a PDF is in round 1.",
+   "steps": [
+    {
+     "k": "DOC18a",
+     "name": "Read a Word file: paragraphs and styles",
+     "size": "M",
+     "needs": [
+      "DOC2a"
+     ],
+     "see": "Nothing to see yet: the rule that reads the words.",
+     "good": "Ten real files: every word there, in its order, with its style and look.",
+     "do": [
+      "What both readers use moved into one place, presentations unchanged",
+      "The text part: paragraphs, runs, tabs, breaks",
+      "Styles by their names and what they are built on",
+      "A damaged or locked file says so",
+      "The check in Node"
+     ],
+     "uses": [
+      "Unpacking a file, reading its parts and colours (brand.js, deckread.js)"
+     ],
+     "files": [
+      "templates/wordread.js (new)",
+      "templates/deckread.js",
+      "templates/brand.js"
+     ],
+     "check": "check-wordread.mjs (new); every deck check unchanged",
+     "no": "no lists, no tables"
+    },
+    {
+     "k": "DOC18b",
+     "name": "Import",
+     "size": "M",
+     "needs": [
+      "DOC18a",
+      "DOC3b"
+     ],
+     "see": "Import, or a file dropped on the home, becomes a document, with its lists and links.",
+     "good": "A file with three levels of numbers: the same numbers. Two seconds for thirty pages.",
+     "do": [
+      "Lists and their numbers, links",
+      "The make Document in the one Bring in",
+      "On the start screen and by a drop on the home",
+      "One line that says what was not kept"
+     ],
+     "uses": [
+      "How a file's list numbers are read (deckread.js)",
+      "The one Bring in, its drop and its words (bringin.js)"
+     ],
+     "files": [
+      "templates/wordread.js",
+      "templates/bringin.js",
+      "templates/shell/templates.js",
+      "templates/shell/folios.js"
+     ],
+     "check": "check-bringin.mjs",
+     "no": ""
+    },
+    {
+     "k": "DOC19a",
+     "name": "A Word file: tables and pictures",
+     "size": "M",
+     "needs": [
+      "DOC18b",
+      "DOC5c"
+     ],
+     "see": "Tables with merged cells, widths and grounds; pictures in their place.",
+     "good": "The same tables cell by cell, the pictures in their size.",
+     "do": [
+      "Tables into the table engine's cells",
+      "Pictures through the one rule",
+      "Boxes and shapes with words: as text boxes, or as paragraphs, said"
+     ],
+     "uses": [
+      "The table engine's cells",
+      "Pictures brought in by one rule (pictures.js)"
+     ],
+     "files": [
+      "templates/wordread.js"
+     ],
+     "check": "check-wordread.mjs",
+     "no": ""
+    },
+    {
+     "k": "DOC19b",
+     "name": "A Word file: the page",
+     "size": "M",
+     "needs": [
+      "DOC19a",
+      "DOC9",
+      "DOC16a"
+     ],
+     "see": "Size, margins, sideways parts, columns, headers and footers. Notes stand numbered at the end.",
+     "good": "The ten files beside their originals: nothing missing, the look close, one line for what differs.",
+     "do": [
+      "Page and parts",
+      "Headers and footers",
+      "Footnotes as notes at the end",
+      "Marked changes: as accepted, said",
+      "The ten files compared, by hand"
+     ],
+     "uses": [
+      "The parts of a document of DOC9"
+     ],
+     "files": [
+      "templates/wordread.js"
+     ],
+     "check": "The ten files kept as cases",
+     "no": ""
+    },
+    {
+     "k": "DOC21a",
+     "name": "Save as a Word file: the text",
+     "size": "M",
+     "needs": [
+      "DOC10b"
+     ],
+     "see": "Download offers a Word file with text, styles and lists.",
+     "good": "It opens in its own program with real headings and lists, and no word of repair.",
+     "do": [
+      "The packing, shared with presentations",
+      "Paragraphs, runs, styles by name",
+      "Lists and numbered headings",
+      "In the Download window"
+     ],
+     "uses": [
+      "Packing a file and writing words (deckfile.js, PORTAL.zip)"
+     ],
+     "files": [
+      "templates/wordfile.js (new)",
+      "templates/present/deck.js"
+     ],
+     "check": "check-wordfile.mjs (new) against the published format",
+     "no": ""
+    },
+    {
+     "k": "DOC21b",
+     "name": "A Word file: tables, pictures, charts",
+     "size": "M",
+     "needs": [
+      "DOC21a",
+      "DOC5c",
+      "DOC8b"
+     ],
+     "see": "Tables as real tables, pictures, charts and slides as sharp pictures.",
+     "good": "Out and in again: the same tables. The figures are those of the day.",
+     "do": [
+      "Tables with merged cells and looks",
+      "Pictures",
+      "Charts, blocks and slides as still pictures",
+      "Live figures as words"
+     ],
+     "uses": [
+      "Writing a table and a picture (deckfile.js)"
+     ],
+     "files": [
+      "templates/wordfile.js"
+     ],
+     "check": "Out, read by our own reader, compared",
+     "no": ""
+    },
+    {
+     "k": "DOC22",
+     "name": "A Word file: the page",
+     "size": "M",
+     "needs": [
+      "DOC21b",
+      "DOC19b",
+      "DOC12b",
+      "DOC11"
+     ],
+     "see": "Headers, sideways parts, columns, contents, things at the side.",
+     "good": "Ten documents out and in again: compared value by value.",
+     "do": [
+      "Page and parts",
+      "Headers, footers, page numbers",
+      "Contents that the other program can renew",
+      "Things at the side",
+      "The round trip"
+     ],
+     "uses": [
+      "The still pictures of charts made for the PDF"
+     ],
+     "files": [
+      "templates/wordfile.js"
+     ],
+     "check": "The round trip kept as a check",
+     "no": ""
+    },
+    {
+     "k": "DOC25a",
+     "name": "Help, an example, three languages",
+     "size": "M",
+     "needs": [
+      "DOC7b",
+      "DOC15b",
+      "DOC16b",
+      "DOC17a",
+      "DOC17b",
+      "DOC17c",
+      "DOC22"
+     ],
+     "see": "An example document of Brenvo, the Help's pages, French and Spanish.",
+     "good": "No English word left, no word cut, on a phone too.",
+     "do": [
+      "The example document",
+      "The Help's entries",
+      "Each screen read in three languages",
+      "The switches in Admin Control pressed off and on"
+     ],
+     "uses": [
+      "The Help, the example company, the languages"
+     ],
+     "files": [
+      "templates/help/",
+      "sample/",
+      "templates/shell/languages.js"
+     ],
+     "check": "The language and help checks",
+     "no": ""
+    },
+    {
+     "k": "DOC25b",
+     "name": "The whole pressed again",
+     "size": "M",
+     "needs": [
+      "DOC25a"
+     ],
+     "see": "All of it tried by someone who built none of it.",
+     "good": "Every point pressed to its end. Slides, dashboards and data sources as before.",
+     "do": [
+      "Every point, light, dark, phone",
+      "The full walk once",
+      "What is found goes on the list and back to a session",
+      "The owner's own try"
+     ],
+     "uses": [
+      "The walk, the list of points, reviewers who built none of it"
+     ],
+     "files": [
+      "tests/points.json"
+     ],
+     "check": "The full walk",
+     "no": ""
+    }
+   ]
+  },
+  {
+   "name": "Later",
+   "why": "Agreed for later, not now. Cut into sessions when their turn comes.",
+   "steps": [
+    {
+     "k": "DOC13",
+     "name": "Footnotes",
+     "size": "M",
+     "needs": [
+      "DOC8a"
+     ],
+     "see": "A small number in the text, its note at the foot of the same page.",
+     "good": "A note added in front: all numbers right. A long note goes on at the foot of the next page.",
+     "uses": [
+      "Raised letters, the typing engine for the note's words"
+     ],
+     "files": [
+      "templates/canvas/flow.js",
+      "templates/editor/folio.js"
+     ],
+     "check": "Notes against their pages, screen and PDF",
+     "do": [
+      "Room at the foot of a page for its notes",
+      "Endnotes at the end, by one choice"
+     ],
+     "no": ""
+    },
+    {
+     "k": "DOC14",
+     "name": "Captions and \"see Figure 2\"",
+     "size": "S",
+     "needs": [
+      "DOC5a"
+     ],
+     "see": "Figure 1, Table 2 under a thing; \"see Figure 2\" in the text stays right.",
+     "good": "A figure put in front: every number and every \"see\" is right.",
+     "uses": [
+      "The style Caption, live figures in a sentence as the model"
+     ],
+     "files": [
+      "templates/canvas/flow.js",
+      "templates/editor/folio.js"
+     ],
+     "check": "check-flow.mjs",
+     "do": [
+      "Numbers that count things",
+      "A word in the text that says a thing's number"
+     ],
+     "no": ""
+    },
+    {
+     "k": "DOC20",
+     "name": "A Word file with the same look",
+     "size": "L",
+     "needs": [
+      "DOC19b",
+      "DOC11",
+      "DOC13"
+     ],
+     "see": "Page for page as in the original.",
+     "good": "Pictures of our pages laid over pictures of the original, for ten files: the same words on the same pages. What differs is listed, file by file.",
+     "uses": [
+      "What a file's text keeps already: indents, room, line heights"
+     ],
+     "files": [
+      "templates/wordread.js",
+      "templates/canvas/flow.js",
+      "tools/ (the measuring)"
+     ],
+     "check": "The measure per file, kept, so it can only get better",
+     "do": [
+      "A font that is missing replaced by one as wide, and named",
+      "Floating pictures and boxes",
+      "The measuring tool that lays the pictures over each other"
+     ],
+     "no": ""
+    },
+    {
+     "k": "DOC26",
+     "name": "A letter for every row",
+     "size": "M",
+     "needs": [
+      "DOC22"
+     ],
+     "see": "One letter and a data source: a letter for each dealer.",
+     "good": "212 dealers: the third and the last read, both right.",
+     "uses": [
+      "Data sources, live figures, print"
+     ],
+     "files": [],
+     "check": "",
+     "do": [
+      "The document drawn once a row"
+     ],
+     "no": ""
+    },
+    {
+     "k": "DOC27",
+     "name": "Fill in and sign",
+     "size": "M",
+     "needs": [
+      "DOC7a"
+     ],
+     "see": "Blanks, a date, a drawn signature. What is signed is a PDF of that day.",
+     "good": "The data changes a month later: the document follows, the signed copy does not.",
+     "uses": [
+      "Drawing by hand"
+     ],
+     "files": [],
+     "check": "",
+     "do": [
+      "The blank as a thing in a sentence"
+     ],
+     "no": ""
+    },
+    {
+     "k": "DOC28",
+     "name": "Remarks and marked changes",
+     "size": "L",
+     "needs": [
+      "DOC17b"
+     ],
+     "see": "A remark beside a line; changes to accept or refuse.",
+     "good": "Three changes: one accepted, one refused, one left. The Word file carries them.",
+     "uses": [],
+     "files": [],
+     "check": "",
+     "do": [
+      "Both, for documents alone"
+     ],
+     "no": ""
+    },
+    {
+     "k": "DOC29",
+     "name": "Share and write together",
+     "size": "L",
+     "needs": [
+      "DOC17b"
+     ],
+     "see": "A link that is always the newest, who may see and change by folder, two people at once.",
+     "good": "Two windows, one paragraph: nothing is lost.",
+     "uses": [
+      "The sharing that Boards needs too"
+     ],
+     "files": [],
+     "check": "",
+     "do": [
+      "Two people's words joined"
+     ],
+     "no": ""
+    }
+   ]
+  }
+ ],
+ "points": [
+  {
+   "id": "T1",
+   "what": "Start an empty document",
+   "often": "daily",
+   "kind": "grow",
+   "step": "DOC2b",
+   "note": "A fourth kind on the start screen",
+   "area": "Start and keep"
+  },
+  {
+   "id": "T2",
+   "what": "Start from a template",
+   "often": "weekly",
+   "kind": "shared",
+   "step": "",
+   "note": "Slides, point P3",
+   "area": "Start and keep"
+  },
+  {
+   "id": "T3",
+   "what": "Start from a document you have",
+   "often": "weekly",
+   "kind": "there",
+   "step": "DOC2b",
+   "note": "As for a presentation",
+   "area": "Start and keep"
+  },
+  {
+   "id": "T4",
+   "what": "Saved by itself",
+   "often": "daily",
+   "kind": "there",
+   "step": "DOC2b",
+   "note": "The word Saved in the top line",
+   "area": "Start and keep"
+  },
+  {
+   "id": "T5",
+   "what": "Folders, rename, duplicate, bin, search",
+   "often": "daily",
+   "kind": "there",
+   "step": "DOC2b",
+   "note": "The home does it for every kind",
+   "area": "Start and keep"
+  },
+  {
+   "id": "T6",
+   "what": "Open a Word file and go on working",
+   "often": "daily",
+   "kind": "grow",
+   "step": "DOC18b",
+   "note": "The reader of presentations does the unpacking, colours, lists and tables",
+   "area": "Start and keep"
+  },
+  {
+   "id": "T7",
+   "what": "A Word file with tables, headers, footnotes",
+   "often": "daily",
+   "kind": "grow",
+   "step": "DOC19b",
+   "note": "",
+   "area": "Start and keep"
+  },
+  {
+   "id": "T110",
+   "what": "A Word file looks as in its own program",
+   "often": "daily",
+   "kind": "new",
+   "step": "DOC20",
+   "note": "Later, 25 December: first the content, with a close look",
+   "area": "Start and keep"
+  },
+  {
+   "id": "T8",
+   "what": "Open a PDF as a document",
+   "often": "weekly",
+   "kind": "out",
+   "step": "",
+   "note": "Dropped by you for now, 25 December. Saving as PDF stays",
+   "area": "Start and keep"
+  },
+  {
+   "id": "T9",
+   "what": "Files of the old kind, or of other programs",
+   "often": "rare",
+   "kind": "out",
+   "step": "",
+   "note": "It says how to save them as a file it reads",
+   "area": "Start and keep"
+  },
+  {
+   "id": "T10",
+   "what": "Type a text of any length",
+   "often": "daily",
+   "kind": "grow",
+   "step": "DOC3a",
+   "note": "The engine carries it: measured with 100,000 letters. Today a limit stops it at 2,000",
+   "area": "Typing"
+  },
+  {
+   "id": "T11",
+   "what": "Choose words, lines, paragraphs, all",
+   "often": "daily",
+   "kind": "there",
+   "step": "DOC3a",
+   "note": "Across paragraphs too",
+   "area": "Typing"
+  },
+  {
+   "id": "T12",
+   "what": "Undo and redo, word by word",
+   "often": "daily",
+   "kind": "there",
+   "step": "DOC3a",
+   "note": "",
+   "area": "Typing"
+  },
+  {
+   "id": "T13",
+   "what": "Copy, cut and paste inside the document",
+   "often": "daily",
+   "kind": "there",
+   "step": "DOC3a",
+   "note": "",
+   "area": "Typing"
+  },
+  {
+   "id": "T14",
+   "what": "Accents, other alphabets, a phone's keyboard",
+   "often": "daily",
+   "kind": "there",
+   "step": "DOC3a",
+   "note": "",
+   "area": "Typing"
+  },
+  {
+   "id": "T15",
+   "what": "Dictate",
+   "often": "weekly",
+   "kind": "there",
+   "step": "DOC3a",
+   "note": "A phone's and a computer's own dictation types into it",
+   "area": "Typing"
+  },
+  {
+   "id": "T16",
+   "what": "Paste from mail, web and other programs, clean",
+   "often": "daily",
+   "kind": "shared",
+   "step": "",
+   "note": "Slides, point P41",
+   "area": "Typing"
+  },
+  {
+   "id": "T17",
+   "what": "Paste a picture or a screenshot",
+   "often": "daily",
+   "kind": "shared",
+   "step": "",
+   "note": "Slides, point P57",
+   "area": "Typing"
+  },
+  {
+   "id": "T18",
+   "what": "Drag words to another place",
+   "often": "weekly",
+   "kind": "new",
+   "step": "DOC16b",
+   "note": "",
+   "area": "Typing"
+  },
+  {
+   "id": "T19",
+   "what": "Lists and headings made while typing",
+   "often": "daily",
+   "kind": "new",
+   "step": "DOC10a",
+   "note": "",
+   "area": "Typing"
+  },
+  {
+   "id": "T20",
+   "what": "Quotes and dashes put right while typing",
+   "often": "weekly",
+   "kind": "new",
+   "step": "DOC16b",
+   "note": "",
+   "area": "Typing"
+  },
+  {
+   "id": "T21",
+   "what": "The keys people know",
+   "often": "daily",
+   "kind": "shared",
+   "step": "",
+   "note": "Slides, point P44",
+   "area": "Typing"
+  },
+  {
+   "id": "T22",
+   "what": "Symbols and special letters",
+   "often": "weekly",
+   "kind": "new",
+   "step": "DOC16b",
+   "note": "",
+   "area": "Typing"
+  },
+  {
+   "id": "T23",
+   "what": "Mathematical formulas",
+   "often": "rare",
+   "kind": "out",
+   "step": "",
+   "note": "Not chosen by you, 25 December",
+   "area": "Typing"
+  },
+  {
+   "id": "T24",
+   "what": "Font, size, bold, italic, underline, struck out",
+   "often": "daily",
+   "kind": "there",
+   "step": "DOC3b",
+   "note": "The Typography card",
+   "area": "Look of words"
+  },
+  {
+   "id": "T25",
+   "what": "Colour and marking",
+   "often": "daily",
+   "kind": "there",
+   "step": "DOC3b",
+   "note": "",
+   "area": "Look of words"
+  },
+  {
+   "id": "T26",
+   "what": "Raised, lowered, capitals",
+   "often": "weekly",
+   "kind": "there",
+   "step": "DOC3b",
+   "note": "",
+   "area": "Look of words"
+  },
+  {
+   "id": "T27",
+   "what": "Outline, shadow, glow",
+   "often": "rare",
+   "kind": "there",
+   "step": "DOC3b",
+   "note": "The Word styles card",
+   "area": "Look of words"
+  },
+  {
+   "id": "T28",
+   "what": "Copy the look",
+   "often": "daily",
+   "kind": "there",
+   "step": "DOC3b",
+   "note": "The brush in the top line",
+   "area": "Look of words"
+  },
+  {
+   "id": "T29",
+   "what": "Clear the look",
+   "often": "weekly",
+   "kind": "grow",
+   "step": "DOC3b",
+   "note": "",
+   "area": "Look of words"
+  },
+  {
+   "id": "T30",
+   "what": "Title, Heading, Subheading, Body, Quote, Caption",
+   "often": "daily",
+   "kind": "grow",
+   "step": "DOC3b",
+   "note": "There for a whole text, not for each paragraph",
+   "area": "Look of words"
+  },
+  {
+   "id": "T31",
+   "what": "Change a style once, the whole document follows",
+   "often": "daily",
+   "kind": "grow",
+   "step": "DOC3b",
+   "note": "The design theme does it for slides",
+   "area": "Look of words"
+  },
+  {
+   "id": "T32",
+   "what": "A large first letter",
+   "often": "rare",
+   "kind": "out",
+   "step": "",
+   "note": "Can come when someone asks",
+   "area": "Look of words"
+  },
+  {
+   "id": "T33",
+   "what": "Left, centre, right, both edges",
+   "often": "daily",
+   "kind": "there",
+   "step": "DOC3b",
+   "note": "",
+   "area": "Paragraphs and lists"
+  },
+  {
+   "id": "T34",
+   "what": "Line height, space before and after, indent",
+   "often": "weekly",
+   "kind": "there",
+   "step": "DOC3b",
+   "note": "",
+   "area": "Paragraphs and lists"
+  },
+  {
+   "id": "T35",
+   "what": "First line in, the others out",
+   "often": "weekly",
+   "kind": "grow",
+   "step": "DOC10a",
+   "note": "Kept already for files brought in, no row in the panel",
+   "area": "Paragraphs and lists"
+  },
+  {
+   "id": "T36",
+   "what": "A coloured box or a line around a paragraph",
+   "often": "weekly",
+   "kind": "grow",
+   "step": "DOC16a",
+   "note": "",
+   "area": "Paragraphs and lists"
+  },
+  {
+   "id": "T37",
+   "what": "Bullets and numbers with levels",
+   "often": "daily",
+   "kind": "there",
+   "step": "DOC3b",
+   "note": "",
+   "area": "Paragraphs and lists"
+  },
+  {
+   "id": "T38",
+   "what": "Headings numbered 1, 1.1, 1.2",
+   "often": "weekly",
+   "kind": "new",
+   "step": "DOC10b",
+   "note": "",
+   "area": "Paragraphs and lists"
+  },
+  {
+   "id": "T39",
+   "what": "Tabs on the ruler",
+   "often": "weekly",
+   "kind": "new",
+   "step": "DOC10b",
+   "note": "",
+   "area": "Paragraphs and lists"
+  },
+  {
+   "id": "T40",
+   "what": "Columns",
+   "often": "weekly",
+   "kind": "there",
+   "step": "DOC9",
+   "note": "One to six",
+   "area": "Paragraphs and lists"
+  },
+  {
+   "id": "T41",
+   "what": "Heading stays with its text, no lonely line",
+   "often": "weekly",
+   "kind": "new",
+   "step": "DOC8a",
+   "note": "",
+   "area": "Paragraphs and lists"
+  },
+  {
+   "id": "T42",
+   "what": "Sort a list, number the lines",
+   "often": "rare",
+   "kind": "out",
+   "step": "",
+   "note": "",
+   "area": "Paragraphs and lists"
+  },
+  {
+   "id": "T43",
+   "what": "Real pages while you type",
+   "often": "daily",
+   "kind": "new",
+   "step": "DOC4a",
+   "note": "",
+   "area": "Page"
+  },
+  {
+   "id": "T44",
+   "what": "A4, A5, Letter or your own size",
+   "often": "weekly",
+   "kind": "there",
+   "step": "DOC4b",
+   "note": "A page can have any size; the names A4 and Letter are added to the list",
+   "area": "Page"
+  },
+  {
+   "id": "T45",
+   "what": "Margins",
+   "often": "weekly",
+   "kind": "there",
+   "step": "DOC4b",
+   "note": "The room around the page's main area, and a text's own",
+   "area": "Page"
+  },
+  {
+   "id": "T46",
+   "what": "A new page here",
+   "often": "daily",
+   "kind": "new",
+   "step": "DOC8a",
+   "note": "",
+   "area": "Page"
+  },
+  {
+   "id": "T47",
+   "what": "Upright and sideways in one document",
+   "often": "weekly",
+   "kind": "new",
+   "step": "DOC9",
+   "note": "",
+   "area": "Page"
+  },
+  {
+   "id": "T48",
+   "what": "Header and footer",
+   "often": "daily",
+   "kind": "grow",
+   "step": "DOC16a",
+   "note": "The footer is there",
+   "area": "Page"
+  },
+  {
+   "id": "T49",
+   "what": "Page numbers",
+   "often": "daily",
+   "kind": "there",
+   "step": "DOC4b",
+   "note": "",
+   "area": "Page"
+  },
+  {
+   "id": "T50",
+   "what": "Another first page",
+   "often": "weekly",
+   "kind": "there",
+   "step": "DOC4b",
+   "note": "The cover",
+   "area": "Page"
+  },
+  {
+   "id": "T51",
+   "what": "A cover",
+   "often": "weekly",
+   "kind": "there",
+   "step": "DOC4b",
+   "note": "",
+   "area": "Page"
+  },
+  {
+   "id": "T52",
+   "what": "Draft or Secret behind the text",
+   "often": "weekly",
+   "kind": "there",
+   "step": "DOC4b",
+   "note": "A text on the theme's ground",
+   "area": "Page"
+  },
+  {
+   "id": "T53",
+   "what": "Colour or picture as the page's ground",
+   "often": "rare",
+   "kind": "there",
+   "step": "DOC4b",
+   "note": "",
+   "area": "Page"
+  },
+  {
+   "id": "T54",
+   "what": "Your design theme",
+   "often": "weekly",
+   "kind": "there",
+   "step": "DOC4b",
+   "note": "Fonts, colours and logo as on slides",
+   "area": "Page"
+  },
+  {
+   "id": "T55",
+   "what": "Rulers, zoom, pages small at the left",
+   "often": "weekly",
+   "kind": "there",
+   "step": "DOC4b",
+   "note": "As beside a slide",
+   "area": "Page"
+  },
+  {
+   "id": "T56",
+   "what": "Add a table, choose rows and columns",
+   "often": "daily",
+   "kind": "there",
+   "step": "DOC5a",
+   "note": "The one table engine",
+   "area": "Tables"
+  },
+  {
+   "id": "T57",
+   "what": "Merge, split, widths, heights, borders, looks",
+   "often": "daily",
+   "kind": "there",
+   "step": "DOC5a",
+   "note": "",
+   "area": "Tables"
+  },
+  {
+   "id": "T58",
+   "what": "Sums and formulas",
+   "often": "weekly",
+   "kind": "there",
+   "step": "DOC5a",
+   "note": "More than a word processor has",
+   "area": "Tables"
+  },
+  {
+   "id": "T59",
+   "what": "Sort and filter",
+   "often": "weekly",
+   "kind": "there",
+   "step": "DOC5a",
+   "note": "",
+   "area": "Tables"
+  },
+  {
+   "id": "T60",
+   "what": "A long table over pages, heading row repeated",
+   "often": "weekly",
+   "kind": "new",
+   "step": "DOC8b",
+   "note": "",
+   "area": "Tables"
+  },
+  {
+   "id": "T61",
+   "what": "Text into a table and back",
+   "often": "weekly",
+   "kind": "new",
+   "step": "DOC16b",
+   "note": "",
+   "area": "Tables"
+  },
+  {
+   "id": "T62",
+   "what": "A table from a data source that stays up to date",
+   "often": "daily",
+   "kind": "there",
+   "step": "DOC6a",
+   "note": "",
+   "area": "Tables"
+  },
+  {
+   "id": "T63",
+   "what": "A chart of a dashboard",
+   "often": "daily",
+   "kind": "there",
+   "step": "DOC5a",
+   "note": "The window Add a chart",
+   "area": "From the Studio"
+  },
+  {
+   "id": "T64",
+   "what": "A new chart made here",
+   "often": "daily",
+   "kind": "there",
+   "step": "DOC5a",
+   "note": "Create a chart, all kinds",
+   "area": "From the Studio"
+  },
+  {
+   "id": "T65",
+   "what": "A pivot table",
+   "often": "weekly",
+   "kind": "there",
+   "step": "DOC5c",
+   "note": "",
+   "area": "From the Studio"
+  },
+  {
+   "id": "T66",
+   "what": "Living blocks, infographics",
+   "often": "weekly",
+   "kind": "there",
+   "step": "DOC5c",
+   "note": "",
+   "area": "From the Studio"
+  },
+  {
+   "id": "T67",
+   "what": "A live figure in a sentence",
+   "often": "daily",
+   "kind": "there",
+   "step": "DOC6a",
+   "note": "Insert a figure",
+   "area": "From the Studio"
+  },
+  {
+   "id": "T68",
+   "what": "Words that follow the figure",
+   "often": "weekly",
+   "kind": "there",
+   "step": "DOC6a",
+   "note": "The living sentence",
+   "area": "From the Studio"
+  },
+  {
+   "id": "T69",
+   "what": "Read it for one country or month",
+   "often": "weekly",
+   "kind": "there",
+   "step": "DOC6b",
+   "note": "The page filters",
+   "area": "From the Studio"
+  },
+  {
+   "id": "T70",
+   "what": "A tile or a whole dashboard",
+   "often": "daily",
+   "kind": "grow",
+   "step": "DOC15a",
+   "note": "",
+   "area": "From the Studio"
+  },
+  {
+   "id": "T71",
+   "what": "A slide",
+   "often": "weekly",
+   "kind": "new",
+   "step": "DOC15a",
+   "note": "",
+   "area": "From the Studio"
+  },
+  {
+   "id": "T72",
+   "what": "Send a chart from a dashboard or a slide to a document",
+   "often": "daily",
+   "kind": "grow",
+   "step": "DOC15b",
+   "note": "Send to is there, documents are not in its list",
+   "area": "From the Studio"
+  },
+  {
+   "id": "T73",
+   "what": "A link to the document from a slide or a dashboard",
+   "often": "weekly",
+   "kind": "grow",
+   "step": "DOC15b",
+   "note": "",
+   "area": "From the Studio"
+  },
+  {
+   "id": "T74",
+   "what": "Place, crop, border, shadow",
+   "often": "daily",
+   "kind": "there",
+   "step": "DOC5c",
+   "note": "",
+   "area": "Pictures and shapes"
+  },
+  {
+   "id": "T75",
+   "what": "Words around a picture",
+   "often": "weekly",
+   "kind": "new",
+   "step": "DOC11",
+   "note": "",
+   "area": "Pictures and shapes"
+  },
+  {
+   "id": "T76",
+   "what": "Shapes, lines, arrows, text boxes",
+   "often": "weekly",
+   "kind": "there",
+   "step": "DOC5c",
+   "note": "",
+   "area": "Pictures and shapes"
+  },
+  {
+   "id": "T77",
+   "what": "Icons and logos",
+   "often": "weekly",
+   "kind": "there",
+   "step": "DOC5c",
+   "note": "",
+   "area": "Pictures and shapes"
+  },
+  {
+   "id": "T78",
+   "what": "Diagrams: process, cycle, tree",
+   "often": "weekly",
+   "kind": "there",
+   "step": "DOC5c",
+   "note": "",
+   "area": "Pictures and shapes"
+  },
+  {
+   "id": "T79",
+   "what": "Bright, contrast, ground removed; video and sound",
+   "often": "weekly",
+   "kind": "out",
+   "step": "",
+   "note": "You left them out on slides",
+   "area": "Pictures and shapes"
+  },
+  {
+   "id": "T80",
+   "what": "Headings at the left, press and drag",
+   "often": "weekly",
+   "kind": "grow",
+   "step": "DOC12a",
+   "note": "",
+   "area": "Long documents"
+  },
+  {
+   "id": "T81",
+   "what": "A contents page",
+   "often": "weekly",
+   "kind": "new",
+   "step": "DOC12b",
+   "note": "",
+   "area": "Long documents"
+  },
+  {
+   "id": "T82",
+   "what": "Links to the web and a mail",
+   "often": "daily",
+   "kind": "shared",
+   "step": "",
+   "note": "Slides, point P39; then also in the PDF",
+   "area": "Long documents"
+  },
+  {
+   "id": "T83",
+   "what": "Links to a heading, a slide, a dashboard",
+   "often": "weekly",
+   "kind": "grow",
+   "step": "DOC12b",
+   "note": "To a slide and a dashboard: there",
+   "area": "Long documents"
+  },
+  {
+   "id": "T84",
+   "what": "Footnotes and endnotes",
+   "often": "weekly",
+   "kind": "new",
+   "step": "DOC13",
+   "note": "",
+   "area": "Long documents"
+  },
+  {
+   "id": "T85",
+   "what": "Captions with numbers",
+   "often": "weekly",
+   "kind": "new",
+   "step": "DOC14",
+   "note": "",
+   "area": "Long documents"
+  },
+  {
+   "id": "T86",
+   "what": "\"See Figure 2\" that stays right",
+   "often": "weekly",
+   "kind": "new",
+   "step": "DOC14",
+   "note": "",
+   "area": "Long documents"
+  },
+  {
+   "id": "T87",
+   "what": "Sources and a list of them",
+   "often": "rare",
+   "kind": "out",
+   "step": "",
+   "note": "For studies; can come when someone asks",
+   "area": "Long documents"
+  },
+  {
+   "id": "T88",
+   "what": "An index of words",
+   "often": "rare",
+   "kind": "out",
+   "step": "",
+   "note": "For books; can come when someone asks",
+   "area": "Long documents"
+  },
+  {
+   "id": "T89",
+   "what": "Find and replace",
+   "often": "daily",
+   "kind": "there",
+   "step": "DOC17a",
+   "note": "The one find bar",
+   "area": "Check"
+  },
+  {
+   "id": "T90",
+   "what": "Spelling marked",
+   "often": "daily",
+   "kind": "there",
+   "step": "DOC3a",
+   "note": "By the browser, in the document's language",
+   "area": "Check"
+  },
+  {
+   "id": "T91",
+   "what": "Words counted",
+   "often": "weekly",
+   "kind": "new",
+   "step": "DOC16b",
+   "note": "",
+   "area": "Check"
+  },
+  {
+   "id": "T92",
+   "what": "Grammar, other words, translation",
+   "often": "weekly",
+   "kind": "out",
+   "step": "",
+   "note": "For Madav's assistant, when it comes",
+   "area": "Check"
+  },
+  {
+   "id": "T93",
+   "what": "A check that everyone can read it, words for pictures",
+   "often": "weekly",
+   "kind": "out",
+   "step": "",
+   "note": "Not chosen by you, 25 December",
+   "area": "Check"
+  },
+  {
+   "id": "T94",
+   "what": "Print",
+   "often": "daily",
+   "kind": "there",
+   "step": "DOC7a",
+   "note": "",
+   "area": "Send and print"
+  },
+  {
+   "id": "T95",
+   "what": "PDF with links that work",
+   "often": "daily",
+   "kind": "there",
+   "step": "DOC7a",
+   "note": "Links to pages; to the web with P39",
+   "area": "Send and print"
+  },
+  {
+   "id": "T96",
+   "what": "One web page that stays alive",
+   "often": "weekly",
+   "kind": "there",
+   "step": "DOC7b",
+   "note": "As a dashboard's download",
+   "area": "Send and print"
+  },
+  {
+   "id": "T97",
+   "what": "A Word file",
+   "often": "daily",
+   "kind": "grow",
+   "step": "DOC22",
+   "note": "The writer of presentations does the packing, letters and tables",
+   "area": "Send and print"
+  },
+  {
+   "id": "T98",
+   "what": "A letter for every row of a list",
+   "often": "weekly",
+   "kind": "new",
+   "step": "DOC26",
+   "note": "",
+   "area": "Send and print"
+  },
+  {
+   "id": "T99",
+   "what": "Blanks, date, signature",
+   "often": "weekly",
+   "kind": "grow",
+   "step": "DOC27",
+   "note": "",
+   "area": "Send and print"
+  },
+  {
+   "id": "T100",
+   "what": "Labels and envelopes",
+   "often": "rare",
+   "kind": "out",
+   "step": "",
+   "note": "",
+   "area": "Send and print"
+  },
+  {
+   "id": "T101",
+   "what": "A link that is always the newest",
+   "often": "daily",
+   "kind": "grow",
+   "step": "DOC29",
+   "note": "",
+   "area": "Send and print"
+  },
+  {
+   "id": "T102",
+   "what": "A password on a PDF",
+   "often": "weekly",
+   "kind": "out",
+   "step": "",
+   "note": "Can come after DOC11",
+   "area": "Send and print"
+  },
+  {
+   "id": "T103",
+   "what": "Earlier versions, bring one back",
+   "often": "weekly",
+   "kind": "there",
+   "step": "DOC17b",
+   "note": "The one list of versions",
+   "area": "Together"
+  },
+  {
+   "id": "T104",
+   "what": "Compare two versions",
+   "often": "weekly",
+   "kind": "shared",
+   "step": "",
+   "note": "Slides, point P96, being built now",
+   "area": "Together"
+  },
+  {
+   "id": "T105",
+   "what": "Remarks beside a line",
+   "often": "weekly",
+   "kind": "new",
+   "step": "DOC28",
+   "note": "",
+   "area": "Together"
+  },
+  {
+   "id": "T106",
+   "what": "Changes to accept or refuse",
+   "often": "weekly",
+   "kind": "new",
+   "step": "DOC28",
+   "note": "",
+   "area": "Together"
+  },
+  {
+   "id": "T107",
+   "what": "Who may see, who may change, by folder",
+   "often": "weekly",
+   "kind": "grow",
+   "step": "DOC29",
+   "note": "",
+   "area": "Together"
+  },
+  {
+   "id": "T108",
+   "what": "Two people at once",
+   "often": "weekly",
+   "kind": "new",
+   "step": "DOC29",
+   "note": "",
+   "area": "Together"
+  },
+  {
+   "id": "T109",
+   "what": "Macros and other programs' things inside a file",
+   "often": "rare",
+   "kind": "out",
+   "step": "",
+   "note": "A program in a file is never run",
+   "area": "Together"
+  }
+ ],
+ "cards": {
+  "there": [
+   [
+    "Words",
+    "Styles, Typography, Paragraph, Lists, Letters, Leads to, Living sentence, In words",
+    "DOC3b"
+   ],
+   [
+    "A text box",
+    "The same, with Text box, Box, Effects, Depth and light, Material",
+    "DOC5c"
+   ],
+   [
+    "A table",
+    "Look, Number, Cell style, Colour by value, Table style, Rows and columns, Cells, Tidy, Formula, Table, Effects",
+    "DOC5a"
+   ],
+   [
+    "A chart",
+    "Chart, What it counts, Grouped by, Filters of its own, Left out, Numbers and dates, Targets and colours, Labels, legend and scale, Look, Callouts, Then and now, Typography, Fill, Border, Effects",
+    "DOC5a"
+   ],
+   [
+    "A living block",
+    "Block, What it counts, Grouped by, Filters of its own, Style, Colours, Labels and figures, Members, Shape, Notes and stamp, Typography, Fill, Border, Effects",
+    "DOC5c"
+   ],
+   [
+    "A picture",
+    "Picture, Window, Appearance, Effects, Depth and light, Material",
+    "DOC5c"
+   ],
+   [
+    "A shape",
+    "Look, Fills to a figure, Fill, Border, Line style, Text in the shape, Typography, Styles, Effects, Depth and light, Material",
+    "DOC5c"
+   ],
+   [
+    "An icon, a logo",
+    "Icon or Logo, In words",
+    "DOC5c"
+   ]
+  ],
+  "new": [
+   [
+    "Document",
+    "Nothing chosen: its theme, its filter, header line and footer, words counted. From today's This slide, Theme and Background",
+    "DOC3b"
+   ],
+   [
+    "Page",
+    "A4, A5, Letter or own size, margins, page numbers",
+    "DOC4b"
+   ],
+   [
+    "Place",
+    "How a thing stands in the text: in the line, left, right, whole width; its size. It takes the place of Size and position",
+    "DOC5b"
+   ],
+   [
+    "Part",
+    "Sideways or upright, columns, from here on",
+    "DOC9"
+   ],
+   [
+    "Contents",
+    "Which headings, page numbers, dots",
+    "DOC12b"
+   ],
+   [
+    "Slide, Dashboard",
+    "Which one is shown, and the way to open it",
+    "DOC15a"
+   ]
+  ],
+  "none": "Appears, When … then, Motion, Motion style and Play through time are about presenting. Arrange (in front, behind) shows only where a thing stands beside the text."
+ }
+}

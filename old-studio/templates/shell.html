@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!--page-->
+<title>@@title@@</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style id="shell-style">
+/*@include styles/ib.css*/
+/*@include shell.css*/
+/*@include styles/gridedit.css*/
+</style>
+<!--/page-->
+<!-- installable as an app when served from a web address (engine/build/app.py); not part of the artifact or of a downloaded page -->
+<link rel="manifest" href="manifest.webmanifest" crossorigin="use-credentials">
+<meta name="application-name" content="@@app@@">
+<meta name="apple-mobile-web-app-title" content="@@app@@">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="@@deep@@">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+</head>
+<body>
+<!--page-->
+<div id="shell"></div>
+<script id="boot" data-part>window.PORTAL = { /*@theme*/ /*@company*/ views: {}, from: {}, /*@rules*/ /*@foot*/ view: function (name, mount) { this.views[name] = mount; var s = document.currentScript; if (s && s.id) this.from[name] = s.id; } };
+PORTAL.renamed = function (k) { return typeof k !== "string" || k.indexOf("dtc-") !== 0 ? k : k === "dtc-portal:flow" ? "portal.flow" : k.indexOf("dtc-portal:") === 0 ? "portal.edit:" + k.slice(11) : "portal." + k.slice(4); };
+PORTAL.SIGNS = {"EUR":"€","USD":"$","GBP":"£","JPY":"¥","CNY":"CN¥","INR":"₹","KRW":"₩","BRL":"R$","CAD":"CA$","AUD":"A$","MXN":"MX$","NZD":"NZ$","HKD":"HK$","ILS":"₪","VND":"₫","PHP":"₱","TWD":"NT$"};
+PORTAL.currency = function (src) { var c = String((src && src.currency) || "").trim().toUpperCase(); if (!/^[A-Z]{3}$/.test(c)) c = String((PORTAL.company || {}).currency || "").toUpperCase(); return /^[A-Z]{3}$/.test(c) ? c : "EUR"; };
+PORTAL.moneyWord = function (src, many) { var c = PORTAL.currency(src); return c === "EUR" ? (many ? "euros" : "euro") : c; };
+PORTAL.sign = function (src) { var c = PORTAL.currency(src); return PORTAL.SIGNS[c] || c + " "; };
+PORTAL.words = function (s, lang, re, T) { T = T || (PORTAL.company || {}).terms || {}; return String(s == null ? "" : s).replace(/\{(_?)([A-Za-z]+)(\+?)\}/g, function (m, mid, k, pl, at, all) { var t = T[k]; if (!t || typeof t !== "object") return m; var f = lang && lang !== "en" && t[lang] && t[lang].one ? t[lang] : t, w = String((pl ? f.many : f.one) || f.one || ""), b = all.slice(0, at); w = !mid && (!b || /[.!?]\s+$/.test(b)) ? w.charAt(0).toUpperCase() + w.slice(1) : w.slice(1) === w.slice(1).toLowerCase() ? w.charAt(0).toLowerCase() + w.slice(1) : w; return re ? w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") : w; }); };
+PORTAL.stem = function () { var c = PORTAL.company || {}; return String(c.productShort || c.short || "portal").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "portal"; };
+PORTAL.sheets = (function () { var ok = false, BY = typeof Map === "function" ? new Map() : null, TXT = typeof WeakMap === "function" ? new WeakMap() : null; try { ok = !!BY && !!TXT && "adoptedStyleSheets" in Document.prototype && "replaceSync" in CSSStyleSheet.prototype && !!new CSSStyleSheet(); } catch (e) { ok = false; }
+  function of(t) { var s = BY.get(t); if (s) return s; s = new CSSStyleSheet(); s.replaceSync(t); if (BY.size > 200) BY.delete(BY.keys().next().value); BY.set(t, s); TXT.set(s, t); return s; }
+  function lay(r) { var L = r.__sh; if (ok) { try { r.adoptedStyleSheets = L.map(function (x) { return of(x[1]); }); return; } catch (e) { ok = false; r.adoptedStyleSheets = []; } } L.forEach(function (x) { var st = r.querySelector('style[data-sh="' + x[0] + '"]'); if (!st) { st = document.createElement("style"); st.setAttribute("data-sh", x[0]); r.appendChild(st); } if (st.textContent !== x[1]) st.textContent = x[1]; }); }
+  function put(r, name, text) { var L = r.__sh || (r.__sh = []), i = 0; text = String(text == null ? "" : text); for (; i < L.length; i++) if (L[i][0] === name) break; if (i < L.length && L[i][1] === text) return; L[i] = [name, text]; lay(r); }
+  return { ok: function () { return ok; }, put: put, get: function (r, name) { var L = r.__sh || []; for (var i = 0; i < L.length; i++) if (L[i][0] === name) return L[i][1]; return null; },
+    named: function (r, name) { return { get textContent() { var t = PORTAL.sheets.get(r, name); return t == null ? "" : t; }, set textContent(t) { put(r, name, t); } }; },
+    text: function (r) { var t = ""; Array.prototype.forEach.call(r.querySelectorAll("style"), function (x) { if (!x.hasAttribute("data-sh")) t += x.textContent; }); (r.__sh || []).forEach(function (x) { t += x[1]; }); return t; },
+    sheets: function (r) { return ok && r.adoptedStyleSheets ? r.adoptedStyleSheets.slice() : []; } }; })();
+PORTAL.late = (function () { var LATE = ["wm-data", "ic-data"], RAN = {}, HELD = {}, W = [], done = document.readyState !== "loading", mo = null, p = null;
+  function here(id) { var s = document.getElementById(id); return done || !!s && (s.getAttribute("src") ? !!RAN[id] : !!document.querySelector("#" + id + " ~ script[id]") || document.readyState !== "loading"); }
+  function look() { W = W.filter(function (w) { if (!here(w[0])) return true; w[1](); }); if (mo && !W.length) { mo.disconnect(); mo = null; } }
+  function of(id) { return new Promise(function (ok) { if (here(id)) return ok(); W.push([id, ok]); if (!mo) { mo = new MutationObserver(look); mo.observe(document.documentElement, { childList: true, subtree: true }); } }); }
+  document.addEventListener("load", function (e) { var s = e.target; if (s && s.tagName === "SCRIPT" && s.id) { RAN[s.id] = 1; look(); } }, true);
+  document.addEventListener("DOMContentLoaded", function () { done = true; look(); });
+  function late() { return p || (p = of(LATE[LATE.length - 1])); }
+  late.again = function (id) { var s = document.getElementById(id), u = s && s.getAttribute("src"); return !u ? Promise.resolve() : new Promise(function (ok) { var x = document.createElement("script"); x.onload = x.onerror = function () { ok(); }; x.src = u; document.head.appendChild(x); }); };
+  late.of = of; late.comes = function (id) { var R = document.documentElement; return !!document.getElementById(id) || !done && (!R.hasAttribute("data-file") || (" " + (R.getAttribute("data-comes") || "") + " ").indexOf(" " + id + " ") >= 0); };
+  late.due = function (id) { return !here(id) && late.comes(id); };
+  late.ask = function (id, fn) { if (!late.due(id)) return fn(); var first = !HELD[id]; HELD[id] = fn; if (first) of(id).then(function () { var f = HELD[id]; delete HELD[id]; f(); }); };
+  return late; })();
+PORTAL.code = function (id) { var s = document.getElementById(id), k = PORTAL.code.got || (PORTAL.code.got = {}), x; if (!s) return ""; if (!s.getAttribute("src")) return s.textContent; if (k[id] == null) { try { x = new XMLHttpRequest(); x.open("GET", s.src, false); x.send(); k[id] = x.status === 200 || x.status === 0 ? x.responseText : ""; } catch (e) { return ""; } } return k[id]; };
+[function () { return localStorage; }, function () { return sessionStorage; }].forEach(function (g) { try { var s = g(), old = [], i; for (i = 0; i < s.length; i++) if (/^dtc-/.test(s.key(i))) old.push(s.key(i)); old.forEach(function (k) { var n = PORTAL.renamed(k); if (s.getItem(n) === null) s.setItem(n, s.getItem(k)); s.removeItem(k); }); } catch (e) {} });</script>
+<script type="text/plain" id="css-portal" data-part>
+/*@include styles/ib.css*/
+/*@include styles/portal.css*/
+/*@include styles/gridedit.css*/
+</script>
+<script type="application/json" id="sx-data" data-part>{}</script>
+<script type="application/json" id="fp-data" data-part>{}</script>
+<script type="application/json" id="ro-data" data-part>{}</script>
+<script type="application/json" id="sl-data" data-part>{}</script>
+<script type="application/json" id="tp-data" data-part>{}</script>
+<script type="application/json" id="yo-data" data-part>{}</script>
+<script type="application/json" id="sm-data" data-part>{}</script>
+<script id="shell-endless" data-part>
+/*@include endless.js*/
+</script>
+<script id="shell-presenting" data-part>
+/*@include presenting.js*/
+</script>
+<script id="shell-away" data-part>
+/*@include away.js*/
+</script>
+<script id="shell-menu" data-part>
+/*@include menu.js*/
+/*@include ticks.js*/
+</script>
+<script id="shell-exact" data-part>
+/*@include exact.js*/
+/*@include howmade.js*/
+</script>
+<script id="shell-filters" data-part>
+/*@include names.js*/
+/*@include filters.js*/
+</script>
+<script id="shell-dbopen" data-part>
+/*@include dbopen.js*/
+</script>
+<script id="shell-history" data-part>
+/*@include history.js*/
+</script>
+<script id="shell-join">
+/*@include join.js*/
+</script>
+<script id="shell-said" data-part>
+/*@include said.js*/
+</script>
+<script id="shell-reorder" data-part>
+/*@include reorder.js*/
+</script>
+<script id="shell-looks" data-part>
+/*@include looks.js*/
+</script>
+<script id="shell-blocks" data-part>
+/*@include blocks.js*/
+</script>
+<script id="shell-figs" data-part>
+/*@include figs.js*/
+</script>
+<script id="shell-callouts" data-part>
+/*@include callouts.js*/
+</script>
+<script id="shell-chapters" data-part>
+/*@include chapters.js*/
+</script>
+<script id="shell-living" data-part>
+/*@include living.js*/
+</script>
+<script id="shell-thennow" data-part>
+/*@include thennow.js*/
+</script>
+<script id="shell-timeplay" data-part>
+/*@include timeplay.js*/
+</script>
+<script id="shell-timebar" data-part>
+/*@include timebar.js*/
+</script>
+<script id="shell-matter" data-part>
+/*@include matter.js*/
+</script>
+<script id="shell-notice" data-part>
+/*@include notice.js*/
+</script>
+<script id="shell-glass" data-part>
+/*@include glass.js*/
+</script>
+<script id="shell-dive" data-part>
+/*@include dive.js*/
+</script>
+<script id="shell-figart" data-part>
+/*@include figart.js*/
+</script>
+<script id="shell-anywhere">
+/*@include anywhere.js*/
+</script>
+<script id="shell-chipf" data-part>
+/*@include chipf.js*/
+</script>
+<script id="shell-handle" data-part>
+/*@include handle.js*/
+</script>
+<script id="shell-stickers" data-part>
+/*@include stickers.js*/
+</script>
+<script id="shell-board" data-part>
+/*@include board.js*/
+</script>
+<script id="shell-pasteany" data-part>
+/*@include pasteany.js*/
+</script>
+<script id="shell-recipes" data-part>
+/*@include recipes.js*/
+</script>
+<script id="shell-motion" data-part>
+/*@include motion.js*/
+</script>
+<script id="shell-canvas" data-part>
+/*@include canvas.js*/
+</script>
+<script id="shell-shapeart" data-part>
+/*@include shapeart.js*/
+</script>
+<script id="shell-icons" data-part>
+/*@include icons.js*/
+</script>
+<script id="shell-sorter" data-part>
+/*@include sorter.js*/
+/*@include inplace.js*/
+</script>
+<script id="view-home" data-part>
+/*@include views/home.js*/
+</script>
+<script id="view-lib-kpi" data-part>
+/*@include profile.js*/
+/*@include datarules.js*/
+/*@include grid.js*/
+/*@include periods.js*/
+/*@include viewlink.js*/
+/*@include leftas.js*/
+/*@include views/lib/widgets.js*/
+/*@include views/lib/kpihost.js*/
+</script>
+<script id="view-sheet" data-part>
+/*@include views/sheet.js*/
+</script>
+<script id="view-data">
+/*@include views/data.js*/
+</script>
+<script id="view-slide" data-part>
+/*@include views/lib/slide.js*/
+</script>
+<script id="shell-core">
+/*@include core.js*/
+</script>
+<script id="shell-pictures">
+/*@include pictures.js*/
+</script>
+<script id="shell-bringin">
+/*@include bringin.js*/
+</script>
+<script id="shell-brand">
+/*@include brand.js*/
+</script>
+<script id="shell-workspace">
+/*@include workspace.js*/
+</script>
+<script id="shell-ingest">
+/*@include ingest.js*/
+</script>
+<script id="shell-gallery">
+/*@include gallery.js*/
+</script>
+<script type="application/json" id="as-data">{}</script>
+<script id="shell-assist">
+/*@include assist.js*/
+</script>
+<script id="shell-win" data-part>
+/*@include win.js*/
+</script>
+<script id="shell-stack" data-part>
+/*@include stack.js*/
+</script>
+<script id="shell-fileplay" data-part>
+/*@include fileplay.js*/
+</script>
+<script id="shell-register">
+/*@include register.js*/
+PORTAL.register.take(
+/*@include register.json*/
+);
+</script>
+<script id="shell-stepby">
+/*@include stepby.js*/
+</script>
+<script id="shell-remark">
+/*@include remark.js*/
+</script>
+<script id="shell-steptime">
+/*@include steptime.js*/
+</script>
+<script id="shell-forks">
+/*@include forks.js*/
+</script>
+<script id="shell-wired">
+/*@include wired.js*/
+</script>
+<script id="shell-scrolly" data-part>
+/*@include scrolly.js*/
+</script>
+<script id="shell-working">
+/*@include working.js*/
+</script>
+<script id="shell-ideas">
+/*@include ideas.js*/
+</script>
+<script id="shell-ideabox">
+/*@include ideabox.js*/
+</script>
+<script id="shell-barplan" data-part>
+/*@include barplan.js*/
+</script>
+<script id="shell-rowfit" data-part>
+/*@include rowfit.js*/
+</script>
+<script id="shell-fullscale" data-part>
+/*@include fullscale.js*/
+</script>
+<script id="shell-dashfit" data-part>
+/*@include dashfit.js*/
+</script>
+<script id="shell-spotlight" data-part>
+/*@include spotlight.js*/
+/*@include spotbox.js*/
+</script>
+<script id="shell-camera" data-part>
+/*@include camera.js*/
+/*@include scenes.js*/
+/*@include travel.js*/
+</script>
+<script id="shell-homeplan" data-part>
+/*@include homeplan.js*/
+</script>
+<script id="shell-docicon" data-part>
+/*@include docicon.js*/
+</script>
+<script id="shell-watch" data-part>
+/*@include watch.js*/
+</script>
+<script id="shell-sources" data-part>
+/*@include sources.js*/
+</script>
+<script id="shell-tilecopy" data-part>
+/*@include tilecopy.js*/
+</script>
+<script id="shell-sendto" data-part>
+/*@include sendto.js*/
+</script>
+<script id="shell-collect">
+/*@include collect.js*/
+</script>
+<script id="shell-decksecs" data-part>
+/*@include decksecs.js*/
+</script>
+<script id="shell-filecut" data-part>
+/*@include filecut.js*/
+</script>
+<script id="shell-drive" data-part>
+/*@include drive.js*/
+</script>
+<script id="shell-filelook" data-part>
+/*@include stamp.js*/
+/*@include filelook.js*/
+</script>
+<script id="shell-app" data-part>
+/*@include shell.js*/
+</script>
+<!-- after the shell too (step WL1): what the first screen never asks for, before the blocks (a file's icons are gathered from what stands before ic-data); a press that needs one waits for it (PORTAL.late.ask) -->
+<script id="shell-sketch" data-part>
+/*@include sketch.js*/
+</script>
+<script id="shell-phrase">
+/*@include phrase.js*/
+</script>
+<script id="shell-chooser">
+/*@include chooser.js*/
+</script>
+<script id="shell-deckin">
+/*@include deckcharts.js*/
+/*@include deckappears.js*/
+/*@include deckread.js*/
+/*@include deckin.js*/
+/*@include opendeck.js*/
+/*@include oldlinks.js*/
+</script>
+<script id="shell-livecode">
+/*@include livecode.js*/
+</script>
+<script id="shell-eyelist" data-part>
+/*@include eyelist.js*/
+</script>
+<script id="shell-pivot" data-part>
+/*@include pivot.js*/
+/*@include pivotdraw.js*/
+</script>
+<script id="shell-tidy" data-part>
+/*@include tidy.js*/
+</script>
+<script id="shell-formulas" data-part>
+/*@include morefns.js*/
+/*@include fillfns.js*/
+</script>
+<script id="shell-tcards">
+/*@include finder.js*/
+/*@include fpicks.js*/
+/*@include fcard.js*/
+/*@include fwords.js*/
+/*@include fhow.js*/
+/*@include sheettabs.js*/
+/*@include sortcard.js*/
+/*@include sheetviews.js*/
+/*@include dyes.js*/
+/*@include sourceout.js*/
+/*@include sourcepaper.js*/
+/*@include sheetface.js*/
+/*@include gridsheet.js*/
+/*@include tcards.js*/
+/*@include quickbar.js*/
+/*@include tguide.js*/
+/*@include unsaved.js*/
+</script>
+<script id="shell-versions">
+/*@include versions.js*/
+/*@include versdiff.js*/
+/*@include verslist.js*/
+</script>
+<!-- after the shell (plan step PF6b; the map's land and the icons since plan step PF12): what the first screen does not need waits; PORTAL.late() (boot) is a promise kept once these blocks have arrived (a script of the page after the last stands, or the page is read) -->
+<script type="application/json" id="wm-data" data-part>{}</script>
+<script type="application/json" id="ic-data" data-part>{}</script>
+<!-- the app's words in French and Spanish (step SZ1): after what the first screen in English needs and before all the rest, so a first screen in French or Spanish (it waits for them, `begin`) stands as soon as before; at the web address this one script after the shell is read where it stands (engine/build/split.py, SOON) -->
+<script id="shell-words" data-part>
+/*@include shell/languages.js*/
+</script>
+<!-- a downloaded dashboard's viewer (step WL1): text read only when a file is written, so it comes after the shell's blocks, and before the waiting scripts: named first, those would share a slow line with what the first screen needs; asked before it has come, PORTAL.late.comes says it will, and what writes the file waits (PORTAL.late.of) -->
+<script type="text/plain" id="viewer-slice">@@slice@@</script>
+<script type="text/plain" id="viewer-src">
+var PORTAL = window.PORTAL = window.PORTAL || {};
+/*@include presenting.js*/
+/*@include away.js*/
+/*@include menu.js*/
+/*@include ticks.js*/
+/*@include exact.js*/
+/*@include howmade.js*/
+/*@include names.js*/
+/*@include filters.js*/
+/*@include periods.js*/
+/*@include views/lib/widgets/chead.js*/
+/*@include views/lib/widgets/headdraw.js*/
+/*@include views/lib/widgets/plot.js*/
+/*@include views/lib/widgets/figures.js*/
+/*@include views/lib/widgets/order.js*/
+/*@include views/lib/widgets/partcol.js*/
+/*@include views/lib/widgets/beside.js*/
+/*@include views/lib/widgets/axes.js*/
+/*@include views/lib/widgets/coldraw.js*/
+/*@include views/lib/widgets/tabs.js*/
+/*@include views/lib/widgets/cards.js*/
+/*@include win.js*/
+/*@include eyelist.js*/
+/*@include views/lib/widgets/dsteps.js*/
+/*@include views/lib/widgets/goal.js*/
+/*@include views/lib/widgets/tablook.js*/
+/*@include stamp.js*/
+/*@include filelook.js*/
+/*@include stack.js*/
+/*@include views/lib/widgets/stock.js*/
+/*@include views/lib/widgets/pie2.js*/
+/*@include views/lib/widgets/fillmap.js*/
+/*@include fileplay.js*/
+/*@include motion.js*/
+/*@include spotlight.js*/
+/*@include spotbox.js*/
+/*@include fullscale.js*/
+/*@include dashfit.js*/
+/*@include scrolly.js*/
+/*@include notice.js*/
+/*@include matter.js*/
+/*@include timeplay.js*/
+/*@include timebar.js*/
+/*@include viewer.js*/
+</script>
+<!-- the countries' borders (step CP2b): nothing waits for them but a filled map (PORTAL.borders) -->
+<script type="application/json" id="bo-data" data-part>{}</script>
+<script id="shell-help">
+/*@include help.js*/
+PORTAL.help.take(
+/*@include help/manual.json*/
+);
+/*@include helpview.js*/
+</script>
+<script id="shell-deckfile" data-part>
+/*@include deckfile.js*/
+</script>
+<script id="shell-logostill" data-part>
+/*@include logostill.js*/
+</script>
+<script id="shell-boxes">
+/*@include fieldboxes.js*/
+/*@include pivotcards.js*/
+/*@include stand.js*/
+/*@include chartcards.js*/
+</script>
+<script id="shell-present" data-part>
+/*@include present.js*/
+</script>
+<script id="shell-panel" data-part>
+/*@include panel.js*/
+</script>
+<script id="shell-filterways" data-part>
+/*@include filterways.js*/
+</script>
+<script id="shell-linkcard">
+/*@include linkcard.js*/
+</script>
+<script id="shell-layouts">
+/*@include layouts.js*/
+</script>
+<script id="shell-findbar">
+/*@include slidekeys.js*/
+/*@include findbar.js*/
+/*@include deckfind.js*/
+</script>
+<script id="shell-editor">
+/*@include editor.js*/
+</script>
+<!--/page-->
+<script>if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost") && !(window.claude && window.claude.use)) navigator.serviceWorker.register("sw.js").catch(function () {});</script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+# The owner's rule: everything in this project is committed and pushed, data and photos included,
+# unless the owner has said "do not push" for it. Nobody else decides what is sensitive.
+#
+# --- DO NOT PUSH (only items the owner has named go here) ---
+# (none so far)
+
+# --- generated copies for publishing as Claude artifacts
+.artifacts/
+
+# --- Claude Code, personal
+.claude/settings.local.json
+.claude/worktrees/
+CLAUDE.local.md
+
+# --- secrets
+.env
+.env.*
+
+# --- installed locally by npm ci (only for the browser check)
+node_modules/
+
+__pycache__/
+*.pyc
+.DS_Store
+
+# The data repository (DTCKit/OpsData), checked out here by the refresh job. Never part of this repository.
+opsdata/
+
+# What the connectors brought (engine/pull.py): fetched again on every run, read into data/. Never part of this repository.
+pulled/
+
+# The portal built for another company (`python3 -m engine build --company <settings.json>`, by default into .company/) and the
+# builds of `npm run check:start` (an empty start, a company that lists its pages): made again on every run.
+.company/
+.start/
+.few/
+# The app with every page on the made-up test company, as the checks walk it (`python3 -m engine build --test`, step NV1).
+.test/
+tools/_block.js
+tools/_block_*.js
+tools/_cb.js
+
+# One host project per company (`python3 -m engine host <settings.json>`, by default into .hosts/<project>/): made again on every run.
+.hosts/
+
+# The pictures and the score page of the points (`node tools/points.js`, `python3 tools/points-page.py`, step DN1): made by every run.
+.points/

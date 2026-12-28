@@ -1,0 +1,77 @@
+{
+  "source": {
+    "kind": "manual",
+    "name": "STC people metrics slide",
+    "generated": "Nov 2026"
+  },
+  "title": "STCs People Metrics",
+  "lead": "STC People Story",
+  "pillars": [
+    {
+      "title": "Talent for Tomorrow",
+      "icon": "star",
+      "metrics": [
+        {
+          "label": "Engagement",
+          "value": 81,
+          "unit": "%"
+        },
+        {
+          "label": "Engagement Early Careers",
+          "value": 79,
+          "unit": "%"
+        }
+      ]
+    },
+    {
+      "title": "Growing Leaders",
+      "icon": "compass",
+      "metrics": [
+        {
+          "label": "Vol attrition",
+          "value": 7.2,
+          "unit": "%",
+          "market": 12.8
+        },
+        {
+          "label": "Diversity attrition",
+          "value": 5,
+          "unit": "%",
+          "market": 13.6
+        }
+      ]
+    },
+    {
+      "title": "Building Skills",
+      "icon": "cap",
+      "metrics": [
+        {
+          "label": "Diversity Hiring",
+          "value": 36,
+          "unit": "%"
+        },
+        {
+          "label": "Pay position movement",
+          "text": "+5.10",
+          "sub": "@101.40"
+        }
+      ]
+    },
+    {
+      "title": "Fair Rewards",
+      "icon": "award",
+      "metrics": [
+        {
+          "label": "Diversity Mix",
+          "value": 38,
+          "unit": "%"
+        },
+        {
+          "label": "Early career Mix",
+          "value": 58,
+          "unit": "%"
+        }
+      ]
+    }
+  ]
+}

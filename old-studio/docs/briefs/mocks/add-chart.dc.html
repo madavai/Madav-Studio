@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Add a chart</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:"Madav Display";src:url("/_blob/b6a387e2d1e1f8db35b5f227fa3ec949") format("woff2");font-weight:340 640;font-style:normal}
+@font-face{font-family:"Madav Display";src:url("/_blob/8a14ca39f1277d5cf2bd22ab3531665d") format("woff2");font-weight:340 640;font-style:italic}
+@font-face{font-family:"Source Serif 4";src:url("/_blob/c086702f2f567c136364a84ffb50d52d") format("woff2");font-weight:200 900;font-style:normal}
+body{margin:0}
+.mk{--canvas:rgb(252,251,248);--panel:#fff;--tint:rgba(62,55,42,.05);--line:rgba(62,55,42,.12);--line2:rgba(62,55,42,.24);--tx:rgb(38,34,26);--tx2:rgb(92,85,74);--tx3:rgb(120,112,98);--rest:0 1px 2px rgba(62,55,42,.06),0 3px 8px rgba(62,55,42,.07);--float:0 12px 32px rgba(62,55,42,.16);--at:color-mix(in srgb,var(--acc) 10%,transparent);--deep:color-mix(in srgb,var(--acc) 38%,#0b0a08)}
+.mk.dark{--canvas:rgb(23,21,18);--panel:rgb(32,31,28);--tint:rgba(233,228,220,.07);--line:rgba(233,228,220,.11);--line2:rgba(233,228,220,.22);--tx:rgb(239,234,226);--tx2:rgb(170,163,150);--tx3:rgb(156,149,137);--rest:inset 0 1px 0 rgba(233,228,220,.05),0 3px 6px rgba(0,0,0,.35);--float:0 12px 32px rgba(0,0,0,.45);--at:color-mix(in srgb,var(--acc) 16%,transparent)}
+.mk button{font:inherit;color:inherit;cursor:pointer}
+.mk button:focus-visible,.mk input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.tl{font-family:"Madav Display",Georgia,"Times New Roman",serif}
+.pk{position:relative;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:9px;box-shadow:var(--rest);transition:background .12s cubic-bezier(.33,.02,.2,1),border-color .12s cubic-bezier(.33,.02,.2,1)}
+.pk:hover{background:var(--at)}
+.pk.on{border-color:var(--acc);background:var(--at);box-shadow:var(--rest),inset 0 0 0 1px var(--acc)}
+.tk{position:absolute;top:10px;right:10px;width:20px;height:20px;border-radius:50%;background:var(--acc);color:#fff;display:none;place-items:center}
+.on>.tk{display:grid}
+.sg{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px;border:0;border-radius:6px;background:transparent;font-weight:500;white-space:nowrap}
+.sg:hover{background:var(--at)}.sg.on{background:var(--acc);color:#fff}
+.bt{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 14px;border-radius:9px;border:1px solid var(--line);background:var(--panel);font-weight:500;white-space:nowrap}
+.bt:hover{background:var(--at)}.bt.pri{background:var(--acc);border-color:transparent;color:#fff}.bt.pri:disabled{opacity:.45;cursor:default}
+.ch{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px;border:1px solid var(--line);border-radius:9px;background:var(--panel);font-weight:500;white-space:nowrap}.ch:hover{background:var(--at)}.ch.on{background:var(--acc);border-color:transparent;color:#fff}
+.bd{min-width:18px;height:18px;padding:0 4px;box-sizing:border-box;border-radius:9px;background:var(--deep);color:#fff;font-size:12.5px;line-height:18px;text-align:center}
+.t1{background:var(--acc)}.t2{background:color-mix(in srgb,var(--acc) 76%,#000)}.t3{background:color-mix(in srgb,var(--acc) 54%,#000)}
+@media (max-width:640px){.sg span{display:none}}
+@media (prefers-reduced-motion:reduce){.pk{transition:none}}
+</style>
+</helmet>
+<div class="{{rootCls}}" style="--acc: {{accent}}; min-height: 100vh; box-sizing: border-box; padding: 24px 16px; background: var(--canvas); color: var(--tx); font-family: 'Source Serif 4', 'Segoe UI', system-ui, sans-serif; font-size: 14px; line-height: 1.5; display: flex; justify-content: center; align-items: flex-start">
+<div style="width: 100%; max-width: 1240px; background: var(--panel); border: 1px solid var(--line); border-radius: 9px; box-shadow: var(--float); display: flex; flex-direction: column">
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding: 24px 24px 20px">
+<span class="t1" aria-hidden="true" style="flex: none; width: 44px; height: 44px; border-radius: 9px; color: #fff; display: grid; place-items: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3.5V20h16.5M8.5 16.5V12M13 16.5V7.5M17.5 16.5V10"></path></svg></span>
+<div style="flex: 1 1 300px; min-width: 0">
+<h1 class="tl" style="margin: 0; font-size: 22px; line-height: 1.25; font-weight: 500">Add a <em style="color: var(--acc)">chart.</em></h1>
+<p style="margin: 2px 0 0; color: var(--tx2)">Take a chart you already have, or make a new one. The same window on a dashboard and on a slide.</p>
+</div>
+<button type="button" class="bt" aria-label="Close" style="width: 32px; padding: 0; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+
+<div style="padding: 0 24px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px">
+<sc-for list="{{ways}}" as="w" hint-placeholder-count="2">
+<button type="button" class="{{w.cls}}" aria-pressed="{{w.on}}" onClick="{{w.pick}}" style="display: flex; align-items: center; gap: 16px; padding: 16px 40px 16px 16px; min-height: 84px">
+<span class="{{w.tone}}" aria-hidden="true" style="flex: none; width: 52px; height: 52px; border-radius: 9px; color: #fff; display: grid; place-items: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{w.d}}"></path></svg></span>
+<span style="min-width: 0; display: flex; flex-direction: column; gap: 2px"><b class="tl" style="font-size: 16px; line-height: 1.25; font-weight: 600">{{w.name}}</b><span style="font-size: 12.5px; color: var(--tx2)">{{w.line}}</span></span>
+<span class="tk" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"></path></svg></span>
+</button>
+</sc-for>
+</div>
+</div>
+
+<sc-if value="{{isHave}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-direction: column; gap: 12px; padding: 24px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px">
+<h2 class="tl" style="margin: 0; font-size: 16px; line-height: 1.25; font-weight: 600">Pick the charts</h2><span style="flex: 1"></span>
+<label style="flex: 0 1 300px; display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; border: 1px solid var(--line); border-radius: 9px; color: var(--tx3)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4"></path></svg><input type="search" value="{{q}}" onChange="{{setQ}}" placeholder="Search charts and figures" aria-label="Search charts and figures" style="flex: 1; min-width: 0; border: 0; background: transparent; color: var(--tx); font: inherit"></label>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{chips}}" as="c" hint-placeholder-count="6">
+<button type="button" class="{{c.cls}}" aria-pressed="{{c.on}}" onClick="{{c.pick}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z"></path></svg>{{c.name}}<sc-if value="{{c.n}}" hint-placeholder-val="{{false}}"><span class="bd">{{c.n}}</span></sc-if></button>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding-bottom: 8px; border-bottom: 1px solid var(--line)">
+<b class="tl" style="flex: 1 1 200px; font-weight: 500">{{dsel}}</b><span style="font-size: 12.5px; color: var(--tx2)">{{dcount}}</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px">
+<sc-for list="{{tiles}}" as="d" hint-placeholder-count="8">
+<button type="button" class="{{d.cls}}" aria-pressed="{{d.on}}" onClick="{{d.pick}}" style="display: flex; flex-direction: column; gap: 10px; padding: 12px">
+<span aria-hidden="true" style="height: 124px; border-radius: 6px; border: 1px solid var(--line); background: var(--panel); display: flex; flex-direction: column; gap: 4px; padding: 10px; box-sizing: border-box; overflow: hidden">
+<span style="font-size: 9px; line-height: 1.2; color: var(--tx2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{d.name}}</span>
+<sc-if value="{{d.fig}}" hint-placeholder-val="{{false}}"><span class="tl" style="font-size: 24px; line-height: 1.1; font-weight: 500; color: var(--acc)">{{d.fig}}</span></sc-if>
+<sc-if value="{{d.isBars}}" hint-placeholder-val="{{false}}"><span style="flex: 1; display: flex; align-items: flex-end; gap: 4px"><sc-for list="{{d.bars}}" as="b" hint-placeholder-count="8"><span class="{{b.tone}}" style="flex: 1; border-radius: 2px 2px 0 0; height: {{b.h}}"></span></sc-for></span></sc-if>
+<sc-if value="{{d.isLine}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 100 40" preserveAspectRatio="none" style="flex: 1; width: 100%; min-height: 0"><polygon points="{{d.area}}" fill="var(--at)"></polygon><polyline points="{{d.pts}}" fill="none" stroke="var(--acc)" stroke-width="1.5" vector-effect="non-scaling-stroke"></polyline></svg></sc-if>
+<sc-if value="{{d.isGauge}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 100 56" style="flex: 1; min-height: 0"><path d="M12 52 A38 38 0 0 1 88 52" fill="none" stroke="var(--line)" stroke-width="10" stroke-linecap="round"></path><path d="M12 52 A38 38 0 0 1 84 34" fill="none" stroke="var(--acc)" stroke-width="10" stroke-linecap="round"></path></svg></sc-if>
+</span>
+<span style="min-width: 0; display: flex; flex-direction: column; gap: 2px"><b class="tl" style="font-weight: 500; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{d.name}}</b><span style="font-size: 12.5px; color: var(--tx2)">{{d.line}}</span></span>
+<span class="tk" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"></path></svg></span>
+</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isNew}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-wrap: wrap; gap: 24px; padding: 24px; align-items: flex-start">
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<label style="display: grid; grid-template-columns: 110px minmax(0, 1fr); align-items: center; gap: 12px"><span class="tl" style="font-weight: 500">Title</span><input type="text" value="{{title}}" onChange="{{setTitle}}" placeholder="Type a title" style="height: 32px; padding: 0 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--panel); color: var(--tx); font: inherit; min-width: 0; width: 100%; box-sizing: border-box"></label>
+<label style="display: grid; grid-template-columns: 110px minmax(0, 1fr); align-items: center; gap: 12px"><span class="tl" style="font-weight: 500">Data source</span><select value="{{src}}" onChange="{{setSrc}}" style="height: 32px; padding: 0 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--panel); color: var(--tx); font: inherit; min-width: 0; width: 100%; box-sizing: border-box"><option value="">Choose a data source</option><sc-for list="{{srcs}}" as="o" hint-placeholder-count="6"><option value="{{o}}">{{o}}</option></sc-for></select></label>
+<sc-if value="{{newSrc}}" hint-placeholder-val="{{false}}"><div style="border: 1px solid var(--line); border-radius: 9px; background: var(--at); padding: 12px 16px; color: var(--tx2)">Here the window "New data source" opens (Upload, Blank, or a copy), then you come back to this chart.</div></sc-if>
+<sc-if value="{{noSrc}}" hint-placeholder-val="{{false}}"><div style="border: 1px dashed var(--line2); border-radius: 9px; padding: 32px 16px; text-align: center; color: var(--tx2)">Choose a data source above. The chart types, the chart and its settings show once you have.</div></sc-if>
+<sc-if value="{{hasSrc}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<h2 class="tl" style="margin: 0; font-size: 16px; line-height: 1.25; font-weight: 600">The form of the chart</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px">
+<sc-for list="{{forms}}" as="f" hint-placeholder-count="10">
+<button type="button" class="{{f.cls}}" aria-pressed="{{f.on}}" onClick="{{f.pick}}" style="display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 8px"><span aria-hidden="true" style="width: 40px; height: 40px; border-radius: 9px; background: var(--at); color: var(--acc); display: grid; place-items: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{f.d}}"></path></svg></span><span style="font-size: 12.5px; font-weight: 500">{{f.name}}</span></button>
+</sc-for>
+</div>
+<div style="border: 1px solid var(--line); border-radius: 9px; background: var(--canvas); padding: 16px; display: flex; flex-direction: column; gap: 12px; min-height: 260px">
+<b class="tl" style="font-weight: 500; color: var(--tx2)">{{shownTitle}}</b>
+<sc-if value="{{pFigure}}" hint-placeholder-val="{{false}}"><span class="tl" style="font-size: 30px; line-height: 1.25; font-weight: 500; color: var(--acc)">{{total}}</span></sc-if>
+<sc-if value="{{pRows}}" hint-placeholder-val="{{false}}"><div style="display: flex; flex-direction: column; gap: 10px"><sc-for list="{{rows}}" as="r" hint-placeholder-count="6"><div style="display: flex; align-items: center; gap: 12px"><span style="flex: 0 0 130px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.name}}</span><span style="flex: 1; height: 10px; border-radius: 6px; background: var(--tint)"><span class="t1" style="display: {{r.bar}}; height: 100%; border-radius: 6px; width: {{r.w}}"></span></span><span class="tl" style="flex: 0 0 64px; text-align: right; color: var(--acc)">{{r.v}}</span></div></sc-for></div></sc-if>
+<sc-if value="{{pCols}}" hint-placeholder-val="{{false}}"><div style="flex: 1; min-height: 190px; display: flex; align-items: flex-end; gap: 10px"><sc-for list="{{rows}}" as="r" hint-placeholder-count="6"><span style="flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px; height: 190px"><span class="{{r.tone}}" style="width: 100%; border-radius: 4px 4px 0 0; height: {{r.w}}"></span><span style="font-size: 12.5px; color: var(--tx2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%">{{r.name}}</span></span></sc-for></div></sc-if>
+<sc-if value="{{pLine}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 100 40" preserveAspectRatio="none" style="width: 100%; height: 190px"><polygon points="{{area}}" fill="{{areaFill}}"></polygon><polyline points="{{pts}}" fill="none" stroke="var(--acc)" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"></polyline></svg></sc-if>
+<sc-if value="{{pPie}}" hint-placeholder-val="{{false}}"><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px"><span style="width: 170px; height: 170px; border-radius: 50%; background: {{pie}}; display: grid; place-items: center"><span style="width: {{hole}}; height: {{hole}}; border-radius: 50%; background: var(--canvas)"></span></span><div style="display: flex; flex-direction: column; gap: 6px"><sc-for list="{{rows}}" as="r" hint-placeholder-count="6"><span style="display: flex; align-items: center; gap: 8px"><span class="{{r.tone}}" style="width: 8px; height: 8px; border-radius: 50%"></span>{{r.name}} · {{r.v}}</span></sc-for></div></div></sc-if>
+<sc-if value="{{pTree}}" hint-placeholder-val="{{false}}"><div style="display: flex; gap: 4px; height: 190px"><sc-for list="{{rows}}" as="r" hint-placeholder-count="6"><span class="{{r.tone}}" style="flex: {{r.n}} 1 0; min-width: 0; border-radius: 6px; color: #fff; font-size: 12.5px; padding: 6px; overflow: hidden">{{r.name}}</span></sc-for></div></sc-if>
+</div>
+</div>
+</sc-if>
+</div>
+<aside style="flex: 1 1 300px; max-width: 420px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<sc-if value="{{hasSrc}}" hint-placeholder-val="{{false}}"><div style="display: flex; flex-direction: column; gap: 12px"><span style="font-size: 12.5px; color: var(--tx3)">The settings</span>
+<div style="border: 1px solid var(--line); border-radius: 9px; box-shadow: var(--rest); padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<b class="tl" style="font-size: 16px; font-weight: 600">What it counts</b>
+<label style="display: grid; grid-template-columns: 110px minmax(0, 1fr); align-items: center; gap: 12px">Measure<select style="height: 32px; padding: 0 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--panel); color: var(--tx); font: inherit; min-width: 0; width: 100%; box-sizing: border-box" value="{{m}}" onChange="{{setM}}"><sc-for list="{{measures}}" as="o" hint-placeholder-count="3"><option value="{{o}}">{{o}}</option></sc-for></select></label>
+<label style="display: grid; grid-template-columns: 110px minmax(0, 1fr); align-items: center; gap: 12px">Calculation<select style="height: 32px; padding: 0 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--panel); color: var(--tx); font: inherit; min-width: 0; width: 100%; box-sizing: border-box"><option>None</option><option>Share of the total</option><option>Running total</option></select></label>
+</div>
+<div style="border: 1px solid var(--line); border-radius: 9px; box-shadow: var(--rest); padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<b class="tl" style="font-size: 16px; font-weight: 600">Grouped by</b>
+<label style="display: grid; grid-template-columns: 110px minmax(0, 1fr); align-items: center; gap: 12px">By<select style="height: 32px; padding: 0 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--panel); color: var(--tx); font: inherit; min-width: 0; width: 100%; box-sizing: border-box" value="{{by}}" onChange="{{setBy}}"><sc-for list="{{dims}}" as="o" hint-placeholder-count="4"><option value="{{o}}">{{o}}</option></sc-for></select></label>
+<label style="display: grid; grid-template-columns: 110px minmax(0, 1fr); align-items: center; gap: 12px">Largest only<select style="height: 32px; padding: 0 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--panel); color: var(--tx); font: inherit; min-width: 0; width: 100%; box-sizing: border-box" value="{{top}}" onChange="{{setTop}}"><option value="6">All of them</option><option value="3">The three largest</option></select></label>
+</div>
+<div style="border: 1px solid var(--line); border-radius: 9px; box-shadow: var(--rest); padding: 16px; display: flex; align-items: center; gap: 12px"><b class="tl" style="flex: 1; font-size: 16px; font-weight: 600">Filters of its own</b><span style="color: var(--tx2)">None</span></div>
+<span style="font-size: 12.5px; color: var(--tx3)">In the app these are the right panel's own cards, with every setting of a chart.</span>
+</div></sc-if>
+<sc-if value="{{noSrc}}" hint-placeholder-val="{{false}}"><div style="border: 1px solid var(--line); border-radius: 9px; background: var(--canvas); padding: 16px; color: var(--tx2)">The settings of the chart show here once a data source is picked.</div></sc-if>
+</aside>
+</div>
+</sc-if>
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 16px 24px; border-top: 1px solid var(--line)">
+<span role="status" style="flex: 1 1 240px; color: var(--tx2)">{{foot}}</span>
+<button type="button" class="bt">Cancel</button>
+<button type="button" class="bt pri" disabled="{{cant}}" onClick="{{place}}">{{goWord}}</button>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#06aefe","options":["#06aefe","#3fae49","#d95926","#8250df"]},"dark":{"editor":"boolean","default":false},"$preview":{"width":1360,"height":900}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { way: 'new', dsel: 'Sales', picks: {}, q: '', src: '', title: '', form: 'bars', m: 'Revenue (EUR)', by: 'Country', top: '6', made: false }; }
+  renderVals() {
+    const S = this.state, set = (o) => this.setState(Object.assign({ made: false }, o));
+    const ways = [['have', 'Add an existing chart', 'A chart or figure of a dashboard you already have', 'M9 9h11a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V10a1 1 0 0 1 1-1zM5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1'], ['new', 'Create a chart', 'From scratch: choose the data, the form and the settings', 'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM12 8v8M8 12h8']].map(([id, name, line, d], i) => ({ name, line, d, tone: 't' + (i + 1), on: S.way === id, cls: 'pk' + (S.way === id ? ' on' : ''), pick: () => set({ way: id }) }));
+    const DN = ['Sales', 'Targets for 2027', 'Sales copy', 'Service', 'Finance', 'Production', 'Marketing', 'Suppliers', 'People', 'People roster', 'Finance by department', 'Executive overview', 'How to'];
+    const bars = (seed, n) => Array.from({ length: n }, (x, j) => ({ h: 25 + (seed * 37 + j * 53) % 70 + '%', tone: 't' + ((seed + j) % 3 + 1) }));
+    const ptsOf = (seed) => Array.from({ length: 8 }, (x, j) => (j * 100 / 7).toFixed(0) + ',' + (34 - (seed * 13 + j * 29) % 26)).join(' ');
+    const SALES = [['Revenue and days to deliver, month by month', 'bars'], ['Revenue 2026 against the plan', 'gauge'], ['Bicycles sold in 2026', 'line', '39,302'], ['Gross profit in 2026', 'line', '51.37M'], ['Days to deliver in 2026', 'fig', '13.4'], ['What changed from 2025 to 2026', 'bars'], ['Discount as a share of revenue', 'line'], ['Revenue against the same month a year before', 'bars']];
+    const SAMPLE = [['The total', 'fig', '26.9M'], ['Month by month', 'bars'], ['The trend', 'line'], ['Against the target', 'gauge'], ['The ten largest', 'bars'], ['This year against last', 'line']];
+    const tl = (n) => (n === 'Sales' ? SALES : SAMPLE), q = S.q.trim().toLowerCase();
+    const nOf = (pre) => Object.keys(S.picks).filter((k) => S.picks[k] && k.indexOf(pre + '|') === 0).length;
+    const chips = DN.map((n) => ({ name: n, n: nOf(n) ? String(nOf(n)) : '', on: S.dsel === n, cls: 'ch' + (S.dsel === n ? ' on' : ''), pick: () => set({ dsel: n }) }));
+    const tiles = tl(S.dsel).filter((x) => !q || x[0].toLowerCase().indexOf(q) >= 0).map(([name, kind, fig], i) => { const k = S.dsel + '|' + name, on = !!S.picks[k], p = ptsOf(i + S.dsel.length);
+      return { name, line: S.dsel + ' · live from its dashboard', fig: fig || '', isBars: kind === 'bars', isLine: kind === 'line', isGauge: kind === 'gauge', bars: bars(i + S.dsel.length, 9), pts: p, area: '0,40 ' + p + ' 100,40', on, cls: 'pk' + (on ? ' on' : ''), pick: () => set({ picks: Object.assign({}, S.picks, { [k]: !on }) }) }; });
+    const nPick = Object.keys(S.picks).filter((k) => S.picks[k]).length;
+    const FORMS = [['figure', 'Big figure', 'M5 8l3-2v12M12 18h7M12 12a3.5 3 0 1 1 7 0c0 2-7 3-7 6'], ['columns', 'Columns', 'M4 20h16M7 20v-8M12 20V5M17 20v-11'], ['bars', 'Bars', 'M4 4v16M4 7h12M4 12h16M4 17h8'], ['line', 'Line', 'M3 17l5-6 4 3 5-8 4 4'], ['area', 'Area', 'M3 20V14l5-5 4 3 5-7 4 4v11z'], ['pie', 'Pie', 'M12 3a9 9 0 1 0 9 9h-9z'], ['ring', 'Ring', 'M12 3a9 9 0 1 0 9 9M12 8a4 4 0 1 0 4 4'], ['tree', 'Tree map', 'M3 3h10v18H3zM13 3h8v9h-8zM13 12h8v9h-8z'], ['table', 'Table', 'M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 9h18M3 15h18M9 3v18'], ['map', 'Map', 'M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14']];
+    const forms = FORMS.map(([id, name, d]) => ({ name, d, on: S.form === id, cls: 'pk' + (S.form === id ? ' on' : ''), pick: () => set({ form: id }) }));
+    const D = { Country: ['Germany', 'Netherlands', 'France', 'Belgium', 'United Kingdom', 'Switzerland'], Channel: ['Dealer', 'Online', 'Showroom', 'Fleet'], 'Product line': ['City', 'Touring', 'Flagship', 'Cargo', 'Spare parts'], Month: ['Jul 26', 'Aug 26', 'Sep 26', 'Oct 26', 'Nov 26', 'Dec 26'] };
+    const base = S.m === 'Units' ? [9800, 7100, 4200, 3300, 2700, 2200] : S.m === 'Gross profit (EUR)' ? [27.8, 19.5, 8.4, 6.6, 5.7, 4.8] : [81.9, 57.5, 24.6, 19.3, 16.7, 14.2];
+    const names = D[S.by].slice(0, Number(S.top)), vals = S.by === 'Month' ? names.map((n, i) => base[(i * 5 + 2) % 6]) : base.slice(0, names.length);
+    const mx = Math.max.apply(null, vals), sum = vals.reduce((a, b) => a + b, 0), fmt = (v) => (S.m === 'Units' ? v.toLocaleString('en') : v.toFixed(1) + 'M');
+    const table = S.form === 'table' || S.form === 'map';
+    const rows = names.map((n, i) => ({ name: n, v: fmt(vals[i]), w: (vals[i] / mx * 100).toFixed(0) + '%', n: Math.round(vals[i] * 10), tone: 't' + (i % 3 + 1), bar: table ? 'none' : 'block' }));
+    let acc = 0; const TONES = ['var(--acc)', 'color-mix(in srgb,var(--acc) 76%,#000)', 'color-mix(in srgb,var(--acc) 54%,#000)'];
+    const pie = 'conic-gradient(' + vals.map((v, i) => { const a = acc; acc += v / sum * 100; return TONES[i % 3] + ' ' + a.toFixed(1) + '% ' + acc.toFixed(1) + '%'; }).join(',') + ')';
+    const pts = vals.map((v, i) => (i * 100 / Math.max(1, vals.length - 1)).toFixed(0) + ',' + (38 - v / mx * 34).toFixed(1)).join(' ');
+    const SC = [['Sales', '93,781 rows'], ['Service', '38,698 rows'], ['Finance', '5,043 rows'], ['Production', '16,254 rows'], ['Marketing', '11,977 rows'], ['Suppliers', '18,153 rows'], ['People', '26,475 rows'], ['People roster', '1,473 rows'], ['Finance by department', '5,043 rows'], ['Executive overview', '8 rows'], ['Targets for 2027', '3 rows']];
+    const DB = 'M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6';
+    const srcCards = SC.map(([name, line], i) => { const nw = false; return { name: nw ? 'New data source' : name, line, d: nw ? 'M12 5v14M5 12h14' : DB, bg: nw ? 'var(--acc)' : 'var(--at)', ink: nw ? '#fff' : 'var(--acc)', on: S.src === name, cls: 'pk' + (S.src === name ? ' on' : ''), pick: () => set({ src: name }) }; });
+    const newSrc = S.src === 'New data source...', hasSrc = !!S.src && !newSrc, auto = S.m + ' by ' + S.by.toLowerCase();
+    const isNew = S.way === 'new', ok = isNew ? !!S.title.trim() && hasSrc : nPick > 0;
+    return { rootCls: 'mk' + (this.props.dark ? ' dark' : ''), accent: this.props.accent ?? '#06aefe', ways, isHave: !isNew, isNew, chips, tiles, dsel: S.dsel, dcount: tl(S.dsel).length + ' charts and figures',
+      q: S.q, setQ: (e) => set({ q: e.target.value }), src: S.src, srcs: ['Sales', 'Service', 'Finance', 'Production', 'Marketing', 'Suppliers', 'People', 'New data source...'], srcs: SC.map((x) => x[0] + ' · ' + x[1]), setSrc: (e) => set({ src: e.target.value }), hasSrc, noSrc: !S.src, newSrc,
+      title: S.title, setTitle: (e) => set({ title: e.target.value }), shownTitle: S.title.trim() || auto, forms,
+      m: S.m, measures: ['Revenue (EUR)', 'Units', 'Gross profit (EUR)'], setM: (e) => set({ m: e.target.value }), by: S.by, dims: Object.keys(D), setBy: (e) => set({ by: e.target.value }), top: S.top, setTop: (e) => set({ top: e.target.value }),
+      rows, total: fmt(sum), pts, area: '0,40 ' + pts + ' 100,40', areaFill: S.form === 'area' ? 'var(--at)' : 'none', pie, hole: S.form === 'ring' ? '90px' : '0px',
+      pFigure: S.form === 'figure', pRows: S.form === 'bars' || table, pCols: S.form === 'columns', pLine: S.form === 'line' || S.form === 'area', pPie: S.form === 'pie' || S.form === 'ring', pTree: S.form === 'tree',
+      foot: S.made ? 'Placed. This is a mock: in the app the chart now stands on your dashboard or slide.' : isNew ? (!S.src ? 'Choose a data source.' : newSrc ? 'Bring the data in first.' : S.title.trim() ? 'Ready to add.' : 'Type a title first.') : nPick ? nPick + (nPick === 1 ? ' chart picked' : ' charts picked') : 'Choose a dashboard in the row, then pick its charts.',
+      cant: !ok, goWord: isNew ? 'Add the chart' : 'Place the chart', place: () => this.setState({ made: true }) };
+  }
+}
+</script>
+</body>
+</html>

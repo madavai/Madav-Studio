@@ -1,0 +1,24 @@
+/* The house's icon button (`.ib`): its size, corner, edge, ground, icon, hover, focus, pressed and at rest. Written once: templates/shell.html
+   puts this block before the shell's stylesheet and before the views' (step TE2a: until then the shell alone had it, and an icon button
+   on a data source's page was the browser's own grey one), so a place says after it only where its own differs. */
+.ib{font:inherit;width:var(--ctl-h);height:var(--ctl-h);border-radius:var(--rd-btn);border:1px solid var(--line-firm);background:var(--panel);color:var(--tx1);cursor:pointer;
+  display:grid;place-items:center;padding:0;transition:transform var(--du-120) var(--ease),border-color var(--du-120) var(--ease),color var(--du-120) var(--ease)}
+.ib:hover:not(:disabled){color:var(--acc-ink);background:var(--accent-tint)}
+.ib:disabled{opacity:.35;cursor:default}
+.ib svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ib.on{border-color:var(--acc);color:var(--acc-ink);background:var(--acc-weak)}
+.ib[hidden]{display:none}
+/* A field of a figure of the data says how it read what is typed (step R-Typed; PORTAL.ticks `tells`, `figure`): a small tag on the field's upper edge, over nothing that is written, and
+   nothing moves for it. Here since a filter's two ends stand in the views' own stylesheet too. The two arrows at a field's right end show under the pointer or while it has the keys */
+.fig-read{position:absolute;z-index:1;right:var(--sp-24);top:calc(0px - var(--sp-8));max-width:calc(100% - var(--sp-24));padding:0 var(--sp-4);border:1px solid var(--line);border-radius:var(--rd-6);background:var(--panel);color:var(--acc-ink);font-size:var(--fz-12_5);font-weight:var(--fw-600);line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap;pointer-events:none}
+.fig-read[hidden]{display:none}
+.pn-num.fig-said{overflow:visible}
+.fig-in{position:relative;display:block;flex:1 1 0;min-width:0}
+.fig-in[hidden]{display:none}
+.fig-in input.bad{border-color:var(--bad)}
+.fig-st{position:absolute;right:var(--sp-4);top:var(--sp-4);bottom:var(--sp-4);display:grid;opacity:0}
+.fig-in:is(:hover,:focus-within)>.fig-st{opacity:1}
+.fig-st i{display:grid;place-items:center;width:16px;min-height:0;overflow:hidden;cursor:pointer;color:var(--tx2)}
+.fig-st i:hover{color:var(--acc-ink)}
+.fig-st svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (pointer:coarse){.fig-st{display:none}}

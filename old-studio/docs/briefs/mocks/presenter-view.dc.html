@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Presenter view</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:"Madav Display";src:url("/_blob/b6a387e2d1e1f8db35b5f227fa3ec949") format("woff2");font-weight:340 640;font-style:normal}
+@font-face{font-family:"Madav Display";src:url("/_blob/8a14ca39f1277d5cf2bd22ab3531665d") format("woff2");font-weight:340 640;font-style:italic}
+@font-face{font-family:"Source Serif 4";src:url("/_blob/c086702f2f567c136364a84ffb50d52d") format("woff2");font-weight:200 900;font-style:normal}
+body{margin:0}
+.mk{--canvas:rgb(252,251,248);--panel:#fff;--tint:rgba(62,55,42,.05);--line:rgba(62,55,42,.12);--line2:rgba(62,55,42,.24);--tx:rgb(38,34,26);--tx2:rgb(92,85,74);--tx3:rgb(120,112,98);--rest:0 1px 2px rgba(62,55,42,.06),0 3px 8px rgba(62,55,42,.07);--float:0 12px 32px rgba(62,55,42,.16);--at:color-mix(in srgb,var(--acc) 10%,transparent);--deep:color-mix(in srgb,var(--acc) 38%,#0b0a08)}
+.mk.dark{--canvas:rgb(23,21,18);--panel:rgb(32,31,28);--tint:rgba(233,228,220,.07);--line:rgba(233,228,220,.11);--line2:rgba(233,228,220,.22);--tx:rgb(239,234,226);--tx2:rgb(170,163,150);--tx3:rgb(156,149,137);--rest:inset 0 1px 0 rgba(233,228,220,.05),0 3px 6px rgba(0,0,0,.35);--float:0 12px 32px rgba(0,0,0,.45);--at:color-mix(in srgb,var(--acc) 16%,transparent)}
+.mk button{font:inherit;color:inherit;cursor:pointer}
+.mk button:focus-visible,.mk input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.tl{font-family:"Madav Display",Georgia,"Times New Roman",serif}
+.pk{position:relative;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:9px;box-shadow:var(--rest);transition:background .12s cubic-bezier(.33,.02,.2,1),border-color .12s cubic-bezier(.33,.02,.2,1)}
+.pk:hover{background:var(--at)}
+.pk.on{border-color:var(--acc);background:var(--at);box-shadow:var(--rest),inset 0 0 0 1px var(--acc)}
+.tk{position:absolute;top:10px;right:10px;width:20px;height:20px;border-radius:50%;background:var(--acc);color:#fff;display:none;place-items:center}
+.on>.tk{display:grid}
+.sg{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px;border:0;border-radius:6px;background:transparent;font-weight:500;white-space:nowrap}
+.sg:hover{background:var(--at)}.sg.on{background:var(--acc);color:#fff}
+.bt{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 14px;border-radius:9px;border:1px solid var(--line);background:var(--panel);font-weight:500;white-space:nowrap}
+.bt:hover{background:var(--at)}.bt.pri{background:var(--acc);border-color:transparent;color:#fff}.bt.pri:disabled{opacity:.45;cursor:default}
+.ch{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px;border:1px solid var(--line);border-radius:9px;background:var(--panel);font-weight:500;white-space:nowrap}.ch:hover{background:var(--at)}.ch.on{background:var(--acc);border-color:transparent;color:#fff}
+.bd{min-width:18px;height:18px;padding:0 4px;box-sizing:border-box;border-radius:9px;background:var(--deep);color:#fff;font-size:12.5px;line-height:18px;text-align:center}
+.t1{background:var(--acc)}.t2{background:color-mix(in srgb,var(--acc) 76%,#000)}.t3{background:color-mix(in srgb,var(--acc) 54%,#000)}
+@media (max-width:640px){.sg span{display:none}}
+@media (prefers-reduced-motion:reduce){.pk{transition:none}}
+</style>
+</helmet>
+<div class="{{rootCls}}" style="--acc: {{accent}}; min-height: 100vh; box-sizing: border-box; padding: 16px; background: var(--canvas); color: var(--tx); font-family: 'Source Serif 4', 'Segoe UI', system-ui, sans-serif; font-size: 14px; line-height: 1.5; display: flex; flex-direction: column; gap: 16px">
+<h1 style="position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%)">Presenter view</h1>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px">
+<span class="tl" role="timer" aria-label="Time since the start" style="font-size: 30px; line-height: 1.25; font-weight: 500; font-variant-numeric: tabular-nums">{{clock}}</span>
+<button type="button" class="bt" onClick="{{pause}}">{{pauseWord}}</button>
+<button type="button" class="bt" onClick="{{reset}}">Start again at 0:00</button>
+<span style="flex: 1 1 40px"></span>
+<span class="tl" style="font-size: 16px; font-weight: 600">Slide {{num}} of {{total}}</span>
+<button type="button" class="{{blankCls}}" aria-pressed="{{blank}}" onClick="{{toggleBlank}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v12H3zM8 20h8M4 3l16 18"></path></svg>{{blankWord}}</button>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+<div style="flex: 3 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<span style="color: var(--tx2)">{{nowWord}}</span>
+<div style="opacity: {{dim}}"><div style="position: relative; aspect-ratio: 16 / 9; width: 100%; box-sizing: border-box; border-radius: 6px; border: 1px solid var(--line); background: {{cur.bg}}; color: {{cur.ink}}; overflow: hidden; display: flex; flex-direction: column; gap: 5%; padding: 5%">
+<span style="font-family: 'Madav Text', Inter, system-ui, sans-serif; font-weight: 700; line-height: 1.2; font-size: clamp(16px, 2.6vw, 34px)">{{cur.title}}</span>
+<div style="flex: 1; min-height: 0; display: flex; align-items: flex-end; gap: 3%"><sc-for list="{{cur.bars}}" as="b" hint-placeholder-count="6"><span class="{{b.tone}}" style="flex: 1; height: {{b.h}}; border-radius: 3px 3px 0 0"></span></sc-for></div>
+</div></div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<button type="button" class="bt" disabled="{{first}}" onClick="{{back}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg> Back</button>
+<button type="button" class="bt pri" disabled="{{last}}" onClick="{{next}}">Next <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+<span role="status" style="color: var(--tx2)">{{audience}}</span>
+</div>
+</div>
+<div style="flex: 2 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; gap: 12px; align-items: flex-start">
+<div style="flex: 0 0 200px"><sc-if value="{{hasNext}}" hint-placeholder-val="{{true}}"><div style="position: relative; aspect-ratio: 16 / 9; width: 100%; box-sizing: border-box; border-radius: 6px; border: 1px solid var(--line); background: {{nxt.bg}}; color: {{nxt.ink}}; overflow: hidden; display: flex; flex-direction: column; gap: 5%; padding: 6%">
+<span style="font-family: 'Madav Text', Inter, system-ui, sans-serif; font-weight: 700; line-height: 1.2; font-size: 11px">{{nxt.title}}</span>
+<div style="flex: 1; min-height: 0; display: flex; align-items: flex-end; gap: 3%"><sc-for list="{{nxt.bars}}" as="b" hint-placeholder-count="6"><span class="{{b.tone}}" style="flex: 1; height: {{b.h}}; border-radius: 3px 3px 0 0"></span></sc-for></div>
+</div></sc-if></div>
+<div style="min-width: 0"><span style="font-size: 12.5px; color: var(--tx2)">Next</span><br><b class="tl" style="font-size: 16px; line-height: 1.25; font-weight: 600">{{nextName}}</b></div>
+</div>
+<section style="background: var(--panel); border: 1px solid var(--line); border-radius: 9px; box-shadow: var(--rest); padding: 16px; display: flex; flex-direction: column; gap: 12px; min-height: 240px; box-sizing: border-box">
+<div style="display: flex; align-items: center; gap: 8px"><h2 class="tl" style="flex: 1; margin: 0; font-size: 16px; line-height: 1.25; font-weight: 600">Your notes</h2>
+<button type="button" class="bt" aria-label="Smaller notes" disabled="{{small}}" onClick="{{less}}" style="width: 36px; padding: 0; justify-content: center">A-</button>
+<button type="button" class="bt" aria-label="Larger notes" disabled="{{large}}" onClick="{{more}}" style="width: 36px; padding: 0; justify-content: center">A+</button></div>
+<p style="margin: 0; font-size: {{noteSize}}; line-height: 1.45">{{note}}</p>
+</section>
+</div>
+</div>
+<section style="display: flex; flex-direction: column; gap: 8px">
+<h2 class="tl" style="margin: 0; font-size: 16px; line-height: 1.25; font-weight: 600">Jump to a slide</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); gap: 8px">
+<sc-for list="{{all}}" as="s" hint-placeholder-count="9"><button type="button" class="{{s.cls}}" aria-current="{{s.on}}" onClick="{{s.pick}}" style="padding: 6px; display: flex; flex-direction: column; gap: 4px"><div style="position: relative; aspect-ratio: 16 / 9; width: 100%; box-sizing: border-box; border-radius: 6px; border: 1px solid var(--line); background: {{s.bg}}; color: {{s.ink}}; overflow: hidden; display: flex; flex-direction: column; gap: 5%; padding: 6%">
+<span style="font-family: 'Madav Text', Inter, system-ui, sans-serif; font-weight: 700; line-height: 1.2; font-size: 7px">{{s.title}}</span>
+<div style="flex: 1; min-height: 0; display: flex; align-items: flex-end; gap: 3%"><sc-for list="{{s.bars}}" as="b" hint-placeholder-count="6"><span class="{{b.tone}}" style="flex: 1; height: {{b.h}}; border-radius: 3px 3px 0 0"></span></sc-for></div>
+</div><span style="font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%">{{s.n}} {{s.name}}</span></button></sc-for>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#3fae49","options":["#3fae49","#06aefe","#d95926","#8250df"]},"dark":{"editor":"boolean","default":true},"$preview":{"width":1360,"height":900}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { at: 0, sec: 0, run: true, blank: false, size: 1 }; }
+  componentDidMount() { this.tick = setInterval(() => { if (this.state.run) this.setState((s) => ({ sec: s.sec + 1 })); }, 1000); }
+  componentWillUnmount() { clearInterval(this.tick); }
+  renderVals() {
+    const S = this.state, set = (o) => this.setState(o);
+    const D = [['Cover', '2026: the year, and what we ask for 2027', 'Welcome everyone. Say how long this takes and that questions are welcome at any time.'],
+      ['The year in five figures', '2026: growth through a hard spring', 'Give the answer first: the year passed its plan despite the spring. Then the five figures, one breath each.'],
+      ['Agenda', 'What we will cover', 'Do not read the list. Say that the decisions come at the end and need everyone.'],
+      ['The year as a road', 'From the spring\u2019s low to September\u2019s record', 'Point at May, then at September. One sentence each, then move on.'],
+      ['Revenue', 'Revenue grew in every quarter, the spring least', 'If asked about the second quarter: the late supplier comes in five slides.'],
+      ['What changed', 'The flagship carried the growth', 'Name the model launched in March. Thank the team.'],
+      ['Products', 'The flagship is already third', 'Nine months on sale. It passes the second product next year at this pace.'],
+      ['Where we sell', 'Two countries carry half of revenue', 'Pause here. This is where the first question usually comes.'],
+      ['Decisions', 'Four decisions we ask for today', 'Read each one aloud. Wait for a yes before the next.']];
+    const view = (i) => { const c = i === 0; return { n: i + 1, name: D[i][0], title: D[i][1], bg: c ? 'var(--deep)' : '#fff', ink: c ? '#fff' : 'var(--deep)', bars: c ? [] : Array.from({ length: 6 }, (x, j) => ({ h: 25 + (i * 31 + j * 47) % 70 + '%', tone: 't' + ((i + j) % 3 + 1) })) }; };
+    const n = D.length, i = S.at, go = (k) => set({ at: Math.max(0, Math.min(n - 1, k)) }), SZ = ['16px', '20px', '26px', '34px'];
+    const last = i === n - 1;
+    return { rootCls: 'mk' + ((this.props.dark ?? true) ? ' dark' : ''), accent: this.props.accent ?? '#3fae49',
+      clock: Math.floor(S.sec / 60) + ':' + String(S.sec % 60).padStart(2, '0'), pause: () => set({ run: !S.run }), pauseWord: S.run ? 'Pause the clock' : 'Go on', reset: () => set({ sec: 0 }),
+      num: i + 1, total: n, cur: view(i), nxt: view(last ? i : i + 1), hasNext: !last, nextName: last ? 'This is the last slide' : D[i + 1][0], nowWord: 'This slide: ' + D[i][0],
+      blank: S.blank, blankCls: 'bt' + (S.blank ? ' pri' : ''), blankWord: S.blank ? 'Show the slide again' : 'Blank the screen', toggleBlank: () => set({ blank: !S.blank }), dim: S.blank ? '0.4' : '1',
+      audience: S.blank ? 'The audience sees a dark screen.' : 'The audience sees this slide.', first: i === 0, last, back: () => go(i - 1), next: () => go(i + 1),
+      note: D[i][2], noteSize: SZ[S.size], small: S.size === 0, large: S.size === SZ.length - 1, less: () => set({ size: Math.max(0, S.size - 1) }), more: () => set({ size: Math.min(SZ.length - 1, S.size + 1) }),
+      all: D.map((x, k) => Object.assign(view(k), { on: k === i, cls: 'pk' + (k === i ? ' on' : ''), pick: () => go(k) })) };
+  }
+}
+</script>
+</body>
+</html>

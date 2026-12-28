@@ -1,0 +1,19 @@
+{
+ "about": "A test company, invented for tests/test_host.py (step SC-co): no real company.",
+ "title": "Ostmere Labs",
+ "company": {
+  "name": "Ostmere Labs",
+  "short": "Ostmere",
+  "product": "Ostmere Labs Studio",
+  "productShort": "Ostmere",
+  "colours": {
+   "brand": "#8A3FB8"
+  }
+ },
+ "data": "tests/companies/ostmere/data",
+ "roles": "tests/companies/ostmere/roles.json",
+ "host": {
+  "project": "ostmere-studio",
+  "files": "ostmere-pictures"
+ }
+}

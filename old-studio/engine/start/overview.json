@@ -1,0 +1,99 @@
+{
+ "source": {
+  "kind": "start",
+  "name": "",
+  "note": "An empty form: every text is a placeholder to fill in with the pencil, or in this file."
+ },
+ "start": true,
+ "title": "Overview",
+ "short": "",
+ "tagline": [
+  {
+   "text": "",
+   "accent": true
+  },
+  {
+   "text": "",
+   "accent": true
+  },
+  {
+   "text": "",
+   "accent": true
+  }
+ ],
+ "overview": {
+  "label": "",
+  "heading": "Overview",
+  "points": [
+   {
+    "title": "",
+    "text": ""
+   },
+   {
+    "title": "",
+    "text": ""
+   },
+   {
+    "title": "",
+    "text": ""
+   }
+  ]
+ },
+ "highlights": {
+  "label": "",
+  "items": [
+   {
+    "icon": "globe",
+    "value": "",
+    "unit": "",
+    "lead": "",
+    "note": "",
+    "go": "",
+    "chips": [
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "icon": "people",
+    "value": "",
+    "unit": "",
+    "lead": "",
+    "note": "",
+    "go": "",
+    "chips": [
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "icon": "pin",
+    "value": "",
+    "unit": "",
+    "lead": "",
+    "note": "",
+    "go": "",
+    "chips": [
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "icon": "building",
+    "value": "",
+    "unit": "",
+    "lead": "",
+    "note": "",
+    "go": "",
+    "chips": [
+     "",
+     "",
+     ""
+    ]
+   }
+  ]
+ }
+}

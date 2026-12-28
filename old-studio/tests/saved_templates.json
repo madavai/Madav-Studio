@@ -1,0 +1,537 @@
+[
+ {
+  "kind": "portal.template",
+  "v": 1,
+  "id": "monthly-review",
+  "name": "Monthly review",
+  "for": "deck",
+  "about": "The month: the headline, the figures, what moved, what needs a decision and what comes next.",
+  "look": {
+   "move": "push",
+   "dir": "r"
+  },
+  "slides": [
+   {
+    "title": "The month in one line",
+    "say": "Open with the headline: did the month go to plan? One sentence, said before any figure.",
+    "parts": [
+     {
+      "kind": "quote",
+      "w": 12,
+      "text": "The one sentence the month comes down to."
+     }
+    ]
+   },
+   {
+    "title": "The month in figures",
+    "say": "Four figures, each with what it is measured against, then what they say together.",
+    "parts": [
+     {
+      "kind": "fig",
+      "w": 3,
+      "title": "The figure that leads",
+      "value": "—"
+     },
+     {
+      "kind": "fig",
+      "w": 3,
+      "title": "A second figure",
+      "value": "—"
+     },
+     {
+      "kind": "fig",
+      "w": 3,
+      "title": "A third figure",
+      "value": "—"
+     },
+     {
+      "kind": "fig",
+      "w": 3,
+      "title": "A fourth figure",
+      "value": "—"
+     },
+     {
+      "kind": "para",
+      "w": 12,
+      "text": "What the figures say, in a sentence or two."
+     }
+    ]
+   },
+   {
+    "title": "What moved",
+    "say": "The figure that leads, month by month, with the reasons beside it.",
+    "parts": [
+     {
+      "kind": "chart",
+      "w": 8,
+      "title": "The figure that leads, by month",
+      "text": "A chart of the figure that leads, month by month."
+     },
+     {
+      "kind": "list",
+      "w": 4,
+      "title": "Why it moved",
+      "text": "A first reason\nA second reason\nA third reason"
+     }
+    ]
+   },
+   {
+    "title": "Highlights",
+    "say": "Three things worth saying out loud: a win, a milestone and a thank-you.",
+    "parts": [
+     {
+      "kind": "para",
+      "w": 4,
+      "title": "A win",
+      "text": "What went well, and who made it happen."
+     },
+     {
+      "kind": "para",
+      "w": 4,
+      "title": "A milestone",
+      "text": "What was reached this month."
+     },
+     {
+      "kind": "para",
+      "w": 4,
+      "title": "A thank-you",
+      "text": "Who deserves to be named."
+     }
+    ]
+   },
+   {
+    "title": "Risks and issues",
+    "say": "What could go wrong, what it would cost, and who is on it.",
+    "parts": [
+     {
+      "kind": "table",
+      "w": 12,
+      "text": "Risk | Impact | Owner | Action\n |  |  | \n |  |  | \n |  |  | "
+     }
+    ]
+   },
+   {
+    "title": "Decisions needed",
+    "say": "Ask for what the meeting must decide: one line each, the most pressing first.",
+    "parts": [
+     {
+      "kind": "list",
+      "w": 8,
+      "title": "To decide today",
+      "text": "A first decision\nA second decision"
+     },
+     {
+      "kind": "quote",
+      "w": 4,
+      "text": "The one decision this meeting must take."
+     }
+    ]
+   },
+   {
+    "title": "Next month",
+    "say": "The three priorities of the month to come, in order.",
+    "parts": [
+     {
+      "kind": "steps",
+      "w": 12,
+      "text": "Priority one\nPriority two\nPriority three"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "kind": "portal.template",
+  "v": 1,
+  "id": "board-update",
+  "name": "Board update",
+  "for": "deck",
+  "about": "Decisions first, then the state of the business, its risks and the outlook.",
+  "look": {
+   "move": "fade"
+  },
+  "slides": [
+   {
+    "title": "Decisions asked of the board",
+    "say": "Lead with what the board must decide today, in order.",
+    "parts": [
+     {
+      "kind": "steps",
+      "w": 12,
+      "text": "First decision\nSecond decision"
+     }
+    ]
+   },
+   {
+    "title": "In short",
+    "say": "The state of the business in a short paragraph: what matters since the last meeting.",
+    "parts": [
+     {
+      "kind": "para",
+      "w": 12,
+      "text": "What the board needs to know, in four or five lines."
+     }
+    ]
+   },
+   {
+    "title": "Key figures",
+    "say": "Four figures the board follows every time, each against its plan.",
+    "parts": [
+     {
+      "kind": "fig",
+      "w": 3,
+      "title": "The figure that leads",
+      "value": "—"
+     },
+     {
+      "kind": "fig",
+      "w": 3,
+      "title": "A second figure",
+      "value": "—"
+     },
+     {
+      "kind": "fig",
+      "w": 3,
+      "title": "A third figure",
+      "value": "—"
+     },
+     {
+      "kind": "fig",
+      "w": 3,
+      "title": "A fourth figure",
+      "value": "—"
+     }
+    ]
+   },
+   {
+    "title": "Performance",
+    "say": "The figure that leads over time, with a short commentary.",
+    "parts": [
+     {
+      "kind": "chart",
+      "w": 8,
+      "title": "Performance over time",
+      "text": "A chart of the figure that leads, month by month."
+     },
+     {
+      "kind": "para",
+      "w": 4,
+      "title": "Commentary",
+      "text": "What the chart shows, and why."
+     }
+    ]
+   },
+   {
+    "title": "Risks",
+    "say": "The risks the board should know about, and how they are handled.",
+    "parts": [
+     {
+      "kind": "table",
+      "w": 12,
+      "text": "Risk | Likelihood | Impact | Mitigation\n |  |  | \n |  |  | \n |  |  | "
+     }
+    ]
+   },
+   {
+    "title": "Outlook",
+    "say": "One sentence on what comes next.",
+    "parts": [
+     {
+      "kind": "quote",
+      "w": 12,
+      "text": "What the coming months hold, in one sentence."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "kind": "portal.template",
+  "v": 1,
+  "id": "project-status",
+  "name": "Project status",
+  "for": "deck",
+  "about": "Is the project on track? Its milestones, progress, risks and the help it needs.",
+  "look": {
+   "move": "wipe",
+   "dir": "r"
+  },
+  "slides": [
+   {
+    "title": "On track?",
+    "say": "Say first whether the project is on track, at risk or off track, and why.",
+    "parts": [
+     {
+      "kind": "quote",
+      "w": 8,
+      "text": "On track, at risk or off track, and why, in one sentence."
+     },
+     {
+      "kind": "fig",
+      "w": 4,
+      "title": "Complete",
+      "value": "—"
+     }
+    ]
+   },
+   {
+    "title": "Milestones",
+    "say": "Each milestone, when it is due and where it stands.",
+    "parts": [
+     {
+      "kind": "table",
+      "w": 12,
+      "text": "Milestone | Due | Status\n |  | \n |  | \n |  | \n |  | "
+     }
+    ]
+   },
+   {
+    "title": "Progress",
+    "say": "Progress over time, and what was done since the last update.",
+    "parts": [
+     {
+      "kind": "chart",
+      "w": 8,
+      "title": "Progress over time",
+      "text": "A chart of the project's progress or cost, month by month."
+     },
+     {
+      "kind": "list",
+      "w": 4,
+      "title": "Done since last time",
+      "text": "A first item\nA second item"
+     }
+    ]
+   },
+   {
+    "title": "Risks and issues",
+    "say": "What could put the project off track, and what is done about it.",
+    "parts": [
+     {
+      "kind": "table",
+      "w": 12,
+      "text": "Risk or issue | Impact | Owner | Action\n |  |  | \n |  |  | \n |  |  | "
+     }
+    ]
+   },
+   {
+    "title": "What we need",
+    "say": "The decisions, people or budget the project needs, in order.",
+    "parts": [
+     {
+      "kind": "steps",
+      "w": 12,
+      "text": "A first ask\nA second ask"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "kind": "portal.template",
+  "v": 1,
+  "id": "weekly-status",
+  "name": "Weekly status",
+  "for": "deck",
+  "about": "A short status: what was done, what comes next and what is blocked.",
+  "look": {
+   "move": ""
+  },
+  "slides": [
+   {
+    "title": "This week",
+    "say": "Three counts and a sentence: the week at a glance.",
+    "parts": [
+     {
+      "kind": "fig",
+      "w": 4,
+      "title": "Done",
+      "value": "—"
+     },
+     {
+      "kind": "fig",
+      "w": 4,
+      "title": "In progress",
+      "value": "—"
+     },
+     {
+      "kind": "fig",
+      "w": 4,
+      "title": "Blocked",
+      "value": "—"
+     },
+     {
+      "kind": "para",
+      "w": 12,
+      "text": "The week in a sentence."
+     }
+    ]
+   },
+   {
+    "title": "Done and next",
+    "say": "What was finished this week, and what is planned for the next.",
+    "parts": [
+     {
+      "kind": "list",
+      "w": 6,
+      "title": "Done",
+      "text": "A first item\nA second item"
+     },
+     {
+      "kind": "list",
+      "w": 6,
+      "title": "Next",
+      "text": "A first item\nA second item"
+     }
+    ]
+   },
+   {
+    "title": "Blocked",
+    "say": "What is blocked, since when, and who could unblock it.",
+    "parts": [
+     {
+      "kind": "table",
+      "w": 12,
+      "text": "Blocker | Since | Who can help\n |  | \n |  | "
+     }
+    ]
+   },
+   {
+    "title": "Notes",
+    "say": "Anything else the team should know.",
+    "parts": [
+     {
+      "kind": "para",
+      "w": 12,
+      "text": "Write your notes here."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "kind": "portal.template",
+  "v": 1,
+  "id": "dash-overview",
+  "name": "Executive overview",
+  "for": "dashboard",
+  "about": "The figures that lead with their trend, the main figure by month and by its groupings, and the detail.",
+  "tiles": [
+   {
+    "form": "spark",
+    "m": "m0",
+    "w": 3,
+    "chg": 1
+   },
+   {
+    "form": "spark",
+    "m": "m1",
+    "w": 3,
+    "chg": 1
+   },
+   {
+    "form": "spark",
+    "m": "m2",
+    "w": 3,
+    "chg": 1
+   },
+   {
+    "form": "spark",
+    "m": "m3",
+    "w": 3,
+    "chg": 1
+   },
+   {
+    "form": "trend",
+    "m": "m0",
+    "w": 8
+   },
+   {
+    "form": "by",
+    "m": "m0",
+    "w": 4,
+    "dims": [
+     "g0"
+    ]
+   },
+   {
+    "form": "columns",
+    "m": "m0",
+    "w": 8,
+    "dims": [
+     "month"
+    ],
+    "split": "gs"
+   },
+   {
+    "form": "by",
+    "m": "m0",
+    "w": 4,
+    "dims": [
+     "g1"
+    ]
+   },
+   {
+    "form": "table",
+    "m": "m0",
+    "w": 12,
+    "dims": "rows"
+   }
+  ]
+ },
+ {
+  "kind": "portal.template",
+  "v": 1,
+  "id": "dash-cost",
+  "name": "Cost review",
+  "for": "dashboard",
+  "about": "Where the money goes: the totals with their trend, the forecast to year end, the largest groups and the detail.",
+  "tiles": [
+   {
+    "form": "spark",
+    "m": "m0",
+    "w": 4,
+    "chg": 1
+   },
+   {
+    "form": "spark",
+    "m": "m1",
+    "w": 4,
+    "chg": 1
+   },
+   {
+    "form": "fcast",
+    "m": "m0",
+    "w": 4
+   },
+   {
+    "form": "trend",
+    "m": "m0",
+    "w": 12
+   },
+   {
+    "form": "bars",
+    "m": "m0",
+    "w": 6,
+    "dims": [
+     "g0"
+    ],
+    "top": 10
+   },
+   {
+    "form": "pareto",
+    "m": "m0",
+    "w": 6,
+    "dims": [
+     "g1"
+    ]
+   },
+   {
+    "form": "table",
+    "m": "m0",
+    "w": 12,
+    "dims": "rows"
+   }
+  ]
+ }
+]

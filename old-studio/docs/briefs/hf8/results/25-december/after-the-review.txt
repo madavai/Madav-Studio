@@ -1,0 +1,22 @@
+a review's shape and twelve more, a column of 94,000 cells, main 12a16c4 -> this head
+a word, figures, the word again, codes                191 ->     47 ms 
+figures, then codes                                   150 ->     38 ms 
+codes, then figures                                   135 ->     37 ms 
+a figure and a code by turns                          142 ->     39 ms 
+the first word at every tenth                         260 ->     50 ms 
+the first word at every tenth, figures between         45 ->     22 ms 
+each code three times                                 247 ->     33 ms 
+two codes by turns                                    216 ->     30 ms 
+written figures                                       495 ->     58 ms 
+figures with a unit, a word first                     362 ->     66 ms 
+days written, a word far down                         398 ->     61 ms 
+per cents and codes                                   335 ->     47 ms 
+empty, figures, one code at the end                    15 ->     11 ms 
+slower: 0
+a workbook of those thirteen columns by 93,780 rows (main, the reviewed head 7f4b3f6, now):
+{"file":"shapes.xlsx","rows":93780,"cols":13,"anyMs":8584,"retypedMs":8943,"any":"e9cf719433dd","retyped":"a956d620e414","kinds":"dddddmddmmmdd"}
+{"file":"shapes.xlsx","rows":93780,"cols":13,"anyMs":18878,"retypedMs":19469,"any":"e9cf719433dd","retyped":"a956d620e414","kinds":"dddddmddmmmdd"}
+{"file":"shapes.xlsx","rows":93780,"cols":13,"anyMs":4419,"retypedMs":5553,"any":"e9cf719433dd","retyped":"a956d620e414","kinds":"dddddmddmmmdd"}
+Cancel on a copy while a Save waits (the reviewed head, now):
+{"case":"save","errors":[],"kept":[[0,"LOST 28,28","copied asked, retyped asked, retyped refused, copied answered"],[2500,"stands","copied asked, copied refused, retyped asked, retyped answered"],[0,"LOST 1002,1002","copied asked, retyped asked, retyped refused, copied answered"]]}
+{"case":"save","errors":[],"kept":[[0,"stands","copied asked, retyped asked, copied refused, retyped answered"],[2500,"stands","copied asked, copied refused, retyped asked, retyped answered"],[0,"stands","copied asked, retyped asked, copied refused, retyped answered"]]}

@@ -1,0 +1,18 @@
+# TX1: the words on a slide keep their look, and a chosen word can be sized (F185, F186, F187, F189)
+
+Written 25 December 2026 by the coordinator (`session_01R7sWULVF7hVF3YGAeXbYqH`). You are the **worker** of this one step (`AGENTS.md`: "Everyone" and "Worker"). The owner sees your session and reads none of it. He asked for F185 and F186 first.
+
+**Read**: `AGENTS.md`, `CLAUDE.md`; `docs/briefs/dive/done.md` whole; `docs/briefs/TEN.md`, "How every one of the ten works" (it holds for you, with the session above as the coordinator); `.claude/rules/canvas.md`, `editor.md`, `present.md` and the parts of their references you change; the four points and P33, P34 in `tests/points.json`.
+
+**First press each of the four on today's `main`**, by hand, and tell me which are still as the list says: they were found on 24 December, and the right panel, the kept slides and the show have changed since. One that is right by now is said so, with its press, and not built.
+
+1. **F185, daily.** A slide's title made in capitals, bold and red is presented blue, thin and in small letters. What the editing screen shows, the slide read, the show, the presenter's window, the downloaded page, the printed page and the presentation file all say the same look. Find the one place that decides a title's look and mend it there: every look a title can be given, not only these three; with and without a design theme; a title that was given nothing still follows its theme. A slide kept before opens as its maker made it.
+2. **F186, daily.** A word is chosen, 18 is typed in the field Size and Enter pressed: the word gets the size, and stays. So for every field of the panel used while words are chosen (Letter space, Line height, a colour typed): Enter, Tab, Escape and a press elsewhere never reach the words. The words stay chosen after it. Letter space changes the letters' distance and never breaks the paragraph.
+3. **F187, weekly.** Weight and capitals work on the words chosen, as size and colour do; the whole box where none is chosen. Larger words are not cut at the box's edge while they are typed.
+4. **F189, weekly.** Words along a curve keep their size and can be read; with two columns the second takes the words that do not fit in the first, and none vanishes in a lower box.
+
+**Done when** each point is to its ends (`done.md`, point 2): after Save and a true reload, in the show, in the downloaded page and the presentation file, one Undo and one Redo for each act, on a phone at 390 with a finger, light and dark, in English, French and Spanish. Each has a press kept for good, red on `main`. Every other text, table and shape stands as on `main`. A key's time and the work it makes (`tools/perf/budget.js`) are not worse: a nudge stands at 29,018 calls of its 30,000.
+
+**Branch** `claude/step-tx1`, from `main`. **Not yours**: `templates/panel.js`, `templates/editor/panel.js` and `pane.js` are PN2b's (#1294) until it is merged. What you need there you build after it is in, or ask me. Beside you: HF10 (#1292: how slides are read and kept, `present/deck.js`, `views/lib/slide.js`), WO1 (#1293) and HF11 (#1300: `shell/languages.js`, `present/paper.js`, `pview.js`). A name is given once in a script (`tests/test_onename.py`). `docs/points.md` stays as `main` has it. Decisions 6095 to 6099.
+
+**Report**: say the step back in at most ten lines first, with what you found on `main`. A draft pull request from the first push. If it proves too large, say so early: F185 and F186 are the step, the other two can get one of their own. Before "ready": the ten things of `done.md`, point 11; the walk's blocks of the files touched (never the whole suite: `docs/briefs/JOIN.md`). A reviewer that did not build it presses each point; your session ends at the merge.
