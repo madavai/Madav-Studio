@@ -49,6 +49,9 @@ It took over from `session_01R7sWUJiS4t6Wjso1Si98Nv`, which has stopped: if the 
 ## What comes next
 
 - The order of stage 1: step 3 runs. Step 3 is being built (pull request 39 is open, not ready), It is the last step of stage 1. Then: all checks and the full walk by a session that did not build.
+- Step 244, a link where the owner sees the Studio (decision 56), is Ready and waits for step 3: when stage 1 has closed, the coordinator makes a new private artifact, the old Studio's way
+  (`old-studio/.claude/skills/publish/SKILL.md`: `python3 -m engine artifact`, the example unpacked beside it), writes its link here and into `CLAUDE.md` only on the owner's yes, and has a session that did not make it try it.
+  It is renewed after each stage, the same link. The old Studio's own link is another artifact and is not touched.
 - Stage 2, steps 9 to 28, is agreed and Ready (decision 53): it starts by itself once stage 1 has closed, with no word of the owner needed. Its steps are accepted when nothing green turns red (decision 51); nothing is put on a link (decision 52).
   Step 29 waits for step 28: its exact list is written then and read back to the owner.
   To know for step 9's brief: step 7 found that a script kept in parts is cut free of `parts.txt` before it is carried (`how-the-move-goes.md`); step 9 makes those lists one.
