@@ -36,6 +36,10 @@ It took over from `session_01R7sWUJiS4t6Wjso1Si98Nv`, which has stopped: if the 
   At 10:20 UTC all 214 unit files and the empty start pass.
   The full walk is at block 164 of 558, its red blocks all on the old Studio's own list; the 523 pressed points come next. It expects to report at about 15:00 UTC.
   At 12:11 UTC: the app page's walk has ended, 240 blocks, 9 red, each on the old Studio's list. The walk as one command needs about eight hours here.
+  At 13:30 UTC: all 558 blocks have run once, 19 red: 15 on the old Studio's own list, one right when run again, three being run again alone. It expects to report at about 17:00 UTC.
+  Decisions 57 and 58: when it reports, the coordinator writes every red check as its own step (`node tools/plan.mjs --new`), from the worker's page, one entry a check (told 14:45 UTC), and proposes a place for each:
+  when stage 1 closes (red only by timing), at the end of the stage in which its part has moved, or stage 11. The owner sees the sorting before anything is mended. A mend is never inside a moving step.
+  A check red only here and not in the old Studio is no such step: its cause is mended in step 3.
   Allowed by the coordinator: one program beyond the brief, `tools/old-walk.mjs` with its test, which runs the same 558 blocks several at once (about three hours).
   It adds the old Studio's quick checks to `CHECKS` in `tools/gate.mjs` if they fit (told 07:14 UTC).
   Its reviewer also decides on each check that tests the old project's rule pages and not the app: does it stay behind?
@@ -52,6 +56,13 @@ It took over from `session_01R7sWUJiS4t6Wjso1Si98Nv`, which has stopped: if the 
 - Step 244, a link where the owner sees the Studio (decision 56), is Ready and waits for step 3: when stage 1 has closed, the coordinator makes a new private artifact, the old Studio's way
   (`old-studio/.claude/skills/publish/SKILL.md`: `python3 -m engine artifact`, the example unpacked beside it), writes its link here and into `CLAUDE.md` only on the owner's yes, and has a session that did not make it try it.
   It is renewed after each stage, the same link. The old Studio's own link is another artifact and is not touched.
+- **Between stage 1 and stage 2, in this order (decision 59, the owner's words of 28 December 2026). Nothing that runs is stopped for it.**
+  1. Stage 1 closes as planned: step 3 merged, the red checks written as steps and their sorting shown to the owner (decisions 57, 58), all checks and the full walk by a session that did not build, the link of step 244.
+  2. The rules are updated from the template (the skill `update-rules`). The owner's yes to the change of `AGENTS.md` is given for this: a session is told at its start that its locks are on, and says so if they are not.
+  3. Does stage 2 need anything of `DTCKit/DTCKit` that is not in `old-studio/`? If it does, the owner is told before anything goes on.
+  4. Handover (the skill `handoff`) to a new coordinator, started with the Madav-Studio repository alone. This session has two (it added `DTCKit/DTCKit` at 07:14 UTC), and then the app does not run the project's own locks.
+  5. The new coordinator first tells the owner whether it was told "The locks are on". If it was not, it starts no worker and tells him.
+  6. Then it starts stage 2, as agreed. It and its workers add no second repository to their sessions: a brief never asks for one.
 - Stage 2, steps 9 to 28, is agreed and Ready (decision 53): it starts by itself once stage 1 has closed, with no word of the owner needed. Its steps are accepted when nothing green turns red (decision 51); nothing is put on a link (decision 52).
   Step 29 waits for step 28: its exact list is written then and read back to the owner.
   To know for step 9's brief: step 7 found that a script kept in parts is cut free of `parts.txt` before it is carried (`how-the-move-goes.md`); step 9 makes those lists one.
