@@ -42,7 +42,7 @@ It took over from `session_01R7sWUJiS4t6Wjso1Si98Nv`, which has stopped: if the 
 ## What comes next
 
 - The order of stage 1: steps 3 and 5 run. Then step 4, then steps 6 and 8, each as soon as a worker is free, with a brief written first.
-  Step 6 starts once the owner has named its tool (the question below): his answer becomes a decision, and the brief names the tool and its exact version. If it is not answered when a worker is free, step 8 goes first.
+  Step 6 is built with esbuild (decision 46): its brief names the exact version.
   Step 8: its worker adds the repository `madavai/madav-house-theme` to read, and runs the skill `update-theme`. It reports the theme's date; the coordinator writes "The House theme" and "Screens" into `CLAUDE.md`. `old-studio/` is no screen for that check.
 - Each pull request of a worker is reviewed by a session of its own, tagged `reviewer`, before it merges. The step is Done when the reviewer has tried every line and it stands under "Tried".
 - The coordinator's own changes go on a branch `claude/coordinator-<number>`, a new one after each merge: a forced push is not allowed here.
@@ -81,17 +81,11 @@ None in the product. In the tools: the memory check counts to 400,000 tokens, an
 
 - Read little. The blueprint, stage 1, the tools and the notices of the pull requests took 265,000 tokens here in 35 minutes. This file, the skill of the moment and the step being briefed are enough.
 - Every notice of a pull request this session opens costs about 1,200 tokens. Read a worker's pull request with one call, never its whole diff.
-- If the owner answers the question below in the old coordinator's chat, it sends his words on.
+- If the owner writes in the first coordinator's chat, it sends his words on. It did so for decision 46.
 
 ## Waiting for the owner
 
-### Which tool turns the TypeScript parts into the page?
-
-Step 6 needs one tool from outside, free to use, held at one exact version. It is named to you before it is taken. No worker waits for this yet.
-
-- **esbuild** (recommended). Licence: MIT, free. For: one small program with nothing else behind it, so it is easy to hold at one version and gives the same page on every computer. Against: it joins the files and does not check the types: the type check the project has does that.
-- **Rollup**. Licence: MIT, free. For: widely used, many add-ons. Against: it needs several add-ons to read TypeScript, so there are more outside pieces to hold at one version.
-- **No tool from outside**: we write the joiner ourselves. For: nothing from outside. Against: weeks of work that is already done elsewhere, and faults of our own in the one place every part goes through.
+None.
 
 ## Questions waiting for their step
 
