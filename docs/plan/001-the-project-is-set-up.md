@@ -1,8 +1,9 @@
 # 1. The project is set up
 
-- State: Done
+- State: Approved
 - When: Now
 - Agreed: 27 December 2026, "Can you fix Madav-Studio since no session is running in that repo?"
+- Approved: 28 December 2026, "Approve all ten"
 - Stage: 1. Before the move
 
 ## What we agreed
