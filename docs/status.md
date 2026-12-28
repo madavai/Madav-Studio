@@ -8,7 +8,7 @@ It is for agents. The owner reads his own page, which takes "In one line" and "W
 
 ## In one line
 
-You agreed with the blueprint on 28 December 2026, and the move has begun. Stage 1 is being built: steps 2 to 8. Steps 2, 4, 5 and 6 are done. Step 8, the Madav look, is merged and waits for two answers of yours. Step 7, the bridge, is being mended. Step 3 runs the old checks.
+You agreed with the blueprint on 28 December 2026, and the move has begun. Stage 1 is being built: steps 2 to 8. Steps 2, 4, 5, 6 and 7 are done; the newest is the bridge. Step 8, the Madav look, is merged and waits for two answers of yours. Step 3 runs the old checks.
 
 ## Which build
 
@@ -24,6 +24,7 @@ It took over from `session_01R7sWUJiS4t6Wjso1Si98Nv`, which has stopped: if the 
 - Step 1, with the blueprint, the plan and the reference pages: pull request 4.
 - Step 2, the old Studio is brought over unchanged: pull request 15, on `main` as `a3da7fe`. Its worker and its reviewer have ended.
 - Step 4, every file has its place: pull request 27, on `main` as `9092e39`. `docs/reference/where-every-file-goes.md`, 2,183 rows.
+- Step 7, the bridge to the old shared name (`window.PORTAL`): pull request 34, on `main` as `b45d505`. The carrying in `apps/bridge`, its build side in `tools/bridge.mjs`; the list is `docs/reference/what-goes-through-the-bridge.md`, 512 names.
 - Step 6, TypeScript for a page in a browser: pull request 31, on `main` as `d818cd2`. `npm run build`, then `dist/main/index.html`. esbuild 0.28.2.
 - Step 5, the guard of the tiers: pull request 16, on `main` as `e265f90`. Its worker and its reviewer have ended.
 
@@ -37,12 +38,6 @@ It took over from `session_01R7sWUJiS4t6Wjso1Si98Nv`, which has stopped: if the 
   Allowed by the coordinator: one program beyond the brief, `tools/old-walk.mjs` with its test, which runs the same 558 blocks several at once (about three hours).
   It adds the old Studio's quick checks to `CHECKS` in `tools/gate.mjs` if they fit (told 07:14 UTC).
   Its reviewer also decides on each check that tests the old project's rule pages and not the app: does it stay behind?
-- Step 7, the bridge to the old shared name (`window.PORTAL`): worker `session_01R7sWUNcS1gaW4yfrdL57N6`, started 07:49 UTC, `claude-fable-5-2` at `medium`, branch `claude/step-7-the-bridge-to-the-old-shared-name`, pull request 34, ready at 08:06 UTC, its checks green.
-  The carrying stands in `apps/bridge`, its build side in `tools/bridge.mjs`. 512 names on the list, 485 still asked for.
-  Reviewer `session_01R7sWUKvW7gPcpmeVsoXMGJ`. First look, `167cef9`: two gaps (a name under another name dropped once its script moves; a name hung "only where its home stands"). Mended at `40d8384`.
-  Second look, 10:23 UTC: one gap left. A name whose home keeps its place (`history.js` has `moved: null`; `bringin.js` a default `seam.folder`) is refused in the page as "already there"; the old script wrote over it.
-  The same worker mends it in pull request 34 (told 12:12 UTC) and merges `main` (step 8 is in it), then the reviewer looks a third time.
-  Its worker proposes for `CLAUDE.md`, "Commands": "The bridge: `node tools/bridge.mjs --write`, after an old script changes or moves".
 - Step 8, the Madav look is taken in: built, reviewed ("passes" at `bed3b01`, 10:13 UTC) and merged: pull request 36, on `main` as `a75291f`. Its worker and reviewer have ended. What its reviewer tried stands on the step.
   It is not Done: the check that refuses a hand-written colour looks at no screen until "Screens" is written in `CLAUDE.md`, and the four pictures wait. Both are the owner's (below). On his yes: write the lines, then the step is Done.
 
@@ -55,7 +50,7 @@ It took over from `session_01R7sWUJiS4t6Wjso1Si98Nv`, which has stopped: if the 
 
 ## What comes next
 
-- The order of stage 1: step 3 runs. Step 3 is being built, step 7 is mended after its review, step 8 is merged and waits for the owner. These are the last steps of stage 1.
+- The order of stage 1: step 3 runs. Step 3 is being built (pull request 39 is open, not ready), step 8 is merged and waits for the owner. These are the last steps of stage 1. Then: all checks and the full walk, and the details of stage 2 are asked.
   Step 6 is built with esbuild (decision 46): its brief names the exact version.
   Step 8: its worker adds the repository `madavai/madav-house-theme` to read, and runs the skill `update-theme`. It reports the theme's date; the coordinator writes "The House theme" and "Screens" into `CLAUDE.md`. `old-studio/` is no screen for that check.
 - Each pull request of a worker is reviewed by a session of its own, tagged `reviewer`, before it merges. The step is Done when the reviewer has tried every line and it stands under "Tried".
@@ -66,7 +61,8 @@ It took over from `session_01R7sWUJiS4t6Wjso1Si98Nv`, which has stopped: if the 
 - The branch `claude/scratch-since-the-reading` (a patch for step 4, never merged) could not be deleted from a session: the owner was told, and may delete it.
 - A change of the built page needs `node tools/build-page.mjs --write-marks`; two branches that change it meet in `tools/page-marks.txt`. The check that opens the page in a browser does not run on GitHub's machine.
 - This session's worker process was restarted between 08:10 and 10:10 UTC; nothing was lost but two hours.
-- The sessions of steps 2, 4, 5, 6 and 8 (workers and reviewers) are archived.
+- For the owner, with the other lines for `CLAUDE.md`: "The bridge: `node tools/bridge.mjs --write`, after an old script changes or moves", proposed by the worker of step 7.
+- The sessions of steps 2, 4, 5, 6, 7 and 8 (workers and reviewers) are archived.
 - Decided by the coordinator, for the owner to know: `connectors.json`, `report.json` and their two checks are left behind with the scripts they serve, which decision 22 leaves behind.
 - For a step for Later: `tests/test_load.py` reads the link in `report.json` and needs another place for it before that file goes. Two possible older faults in `ingest.js` (lines 2606, 3669) stand in `what-the-reading-found.md`, not tried.
 - The briefs: `docs/briefs/`, one a step, written before its worker starts. A worker is a session of its own, tagged `worker`; a reviewer too, tagged `reviewer`.
@@ -118,7 +114,7 @@ Two LinkedIn marks and two Apple logos stand in the House theme with no licence 
 
 ### May four lines be written into `CLAUDE.md`?
 
-"The House theme: 28 December 2026". "Screens: `apps/*/src/**`, `packages/*/src/**`". "Build: `npm run build`". "The guard of the tiers: `node tools/check-tiers.mjs` (the gate runs it too)".
+"The House theme: 28 December 2026". "Screens: `apps/*/src/**`, `packages/*/src/**`". "Build: `npm run build`". "The guard of the tiers: `node tools/check-tiers.mjs` (the gate runs it too)". And since step 7: "The bridge: `node tools/bridge.mjs --write`, after an old script changes or moves".
 
 - **Yes, all four** (recommended). For: without "Screens" the check that refuses a hand-written colour looks at no screen, so step 8 is not finished. Against: nothing known.
 - **Only the theme and the screens**. For: these two are what step 8 needs. Against: the two commands stay "(not set)" and are asked again.
@@ -133,7 +129,7 @@ Two LinkedIn marks and two Apple logos stand in the House theme with no licence 
 - For the briefs of steps 48 and 216: in the copy, the left-behind stretch of `ingest.js` is lines 1039-1513 and 1594-1683. A step names lines as read on 27 December; `where-every-file-goes.md` has the copy's lines.
 - For the brief of step 6: no short names for parts in `tsconfig.json` or in the tool that builds the page. The guard of step 5 does not see through them.
 - For the owner: one line for `CLAUDE.md`, under "Commands", proposed by the worker of step 6: "Build: `npm run build`". Asked together with the lines of steps 5 and 8.
-- For the owner, after step 5 merges: one line for `CLAUDE.md`, under "Commands", proposed by its worker: "The guard of the tiers: `node tools/check-tiers.mjs` (the gate runs it too)".
+- For the owner, after step 5 merges: one line for `CLAUDE.md`, under "Commands", proposed by its worker: "The guard of the tiers: `node tools/check-tiers.mjs` (the gate runs it too)". And a fifth since step 7: "The bridge: `node tools/bridge.mjs --write`, after an old script changes or moves".
 - For the project template, not for this build: `tools/old-checks.mjs` does not protect `tools/check-tiers.mjs` itself. Its worker advises adding it to the guards there.
 
 - Before step 65, the first of stage 4: may a thing use another thing (the chart's forms and its living blocks use the chart), a tool another tool, a layout another layout?
