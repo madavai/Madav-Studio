@@ -9,7 +9,7 @@ import { after, test } from 'node:test';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import vm from 'node:vm';
 import { readNames, readScript } from './bridge-names.mjs';
-import { bridgeProblems, buildBridge, carriedOf, carryProblems, CARRIED, countOf, freshList, keptList, LIST, listText, OLD, PAGE, pageText, writeBridge } from './bridge.mjs';
+import { askersOf, bridgeProblems, buildBridge, carriedOf, carryProblems, CARRIED, countOf, droppedOf, freshList, keptList, LIST, listText, OLD, PAGE, pageText, writeBridge } from './bridge.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PROOF = path.join(root, 'apps/bridge/test/proof');
@@ -110,7 +110,7 @@ test('the list of what existed: every name, who offers it, who asks for it, and 
     view: { offers: ['boot.js'], moved: [], asks: [] },
     views: { offers: ['boot.js'], moved: [], asks: [] },
   });
-  assert.deepEqual(list.count, { names: 7, asked: 2 });
+  assert.deepEqual(list.count, { names: 7, asked: 2, byName: 2 });
   assert.match(fs.readFileSync(path.join(dir, PAGE), 'utf8'), /\*\*7 names\*\* hang on the shared name.\n- \*\*2 are still asked for\*\*/);
 });
 
@@ -137,7 +137,7 @@ test('the proof: an old script gets the moved function through the bridge, and t
   assert.equal(page(dir, ['boot.js', 'sums.js', 'asks.js'], 'PORTAL.sums.add.toString()'), '(a, b) => a + b', 'and what the old script calls is the moved function');
   assert.doesNotMatch(fs.readFileSync(path.join(dir, 'apps/bridge/src/moved/sums.ts'), 'utf8'), /PORTAL|window/, 'the moved part does not know the shared name');
   assert.deepEqual(await bridgeProblems(dir), [], 'and the check holds the made script up to date');
-  assert.deepEqual(readNames(path.join(dir, OLD)).names.get('sums'), { offers: [], asks: ['asks.js'] }, 'a made script is no old script: it offers nothing in the reading');
+  assert.deepEqual(readNames(path.join(dir, OLD), ['sums']).names.get('sums'), { offers: [], asks: ['asks.js'] }, 'a made script is no old script: it offers nothing in the reading');
 });
 
 test('the made script also works where there is no window, and under the name a downloaded file gives the shared name', async () => {
@@ -181,15 +181,117 @@ test('a name nobody asks for is dropped: it is on the list, and the bridge no lo
   const dir = project();
   const list = move(dir);
   assert.deepEqual(list.names.spare, { offers: [], moved: ['sums.js'], asks: [] });
-  assert.deepEqual(countOf(list), { names: 7, asked: 2, old: 4, moved: 3, carried: 2, never: 0 });
+  assert.deepEqual(countOf(list), { names: 7, asked: 2, byName: 2, old: 4, moved: 3, carried: 2, never: 0 });
   await buildIn(dir);
   assert.equal(page(dir, ['boot.js', 'sums.js', 'asks.js'], 'typeof PORTAL.spare + " " + typeof PORTAL.half'), 'undefined function');
   assert.match(fs.readFileSync(path.join(dir, PAGE), 'utf8'), /\| `spare` \| moved, was `sums\.js` \| \*\*nobody any more: the bridge no longer carries it\*\* \|/);
   // the last old script that asks moves away too: the list shrinks, and nothing is hung any more
   fs.writeFileSync(path.join(dir, OLD, 'asks.js'), '// moved\n');
-  assert.deepEqual(countOf(writeList(dir)), { names: 7, asked: 0, old: 2, moved: 5, carried: 0, never: 0 });
+  assert.deepEqual(countOf(writeList(dir)), { names: 7, asked: 0, byName: 0, old: 2, moved: 5, carried: 0, never: 0 });
   await buildIn(dir);
   assert.equal(page(dir, ['boot.js', 'sums.js'], 'Object.keys(PORTAL).join()'), 'views,view');
+});
+
+// A second project: a script that hangs a name under another script's name, as the old Studio's said.js does under history.
+function homes() {
+  const dir = project();
+  for (const name of ['log.js', 'notes.js']) put(dir, `${OLD}/${name}`, proofFile(`old/${name}`));
+  writeList(dir);
+  return dir;
+}
+function moveNotes(dir) {
+  fs.rmSync(path.join(dir, OLD, 'notes.js'));
+  put(dir, 'apps/bridge/src/moved/notes.ts', proofFile('moved/notes.ts'));
+  put(dir, `${CARRIED}/notes.ts`, proofFile('carried/notes.ts'));
+  return writeList(dir);
+}
+const HOMES = ['boot.js', 'log.js', 'notes.js'];
+const ASK = 'PORTAL.log.add("a"); PORTAL.log.lines[0] + "|" + PORTAL.log.say("x") + "|" + PORTAL.log.size()';
+
+test('a name under another name keeps who asks for it when its script moves, and is still hung', async () => {
+  const dir = homes();
+  const before = keptList(dir);
+  assert.deepEqual(before.names['log.moved'], { offers: ['notes.js'], moved: [], asks: ['log.js'], where: true });
+  assert.deepEqual(before.names['views.count'], { offers: ['notes.js'], moved: [], asks: ['log.js'] });
+  assert.equal(page(dir, HOMES, ASK), 'a (moved)|said x|3', 'before the move');
+  const list = moveNotes(dir);
+  assert.deepEqual(list.names['log.moved'], { offers: [], moved: ['notes.js'], asks: ['log.js'], where: true }, 'the old script that asks for it is still named, and how it was hung is kept');
+  assert.deepEqual(list.names['views.count'], { offers: [], moved: ['notes.js'], asks: ['log.js'] });
+  assert.deepEqual(list.names.log.asks, [], 'and what asks for log.moved is not counted for log instead');
+  assert.deepEqual(droppedOf(list, carriedOf(dir)[0]), []);
+  assert.deepEqual(await buildIn(dir), []);
+  assert.equal(page(dir, HOMES, ASK), 'a (moved)|said x|3', 'after the move: the same answer, through the made script');
+  assert.deepEqual(await bridgeProblems(dir), []);
+});
+
+test('a name under another name that is still asked for and not offered fails the build, and says who asks', async () => {
+  const dir = homes();
+  fs.rmSync(path.join(dir, OLD, 'notes.js'));
+  put(dir, 'apps/bridge/src/moved/notes.ts', proofFile('moved/notes.ts'));
+  put(dir, `${CARRIED}/notes.ts`, proofFile('carried/notes.ts').replace(", 'log.moved': moved", ''));
+  writeList(dir);
+  assert.match((await buildIn(dir)).join('\n'), /"log\.moved" is still asked for by log\.js, and no moved part offers it\. It was offered by notes\.js/);
+});
+
+test('what hangs under a name is never dropped while that name is still asked for', () => {
+  const list = { walks: [], unread: [], names: {
+    home: { offers: ['home.js'], moved: [], asks: ['asks.js'] },
+    'home.under': { offers: [], moved: ['gone.js'], asks: [] },
+    'home.under.deep': { offers: [], moved: ['gone.js'], asks: [] },
+    lone: { offers: ['lone.js'], moved: [], asks: [] },
+    'lone.under': { offers: [], moved: ['gone.js'], asks: [] },
+  } };
+  assert.deepEqual(askersOf(list, 'home.under'), ['asks.js']);
+  assert.deepEqual(askersOf(list, 'home.under.deep'), ['asks.js']);
+  assert.deepEqual(droppedOf(list, { names: ['home.under', 'home.under.deep', 'lone.under'] }), ['lone.under']);
+  assert.match(pageText(list), /\| `home\.under` \| moved, was `gone\.js` \| through its home: 1 \|/);
+  assert.deepEqual(carryProblems(list, []).length, 2, 'and the build asks for both of them');
+});
+
+test('a name hung only where its home stands: the made script is silent in a downloaded file, which takes it without the home', async () => {
+  const dir = homes();
+  moveNotes(dir);
+  await buildIn(dir);
+  const script = fs.readFileSync(path.join(dir, OLD, 'notes.js'), 'utf8');
+  // a downloaded file: its own name for the shared name, this script, and never the script that is the home of `log`
+  const file = vm.createContext({});
+  vm.runInContext(`var window = this; window.VW = { views: {} }; ${script.replace(/\bPORTAL\b/g, 'VW')}`, file);
+  assert.equal(vm.runInContext('VW.notes.say("x") + "|" + VW.views.count() + "|" + typeof VW.log', file), 'said x|3|undefined');
+  // a name that was hung without that condition still fails loudly where its home is missing
+  const bare = vm.createContext({});
+  assert.throws(() => vm.runInContext(`var window = this; window.PORTAL = {}; ${script}`, bare), /"views\.count" cannot be hung, because "views" is not there yet/);
+});
+
+test('the reader: a name hung only where its home stands, in the old scripts\' ways', () => {
+  const where = (text) => readScript([{ file: 'a.js', text }]).offers.map((o) => `${o.name}${o.where ? ' (where)' : ''}`);
+  assert.deepEqual(where('if (PORTAL.history) PORTAL.history.moved = function () { var x; PORTAL.history.inner = 1; }; PORTAL.history.after = 1;'), ['history.moved (where)', 'history.inner (where)', 'history.after']);
+  assert.deepEqual(where('var DR = PORTAL.drive || null; if (PORTAL.bringin && DR) { go(); PORTAL.bringin.seam.drive = {}; } PORTAL.bringin.late = 1;'), ['bringin.seam.drive (where)', 'bringin.late']);
+  assert.deepEqual(where('if (!PORTAL.a) PORTAL.a.x = 1; if (PORTAL.b || other) PORTAL.b.x = 1; if (PORTAL.c) PORTAL.d.x = 1; if (PORTAL.e.x) PORTAL.e.x = 2;'), ['a.x', 'b.x', 'd.x', 'e.x']);
+  const d = readScript([{ file: 'a.js', text: 'var d = PORTAL.ledger && PORTAL.ledger.done; if (d && a) { d.cellAsk = 1; }' }]);
+  assert.deepEqual(d.offers.map((o) => [o.name, o.where]), [['ledger.done.cellAsk', true]]);
+});
+
+test('the reader: a second name made with "|| null" is followed', () => {
+  const { asks } = readScript([{ file: 'a.js', text: 'var DR = PORTAL.drive || null, KD = DR && DR.keep; KD.newer(1);' }]);
+  assert.ok(asks.some((a) => a.name === 'drive.keep.newer'));
+});
+
+test('the old Studio: a real name under another name keeps who asks for it when its script goes', () => {
+  const dir = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'the-old-scripts-')));
+  made.push(dir);
+  fs.cpSync(path.join(root, OLD), path.join(dir, OLD), { recursive: true });
+  fs.rmSync(path.join(dir, OLD, 'said.js'));
+  fs.writeFileSync(path.join(dir, OLD, 'shell/speak.js'), '');      // a part of a script kept in parts: cut out, its place in the list of parts stays
+  const list = freshList(dir, keptList(root));
+  assert.deepEqual(list.names['history.moved'], { offers: [], moved: ['said.js'], asks: ['history.js'], where: true });
+  assert.deepEqual(list.names['shell.lang'].moved, ['shell/speak.js']);
+  assert.ok(list.names['shell.lang'].asks.length > 80, 'shell.lang is asked for by more than eighty old scripts, also after its script has gone');
+  const problems = carryProblems(list, []).join('\n');
+  assert.match(problems, /"history\.moved" is still asked for by history\.js, and no moved part offers it/);
+  assert.match(problems, /"shell\.lang" is still asked for by /);
+  const kept = keptList(root).names;
+  assert.deepEqual(kept['drive.keep'].asks, ['shell/drive.js']);
+  for (const name of ['bringin.seam.drive', 'bringin.seam.folder', 'icons.keptRules', 'shell.keptRules']) assert.ok(askersOf(keptList(root), name).length, `${name} stays hung through its home`);
 });
 
 test('a name an old script still offers is not carried a second time', async () => {

@@ -109,6 +109,20 @@ export function readScript(pieces) {
   const open = [{ names: new Map(), depth: -1 }];
   let depth = 0;
   const pending = [];     // a function whose opening brace has not come yet
+  // `if (PORTAL.history) PORTAL.history.moved = ...`: what is hung only where its home stands. The tests that hold now, innermost last:
+  // { names: what the test found there, depth, block: it holds for a { ... }, else up to the next ";" }.
+  const tests = [];
+  const tested = (i) => {
+    let d = 0;
+    const names = [];
+    for (let at = i; at < w.length; at += 1) {
+      if (is(w[at], '(')) d += 1;
+      else if (is(w[at], ')')) { d -= 1; if (d === 0) return { names, end: at }; }
+      else if (w[at].k === 'id' && !is(w[at - 1], '!')) { const c = chain(at); if (c && c.steps.length && !is(w[c.end], '(')) names.push(c.steps.join('.')); }
+    }
+    return { names, end: w.length };
+  };
+  const onlyWhere = (name) => tests.some((t) => t.names.some((n) => name.startsWith(`${n}.`)));
   const find = (name) => { for (let s = open.length - 1; s >= 0; s -= 1) if (open[s].names.has(name)) return open[s]; return null; };
   const standsFor = (name) => find(name)?.names.get(name) ?? null;
 
@@ -132,7 +146,7 @@ export function readScript(pieces) {
     const next = w[c.end];
     if (is(next, '=')) return value(c.end + 1) ? c.steps : null;
     if (is(next, '&&')) { const more = value(c.end + 1); return more && more.join('.').startsWith(c.steps.join('.')) ? more : null; }
-    if (is(next, '||') && is(w[c.end + 1], '{') && is(w[c.end + 2], '}')) return c.steps;
+    if (is(next, '||') && ((is(w[c.end + 1], '{') && is(w[c.end + 2], '}')) || w[c.end + 1]?.v === 'null')) return c.steps;      // `PORTAL.drive || null`
     if (next === undefined || is(next, ')') || is(next, ',') || is(next, ';') || is(next, '}') || (next.k === 'id' && !TESTS.has(next.v))) return c.steps;
     return null;
   };
@@ -171,8 +185,20 @@ export function readScript(pieces) {
       depth += 1;
       continue;
     }
-    if (is(t, '}')) { depth -= 1; if (open.length > 1 && open[open.length - 1].depth === depth) open.pop(); continue; }
+    if (is(t, '}')) {
+      depth -= 1;
+      if (open.length > 1 && open[open.length - 1].depth === depth) open.pop();
+      while (tests.length && (tests[tests.length - 1].depth > depth || (tests[tests.length - 1].depth === depth && tests[tests.length - 1].block))) tests.pop();
+      continue;
+    }
+    if (is(t, ';')) { while (tests.length && !tests[tests.length - 1].block && tests[tests.length - 1].depth === depth) tests.pop(); continue; }
     if (t.k !== 'id') continue;
+    if (t.v === 'if' && is(w[i + 1], '(') && !is(w[i - 1], '.')) {
+      const found = tested(i + 1);
+      const sure = !w.slice(i + 1, found.end).some((x) => is(x, '||') || is(x, '?'));
+      tests.push({ names: sure ? found.names : [], depth, block: is(w[found.end + 1], '{') });
+      continue;      // what stands in the test is read as the walk comes to it
+    }
     if (t.v === 'function' && !is(w[i - 1], '.')) {
       let at = i + 1;
       if (is(w[at], '*')) at += 1;
@@ -205,7 +231,7 @@ export function readScript(pieces) {
     const next = w[c.end];
     const name = c.steps.join('.');
     if (is(next, '=')) {
-      if (c.steps.length) offers.push({ name, file: t.file });
+      if (c.steps.length) offers.push({ name, file: t.file, where: onlyWhere(name) });
       const lit = is(w[c.end + 1], '{') ? c.end + 1
         : (chain(c.end + 1) && is(w[chain(c.end + 1).end], '||') && is(w[chain(c.end + 1).end + 1], '{')) ? chain(c.end + 1).end + 1 : -1;
       if (!c.steps.length && lit >= 0) for (const k of keys(lit)) offers.push(k);      // window.PORTAL = { views: {}, view: function ... }
@@ -229,14 +255,17 @@ export function readScript(pieces) {
 
 // Everything the scripts of a folder hang on the shared name and ask of it:
 // { names: Map(name → { offers: [file], asks: [file] }), unread: [{ file, why }] }, the files sorted.
-export function readNames(folder) {
+// `known`: names that are on the list already. A name that has moved is offered by no old script, and is still what is asked for.
+export function readNames(folder, known = []) {
   const read = scripts(folder).map((s) => readScript(s.pieces));
   const offered = new Map();
-  for (const r of read) for (const o of r.offers) { if (!offered.has(o.name)) offered.set(o.name, new Set()); offered.get(o.name).add(o.file); }
+  const always = new Set();      // the names some script hangs whether their home stands or not
+  for (const r of read) for (const o of r.offers) { if (!offered.has(o.name)) offered.set(o.name, new Set()); offered.get(o.name).add(o.file); if (!o.where) always.add(o.name); }
+  const names0 = new Set([...offered.keys(), ...known]);
   // What is asked belongs to the longest name that is offered: `exact.add(1, 2)` asks for "exact". Offered by no script: its first step.
   const home = (name) => {
     const steps = name.split('.');
-    for (let n = steps.length; n > 0; n -= 1) if (offered.has(steps.slice(0, n).join('.'))) return steps.slice(0, n).join('.');
+    for (let n = steps.length; n > 0; n -= 1) if (names0.has(steps.slice(0, n).join('.'))) return steps.slice(0, n).join('.');
     return steps[0];
   };
   const asked = new Map();
@@ -249,14 +278,14 @@ export function readNames(folder) {
     for (const a of r.asks) {
       const name = home(a.name);
       ask(name, a.file);
-      if (a.all && name === a.name) for (const under of offered.keys()) if (under.startsWith(`${name}.`)) ask(under, a.file);
+      if (a.all && name === a.name) for (const under of names0) if (under.startsWith(`${name}.`)) ask(under, a.file);
     }
     // Who hangs something under another's name needs that name to be there.
     for (const o of r.offers) if (o.name.includes('.')) ask(home(o.name.slice(0, o.name.lastIndexOf('.'))), o.file);
   }
   const names = new Map();
   for (const name of [...new Set([...offered.keys(), ...asked.keys()])].sort()) {
-    names.set(name, { offers: [...(offered.get(name) ?? [])].sort(), asks: [...(asked.get(name) ?? [])].sort() });
+    names.set(name, { offers: [...(offered.get(name) ?? [])].sort(), asks: [...(asked.get(name) ?? [])].sort(), ...(offered.has(name) && !always.has(name) ? { where: true } : {}) });
   }
   const unread = read.flatMap((r) => r.unread).sort((a, b) => (a.file + a.why < b.file + b.why ? -1 : 1));
   return { names, unread };

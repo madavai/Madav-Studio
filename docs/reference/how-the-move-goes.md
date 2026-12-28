@@ -41,11 +41,23 @@ Row 4 above, for the step that moves an old script, for example `old-studio/temp
 - The made script stands where the old one stood, under its old file name. So the old page takes it in at the same place, before the scripts that ask for it, a downloaded file carries it as before, and an old check that reads the file by its name still finds it.
 - The build refuses, with a sentence that names the name: a name that is not on the list (nothing new is written against the bridge); a name an old script still asks for that no moved part offers, and who asks;
   a name an old script still offers; a name the part does not bring.
+- A name that has moved keeps on the list who asks for it. A name under another (`shell.lang`, `history.moved`) is hung as long as it is asked for by name, or the name it hangs under is: the reader does not see every way through a home.
+- A name the old script hung only where its home stood (`if (PORTAL.history) PORTAL.history.moved = …`) is marked so on the list, read from the old script. The bridge hangs it the same way: where the home is absent, as in a downloaded file that takes the script without the home, it is silently absent.
+  Only the home is carried over from the old condition; anything else the old script asked there (a setting, the kind of page) the moving step keeps in the part or says in its pull request. A name hung without that condition fails loudly where its home is missing.
 - A name no old script asks for any more stays on the list, marked so, and is no longer hung. The build says that it can go from the carried file. A carried file with no name left is deleted, and its made script goes with it.
 - `node tools/bridge.mjs --check` holds all of it, and the gate runs it: the list is what the old scripts say today, and every made script is what its carried file builds today.
   Who changes an old script so that a name or who asks for it changes writes the list anew, with `--write`.
 - What the reader of the names cannot see: a name asked for from outside `old-studio/templates/` (the old checks, the old page builder), and a name put together while the page runs.
   A script that walks over the whole shared name is counted as asking for every name at the first level; the list names it.
+
+### What a moving step has to know, beyond the bridge
+
+- **The mark of the rules.** The old page builder marks the rules by the text of six files (`old-studio/engine/build/portal.py`, `RULED`: `exact.js`, `ingest.js`, `formula.js`, `morefns.js`, `fillfns.js`, `cells.js`).
+  With a made script in the place of one of them the mark (`PORTAL.RULES`) changes, and a kept source is worked out anew when it is opened. The step that moves one of the six decides on it.
+- **Asked by the walk alone.** Eight first-level names are asked for by no script but `workspace.js`, which walks over every name for its `keptRules`. They stay hung until it has moved.
+- **Asked by the old checks alone.** `judge`, `masters` and `newer` are asked for by no script of the page. The list does not read the old checks: the step that moves one of them looks there itself.
+- **Written by several scripts.** `kpiNames`, `land`, `recipes` and `phoneSheet.from` are written by more than one script, some while the page runs. The bridge hangs a name once: the step that moves one of them decides how it is kept.
+- **Inside a carried object.** The list knows the name, not what the object holds: a new function inside it (`exact.brandNew`) is not seen by the bridge. The reviewer of the moving step compares the object with the old one.
 
 ## Which checks, and when
 

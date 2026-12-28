@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import { carry } from '../src/index.ts';
 
 const add = (a: number, b: number): number => a + b;
-const list = (carried: string[], dropped: string[] = []) => ({ from: 'carried/sums.ts', carried, dropped });
+const list = (carried: string[], dropped: string[] = [], where: string[] = []) => ({ from: 'carried/sums.ts', carried, dropped, where });
 
 test('an old script finds a moved function under the name it had', () => {
   const shared: Record<string, unknown> = { views: {} };
@@ -48,4 +48,15 @@ test('a name an old script still offers is not written over', () => {
 
 test('without the shared name there is nothing to hang on', () => {
   assert.throws(() => carry(undefined, { sums: { add } }, list(['sums'])), /the old shared name is not there/);
+});
+
+test('a name its old script hung only where its home stood is hung the same way: there where the home is, silently absent where it is not', () => {
+  const add1 = (a: number, b: number): number => a + b;
+  const withHome: Record<string, unknown> = { history: {} };
+  carry(withHome, { said: add1, 'history.moved': add1 }, list(['said', 'history.moved'], [], ['history.moved']));
+  assert.deepEqual(Object.keys(withHome.history as object), ['moved']);
+  const without: Record<string, unknown> = {};
+  carry(without, { said: add1, 'history.moved': add1 }, list(['said', 'history.moved'], [], ['history.moved']));
+  assert.deepEqual(Object.keys(without), ['said'], 'the home is not made up, and nothing is thrown');
+  assert.throws(() => carry({}, { said: add1, 'history.moved': add1 }, list(['said', 'history.moved'])), /"history.moved" cannot be hung/, 'a name that was hung without that condition still fails loudly');
 });

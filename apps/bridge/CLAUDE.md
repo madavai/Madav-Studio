@@ -7,6 +7,7 @@ What this part does: it hangs what a moved part offers on the old Studio's share
 - `src/names.json` is the list of what existed. It is made by `node tools/bridge.mjs --write`, never by hand.
 - `src/carried/<old path>.ts` says what one old script's names are now: `export const names = { ... }`, each key an old name written out,
   each value brought in from the moved part by its name (`@madav-studio/ground-…`), which also stands in `package.json` here.
+- A name the list marks `where` is hung only where the name it hangs under stands, as its old script did. Every other name fails loudly when its home is missing.
 - The build makes each carried file into the script that stands where the old one stood: `old-studio/templates/<old path>.js`.
 - How a step of the move uses it: `docs/reference/how-the-move-goes.md`, "How a part is put on the bridge".
 - Its checks: `node --test "apps/bridge/test/*.test.ts"`, `node --test tools/bridge.test.mjs` and `node tools/bridge.mjs --check`

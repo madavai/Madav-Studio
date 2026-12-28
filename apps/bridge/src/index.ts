@@ -8,6 +8,7 @@ export interface Carrying {
   readonly from: string;                  // the carried file, for the sentences below
   readonly carried: readonly string[];    // the names an old script still asks for: each one is hung
   readonly dropped: readonly string[];    // the names no old script asks for any more: on the list, and no longer hung
+  readonly where: readonly string[];      // the names the old script hung only where their home stood: hung the same way, absent where it is absent
 }
 
 const isHolder = (x: unknown): x is Record<string, unknown> => (typeof x === 'object' || typeof x === 'function') && x !== null;
@@ -22,7 +23,7 @@ export function carry(shared: unknown, offered: Readonly<Record<string, unknown>
   }
   // A name before what hangs under it.
   const order = [...list.carried].sort((a, b) => a.split('.').length - b.split('.').length || (a < b ? -1 : a > b ? 1 : 0));
-  for (const name of order) {
+  hang: for (const name of order) {
     if (!Object.hasOwn(offered, name) || offered[name] === undefined) {
       throw new Error(`The bridge (${list.from}): "${name}" is still asked for by an old script, and the moved part does not offer it.`);
     }
@@ -31,6 +32,7 @@ export function carry(shared: unknown, offered: Readonly<Record<string, unknown>
     let holder: Record<string, unknown> = shared;
     for (const [i, step] of steps.entries()) {
       const next = holder[step];
+      if (!isHolder(next) && list.where.includes(name)) continue hang;
       if (!isHolder(next)) {
         throw new Error(`The bridge (${list.from}): "${name}" cannot be hung, because "${steps.slice(0, i + 1).join('.')}" is not there yet. What offers it must stand earlier in the page.`);
       }

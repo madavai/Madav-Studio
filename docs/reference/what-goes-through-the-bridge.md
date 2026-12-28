@@ -6,7 +6,7 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 ## The count
 
 - **512 names** hang on the shared name.
-- **485 are still asked for** by an old script. This is what shrinks as the parts move.
+- **512 are still asked for** by an old script: 486 by their own name, 26 because the name they hang under is. This is what shrinks as the parts move.
 - 506 are still offered by an old script, 0 have moved. Of those that moved, **0 go through the bridge today**.
 - 6 are offered by no script: the old page builder or a check writes them.
 
@@ -15,6 +15,8 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 - A name is a path under the shared name: `exact` is `PORTAL.exact`, and `shell.lang` is `PORTAL.shell.lang`, hung by another script than `shell` itself.
 - What is asked counts for the longest name that is offered: `PORTAL.exact.add(1, 2)` asks for `exact`.
 - A script that hands a name on whole (to a function, or `PORTAL.kpiHost[which]`) asks for everything that hangs under it too.
+- A name under another stays as long as the name it hangs under is asked for: the reader does not see every way through it. "Through its home" says so.
+- "Only where its home stands": the old script hangs it only if the name it hangs under is there (`if (PORTAL.history) PORTAL.history.moved = …`). The bridge hangs it the same way.
 - A script does not ask itself. Only `old-studio/templates/` is read: the old checks and the old page builder are not.
 - `workspace.js` walks over the whole shared name, so it asks for every name at the first level. It is counted in.
 
@@ -36,8 +38,8 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 | `borders` | `views/lib/widgets/model.js` | 4: `deckcharts.js`, `shell/views.js`, `views/lib/widgets/cforms.js` and 1 more |
 | `brand` | `brand.js` | 12: `deckread.js`, `editor/files.js`, `editor/head.js` and 9 more |
 | `bringin` | `bringin.js` | 13: `assist.js`, `editor/gestures.js`, `editor/head.js` and 10 more |
-| `bringin.seam.drive` | `shell/drive.js` | no other script |
-| `bringin.seam.folder` | `shell/watched.js` | no other script |
+| `bringin.seam.drive` (only where its home stands) | `shell/drive.js` | through its home: 13 |
+| `bringin.seam.folder` (only where its home stands) | `shell/watched.js` | through its home: 13 |
 | `callouts` | `callouts.js` | 8: `canvas/objects.js`, `canvas/renderer.js`, `editor/notes.js` and 5 more |
 | `camera` | `camera.js` | 6: `canvas/guides.js`, `canvas/objects.js`, `editor/camstep.js` and 3 more |
 | `canvas` | `canvas/guides.js` | 103: `brand.js`, `callouts.js`, `canvas/forms.js` and 100 more |
@@ -76,7 +78,7 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 | `chooser` | `chooser.js` | 13: `editor/blocks.js`, `editor/drawing.js`, `editor/files.js` and 10 more |
 | `clearSpot` | `presenting.js` | 2: `present/corner.js`, `workspace.js` |
 | `code` | `shell.html` | 3: `ingest.js`, `shell/views.js`, `workspace.js` |
-| `code.got` | `shell.html` | no other script |
+| `code.got` | `shell.html` | through its home: 3 |
 | `colDraw` | `views/lib/widgets/coldraw.js` | 3: `viewer.js`, `views/lib/widgets/forms.js`, `workspace.js` |
 | `collect` | `collect.js` | 4: `shell/basket.js`, `views/lib/widgets/heads.js`, `views/lib/widgets/reading.js` and 1 more |
 | `colour` | `shell/head.js` | 11: `editor/dashpanel.js`, `editor/head.js`, `editor/panel.js` and 8 more |
@@ -109,7 +111,7 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 | `docsAgain` | `views/home.js` | 3: `shell/slides.js`, `shell/watched.js`, `workspace.js` |
 | `docsKind` | `views/home.js` | 3: `shell/bar.js`, `shell/documents.js`, `workspace.js` |
 | `drive` | `drive.js` | 2: `shell/drive.js`, `workspace.js` |
-| `drive.keep` | `drive.js` | no other script |
+| `drive.keep` | `drive.js` | 1: `shell/drive.js` |
 | `dsteps` | `views/lib/widgets/dsteps.js` | 8: `views/lib/widgets/hand.js`, `views/lib/widgets/heads.js`, `views/lib/widgets/kpi.js` and 5 more |
 | `dyes` | `dyes.js` | 3: `gridsheet.js`, `views/data.js`, `workspace.js` |
 | `editor` | `editor/files.js` | 16: `deckfind.js`, `editor/ends.js`, `helpview.js` and 13 more |
@@ -127,7 +129,7 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 | `farNew` | `views/lib/widgets/model.js` | 4: `editor/blocks.js`, `editor/drawing.js`, `editor/shapes.js` and 1 more |
 | `farNode` | `views/lib/widgets/model.js` | 10: `anywhere.js`, `editor/drawing.js`, `present/pview.js` and 7 more |
 | `farNode.dots` | `views/lib/widgets/model.js` | 1: `views/lib/widgets/heads.js` |
-| `farNode.due` | `views/lib/widgets/model.js` | no other script |
+| `farNode.due` | `views/lib/widgets/model.js` | through its home: 10 |
 | `farNode.head` | `views/lib/widgets/model.js` | 2: `views/lib/widgets/heads.js`, `views/lib/widgets/window.js` |
 | `farNode.held` | `views/lib/widgets/model.js` | 2: `editor/drawing.js`, `views/lib/slide.js` |
 | `farNode.stick` | `views/lib/widgets/model.js` | 1: `views/lib/widgets/heads.js` |
@@ -146,7 +148,7 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 | `fieldBoxes` | `fieldboxes.js` | 3: `panel.js`, `views/data.js`, `workspace.js` |
 | `figArt` | `figart.js` | 4: `editor/figart.js`, `editor/matter.js`, `matter.js` and 1 more |
 | `figs` | `figs.js` | 11: `canvas/model.js`, `canvas/objects.js`, `canvas/renderer.js` and 8 more |
-| `figs.under` | `views/lib/kpihost.js` | 1: `figs.js` |
+| `figs.under` (only where its home stands) | `views/lib/kpihost.js` | 1: `figs.js` |
 | `figures` | `views/lib/widgets/figures.js` | 18: `pivotdraw.js`, `viewer.js`, `views/lib/kpihost.js` and 15 more |
 | `figuresWin` | `views/lib/widgets/model.js` | 2: `views/lib/widgets/window.js`, `workspace.js` |
 | `filePanel` | `views/lib/widgets/model.js` | 2: `views/lib/kpihost.js`, `workspace.js` |
@@ -210,7 +212,7 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 | `fullscale` | `fullscale.js` | 3: `shell/views.js`, `viewer.js`, `workspace.js` |
 | `fxFile` | `views/lib/widgets/window.js` | 2: `views/lib/widgets/model.js`, `workspace.js` |
 | `fxTone` | `views/lib/widgets/window.js` | 2: `views/lib/kpihost.js`, `workspace.js` |
-| `gallery` | `gallery.js` | 4: `shell/documents.js`, `shell/templates.js`, `views/sheet.js` and 1 more |
+| `gallery` | `gallery.js` | 5: `shell/documents.js`, `shell/shared.js`, `shell/templates.js` and 2 more |
 | `glass` | `glass.js` | 5: `present/see.js`, `views/lib/slide.js`, `views/lib/widgets/heads.js` and 2 more |
 | `goal` | `views/lib/widgets/goal.js` | 11: `cells.js`, `tcards.js`, `viewer.js` and 8 more |
 | `grid` | `grid.js` | 12: `cells.js`, `editor/tables.js`, `editor/tabletools.js` and 9 more |
@@ -222,44 +224,44 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 | `help` | `help.js` | 3: `helpview.js`, `shell.html`, `workspace.js` |
 | `helpview` | `helpview.js` | 2: `shell/archive.js`, `workspace.js` |
 | `history` | `history.js` | 11: `editor/drawing.js`, `editor/head.js`, `gridsheet.js` and 8 more |
-| `history.moved` | `said.js` | 1: `history.js` |
+| `history.moved` (only where its home stands) | `said.js` | 1: `history.js` |
 | `homeplan` | `homeplan.js` | 5: `living.js`, `motion.js`, `shell/bar.js` and 2 more |
 | `howmade` | `howmade.js` | 11: `canvas/renderer.js`, `cells.js`, `deckfile.js` and 8 more |
 | `icons` | `icons.js` | 25: `canvas/moving.js`, `canvas/objects.js`, `canvas/renderer.js` and 22 more |
 | `icons.keptRules` | `icons.js` | 1: `canvas/objects.js` |
 | `icons.mine` | `icons.js` | 1: `canvas/objects.js` |
-| `icons.open` | `icons.js` | 3: `canvas/objects.js`, `editor/blocks.js`, `editor/insert.js` |
+| `icons.open` | `icons.js` | 4: `canvas/objects.js`, `editor/blocks.js`, `editor/insert.js` and 1 more |
 | `icons.shut` | `icons.js` | 1: `canvas/objects.js` |
 | `ideabox` | `ideabox.js` | 6: `editor/ideas.js`, `shell/documents.js`, `shell/shared.js` and 3 more |
 | `ideas` | `ideas.js` | 6: `editor/ideas.js`, `ideabox.js`, `views/lib/widgets/hand.js` and 3 more |
 | `ingest` | `ingest.js` | 16: `bringin.js`, `cells.js`, `formula.js` and 13 more |
-| `ingest._ws` | `shell/settings.js` | no other script |
+| `ingest._ws` (only where its home stands) | `shell/settings.js` | through its home: 16 |
 | `inplace` | `inplace.js` | 17: `editor/dash.js`, `editor/gestures.js`, `editor/head.js` and 14 more |
 | `inserts` | `views/lib/widgets/inserts.js` | 6: `editor/head.js`, `shell/documents.js`, `sources.js` and 3 more |
 | `join` | `join.js` | 7: `editor/head.js`, `shell/decks.js`, `shell/slides.js` and 4 more |
 | `judge` | `judge.js` | 1: `workspace.js` |
 | `keptAnswers` | `shell/views.js` | 6: `views/lib/kpihost.js`, `views/lib/widgets/kpi.js`, `views/lib/widgets/lines.js` and 3 more |
 | `kpiHost` | `views/lib/kpihost.js` | 18: `cells.js`, `editor/pagefilt.js`, `eyelist.js` and 15 more |
-| `kpiHost.alsoIn` | `views/lib/kpihost.js` | no other script |
+| `kpiHost.alsoIn` | `views/lib/kpihost.js` | through its home: 18 |
 | `kpiHost.api` | `views/lib/kpihost.js` | 4: `linkcard.js`, `shell/settings.js`, `shell/views.js` and 1 more |
 | `kpiHost.auto` | `views/lib/kpihost.js` | 1: `shell/documents.js` |
-| `kpiHost.block` | `views/lib/kpihost.js` | no other script |
+| `kpiHost.block` | `views/lib/kpihost.js` | through its home: 18 |
 | `kpiHost.byOwn` | `views/lib/kpihost.js` | 1: `views/lib/widgets/reading.js` |
 | `kpiHost.card` | `views/lib/kpihost.js` | 1: `views/home.js` |
-| `kpiHost.carried` | `views/lib/kpihost.js` | no other script |
+| `kpiHost.carried` | `views/lib/kpihost.js` | through its home: 18 |
 | `kpiHost.chips` | `views/lib/kpihost.js` | 2: `grid.js`, `gridsheet.js` |
-| `kpiHost.choose` | `views/lib/kpihost.js` | no other script |
+| `kpiHost.choose` | `views/lib/kpihost.js` | through its home: 18 |
 | `kpiHost.dayIn` | `views/lib/kpihost.js` | 1: `views/lib/widgets/lines.js` |
 | `kpiHost.described` | `views/lib/kpihost.js` | 2: `shell/documents.js`, `views/sheet.js` |
 | `kpiHost.fill` | `views/lib/kpihost.js` | 1: `shell/documents.js` |
 | `kpiHost.filtOn` | `views/lib/kpihost.js` | 2: `views/lib/slide.js`, `views/lib/widgets/window.js` |
-| `kpiHost.filters` | `views/lib/kpihost.js` | no other script |
-| `kpiHost.head` | `views/lib/kpihost.js` | no other script |
+| `kpiHost.filters` | `views/lib/kpihost.js` | through its home: 18 |
+| `kpiHost.head` | `views/lib/kpihost.js` | through its home: 18 |
 | `kpiHost.hundred` | `views/lib/kpihost.js` | 2: `shell/views.js`, `views/sheet.js` |
-| `kpiHost.iso` | `views/lib/kpihost.js` | no other script |
+| `kpiHost.iso` | `views/lib/kpihost.js` | through its home: 18 |
 | `kpiHost.layouts` | `views/lib/kpihost.js` | 1: `shell/views.js` |
-| `kpiHost.lostSaid` | `views/lib/kpihost.js` | no other script |
-| `kpiHost.missSaid` | `views/lib/kpihost.js` | no other script |
+| `kpiHost.lostSaid` | `views/lib/kpihost.js` | through its home: 18 |
+| `kpiHost.missSaid` | `views/lib/kpihost.js` | through its home: 18 |
 | `kpiHost.monYear` | `views/lib/kpihost.js` | 1: `views/home.js` |
 | `kpiHost.newest` | `views/lib/kpihost.js` | 1: `views/lib/widgets/lines.js` |
 | `kpiHost.overs` | `views/lib/kpihost.js` | 2: `views/lib/widgets/heads.js`, `views/lib/widgets/reading.js` |
@@ -271,24 +273,24 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 | `kpiHost.period` | `views/lib/kpihost.js` | 1: `views/lib/widgets/lines.js` |
 | `kpiHost.phone` | `views/lib/kpihost.js` | 2: `views/lib/widgets/forms.js`, `views/lib/widgets/reading.js` |
 | `kpiHost.picked` | `views/lib/kpihost.js` | 1: `shell/documents.js` |
-| `kpiHost.pinned` | `views/lib/kpihost.js` | no other script |
+| `kpiHost.pinned` | `views/lib/kpihost.js` | through its home: 18 |
 | `kpiHost.pop` | `views/lib/kpihost.js` | 1: `grid.js` |
 | `kpiHost.present` | `views/lib/kpihost.js` | 3: `glass.js`, `views/lib/widgets/goals.js`, `views/lib/widgets/lines.js` |
 | `kpiHost.renew` | `views/lib/kpihost.js` | 2: `shell/documents.js`, `views/sheet.js` |
-| `kpiHost.saysOf` | `views/lib/kpihost.js` | no other script |
-| `kpiHost.seek` | `views/lib/kpihost.js` | no other script |
-| `kpiHost.shownOf` | `views/lib/kpihost.js` | no other script |
+| `kpiHost.saysOf` | `views/lib/kpihost.js` | through its home: 18 |
+| `kpiHost.seek` | `views/lib/kpihost.js` | through its home: 18 |
+| `kpiHost.shownOf` | `views/lib/kpihost.js` | through its home: 18 |
 | `kpiHost.slideFilt` | `views/lib/kpihost.js` | 3: `editor/pagefilt.js`, `shell/slides.js`, `views/lib/slide.js` |
 | `kpiHost.state` | `views/lib/kpihost.js` | 1: `views/lib/widgets/reading.js` |
-| `kpiHost.tapCard` | `views/lib/kpihost.js` | no other script |
-| `kpiHost.tapOn` | `views/lib/kpihost.js` | no other script |
+| `kpiHost.tapCard` | `views/lib/kpihost.js` | through its home: 18 |
+| `kpiHost.tapOn` | `views/lib/kpihost.js` | through its home: 18 |
 | `kpiHost.things` | `views/lib/kpihost.js` | 3: `shell/documents.js`, `shell/views.js`, `views/sheet.js` |
-| `kpiHost.timeLend` | `views/lib/kpihost.js` | no other script |
+| `kpiHost.timeLend` | `views/lib/kpihost.js` | through its home: 18 |
 | `kpiHost.today` | `views/lib/kpihost.js` | 4: `cells.js`, `grid.js`, `sheetface.js` and 1 more |
 | `kpiHost.why` | `views/lib/kpihost.js` | 1: `views/sheet.js` |
 | `kpiHost.words` | `views/lib/kpihost.js` | 3: `eyelist.js`, `shell/speak.js`, `views/lib/widgets/reading.js` |
 | `kpiLive` | `views/lib/widgets/model.js` | 12: `canvas/moving.js`, `editor/drawing.js`, `shell/archive.js` and 9 more |
-| `kpiLive.shown` | `views/lib/kpihost.js` | no other script |
+| `kpiLive.shown` | `views/lib/kpihost.js` | through its home: 12 |
 | `kpiLiveOf` | `views/lib/widgets/model.js` | 6: `editor/drawing.js`, `views/data.js`, `views/home.js` and 3 more |
 | `kpiNames` | `shell/documents.js`, `shell/slides.js`, `views/lib/widgets/model.js` | 1: `workspace.js` |
 | `land` | `viewer.js`, `views/lib/widgets/model.js` | 5: `canvas/moving.js`, `helpview.js`, `shell/views.js` and 2 more |
@@ -296,8 +298,8 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 | `lateTiles` | no script: the page builder or a check writes it | 3: `views/lib/widgets/heads.js`, `views/lib/widgets/reading.js`, `workspace.js` |
 | `layouts` | `layouts.js` | 3: `editor/layoutcard.js`, `shell/templates.js`, `workspace.js` |
 | `ledger` | `views/lib/widgets/ledger.js` | 31: `canvas/renderer.js`, `cells.js`, `datarules.js` and 28 more |
-| `ledger.done.cellAsk` | `ingest.js` | no other script |
-| `ledger.done.cellRule` | `ingest.js` | no other script |
+| `ledger.done.cellAsk` (only where its home stands) | `ingest.js` | through its home: 31 |
+| `ledger.done.cellRule` (only where its home stands) | `ingest.js` | through its home: 31 |
 | `leftAs` | `leftas.js` | 4: `shell/documents.js`, `views/lib/kpihost.js`, `views/lib/widgets/heads.js` and 1 more |
 | `linkcard` | `linkcard.js` | 2: `views/lib/widgets/way.js`, `workspace.js` |
 | `liveCode` | `shell/views.js` | 3: `present/export.js`, `present/paper.js`, `workspace.js` |
@@ -326,11 +328,11 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 | `phoneNav` | `shell/head.js` | 8: `present/corner.js`, `shell/bar.js`, `shell/rail.js` and 5 more |
 | `phoneSheet` | `shell/head.js` | 7: `editor/screen.js`, `present/show.js`, `shell/bar.js` and 4 more |
 | `phoneSheet.FLICK` | `shell/head.js` | 2: `editor/screen.js`, `shell/views.js` |
-| `phoneSheet.from` | `shell/head.js`, `win.js` | no other script |
+| `phoneSheet.from` | `shell/head.js`, `win.js` | through its home: 7 |
 | `phoneSheet.grab` | `shell/head.js` | 1: `editor/screen.js` |
 | `phoneSheet.key` | `shell/head.js` | 4: `editor/screen.js`, `present/show.js`, `shell/bar.js` and 1 more |
 | `phoneSheet.look` | `shell/head.js` | 1: `win.js` |
-| `phoneSheet.swipe` | `shell/head.js` | no other script |
+| `phoneSheet.swipe` | `shell/head.js` | through its home: 7 |
 | `phrase` | `phrase.js` | 8: `editor/blocks.js`, `editor/figin.js`, `editor/phrase.js` and 5 more |
 | `pictures` | `pictures.js` | 17: `bringin.js`, `deckread.js`, `editor/blocks.js` and 14 more |
 | `pieTwo` | `views/lib/widgets/pie2.js` | 3: `viewer.js`, `views/lib/widgets/cforms.js`, `workspace.js` |
@@ -374,7 +376,7 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 | `shell.actions` | `shell/archive.js` | 2: `shell/documents.js`, `shell/views.js` |
 | `shell.admin` | `shell/admin.js` | 1: `shell/documents.js` |
 | `shell.arrange` | `shell/shared.js` | 2: `shell/documents.js`, `views/home.js` |
-| `shell.arrange.home` | `views/home.js` | 2: `shell/documents.js`, `shell/shared.js` |
+| `shell.arrange.home` (only where its home stands) | `views/home.js` | 2: `shell/documents.js`, `shell/shared.js` |
 | `shell.assist` | `shell/shared.js` | 3: `shell/documents.js`, `shell/templates.js`, `views/home.js` |
 | `shell.bar` | `shell/bar.js` | 5: `helpview.js`, `present/export.js`, `shell/archive.js` and 2 more |
 | `shell.barDown` | `shell/bar.js` | 4: `shell/documents.js`, `views/home.js`, `views/lib/kpihost.js` and 1 more |
@@ -532,5 +534,5 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 | `wired` | `wired.js` | 4: `canvas/moving.js`, `editor/forks.js`, `motion.js` and 1 more |
 | `words` | `shell.html` | 4: `ingest.js`, `shell/languages.js`, `shell/speak.js` and 1 more |
 | `working` | `working.js` | 3: `views/lib/slide.js`, `views/lib/widgets/reading.js`, `workspace.js` |
-| `workspace` | `workspace.js` | 9: `editor/ends.js`, `ingest.js`, `shell/archive.js` and 6 more |
+| `workspace` | `workspace.js` | 11: `editor/ends.js`, `ingest.js`, `shell/archive.js` and 8 more |
 | `zip` | `present/export.js` | 3: `editor/tabletools.js`, `views/lib/kpihost.js`, `workspace.js` |

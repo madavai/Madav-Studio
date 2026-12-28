@@ -19,27 +19,34 @@ const depth = (name) => name.split('.').length;
 const read = (file) => fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
 
 // The list: what was read today, laid over the list as it stood. A name stays on it for good:
-// `offers` the old scripts that hang it now, `moved` those that once did, `asks` the old scripts that ask for it now.
+// `offers` the old scripts that hang it now, `moved` those that once did, `asks` the old scripts that ask for it now,
+// `where` when its old script hung it only where its home stood (`if (PORTAL.history) PORTAL.history.moved = ...`).
 export function listOf(folder, before = { names: {} }) {
-  const { names, unread } = readNames(folder);
+  const { names, unread } = readNames(folder, Object.keys(before.names));
   const walks = [...new Set(unread.filter((u) => u.walks).map((u) => u.file))].sort();
   const out = {};
   for (const name of [...new Set([...names.keys(), ...Object.keys(before.names)])].sort()) {
     const now = names.get(name) ?? { offers: [], asks: [] };
     const was = before.names[name] ?? { offers: [], moved: [] };
     out[name] = { offers: now.offers, moved: [...new Set([...was.offers, ...was.moved])].filter((f) => !now.offers.includes(f)).sort(), asks: now.asks };
+    if (now.offers.length ? now.where : was.where) out[name].where = true;      // a name that has moved keeps how it was hung
   }
   return { walks, unread: unread.filter((u) => !u.walks).map((u) => `${u.file}: ${u.why}`), names: out };
 }
 
 // Where a name stands: an old script still offers it, it has moved, or no script ever offered it (the page builder writes it, or a check).
 export const stateOf = (entry) => (entry.offers.length ? 'old' : entry.moved.length ? 'moved' : 'never');
-// The old scripts that still ask for a name. A script that walks over the whole shared name asks for every name at its first level.
-export const askersOf = (list, name) => {
+// The old scripts that ask for a name by that name. A script that walks over the whole shared name asks for every name at its first level.
+export const byName = (list, name) => {
   const entry = list.names[name];
   const walks = depth(name) === 1 ? list.walks.filter((f) => !entry.offers.includes(f)) : [];
   return [...new Set([...entry.asks, ...walks])].sort();
 };
+// The names a name hangs under, that are on the list: for "shell.lang.now", "shell.lang" and "shell".
+const homesOf = (list, name) => name.split('.').map((_, i, steps) => steps.slice(0, i).join('.')).filter((n) => n && list.names[n]);
+// The old scripts a name is still hung for: who asks for it by name, and who asks for a name it hangs under. The reader does not see
+// every way through a home (a second name of a second name, a walk over what hangs there), so what hangs under a name stays as long as its home is asked for.
+export const askersOf = (list, name) => [...new Set([name, ...homesOf(list, name)].flatMap((n) => byName(list, n)))].sort();
 
 export function countOf(list) {
   const names = Object.keys(list.names);
@@ -47,6 +54,7 @@ export function countOf(list) {
   return {
     names: names.length,
     asked: asked.length,
+    byName: names.filter((n) => byName(list, n).length).length,
     old: names.filter((n) => stateOf(list.names[n]) === 'old').length,
     moved: names.filter((n) => stateOf(list.names[n]) === 'moved').length,
     carried: asked.filter((n) => stateOf(list.names[n]) === 'moved').length,
@@ -60,7 +68,7 @@ export function listText(list) {
   const rows = Object.entries(list.names).map(([name, e]) => `    ${JSON.stringify(name)}: ${JSON.stringify(e)}`);
   return `{
   "what": "The names the old Studio's scripts hang on the shared name ${SHARED}. Made by node tools/bridge.mjs --write, never by hand.",
-  "count": ${JSON.stringify({ names: c.names, asked: c.asked })},
+  "count": ${JSON.stringify({ names: c.names, asked: c.asked, byName: c.byName })},
   "walks": ${JSON.stringify(list.walks)},
   "unread": ${JSON.stringify(list.unread)},
   "names": {
@@ -77,10 +85,13 @@ export function pageText(list) {
   const c = countOf(list);
   const row = (name) => {
     const e = list.names[name];
-    const asks = askersOf(list, name);
+    const asks = byName(list, name);
+    const through = askersOf(list, name);
     const where = { old: few(e.offers), moved: `moved, was ${few(e.moved)}`, never: 'no script: the page builder or a check writes it' }[stateOf(e)];
-    const who = asks.length ? `${asks.length}: ${few(asks)}` : stateOf(e) === 'moved' ? '**nobody any more: the bridge no longer carries it**' : 'no other script';
-    return `| \`${name}\` | ${where} | ${who} |`;
+    const who = asks.length ? `${asks.length}: ${few(asks)}`
+      : through.length ? `through its home: ${through.length}`
+        : stateOf(e) === 'moved' ? '**nobody any more: the bridge no longer carries it**' : 'no other script';
+    return `| \`${name}\`${e.where ? ' (only where its home stands)' : ''} | ${where} | ${who} |`;
   };
   return `# What goes through the bridge
 
@@ -90,7 +101,7 @@ Made by \`node tools/bridge.mjs --write\` from \`${OLD}/\`, never by hand. The w
 ## The count
 
 - **${c.names} names** hang on the shared name.
-- **${c.asked} are still asked for** by an old script. This is what shrinks as the parts move.
+- **${c.asked} are still asked for** by an old script: ${c.byName} by their own name, ${c.asked - c.byName} because the name they hang under is. This is what shrinks as the parts move.
 - ${c.old} are still offered by an old script, ${c.moved} have moved. Of those that moved, **${c.carried} go through the bridge today**.
 - ${c.never} are offered by no script: the old page builder or a check writes them.
 
@@ -99,6 +110,8 @@ Made by \`node tools/bridge.mjs --write\` from \`${OLD}/\`, never by hand. The w
 - A name is a path under the shared name: \`exact\` is \`${SHARED}.exact\`, and \`shell.lang\` is \`${SHARED}.shell.lang\`, hung by another script than \`shell\` itself.
 - What is asked counts for the longest name that is offered: \`${SHARED}.exact.add(1, 2)\` asks for \`exact\`.
 - A script that hands a name on whole (to a function, or \`${SHARED}.kpiHost[which]\`) asks for everything that hangs under it too.
+- A name under another stays as long as the name it hangs under is asked for: the reader does not see every way through it. "Through its home" says so.
+- "Only where its home stands": the old script hangs it only if the name it hangs under is there (\`if (${SHARED}.history) ${SHARED}.history.moved = …\`). The bridge hangs it the same way.
 - A script does not ask itself. Only \`${OLD}/\` is read: the old checks and the old page builder are not.
 ${list.walks.length ? `- ${few(list.walks)} ${list.walks.length > 1 ? 'walk' : 'walks'} over the whole shared name, so ${list.walks.length > 1 ? 'they ask' : 'it asks'} for every name at the first level. It is counted in.\n` : ''}${list.unread.length ? `- Not followed by the reader:\n${list.unread.map((u) => `  - ${u}`).join('\n')}\n` : ''}
 ## The names
@@ -158,7 +171,9 @@ export function carryProblems(list, carried) {
   for (const [name, entry] of Object.entries(list.names)) {
     const asks = askersOf(list, name);
     if (stateOf(entry) === 'moved' && asks.length && !by.has(name)) {
-      problems.push(`"${name}" is still asked for by ${asks.join(', ')}, and no moved part offers it. It was offered by ${entry.moved.join(', ')}: its carried file in ${CARRIED}/ has to name it.`);
+      const own = byName(list, name);
+      const who = own.length ? `is still asked for by ${own.join(', ')}` : `hangs under a name that is still asked for (by ${few(asks).replaceAll('`', '')})`;
+      problems.push(`"${name}" ${who}, and no moved part offers it. It was offered by ${entry.moved.join(', ')}: its carried file in ${CARRIED}/ has to name it.`);
     }
   }
   return problems;
@@ -172,7 +187,7 @@ export async function buildBridge(root, list, carried) {
   const made = new Map();
   for (const c of carried) {
     const dropped = droppedOf(list, c);
-    const say = { from: c.file, carried: c.names.filter((n) => !dropped.includes(n)), dropped };
+    const say = { from: c.file, carried: c.names.filter((n) => !dropped.includes(n)), dropped, where: c.names.filter((n) => list.names[n]?.where) };
     // The shared name is found the way the old scripts find it, and named as plainly: a downloaded file renames it in the scripts' text.
     const entry = `import { carry } from './index.ts';
 import { names } from './carried/${c.stands.replace(/\.js$/, '.ts')}';
