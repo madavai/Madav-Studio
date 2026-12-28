@@ -32,6 +32,8 @@ The second, `session_01R7sWUJM9Pfy2V8BvR8bPLL`, has stopped: it starts, merges a
   - `tools/check-tiers.mjs` (the guard of the tiers), `tools/build-page.mjs` (`npm run build`, esbuild 0.28.2), `apps/bridge` with `tools/bridge.mjs` (the bridge to `window.PORTAL`, 512 names), `design/house-theme/` (the theme of 28 December 2026).
   - `docs/reference/how-the-move-goes.md`: how one part moves, which checks run when and where, and what a moving step has to know.
 
+- Step 244, a link where the owner sees the Studio: Done on the owner's word, "link works" (written to the second coordinator, passed on at 22:44 UTC). The link is at the top of this file.
+  Still his to say, on the exact line shown to him: whether "The link where the owner tries the app" in `CLAUDE.md` becomes this link.
 - Stage 1 closed on 28 December 2026 without waiting for a full walk (decision 62). The two marks compared: the old Studio's built page, `old-studio/site`, is tree `08c3473100d5` on `main` at `fe26dc0`, where every check ran on it in step 3, and the same on `main` after step 245;
   `old-studio/templates` (`d61207fdab6b`) and `old-studio/engine` (`2f33b36214a6`) are the same too. Since then only two checks changed (`old-studio/tests/points.json`, `old-studio/tools/check-served.js`), each proven by its own step.
 
@@ -41,15 +43,12 @@ The second, `session_01R7sWUJM9Pfy2V8BvR8bPLL`, has stopped: it starts, merges a
   Nothing waits for it (decision 62). It reports to the third coordinator (told 22:38 UTC). Its copy is `fe26dc0`, older than the two checks mended since: those two may be red there.
   At 22:38 UTC: block 214 of 559 of the walk, then the app page (240 blocks); its end is expected about 02:15 UTC. Nothing new is red so far; block 17044, not on the page, was red beside others and runs alone yet.
   Silent for 30 minutes: ask it, and look that its run is alive. A red check it finds that is not on the page becomes a new one in the plan; a fault of `tools/old-red.mjs` itself goes to whoever puts the checks on GitHub's machines.
-- Step 244, a link where the owner sees the Studio: made by the second coordinator (the link is at the top of this file). It is Done when somebody who did not make it has tried it: the owner was given the link and asked to open it. His word makes it Done.
-  For `CLAUDE.md`, on the owner's yes alone: "The link where the owner tries the app" is this link.
-
 - Step 9, the lists of files become one: the worker `session_01R7sWUMEhnHPo4shF5z5S37`, started 28 December 2026, 22:44 UTC, `claude-opus-5-6` at `high`,
-  on the branch `claude/step-9-the-lists-of-files-become-one`. No pull request yet. Its brief: `docs/briefs/009-the-lists-of-files-become-one.md`.
+  on the branch `claude/step-9-the-lists-of-files-become-one`. It was told "The locks are on". No pull request yet. Its brief: `docs/briefs/009-the-lists-of-files-become-one.md`.
   Decided for its brief: the five `parts.txt` stay as files, written by a program from the one list, because about fifty older checks open them by their path. The owner is told with the merge.
 
 - Step 284, the old Studio's unit checks run on GitHub's machine: the worker `session_01R7sWUKqZxsRVuAviAcv8xV`, started 28 December 2026, 22:45 UTC, `claude-opus-5-6` at `high`,
-  on the branch `claude/step-284-the-old-studio-s-checks-on-github`. No pull request yet. Its brief: `docs/briefs/284-the-old-studio-s-unit-checks-run-on-github-s-machi.md`.
+  on the branch `claude/step-284-the-old-studio-s-checks-on-github`. It was told "The locks are on". No pull request yet. Its brief: `docs/briefs/284-the-old-studio-s-unit-checks-run-on-github-s-machi.md`.
 
 ### When a reviewer says "passes"
 
