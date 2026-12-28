@@ -14,7 +14,7 @@ The move list:
 1. Take `old-studio/templates/shell/documents.js`, lines 2763-2812 (about 50 lines): backup.
    Put into `packages/ground-keeping/src/documents-backup.ts`.
    This file changed after it was read: find the stretch by what it does, not by the line numbers.
-2. Take `old-studio/templates/shell/drive.js`, lines 141-279 (about 139 lines): the work saved in the drive and continued from it.
+2. Take `old-studio/templates/shell/drive.js`, lines 1-104 and 141-279 (about 243 lines): signing in to a person's cloud drive, and the work saved in the drive and continued from it (decision 47).
    Put into `packages/ground-keeping/src/drive-work-saved-continued.ts`.
 3. Take `old-studio/templates/shell/settings.js`, lines 561-569 (about 9 lines): a kept record counts as a change.
    Put into `packages/ground-keeping/src/settings-kept-record-counts.ts`.

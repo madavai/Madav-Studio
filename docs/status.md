@@ -30,7 +30,9 @@ It took over from `session_01R7sWUJiS4t6Wjso1Si98Nv`, which has stopped: if the 
 - Step 3, the old Studio's checks run here: worker `session_01R7sWUJSLgTNCC2QAsKJSm3`, started 07:03 UTC, `claude-opus-5-6` at `high`, branch `claude/step-3-the-old-studio-s-checks-run-here`. No pull request yet.
   Its reviewer also decides on each check that tests the old project's rule pages and not the app: does it stay behind?
 - Step 4, every file has its place: worker `session_01R7sWUKRZLNnArDQBsxHey2`, started 07:11 UTC, `claude-fable-5-2` at `medium`, branch `claude/step-4-every-file-has-its-place`. No pull request yet.
-  It asks the coordinator the place of the eight uncertain files, the recommended place first. Each is the owner's to answer, as a selectable prompt.
+  It asked ten places at 07:16 UTC (the eight, the new `madav/`, the old project's own papers). The owner answered them all (decision 47), and the worker was told at 07:20 UTC.
+  It has `docs/materials/changed-since-the-reading.md`, and the patch of `templates/` and `engine/` on the branch `claude/scratch-since-the-reading`: never merged, deleted when step 4 merges.
+  The old Studio, `DTCKit/DTCKit`, is added to the coordinator's session to read. Names and those two folders alone were fetched.
 
 ### When a reviewer says "passes"
 
@@ -82,6 +84,7 @@ None in the product. In the tools: the memory check counts to 400,000 tokens, an
 
 - Read little. The blueprint, stage 1, the tools and the notices of the pull requests took 265,000 tokens here in 35 minutes. This file, the skill of the moment and the step being briefed are enough.
 - Every notice of a pull request this session opens costs about 1,200 tokens. Read a worker's pull request with one call, never its whole diff.
+- The owner hears from the coordinator only for a decision that is his, and when a step is merged (28 December 2026). No other details.
 - If the owner writes in the first coordinator's chat, it sends his words on. It did so for decision 46.
 
 ## Waiting for the owner
