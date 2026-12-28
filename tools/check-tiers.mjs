@@ -89,6 +89,13 @@ export function tierProblems(root) {
 
   // What one text points at: { to, path } for a part, { unread } for a name put together as it runs, or null.
   function target(text, dir) {
+    // Every part is linked into node_modules under its name, so what stands behind that folder is a name again.
+    const linked = /(?:^|\/)node_modules\/(?!.*\/node_modules\/)(.+)$/.exec(path.posix.normalize(text));
+    if (linked) {
+      const t = target(linked[1], dir);
+      return t?.to ? { ...t, path: true } : t;
+    }
+    if (text.startsWith('~')) return target(text.slice(1), dir);   // a style's way to write a name
     if (/^\.{1,2}(\/|$)/.test(text)) {
       const [holder, name] = path.posix.join(dir, text.replace(/[?#].*$/, '')).split('/');
       if (!HOLDERS.includes(holder) || !name) return null;

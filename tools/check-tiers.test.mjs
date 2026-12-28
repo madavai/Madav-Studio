@@ -75,11 +75,24 @@ test('a use is seen however it is written', () => {
     "/** @type {import('@madav-studio/tool-panel').A} */", "/**\n * @import { A } from '@madav-studio/tool-panel'\n */", '/// <reference types="@madav-studio/tool-panel" />',
     "const quote = /['\"]/; import { a } from '@madav-studio/tool-panel';", "const open = '/*';\nimport { a } from '@madav-studio/tool-panel';", "const a = 2\n* (await import('@madav-studio/tool-panel')).a;",
     "import { a } from '../../tool-panel/src/index.ts';", "import { a } from '../../../packages/tool-panel/src/index.ts';", "const a = new URL('../../tool-panel/src/index.ts', import.meta.url);",
+    "import { a } from '../../../node_modules/@madav-studio/tool-panel/src/index.ts';", "import { a } from '../node_modules/@madav-studio/tool-panel/src/index.ts';",
+    "import { a } from '../../../node_modules/./@madav-studio/tool-panel/src/index.ts';",
   ]) {
     const got = says({ 'packages/ground-values/src/index.ts': line, 'packages/tool-panel/src/index.ts': '' });
     assert.equal(got.length, 1, line);
     assert.match(got[0], /^packages\/ground-values: uses packages\/tool-panel /, line);
   }
+  for (const [f, text] of [
+    ['src/a.css', "@import '../../../node_modules/@madav-studio/tool-panel/src/a.css';"], ['src/a.css', '@import url(../../../node_modules/@madav-studio/tool-panel/src/a.css);'],
+    ['src/a.css', "@import '~@madav-studio/tool-panel/src/a.css';"], ['src/a.scss', '@import url(~@madav-studio/tool-panel/src/a.css);'],
+    ['package.json', JSON.stringify({ name: '@madav-studio/ground-values', imports: { '#panel': '../../node_modules/@madav-studio/tool-panel/src/index.ts' } })],
+  ]) {
+    const got = says({ [`packages/ground-values/${f}`]: text, 'packages/tool-panel/src/index.ts': '' });
+    assert.equal(got.length, 1, text);
+    assert.match(got[0], /^packages\/ground-values: uses packages\/tool-panel /, text);
+  }
+  const across = says({ 'packages/process-a/src/index.ts': "import { b } from '../../../node_modules/@madav-studio/process-b/src/index.ts';", 'packages/process-b/src/index.ts': '' });
+  assert.match(across[0] ?? '', /^packages\/process-a: uses packages\/process-b .+never another process\.$/);
 });
 test('its checks, its folders and its styles are read too', () => {
   const line = "import { a } from '@madav-studio/tool-panel';";
