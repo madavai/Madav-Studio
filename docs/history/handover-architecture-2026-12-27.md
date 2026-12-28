@@ -2,6 +2,7 @@
 
 Handed over by the architecture session (`session_01R7sWUM12kbxW4A6BTXovUQ`). It worked in the old Studio's project, wrote the blueprint with the owner, and built nothing.
 This page says what a new session must know that the other files do not say. Read it once, whole, before anything else.
+Brought up to date on 28 December 2026, after the set-up. Where things stand now is always in `docs/status.md`.
 
 ## What this project is
 
@@ -11,16 +12,16 @@ It is not written again, and what it does is not changed. The old Studio stays a
 ## Where to read what
 
 - `docs/blueprint.md`: what is built and when it is finished, in six chapters. Chapter 3 is one page.
-- `docs/reference/`: the details of chapter 3, a page a subject. Their list: `docs/reference/the-pages.md`, until the set-up has made `README.md`.
-- `docs/decisions.md`: the 36 decisions. Three have a page with their reasons in `docs/adr/`.
+- `docs/reference/`: the details of chapter 3, a page a subject. Their list: `docs/reference/README.md`.
+- `docs/decisions.md`: the decisions, 38 of them on 28 December 2026. Three have a page with their reasons in `docs/adr/`.
 - `docs/plan/`: the 243 steps, in 11 stages.
 - `docs/materials/reading/`: for each part, what five readers found in every file of the old Studio.
 - `docs/materials/readers/`: what is kept of an earlier reading by nine readers. Start with its `findings.md`.
 
 ## Where things stand
 
-- Nothing is moved. No step is agreed: every step is a wish.
-- This project is not set up. `CLAUDE.md` still says "Not set up yet". The set-up is step 1.
+- Nothing is moved. No step after step 1 is agreed: each is a wish until the owner says so.
+- This project is set up, as a big project (step 1, done on 28 December 2026).
 - The old Studio was copied into this repository on 27 December 2026: the side branch `claude/copy-dtckit`, commit `a4729b9`, the folder `old-studio/`, 2,158 files.
   It is the old Studio at its state `6927204e`. The owner's own files (its folder `private/`) were left out and never opened.
 - Checked on the copy: it equals the old Studio file by file, and it builds the same page, byte for byte.
@@ -34,14 +35,14 @@ It is not written again, and what it does is not changed. The old Studio stays a
 |---|---|---|
 | 1. Before the move | 8 | Now |
 | 2. The knots are opened | 21 | Next |
-| 3. The ground is drawn out | 35 | Later |
-| 4. The things are cut and moved | 27 | Later |
-| 5. The layouts are cut and moved | 4 | Later |
-| 6. The tools are cut and moved | 38 | Later |
-| 7. The processes and what runs | 16 | Later |
-| 8. What is written twice is made one | 13 | Later |
-| 9. The last steps | 55 | Later |
-| 10. People move to the new Studio | 5 | Later |
+| 3. The ground is drawn out | 35 | Next |
+| 4. The things are cut and moved | 27 | Next |
+| 5. The layouts are cut and moved | 4 | Next |
+| 6. The tools are cut and moved | 38 | Next |
+| 7. The processes and what runs | 16 | Next |
+| 8. What is written twice is made one | 13 | Next |
+| 9. The last steps | 55 | Next |
+| 10. People move to the new Studio | 5 | Next |
 | 11. After the move | 21 | Later |
 
 The steps of stage 1 carry their details. The steps of a later stage get theirs when its turn comes, as the skill `make-blueprint` says.
@@ -63,7 +64,7 @@ He said these things many times. They hold beside the rulebook.
 ## What to do first
 
 1. Read `docs/blueprint.md`, this page and `docs/status.md`. Then tell the owner in a few lines what you understood, and what you found missing. He compares it with what he knows.
-2. Set the project up with him (the skill `start-project`): it is step 1. Afterwards the rows of `docs/reference/the-pages.md` go into `docs/reference/README.md`.
+2. The project is set up already (step 1). Nothing of it is done again.
 3. Read chapters 1 and 2 back to him, and show him his page (the skill `status-report`).
 4. Wait for his words "I agree with the blueprint. Start building."
 
@@ -78,12 +79,6 @@ He said these things many times. They hold beside the rulebook.
 - Stage 10, switching people to the new Studio, was written on 27 December 2026 without a talk with the owner about its details. They are asked before that stage begins.
 - The blueprint was reviewed once by the session that made the project template. Its seven points were worked in on the same day.
 
-## For the session that keeps the template
+## Found in the template, and mended
 
-Found on 27 December 2026 while these pages were made with the template's own tools, at its state `d5ba771`. Nothing of the template was changed.
-
-- `tools/report.test.mjs` reads the project's own `docs/blueprint.md` as its empty form. As soon as one chapter is answered, two of its tests fail:
-  "the blueprint: six chapters, each with its guide, and every answer on the page" and "a change of a step, the status, a decision or a page makes the report behind".
-  The same happens on an untouched template with one answer filled in. The pull request checks run these tests, so they would fail in every project with a blueprint.
-- The set-up (`tools/start.mjs`) refuses when `docs/reference/README.md` is there already. So the list of the reference pages waits in `the-pages.md`.
-- Running the gate leaves `.claude/.gate-state.json` behind, which the test "the picture of the folders is complete and true" then reports.
+What this session found wrong in the project template on 27 December 2026 (its tests failed as soon as a blueprint was filled in) is mended there and here since 28 December 2026.
