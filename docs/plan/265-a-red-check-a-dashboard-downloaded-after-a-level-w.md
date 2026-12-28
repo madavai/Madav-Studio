@@ -1,6 +1,6 @@
 # 265. A red check: A dashboard downloaded after a level was gone down to, a table sorted or a colour put away (F516)
 
-- State: Ready
+- State: Building
 - When: Now
 - Agreed: 28 December 2026, "Agree with the sorting"
 - Stage: 1. Before the move
