@@ -1,8 +1,9 @@
 # 3. The old Studio's checks run here
 
-- State: Done
+- State: Approved
 - When: Now
 - Agreed: 28 December 2026, "I agree with the blueprint. Start building."
+- Approved: 28 December 2026, "Approve all ten"
 - Stage: 1. Before the move
 - Waits for: 2
 

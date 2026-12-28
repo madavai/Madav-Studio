@@ -1,12 +1,11 @@
 # 285. The guard of older checks also holds the old Studio's check programs
 
-- State: Wish
-- When: Next
+- State: Ready
+- When: Now
+- Agreed: 28 December 2026, "Agree to both"
 - Stage: 2. The knots are opened
 
 ## What we agreed
-
-(not agreed yet: read back to the owner when its stage comes)
 
 The program that tells when an older check was changed (`tools/old-checks.mjs`) looks at test files and a few named programs. It does not look at the old Studio's own check programs in `old-studio/tools/`, the walk among them.
 
@@ -24,7 +23,7 @@ Every step of the move is proven by those programs. A step could change one, by 
 
 ## Ifs and buts
 
-- The program comes from the project template: it is mended there first and taken in by the skill `update-rules`, or the project gives it its own list of files to hold. The owner is asked which.
+- The program comes from the project template. The project gives it its own list of files to hold (28 December 2026: "This project's own list"); the template is not changed by this step.
 
 ## Not included
 
@@ -54,7 +53,7 @@ None.
 
 ### Still open
 
-Whether the owner wants it, and when.
+None.
 
 ## Reference
 

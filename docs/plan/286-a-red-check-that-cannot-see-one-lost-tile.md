@@ -1,12 +1,11 @@
 # 286. A red check that cannot see one lost tile
 
-- State: Wish
+- State: Ready
 - When: Next
+- Agreed: 28 December 2026, "Agree to both"
 - Stage: 9. The last steps
 
 ## What we agreed
-
-(not agreed yet: read back to the owner when its stage comes)
 
 In the block of the walk `the page's KPIs arranged by the reader`, one line counts the pie and the ring by the same mark. If the pie alone is lost, the line stays green; it sees a loss only when both are gone.
 
@@ -53,7 +52,7 @@ None.
 
 ### Still open
 
-Whether the owner wants it, and when.
+None.
 
 ## Reference
 

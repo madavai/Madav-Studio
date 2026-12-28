@@ -77,9 +77,8 @@ The second, `session_01R7sWUJM9Pfy2V8BvR8bPLL`, has stopped: it starts, merges a
   - The full walk is left out when the built Studio is the same byte for byte as when every check last ran. The coordinator writes down the two marks it compared.
   - The next stage never starts while a walk runs. A mend is never inside a step that moves something.
   - The coordinator speeds up without asking wherever the stability of the solution is not at risk, and says what it changed with the next merge.
-- New from the review of step 245, both Wish and not yet shown to the owner as placed: step 285 (the guard of older checks does not look at the old Studio's check programs in `old-studio/tools/`: advised early in stage 2, and the tool is the template's)
-  and step 286 (a check that cannot see one lost tile: stage 9).
-  They were named to the owner at 22:37 UTC as not agreed: ask him for his yes when he is in the chat.
+- The owner approved the ten steps of stage 1 and agreed to steps 285 and 286 on 28 December 2026 ("Approve all ten", "Agree to both").
+  Step 285 is Ready, early in stage 2: it is briefed when one of the two workers is free. Step 286 is for stage 9.
   Until step 285 is built, a reviewer of any step that touches `old-studio/tools/` or `old-studio/tests/` compares those files with `main` itself.
 - The red checks (decision 60): steps 246 to 283 are Wish, each placed in a stage: 252, 254 and 260 at the end of stage 3; 261 at the end of stage 6; the checks that are behind or red only under load in stage 9; 250, 262, 263, 264 and 283 in stage 11.
   Each is read back and agreed when its stage comes.
