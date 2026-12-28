@@ -9,7 +9,7 @@ A file is moved by this list, never by a guess. Made in step 4, on 28 December 2
 |---|---|
 | Rows, one a file of `git ls-files old-studio` | 2,183 |
 | Files that go to a part of the three tiers or to what runs | 333 |
-| Files whose place is asked and not yet answered | 7 |
+| Files whose place is asked and not yet answered | 0 |
 | Files that have moved | 0 |
 
 ## How to read a row
@@ -98,12 +98,10 @@ Ten questions were asked on 28 December 2026 and answered by the owner the same 
 the eight files whose place the reading was not sure of (`templates/endless.js`, `filelook.js`, `shell.css`, `shell/archive.js`, `shell/drive.js`, `shell/shared.js`, `shell/views.js`, `styles/portal.css`),
 the new `madav/` with `madav.product.json`, and the old project's own papers. `templates/shell/drive.js` changed its place by it: `packages/ground-keeping`, because signing in to the drive serves keeping too, and the ground may not ask a tool.
 
-Still asked, the recommended place first. A row says "asked" until the answer is written here and in the row.
+Seven more rows were asked and answered by the owner the same day: decision 48. The five pictures that nothing names (`labels.svg`, `tab-set-320.png`, `tab-set-393.png`, the two in `pics/`) stay behind.
+`themes/house.json` and `themes/README.md` stay behind too: the House theme has its own home, and `engine/theme.py` reads the old copy until the page builder is replaced.
 
-| File | Recommended | The other place | What decides |
-|---|---|---|---|
-| Pictures that nothing names: `labels.svg`, `tab-set-320.png`, `tab-set-393.png`, `pics/` (2) | stay behind | content | No file of the app, the builder or the checks names them. |
-| `themes/house.json`, `themes/README.md` | content for now | replaced by `design/house-theme/` | Step 8 takes the House theme in from its own home; whether the old copy of its values is then still needed is for that step. |
+No row says "asked" today. A place that turns out uncertain later is asked, and its row says "asked" until the answer is written here and in the row.
 
 ## The list
 
@@ -1127,7 +1125,7 @@ Still asked, the recommended place first. A row says "asked" until the answer is
 | `inbox/projects/README.md` | Says which data file is dropped in this folder and how it is named: projects. | The page builder: goes with the job that reads the folder | none | no |
 | `inbox/run-support/README.md` | Says which data file is dropped in this folder and how it is named: run-support. | The page builder: goes with the job that reads the folder | none | no |
 | `index.html` | A page at the top that sends a visitor on to the built app in `site/`. | Stays behind: a doorstep of the old web address | none | no |
-| `labels.svg` | A drawing of shapes, left at the top; nothing names it. | asked: stays behind for now (a picture that nothing names) | none | no |
+| `labels.svg` | A drawing of shapes, left at the top; nothing names it. | Stays behind: a picture that nothing names (decision 48) | none | no |
 | `madav.product.json` | The card that makes the Studio a product inside Madav: its name, words, version, icon, picture, the built page and folder that are shown, and what it uses of the host. New since the reading. | `apps/studio` (decision 47) | none | no |
 | `madav/README.md` | Says what makes this project a product of Madav: the card, its pictures, the connector and the plugin, and how a session checks them. New since the reading. | `apps/studio` (decision 47) | none | no |
 | `madav/icon.png` | The product's icon in Madav's store: the logo the owner gave, on black. New since the reading. | `apps/studio` (decision 47) | none | no |
@@ -1140,8 +1138,8 @@ Still asked, the recommended place first. A row says "asked" until the answer is
 | `objects/wrangler.toml` | The settings by which the store's small program is put at the host. | `apps/host` | none | no |
 | `package-lock.json` | The exact versions of what the walk in a browser installs. | The checks that press the app: goes with the walk in a browser | none | no |
 | `package.json` | Names the browser the walk through the app needs, and the two commands that start it. | The checks that press the app: goes with the walk in a browser | none | no |
-| `pics/jump-desk.png` | A picture of a screen on a desk computer; nothing names it. | asked: stays behind for now (a picture that nothing names) | none | no |
-| `pics/jump-phone.png` | A picture of a screen on a phone; nothing names it. | asked: stays behind for now (a picture that nothing names) | none | no |
+| `pics/jump-desk.png` | A picture of a screen on a desk computer; nothing names it. | Stays behind: a picture that nothing names (decision 48) | none | no |
+| `pics/jump-phone.png` | A picture of a screen on a phone; nothing names it. | Stays behind: a picture that nothing names (decision 48) | none | no |
 | `portal.config.json` | The app's own settings, read by the build: its title, its pages and where each is published, the company's name, look and switches. | The page builder: a settings file it reads, goes with it | none | no |
 | `report.json` | Who gets the weekly email report and through which mail server. Switched off today. | Left behind, not moved (decision 22): it serves `engine/report.py` alone | none | no |
 | `roles.json` | Who is an editor and who a viewer, kept by hand; the build turns it into scrambled marks. | The page builder: a settings file it reads, goes with it | none | no |
@@ -1335,8 +1333,8 @@ Still asked, the recommended place first. A row says "asked" until the answer is
 | `site/snapshots/index.json` | The list of kept months; empty today. The one file of `site/` the build does not write. | Stays behind: the list of kept months of a built page | none | no |
 | `site/sw.js` | The small helper that lets the app open with no network, written by the build. | Stays behind: a built page, made again by every build | none | no |
 | `sources/README.md` | Says where raw exports are put before a reader of the page builder is run. | The page builder: goes with the job that reads the folder | none | no |
-| `tab-set-320.png` | A picture of a set of tabs at a phone's width of 320; nothing names it. | asked: stays behind for now (a picture that nothing names) | none | no |
-| `tab-set-393.png` | A picture of a set of tabs at a phone's width of 393; nothing names it. | asked: stays behind for now (a picture that nothing names) | none | no |
+| `tab-set-320.png` | A picture of a set of tabs at a phone's width of 320; nothing names it. | Stays behind: a picture that nothing names (decision 48) | none | no |
+| `tab-set-393.png` | A picture of a set of tabs at a phone's width of 393; nothing names it. | Stays behind: a picture that nothing names (decision 48) | none | no |
 | `templates/anywhere.js` | Lets one live chart be placed on any other web page: writes it into an address, gives the code to paste, and shows that chart alone when such an address is opened. | `packages/tool-hand-on` | `ground-links`: a description cleaned, written into an address and read back (lines 28-79); `apps/host`: the page that shows one tile alone (lines 82-105) | no |
 | `templates/assist.js` | The side panel where a person talks to the assistant: it cleans what the assistant proposes to plain values, shows a preview, draws only on a press, and keeps the talk per document. | `packages/tool-find` | `ground-values`: the cleaner of a description (lines 27-201); `ground-keeping`: the talk kept (lines 203-213); `ground-host`: messages from the page that holds the app (lines 612-628); `ground-host`: the app in Madav's window: knowing that it stands there, and loading Madav's connector from beside the page (lines 255-271) | no; read again |
 | `templates/assistant.json` | What the assistant is told, in plain sentences, and the four things it may do, each with the values it may hand over; and what a model is told that is asked one question with no tools. | `packages/tool-find` | none | no; read again |
@@ -2012,12 +2010,12 @@ Still asked, the recommended place first. A row says "asked" until the answer is
 | `tests/workbooks/10-model-macros.xlsm` | A workbook for the checks: 10-model-macros.xlsm. Read by `tests/test_points.py`, `tests/test_workbook.py`, `tools/check-aswritten.mjs` and 4 more. | Test file: goes with the check that reads it | none | no |
 | `tests/workbooks/11-orders-words-dates.xlsx` | A workbook for the checks: 11-orders-words-dates.xlsx. Read by `tests/test_points.py`, `tests/test_workbook.py`, `tools/check-aswritten.mjs` and 4 more. | Test file: goes with the check that reads it | none | no |
 | `tests/workbooks/12-dates-1904.xlsx` | A workbook for the checks: 12-dates-1904.xlsx. Read by `tests/test_points.py`, `tests/test_workbook.py`, `tools/check-aswritten.mjs` and 4 more. | Test file: goes with the check that reads it | none | no |
-| `themes/README.md` | Says what a theme is: one set of values, never code. | asked: content for now; the House theme has its own home (step 8) | none | no |
+| `themes/README.md` | Says what a theme is: one set of values, never code. | Stays behind: the House theme has its own home (decision 48) | none | no |
 | `themes/fonts/OFL-Fraunces.txt` | The licence of a font of the house theme. | Content: its named place with the words, sample content and test data | none | no |
 | `themes/fonts/OFL-SourceSerif4.txt` | The licence of a font of the house theme. | Content: its named place with the words, sample content and test data | none | no |
 | `themes/fonts/fraunces-roman.woff2` | A font of the house theme: fraunces-roman.woff2. | Content: its named place with the words, sample content and test data | none | no |
 | `themes/fonts/source-serif-4-roman.woff2` | A font of the house theme: source-serif-4-roman.woff2. | Content: its named place with the words, sample content and test data | none | no |
-| `themes/house.json` | The Madav house theme as values: colours of both faces, fonts, sizes, corners, shadows. | asked: content for now; the House theme has its own home (step 8) | none | no |
+| `themes/house.json` | The Madav house theme as values: colours of both faces, fonts, sizes, corners, shadows. `engine/theme.py` reads it until the page builder is replaced. | Stays behind: the House theme has its own home (decision 48) | none | no |
 | `tools/apiece-check.js` | What compares two periods ranks each of them by itself, everything else as it is. Every form that takes a | The checks that press the app: written again in TypeScript | none | no |
 | `tools/charts-acts.js` | Every choice a chart's options offer changes what is seen | The checks that press the app: written again in TypeScript | none | no |
 | `tools/charts-before.js` | What every chart could do before its panel was rebuilt, and that it still does | The checks that press the app: written again in TypeScript | none | no |
