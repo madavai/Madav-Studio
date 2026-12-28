@@ -4,11 +4,11 @@ Rewritten at every step, never added to. What it no longer needs moves to `docs/
 One file a build: a second build has its own, `docs/status-<build>.md`, with these same parts.
 It is for agents. The owner reads his own page, which takes "In one line" and "Waiting for the owner" from here (the skill `status-report`).
 
-- The report's link: (not set)
+- The report's link: https://claude.ai/artifact/8k8EBzHbhWzzBp6h34YoK2
 
 ## In one line
 
-The blueprint and the plan of the move are written: 243 steps in 11 stages. The project itself is being set up, step 1. Nothing is moved before you say so.
+The blueprint and the plan of the move are written: 243 steps in 11 stages. The project is set up, step 1. Nothing is moved before you say so.
 
 ## Which build
 
@@ -20,11 +20,11 @@ Nobody yet. The owner starts the first session here himself (decision 25).
 
 ## Merged
 
-(nothing yet: each step by its number)
+- Step 1, with the blueprint, the plan and the reference pages: pull request 4.
 
 ## Running
 
-- Step 1, by a direct session with the owner: branch `claude/blueprint`, pull request 4.
+(nothing)
 
 ## The short list of the handover
 

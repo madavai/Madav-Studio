@@ -1,6 +1,6 @@
 # 1. The project is set up
 
-- State: Building
+- State: Done
 - When: Now
 - Agreed: 27 December 2026, "Can you fix Madav-Studio since no session is running in that repo?"
 - Stage: 1. Before the move
@@ -66,4 +66,9 @@ None.
 
 ## Tried
 
-None.
+28 December 2026, by a reviewer who did not build it.
+
+In a fresh copy of the project, the set-up ran, every check passed and `npm start` answered "Hello.". When a fault was put in on purpose, the gate refused it.
+The folders `packages/` and `apps/` are there, holding only the small example of the set-up and nothing of the Studio. The first real step takes its place.
+All 18 rows of the old list stand in `docs/reference/README.md`, every page they name exists, and `the-pages.md` is gone.
+The owner's page was opened at computer and phone width, and shows the blueprint and the status without errors.
