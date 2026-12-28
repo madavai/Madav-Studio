@@ -8,7 +8,7 @@ It is for agents. The owner reads his own page, which takes "In one line" and "W
 
 ## In one line
 
-You agreed with the blueprint on 28 December 2026, and the move has begun. Stage 1 is being built: steps 2 to 8. Two workers are at work: step 2, the copy of the old Studio, and step 5, the guard of the tiers.
+You agreed with the blueprint on 28 December 2026, and the move has begun. Stage 1 is being built: steps 2 to 8. Step 2, the copy of the old Studio, and step 5, the guard of the tiers, are built and are being reviewed. Neither is merged yet.
 
 ## Which build
 
@@ -24,8 +24,16 @@ The move: the Studio that exists is moved into this project, into three tiers, i
 
 ## Running
 
-- Step 2, the old Studio is brought over unchanged: worker `session_01R7sWUNQkJhMhH3o7n3wZrd`, branch `claude/step-2-the-old-studio-is-brought-over`, `claude-opus-5-6` at `medium`. Started 28 December 2026, 06:49 UTC. No pull request yet.
-- Step 5, the guard of the tiers: worker `session_01R7sWUKnbNB9rrdnhGLF2rd`, branch `claude/step-5-the-guard-of-the-tiers`, `claude-opus-5-6` at `high`. Started 28 December 2026, 06:51 UTC. No pull request yet.
+- Step 2, the old Studio is brought over unchanged: built by worker `session_01R7sWUNQkJhMhH3o7n3wZrd`, pull request 15, branch `claude/step-2-the-old-studio-is-brought-over`, its checks green on `9725db3`.
+  In review since 06:53 UTC: reviewer `session_01R7sWUMer6WZKj47fpUHWFH`. It reports "passes" or the gaps, and what it tried for each line of the step.
+- Step 5, the guard of the tiers: built by worker `session_01R7sWUKnbNB9rrdnhGLF2rd`, pull request 16, branch `claude/step-5-the-guard-of-the-tiers`, commit `27eba8e`.
+  In review since 06:55 UTC: reviewer `session_01R7sWUKerXeLgkFDttPxLZ9`. It also judges three places where the builder read the table more strictly than it is written.
+
+### When a reviewer says "passes"
+
+1. Look that the pull request's checks are green on its newest commit, and that no other open pull request touches its files.
+2. Merge it (squash). Then on a coordinator's branch: the step is Done, with what the reviewer tried under "Tried"; it leaves "Running"; its brief is deleted; the report is made anew; the owner's link is updated.
+3. Gaps instead: a new worker on a new branch with the same number, and a changed brief (the skill `write-brief`).
 
 ## What comes next
 
@@ -44,18 +52,25 @@ The move: the Studio that exists is moved into this project, into three tiers, i
 
 ## The short list of the handover
 
-Handed over by the architecture session (`session_01R7sWUM12kbxW4A6BTXovUQ`), which wrote the blueprint with the owner from 25 to 27 December 2026. It built nothing.
-What this page held before, and everything a new session needs to know from that work: `docs/history/handover-architecture-2026-12-27.md`.
+Handed over by `session_01R7sWUJiS4t6Wjso1Si98Nv`. What this page held before: `docs/history/handover-the-move-2026-12-28.md`.
+It hands over at 66% of the memory check's count, with two reviews running: what is left of its count could not carry a merge.
 
 ### Decided for the owner since the last handover
 
-- Step 2 takes the copy from the old Studio's main branch as it stood when he paused it. The five paused pull requests there are left out (decision 13).
-- Step 5: the guard holds the table "The parts, by tier" exactly as it is written. What the table does not name is refused until he decides (see the question below).
-- The models: step 2 on `claude-opus-5-6` at `medium`, step 5 at `high` (decision 42).
+- Step 2 took the copy from the old Studio's main branch as it stood when he paused it (`0bb31357`). The five paused pull requests there are left out (decision 13). He was told, and has not answered.
+- Step 5: the guard holds the table "The parts, by tier" exactly as it is written. What the table does not name is refused until he decides (the question before step 65 below).
+- The models: step 2 on `claude-opus-5-6` at `medium`, step 5 at `high`; the reviewers the same as their step (decision 42).
+- His page has a new link, at the top of this file: the old one could not be reached from this account. He was told.
 
 ### Faults found since the last handover
 
-Seven faults were seen while reading the old Studio. Each is a step for after the move (steps 230 to 236). None since.
+None in the product. In the tools: the memory check counts to 400,000 tokens, and this session's own setting compacts it near 900,000. The owner was told. It is the template's to mend, not this build's.
+
+### For the next coordinator
+
+- Read little. The blueprint, stage 1, the tools and the notices of the pull requests took 265,000 tokens here in 35 minutes. This file, the skill of the moment and the step being briefed are enough.
+- Every notice of a pull request this session opens costs about 1,200 tokens. Read a worker's pull request with one call, never its whole diff.
+- If the owner answers the question below in the old coordinator's chat, it sends his words on.
 
 ## Waiting for the owner
 
@@ -68,6 +83,12 @@ Step 6 needs one tool from outside, free to use, held at one exact version. It i
 - **No tool from outside**: we write the joiner ourselves. For: nothing from outside. Against: weeks of work that is already done elsewhere, and faults of our own in the one place every part goes through.
 
 ## Questions waiting for their step
+
+- For the brief of step 4: since the reading (`1b653ab0`), 39 files in `templates/` and `engine/` of the old Studio changed and one is new (`templates/views/lib/widgets/apiece.js`).
+  New too: `madav/` (5 files) and `madav.product.json`. No page of the plan or the reference names them: they are read and given their place in step 4.
+- For the brief of step 6: no short names for parts in `tsconfig.json` or in the tool that builds the page. The guard of step 5 does not see through them.
+- For the owner, after step 5 merges: one line for `CLAUDE.md`, under "Commands", proposed by its worker: "The guard of the tiers: `node tools/check-tiers.mjs` (the gate runs it too)".
+- For the project template, not for this build: `tools/old-checks.mjs` does not protect `tools/check-tiers.mjs` itself. Its worker advises adding it to the guards there.
 
 - Before step 65, the first of stage 4: may a thing use another thing (the chart's forms and its living blocks use the chart), a tool another tool, a layout another layout?
   The table "The parts, by tier" in `docs/reference/the-project-it-moves-into.md` names none of these, so the guard of step 5 refuses them. Asked with the details of stage 4.
