@@ -1,0 +1,35 @@
+{
+ "source": {
+  "kind": "start",
+  "name": "",
+  "note": "An empty form: every text is a placeholder to fill in with the pencil, or in this file."
+ },
+ "start": true,
+ "title": "Footprint",
+ "lead": "",
+ "mapTitle": "",
+ "mapNote": "",
+ "hubs": [],
+ "workday": {
+  "from": 9,
+  "to": 18
+ },
+ "blocks": [
+  {
+   "title": "",
+   "points": [
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "title": "",
+   "points": [
+    "",
+    "",
+    ""
+   ]
+  }
+ ]
+}

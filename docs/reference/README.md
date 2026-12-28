@@ -5,7 +5,7 @@ The overview of the product as it is today, and the list of its detailed pages. 
 ## The parts and how they work together
 
 The Studio is built in three tiers: what a person comes to do, what stands on a page and acts on it, and the ground nobody sees. Each part uses only what is below it. `docs/blueprint.md`, chapter 3, names them all.
-Today only the example of the set-up is here: `apps/main` is what a person runs, and it uses `packages/core` through its front door. The first real parts take their place.
+Today the old Studio lies in `old-studio/` as an unchanged copy, and of the new structure only the example of the set-up is here: `apps/main` is what a person runs, and it uses `packages/core` through its front door. The first real parts take their place.
 
 ## The pages
 

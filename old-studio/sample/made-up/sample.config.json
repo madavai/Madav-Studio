@@ -1,0 +1,69 @@
+{
+  "title": "Orveno Group",
+  "app": {
+    "name": "STC",
+    "short_name": "STC",
+    "description": "The made-up test company of the checks (tools/make-sample.py): never served."
+  },
+  "company": {
+    "name": "Orveno Group",
+    "short": "Orveno",
+    "product": "Shared Technology Centres",
+    "productShort": "STC",
+    "currency": "EUR",
+    "terms": {
+      "coe": {
+        "one": "CoE",
+        "many": "CoEs",
+        "fr": {
+          "one": "CoE",
+          "many": "CoE"
+        },
+        "es": {
+          "one": "CoE",
+          "many": "CoE"
+        }
+      },
+      "chr": {
+        "one": "CHR",
+        "many": "CHRs",
+        "fr": {
+          "one": "CHR",
+          "many": "CHR"
+        },
+        "es": {
+          "one": "CHR",
+          "many": "CHR"
+        }
+      },
+      "workId": {
+        "one": "Work ID",
+        "many": "Work IDs"
+      },
+      "personId": {
+        "one": "Person ID",
+        "many": "Person IDs"
+      },
+      "projectId": {
+        "one": "Project ID",
+        "many": "Project IDs"
+      },
+      "cluster": {
+        "one": "Cluster",
+        "many": "Clusters",
+        "fr": {
+          "one": "Groupe",
+          "many": "Groupes"
+        },
+        "es": {
+          "one": "Grupo",
+          "many": "Grupos"
+        }
+      }
+    },
+    "colours": {
+      "brand": "#7A5AF8"
+    },
+    "logo": "sample/made-up/orveno-logo.svg"
+  }
+}

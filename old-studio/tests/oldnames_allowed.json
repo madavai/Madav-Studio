@@ -1,0 +1,37 @@
+{
+ "about": "Step RS4 of docs/plan-restructure.md: the repository's old short name and the first company's name may stand only where this file says, and in the folders tests/test_oldnames.py leaves out. A new entry needs a reason that is one of the four below.",
+ "words": ["DTC", "Schneider", "Digital Technology"],
+ "whole": {
+  "records": ["docs/observations.md", "docs/handoff.md", "docs/handoff-data.md", "docs/plan-editor.md", "docs/plan-restructure.md", "docs/company-audit.md", "docs/briefs/", "tests/rules/retired.txt"]
+ },
+ "anywhere": {
+  "records": ["DTC_Template\\.pptx"],
+  "address (RS8)": ["DTCKit/DTCKit", "DTCKit/OpsData", "madavai/DTC-kit", "github\\.com/madavai/DTCKit\\.git", "dtckit\\.pages\\.dev", "DTCKIT_REFRESH_TOKEN", "DTC_STORE", "dtc-portal\\.html", "organization `DTCKit`"]
+ },
+ "files": {
+  "engine/start/capabilities.json": ["\"(dtc|by)\": \"(dtc|)\""],
+  "engine/start/benchmark.json": ["\"dtc\": \\{"],
+  "docs/data-contract.md": ["`dtc`"],
+  "tools/sample_pages.py": ["OWN = \"dtc\""],
+  "tools/check-served.js": ["\"dtc-(notes|lang|tour|studio|later-feature|docs-view|portal-data)\"", "dtc-<name>", "/\\^dtc-/"],
+  "templates/shell.html": ["\"dtc-(portal:flow|portal:)?\"", "/\\^dtc-/"],
+  "templates/workspace.js": ["\"dtc-(portal:flow|portal:|backup|workspace)?\"", "dtc-<name>"],
+  "templates/shell/documents.js": ["\"dtc-backup\"", "dtc-<name>", "\\(portal\\\\\\.\\|dtc-\\)kpis"],
+  "templates/gallery.js": ["\"dtc-template\"", "dtc-template:"],
+  "engine/build/gallery.py": ["\"dtc-template\"", "dtc-template:"],
+  "functions/api/store.js": ["\"dtc-template\""],
+  "templates/assist.js": ["\"dtc-draw\""],
+  "templates/ingest.js": ["dtc-portal-data"],
+  "tools/check-workspace.mjs": ["\"dtc-(backup|workspace|slides|lang|portal:vision|portal:flow|x|later-feature)\"", "dtc-<name>", "/\\^dtc-"],
+  "tests/test_workspace.py": ["dtc-<name>", "r'typeof k[^\\n]*", "re\\.sub\\(r'[^\\n]*", "Item\\\\\\(\"dtc-'"],
+  "docs/reference/company.md": ["`dtc-<name>`"],
+  "docs/reference/workspace.md": ["older `dtc-`"],
+  "docs/workspace-contract.md": ["begins `dtc-`"]
+ },
+ "why": {
+  "records": "the record of what was said and done (the owner's words, handoffs, plans, briefs, the retired lines of the instruction file); finished ones move to docs/history/",
+  "sample (RS5, RS6)": "the first company's sample content and the keys of its own pages' data (Capabilities, Benchmarking) and the walk's checks of that data: RS5 and RS6 take them out",
+  "address (RS8)": "the repository's own address, its web address, the data repository, the store's binding, a secret's name and the artifact's file: renamed with the owner in RS8",
+  "reader": "the one reader of what older browsers, backups and files kept under the old dtc- names (PORTAL.renamed and its kin) and its checks: every entry of 'files' from templates/shell.html on"
+ }
+}

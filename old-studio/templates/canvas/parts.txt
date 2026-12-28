@@ -1,0 +1,43 @@
+# The parts of templates/canvas.js, in their order (step RS7; engine/parts.py joins them as they are).
+# the formula rules, PORTAL.formula (step DA4a1): a file of their own beside the canvas, read first, so the canvas finds them
+../formula.js
+# a sheet's and a table's rules, PORTAL.cells (step TE1a, the one table engine): read right after the formula rules, so the canvas finds
+# the table's rules there and hands in what they ask of it
+../cells.js
+# numbers, the model, fill and line, words
+model.js
+# a table, its look, figures, dates and formulas
+tables.js
+# a table's filters and tools, a chart's figures from a table, cells copied, a live chart
+tabletools.js
+# a workbook read as it is: its sheets, and a range of one as a table with its look, forms and formulas. Moved out of tabletools.js by
+# step WB1, not a line changed: a slide's table and a data source's sheet are read by this one reader (PORTAL.canvas.sheet), never a second
+sheetbook.js
+# words copied in another program, as a text's values: their bold, italics, links and lists (step PC1)
+wordsin.js
+# the presentation format's own preset shapes as a table of values, written by tools/make-presets.py (plan step SH1)
+presetdefs.js
+# one object, an HTML design, the galleries, shapes' geometry, connection sites, fonts that stand in
+objects.js
+# colours, the other face, words' own look and curves, what a table shows, the house's slides, a slide's own, the frame, carry
+slides.js
+# tiles laid out, a slide made in the editing screen, uploaded and scaled slides, groups, a file's things, a slide of a file
+files.js
+# how large a slide's title and subtitle are written, one rule for every place that shows them (step FX27)
+headfit.js
+# the renderer, small drawings
+renderer.js
+# things that follow a driver: a controller drawn, the motion engine's answer laid on the drawing (plan step L1)
+moving.js
+# Appears: a thing comes on the next press or after the one before, a text point by point: the row's ordinary steps, pure (step PS1)
+appears.js
+# steps, what a click does, lining up, lines that stay joined, a spreadsheet's helps, lengths in a unit
+guides.js
+# a diagram grown from a shape: the free sides, a side's site, the next free place (plan step SH5)
+grow.js
+# any shape as a window: a picture, a chart, a live object or a block seen through a shape's outline (plan step SH8)
+window.js
+# adjust handles, merging forms, a form's points, a drawing of one's own
+forms.js
+# shapes by rule with dials, the hand-drawn look's one rule (plan steps SH6 and SH3)
+ownforms.js

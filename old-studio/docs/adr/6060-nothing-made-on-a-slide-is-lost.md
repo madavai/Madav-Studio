@@ -1,0 +1,30 @@
+# 6060. Nothing made on a slide is lost
+
+## Date
+
+25 December 2026
+
+## Status
+
+Proposed
+
+## The owner's words
+
+"it should work like what we want it to work, not just that the UI looks like the feature, but that in the backend it fails." "Keep stability as top priority." The points F343, F426, F425 and F418 of `tests/points.json`, found by the search of presentations (`docs/briefs/hunt-c-found.md`, finds C-1, C-5, C-4 and C-3), step HF6 (`docs/briefs/HF6.md`).
+
+## The decision
+
+- 6060: what a slide's editing screen holds and has not kept yet is kept at once as the browser hides the page or the page goes away (F343), as a sheet's typing is. There is one hearing of that, `PORTAL.unsaved.leaving` (`templates/unsaved.js`, where the sheet's keeper hears it); the screen asks it and listens to the browser nowhere itself.
+- 6061: nothing made waits longer than two seconds while more follows: a change within 400 ms of the one before starts the wait again as before; once the first change not kept is 1.6 seconds old as the next comes, the slide is kept in the next idle moment, at most 200 ms on, and no key puts that off, however fast; without the strip's small copy, which goes on waiting for the pause. No key costs more: measured on the largest slide and presentation the app holds.
+- 6062: a slide's line of steps outlives its screen (F426): it is put aside as the screen shuts (another slide in the strip, Done) and taken up when the slide is opened next, for as long as the page stands, for forty slides at the most. A reload or a closed tab ends it, as before.
+- 6063: a line is taken up only where the slide as it is kept is still what the line ended at. A slide changed since by another way (a step of the page of slides, a file, another tab while it was not open) starts a new line: a step would put an older picture over that change.
+- 6064: what was done with slides meanwhile (deleted, duplicated, moved, words replaced through the presentation) is newer than every step put aside: it is laid on the line as its marks, in order, so the last act is taken back first. A mark knows which step it stands for; one whose step was taken back from another slide's screen is passed over.
+- 6065: what was cut or copied on a slide waits beside the screens for every slide of one's own, and for a presentation's cover and closing (F425). On the slide it was taken on a paste stands a little aside, as before; on another slide it stands where it stood, a second one there a little aside. A cut is brought back by Undo on the slide it left (6062). A design theme's screen and a dashboard keep their own as before.
+- 6066: what two tabs of the browser made of the same thing is joined by one rule, `PORTAL.join` (`templates/join.js`, pure; `tools/check-join.mjs`): what one side alone changed is that side's; what both changed is joined part by part, records key by key, lists of records by their ids, lists of names in an order both tabs come to; a thing one side changed and the other took away stays, as changed; a value that cannot be joined (words, a figure, a list without ids) is this tab's, and counted. No place joins by a rule of its own.
+- 6067: what every tab holds in memory and writes whole (the lists of slides and of presentations, the notes, the captions, the show's choices) is kept through `PORTAL.join.tabs`: beside each writing stands what it changed, and every tab lays each change of the others once, in the one order the browser tells them, its own in their place, so all come to the same value and nothing made is dropped when two write at once (F418: a new slide in each of two tabs, 9 become 11). Of one value both changed the change written last stands. No clock and no guess says what the other tab had seen. A list written by another way (Restore, a workspace from a drive) is a change of its own, made then, later than all it replaces for every tab. A slide the other tab deleted and this tab changed (it is open in this tab's editing screen, with something made on it in this visit) is kept, in the list, in its presentation where that still stands and in the database, and a line says "Deleted in another tab and changed here: this slide is kept."; one that was only open here goes, and the screen moves on as after this tab's own deleting and says "This slide was deleted in another tab." A presentation's cover and closing the same.
+- 6068: a slide open in its editing screen in two tabs: the other tab's keep is drawn at once, what this tab has not kept yet stays and is kept with it, and the other tab's work is laid under every step of this slide's line, so Undo here never takes it away. Asked again before every keep. Where a value this tab has not kept yet meets the other tab's, this tab's is the later: it stands and a line says "Changed in another tab too: what you changed here is kept." Where the other tab changed a thing this tab had made or changed in this visit, the other's is the later: it is kept, a line says "Changed in another tab: the later change is kept. Undo brings yours back.", and this tab's own form of the thing is a step of its line, so Undo here brings it back (and Redo the later one). Another theme given there is put on where the screen stands, once no words or gesture are in hand; what waits is kept first, and nothing ever opens the screen afresh over it. A name or a field being typed is never drawn anew by what another tab changed; the strip, the panel and the page of slides follow once it is let go. The speaker's notes of a slide follow the same words. A step of the page of slides taken back is laid on the slide as it stands now, so what another tab made since stays. A presentation's own cover and closing the same.
+- 6069: the slides' store never writes a slide over what another tab wrote since: asked inside the database's own writing, which the browser lets one tab at a time do. A slide held back so is read again and joined (6066) with what the page holds, then written. The same where another tab's slide is read while this tab's own writing of it is on its way.
+
+## What follows
+
+Nothing kept is changed and no option is added.

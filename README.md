@@ -8,7 +8,7 @@ The project is built by the Madav way of working. New here? Read the onboarding 
 
 The Studio already exists and works, in another project. Its code grew quickly and is tangled. This project moves it, part by part, into a clean structure, without changing what it does.
 
-**Where it stands:** the project is set up, and the move has not begun. Nothing of the Studio can be used from here yet.
+**Where it stands:** the move has begun. The old Studio lies here as an unchanged copy, in `old-studio/`. No part has been moved out of it yet, and nothing of the Studio can be used from here yet.
 
 ## How to try it
 
@@ -25,5 +25,6 @@ Read the plan: open `docs/status-report.html`. It shows what is built, in which 
 | `docs/materials/` | What was found while the old Studio was read |
 | `packages/` | The parts of the Studio, one folder each. Today only an example |
 | `apps/` | What a person runs. Today only an example |
+| `old-studio/` | The copy of the old Studio, unchanged. The parts are taken out of it one at a time, and it is removed when it is empty |
 | `tools/` | The checks, and the programs that keep the plan and the page |
 | `.claude/` | How the agents work here |

@@ -1,0 +1,79 @@
+{
+  "source": {
+    "kind": "manual",
+    "name": "STC finance slide",
+    "generated": "Nov 2026"
+  },
+  "title": "Shared Technology Centres – Finance",
+  "lead": "How we keep our costs in hand",
+  "statement": "An **open, cost-plus model on actual costs**: **planned** with rolling forecasts, **recorded** in the workforce platform, fully **charged back**, and **governed** so that any audit can follow it.",
+  "steps": [
+    {
+      "stage": "Plan",
+      "icon": "calendar",
+      "title": "Rolling Forecast",
+      "points": [
+        "4 forecast rounds a year, always 12 months ahead",
+        "Driven by people, suppliers and offices",
+        "Forecast per business owner, next to the yearly budget"
+      ]
+    },
+    {
+      "stage": "Structure",
+      "icon": "layers",
+      "title": "Cost Centres & Rate Card",
+      "points": [
+        "One rate card per country for employees, actual cost for contractors",
+        "The right cost centre chosen when a person is hired"
+      ]
+    },
+    {
+      "stage": "Track",
+      "icon": "clock",
+      "title": "Time in the Workforce Platform",
+      "points": [
+        "Every person records their time",
+        "Project · Run · Non-productive buckets",
+        "Chargeback follows each owner's project or cost centre code"
+      ]
+    },
+    {
+      "stage": "Charge",
+      "icon": "receipt",
+      "title": "Monthly Cost-Plus Chargeback",
+      "points": [
+        "Cost-plus: full salary cost + office, on actuals",
+        "Standard rates applied by the finance partner",
+        "Chargeback report without names sent to workforce operations",
+        "People who cannot be billed are left out",
+        "Every saving is tracked and handed back to its owner on a set rhythm."
+      ]
+    },
+    {
+      "stage": "Control",
+      "icon": "shield",
+      "title": "Financial Controls",
+      "points": [
+        "Each request approved by the business and finance",
+        "Work buckets tied to a request number",
+        "Order → receipt → invoice discipline & soft close",
+        "Monthly order analytics; a trail for every audit"
+      ]
+    },
+    {
+      "stage": "Govern",
+      "icon": "people",
+      "title": "Partnership & Rhythm",
+      "points": [
+        "A finance contact inside every CoE",
+        "Forecast reviews with leaders and the head of the STCs",
+        "Rates and records refreshed once a year"
+      ]
+    }
+  ],
+  "takeaways": [
+    "A cost-plus chargeback model built to recover every cost",
+    "The workforce platform is the one source for allocation and time",
+    "Governance and controls ready for any audit"
+  ]
+}

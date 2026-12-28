@@ -1,0 +1,9 @@
+{
+  "note": "The ceilings OL steps must not exceed (docs/history/performance-audit.md, measured 16 December 2026 on main 24b0a7c8). Sizes: measured + 5%. Times: measured + about 25% (one run is noisy: rerun before calling a miss). ms unless named.",
+  "size": { "pageBytes": 12625000, "pageGzipBytes": 4120000, "artifactBytes": 12625000 },
+  "start": { "scriptKBCompiled": 6600, "usedPctMin": 30 },
+  "laptop": { "first.fcp": 450, "first.homeUsable": 700, "first.blocking": 150, "dashboard.usable": 400, "dashboard.longest": 380, "repeat.homeUsable": 550, "memoryHome.heapMB": 15 },
+  "phone": { "first.fcp": 4000, "first.homeUsable": 5800, "first.blocking": 1900, "first.longest": 950, "dashboard.usable": 2400, "dashboard.longest": 2000, "repeat.homeUsable": 3200 },
+  "slow": { "fileRead.usable": 1200, "dashboardMade.usable": 1700, "editOpen.usable": 1300, "tilePick.usable": 350, "tileChartType.usable": 700, "tileWidth6.usable": 700, "tileMove.usable": 950, "editDone.usable": 700, "settingsOpen.usable": 200, "deckMade.usable": 900, "slideEditOpen.usable": 750, "slideTyping.input": 80, "presentStart.usable": 250, "presentNext.usableMax": 300, "memAfterPresent.heapMB": 36 },
+  "soak": { "end.heapMB": 80 }
+}

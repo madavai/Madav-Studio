@@ -1,0 +1,728 @@
+{
+ "why": "What the window's Paste kept of each of these tables, recorded on 23 December 2026 on main (caa2966a) before step NE1 took Paste and Type in out: `text` as it was pasted, `rec` the record kept, `out` the rows it said it did not count. The walk pastes the same text into a data source started empty and holds the record it keeps against it (the block \"NE1: a data source started empty\"). Never written again by the rules under check.",
+ "tables": {
+  "plain": {
+   "text": "City\tVisits\nLyon\t12\nPorto\t30",
+   "rec": {
+    "title": "Pasted figures",
+    "source": {
+     "file": "Pasted figures.csv",
+     "rows": 2
+    },
+    "dims": {
+     "d0": [
+      "Lyon",
+      "Porto"
+     ]
+    },
+    "cols": [
+     "d0",
+     "m0"
+    ],
+    "sums": [
+     "m0"
+    ],
+    "labels": {
+     "d0": "City",
+     "m0": "Visits"
+    },
+    "month": "",
+    "rows": [
+     [
+      0,
+      12
+     ],
+     [
+      1,
+      30
+     ]
+    ],
+    "words": {
+     "m0": []
+    },
+    "typed": [
+     [
+      "City",
+      "Visits"
+     ],
+     [
+      "Lyon",
+      "12"
+     ],
+     [
+      "Porto",
+      "30"
+     ]
+    ],
+    "filters": [
+     "d0"
+    ]
+   },
+   "out": ""
+  },
+  "days": {
+   "text": "Order date\tRegion\tUnits\tRevenue\n2026-01-05\tNorth\t1\t120.50\n2026-02-11\tSouth\t2\t80\n2026-02-19\tNorth\t4\t1,240.25\n2026-03-02\tSouth\t3\t",
+   "rec": {
+    "title": "Pasted figures",
+    "source": {
+     "file": "Pasted figures.csv",
+     "rows": 4
+    },
+    "dims": {
+     "d0": [
+      "North",
+      "South"
+     ]
+    },
+    "cols": [
+     "d0",
+     "month",
+     "m0",
+     "m1"
+    ],
+    "sums": [
+     "m0",
+     "m1"
+    ],
+    "labels": {
+     "d0": "Region",
+     "month": "Order date",
+     "m0": "Units",
+     "m1": "Revenue"
+    },
+    "month": "month",
+    "rows": [
+     [
+      0,
+      "2026-01",
+      1,
+      120.5
+     ],
+     [
+      1,
+      "2026-02",
+      2,
+      80
+     ],
+     [
+      0,
+      "2026-02",
+      4,
+      1240.25
+     ],
+     [
+      1,
+      "2026-03",
+      3,
+      null
+     ]
+    ],
+    "words": {
+     "m0": [],
+     "m1": []
+    },
+    "typed": [
+     [
+      "Order date",
+      "Region",
+      "Units",
+      "Revenue"
+     ],
+     [
+      "2026-01-05",
+      "North",
+      "1",
+      "120.50"
+     ],
+     [
+      "2026-02-11",
+      "South",
+      "2",
+      "80"
+     ],
+     [
+      "2026-02-19",
+      "North",
+      "4",
+      "1,240.25"
+     ],
+     [
+      "2026-03-02",
+      "South",
+      "3",
+      ""
+     ]
+    ],
+    "filters": [
+     "d0"
+    ]
+   },
+   "out": ""
+  },
+  "dmy": {
+   "text": "Date\tShop\tSales\n13/01/2026\tA\t1.234,50\n02/02/2026\tB\t99,00\n25/03/2026\tA\t10,5",
+   "rec": {
+    "title": "Pasted figures",
+    "source": {
+     "file": "Pasted figures.csv",
+     "rows": 3
+    },
+    "dims": {
+     "d0": [
+      "A",
+      "B"
+     ]
+    },
+    "cols": [
+     "d0",
+     "month",
+     "m0"
+    ],
+    "sums": [
+     "m0"
+    ],
+    "labels": {
+     "d0": "Shop",
+     "month": "Date",
+     "m0": "Sales"
+    },
+    "month": "month",
+    "rows": [
+     [
+      0,
+      "2026-01",
+      1234.5
+     ],
+     [
+      1,
+      "2026-02",
+      99
+     ],
+     [
+      0,
+      "2026-03",
+      10.5
+     ]
+    ],
+    "words": {
+     "m0": []
+    },
+    "typed": [
+     [
+      "Date",
+      "Shop",
+      "Sales"
+     ],
+     [
+      "13/01/2026",
+      "A",
+      "1.234,50"
+     ],
+     [
+      "02/02/2026",
+      "B",
+      "99,00"
+     ],
+     [
+      "25/03/2026",
+      "A",
+      "10,5"
+     ]
+    ],
+    "filters": [
+     "d0"
+    ]
+   },
+   "out": ""
+  },
+  "words": {
+   "text": "Month\tTeam\tTickets\tSLA %\nJan 2026\tAlpha\t12\t95%\nJan 2026\tBeta\t9\t88%\nFeb 2026\tAlpha\t15\t91%\nFeb 2026\tBeta\t7\t97%\nTotal\t\t43\t",
+   "rec": {
+    "title": "Pasted figures",
+    "source": {
+     "file": "Pasted figures.csv",
+     "rows": 4
+    },
+    "dims": {
+     "d0": [
+      "Alpha",
+      "Beta"
+     ]
+    },
+    "cols": [
+     "d0",
+     "month",
+     "m0",
+     "m1"
+    ],
+    "sums": [
+     "m0",
+     "m1"
+    ],
+    "labels": {
+     "d0": "Team",
+     "month": "Month",
+     "m0": "Tickets",
+     "m1": "SLA %"
+    },
+    "month": "month",
+    "rows": [
+     [
+      0,
+      "2026-01",
+      12,
+      95
+     ],
+     [
+      1,
+      "2026-01",
+      9,
+      88
+     ],
+     [
+      0,
+      "2026-02",
+      15,
+      91
+     ],
+     [
+      1,
+      "2026-02",
+      7,
+      97
+     ]
+    ],
+    "avg": [
+     "m1"
+    ],
+    "words": {
+     "m0": [],
+     "m1": []
+    },
+    "typed": [
+     [
+      "Month",
+      "Team",
+      "Tickets",
+      "SLA %"
+     ],
+     [
+      "Jan 2026",
+      "Alpha",
+      "12",
+      "95%"
+     ],
+     [
+      "Jan 2026",
+      "Beta",
+      "9",
+      "88%"
+     ],
+     [
+      "Feb 2026",
+      "Alpha",
+      "15",
+      "91%"
+     ],
+     [
+      "Feb 2026",
+      "Beta",
+      "7",
+      "97%"
+     ],
+     [
+      "Total",
+      "",
+      "43",
+      ""
+     ]
+    ],
+    "filters": [
+     "d0"
+    ]
+   },
+   "out": "1 total row: not counted, so figures aren't doubled."
+  },
+  "money": {
+   "text": "Client\tAmount (€)\tRate\nOne\t€1,200.00\t0.5\nTwo\t€80.10\t0.75\nThree\t-€5\t1",
+   "rec": {
+    "title": "Pasted figures",
+    "source": {
+     "file": "Pasted figures.csv",
+     "rows": 3,
+     "currency": "EUR"
+    },
+    "dims": {
+     "d0": [
+      "One",
+      "Two",
+      "Three"
+     ]
+    },
+    "cols": [
+     "d0",
+     "m0",
+     "m1"
+    ],
+    "sums": [
+     "m0",
+     "m1"
+    ],
+    "labels": {
+     "d0": "Client",
+     "m0": "Amount (€)",
+     "m1": "Rate"
+    },
+    "month": "",
+    "rows": [
+     [
+      0,
+      1200,
+      0.5
+     ],
+     [
+      1,
+      80.1,
+      0.75
+     ],
+     [
+      2,
+      -5,
+      1
+     ]
+    ],
+    "avg": [
+     "m1"
+    ],
+    "words": {
+     "m0": [],
+     "m1": []
+    },
+    "typed": [
+     [
+      "Client",
+      "Amount (€)",
+      "Rate"
+     ],
+     [
+      "One",
+      "€1,200.00",
+      "0.5"
+     ],
+     [
+      "Two",
+      "€80.10",
+      "0.75"
+     ],
+     [
+      "Three",
+      "-€5",
+      "1"
+     ]
+    ],
+    "filters": [
+     "d0"
+    ]
+   },
+   "out": ""
+  },
+  "across": {
+   "text": "Region\tJan 2026\tFeb 2026\tMar 2026\nNorth\t1\t2\t3\nSouth\t4\t5\t6",
+   "rec": {
+    "title": "Pasted figures",
+    "source": {
+     "file": "Pasted figures.csv",
+     "rows": 6
+    },
+    "dims": {
+     "d0": [
+      "North",
+      "South"
+     ]
+    },
+    "cols": [
+     "d0",
+     "month",
+     "m0"
+    ],
+    "sums": [
+     "m0"
+    ],
+    "labels": {
+     "d0": "Region",
+     "month": "Month",
+     "m0": "Value"
+    },
+    "month": "month",
+    "rows": [
+     [
+      0,
+      "2026-01",
+      1
+     ],
+     [
+      0,
+      "2026-02",
+      2
+     ],
+     [
+      0,
+      "2026-03",
+      3
+     ],
+     [
+      1,
+      "2026-01",
+      4
+     ],
+     [
+      1,
+      "2026-02",
+      5
+     ],
+     [
+      1,
+      "2026-03",
+      6
+     ]
+    ],
+    "words": {
+     "m0": []
+    },
+    "typed": [
+     [
+      "Region",
+      "Jan 2026",
+      "Feb 2026",
+      "Mar 2026"
+     ],
+     [
+      "North",
+      "1",
+      "2",
+      "3"
+     ],
+     [
+      "South",
+      "4",
+      "5",
+      "6"
+     ]
+    ],
+    "filters": [
+     "d0"
+    ]
+   },
+   "out": ""
+  },
+  "title": {
+   "text": "\n\nSales by region\t\t\nRegion\tMonth\tUnits\nNorth\t2026-01\t3\nSouth\t2026-02\tn/a\nGrand total\t\t3\n\n",
+   "rec": {
+    "title": "Pasted figures",
+    "source": {
+     "file": "Pasted figures.csv",
+     "rows": 2
+    },
+    "dims": {
+     "d0": [
+      "North",
+      "South"
+     ]
+    },
+    "cols": [
+     "d0",
+     "month",
+     "m0"
+    ],
+    "sums": [
+     "m0"
+    ],
+    "labels": {
+     "d0": "Region",
+     "month": "Month",
+     "m0": "Units"
+    },
+    "month": "month",
+    "rows": [
+     [
+      0,
+      "2026-01",
+      3
+     ],
+     [
+      1,
+      "2026-02",
+      null
+     ]
+    ],
+    "words": {
+     "m0": []
+    },
+    "typed": [
+     [
+      "Sales by region",
+      "",
+      ""
+     ],
+     [
+      "Region",
+      "Month",
+      "Units"
+     ],
+     [
+      "North",
+      "2026-01",
+      "3"
+     ],
+     [
+      "South",
+      "2026-02",
+      "n/a"
+     ],
+     [
+      "Grand total",
+      "",
+      "3"
+     ]
+    ],
+    "filters": [
+     "d0"
+    ]
+   },
+   "out": "1 grand total row, 1 title row: not counted, so figures aren't doubled."
+  },
+  "gaps": {
+   "text": "Name\t\tName\tUnits\na\tx\tb\t1\n\t\t\t\nc\ty\td\t2",
+   "rec": {
+    "title": "Pasted figures",
+    "source": {
+     "file": "Pasted figures.csv",
+     "rows": 1
+    },
+    "dims": {
+     "d0": [
+      "c"
+     ],
+     "d1": [
+      "y"
+     ],
+     "d2": [
+      "d"
+     ]
+    },
+    "cols": [
+     "d0",
+     "d1",
+     "d2",
+     "m0"
+    ],
+    "sums": [
+     "m0"
+    ],
+    "labels": {
+     "d0": "a",
+     "d1": "x",
+     "d2": "b",
+     "m0": "1"
+    },
+    "month": "",
+    "rows": [
+     [
+      0,
+      0,
+      0,
+      2
+     ]
+    ],
+    "words": {
+     "m0": []
+    },
+    "typed": [
+     [
+      "Name",
+      "",
+      "Name",
+      "Units"
+     ],
+     [
+      "a",
+      "x",
+      "b",
+      "1"
+     ],
+     [
+      "c",
+      "y",
+      "d",
+      "2"
+     ]
+    ],
+    "filters": [
+     "d0",
+     "d1",
+     "d2"
+    ]
+   },
+   "out": "1 title row: not counted, so figures aren't doubled."
+  },
+  "nohead": {
+   "text": "Lyon\t12\nPorto\t30\nNice\t7",
+   "rec": {
+    "title": "Pasted figures",
+    "source": {
+     "file": "Pasted figures.csv",
+     "rows": 2
+    },
+    "dims": {
+     "d0": [
+      "Porto",
+      "Nice"
+     ]
+    },
+    "cols": [
+     "d0",
+     "m0"
+    ],
+    "sums": [
+     "m0"
+    ],
+    "labels": {
+     "d0": "Lyon",
+     "m0": "12"
+    },
+    "month": "",
+    "rows": [
+     [
+      0,
+      30
+     ],
+     [
+      1,
+      7
+     ]
+    ],
+    "words": {
+     "m0": []
+    },
+    "typed": [
+     [
+      "Lyon",
+      "12"
+     ],
+     [
+      "Porto",
+      "30"
+     ],
+     [
+      "Nice",
+      "7"
+     ]
+    ],
+    "filters": [
+     "d0"
+    ]
+   },
+   "out": ""
+  }
+ }
+}

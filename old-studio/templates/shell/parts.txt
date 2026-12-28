@@ -1,0 +1,41 @@
+# The parts of templates/shell.js, in their order (step RS7; engine/parts.py joins them as they are).
+# the router's tables, names the owner can change, the one divider, the one colour control
+head.js
+# the bar and its plan (no More since plan step U14)
+bar.js
+# the rail one click from reading: the pill Add and the rail it opens (plan step RL1)
+rail.js
+# the basket of Collect while reading: its pill and its menu (step OL-SD)
+basket.js
+# what views get, the dropdown's list, views and history, full screen, the theme switch, the portal as one file, files of information, the report to print
+views.js
+# Settings, Settings > App colour, download
+settings.js
+# Settings > Admin Control: the core engine's switches, a row per capability, both rails (plan step OL0)
+admin.js
+# documents, matching columns, Bring your figures, Sources, a page from a file, backup and restore
+documents.js
+# earlier versions of a data source: what their list asks of the shell (step VS1)
+versions.js
+# a source watches a folder (plan step U12)
+watched.js
+# "Choose from my drive", a drive's own sign-in window (plan step U13)
+drive.js
+# the company's settings, the default theme's cover and closing, what content slides wear, Design themes, the editing screen's way to a theme
+themes.js
+# a reader's own slides, tiles on a slide's canvas, a new slide, a slide's canvas, a page as a slide, Organization as a presentation
+slides.js
+# presentations, their own cover and closing, one experience, a page of slides, Undo and Redo of slides, the pencil
+decks.js
+# Archive and Recently deleted, saved views, what needs attention, keyboard shortcuts and help
+archive.js
+# languages: how the app speaks one; its words (languages.js beside this) are the script `shell-words`, after the first screen (step SZ1)
+speak.js
+# a presentation brought in from a file, templates and the Templates screen, saving as a template, a slide file on any slide
+templates.js
+# each person's own work in their object of the shared store (step SC-store with DM1)
+mine.js
+# the example every browser gets once: the fictional company's dashboards, How to and presentation (step NV1)
+example.js
+# the Sections window, roles, the audit trail, the shared store, the assistant
+shared.js

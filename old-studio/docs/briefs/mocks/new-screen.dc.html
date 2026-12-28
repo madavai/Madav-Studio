@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The New screen</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:"Madav Display";src:url("/_blob/b6a387e2d1e1f8db35b5f227fa3ec949") format("woff2");font-weight:340 640;font-style:normal}
+@font-face{font-family:"Madav Display";src:url("/_blob/8a14ca39f1277d5cf2bd22ab3531665d") format("woff2");font-weight:340 640;font-style:italic}
+@font-face{font-family:"Source Serif 4";src:url("/_blob/c086702f2f567c136364a84ffb50d52d") format("woff2");font-weight:200 900;font-style:normal}
+body{margin:0}
+.mk{--canvas:rgb(252,251,248);--panel:#fff;--tint:rgba(62,55,42,.05);--line:rgba(62,55,42,.12);--line2:rgba(62,55,42,.24);--tx:rgb(38,34,26);--tx2:rgb(92,85,74);--tx3:rgb(120,112,98);--rest:0 1px 2px rgba(62,55,42,.06),0 3px 8px rgba(62,55,42,.07);--float:0 12px 32px rgba(62,55,42,.16);--at:color-mix(in srgb,var(--acc) 10%,transparent);--deep:color-mix(in srgb,var(--acc) 38%,#0b0a08)}
+.mk.dark{--canvas:rgb(23,21,18);--panel:rgb(32,31,28);--tint:rgba(233,228,220,.07);--line:rgba(233,228,220,.11);--line2:rgba(233,228,220,.22);--tx:rgb(239,234,226);--tx2:rgb(170,163,150);--tx3:rgb(156,149,137);--rest:inset 0 1px 0 rgba(233,228,220,.05),0 3px 6px rgba(0,0,0,.35);--float:0 12px 32px rgba(0,0,0,.45);--at:color-mix(in srgb,var(--acc) 16%,transparent)}
+.mk button{font:inherit;color:inherit;cursor:pointer}
+.mk button:focus-visible,.mk input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.tl{font-family:"Madav Display",Georgia,"Times New Roman",serif}
+.pk{position:relative;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:9px;box-shadow:var(--rest);transition:background .12s cubic-bezier(.33,.02,.2,1),border-color .12s cubic-bezier(.33,.02,.2,1)}
+.pk:hover{background:var(--at)}
+.pk.on{border-color:var(--acc);background:var(--at);box-shadow:var(--rest),inset 0 0 0 1px var(--acc)}
+.tk{position:absolute;top:10px;right:10px;width:20px;height:20px;border-radius:50%;background:var(--acc);color:#fff;display:none;place-items:center}
+.on>.tk{display:grid}
+.sg{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px;border:0;border-radius:6px;background:transparent;font-weight:500;white-space:nowrap}
+.sg:hover{background:var(--at)}.sg.on{background:var(--acc);color:#fff}
+.bt{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 14px;border-radius:9px;border:1px solid var(--line);background:var(--panel);font-weight:500;white-space:nowrap}
+.bt:hover{background:var(--at)}.bt.pri{background:var(--acc);border-color:transparent;color:#fff}.bt.pri:disabled{opacity:.45;cursor:default}
+.ch{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px;border:1px solid var(--line);border-radius:9px;background:var(--panel);font-weight:500;white-space:nowrap}.ch:hover{background:var(--at)}.ch.on{background:var(--acc);border-color:transparent;color:#fff}
+.bd{min-width:18px;height:18px;padding:0 4px;box-sizing:border-box;border-radius:9px;background:var(--deep);color:#fff;font-size:12.5px;line-height:18px;text-align:center}
+.t1{background:var(--acc)}.t2{background:color-mix(in srgb,var(--acc) 76%,#000)}.t3{background:color-mix(in srgb,var(--acc) 54%,#000)}
+@media (max-width:640px){.sg span{display:none}}
+@media (prefers-reduced-motion:reduce){.pk{transition:none}}
+</style>
+</helmet>
+<div class="{{rootCls}}" style="--acc: {{accent}}; min-height: 100vh; box-sizing: border-box; padding: 24px 16px; background: var(--canvas); color: var(--tx); font-family: 'Source Serif 4', 'Segoe UI', system-ui, sans-serif; font-size: 14px; line-height: 1.5; display: flex; justify-content: center; align-items: flex-start">
+<div style="width: 100%; max-width: 1240px; background: var(--panel); border: 1px solid var(--line); border-radius: 9px; box-shadow: var(--float); display: flex; flex-direction: column">
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding: 24px 24px 20px">
+<span class="t1" aria-hidden="true" style="flex: none; width: 44px; height: 44px; border-radius: 9px; color: #fff; display: grid; place-items: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{kindIcon}}"></path></svg></span>
+<div style="flex: 1 1 300px; min-width: 0">
+<h1 class="tl" style="margin: 0; font-size: 22px; line-height: 1.25; font-weight: 500">Start a <em style="color: var(--acc)">{{kindWord}}.</em></h1>
+<p style="margin: 2px 0 0; color: var(--tx2)">Choose how to start, then pick what goes in. Everything is on this one screen.</p>
+</div>
+<div role="group" aria-label="What to start" style="display: flex; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 9px; background: var(--canvas)">
+<sc-for list="{{kinds}}" as="k" hint-placeholder-count="3">
+<button type="button" class="{{k.cls}}" aria-pressed="{{k.on}}" aria-label="{{k.label}}" onClick="{{k.pick}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{k.d}}"></path></svg><span>{{k.label}}</span></button>
+</sc-for>
+</div>
+<button type="button" class="bt" aria-label="Close" style="width: 32px; padding: 0; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+
+<div style="padding: 0 24px">
+<h2 class="tl" style="margin: 0 0 12px; font-size: 16px; line-height: 1.25; font-weight: 600">1. How do you want to start?</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px">
+<sc-for list="{{ways}}" as="w" hint-placeholder-count="3">
+<button type="button" class="{{w.cls}}" aria-pressed="{{w.on}}" onClick="{{w.pick}}" style="display: flex; align-items: center; gap: 16px; padding: 16px 40px 16px 16px; min-height: 84px">
+<span class="{{w.tone}}" aria-hidden="true" style="flex: none; width: 52px; height: 52px; border-radius: 9px; color: #fff; display: grid; place-items: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{w.d}}"></path></svg></span>
+<span style="min-width: 0; display: flex; flex-direction: column; gap: 2px"><b class="tl" style="font-size: 16px; line-height: 1.25; font-weight: 600">{{w.name}}</b><span style="font-size: 12.5px; color: var(--tx2)">{{w.line}}</span></span>
+<span class="tk" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"></path></svg></span>
+</button>
+</sc-for>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 24px; padding: 24px; align-items: flex-start">
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+
+<sc-if value="{{showHint}}" hint-placeholder-val="{{true}}">
+<div style="border: 1px dashed var(--line2); border-radius: 9px; padding: 32px 16px; text-align: center; color: var(--tx2)">Pick one of the three above. What you can choose from shows here at once.</div>
+</sc-if>
+
+<sc-if value="{{showList}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px">
+<h2 class="tl" style="margin: 0; font-size: 16px; line-height: 1.25; font-weight: 600; flex: 1 1 200px">{{listHead}}</h2>
+<label style="flex: 0 1 300px; display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--panel); color: var(--tx3)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4"></path></svg><input type="search" value="{{q}}" onChange="{{setQ}}" placeholder="Search" aria-label="Search" style="flex: 1; min-width: 0; border: 0; background: transparent; color: var(--tx); font: inherit"></label>
+</div>
+</sc-if>
+
+<sc-if value="{{showSources}}" hint-placeholder-val="{{false}}">
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px">
+<sc-for list="{{sources}}" as="s" hint-placeholder-count="6">
+<button type="button" class="{{s.cls}}" aria-pressed="{{s.on}}" onClick="{{s.pick}}" style="display: flex; align-items: center; gap: 12px; padding: 12px 36px 12px 12px; height: 84px">
+<span aria-hidden="true" style="flex: none; width: 40px; height: 40px; border-radius: 9px; background: var(--at); color: var(--acc); display: grid; place-items: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"></path></svg></span>
+<span style="min-width: 0; display: flex; flex-direction: column; gap: 2px"><b class="tl" style="font-weight: 500; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{s.name}}</b><span style="font-size: 12.5px; color: var(--tx2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{s.line}}</span><span style="font-size: 12.5px; color: var(--tx3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{s.more}}</span></span>
+<span class="tk" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"></path></svg></span>
+</button>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{showPieces}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{chips}}" as="c" hint-placeholder-count="6">
+<button type="button" class="{{c.cls}}" aria-pressed="{{c.on}}" onClick="{{c.pick}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{c.d}}"></path></svg>{{c.name}}<sc-if value="{{c.n}}" hint-placeholder-val="{{false}}"><span class="bd">{{c.n}}</span></sc-if></button>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding-bottom: 8px; border-bottom: 1px solid var(--line)">
+<b class="tl" style="flex: 1 1 200px; min-width: 0; font-weight: 500">{{pieceHead}}</b>
+<span style="font-size: 12.5px; color: var(--tx2)">{{pieceCount}}</span>
+<button type="button" class="bt" onClick="{{pieceAll}}">{{pieceAllWord}}</button>
+</div>
+</sc-if>
+
+<sc-if value="{{showDashes}}" hint-placeholder-val="{{false}}">
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px">
+<sc-for list="{{tiles}}" as="d" hint-placeholder-count="6">
+<button type="button" class="{{d.cls}}" aria-pressed="{{d.on}}" onClick="{{d.pick}}" style="display: flex; flex-direction: column; gap: 10px; padding: 12px">
+<span aria-hidden="true" style="height: 124px; border-radius: 6px; border: 1px solid var(--line); background: var(--panel); display: flex; flex-direction: column; gap: 4px; padding: 10px; box-sizing: border-box; overflow: hidden">
+<span style="font-size: 9px; line-height: 1.2; color: var(--tx2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{d.name}}</span>
+<sc-if value="{{d.fig}}" hint-placeholder-val="{{false}}"><span class="tl" style="font-size: 24px; line-height: 1.1; font-weight: 500; color: var(--acc)">{{d.fig}}</span></sc-if>
+<sc-if value="{{d.isBars}}" hint-placeholder-val="{{false}}"><span style="flex: 1; display: flex; align-items: flex-end; gap: 4px"><sc-for list="{{d.bars}}" as="b" hint-placeholder-count="8"><span class="{{b.tone}}" style="flex: 1; border-radius: 2px 2px 0 0; height: {{b.h}}"></span></sc-for></span></sc-if>
+<sc-if value="{{d.isLine}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 100 40" preserveAspectRatio="none" style="flex: 1; width: 100%; min-height: 0"><polygon points="{{d.area}}" fill="var(--at)"></polygon><polyline points="{{d.pts}}" fill="none" stroke="var(--acc)" stroke-width="1.5" vector-effect="non-scaling-stroke"></polyline></svg></sc-if>
+<sc-if value="{{d.isGauge}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 100 56" style="flex: 1; min-height: 0"><path d="M12 52 A38 38 0 0 1 88 52" fill="none" stroke="var(--line)" stroke-width="10" stroke-linecap="round"></path><path d="M12 52 A38 38 0 0 1 84 34" fill="none" stroke="var(--acc)" stroke-width="10" stroke-linecap="round"></path></svg></sc-if>
+</span>
+<span style="min-width: 0; display: flex; flex-direction: column; gap: 2px"><b class="tl" style="font-weight: 500; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{d.name}}</b><span style="font-size: 12.5px; color: var(--tx2)">{{d.line}}</span></span>
+<span class="tk" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"></path></svg></span>
+</button>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{showSlides}}" hint-placeholder-val="{{false}}">
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px">
+<sc-for list="{{slides}}" as="sl" hint-placeholder-count="6">
+<button type="button" class="{{sl.cls}}" aria-pressed="{{sl.on}}" onClick="{{sl.pick}}" style="display: flex; flex-direction: column; gap: 8px; padding: 10px">
+<span aria-hidden="true" style="aspect-ratio: 16 / 9; width: 100%; border-radius: 6px; border: 1px solid var(--line); background: {{sl.bg}}; color: {{sl.ink}}; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px; padding: 10px; overflow: hidden">
+<span style="font-family: 'Madav Text', Inter, system-ui, sans-serif; font-size: 9.5px; line-height: 1.2; font-weight: 700">{{sl.title}}</span>
+<sc-if value="{{sl.isCards}}" hint-placeholder-val="{{false}}"><span style="flex: 1; display: flex; gap: 4px"><sc-for list="{{sl.cards}}" as="cd" hint-placeholder-count="5"><span style="flex: 1; border-radius: 3px; background: var(--at); padding: 4px; font-size: 7px; font-weight: 700; color: var(--deep)">{{cd}}</span></sc-for></span></sc-if>
+<sc-if value="{{sl.isBars}}" hint-placeholder-val="{{false}}"><span style="flex: 1; display: flex; align-items: flex-end; gap: 5px; padding-right: 30%"><sc-for list="{{sl.bars}}" as="b" hint-placeholder-count="5"><span class="{{b.tone}}" style="flex: 1; border-radius: 2px 2px 0 0; height: {{b.h}}"></span></sc-for></span></sc-if>
+<sc-if value="{{sl.isLine}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 100 40" preserveAspectRatio="none" style="flex: 1; width: 100%; min-height: 0"><polyline points="{{sl.pts}}" fill="none" stroke="var(--acc)" stroke-width="3" vector-effect="non-scaling-stroke" stroke-linejoin="round"></polyline></svg></sc-if>
+<span style="font-size: 6px; opacity: .7; text-align: right">BRENVO</span>
+</span>
+<span style="min-width: 0; display: flex; flex-direction: column; gap: 2px"><b class="tl" style="font-weight: 500; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{sl.name}}</b><span style="font-size: 12.5px; color: var(--tx2)">{{sl.line}}</span></span>
+<span class="tk" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"></path></svg></span>
+</button>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{showBlank}}" hint-placeholder-val="{{false}}">
+<div style="border: 1px solid var(--line); border-radius: 9px; background: var(--at); padding: 32px 16px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center">
+<b class="tl" style="font-size: 16px; font-weight: 600">{{blankHead}}</b>
+<span style="color: var(--tx2); max-width: 520px">{{blankLine}}</span>
+</div>
+</sc-if>
+
+<sc-if value="{{showUpload}}" hint-placeholder-val="{{false}}">
+<div style="border: 2px dashed var(--acc); border-radius: 9px; background: var(--at); padding: 32px 16px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center">
+<span class="t1" aria-hidden="true" style="width: 52px; height: 52px; border-radius: 9px; color: #fff; display: grid; place-items: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"></path></svg></span>
+<b class="tl" style="font-size: 16px; font-weight: 600">Drop a file here</b>
+<span style="color: var(--tx2); max-width: 520px">{{upLine}}</span>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 8px">
+<sc-for list="{{upWays}}" as="u" hint-placeholder-count="1"><button type="button" class="{{u.cls}}" onClick="{{u.pick}}">{{u.name}}</button></sc-for>
+</div>
+</div>
+</sc-if>
+
+</div>
+
+<aside style="flex: 1 1 280px; max-width: 420px; min-width: 0; border: 1px solid var(--line); border-radius: 9px; background: var(--canvas); padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 12.5px; color: var(--tx3)">2. What you get</span>
+<div style="display: flex; align-items: center; gap: 12px">
+<span class="t1" aria-hidden="true" style="flex: none; width: 40px; height: 40px; border-radius: 9px; color: #fff; display: grid; place-items: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{kindIcon}}"></path></svg></span>
+<b class="tl" style="font-size: 16px; line-height: 1.25; font-weight: 600; min-width: 0">{{sumTitle}}</b>
+</div>
+<span style="color: var(--tx2)">{{sumLine}}</span>
+<sc-for list="{{facts}}" as="f" hint-placeholder-count="2">
+<div style="display: flex; gap: 12px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 12.5px"><span style="flex: none; width: 96px; color: var(--tx3)">{{f.k}}</span><span style="min-width: 0">{{f.v}}</span></div>
+</sc-for>
+</aside>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 16px 24px; border-top: 1px solid var(--line)">
+<span role="status" style="flex: 1 1 240px; color: var(--tx2)">{{footText}}</span>
+<button type="button" class="bt">Close</button>
+<button type="button" class="bt pri" disabled="{{cant}}" onClick="{{create}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Create</button>
+</div>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#06aefe","options":["#06aefe","#3fae49","#d95926","#8250df"]},"dark":{"editor":"boolean","default":false},"$preview":{"width":1360,"height":840}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { kind: 'dashboard', way: { dashboard: 'have', deck: 'have', source: 'upload' }, src: '', copy: '', tiles: {}, dsel: '', psel: 0, slides: {}, q: '', made: false, up: '' }; }
+  renderVals() {
+    const S = this.state, set = (o) => this.setState(Object.assign({ made: false }, o));
+    const IC = {
+      dashboard: 'M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z',
+      deck: 'M2 3h20M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3M7 21l5-5 5 5',
+      source: 'M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6',
+      blank: 'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM12 8v8M8 12h8',
+      have: 'M9 9h11a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V10a1 1 0 0 1 1-1zM5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1',
+      upload: 'M12 15V3M7 8l5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4',
+      sheet: 'M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 9h18M3 15h18M9 3v18'
+    };
+    const KW = { dashboard: 'dashboard', deck: 'presentation', source: 'data source' };
+    const kinds = [['dashboard', 'Dashboards'], ['deck', 'Presentations'], ['source', 'Data sources']].map(([id, label]) => ({ label, d: IC[id], on: S.kind === id, cls: 'sg' + (S.kind === id ? ' on' : ''), pick: () => set({ kind: id, q: '' }) }));
+    const WAYS = {
+      dashboard: [['blank', 'Blank dashboard', 'An empty dashboard, ready to add to', IC.blank], ['data', 'From a data source', 'Its figures fill the new dashboard', IC.source], ['have', 'From an existing dashboard', 'Pick tiles of the dashboards you have', IC.have]],
+      deck: [['blank', 'Blank presentation', 'One empty slide in the theme you choose', IC.blank], ['upload', 'Upload', 'A slide file or a template file of your own', IC.upload], ['have', 'From an existing presentation', 'Pick slides of the presentations you have', IC.have]],
+      source: [['upload', 'Upload', 'A file, a folder or a drive', IC.upload], ['blank', 'Blank data source', 'An empty sheet to type or paste into', IC.sheet], ['have', 'From an existing data source', 'A copy of one you already have', IC.have]]
+    };
+    const way = S.way[S.kind] || '';
+    const ways = WAYS[S.kind].map(([id, name, line, d], i) => ({ name, line, d, tone: 't' + (i + 1), on: way === id, cls: 'pk' + (way === id ? ' on' : ''), pick: () => set({ way: Object.assign({}, S.way, { [S.kind]: id }), q: '' }) }));
+    const SRC = [['Sales', 'sales-orders.xlsx', '93,781 rows', '24 columns'], ['Service', 'service-tickets.xlsx', '38,698 rows', '21 columns'], ['Finance', 'finance.xlsx', '5,043 rows', '11 columns'], ['Production', 'production.xlsx', '16,254 rows', '19 columns'], ['Marketing', 'marketing.xlsx', '11,977 rows', '18 columns'], ['Suppliers', 'supplier-deliveries.xlsx', '18,153 rows', '19 columns'], ['People', 'people-2026.xlsx', '26,475 rows', '18 columns'], ['People roster', 'people-2026.xlsx', '1,473 rows', '19 columns'], ['Finance by department', 'finance.xlsx', '5,043 rows', '10 columns'], ['Executive overview', 'Typed figures', '8 rows', '8 columns'], ['Targets for 2027', 'Typed figures', '3 rows', '3 columns'], ['How to', 'sales-orders.xlsx', '93,781 rows', '24 columns']];
+    const q = S.q.trim().toLowerCase(), hit = (t) => !q || t.toLowerCase().indexOf(q) >= 0;
+    const copying = S.kind === 'source', cur = copying ? S.copy : S.src;
+    const sources = SRC.filter((s) => hit(s[0] + ' ' + s[1])).map(([name, file, rows, cols]) => ({ name, line: file, more: rows + ' · ' + cols, on: cur === name, cls: 'pk' + (cur === name ? ' on' : ''), pick: () => set(copying ? { copy: name } : { src: name }) }));
+    const bars = (seed, n) => Array.from({ length: n }, (x, j) => ({ h: 25 + (seed * 37 + j * 53) % 70 + '%', tone: 't' + ((seed + j) % 3 + 1) }));
+    const pts = (seed) => Array.from({ length: 8 }, (x, j) => (j * 100 / 7).toFixed(0) + ',' + (34 - (seed * 13 + j * 29) % 26)).join(' ');
+    const SALES = [['Revenue and days to deliver, month by month', 'bars'], ['Revenue 2026 against the plan', 'gauge'], ['Bicycles sold in 2026', 'line', '39,302'], ['Gross profit in 2026', 'line', '51.37M'], ['Days to deliver in 2026', 'fig', '13.4'], ['What changed from 2025 to 2026', 'bars'], ['Discount as a share of revenue', 'line'], ['Revenue against the same month a year before', 'bars']];
+    const SAMPLE = [['The total', 'fig', '26.9M'], ['Month by month', 'bars'], ['The trend', 'line'], ['Against the target', 'gauge'], ['The ten largest', 'bars'], ['This year against last', 'line']];
+    const dsel = S.dsel || 'Sales', tl = (name) => (name === 'Sales' ? SALES : SAMPLE);
+    const nOf = (pre) => Object.keys(S.tiles).filter((k) => S.tiles[k] && k.indexOf(pre + '|') === 0).length;
+    const tileKeys = tl(dsel).map((x) => dsel + '|' + x[0]), tFull = tileKeys.every((k) => S.tiles[k]);
+    const tiles = tl(dsel).filter((x) => hit(x[0])).map(([name, kind, fig], i) => { const k = dsel + '|' + name, on = !!S.tiles[k], p = pts(i + dsel.length);
+      return { name, line: dsel + ' · your own KPI', fig: fig || '', isBars: kind === 'bars', isLine: kind === 'line', isGauge: kind === 'gauge', bars: bars(i + dsel.length, 9), pts: p, area: '0,40 ' + p + ' 100,40', on, cls: 'pk' + (on ? ' on' : ''), pick: () => set({ tiles: Object.assign({}, S.tiles, { [k]: !on }) }) }; });
+    const nTiles = Object.keys(S.tiles).filter((k) => S.tiles[k]).length, fromD = SRC.map((s) => s[0]).filter((n) => nOf(n));
+    const DK = [['Brenvo 2026: the year, and what we ask for 2027', [['The year in five figures', '2026: growth through a hard spring', 'cards'], ['Agenda', 'What we will cover', 'cards'], ['The year as a road', 'From the spring\u2019s low to September\u2019s record', 'line'], ['Revenue', 'Revenue grew in every quarter, the spring least', 'bars'], ['What changed', 'The flagship carried the growth', 'bars'], ['Products', 'The flagship is already third', 'bars'], ['Where we sell', 'Two countries carry half of revenue', 'bars'], ['Channels', 'Online grew fastest: +48%', 'bars'], ['The second quarter', 'One late supplier, May at 78% of plan', 'line'], ['What it cost', 'The spring cost 7.9 m', 'bars'], ['How it was fixed', 'The fixes held: the rating is back', 'line'], ['People', 'Plant 2 grew; fewer people left', 'bars'], ['Money', 'The year closed above budget', 'bars'], ['What if', 'Every 5% on price is worth 7.5 m', 'line'], ['Decisions', 'Four decisions we ask for today', 'cards'], ['Targets', 'Three targets for 2027', 'cards'], ['Thank you', 'Thank you', 'cover']]],
+      ['Sales review, third quarter (sample)', [['Cover', 'Sales review, third quarter', 'cover'], ['Revenue by month', 'Revenue by month', 'bars'], ['The top ten dealers', 'The top ten dealers', 'bars'], ['Online and shops', 'Online and shops', 'line'], ['Next steps', 'Next steps', 'cards']]],
+      ['Supplier update (sample)', [['Cover', 'Supplier update', 'cover'], ['Deliveries on time', 'Deliveries on time', 'line'], ['Late by supplier', 'Late by supplier', 'bars'], ['What we ask', 'What we ask', 'cards']]]];
+    const psel = S.psel || 0, CARDS = ['151.1 m', '39,302', '51.37M', '1.7%', '4.34'];
+    const nIn = (di) => Object.keys(S.slides).filter((k) => S.slides[k] && k.indexOf(di + ':') === 0).length;
+    const slKeys = DK[psel][1].map((x, i) => psel + ':' + i), sFull = slKeys.every((k) => S.slides[k]);
+    const slides = DK[psel][1].map((x, i) => [x, i]).filter((x) => hit(x[0][0] + ' ' + x[0][1])).map(([[name, title, kind], i]) => { const k = psel + ':' + i, on = !!S.slides[k], cover = kind === 'cover';
+      return { name, title, line: 'Slide ' + (i + 1), bg: cover ? 'var(--deep)' : '#fff', ink: cover ? '#fff' : 'var(--deep)', isCards: kind === 'cards', cards: CARDS.slice(0, 3 + i % 3), isBars: kind === 'bars', bars: bars(i + 3, 5), isLine: kind === 'line', pts: pts(i + 1), on, cls: 'pk' + (on ? ' on' : ''), pick: () => set({ slides: Object.assign({}, S.slides, { [k]: !on }) }) }; });
+    const nSl = Object.keys(S.slides).filter((k) => S.slides[k]).length;
+    const allSet = (keys, cur, full, name) => () => { const o = Object.assign({}, cur); keys.forEach((k) => { o[k] = !full; }); set({ [name]: o }); };
+    const showSources = (S.kind === 'dashboard' && way === 'data') || (S.kind === 'source' && way === 'have');
+    const showDashes = S.kind === 'dashboard' && way === 'have', showSlides = S.kind === 'deck' && way === 'have';
+    const showBlank = way === 'blank', showUpload = way === 'upload';
+    const UP = S.kind === 'deck' ? [['file', 'Choose a file']] : [['file', 'Choose a file'], ['folder', 'Connect a folder'], ['drive', 'Connect a drive']];
+    const upWays = UP.map(([id, name], i) => ({ name, cls: 'bt' + (i === 0 ? ' pri' : ''), pick: () => set({ up: id }) }));
+    let sumTitle = 'Nothing chosen yet', sumLine = 'Choose one of the three ways to start.', facts = [], ok = false, foot = 'Step 1: choose how to start.';
+    const theme = { k: 'Theme', v: 'Standard' };
+    if (S.kind === 'dashboard') {
+      if (way === 'blank') { sumTitle = 'A blank dashboard'; sumLine = 'Opens empty, ready for charts, tables, text and pictures.'; ok = true; foot = 'Ready to create.'; }
+      if (way === 'data') { const s = SRC.find((x) => x[0] === S.src); foot = sources.length + ' data sources'; if (s) { sumTitle = 'A dashboard from ' + s[0]; sumLine = 'Opens with the figures of this data source.'; facts = [{ k: 'File', v: s[1] }, { k: 'Size', v: s[2] + ', ' + s[3] }]; ok = true; } else { sumTitle = 'A dashboard from a data source'; sumLine = 'Pick one data source on the left.'; } }
+      if (way === 'have') { foot = nTiles ? nTiles + ' tiles picked' : 'Pick tiles of any dashboard.'; sumTitle = 'A dashboard from your tiles'; sumLine = nTiles ? 'The tiles you picked, each as it looks today.' : 'Choose a dashboard in the row, then tick its tiles.'; facts = nTiles ? [{ k: 'Tiles', v: String(nTiles) }, { k: 'From', v: fromD.join(', ') }] : []; ok = nTiles > 0; }
+    } else if (S.kind === 'deck') {
+      if (way === 'blank') { sumTitle = 'A blank presentation'; sumLine = 'One empty slide, in the theme you choose.'; facts = [theme]; ok = true; foot = 'Ready to create.'; }
+      if (way === 'upload') { sumTitle = 'A presentation from your file'; sumLine = 'One Upload for both: a slide file and a template file.'; facts = [theme, { k: 'File', v: S.up ? 'Here the file chooser opens' : 'None chosen yet' }]; foot = 'Drop a file, or choose one.'; }
+      if (way === 'have') { sumTitle = 'A presentation from your slides'; sumLine = nSl ? 'The slides you picked, in the order shown.' : 'Choose a presentation in the row, then tick its slides.'; facts = [theme, { k: 'Slides', v: String(nSl) }]; ok = nSl > 0; foot = nSl ? nSl + ' slides picked' : DK.length + ' presentations'; }
+    } else {
+      if (way === 'upload') { sumTitle = 'A data source from your file'; sumLine = 'A file, a folder that stays connected, or a drive.'; facts = [{ k: 'Way', v: S.up === 'folder' ? 'A folder' : S.up === 'drive' ? 'A drive' : S.up ? 'A file' : 'None chosen yet' }]; foot = 'Drop a file, or choose a way.'; }
+      if (way === 'blank') { sumTitle = 'A blank data source'; sumLine = 'An empty sheet of cells. Type into it or paste.'; ok = true; foot = 'Ready to create.'; }
+      if (way === 'have') { foot = sources.length + ' data sources'; if (S.copy) { sumTitle = S.copy + ' copy'; sumLine = 'A copy of the data source ' + S.copy + '. The first stays as it is.'; ok = true; } else { sumTitle = 'A copy of a data source'; sumLine = 'Pick the data source to copy on the left.'; } }
+    }
+    if (S.made) foot = 'Created. This is a mock: in the app your new ' + KW[S.kind] + ' opens now.';
+    const BL = { dashboard: ['Nothing to pick', 'Create opens an empty dashboard. Add charts, tables, text and pictures there.'], deck: ['Nothing to pick', 'Create opens one empty slide in the theme shown at the right.'], source: ['Nothing to pick', 'Create opens an empty sheet of cells, ready to type into or paste.'] };
+    return {
+      rootCls: 'mk' + (this.props.dark ? ' dark' : ''), accent: this.props.accent ?? '#06aefe',
+      kinds, kindWord: KW[S.kind], kindIcon: IC[S.kind], ways,
+      showHint: !way, showList: showSources || showDashes || showSlides, showPieces: showDashes || showSlides,
+      chips: showSlides ? DK.map((d, i) => ({ name: d[0], d: IC.deck, n: nIn(i) ? String(nIn(i)) : '', on: psel === i, cls: 'ch' + (psel === i ? ' on' : ''), pick: () => set({ psel: i, q: '' }) })) : SRC.map((s) => ({ name: s[0], d: IC.dashboard, n: nOf(s[0]) ? String(nOf(s[0])) : '', on: dsel === s[0], cls: 'ch' + (dsel === s[0] ? ' on' : ''), pick: () => set({ dsel: s[0], q: '' }) })),
+      pieceHead: showSlides ? DK[psel][0] : dsel, pieceCount: showSlides ? DK[psel][1].length + ' slides' : tl(dsel).length + ' tiles', pieceAllWord: (showSlides ? sFull : tFull) ? 'Clear' : 'Pick all', pieceAll: showSlides ? allSet(slKeys, S.slides, sFull, 'slides') : allSet(tileKeys, S.tiles, tFull, 'tiles'), showSources, showDashes, showSlides, showBlank, showUpload,
+      listHead: showSlides ? '2. Pick the slides' : showDashes ? '2. Pick the tiles' : copying ? '2. Pick the data source to copy' : '2. Pick the data source',
+      q: S.q, setQ: (e) => set({ q: e.target.value }), sources, tiles, slides,
+      blankHead: BL[S.kind][0], blankLine: BL[S.kind][1],
+      upLine: S.kind === 'deck' ? 'A slide file opens as your presentation. A template file becomes a template to start from. One Upload does both.' : 'A spreadsheet, CSV or JSON file becomes a data source. A folder or a drive stays connected and brings its newest file.',
+      upWays, sumTitle, sumLine, facts, footText: foot, cant: !ok, create: () => this.setState({ made: true })
+    };
+  }
+}
+</script>
+</body>
+</html>

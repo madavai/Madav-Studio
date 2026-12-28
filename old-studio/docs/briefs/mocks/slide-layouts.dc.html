@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Slide layouts</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:"Madav Display";src:url("/_blob/b6a387e2d1e1f8db35b5f227fa3ec949") format("woff2");font-weight:340 640;font-style:normal}
+@font-face{font-family:"Madav Display";src:url("/_blob/8a14ca39f1277d5cf2bd22ab3531665d") format("woff2");font-weight:340 640;font-style:italic}
+@font-face{font-family:"Source Serif 4";src:url("/_blob/c086702f2f567c136364a84ffb50d52d") format("woff2");font-weight:200 900;font-style:normal}
+body{margin:0}
+.mk{--canvas:rgb(252,251,248);--panel:#fff;--tint:rgba(62,55,42,.05);--line:rgba(62,55,42,.12);--line2:rgba(62,55,42,.24);--tx:rgb(38,34,26);--tx2:rgb(92,85,74);--tx3:rgb(120,112,98);--rest:0 1px 2px rgba(62,55,42,.06),0 3px 8px rgba(62,55,42,.07);--float:0 12px 32px rgba(62,55,42,.16);--at:color-mix(in srgb,var(--acc) 10%,transparent);--deep:color-mix(in srgb,var(--acc) 38%,#0b0a08)}
+.mk.dark{--canvas:rgb(23,21,18);--panel:rgb(32,31,28);--tint:rgba(233,228,220,.07);--line:rgba(233,228,220,.11);--line2:rgba(233,228,220,.22);--tx:rgb(239,234,226);--tx2:rgb(170,163,150);--tx3:rgb(156,149,137);--rest:inset 0 1px 0 rgba(233,228,220,.05),0 3px 6px rgba(0,0,0,.35);--float:0 12px 32px rgba(0,0,0,.45);--at:color-mix(in srgb,var(--acc) 16%,transparent)}
+.mk button{font:inherit;color:inherit;cursor:pointer}
+.mk button:focus-visible,.mk input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.tl{font-family:"Madav Display",Georgia,"Times New Roman",serif}
+.pk{position:relative;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:9px;box-shadow:var(--rest);transition:background .12s cubic-bezier(.33,.02,.2,1),border-color .12s cubic-bezier(.33,.02,.2,1)}
+.pk:hover{background:var(--at)}
+.pk.on{border-color:var(--acc);background:var(--at);box-shadow:var(--rest),inset 0 0 0 1px var(--acc)}
+.tk{position:absolute;top:10px;right:10px;width:20px;height:20px;border-radius:50%;background:var(--acc);color:#fff;display:none;place-items:center}
+.on>.tk{display:grid}
+.sg{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px;border:0;border-radius:6px;background:transparent;font-weight:500;white-space:nowrap}
+.sg:hover{background:var(--at)}.sg.on{background:var(--acc);color:#fff}
+.bt{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 14px;border-radius:9px;border:1px solid var(--line);background:var(--panel);font-weight:500;white-space:nowrap}
+.bt:hover{background:var(--at)}.bt.pri{background:var(--acc);border-color:transparent;color:#fff}.bt.pri:disabled{opacity:.45;cursor:default}
+.ch{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px;border:1px solid var(--line);border-radius:9px;background:var(--panel);font-weight:500;white-space:nowrap}.ch:hover{background:var(--at)}.ch.on{background:var(--acc);border-color:transparent;color:#fff}
+.bd{min-width:18px;height:18px;padding:0 4px;box-sizing:border-box;border-radius:9px;background:var(--deep);color:#fff;font-size:12.5px;line-height:18px;text-align:center}
+.t1{background:var(--acc)}.t2{background:color-mix(in srgb,var(--acc) 76%,#000)}.t3{background:color-mix(in srgb,var(--acc) 54%,#000)}
+@media (max-width:640px){.sg span{display:none}}
+@media (prefers-reduced-motion:reduce){.pk{transition:none}}
+</style>
+</helmet>
+<div class="{{rootCls}}" style="--acc: {{accent}}; min-height: 100vh; box-sizing: border-box; padding: 24px 16px; background: var(--canvas); color: var(--tx); font-family: 'Source Serif 4', 'Segoe UI', system-ui, sans-serif; font-size: 14px; line-height: 1.5; display: flex; justify-content: center; align-items: flex-start">
+<div style="width: 100%; max-width: 1240px; background: var(--panel); border: 1px solid var(--line); border-radius: 9px; box-shadow: var(--float); display: flex; flex-direction: column">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding: 24px 24px 20px">
+<span class="t1" aria-hidden="true" style="flex: none; width: 44px; height: 44px; border-radius: 9px; color: #fff; display: grid; place-items: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 9h18M9 9v12"></path></svg></span>
+<div style="flex: 1 1 300px; min-width: 0">
+<h1 class="tl" style="margin: 0; font-size: 22px; line-height: 1.25; font-weight: 500">{{head}} <em style="color: var(--acc)">{{headEm}}</em></h1>
+<p style="margin: 2px 0 0; color: var(--tx2)">{{sub}}</p>
+</div>
+<div role="group" aria-label="What the card is opened for" style="display: flex; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 9px; background: var(--canvas)">
+<sc-for list="{{modes}}" as="m" hint-placeholder-count="2"><button type="button" class="{{m.cls}}" aria-pressed="{{m.on}}" onClick="{{m.pick}}"><span>{{m.name}}</span></button></sc-for>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; padding: 0 24px 24px; align-items: flex-start">
+<div style="flex: 1 1 420px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px">
+<sc-for list="{{layouts}}" as="l" hint-placeholder-count="8">
+<button type="button" class="{{l.cls}}" aria-pressed="{{l.on}}" onClick="{{l.pick}}" style="display: flex; flex-direction: column; gap: 8px; padding: 8px">
+<span aria-hidden="true" style="position: relative; aspect-ratio: 16 / 9; width: 100%; border-radius: 6px; border: 1px solid var(--line); background: #fff; overflow: hidden">
+<sc-for list="{{l.boxes}}" as="b" hint-placeholder-count="3"><span style="position: absolute; left: {{b.x}}; top: {{b.y}}; width: {{b.w}}; height: {{b.h}}; border-radius: 2px; background: {{b.bg}}"></span></sc-for>
+</span>
+<span style="font-size: 12.5px; font-weight: 500; text-align: center">{{l.name}}</span>
+<span class="tk" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"></path></svg></span>
+</button>
+</sc-for>
+</div>
+<div style="flex: 2 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 12.5px; color: var(--tx3)">{{prevWord}}</span>
+<div style="position: relative; aspect-ratio: 16 / 9; width: 100%; border-radius: 9px; border: 1px solid var(--line); background: #fff; box-shadow: var(--rest); overflow: hidden; color: var(--deep)">
+<sc-for list="{{parts}}" as="p" hint-placeholder-count="3">
+<div style="position: absolute; left: {{p.x}}; top: {{p.y}}; width: {{p.w}}; height: {{p.h}}; box-sizing: border-box; display: flex; flex-direction: column; justify-content: {{p.just}}; overflow: hidden">
+<sc-if value="{{p.isTitle}}" hint-placeholder-val="{{false}}"><span style="font-family: 'Madav Text', Inter, system-ui, sans-serif; font-size: clamp(13px, 2.3vw, 26px); line-height: 1.15; font-weight: 700">{{p.text}}</span></sc-if>
+<sc-if value="{{p.isText}}" hint-placeholder-val="{{false}}"><div style="display: flex; flex-direction: column; gap: 6px; color: #3a3630; font-size: clamp(9px, 1.15vw, 14px); line-height: 1.35"><sc-for list="{{p.lines}}" as="ln" hint-placeholder-count="3"><span>{{ln}}</span></sc-for></div></sc-if>
+<sc-if value="{{p.isChart}}" hint-placeholder-val="{{false}}"><div style="flex: 1; min-height: 0; display: flex; align-items: flex-end; gap: 6%; border-bottom: 1px solid var(--line2)"><span class="t1" style="flex: 1; height: 46%; border-radius: 3px 3px 0 0"></span><span class="t2" style="flex: 1; height: 62%; border-radius: 3px 3px 0 0"></span><span class="t1" style="flex: 1; height: 74%; border-radius: 3px 3px 0 0"></span><span class="t3" style="flex: 1; height: 96%; border-radius: 3px 3px 0 0"></span></div></sc-if>
+<sc-if value="{{p.isFig}}" hint-placeholder-val="{{false}}"><div style="flex: 1; border-radius: 6px; background: var(--at); padding: 6%; display: flex; flex-direction: column; justify-content: center"><span style="font-family: 'Madav Text', Inter, system-ui, sans-serif; font-size: clamp(12px, 2vw, 24px); font-weight: 700">{{p.text}}</span><span style="font-size: clamp(8px, 1vw, 12px); color: #3a3630">{{p.note}}</span></div></sc-if>
+<sc-if value="{{p.isPic}}" hint-placeholder-val="{{false}}"><div style="flex: 1; border-radius: 6px; background: var(--at); color: var(--acc); display: grid; place-items: center"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 16l5-5 4 4 3-3 6 6M15.5 8.5h.01"></path></svg></div></sc-if>
+<sc-if value="{{p.isEmpty}}" hint-placeholder-val="{{false}}"><div style="flex: 1; border: 1px dashed var(--line2); border-radius: 6px; display: grid; place-items: center; color: #7a7266; font-size: clamp(8px, 1vw, 12px)">{{p.text}}</div></sc-if>
+</div>
+</sc-for>
+<span style="position: absolute; right: 4%; bottom: 4%; font-size: 9px; font-weight: 700; letter-spacing: .08em; color: var(--acc)">BRENVO</span>
+</div>
+<span role="status" style="color: var(--tx2)">{{said}}</span>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 16px 24px; border-top: 1px solid var(--line)">
+<span style="flex: 1 1 240px; color: var(--tx2)">{{foot}}</span>
+<button type="button" class="bt">Cancel</button>
+<button type="button" class="bt pri" onClick="{{go}}">{{goWord}}</button>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#3fae49","options":["#3fae49","#06aefe","#d95926","#8250df"]},"dark":{"editor":"boolean","default":false},"$preview":{"width":1360,"height":780}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { mode: 'new', lay: 'chtext', done: false }; }
+  renderVals() {
+    const S = this.state, set = (o) => this.setState(Object.assign({ done: false }, o));
+    // a layout: boxes [kind, x, y, w, h] in per cent of the slide
+    const L = [['text', 'Title and text', [['title', 6, 8, 88, 16], ['text', 6, 30, 88, 56]]],
+      ['two', 'Two columns', [['title', 6, 8, 88, 16], ['text', 6, 30, 42, 56], ['text2', 52, 30, 42, 56]]],
+      ['chart', 'Title and chart', [['title', 6, 8, 88, 16], ['chart', 6, 30, 88, 56]]],
+      ['chtext', 'Chart and text', [['title', 6, 8, 88, 16], ['chart', 6, 30, 52, 56], ['text', 62, 30, 32, 56]]],
+      ['figs', 'Three figures', [['title', 6, 8, 88, 16], ['fig', 6, 32, 27, 34], ['fig2', 36.5, 32, 27, 34], ['fig3', 67, 32, 27, 34], ['text', 6, 72, 88, 16]]],
+      ['pic', 'Picture and text', [['pic', 0, 0, 44, 100], ['title', 50, 12, 44, 22], ['text', 50, 40, 44, 46]]],
+      ['sect', 'Section title', [['title', 10, 34, 80, 22], ['text', 10, 58, 80, 12]]],
+      ['blank', 'Blank', []]];
+    const filled = S.mode === 'change';
+    const C = { title: 'Revenue grew in every quarter, the spring least', text: ['Revenue 2026: 151.1 million euros, 18% above 2025.', 'The second quarter reached 91% of its plan.', 'September was the best month on record.'], text2: ['Online grew fastest: +48%.', 'Two countries carry half of revenue.'], fig: ['151.1 m', 'revenue'], fig2: ['39,302', 'bicycles sold'], fig3: ['4.34', 'rating'] };
+    const HOLD = { title: 'Add a title', text: 'Add a text', text2: 'Add a text', chart: 'Add a chart', fig: 'Add a figure', fig2: 'Add a figure', fig3: 'Add a figure', pic: 'Add a picture' };
+    const layouts = L.map(([id, name, bx]) => ({ name, on: S.lay === id, cls: 'pk' + (S.lay === id ? ' on' : ''), pick: () => set({ lay: id }),
+      boxes: bx.map(([k, x, y, w, h]) => ({ x: x + '%', y: y + '%', w: w + '%', h: (k === 'title' ? h * 0.55 : h) + '%', bg: k === 'title' ? 'var(--deep)' : k.indexOf('text') === 0 ? 'var(--line)' : k === 'chart' ? 'color-mix(in srgb,var(--acc) 55%,#fff)' : 'var(--at)' })) }));
+    const cur = L.find((l) => l[0] === S.lay);
+    const parts = cur[2].map(([k, x, y, w, h]) => { const base = k.replace(/[0-9]/g, ''), has = filled && (C[k] || base === 'chart');
+      const p = { x: x + '%', y: y + '%', w: w + '%', h: h + '%', just: base === 'title' && S.lay === 'sect' ? 'flex-end' : 'flex-start', isTitle: false, isText: false, isChart: false, isFig: false, isPic: false, isEmpty: false, text: '', note: '', lines: [] };
+      if (!has) { if (base === 'pic') p.isPic = true; else { p.isEmpty = true; p.text = HOLD[k]; } return p; }
+      if (base === 'title') { p.isTitle = true; p.text = C.title; } else if (base === 'text') { p.isText = true; p.lines = C[k]; } else if (base === 'chart') p.isChart = true; else if (base === 'fig') { p.isFig = true; p.text = C[k][0]; p.note = C[k][1]; }
+      return p; });
+    const kinds = cur[2].map((b) => b[0].replace(/[0-9]/g, '')), lost = filled ? (kinds.indexOf('chart') < 0 ? ['the chart'] : []).concat(kinds.indexOf('text') < 0 && S.lay !== 'blank' ? ['the text'] : []) : [];
+    const modes = [['new', 'New slide'], ['change', 'Change this slide']].map(([id, name]) => ({ name, on: S.mode === id, cls: 'sg' + (S.mode === id ? ' on' : ''), pick: () => set({ mode: id }) }));
+    return { rootCls: 'mk' + (this.props.dark ? ' dark' : ''), accent: this.props.accent ?? '#3fae49', modes, layouts, parts,
+      head: filled ? 'Change the' : 'A new', headEm: filled ? 'layout.' : 'slide.',
+      sub: filled ? 'The same card, opened on a slide that has content: the content moves into the new layout.' : 'Eight layouts drawn in your theme. Pick one and the slide starts with its boxes in place.',
+      prevWord: filled ? 'This slide in the layout "' + cur[1] + '"' : 'The new slide, layout "' + cur[1] + '"',
+      said: S.done ? (filled ? 'Layout changed. This is a mock: in the app the slide now stands so, with Undo.' : 'Slide added. This is a mock: in the app the new slide is now in the strip.') : filled ? (S.lay === 'blank' ? 'Blank keeps everything where it stands and only takes the layout\u2019s boxes away.' : lost.length ? 'Kept: the title and what fits. ' + lost.join(' and ') + ' has no box in this layout: it stays on the slide where it was (this mock does not draw it).' : 'Kept: the title, the text and the chart, each in its new place.') : S.lay === 'blank' ? 'An empty slide, as a new slide is today.' : 'Each box says what goes in it until you fill it.',
+      foot: '8 layouts · theme Brenvo', goWord: filled ? 'Change the layout' : 'Add the slide', go: () => this.setState({ done: true }) };
+  }
+}
+</script>
+</body>
+</html>

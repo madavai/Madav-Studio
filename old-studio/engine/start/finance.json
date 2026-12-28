@@ -1,0 +1,78 @@
+{
+ "source": {
+  "kind": "start",
+  "name": "",
+  "note": "An empty form: every text is a placeholder to fill in with the pencil, or in this file."
+ },
+ "start": true,
+ "title": "Finance",
+ "lead": "",
+ "statement": "",
+ "steps": [
+  {
+   "stage": "",
+   "icon": "calendar",
+   "title": "",
+   "points": [
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "stage": "",
+   "icon": "layers",
+   "title": "",
+   "points": [
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "stage": "",
+   "icon": "clock",
+   "title": "",
+   "points": [
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "stage": "",
+   "icon": "receipt",
+   "title": "",
+   "points": [
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "stage": "",
+   "icon": "shield",
+   "title": "",
+   "points": [
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "stage": "",
+   "icon": "people",
+   "title": "",
+   "points": [
+    "",
+    "",
+    ""
+   ]
+  }
+ ],
+ "takeaways": [
+  "",
+  "",
+  ""
+ ]
+}

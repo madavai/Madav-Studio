@@ -1,0 +1,106 @@
+{
+ "entry": {
+  "id": "a6vdc3og",
+  "title": "Codes",
+  "file": "codes.csv",
+  "when": "2026-12-26T16:22:13.981Z",
+  "alone": true
+ },
+ "rec": {
+  "data": {
+   "title": "Codes",
+   "source": {
+    "file": "codes.csv",
+    "rows": 2,
+    "line": {
+     "names": [
+      "oslo",
+      "a",
+      "1"
+     ],
+     "months": 0
+    }
+   },
+   "dims": {
+    "d0": [
+     "Rome",
+     "Lima"
+    ],
+    "d1": [
+     "B",
+     "C"
+    ]
+   },
+   "cols": [
+    "d0",
+    "d1",
+    "m0"
+   ],
+   "sums": [
+    "m0"
+   ],
+   "labels": {
+    "d0": "Oslo",
+    "d1": "A",
+    "m0": "1"
+   },
+   "month": "",
+   "rows": [
+    [
+     0,
+     0,
+     2
+    ],
+    [
+     1,
+     1,
+     4
+    ]
+   ],
+   "words": {
+    "m0": []
+   },
+   "face": {},
+   "filters": [
+    "d0",
+    "d1"
+   ]
+  },
+  "name": "codes.csv",
+  "when": "2026-12-26T16:22:13.981Z",
+  "tile": {
+   "rows": 2,
+   "by": "d0",
+   "figs": {
+    "m0": {
+     "label": "1",
+     "total": 6,
+     "top": [
+      [
+       "Lima",
+       4
+      ],
+      [
+       "Rome",
+       2
+      ]
+     ]
+    },
+    "rows": {
+     "label": "Rows",
+     "total": 2,
+     "top": [
+      [
+       "Rome",
+       1
+      ],
+      [
+       "Lima",
+       1
+      ]
+     ]
+    }
+   }
+  }
+ }
+}

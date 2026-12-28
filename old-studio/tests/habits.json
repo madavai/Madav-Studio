@@ -1,0 +1,3203 @@
+{
+ "about": "",
+ "rows": [
+  [
+   "Item",
+   "Region",
+   "Units",
+   "Price",
+   "Note"
+  ],
+  [
+   "Item 1",
+   "North",
+   "120",
+   "18.5",
+   "Good lamp for a desk"
+  ],
+  [
+   "Item 2",
+   "South",
+   "95",
+   "64",
+   "ok"
+  ],
+  [
+   "Item 3",
+   "North",
+   "140",
+   "18.5",
+   "ok"
+  ],
+  [
+   "Item 4",
+   "South",
+   "60",
+   "7.25",
+   "late"
+  ],
+  [
+   "Item 5",
+   "East",
+   "300",
+   "5.9",
+   "ok"
+  ],
+  [
+   "Item 6",
+   "West",
+   "45",
+   "18.5",
+   "ok"
+  ],
+  [
+   "Item 7",
+   "Northeast",
+   "64",
+   "3.4",
+   "ok"
+  ]
+ ],
+ "first": [
+  "act [{\"k\":\"insert\",\"what\":\"col\",\"at\":5},{\"k\":\"insert\",\"what\":\"col\",\"at\":6},{\"k\":\"insert\",\"what\":\"row\",\"at\":8},{\"k\":\"insert\",\"what\":\"row\",\"at\":8},{\"k\":\"insert\",\"what\":\"row\",\"at\":8},{\"k\":\"insert\",\"what\":\"row\",\"at\":8}]"
+ ],
+ "habits": [
+  {
+   "id": "fit1",
+   "group": "Sizes",
+   "habit": "A double click on a column's divider fits it to its words",
+   "first": [
+    "act {\"k\":\"size\",\"what\":\"col\",\"from\":0,\"to\":6,\"v\":2.6}"
+   ],
+   "press": [
+    "dbl edge C"
+   ],
+   "want": {
+    "narrow": [
+     "C"
+    ],
+    "wide": [
+     "B"
+    ]
+   }
+  },
+  {
+   "id": "fitall",
+   "group": "Sizes",
+   "habit": "The corner, then a double click on one divider: every column",
+   "first": [
+    "act {\"k\":\"size\",\"what\":\"col\",\"from\":0,\"to\":6,\"v\":2.6}"
+   ],
+   "press": [
+    "click corner",
+    "dbl edge C"
+   ],
+   "want": {
+    "narrow": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F",
+     "G"
+    ]
+   }
+  },
+  {
+   "id": "fitundo",
+   "group": "Sizes",
+   "habit": "One Undo takes all of them back",
+   "first": [
+    "act {\"k\":\"size\",\"what\":\"col\",\"from\":0,\"to\":6,\"v\":2.6}"
+   ],
+   "press": [
+    "click corner",
+    "dbl edge C",
+    "undo"
+   ],
+   "want": {
+    "wide": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F",
+     "G"
+    ]
+   }
+  },
+  {
+   "id": "vdrag",
+   "group": "Sizes",
+   "habit": "In the view: the corner, then one divider dragged: every column",
+   "press": [
+    "click corner",
+    "drag edge C by 200 0"
+   ],
+   "want": {
+    "wide": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E"
+    ]
+   },
+   "view": 1
+  },
+  {
+   "id": "vfit",
+   "group": "Sizes",
+   "habit": "In the view: the corner, then a double click on one divider: every column",
+   "press": [
+    "click corner",
+    "dbl edge C"
+   ],
+   "want": {
+    "narrow": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E"
+    ]
+   },
+   "view": 1
+  },
+  {
+   "id": "fitrun",
+   "group": "Sizes",
+   "habit": "Several letters chosen, a double click on one of their dividers: each of them",
+   "first": [
+    "act {\"k\":\"size\",\"what\":\"col\",\"from\":0,\"to\":6,\"v\":2.6}"
+   ],
+   "press": [
+    "drag col B col D",
+    "dbl edge C"
+   ],
+   "want": {
+    "narrow": [
+     "B",
+     "C",
+     "D"
+    ],
+    "wide": [
+     "A",
+     "E"
+    ]
+   }
+  },
+  {
+   "id": "fitctrl",
+   "group": "Sizes",
+   "habit": "Letters chosen with Ctrl, the same",
+   "first": [
+    "act {\"k\":\"size\",\"what\":\"col\",\"from\":0,\"to\":6,\"v\":2.6}"
+   ],
+   "press": [
+    "click col A",
+    "click col C +Control",
+    "dbl edge C"
+   ],
+   "want": {
+    "narrow": [
+     "A",
+     "C"
+    ],
+    "wide": [
+     "B"
+    ]
+   }
+  },
+  {
+   "id": "dragcols",
+   "group": "Sizes",
+   "habit": "Several letters chosen, one divider dragged: all that wide",
+   "press": [
+    "drag col B col D",
+    "drag edge C by 200 0"
+   ],
+   "want": {
+    "wide": [
+     "B",
+     "C",
+     "D"
+    ],
+    "narrow": [
+     "A"
+    ]
+   }
+  },
+  {
+   "id": "dragctrl",
+   "group": "Sizes",
+   "habit": "Letters chosen with Ctrl, one divider dragged: each of them",
+   "press": [
+    "click col A",
+    "click col C +Control",
+    "drag edge C by 200 0"
+   ],
+   "want": {
+    "wide": [
+     "A",
+     "C"
+    ],
+    "narrow": [
+     "B"
+    ]
+   }
+  },
+  {
+   "id": "rfit1",
+   "group": "Sizes",
+   "habit": "A double click on a row's divider gives it its own height",
+   "first": [
+    "act {\"k\":\"size\",\"what\":\"row\",\"from\":1,\"to\":7,\"v\":0.8}"
+   ],
+   "press": [
+    "dbl edge 3"
+   ],
+   "want": {
+    "low": [
+     3
+    ],
+    "high": [
+     2
+    ]
+   }
+  },
+  {
+   "id": "rfitall",
+   "group": "Sizes",
+   "habit": "The corner, then a double click on one row's divider: every row",
+   "first": [
+    "act {\"k\":\"size\",\"what\":\"row\",\"from\":1,\"to\":7,\"v\":0.8}"
+   ],
+   "press": [
+    "click corner",
+    "dbl edge 3"
+   ],
+   "want": {
+    "low": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ]
+   }
+  },
+  {
+   "id": "rfitrun",
+   "group": "Sizes",
+   "habit": "Several numbers chosen, a double click on one of their dividers: each of them",
+   "first": [
+    "act {\"k\":\"size\",\"what\":\"row\",\"from\":1,\"to\":7,\"v\":0.8}"
+   ],
+   "press": [
+    "drag row 3 row 5",
+    "dbl edge 4"
+   ],
+   "want": {
+    "low": [
+     3,
+     4,
+     5
+    ],
+    "high": [
+     2,
+     6
+    ]
+   }
+  },
+  {
+   "id": "dragrows",
+   "group": "Sizes",
+   "habit": "Several numbers chosen, one divider dragged: all that high",
+   "press": [
+    "drag row 3 row 5",
+    "drag edge 4 by 0 60"
+   ],
+   "want": {
+    "high": [
+     3,
+     4,
+     5
+    ],
+    "low": [
+     2,
+     6
+    ]
+   }
+  },
+  {
+   "id": "tdrag",
+   "group": "Sizes",
+   "habit": "By a finger: a divider pulled",
+   "first": [
+    "act {\"k\":\"size\",\"what\":\"col\",\"from\":0,\"to\":6,\"v\":1.2}"
+   ],
+   "press": [
+    "tap C5",
+    "pull edge B by 200 0"
+   ],
+   "want": {
+    "wide": [
+     "B"
+    ]
+   },
+   "touch": 1
+  },
+  {
+   "id": "tdragrun",
+   "group": "Sizes",
+   "habit": "By a finger: a chosen letter's divider pulled",
+   "first": [
+    "act {\"k\":\"size\",\"what\":\"col\",\"from\":0,\"to\":6,\"v\":1.2}"
+   ],
+   "press": [
+    "tap col B",
+    "pull edge B by 200 0"
+   ],
+   "want": {
+    "wide": [
+     "B"
+    ]
+   },
+   "touch": 1
+  },
+  {
+   "id": "tfit",
+   "group": "Sizes",
+   "habit": "By a finger: a divider tapped twice fits",
+   "first": [
+    "act {\"k\":\"size\",\"what\":\"col\",\"from\":0,\"to\":6,\"v\":2.6}"
+   ],
+   "press": [
+    "tap C5",
+    "tap2 edge B"
+   ],
+   "want": {
+    "narrow": [
+     "B"
+    ],
+    "wide": [
+     "A"
+    ]
+   },
+   "touch": 1
+  },
+  {
+   "id": "tslow",
+   "group": "Sizes",
+   "habit": "By a finger: a divider tapped, and tapped again a moment later, is two single taps: nothing fits",
+   "first": [
+    "act {\"k\":\"size\",\"what\":\"col\",\"from\":0,\"to\":6,\"v\":2.6}"
+   ],
+   "press": [
+    "tap C5",
+    "tap edge B",
+    "wait 500",
+    "tap edge B"
+   ],
+   "want": {
+    "wide": [
+     "A",
+     "B",
+     "C"
+    ]
+   },
+   "touch": 1
+  },
+  {
+   "id": "tfitall",
+   "group": "Sizes",
+   "habit": "By a finger: the corner, then a divider tapped twice: every column",
+   "first": [
+    "act {\"k\":\"size\",\"what\":\"col\",\"from\":0,\"to\":6,\"v\":2.6}"
+   ],
+   "press": [
+    "tap corner",
+    "tap2 edge B"
+   ],
+   "want": {
+    "narrow": [
+     "A",
+     "B",
+     "C",
+     "D",
+     "E",
+     "F",
+     "G"
+    ]
+   },
+   "touch": 1
+  },
+  {
+   "id": "trow",
+   "group": "Sizes",
+   "habit": "By a finger: a row's divider pulled",
+   "press": [
+    "tap C5",
+    "pull edge 3 by 0 60"
+   ],
+   "want": {
+    "high": [
+     3
+    ],
+    "low": [
+     2
+    ]
+   },
+   "touch": 1
+  },
+  {
+   "id": "trfit",
+   "group": "Sizes",
+   "habit": "By a finger: a row's divider tapped twice",
+   "first": [
+    "act {\"k\":\"size\",\"what\":\"row\",\"from\":1,\"to\":7,\"v\":0.8}"
+   ],
+   "press": [
+    "tap C5",
+    "tap2 edge 3"
+   ],
+   "want": {
+    "low": [
+     3
+    ],
+    "high": [
+     2
+    ]
+   },
+   "touch": 1
+  },
+  {
+   "id": "corner",
+   "group": "Choosing",
+   "habit": "The corner chooses all",
+   "press": [
+    "click corner"
+   ],
+   "want": {
+    "box": "A1:G12"
+   }
+  },
+  {
+   "id": "letter",
+   "group": "Choosing",
+   "habit": "A letter its column, Shift a run, Ctrl another",
+   "press": [
+    "click col B",
+    "click col C +Shift",
+    "click col E +Control"
+   ],
+   "want": {
+    "box": "B1:C12 E1:E12"
+   }
+  },
+  {
+   "id": "number",
+   "group": "Choosing",
+   "habit": "A number its row, Shift a run, Ctrl another",
+   "press": [
+    "click row 2",
+    "click row 4 +Shift",
+    "click row 7 +Control"
+   ],
+   "want": {
+    "box": "A2:G4 A7:G7"
+   }
+  },
+  {
+   "id": "ctrla",
+   "group": "Choosing",
+   "habit": "Ctrl and A: the filled part",
+   "press": [
+    "click C3",
+    "key Control+a"
+   ],
+   "want": {
+    "box": "A1:E8"
+   }
+  },
+  {
+   "id": "ctrla2",
+   "group": "Choosing",
+   "habit": "Ctrl and A a second time: all",
+   "press": [
+    "click C3",
+    "key Control+a",
+    "key Control+a"
+   ],
+   "want": {
+    "box": "A1:G12"
+   }
+  },
+  {
+   "id": "ctrlshift",
+   "group": "Choosing",
+   "habit": "Ctrl with Shift and the arrows: to the end of what is filled",
+   "press": [
+    "click B2",
+    "key Control+Shift+ArrowDown",
+    "key Control+Shift+ArrowRight"
+   ],
+   "want": {
+    "box": "B2:E8"
+   }
+  },
+  {
+   "id": "ctrlspace",
+   "group": "Choosing",
+   "habit": "Ctrl and Space the column",
+   "press": [
+    "click C3",
+    "key Control+Space"
+   ],
+   "want": {
+    "box": "C1:C12"
+   }
+  },
+  {
+   "id": "shiftspace",
+   "group": "Choosing",
+   "habit": "Shift and Space the row",
+   "press": [
+    "click C3",
+    "key Shift+Space"
+   ],
+   "want": {
+    "box": "A3:G3"
+   }
+  },
+  {
+   "id": "ctrlhome",
+   "group": "Choosing",
+   "habit": "Ctrl and Home: the first cell",
+   "press": [
+    "click C3",
+    "key Control+Home"
+   ],
+   "want": {
+    "cur": "A1"
+   }
+  },
+  {
+   "id": "ctrlend",
+   "group": "Choosing",
+   "habit": "Ctrl and End: the last filled cell",
+   "press": [
+    "click B3",
+    "key Control+End"
+   ],
+   "want": {
+    "cur": "E8"
+   }
+  },
+  {
+   "id": "wheel",
+   "group": "Choosing",
+   "habit": "The wheel with Shift goes sideways",
+   "first": [
+    "act {\"k\":\"size\",\"what\":\"col\",\"from\":0,\"to\":6,\"v\":2.6}"
+   ],
+   "press": [
+    "click C3",
+    "wheel 400 +Shift"
+   ],
+   "want": {
+    "x": 1
+   }
+  },
+  {
+   "id": "fillseries",
+   "group": "Filling",
+   "habit": "The square dragged from two figures: the series goes on",
+   "first": [
+    "click F2",
+    "type 1",
+    "key Enter",
+    "type 3",
+    "key Enter"
+   ],
+   "press": [
+    "drag F2 F3",
+    "drag square F8"
+   ],
+   "want": {
+    "cells": {
+     "F4": "5",
+     "F8": "13"
+    },
+    "box": "F2:F8"
+   }
+  },
+  {
+   "id": "fillone",
+   "group": "Filling",
+   "habit": "The square dragged from one figure: the same figure",
+   "first": [
+    "click F2",
+    "type 1",
+    "key Enter"
+   ],
+   "press": [
+    "click F2",
+    "drag square F6"
+   ],
+   "want": {
+    "cells": {
+     "F3": "1",
+     "F6": "1"
+    }
+   }
+  },
+  {
+   "id": "filloneplus",
+   "group": "Filling",
+   "habit": "From one figure with Ctrl: counted on by one",
+   "first": [
+    "click F2",
+    "type 1",
+    "key Enter"
+   ],
+   "press": [
+    "click F2",
+    "drag square F6 +Control"
+   ],
+   "want": {
+    "cells": {
+     "F3": "2",
+     "F6": "5"
+    }
+   }
+  },
+  {
+   "id": "fillday",
+   "group": "Filling",
+   "habit": "A day dragged: the days after it",
+   "first": [
+    "click F2",
+    "type 2026-01-30",
+    "key Enter"
+   ],
+   "press": [
+    "click F2",
+    "drag square F6"
+   ],
+   "want": {
+    "cells": {
+     "F3": "2026-01-31",
+     "F6": "2026-02-03"
+    }
+   }
+  },
+  {
+   "id": "fillmonth",
+   "group": "Filling",
+   "habit": "A month dragged: the months after it",
+   "first": [
+    "click F2",
+    "type Jan",
+    "key Enter"
+   ],
+   "press": [
+    "click F2",
+    "drag square F6"
+   ],
+   "want": {
+    "cells": {
+     "F3": "Feb",
+     "F6": "May"
+    }
+   }
+  },
+  {
+   "id": "fillweek",
+   "group": "Filling",
+   "habit": "A weekday dragged: the days after it",
+   "first": [
+    "click F2",
+    "type Monday",
+    "key Enter"
+   ],
+   "press": [
+    "click F2",
+    "drag square F6"
+   ],
+   "want": {
+    "cells": {
+     "F3": "Tuesday",
+     "F6": "Friday"
+    }
+   }
+  },
+  {
+   "id": "fillitem",
+   "group": "Filling",
+   "habit": "Item 1 dragged: Item 2, Item 3",
+   "first": [
+    "click F2",
+    "type Item 1",
+    "key Enter"
+   ],
+   "press": [
+    "click F2",
+    "drag square F6"
+   ],
+   "want": {
+    "cells": {
+     "F3": "Item 2",
+     "F6": "Item 5"
+    }
+   }
+  },
+  {
+   "id": "fillctrl",
+   "group": "Filling",
+   "habit": "Dragged with Ctrl: a copy",
+   "first": [
+    "click F2",
+    "type 1",
+    "key Enter",
+    "type 3",
+    "key Enter"
+   ],
+   "press": [
+    "drag F2 F3",
+    "drag square F7 +Control"
+   ],
+   "want": {
+    "cells": {
+     "F4": "1",
+     "F5": "3",
+     "F6": "1",
+     "F7": "3"
+    }
+   }
+  },
+  {
+   "id": "filldbl",
+   "group": "Filling",
+   "habit": "The square pressed twice in a new column: down as far as the column beside it",
+   "first": [
+    "click F2",
+    "type 1",
+    "key Enter"
+   ],
+   "press": [
+    "click F2",
+    "dbl square"
+   ],
+   "want": {
+    "cells": {
+     "F3": "1",
+     "F8": "1",
+     "F9": ""
+    },
+    "box": "F2:F8"
+   }
+  },
+  {
+   "id": "filldblfm",
+   "group": "Filling",
+   "habit": "The same with a formula",
+   "first": [
+    "click F2",
+    "type =C2*2",
+    "key Enter"
+   ],
+   "press": [
+    "click F2",
+    "dbl square"
+   ],
+   "want": {
+    "cells": {
+     "F3": "190",
+     "F8": "128"
+    },
+    "box": "F2:F8"
+   }
+  },
+  {
+   "id": "filldblgap",
+   "group": "Filling",
+   "habit": "The same one column further, with an empty column between",
+   "first": [
+    "click G2",
+    "type 1",
+    "key Enter"
+   ],
+   "press": [
+    "click G2",
+    "dbl square"
+   ],
+   "want": {
+    "cells": {
+     "G3": "1",
+     "G8": "1",
+     "G9": ""
+    }
+   }
+  },
+  {
+   "id": "ctrld",
+   "group": "Filling",
+   "habit": "Ctrl and D: the cell above, down",
+   "press": [
+    "drag C2 C5",
+    "key Control+d"
+   ],
+   "want": {
+    "cells": {
+     "C5": "120",
+     "C6": "300"
+    }
+   }
+  },
+  {
+   "id": "ctrlr",
+   "group": "Filling",
+   "habit": "Ctrl and R: the cell at the left, to the right",
+   "press": [
+    "drag C2 E2",
+    "key Control+r"
+   ],
+   "want": {
+    "cells": {
+     "D2": "120",
+     "E2": "120"
+    }
+   }
+  },
+  {
+   "id": "ctrlenter",
+   "group": "Filling",
+   "habit": "Ctrl and Enter: what is typed goes into every cell chosen",
+   "press": [
+    "drag F2 G4",
+    "type x",
+    "key Control+Enter"
+   ],
+   "want": {
+    "cells": {
+     "F2": "x",
+     "G2": "x",
+     "F4": "x",
+     "G4": "x"
+    },
+    "box": "F2:G4"
+   }
+  },
+  {
+   "id": "ctrlenterfm",
+   "group": "Filling",
+   "habit": "The same with a formula, each in its own row",
+   "press": [
+    "drag F2 F4",
+    "type =C2*2",
+    "key Control+Enter"
+   ],
+   "want": {
+    "cells": {
+     "F2": "240",
+     "F3": "190",
+     "F4": "280"
+    },
+    "raw": {
+     "F3": "=C3*2"
+    }
+   }
+  },
+  {
+   "id": "ctrlenterundo",
+   "group": "Filling",
+   "habit": "One Undo takes it back",
+   "press": [
+    "drag F2 G4",
+    "type x",
+    "key Control+Enter",
+    "undo"
+   ],
+   "want": {
+    "cells": {
+     "F2": "",
+     "G4": ""
+    }
+   }
+  },
+  {
+   "id": "carry",
+   "group": "Moving",
+   "habit": "The chosen cells taken by their edge and dropped elsewhere",
+   "press": [
+    "drag C2 D3",
+    "drag rim F5"
+   ],
+   "want": {
+    "cells": {
+     "C2": "",
+     "D3": "",
+     "F5": "120",
+     "G6": "64"
+    },
+    "box": "F5:G6"
+   }
+  },
+  {
+   "id": "carrycopy",
+   "group": "Moving",
+   "habit": "The same with Ctrl: a copy",
+   "press": [
+    "drag C2 D3",
+    "drag rim F5 +Control"
+   ],
+   "want": {
+    "cells": {
+     "C2": "120",
+     "F5": "120",
+     "G6": "64"
+    }
+   }
+  },
+  {
+   "id": "carryin",
+   "group": "Moving",
+   "habit": "The same with Shift: put in between, what stood there moves on",
+   "press": [
+    "click C2",
+    "drag rim under C3 +Shift"
+   ],
+   "want": {
+    "cells": {
+     "C2": "95",
+     "C3": "120",
+     "C4": "140",
+     "A2": "Item 1"
+    },
+    "box": "C3"
+   }
+  },
+  {
+   "id": "carryin2",
+   "group": "Moving",
+   "habit": "With Shift into another column: only that column moves on",
+   "press": [
+    "drag C2 C3",
+    "drag rim under E2 +Shift"
+   ],
+   "want": {
+    "cells": {
+     "C2": "140",
+     "C6": "64",
+     "C8": "",
+     "E2": "Good lamp for a desk",
+     "E3": "120",
+     "E4": "95",
+     "E5": "ok",
+     "A3": "Item 2"
+    },
+    "rows": 12,
+    "box": "E3:E4"
+   }
+  },
+  {
+   "id": "rimshift",
+   "group": "Moving",
+   "habit": "Shift and a click on the edge still grows what is chosen",
+   "press": [
+    "drag C2 C4",
+    "click rim +Shift"
+   ],
+   "want": {
+    "cells": {
+     "C2": "120",
+     "C3": "95"
+    }
+   }
+  },
+  {
+   "id": "movecol",
+   "group": "Moving",
+   "habit": "A whole column dragged by its letter goes in between",
+   "press": [
+    "click col C",
+    "drag col C col A"
+   ],
+   "want": {
+    "cells": {
+     "A1": "Units",
+     "B1": "Item",
+     "C1": "Region"
+    }
+   }
+  },
+  {
+   "id": "moverow",
+   "group": "Moving",
+   "habit": "A whole row dragged by its number goes in between",
+   "press": [
+    "click row 5",
+    "drag row 5 row 2"
+   ],
+   "want": {
+    "cells": {
+     "A2": "Item 4",
+     "A3": "Item 1"
+    }
+   }
+  },
+  {
+   "id": "colcopy",
+   "group": "Moving",
+   "habit": "A whole column dragged with Ctrl: a copy",
+   "press": [
+    "click col C",
+    "drag col C col F +Control"
+   ],
+   "want": {
+    "cells": {
+     "C1": "Units",
+     "F1": "Units",
+     "F2": "120"
+    },
+    "cols": 8,
+    "box": "F1:F12"
+   }
+  },
+  {
+   "id": "rowcopy",
+   "group": "Moving",
+   "habit": "A whole row dragged with Ctrl: a copy",
+   "press": [
+    "click row 5",
+    "drag row 5 row 2 +Control"
+   ],
+   "want": {
+    "cells": {
+     "A2": "Item 4",
+     "A3": "Item 1",
+     "A6": "Item 4"
+    },
+    "rows": 13
+   }
+  },
+  {
+   "id": "copyants",
+   "group": "Copying",
+   "habit": "Ctrl and C: the moving line stands",
+   "press": [
+    "drag C2 C3",
+    "key Control+c"
+   ],
+   "want": {
+    "ants": 1
+   }
+  },
+  {
+   "id": "copyesc",
+   "group": "Copying",
+   "habit": "Escape lets it go",
+   "press": [
+    "drag C2 C3",
+    "key Control+c",
+    "key Escape"
+   ],
+   "want": {
+    "ants": 0
+   }
+  },
+  {
+   "id": "copychange",
+   "group": "Copying",
+   "habit": "So does a change",
+   "press": [
+    "drag C2 C3",
+    "key Control+c",
+    "click F2",
+    "type 1",
+    "key Enter"
+   ],
+   "want": {
+    "ants": 0,
+    "cells": {
+     "F2": "1"
+    }
+   }
+  },
+  {
+   "id": "copypaste",
+   "group": "Copying",
+   "habit": "Ctrl and V, more than once",
+   "press": [
+    "drag C2 C3",
+    "key Control+c",
+    "click F2",
+    "key Control+v",
+    "click G4",
+    "key Control+v"
+   ],
+   "want": {
+    "cells": {
+     "F2": "120",
+     "F3": "95",
+     "G4": "120",
+     "G5": "95"
+    },
+    "ants": 1
+   }
+  },
+  {
+   "id": "pasteenter",
+   "group": "Copying",
+   "habit": "Enter pastes what is copied, once",
+   "press": [
+    "drag C2 C3",
+    "key Control+c",
+    "click F2",
+    "key Enter"
+   ],
+   "want": {
+    "cells": {
+     "F2": "120",
+     "F3": "95"
+    },
+    "ants": 0,
+    "cur": "F2"
+   }
+  },
+  {
+   "id": "cutalong",
+   "group": "Copying",
+   "habit": "Cut and pasted, the formulas that read it go along",
+   "first": [
+    "click F2",
+    "type =C2*2",
+    "key Enter"
+   ],
+   "press": [
+    "click C2",
+    "key Control+x",
+    "click G2",
+    "key Control+v",
+    "wait 150"
+   ],
+   "want": {
+    "raw": {
+     "F2": "=G2*2"
+    },
+    "cells": {
+     "C2": "",
+     "G2": "120"
+    }
+   }
+  },
+  {
+   "id": "pastevals",
+   "group": "Copying",
+   "habit": "Ctrl and Shift and V: the values alone",
+   "first": [
+    "click F2",
+    "type =C2*2",
+    "key Enter"
+   ],
+   "press": [
+    "click F2",
+    "key Control+c",
+    "click G4",
+    "key Control+Shift+v",
+    "wait 200"
+   ],
+   "want": {
+    "raw": {
+     "G4": "240"
+    }
+   }
+  },
+  {
+   "id": "pastelook",
+   "group": "Copying",
+   "habit": "The look alone, by the menu",
+   "first": [
+    "click C2",
+    "key Control+b"
+   ],
+   "press": [
+    "click C2",
+    "key Control+c",
+    "right F3",
+    "menu Paste only",
+    "wait 250",
+    "menu The look",
+    "wait 200"
+   ],
+   "want": {
+    "cells": {
+     "F3": ""
+    },
+    "css": {
+     "input[data-r=\"2\"][data-c=\"5\"][style*=\"700\"]": 1
+    }
+   }
+  },
+  {
+   "id": "pasteturn",
+   "group": "Copying",
+   "habit": "Turned, rows to columns, by the menu",
+   "press": [
+    "drag C2 C3",
+    "key Control+c",
+    "right F2",
+    "menu Paste only",
+    "wait 250",
+    "menu Turned",
+    "wait 200"
+   ],
+   "want": {
+    "cells": {
+     "F2": "120",
+     "G2": "95",
+     "F3": ""
+    }
+   }
+  },
+  {
+   "id": "typeover",
+   "group": "Typing",
+   "habit": "Typing over a cell replaces its words",
+   "press": [
+    "click E3",
+    "type new",
+    "key Enter"
+   ],
+   "want": {
+    "cells": {
+     "E3": "new"
+    },
+    "cur": "E4"
+   }
+  },
+  {
+   "id": "f2",
+   "group": "Typing",
+   "habit": "F2 goes on in them",
+   "press": [
+    "click E3",
+    "key F2",
+    "type !",
+    "key Enter"
+   ],
+   "want": {
+    "cells": {
+     "E3": "ok!"
+    }
+   }
+  },
+  {
+   "id": "dblcell",
+   "group": "Typing",
+   "habit": "So does a double click",
+   "press": [
+    "dbl E3",
+    "key End",
+    "type !",
+    "key Enter"
+   ],
+   "want": {
+    "cells": {
+     "E3": "ok!"
+    }
+   }
+  },
+  {
+   "id": "escape",
+   "group": "Typing",
+   "habit": "Escape gives the words back",
+   "press": [
+    "click E3",
+    "type new",
+    "key Escape"
+   ],
+   "want": {
+    "cells": {
+     "E3": "ok"
+    },
+    "typing": false,
+    "cur": "E3"
+   }
+  },
+  {
+   "id": "tabs",
+   "group": "Typing",
+   "habit": "Enter after a run of Tabs: back under the first",
+   "press": [
+    "click A9",
+    "type a",
+    "key Tab",
+    "type b",
+    "key Tab",
+    "type c",
+    "key Enter"
+   ],
+   "want": {
+    "cells": {
+     "A9": "a",
+     "B9": "b",
+     "C9": "c"
+    },
+    "cur": "A10"
+   }
+  },
+  {
+   "id": "offer",
+   "group": "Typing",
+   "habit": "A word of the column is offered, Enter takes it",
+   "press": [
+    "click B9",
+    "type Ea",
+    "key Enter"
+   ],
+   "want": {
+    "cells": {
+     "B9": "East"
+    },
+    "cur": "B10"
+   }
+  },
+  {
+   "id": "offerno",
+   "group": "Typing",
+   "habit": "Going on typing does not",
+   "press": [
+    "click B9",
+    "type Eager",
+    "key Enter"
+   ],
+   "want": {
+    "cells": {
+     "B9": "Eager"
+    }
+   }
+  },
+  {
+   "id": "offerdel",
+   "group": "Typing",
+   "habit": "Nor does Delete, which takes the offer away",
+   "press": [
+    "click B9",
+    "type Ea",
+    "key Delete",
+    "key Enter"
+   ],
+   "want": {
+    "cells": {
+     "B9": "Ea"
+    }
+   }
+  },
+  {
+   "id": "f4ref",
+   "group": "Typing",
+   "habit": "F4 goes through the forms of a reference",
+   "press": [
+    "click F2",
+    "type =C2",
+    "key F4",
+    "key F4",
+    "key F4",
+    "key Enter"
+   ],
+   "want": {
+    "raw": {
+     "F2": "=$C2"
+    }
+   }
+  },
+  {
+   "id": "f4range",
+   "group": "Typing",
+   "habit": "F4 on a range holds both its ends",
+   "press": [
+    "click F2",
+    "type =SUM(C2:C4",
+    "key F4",
+    "type )",
+    "key Enter"
+   ],
+   "want": {
+    "raw": {
+     "F2": "=SUM($C$2:$C$4)"
+    },
+    "cells": {
+     "F2": "355"
+    }
+   }
+  },
+  {
+   "id": "f4whole",
+   "group": "Typing",
+   "habit": "F4 on a whole column holds it, again lets it go",
+   "press": [
+    "click F2",
+    "type =SUM(C:C",
+    "key F4",
+    "type )+SUM(D:D",
+    "key F4",
+    "key F4",
+    "type )",
+    "key Enter"
+   ],
+   "want": {
+    "raw": {
+     "F2": "=SUM($C:$C)+SUM(D:D)"
+    }
+   }
+  },
+  {
+   "id": "letters",
+   "group": "Typing",
+   "habit": "Letters dragged over while a formula is typed name whole columns, a number a whole row",
+   "press": [
+    "click F2",
+    "type =SUM(",
+    "drag col C col D",
+    "type )",
+    "key Enter",
+    "type =SUM(",
+    "click row 2",
+    "type )",
+    "key Enter"
+   ],
+   "want": {
+    "raw": {
+     "F2": "=SUM(C:D)",
+     "F3": "=SUM(2:2)"
+    }
+   }
+  },
+  {
+   "id": "twofns",
+   "group": "Typing",
+   "habit": "One total divided by another, typed while the panel for formulas stands open: said at every letter",
+   "press": [
+    "click F2",
+    "type =SUM(C2:C4)",
+    "key Enter",
+    "click F2",
+    "card Formula",
+    "click F3",
+    "type =SUM(C2:C4)/COUNT(C2:C4)",
+    "key Enter"
+   ],
+   "want": {
+    "cells": {
+     "F3": "118.333333333333"
+    }
+   }
+  },
+  {
+   "id": "slowtype",
+   "group": "Typing",
+   "habit": "Typed slowly, one Undo takes the whole entry back",
+   "press": [
+    "click C2",
+    "type 1",
+    "wait 1300",
+    "type 5",
+    "key Enter",
+    "key Control+z"
+   ],
+   "want": {
+    "cells": {
+     "C2": "120"
+    }
+   }
+  },
+  {
+   "id": "slowline",
+   "group": "Typing",
+   "habit": "The same in the line on top",
+   "press": [
+    "click C2",
+    "at #ds-fx",
+    "key Control+a",
+    "type 1",
+    "wait 1300",
+    "type 5",
+    "key Enter",
+    "key Control+z"
+   ],
+   "want": {
+    "cells": {
+     "C2": "120"
+    }
+   }
+  },
+  {
+   "id": "lastenter",
+   "group": "Typing",
+   "habit": "Enter on the last row adds a row; one Undo takes the entry and the row back",
+   "press": [
+    "click C12",
+    "type 1",
+    "wait 1300",
+    "type 5",
+    "key Enter",
+    "key Control+z"
+   ],
+   "want": {
+    "raw": {
+     "C12": ""
+    },
+    "rows": 12
+   }
+  },
+  {
+   "id": "twoentries",
+   "group": "Typing",
+   "habit": "Two entries quickly after each other in one cell are two steps",
+   "press": [
+    "click C2",
+    "type 15",
+    "key Shift+Enter",
+    "click C2",
+    "type 16",
+    "key Shift+Enter",
+    "key Control+z"
+   ],
+   "want": {
+    "cells": {
+     "C2": "15"
+    }
+   }
+  },
+  {
+   "id": "redotype",
+   "group": "Typing",
+   "habit": "Undo while still typing takes the entry back, Redo brings its words again",
+   "press": [
+    "click C2",
+    "type 1",
+    "wait 1300",
+    "type 5",
+    "key Control+z",
+    "key Control+y"
+   ],
+   "want": {
+    "cells": {
+     "C2": "15"
+    }
+   }
+  },
+  {
+   "id": "f4rows",
+   "group": "Typing",
+   "habit": "F4 puts in lines again",
+   "press": [
+    "click row 3",
+    "key Control++",
+    "click row 6",
+    "key F4"
+   ],
+   "want": {
+    "rows": 14,
+    "cells": {
+     "A3": "",
+     "A6": ""
+    }
+   }
+  },
+  {
+   "id": "offercase",
+   "group": "Typing",
+   "habit": "The word taken is written as it stands in the column",
+   "press": [
+    "click B9",
+    "type ea",
+    "key Tab"
+   ],
+   "want": {
+    "cells": {
+     "B9": "East"
+    },
+    "cur": "C9"
+   }
+  },
+  {
+   "id": "offerfig",
+   "group": "Typing",
+   "habit": "No word is offered in a column of figures",
+   "press": [
+    "click C9",
+    "type none",
+    "key Enter",
+    "type n",
+    "key Enter"
+   ],
+   "want": {
+    "cells": {
+     "C9": "none",
+     "C10": "n"
+    }
+   }
+  },
+  {
+   "id": "offeroff",
+   "group": "Typing",
+   "habit": "Turned off, no word is offered",
+   "press": [
+    "offers off",
+    "click B9",
+    "type Ea",
+    "key Enter",
+    "offers on"
+   ],
+   "want": {
+    "cells": {
+     "B9": "Ea"
+    }
+   }
+  },
+  {
+   "id": "offertwo",
+   "group": "Typing",
+   "habit": "No word is offered while two begin so",
+   "press": [
+    "click B9",
+    "type No",
+    "key Enter"
+   ],
+   "want": {
+    "cells": {
+     "B9": "No"
+    }
+   }
+  },
+  {
+   "id": "f4again",
+   "group": "Typing",
+   "habit": "F4 outside typing repeats the last act",
+   "press": [
+    "click C2",
+    "key Control+b",
+    "click D4",
+    "key F4",
+    "wait 200"
+   ],
+   "want": {
+    "css": {
+     "input[data-r=\"3\"][data-c=\"3\"][style*=\"700\"]": 1
+    }
+   }
+  },
+  {
+   "id": "today",
+   "group": "Typing",
+   "habit": "Ctrl and ; today",
+   "press": [
+    "click F2",
+    "key Control+;"
+   ],
+   "want": {
+    "cells": {
+     "F2": "<today>"
+    }
+   }
+  },
+  {
+   "id": "nowtime",
+   "group": "Typing",
+   "habit": "Ctrl and Shift and ; the time now",
+   "press": [
+    "click F2",
+    "key Control+Shift+;"
+   ],
+   "want": {
+    "cells": {
+     "F2": "<now>"
+    }
+   }
+  },
+  {
+   "id": "plusrow",
+   "group": "Lines",
+   "habit": "Ctrl and plus puts in as many rows as are chosen",
+   "press": [
+    "drag row 3 row 4",
+    "key Control++"
+   ],
+   "want": {
+    "rows": 14,
+    "cells": {
+     "A3": "",
+     "A5": "Item 2"
+    }
+   }
+  },
+  {
+   "id": "pluscol",
+   "group": "Lines",
+   "habit": "The same with columns",
+   "press": [
+    "click col B",
+    "key Control++"
+   ],
+   "want": {
+    "cols": 8,
+    "cells": {
+     "B1": "",
+     "C1": "Region"
+    }
+   }
+  },
+  {
+   "id": "minusrow",
+   "group": "Lines",
+   "habit": "Ctrl and minus takes the chosen rows out",
+   "press": [
+    "drag row 3 row 4",
+    "key Control+-"
+   ],
+   "want": {
+    "rows": 10,
+    "cells": {
+     "A3": "Item 4"
+    }
+   }
+  },
+  {
+   "id": "minuscol",
+   "group": "Lines",
+   "habit": "The same with columns",
+   "press": [
+    "click col B",
+    "key Control+-"
+   ],
+   "want": {
+    "cols": 6,
+    "cells": {
+     "B1": "Units"
+    }
+   }
+  },
+  {
+   "id": "hiderow",
+   "group": "Lines",
+   "habit": "Ctrl and 9 hides the rows",
+   "press": [
+    "click A3",
+    "key Control+9"
+   ],
+   "want": {
+    "css": {
+     "th[data-row=\"2\"]": 0,
+     "th[data-row=\"3\"]": 1
+    }
+   }
+  },
+  {
+   "id": "hidecol",
+   "group": "Lines",
+   "habit": "Ctrl and 0 hides the columns",
+   "press": [
+    "click C3",
+    "key Control+0"
+   ],
+   "want": {
+    "css": {
+     "th[data-col=\"2\"]": 0,
+     "th[data-col=\"3\"]": 1
+    }
+   }
+  },
+  {
+   "id": "unhidecol",
+   "group": "Lines",
+   "habit": "A double click on the place where columns are hidden shows them",
+   "first": [
+    "act {\"k\":\"hide\",\"what\":\"col\",\"box\":{\"r0\":0,\"r1\":0,\"c0\":2,\"c1\":2}}"
+   ],
+   "press": [
+    "dbl hid D"
+   ],
+   "want": {
+    "css": {
+     "th[data-col=\"2\"]": 1
+    }
+   }
+  },
+  {
+   "id": "unhiderow",
+   "group": "Lines",
+   "habit": "The same with rows",
+   "first": [
+    "act {\"k\":\"hide\",\"what\":\"row\",\"box\":{\"r0\":2,\"r1\":2,\"c0\":0,\"c1\":0}}"
+   ],
+   "press": [
+    "dbl hid 4"
+   ],
+   "want": {
+    "css": {
+     "th[data-row=\"2\"]": 1
+    }
+   }
+  },
+  {
+   "id": "menumany",
+   "group": "Lines",
+   "habit": "The right click puts in as many rows as are chosen, and says so",
+   "press": [
+    "drag row 3 row 5",
+    "right row 4",
+    "menu 3 rows above",
+    "wait 200"
+   ],
+   "want": {
+    "rows": 15,
+    "cells": {
+     "A3": "",
+     "A5": "",
+     "A6": "Item 2"
+    }
+   }
+  },
+  {
+   "id": "menubelow",
+   "group": "Lines",
+   "habit": "And under them",
+   "press": [
+    "drag row 3 row 5",
+    "right row 4",
+    "menu 3 rows below",
+    "wait 200"
+   ],
+   "want": {
+    "rows": 15,
+    "cells": {
+     "A5": "Item 4",
+     "A6": "",
+     "A9": "Item 5"
+    }
+   }
+  },
+  {
+   "id": "menucols",
+   "group": "Lines",
+   "habit": "The same with columns",
+   "press": [
+    "drag col B col C",
+    "right col B",
+    "menu 2 columns left",
+    "wait 200"
+   ],
+   "want": {
+    "cols": 9,
+    "cells": {
+     "B1": "",
+     "C1": "",
+     "D1": "Region"
+    }
+   }
+  },
+  {
+   "id": "panelmany",
+   "group": "Lines",
+   "habit": "The panel's tile too",
+   "press": [
+    "drag col B col C",
+    "card Rows and columns",
+    "press #ds-s-in-icol",
+    "wait 200"
+   ],
+   "want": {
+    "cols": 9,
+    "cells": {
+     "B1": "",
+     "D1": "Region"
+    }
+   }
+  },
+  {
+   "id": "kmenu",
+   "group": "The keys after an act",
+   "habit": "After a line of the right click: Ctrl and Z takes it back at once",
+   "press": [
+    "click C3",
+    "right C3",
+    "menu Row above",
+    "wait 200",
+    "key Control+z"
+   ],
+   "want": {
+    "rows": 12,
+    "cur": "C3"
+   }
+  },
+  {
+   "id": "kpanel",
+   "group": "The keys after an act",
+   "habit": "After a tile of the panel: the arrows go on from the cell",
+   "press": [
+    "click C3",
+    "card Rows and columns",
+    "press #ds-s-in-irow",
+    "wait 200",
+    "key ArrowDown"
+   ],
+   "want": {
+    "rows": 13,
+    "cur": "C4"
+   }
+  },
+  {
+   "id": "kshown",
+   "group": "The keys after an act",
+   "habit": "After a form of the panel the cell shows it, and typing goes on",
+   "press": [
+    "act {\"k\":\"put\",\"at\":[8,1],\"t\":\"2026-11-12\"}",
+    "click B9",
+    "card Number",
+    "press #ds-s-nf-date",
+    "wait 250"
+   ],
+   "want": {
+    "val": "12 Nov 2026",
+    "cur": "B9",
+    "raw": {
+     "B9": "2026-11-12"
+    }
+   }
+  },
+  {
+   "id": "kshown2",
+   "group": "The keys after an act",
+   "habit": "Typing then writes over it, F2 goes on in what is typed",
+   "press": [
+    "act {\"k\":\"put\",\"at\":[8,1],\"t\":\"2026-11-12\"}",
+    "click B9",
+    "card Number",
+    "press #ds-s-nf-date",
+    "wait 250",
+    "key F2"
+   ],
+   "want": {
+    "val": "2026-11-12",
+    "typing": true
+   }
+  },
+  {
+   "id": "kquick",
+   "group": "The keys after an act",
+   "habit": "After a button of the quick bar: typing goes into the cell",
+   "press": [
+    "click C3",
+    "press #qb-f-b",
+    "wait 200",
+    "type 7",
+    "key Enter"
+   ],
+   "want": {
+    "cells": {
+     "C3": "7"
+    },
+    "cur": "C4"
+   }
+  },
+  {
+   "id": "kundo",
+   "group": "The keys after an act",
+   "habit": "After Undo's button the arrows go on",
+   "press": [
+    "click C3",
+    "type 9",
+    "key Enter",
+    "click C3",
+    "press @#ds-fig-undo",
+    "wait 200",
+    "key ArrowRight"
+   ],
+   "want": {
+    "cells": {
+     "C3": "95"
+    },
+    "cur": "D3"
+   }
+  },
+  {
+   "id": "kkey",
+   "group": "The keys after an act",
+   "habit": "After a key",
+   "press": [
+    "click C3",
+    "key Control+b",
+    "wait 200",
+    "key Control+z",
+    "key ArrowDown"
+   ],
+   "want": {
+    "cur": "C4",
+    "css": {
+     "input[data-r=\"2\"][data-c=\"2\"][style*=\"700\"]": 0
+    }
+   }
+  },
+  {
+   "id": "kfield",
+   "group": "The keys after an act",
+   "habit": "A field that is typed in keeps the caret",
+   "press": [
+    "click C3",
+    "card Look",
+    "press #ds-s-pt",
+    "key Control+a",
+    "type 14",
+    "wait 250"
+   ],
+   "want": {
+    "focus": "ds-s-pt"
+   }
+  },
+  {
+   "id": "ktab",
+   "group": "The keys after an act",
+   "habit": "A reader who works the panel by the keys stays there",
+   "press": [
+    "click C3",
+    "card Rows and columns",
+    "press #ds-s-in-irow",
+    "wait 200",
+    "at #ds-s-in-irow",
+    "key Enter",
+    "wait 250"
+   ],
+   "want": {
+    "rows": 14,
+    "focus": "ds-s-in-irow"
+   }
+  },
+  {
+   "id": "showcol",
+   "group": "Lines",
+   "habit": "Ctrl and Shift and 0 shows the hidden columns beside what is chosen",
+   "first": [
+    "act {\"k\":\"hide\",\"what\":\"col\",\"box\":{\"r0\":0,\"r1\":0,\"c0\":2,\"c1\":2}}"
+   ],
+   "press": [
+    "click D3",
+    "key Control+Shift+0"
+   ],
+   "want": {
+    "css": {
+     "th[data-col=\"2\"]": 1
+    }
+   }
+  },
+  {
+   "id": "showrow",
+   "group": "Lines",
+   "habit": "Ctrl and Shift and 9 shows the hidden rows",
+   "first": [
+    "act {\"k\":\"hide\",\"what\":\"row\",\"box\":{\"r0\":2,\"r1\":2,\"c0\":0,\"c1\":0}}"
+   ],
+   "press": [
+    "click A4",
+    "key Control+Shift+9"
+   ],
+   "want": {
+    "css": {
+     "th[data-row=\"2\"]": 1
+    }
+   }
+  },
+  {
+   "id": "pluscells",
+   "group": "Lines",
+   "habit": "With cells alone chosen it is asked: a row or a column",
+   "press": [
+    "drag C3 C4",
+    "key Control++",
+    "wait 200",
+    "menu 2 rows above"
+   ],
+   "want": {
+    "rows": 14,
+    "cells": {
+     "A3": "",
+     "A5": "Item 2"
+    }
+   }
+  },
+  {
+   "id": "lookonce",
+   "group": "Looks",
+   "habit": "Copy look pressed once: for one press",
+   "press": [
+    "click C2",
+    "key Control+b",
+    "press #ds-s-lk-copy",
+    "click C4",
+    "click C6",
+    "wait 150"
+   ],
+   "want": {
+    "css": {
+     "input[data-r=\"3\"][data-c=\"2\"][style*=\"700\"]": 1,
+     "input[data-r=\"5\"][data-c=\"2\"][style*=\"700\"]": 0
+    }
+   }
+  },
+  {
+   "id": "looktwice",
+   "group": "Looks",
+   "habit": "Pressed twice it stays in hand until Escape",
+   "press": [
+    "click C2",
+    "key Control+b",
+    "press2 #ds-s-lk-copy",
+    "click C4",
+    "click C6",
+    "key Escape",
+    "click C7",
+    "wait 150"
+   ],
+   "want": {
+    "css": {
+     "input[data-r=\"3\"][data-c=\"2\"][style*=\"700\"]": 1,
+     "input[data-r=\"5\"][data-c=\"2\"][style*=\"700\"]": 1,
+     "input[data-r=\"6\"][data-c=\"2\"][style*=\"700\"]": 0
+    },
+    "box": "C7"
+   }
+  },
+  {
+   "id": "filterslift",
+   "group": "Looks",
+   "habit": "With a filter on, the filter goes too: every row shows",
+   "first": [
+    "act {\"k\":\"filter\",\"c\":1,\"head\":1,\"f\":{\"k\":\"v\",\"v\":[\"North\"]}}"
+   ],
+   "press": [
+    "click C2",
+    "key Control+Shift+l"
+   ],
+   "want": {
+    "css": {
+     "(shown) .gd-f": 0,
+     "tbody tr[data-at]": 11,
+     ".gd-flt[hidden]": 1
+    }
+   }
+  },
+  {
+   "id": "ctrlletter",
+   "group": "Moving",
+   "habit": "Ctrl and a click on a chosen letter leaves it chosen",
+   "press": [
+    "click col C",
+    "click col C +Control"
+   ],
+   "want": {
+    "box": "C1:C12"
+   }
+  },
+  {
+   "id": "filtersback",
+   "group": "Looks",
+   "habit": "Ctrl and Shift and L again: they are back",
+   "press": [
+    "click C3",
+    "key Control+Shift+l",
+    "key Control+Shift+l"
+   ],
+   "want": {
+    "css": {
+     "(shown) .gd-f": 5
+    }
+   }
+  },
+  {
+   "id": "ctrl1",
+   "group": "Looks",
+   "habit": "Ctrl and 1 opens Number",
+   "press": [
+    "click C3",
+    "key Control+1",
+    "wait 500"
+   ],
+   "want": {
+    "focus": "ds-s-nf-num"
+   }
+  },
+  {
+   "id": "bold",
+   "group": "Looks",
+   "habit": "Ctrl and B, I, U",
+   "press": [
+    "click C3",
+    "key Control+b",
+    "key Control+i",
+    "wait 200"
+   ],
+   "want": {
+    "css": {
+     "input[data-r=\"2\"][data-c=\"2\"][style*=\"italic\"]": 1
+    }
+   }
+  },
+  {
+   "id": "filters",
+   "group": "Looks",
+   "habit": "Ctrl and Shift and L: the filters off and on",
+   "press": [
+    "click C3",
+    "key Control+Shift+l"
+   ],
+   "want": {
+    "css": {
+     "(shown) .gd-f": 0
+    }
+   }
+  },
+  {
+   "id": "altdown",
+   "group": "Looks",
+   "habit": "Alt and arrow down on a heading: its filter",
+   "press": [
+    "click C1",
+    "key Alt+ArrowDown",
+    "wait 200"
+   ],
+   "want": {
+    "css": {
+     ".gd-pop": 1
+    }
+   }
+  },
+  {
+   "id": "footsum",
+   "group": "At the foot",
+   "habit": "What is chosen is added up",
+   "press": [
+    "drag C2 C4"
+   ],
+   "want": {
+    "foot": "Sum355.*Average118.*Count3"
+   }
+  },
+  {
+   "id": "footpick",
+   "group": "At the foot",
+   "habit": "A right click there chooses which of them show",
+   "press": [
+    "drag C2 C4",
+    "right css .gd-tot",
+    "menu Average"
+   ],
+   "want": {
+    "foot": "^(?!.*Average).*Sum355"
+   }
+  },
+  {
+   "id": "footback",
+   "group": "At the foot",
+   "habit": "Chosen again there it shows again",
+   "press": [
+    "drag C2 C4",
+    "right css .gd-tot",
+    "menu Average"
+   ],
+   "want": {
+    "foot": "Sum355.*Average"
+   }
+  },
+  {
+   "id": "vplus",
+   "group": "In the view",
+   "habit": "Ctrl and plus says how the cells are opened",
+   "press": [
+    "click A3",
+    "key Control++"
+   ],
+   "want": {
+    "rows": 8,
+    "note": "Press Edit"
+   },
+   "view": 1
+  },
+  {
+   "id": "vf4",
+   "group": "In the view",
+   "habit": "F4 too",
+   "press": [
+    "click A3",
+    "key F4"
+   ],
+   "want": {
+    "note": "Press Edit"
+   },
+   "view": 1
+  },
+  {
+   "id": "vvals",
+   "group": "In the view",
+   "habit": "Ctrl and Shift and V too",
+   "press": [
+    "click A3",
+    "key Control+Shift+v",
+    "wait 150"
+   ],
+   "want": {
+    "note": "Press Edit"
+   },
+   "view": 1
+  },
+  {
+   "id": "vhide",
+   "group": "In the view",
+   "habit": "Ctrl and 0 hides a column there, a look",
+   "press": [
+    "click B3",
+    "key Control+0",
+    "wait 200"
+   ],
+   "want": {
+    "css": {
+     "th[data-col=\"1\"]": 0,
+     "th[data-col=\"2\"]": 1
+    }
+   },
+   "view": 1
+  },
+  {
+   "id": "vshow",
+   "group": "In the view",
+   "habit": "A double click on the hidden place shows it",
+   "press": [
+    "dbl hid C",
+    "wait 200"
+   ],
+   "want": {
+    "css": {
+     "th[data-col=\"1\"]": 1
+    }
+   },
+   "view": 1
+  },
+  {
+   "id": "vfilters",
+   "group": "In the view",
+   "habit": "Ctrl and Shift and L takes the filters' buttons off and brings them back",
+   "press": [
+    "click C3",
+    "key Control+Shift+l"
+   ],
+   "want": {
+    "css": {
+     "(shown) .gd-f": 0
+    }
+   },
+   "view": 1
+  },
+  {
+   "id": "vfilter",
+   "group": "In the view",
+   "habit": "A list from a file: a heading's filter opens its values; one ticked, only its rows show",
+   "press": [
+    "click filter Region",
+    "wait 300",
+    "click button North",
+    "wait 500"
+   ],
+   "want": {
+    "css": {
+     ".gd-pop .opts [role=option]": 5,
+     "tbody tr[data-at]:not(.gd-away)": 2
+    }
+   },
+   "view": 1,
+   "file": 1
+  },
+  {
+   "id": "efilter",
+   "group": "Looks",
+   "habit": "The same in Edit",
+   "press": [
+    "click filter Region",
+    "wait 300",
+    "click button North",
+    "wait 500"
+   ],
+   "want": {
+    "css": {
+     ".gd-pop .opts [role=option]": 5,
+     "tbody tr[data-at]:not(.gd-away)": 2
+    }
+   },
+   "file": 1
+  },
+  {
+   "id": "kfold",
+   "group": "The keys after an act",
+   "habit": "After a card's heading is pressed: Ctrl and Z takes the last act back, the arrow and typing go on",
+   "press": [
+    "click B5",
+    "key Control+b",
+    "fold Rows and columns",
+    "key Control+z",
+    "key ArrowDown",
+    "type 7",
+    "key Enter"
+   ],
+   "want": {
+    "cells": {
+     "B6": "7"
+    },
+    "wears": {
+     "B5": "~^((?!bold).)*$"
+    },
+    "cur": "B7"
+   }
+  },
+  {
+   "id": "kfold2",
+   "group": "The keys after an act",
+   "habit": "The same when it is folded again",
+   "press": [
+    "click B5",
+    "fold Rows and columns",
+    "fold Rows and columns",
+    "key ArrowDown"
+   ],
+   "want": {
+    "cur": "B6"
+   }
+  },
+  {
+   "id": "ksize",
+   "group": "The keys after an act",
+   "habit": "A size typed in the panel, Enter, then Undo and typing: both are the cell's",
+   "press": [
+    "click B3",
+    "card Look",
+    "at #ds-s-pt",
+    "key Control+a",
+    "type 22",
+    "key Enter",
+    "wait 300",
+    "key Control+z",
+    "wait 200",
+    "type y",
+    "key Enter"
+   ],
+   "want": {
+    "cells": {
+     "B3": "y"
+    },
+    "css": {
+     "input[data-r=\"2\"][data-c=\"1\"][style*=\"font-size\"]": 0
+    }
+   }
+  },
+  {
+   "id": "kwidth",
+   "group": "The keys after an act",
+   "habit": "A width typed in the panel, Enter, then an arrow and typing go on in the sheet",
+   "press": [
+    "click B3",
+    "card Rows and columns",
+    "at #ds-s-w",
+    "key Control+a",
+    "type 3",
+    "key Enter",
+    "wait 300",
+    "key ArrowDown",
+    "type y",
+    "key Enter"
+   ],
+   "want": {
+    "cells": {
+     "B4": "y",
+     "B3": "South"
+    }
+   }
+  },
+  {
+   "id": "kfont",
+   "group": "The keys after an act",
+   "habit": "A font chosen by the keys, then Undo takes it back",
+   "press": [
+    "click B3",
+    "card Look",
+    "at #ds-s-font",
+    "key Enter",
+    "wait 300",
+    "key ArrowDown",
+    "key ArrowDown",
+    "key Enter",
+    "wait 400",
+    "key Control+z",
+    "wait 300"
+   ],
+   "want": {
+    "css": {
+     "input[data-r=\"2\"][data-c=\"1\"][style*=\"font-family\"]": 0
+    }
+   }
+  },
+  {
+   "id": "krefuse",
+   "group": "The keys after an act",
+   "habit": "An act that cannot be done is said, and the keys go on in the cell",
+   "press": [
+    "click C3",
+    "right C3",
+    "menu Sum",
+    "wait 400",
+    "key ArrowDown",
+    "type 7",
+    "key Enter"
+   ],
+   "want": {
+    "cells": {
+     "C4": "7"
+    }
+   }
+  },
+  {
+   "id": "kcopy",
+   "group": "Copying",
+   "habit": "After Copy of the right click: the arrows walk to where it is pasted",
+   "press": [
+    "click B8",
+    "right B8",
+    "menu Copy",
+    "wait 200",
+    "key ArrowDown"
+   ],
+   "want": {
+    "cur": "B9",
+    "ants": 1
+   }
+  },
+  {
+   "id": "kcut",
+   "group": "Copying",
+   "habit": "After Cut of the panel too",
+   "press": [
+    "click B8",
+    "card Cells",
+    "press #ds-s-cl-cut",
+    "wait 200",
+    "key ArrowDown"
+   ],
+   "want": {
+    "cur": "B9",
+    "ants": 1
+   }
+  },
+  {
+   "id": "pwhere",
+   "group": "Copying",
+   "habit": "Paste only of the right click asks beside the cell",
+   "press": [
+    "click C2",
+    "key Control+c",
+    "right C7",
+    "menu Paste only",
+    "wait 250"
+   ],
+   "want": {
+    "by": {
+     ".mn": "C7"
+    }
+   }
+  },
+  {
+   "id": "pnone",
+   "group": "Copying",
+   "habit": "With nothing copied, Paste changes nothing and says so",
+   "press": [
+    "clip nothing",
+    "click B2",
+    "right B2",
+    "menu Paste",
+    "wait 250"
+   ],
+   "want": {
+    "cells": {
+     "B2": "North"
+    },
+    "note": "nothing to paste"
+   }
+  },
+  {
+   "id": "pnone2",
+   "group": "Copying",
+   "habit": "Nor does Paste only, The values",
+   "press": [
+    "clip nothing",
+    "click B2",
+    "right B2",
+    "menu Paste only",
+    "wait 250",
+    "menu The values",
+    "wait 250"
+   ],
+   "want": {
+    "cells": {
+     "B2": "North"
+    },
+    "note": "nothing to paste"
+   }
+  },
+  {
+   "id": "pnone3",
+   "group": "Copying",
+   "habit": "Nor do the keys",
+   "press": [
+    "clip nothing",
+    "click B2",
+    "key Control+v",
+    "wait 200"
+   ],
+   "want": {
+    "cells": {
+     "B2": "North"
+    },
+    "note": "nothing to paste"
+   }
+  },
+  {
+   "id": "pnone4",
+   "group": "Copying",
+   "habit": "Nor does the panel's tile, and the keys go on",
+   "press": [
+    "clip nothing",
+    "click B2",
+    "card Cells",
+    "press #ds-s-cl-paste",
+    "wait 250",
+    "key ArrowDown"
+   ],
+   "want": {
+    "cells": {
+     "B2": "North"
+    },
+    "note": "nothing to paste",
+    "cur": "B3"
+   }
+  },
+  {
+   "id": "cutvals",
+   "group": "Copying",
+   "habit": "Cut, then Paste only, The values: copied, not moved, and it says so",
+   "press": [
+    "click C2",
+    "key Control+x",
+    "right G2",
+    "menu Paste only",
+    "wait 250",
+    "menu The values",
+    "wait 250"
+   ],
+   "want": {
+    "cells": {
+     "C2": "120",
+     "G2": "120"
+    },
+    "note": "not moved"
+   }
+  },
+  {
+   "id": "panelsay",
+   "group": "Lines",
+   "habit": "The panel's tile says how many rows are put in",
+   "press": [
+    "drag row 3 row 5"
+   ],
+   "want": {
+    "words": {
+     "[id=\"ds-s-in-irow\"]": "3 rows above",
+     "[id=\"ds-s-in-irowb\"]": "3 rows below"
+    }
+   }
+  },
+  {
+   "id": "onehr",
+   "group": "Lines",
+   "habit": "No two dividers stand together in the right click",
+   "press": [
+    "drag row 3 row 5",
+    "right row 4"
+   ],
+   "want": {
+    "css": {
+     ".mn hr + hr": 0,
+     ".mn hr:last-child": 0
+    }
+   }
+  },
+  {
+   "id": "fillends",
+   "group": "Filling",
+   "habit": "Two ends of months: the ends of the months after them",
+   "press": [
+    "act {\"k\":\"put\",\"at\":[1,5],\"t\":\"31 Jan 2026\"}",
+    "act {\"k\":\"put\",\"at\":[2,5],\"t\":\"28 Feb 2026\"}",
+    "drag F2 F3",
+    "drag square F6"
+   ],
+   "want": {
+    "cells": {
+     "F4": "31 Mar 2026",
+     "F5": "30 Apr 2026",
+     "F6": "31 May 2026"
+    }
+   }
+  },
+  {
+   "id": "fxshows",
+   "group": "Typing",
+   "habit": "What is typed in the line on top stands in the cell too",
+   "press": [
+    "click F2",
+    "press @#ds-fx",
+    "type =C2*2"
+   ],
+   "want": {
+    "seen": {
+     "F2": "=C2*2"
+    }
+   }
+  },
+  {
+   "id": "colofrows",
+   "group": "Lines",
+   "habit": "With whole rows chosen, Column left puts in one, and says so",
+   "press": [
+    "drag row 3 row 5",
+    "card Rows and columns",
+    "press #ds-s-in-icol",
+    "wait 200"
+   ],
+   "want": {
+    "cols": 8,
+    "words": {
+     "[id=\"ds-s-in-icol\"]": "Column left"
+    }
+   }
+  },
+  {
+   "id": "newbelow",
+   "group": "Lines",
+   "habit": "Rows put in below are the ones chosen: what is typed goes into the first of them",
+   "press": [
+    "drag row 2 row 3",
+    "right row 3",
+    "menu 2 rows below",
+    "type new",
+    "key Enter"
+   ],
+   "want": {
+    "cells": {
+     "A2": "Item 1",
+     "A3": "Item 2",
+     "A4": "new",
+     "A5": "",
+     "A6": "Item 3"
+    }
+   }
+  },
+  {
+   "id": "newapart",
+   "group": "Lines",
+   "habit": "Rows put in above two that stand apart are both chosen, and only they: Delete takes nothing that was there",
+   "press": [
+    "click row 2",
+    "click row 4 +Control",
+    "right row 4",
+    "menu 2 rows above",
+    "key Delete"
+   ],
+   "want": {
+    "cells": {
+     "A2": "",
+     "A3": "Item 1",
+     "A4": "Item 2",
+     "A5": "",
+     "A6": "Item 3"
+    }
+   }
+  },
+  {
+   "id": "newcell",
+   "group": "Lines",
+   "habit": "From one cell, Row below: typing goes on in the new row, in the same column",
+   "press": [
+    "click B3",
+    "right B3",
+    "menu Row below",
+    "type new",
+    "key Enter"
+   ],
+   "want": {
+    "cells": {
+     "B3": "South",
+     "B4": "new",
+     "B5": "North"
+    }
+   }
+  },
+  {
+   "id": "sortrun",
+   "group": "Lines",
+   "habit": "Put in order, a running total runs over the new order; Undo gives the old one back",
+   "first": [
+    "click F2",
+    "type =SUM(C$2:C2)",
+    "key Enter",
+    "click F2",
+    "key Control+c",
+    "drag F3 F8",
+    "key Control+v"
+   ],
+   "press": [
+    "right C3",
+    "menu Sort A to Z",
+    "wait 300"
+   ],
+   "want": {
+    "cells": {
+     "C2": "45",
+     "F2": "45",
+     "C8": "300",
+     "F8": "824"
+    },
+    "raw": {
+     "F4": "=SUM(C$2:C4)"
+    }
+   }
+  },
+  {
+   "id": "sortstay",
+   "group": "Lines",
+   "habit": "A figure typed in a running total is said to stay as the rows are put in order",
+   "first": [
+    "click F2",
+    "type =SUM(C$2:C2)",
+    "key Enter",
+    "click F2",
+    "key Control+c",
+    "drag F3 F8",
+    "key Control+v",
+    "click F5",
+    "type 77",
+    "key Enter"
+   ],
+   "press": [
+    "right C3",
+    "menu Sort A to Z",
+    "wait 300"
+   ],
+   "want": {
+    "cells": {
+     "F5": "77"
+    },
+    "note": "1 typed figure in F stayed in its place"
+   }
+  },
+  {
+   "id": "daysover",
+   "group": "Lines",
+   "habit": "The latest, the earliest and the average of typed days are days",
+   "first": [
+    "click F2",
+    "type 1 Feb 2026",
+    "key Enter",
+    "click F3",
+    "type 5 Mar 2026",
+    "key Enter",
+    "click F4",
+    "type 20/01/2026",
+    "key Enter"
+   ],
+   "press": [
+    "click F6",
+    "type =MAX(F2:F4)",
+    "key Enter",
+    "type =MIN(F2:F4)",
+    "key Enter",
+    "type =AVERAGE(F2:F4)",
+    "key Enter"
+   ],
+   "want": {
+    "cells": {
+     "F6": "5 Mar 2026",
+     "F7": "20 Jan 2026",
+     "F8": "7 Feb 2026"
+    }
+   }
+  },
+  {
+   "id": "kformula",
+   "group": "The keys after an act",
+   "habit": "After the Formula card is opened by the mouse, Ctrl and C copies the cell in hand",
+   "first": [
+    "click F2",
+    "type =C2*2",
+    "key Enter"
+   ],
+   "press": [
+    "click F2",
+    "card Formula",
+    "wait 500",
+    "key Control+c",
+    "wait 200"
+   ],
+   "want": {
+    "ants": 1,
+    "cur": "F2"
+   }
+  },
+  {
+   "id": "totalenter",
+   "group": "Typing",
+   "habit": "Enter in the total row goes on along it",
+   "first": [
+    "click C2",
+    "card Table style",
+    "press [id=\"ds-s-is-w.is.total\"]",
+    "wait 200"
+   ],
+   "press": [
+    "click A9",
+    "type One",
+    "key Enter",
+    "type Two",
+    "key Enter"
+   ],
+   "want": {
+    "raw": {
+     "A9": "One",
+     "B9": "Two"
+    },
+    "cur": "C9"
+   }
+  },
+  {
+   "id": "footempty",
+   "group": "Typing",
+   "habit": "The empty row Enter adds is not counted until something stands in it",
+   "press": [
+    "act {\"k\":\"delete\",\"what\":\"row\",\"from\":8,\"to\":11}",
+    "click A8",
+    "type Item 7",
+    "key Enter",
+    "wait 300"
+   ],
+   "want": {
+    "rows": 9,
+    "total": {
+     "A": "All 7"
+    }
+   }
+  },
+  {
+   "id": "nlcell",
+   "group": "Typing",
+   "habit": "Alt and Enter in a cell: a new line; Enter keeps it and goes down",
+   "press": [
+    "click F2",
+    "type one",
+    "key Alt+Enter",
+    "type two",
+    "key Enter"
+   ],
+   "want": {
+    "raw": {
+     "F2": "one\ntwo"
+    },
+    "cur": "F3",
+    "typing": false
+   }
+  },
+  {
+   "id": "nlundo",
+   "group": "Typing",
+   "habit": "A cell typed over two lines is one step of Undo",
+   "press": [
+    "click F2",
+    "type one",
+    "key Alt+Enter",
+    "type two",
+    "key Enter",
+    "key Control+z"
+   ],
+   "want": {
+    "raw": {
+     "F2": ""
+    }
+   }
+  },
+  {
+   "id": "nlhead",
+   "group": "Typing",
+   "habit": "Alt and Enter on a filled cell opens it, the new line at its end",
+   "press": [
+    "click E3",
+    "key Alt+Enter",
+    "type then",
+    "key Enter"
+   ],
+   "want": {
+    "raw": {
+     "E3": "ok\nthen"
+    }
+   }
+  },
+  {
+   "id": "nlline",
+   "group": "Typing",
+   "habit": "Alt and Enter in the line on top: a new line",
+   "press": [
+    "click F2",
+    "at #ds-fx",
+    "type one",
+    "key Alt+Enter",
+    "type two",
+    "key Enter"
+   ],
+   "want": {
+    "raw": {
+     "F2": "one\ntwo"
+    }
+   }
+  },
+  {
+   "id": "nlesc",
+   "group": "Typing",
+   "habit": "Escape gives a cell of two lines back as it was",
+   "first": [
+    "click F2",
+    "type one",
+    "key Alt+Enter",
+    "type two",
+    "key Enter"
+   ],
+   "press": [
+    "click F2",
+    "key F2",
+    "type three",
+    "key Escape"
+   ],
+   "want": {
+    "raw": {
+     "F2": "one\ntwo"
+    }
+   }
+  },
+  {
+   "id": "nlcopy",
+   "group": "Typing",
+   "habit": "A cell of two lines copied and pasted is one cell of two lines",
+   "first": [
+    "click F2",
+    "type one",
+    "key Alt+Enter",
+    "type two",
+    "key Enter"
+   ],
+   "press": [
+    "click F2",
+    "key Control+c",
+    "click G4",
+    "key Control+v"
+   ],
+   "want": {
+    "raw": {
+     "G4": "one\ntwo",
+     "G5": ""
+    }
+   }
+  },
+  {
+   "id": "nlrange",
+   "group": "Typing",
+   "habit": "Copied with its neighbours, each cell stays in its place",
+   "first": [
+    "click F2",
+    "type one",
+    "key Alt+Enter",
+    "type two",
+    "key Enter"
+   ],
+   "press": [
+    "drag E2 F3",
+    "key Control+c",
+    "click A9",
+    "key Control+v"
+   ],
+   "want": {
+    "raw": {
+     "A9": "Good lamp for a desk",
+     "B9": "one\ntwo",
+     "A10": "ok",
+     "B10": ""
+    }
+   }
+  },
+  {
+   "id": "nltrim",
+   "group": "Typing",
+   "habit": "Read by a formula, joined with a new line",
+   "first": [
+    "click F2",
+    "type one",
+    "key Alt+Enter",
+    "type two",
+    "key Enter"
+   ],
+   "press": [
+    "click G2",
+    "type =F2&CHAR(10)&LEN(F2)",
+    "key Enter"
+   ],
+   "want": {
+    "cells": {
+     "G2": "one\ntwo\n7"
+    }
+   }
+  },
+  {
+   "id": "nlsort",
+   "group": "Typing",
+   "habit": "Put in order, a cell of two lines goes by its words",
+   "first": [
+    "click F4",
+    "type one",
+    "key Alt+Enter",
+    "type two",
+    "key Enter",
+    "click F6",
+    "type one x",
+    "key Enter"
+   ],
+   "press": [
+    "right F3",
+    "menu Sort A to Z",
+    "wait 300"
+   ],
+   "want": {
+    "raw": {
+     "F2": "one\ntwo",
+     "F3": "one x"
+    }
+   }
+  }
+ ]
+}

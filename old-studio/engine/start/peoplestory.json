@@ -1,0 +1,76 @@
+{
+ "source": {
+  "kind": "start",
+  "name": "",
+  "note": "An empty form: every text is a placeholder to fill in with the pencil, or in this file."
+ },
+ "start": true,
+ "title": "People story",
+ "lead": "",
+ "pillars": [
+  {
+   "title": "",
+   "icon": "star",
+   "metrics": [
+    {
+     "label": "",
+     "text": "",
+     "sub": ""
+    },
+    {
+     "label": "",
+     "text": "",
+     "sub": ""
+    }
+   ]
+  },
+  {
+   "title": "",
+   "icon": "compass",
+   "metrics": [
+    {
+     "label": "",
+     "text": "",
+     "sub": ""
+    },
+    {
+     "label": "",
+     "text": "",
+     "sub": ""
+    }
+   ]
+  },
+  {
+   "title": "",
+   "icon": "cap",
+   "metrics": [
+    {
+     "label": "",
+     "text": "",
+     "sub": ""
+    },
+    {
+     "label": "",
+     "text": "",
+     "sub": ""
+    }
+   ]
+  },
+  {
+   "title": "",
+   "icon": "award",
+   "metrics": [
+    {
+     "label": "",
+     "text": "",
+     "sub": ""
+    },
+    {
+     "label": "",
+     "text": "",
+     "sub": ""
+    }
+   ]
+  }
+ ]
+}

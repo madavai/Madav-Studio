@@ -1,0 +1,98 @@
+{
+ "source": {
+  "kind": "manual",
+  "name": "Ostmere Labs overview"
+ },
+ "start": false,
+ "title": "Overview",
+ "short": "Ostmere",
+ "tagline": [
+  {
+   "text": "Ostmere Labs at Kelby annex",
+   "accent": true
+  },
+  {
+   "text": "",
+   "accent": true
+  },
+  {
+   "text": "",
+   "accent": true
+  }
+ ],
+ "overview": {
+  "label": "",
+  "heading": "Overview",
+  "points": [
+   {
+    "title": "Kelby annex",
+    "text": "9362 people at Kelby annex"
+   },
+   {
+    "title": "",
+    "text": ""
+   },
+   {
+    "title": "",
+    "text": ""
+   }
+  ]
+ },
+ "highlights": {
+  "label": "",
+  "items": [
+   {
+    "icon": "globe",
+    "value": "9362",
+    "unit": "",
+    "lead": "People at Kelby annex",
+    "note": "",
+    "go": "",
+    "chips": [
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "icon": "people",
+    "value": "",
+    "unit": "",
+    "lead": "",
+    "note": "",
+    "go": "",
+    "chips": [
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "icon": "pin",
+    "value": "",
+    "unit": "",
+    "lead": "",
+    "note": "",
+    "go": "",
+    "chips": [
+     "",
+     "",
+     ""
+    ]
+   },
+   {
+    "icon": "building",
+    "value": "",
+    "unit": "",
+    "lead": "",
+    "note": "",
+    "go": "",
+    "chips": [
+     "",
+     "",
+     ""
+    ]
+   }
+  ]
+ }
+}

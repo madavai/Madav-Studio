@@ -1,0 +1,210 @@
+{
+  "source": {
+    "kind": "manual",
+    "name": "STC benchmarking slide (an advisory firm's 2026 benchmark of capability centres)",
+    "generated": "Dec 2026",
+    "note": "Positions and bubble sizes are read off the owner's slide: x is the maturity level (0 to 4, one unit per level), y the tenure in years, size the bubble's radius as a percentage of the chart's width."
+  },
+  "title": "STCs Benchmarking with Peers",
+  "lead": "",
+  "statement": "The STCs stand on a **solid operational base** and **share the ownership of Orveno's big programmes**. The CoEs sit at different points on the curve, with **a few already transformation hubs**. How far they go next depends on **Orveno's operating model** and **how global mandates are given**",
+  "chart": {
+    "x": {
+      "label": "Levels of maturity (based on current scope of work)",
+      "bands": [
+        "Operations hub",
+        "Delivery hub",
+        "Capability hub",
+        "Transformation hub"
+      ]
+    },
+    "y": {
+      "label": "Tenure of the CoE (years)",
+      "max": 20,
+      "step": 4
+    },
+    "note": "Positions from the CoEs' maturity scores; the size of a bubble shows the CoE's headcount; the percentage is the share of its scope the STCs cover today",
+    "bubbles": [
+      {
+        "name": "ERP",
+        "kind": "coe",
+        "x": 3.1,
+        "y": 15.8,
+        "size": 8.1,
+        "label": "left",
+        "share": "91%"
+      },
+      {
+        "name": "CDX",
+        "kind": "coe",
+        "x": 2.96,
+        "y": 11.7,
+        "size": 7.2,
+        "label": "right",
+        "share": "88%"
+      },
+      {
+        "name": "SCM",
+        "kind": "coe",
+        "x": 2.52,
+        "y": 12.4,
+        "size": 3.0,
+        "label": "left",
+        "share": "72%"
+      },
+      {
+        "name": "HR & People Analytics",
+        "kind": "coe",
+        "x": 2.08,
+        "y": 9.8,
+        "size": 1.6,
+        "label": "left",
+        "share": "92%",
+        "out": true
+      },
+      {
+        "name": "Transformation",
+        "kind": "coe",
+        "x": 2.41,
+        "y": 9.9,
+        "size": 1.8,
+        "label": "below-left",
+        "share": "100%",
+        "out": true
+      },
+      {
+        "name": "Delivery Assurance",
+        "kind": "coe",
+        "x": 2.74,
+        "y": 9.7,
+        "size": 2.0,
+        "label": "below-right",
+        "share": "61%",
+        "out": true
+      },
+      {
+        "name": "Finance",
+        "kind": "coe",
+        "x": 1.93,
+        "y": 7.6,
+        "size": 3.1,
+        "label": "left",
+        "share": "68%"
+      },
+      {
+        "name": "EI",
+        "kind": "coe",
+        "x": 2.95,
+        "y": 6.2,
+        "size": 4.1,
+        "label": "left",
+        "share": "100%",
+        "top": true
+      },
+      {
+        "name": "Kestrel",
+        "kind": "coe",
+        "x": 2.94,
+        "y": 5.1,
+        "size": 3.2,
+        "label": "left",
+        "share": "78%"
+      },
+      {
+        "name": "Digital Governance",
+        "kind": "coe",
+        "x": 1.53,
+        "y": 4.1,
+        "size": 1.3,
+        "label": "left",
+        "share": "57%",
+        "out": true
+      },
+      {
+        "name": "Business Intelligence",
+        "kind": "coe",
+        "x": 2.04,
+        "y": 3.7,
+        "size": 2.0,
+        "label": "below-left",
+        "share": "73%"
+      },
+      {
+        "name": "Custom Apps",
+        "kind": "coe",
+        "x": 2.63,
+        "y": 2.9,
+        "size": 2.3,
+        "label": "left",
+        "share": "82%"
+      },
+      {
+        "name": "Fusion",
+        "kind": "coe",
+        "x": 2.92,
+        "y": 1.9,
+        "size": 2.5,
+        "label": "left",
+        "share": "63%"
+      },
+      {
+        "name": "Digital Adoption",
+        "kind": "coe",
+        "x": 1.38,
+        "y": 1.7,
+        "size": 1.0,
+        "label": "left",
+        "share": "25%",
+        "out": "right"
+      },
+      {
+        "name": "AI and Automation",
+        "kind": "coe",
+        "x": 1.51,
+        "y": 0.9,
+        "size": 0.7,
+        "label": "left"
+      }
+    ]
+  },
+  "groups": [
+    {
+      "name": "Transformation hubs",
+      "items": [
+        "ERP",
+        "CDX",
+        "Enterprise Integration"
+      ],
+      "note": "These CoEs have gone past the capability zone: they shape decisions across the company and own programmes end to end (above all ERP and CDX)"
+    },
+    {
+      "name": "Strategic programs-led",
+      "items": [
+        "Fusion",
+        "Kestrel"
+      ],
+      "note": "Programmes brought into STC governance from the start have matured faster than CoEs that grew on their own, in a short time"
+    },
+    {
+      "name": "Execution-led",
+      "items": [
+        "Finance",
+        "HR and People Analytics",
+        "BI",
+        "SCM",
+        "Digital Governance"
+      ],
+      "note": "Delivery is already mature; the next step needs a new operating model and a wider mandate"
+    },
+    {
+      "name": "Delivery enablers",
+      "items": [
+        "Digital Adoption",
+        "AI and Automation",
+        "Transformation",
+        "Delivery Assurance"
+      ],
+      "note": ""
+    }
+  ]
+}

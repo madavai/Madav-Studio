@@ -1,0 +1,40 @@
+{
+  "id": "madav-studio",
+  "name": "Madav Studio",
+  "description": "Presentations and dashboards from your own figures.",
+  "about": "Madav Studio turns your figures into presentations and dashboards. It is for anyone who has numbers in a file and has to show them to other people.\n\nBring a spreadsheet, a CSV or a JSON file, or type your figures into an empty sheet. Make a dashboard of them with charts and filters. Make slides with text, shapes, tables, charts and pictures, and present them. Save a presentation as a file and share it.\n\nIt opens with an example: the dashboards and a presentation of a made-up bicycle company. You can delete them. What you make is kept on this computer.",
+  "developer": "Madav",
+  "released": "2026-12-28",
+  "screenshots": [
+    {
+      "file": "madav/screenshots/1.png",
+      "words": "The first screen, with the example of a made-up company"
+    }
+  ],
+  "news": [
+    "Create with Madav: say what you want, and your own model describes a presentation or a dashboard for you",
+    "You see it first, and it is made when you press Draw"
+  ],
+  "icon": "madav/icon.png",
+  "version": "1.1.0",
+  "door": 1,
+  "kit": "1.4.0",
+  "needs": {
+    "connectors": [],
+    "python": false,
+    "server": null
+  },
+  "page": "site/index.html",
+  "space": {
+    "folder": "site",
+    "reach": []
+  },
+  "uses": {
+    "model": "To make a presentation or a dashboard from your words. It is sent the open page and your data sets"
+  },
+  "plugin": "madav/plugin",
+  "opens": "inside",
+  "capabilities": [],
+  "offers": [],
+  "wants": []
+}

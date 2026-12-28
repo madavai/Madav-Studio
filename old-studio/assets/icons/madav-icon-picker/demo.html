@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Icon studio</title>
+<meta name="claude:search" content="A demo of a drop-in icon picker for an HTML studio, in the Madav House theme. Press Add icon to search 2,176 animated line icons, then choose static or animated, play always or on hover, line weight and colour. Added icons sit on a canvas where they can be changed, copied as SVG or removed. Includes the code to add the picker to another page.">
+<style>
+/* VOICE: calm, exact, Madav's own product voice.
+   IDEA: a studio screen; the canvas is the work surface, the picker is the tool drawer.
+   PICTURE: the canvas of placed icons, playing, is the first thing seen under the title.
+   COLOUR and TYPE: Madav House theme tokens, dark face default; Madav Display names, Source Serif 4 reads.
+   LAYOUT: Page (title, line, main button right), then Section "Canvas", then Section "Add it to your studio". */
+@font-face{font-family:"Madav Display";src:url(fonts/fraunces-roman.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Madav Display";src:url(fonts/fraunces-italic.woff2) format("woff2");font-weight:100 900;font-style:italic;font-display:swap}
+@font-face{font-family:"Source Serif 4";src:url(fonts/source-serif-4-roman.woff2) format("woff2");font-weight:200 900;font-style:normal;font-display:swap}
+:root{color-scheme:dark;--canvas:rgb(23,21,18);--panel:rgb(32,31,28);--raise:rgba(233,228,220,.07);--at:rgba(6,174,254,.16);--line:rgba(233,228,220,.11);--line2:rgba(233,228,220,.22);--text:rgb(239,234,226);--text2:rgb(170,163,150);--text3:rgb(156,149,137);--accent:#06aefe;--adown:rgb(5,139,203);--bad:rgb(255,138,128);--rest:inset 0 1px 0 rgba(233,228,220,.05),0 3px 6px rgba(0,0,0,.35);--shadow:0 12px 32px rgba(0,0,0,.45);--ft:"Madav Display",Georgia,"Times New Roman",serif;--fr:"Source Serif 4","Madav Text",Inter,"Segoe UI",system-ui,sans-serif;--fc:ui-monospace,Consolas,"Courier New",monospace;--ease:cubic-bezier(.33,.02,.2,1);--ctl:32px}
+:root[data-theme=light]{color-scheme:light;--canvas:rgb(252,251,248);--panel:#fff;--raise:rgba(255,255,255,0);--at:rgba(6,174,254,.1);--line:rgba(62,55,42,.12);--line2:rgba(62,55,42,.24);--text:rgb(38,34,26);--text2:rgb(92,85,74);--text3:rgb(120,112,98);--bad:rgb(170,45,38);--rest:0 1px 2px rgba(62,55,42,.06),0 3px 8px rgba(62,55,42,.07);--shadow:0 12px 32px rgba(62,55,42,.16)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--canvas);color:var(--text);font:400 14px/1.5 var(--fr);overflow-x:clip}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.col{max-width:960px;margin:0 auto;padding:32px max(4vw,16px) 64px}
+.bt{height:var(--ctl);padding:0 14px;border:1px solid var(--line2);border-radius:9px;background:none;cursor:pointer;font-weight:500;white-space:nowrap;display:inline-flex;align-items:center;gap:8px;transition:background .12s var(--ease)}
+.bt:hover{background:var(--at)}.bt svg{width:16px;height:16px}
+.bt.pr{background:var(--accent);border-color:var(--accent);color:#fff}.bt.pr:active{background:var(--adown)}
+.ib{width:var(--ctl);height:var(--ctl);display:grid;place-items:center;border:1px solid var(--line);border-radius:9px;background:none;cursor:pointer;color:var(--text2);transition:background .12s var(--ease)}
+.ib:hover{background:var(--at);color:var(--text)}.ib svg{width:16px;height:16px}
+@media (max-width:600px){:root{--ctl:44px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{display:flex;justify-content:flex-end;padding:12px max(4vw,16px) 0}
+.page{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:32px}
+.page>div{flex:1 1 280px}
+h1{margin:0;font:500 30px/1.25 var(--ft);letter-spacing:-.01em}h1 em{color:var(--accent);font-style:italic;font-weight:500}
+.sub{margin:4px 0 0;color:var(--text2)}
+.sec{margin-top:32px}
+.sh{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:12px}.sh>div{flex:1 1 240px}
+h2{margin:0;font:600 16px/1.25 var(--ft)}
+.sh p{margin:2px 0 0;color:var(--text2)}
+</style>
+<div class="top"><button class="ib" id="theme" title="Light face" aria-label="Switch to the light face"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-2.93 1.41-1.41M17.66 6.34l1.41-1.41M2 12h2m16 0h2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41"/></svg></button></div>
+<main class="col">
+  <header class="page">
+    <div><h1>Icon <em>studio.</em></h1><p class="sub">Press Add icon to browse all 2,176 icons. Placed icons land on the canvas below, where you can change, copy or remove them.</p></div>
+    <button class="bt pr" id="add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add icon</button>
+  </header>
+
+<style>
+.cv{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:12px}
+.card{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:9px;box-shadow:var(--rest);overflow:hidden}
+.stage{height:132px;display:grid;place-items:center;border-bottom:1px solid var(--line);background-image:radial-gradient(var(--line2) .8px,transparent 1px);background-size:16px 16px;background-position:center;color:var(--text)}
+.stage svg{width:56px;height:56px;overflow:visible}
+.meta{padding:12px 16px 4px}
+.meta b{display:block;font:500 14px/1.25 var(--ft)}
+.meta span{display:block;margin-top:2px;font-size:12.5px;color:var(--text3)}
+.acts{display:flex;gap:4px;padding:8px 12px 12px}
+.acts button{height:var(--ctl);padding:0 10px;white-space:nowrap;border:0;border-radius:6px;background:none;cursor:pointer;font-weight:500;color:var(--text2);transition:background .12s var(--ease)}
+.acts button:hover{background:var(--at);color:var(--text)}
+.acts .rm{margin-left:auto}.acts .rm:hover{color:var(--bad)}
+.empty{grid-column:1/-1;padding:48px 24px;text-align:center;background:var(--panel);border:1px dashed var(--line2);border-radius:9px}
+.empty b{display:block;font:500 16px/1.25 var(--ft)}.empty p{margin:4px 0 16px;color:var(--text2)}
+</style>
+  <section class="sec" aria-labelledby="cvh">
+    <div class="sh"><div><h2 id="cvh">Canvas</h2><p>Each card shows an icon as your studio would place it. The first three are samples.</p></div><button class="bt" id="copyall">Copy all as SVG</button></div>
+    <div class="cv" id="cv"></div>
+  </section>
+
+<style>
+.code{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:9px;box-shadow:var(--rest)}
+.code pre{margin:0;padding:16px;overflow-x:auto;font:12.5px/1.6 var(--fc);color:var(--text2)}
+.code .kw{color:var(--text)}
+.code .bt{position:absolute;top:8px;right:8px;background:var(--panel)}
+.facts{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.facts li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;color:var(--text2)}
+.facts b{font-weight:500;color:var(--text)}
+@media (max-width:600px){.facts li{grid-template-columns:1fr;gap:0}}
+.toast{position:fixed;left:50%;bottom:24px;translate:-50% 0;max-width:min(360px,calc(100% - 32px));padding:10px 14px;background:var(--panel);border:1px solid var(--line);border-radius:9px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .2s var(--ease);z-index:300}
+.toast.on{opacity:1}
+</style>
+  <section class="sec" aria-labelledby="hh">
+    <div class="sh"><div><h2 id="hh">Add it to your studio</h2><p>Copy the two files next to your page, load the script, and call it from your own button.</p></div></div>
+    <div class="code"><button class="bt" id="copycode">Copy code</button><pre id="snip"><span class="kw">&lt;script src="madav-icon-picker.js"&gt;&lt;/script&gt;</span>
+
+<span class="kw">&lt;script&gt;</span>
+  // Your studio's "Add icon" button
+  addIconButton.onclick = function () {
+    MadavIconPicker.open().then(function (icon) {
+      if (!icon) return;                 // closed without choosing
+      canvas.insertAdjacentHTML('beforeend', icon.svg);
+    });
+  };
+
+  // Click an icon already on the canvas to change it
+  canvas.addEventListener('click', function (e) {
+    var svg = e.target.closest('svg.madav-icon');
+    if (svg) MadavIconPicker.edit(svg);
+  });
+<span class="kw">&lt;/script&gt;</span></pre></div>
+    <ul class="facts">
+      <li><b>icon.svg</b><span>The finished icon, ready to place. Its animation lives inside it, so it plays anywhere.</span></li>
+      <li><b>icon.settings</b><span>The choices: name, static or animated, always or on hover, weight and colour. Save them with your design.</span></li>
+      <li><b>Files</b><span>madav-icon-picker.js (the picker) and madav-icon-data.js (all 2,176 icons, loaded the first time the picker opens).</span></li>
+    </ul>
+  </section>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="madav-icon-picker.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const KEY = 'madav-icon-studio-demo';
+  const SAMPLE = [
+    { name: 'bell', motion: 'animated', play: 'loop', weight: 1.5, color: '#06aefe' },
+    { name: 'search', motion: 'animated', play: 'hover', weight: 1.75, color: 'currentColor' },
+    { name: 'heart', motion: 'static', play: 'loop', weight: 2, color: '#e87ba4' }
+  ];
+  let items = SAMPLE;
+  try { const saved = JSON.parse(localStorage.getItem(KEY) || 'null'); if (Array.isArray(saved)) items = saved; } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(items)); } catch (e) {} };
+  const names = {};
+  MadavIconPicker.colors.forEach(c => { names[c.value] = c.name; });
+  const describe = s => [s.motion === 'static' ? 'Static' : 'Animated, ' + (s.play === 'hover' ? 'on hover' : 'always'), 'weight ' + s.weight, names[s.color] || s.color.toUpperCase()].join(' · ');
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+
+  let tt;
+  const toast = m => { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 1800); };
+  const copy = (text, msg) => navigator.clipboard.writeText(text).then(() => toast(msg), () => toast('Copying was blocked here. Select the text and copy it by hand.'));
+
+  const render = () => {
+    const cv = $('cv');
+    if (!items.length) {
+      cv.innerHTML = '<div class="empty"><b>The canvas is empty.</b><p>Add an icon to see it here.</p><button class="bt pr" data-a="add">Add icon</button></div>';
+      return;
+    }
+    cv.innerHTML = items.map((s, i) => '<article class="card" data-i="' + i + '"><div class="stage" data-slot></div><div class="meta"><b>' + esc(s.name.replace(/-/g, ' ')) + '</b><span>' + esc(describe(s)) + '</span></div>' +
+      '<div class="acts"><button data-a="edit">Change</button><button data-a="copy">Copy SVG</button><button class="rm" data-a="rm" aria-label="Remove ' + esc(s.name) + '">Remove</button></div></article>').join('');
+    MadavIconPicker.ready().then(() => {
+      cv.querySelectorAll('.card').forEach(card => {
+        const s = items[+card.dataset.i];
+        try { card.querySelector('[data-slot]').innerHTML = MadavIconPicker.svgNow(s); } catch (e) { card.querySelector('[data-slot]').textContent = 'Unknown icon'; }
+      });
+    }).catch(() => toast('The icons didn’t load. Try reloading the page.'));
+  };
+
+  const addIcon = () => MadavIconPicker.open().then(icon => {
+    if (!icon) return;
+    items.push(icon.settings); save(); render();
+    toast('Added ' + icon.name.replace(/-/g, ' '));
+  });
+  $('add').onclick = addIcon;
+
+  $('cv').addEventListener('click', e => {
+    const b = e.target.closest('[data-a]');
+    if (!b) return;
+    if (b.dataset.a === 'add') return addIcon();
+    const i = +b.closest('.card').dataset.i, s = items[i];
+    if (b.dataset.a === 'edit') {
+      MadavIconPicker.open({ value: s, title: 'Change this icon.', button: 'Save icon' }).then(icon => {
+        if (!icon) return;
+        items[i] = icon.settings; save(); render();
+      });
+    } else if (b.dataset.a === 'copy') {
+      copy(MadavIconPicker.svgNow(s), 'Copied ' + s.name + '.svg');
+    } else if (b.dataset.a === 'rm') {
+      items.splice(i, 1); save(); render();
+      toast('Removed ' + s.name.replace(/-/g, ' '));
+    }
+  });
+  $('copyall').onclick = () => MadavIconPicker.ready().then(() => copy(items.map(MadavIconPicker.svgNow).join('\n\n'), 'Copied ' + items.length + ' SVGs'));
+  $('copycode').onclick = () => copy($('snip').textContent, 'Copied the code');
+
+  const setTheme = t => {
+    document.documentElement.setAttribute('data-theme', t);
+    const b = $('theme');
+    b.title = t === 'light' ? 'Dark face' : 'Light face';
+    b.setAttribute('aria-label', t === 'light' ? 'Switch to the dark face' : 'Switch to the light face');
+  };
+  if (document.documentElement.getAttribute('data-theme') === 'light') setTheme('light');
+  $('theme').onclick = () => setTheme(document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
+
+  render();
+}
+</script>
+</body>
+</html>

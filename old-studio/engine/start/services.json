@@ -1,0 +1,241 @@
+{
+ "source": {
+  "kind": "start",
+  "name": "",
+  "note": "An empty form: every text is a placeholder to fill in with the pencil, or in this file."
+ },
+ "start": true,
+ "catalogue": {
+  "title": "Service catalogue",
+  "lead": "",
+  "offerLabel": "",
+  "offer": "",
+  "families": [
+   {
+    "name": "",
+    "icon": "support",
+    "items": [
+     {
+      "name": "",
+      "definition": ""
+     },
+     {
+      "name": "",
+      "definition": ""
+     },
+     {
+      "name": "",
+      "definition": ""
+     },
+     {
+      "name": "",
+      "definition": ""
+     }
+    ]
+   },
+   {
+    "name": "",
+    "icon": "develop",
+    "items": [
+     {
+      "name": "",
+      "definition": ""
+     },
+     {
+      "name": "",
+      "definition": ""
+     },
+     {
+      "name": "",
+      "definition": ""
+     },
+     {
+      "name": "",
+      "definition": ""
+     }
+    ]
+   },
+   {
+    "name": "",
+    "icon": "monitor",
+    "items": [
+     {
+      "name": "",
+      "definition": ""
+     },
+     {
+      "name": "",
+      "definition": ""
+     },
+     {
+      "name": "",
+      "definition": ""
+     },
+     {
+      "name": "",
+      "definition": ""
+     }
+    ]
+   }
+  ]
+ },
+ "sla": {
+  "title": "Service level agreement",
+  "lead": "",
+  "columns": [
+   "",
+   "",
+   ""
+  ],
+  "scopes": [
+   {
+    "name": "",
+    "groups": [
+     {
+      "name": "",
+      "icon": "incident",
+      "rows": [
+       {
+        "priority": "",
+        "sla": "",
+        "goal": null
+       },
+       {
+        "priority": "",
+        "sla": "",
+        "goal": null
+       },
+       {
+        "priority": "",
+        "sla": "",
+        "goal": null
+       },
+       {
+        "priority": "",
+        "sla": "",
+        "goal": null
+       }
+      ]
+     },
+     {
+      "name": "",
+      "icon": "request",
+      "rows": [
+       {
+        "priority": "",
+        "sla": "",
+        "goal": null
+       },
+       {
+        "priority": "",
+        "sla": "",
+        "goal": null
+       },
+       {
+        "priority": "",
+        "sla": "",
+        "goal": null
+       },
+       {
+        "priority": "",
+        "sla": "",
+        "goal": null
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "coverage": {
+  "title": "Services by team",
+  "lead": "",
+  "rowLabel": "",
+  "yes": "",
+  "na": "",
+  "coes": [
+   {
+    "name": "",
+    "cells": [
+     {
+      "on": "na",
+      "note": ""
+     },
+     {
+      "on": "na",
+      "note": ""
+     },
+     {
+      "on": "na",
+      "note": ""
+     }
+    ]
+   },
+   {
+    "name": "",
+    "cells": [
+     {
+      "on": "na",
+      "note": ""
+     },
+     {
+      "on": "na",
+      "note": ""
+     },
+     {
+      "on": "na",
+      "note": ""
+     }
+    ]
+   },
+   {
+    "name": "",
+    "cells": [
+     {
+      "on": "na",
+      "note": ""
+     },
+     {
+      "on": "na",
+      "note": ""
+     },
+     {
+      "on": "na",
+      "note": ""
+     }
+    ]
+   },
+   {
+    "name": "",
+    "cells": [
+     {
+      "on": "na",
+      "note": ""
+     },
+     {
+      "on": "na",
+      "note": ""
+     },
+     {
+      "on": "na",
+      "note": ""
+     }
+    ]
+   }
+  ]
+ },
+ "pages": [
+  {
+   "id": "catalogue",
+   "title": ""
+  },
+  {
+   "id": "coverage",
+   "title": ""
+  },
+  {
+   "id": "sla",
+   "title": ""
+  }
+ ]
+}

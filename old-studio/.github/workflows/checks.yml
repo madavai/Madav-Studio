@@ -1,0 +1,55 @@
+name: Checks
+
+# Runs only when started by hand (Actions > Checks > Run workflow): the owner does not want checks to run
+# on GitHub with every push. Run the same checks on your own computer before committing. The Python tests on Linux, macOS and Windows (oldest and newest
+# supported Python), then a walk through the built portal in a real browser.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: Tests (${{ matrix.os }}, Python ${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-22.04, python: "3.8" }
+          - { os: ubuntu-latest, python: "3.13" }
+          - { os: windows-latest, python: "3.13" }
+          - { os: macos-latest, python: "3.13" }
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Build the portal
+        run: python -m engine build
+      - name: The core engine's guard (no second implementation)
+        run: python -m unittest tests.test_core_engine -v
+      - name: Run the tests
+        run: python -m unittest discover -s tests -v
+      - name: The committed site/ matches a fresh build
+        run: git diff --exit-code -- site/
+
+  browser:
+    name: Browser walkthrough
+    runs-on: ubuntu-latest
+    needs: tests
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Walk through the app with every page on the test company (.test/index.html, step NV1)
+        run: npm run check:browser

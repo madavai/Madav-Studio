@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Right panel options</title>
+<meta name="claude:search" content="A mock of the right panel for tables and data sources in Madav Studio. Choose cells in a small sheet and try three options: cards or one card at a time, a quick bar at the cells, and a bigger view for formulas as a centre window or a tray. Pointing at a format previews it on the cells.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,340..640;1,9..144,340..640&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400..600&display=swap">
+<style>
+/* One Madav page (title, one line, sections) around an app frame: the sheet at the left, the right panel beside it. Values are the house theme's tokens. */
+:root{
+  --canvas:rgb(23,21,18);--panel:rgb(32,31,28);--raise:rgba(233,228,220,.07);--tint:rgba(233,228,220,.07);
+  --line:rgba(233,228,220,.11);--line-strong:rgba(233,228,220,.22);
+  --text:rgb(239,234,226);--text-2:rgb(170,163,150);--text-3:rgb(156,149,137);
+  --accent:#06aefe;--on-accent:#fff;--accent-tint:rgba(6,174,254,.16);--accent-down:rgb(5,139,203);
+  --ok:rgb(76,175,114);--warn:rgb(255,209,102);--bad:rgb(255,138,128);--scrim:rgba(0,0,0,.45);
+  --shadow-rest:inset 0 1px 0 rgba(233,228,220,.05),0 3px 6px rgba(0,0,0,.35);--shadow:0 12px 32px rgba(0,0,0,.45);
+  --sw1:#06aefe;--sw2:rgb(217,89,38);--sw3:rgb(25,158,112);--sw4:rgb(201,133,0);--sw5:rgb(232,123,164);--sw6:rgb(150,128,235);
+  --font-title:"Fraunces","Madav Display",Georgia,"Times New Roman",serif;
+  --font:"Source Serif 4","Inter","Segoe UI",system-ui,sans-serif;
+  --size-title:30px;--size-heading:16px;--size-text:14px;--size-small:12.5px;
+  --radius:9px;--radius-small:6px;--control:32px;--list-row:28px;
+  --fast:120ms;--normal:220ms;--ease:cubic-bezier(.33,.02,.2,1);
+  color-scheme:dark;
+}
+:root[data-theme="light"]{
+  --canvas:rgb(252,251,248);--panel:rgb(255,255,255);--raise:rgba(255,255,255,0);--tint:rgba(62,55,42,.05);
+  --line:rgba(62,55,42,.12);--line-strong:rgba(62,55,42,.24);
+  --text:rgb(38,34,26);--text-2:rgb(92,85,74);--text-3:rgb(110,102,90);
+  --accent-tint:rgba(6,174,254,.1);--ok:rgb(28,135,80);--warn:rgb(150,105,0);--bad:rgb(170,45,38);--scrim:rgba(62,55,42,.28);
+  --shadow-rest:0 1px 2px rgba(62,55,42,.06),0 3px 8px rgba(62,55,42,.07);--shadow:0 12px 32px rgba(62,55,42,.16);
+  --sw5:rgb(194,61,114);--sw6:rgb(110,86,207);color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--canvas);color:var(--text);font:400 var(--size-text)/1.5 var(--font);padding:32px 16px}
+.page{max-width:1280px;margin:0 auto;display:flex;flex-direction:column;gap:32px}
+h1{font:500 var(--size-title)/1.25 var(--font-title);margin:0;text-wrap:balance}
+h1 em{color:var(--accent)}
+h2{font:600 var(--size-heading)/1.25 var(--font-title);margin:0}
+h3{font:500 var(--size-text)/1.25 var(--font-title);margin:0}
+.sub{color:var(--text-2);margin:4px 0 0;max-width:72ch}
+section{display:flex;flex-direction:column;gap:12px}
+.head{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-rest)}
+button,select,input{font:400 var(--size-text)/1 var(--font);color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+svg.ic{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* the house's rail, icon button, field, stepper, switch */
+.seg{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);height:var(--control)}
+.seg button{border:0;background:none;border-radius:var(--radius-small);padding:0 10px;min-width:26px;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:100%;white-space:nowrap}
+.seg button:hover{background:var(--accent-tint)}
+.seg button.on{background:var(--accent);color:var(--on-accent)}
+.seg.tight button{padding:0 5px}
+.ib{width:var(--control);height:var(--control);display:inline-grid;place-items:center;border:1px solid var(--line);border-radius:var(--radius);background:var(--raise);padding:0;transition:background var(--fast) var(--ease)}
+.ib:hover{background:var(--accent-tint)}
+.ib.on{border-color:var(--accent);background:var(--accent-tint)}
+.ib.bare{border-color:transparent;background:none}
+.ib.bare:hover{background:var(--accent-tint)}
+.ib.sm{width:28px;height:28px}
+.field{height:var(--control);border:1px solid var(--line-strong);border-radius:var(--radius);background:var(--panel);padding:0 10px;min-width:0}
+.field:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-tint)}
+.step{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:var(--radius);height:var(--control);overflow:hidden}
+.step button{width:30px;height:100%;border:0;background:var(--raise)}
+.step button:hover{background:var(--accent-tint)}
+.step output{min-width:48px;text-align:center;font-variant-numeric:tabular-nums}
+.btn{height:var(--control);padding:0 12px;border:1px solid var(--line-strong);border-radius:var(--radius);background:var(--raise);font-weight:500;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn:hover{background:var(--accent-tint)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.pri:hover{background:var(--accent-down)}
+
+/* the options over the sheet */
+.opts{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+.opt{display:flex;align-items:center;gap:8px}
+.opt>span{color:var(--text-2);font-size:var(--size-small)}
+
+/* the app frame */
+.app{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 400px;overflow:hidden;min-height:640px}
+.work{min-width:0;display:flex;flex-direction:column;border-right:1px solid var(--line)}
+.fx{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line)}
+.fx b{font:500 var(--size-text)/1 var(--font-title);min-width:64px}
+.fx span{flex:1;min-width:0;height:var(--control);display:flex;align-items:center;padding:0 12px;border:1px solid var(--line);border-radius:var(--radius);color:var(--text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scroll{overflow:auto;padding:44px 12px 12px;flex:1}
+.wrap{position:relative;display:inline-block;user-select:none;-webkit-user-select:none}
+table.sheet{border-collapse:collapse;font-variant-numeric:tabular-nums;cursor:cell}
+.sheet td,.sheet th{border:1px solid var(--line);height:30px;padding:0 10px;white-space:nowrap;font:400 var(--size-text)/1 var(--font)}
+.sheet th{background:var(--tint);color:var(--text-3);font-size:var(--size-small);text-align:center;min-width:36px;cursor:pointer}
+.sheet th.on{background:var(--accent-tint);color:var(--text)}
+.sheet td{min-width:88px;position:relative}
+.sheet tr.hd td{font-weight:600;color:var(--text-2);background:var(--tint)}
+.sheet td.num{text-align:right}
+.sheet td.sel{box-shadow:inset 0 0 0 999px var(--accent-tint)}
+.sheet td.neg{color:var(--bad)}
+.sheet td .bar{position:absolute;left:0;top:4px;bottom:4px;background:var(--accent);opacity:.28;border-radius:0 3px 3px 0}
+.sheet td .v{position:relative}
+.sheet.s-accent tr.hd td{background:var(--accent-down);color:var(--on-accent)}
+.sheet.s-banded tr.odd td{background:var(--tint)}
+.sheet.s-ruled td{border-left-color:transparent;border-right-color:transparent}
+.sheet.s-ruled tr.hd td{background:none;border-bottom:2px solid var(--line-strong)}
+.frame{position:absolute;border:2px solid var(--accent);border-radius:2px;pointer-events:none}
+.said{display:flex;gap:12px;align-items:center;padding:8px 12px;border-top:1px solid var(--line);color:var(--text-2);font-size:var(--size-small);min-height:44px}
+.said b{font:500 var(--size-text)/1 var(--font-title);color:var(--text)}
+.said .sp{flex:1}
+.said .btn{height:28px}
+
+/* the quick bar at the cells */
+.quick{position:absolute;z-index:15;display:flex;gap:2px;padding:3px;background:var(--panel);border:1px solid var(--line-strong);border-radius:var(--radius);box-shadow:var(--shadow)}
+.quick button{width:28px;height:28px;border:0;background:none;border-radius:var(--radius-small);display:grid;place-items:center;font-weight:500}
+.quick button:hover{background:var(--accent-tint)}
+.quick i{width:1px;background:var(--line);margin:4px 2px}
+.quick .qsw{width:16px;height:16px;border-radius:4px;border:1px solid var(--line-strong)}
+.quick .qa{font:600 13px/1 var(--font);border-bottom:3px solid;padding:0 2px 1px}
+.quick .car{width:13px;margin-left:-3px}.quick .car svg{width:10px;height:10px}
+.qmenu{position:absolute;z-index:16;min-width:210px;max-height:340px;overflow:auto;padding:4px;background:var(--panel);border:1px solid var(--line-strong);border-radius:var(--radius);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:1px}
+.qmenu button{display:flex;flex:none;align-items:center;gap:8px;height:var(--list-row);border:0;background:none;border-radius:var(--radius-small);padding:0 8px;text-align:left;white-space:nowrap}
+.qmenu button:hover{background:var(--accent-tint)}
+.qmenu .tk{margin-left:auto;color:var(--accent);display:grid}.qmenu .no{width:16px}
+.qmenu u{width:14px;height:14px;border-radius:50%;border:1px solid var(--line-strong);flex:none}
+.quick .grip{width:16px;display:grid;place-items:center;color:var(--text-3);cursor:grab;touch-action:none}
+.qmenu .hd{flex:none;padding:8px 8px 2px;color:var(--text-3);font-size:var(--size-small)}
+.quick.min{padding:0;border:0;background:none;box-shadow:none}
+.quick.min button{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-down));color:var(--on-accent);box-shadow:0 0 0 4px var(--accent-tint),var(--shadow);cursor:grab;touch-action:none}
+.quick.min button:hover{background:var(--accent-down)}
+.quick.min button svg{width:20px;height:20px}
+.app.used .quick .data{opacity:.4;pointer-events:none}
+
+/* the panel */
+.pn{min-width:0;display:flex;flex-direction:column;background:var(--panel)}
+.pn-h{display:flex;gap:10px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line)}
+.pn-h .mk{width:32px;height:32px;border-radius:var(--radius-small);background:var(--accent-tint);color:var(--accent);display:grid;place-items:center;flex:none}
+.pn-h .nm{flex:1;min-width:0}
+.pn-h b{font:500 var(--size-text)/1.25 var(--font-title);display:block}
+.pn-h small{color:var(--text-3);font-size:var(--size-small)}
+.find{padding:8px 12px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
+.find input{width:100%}
+.find button{display:flex;justify-content:space-between;gap:8px;align-items:center;height:var(--list-row);border:0;background:none;border-radius:var(--radius-small);padding:0 8px;text-align:left}
+.find button:hover{background:var(--accent-tint)}
+.find button small{color:var(--text-3);font-size:var(--size-small)}
+.late{display:flex;align-items:center;gap:6px;padding:8px 12px;border-bottom:1px solid var(--line);min-height:45px;overflow:hidden}
+.late>span{color:var(--text-3);font-size:var(--size-small);white-space:nowrap}
+.chip{height:26px;padding:0 8px;border:1px solid var(--line);border-radius:var(--radius-small);background:var(--raise);font-size:var(--size-small);display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.chip:hover{background:var(--accent-tint)}
+.chip u{width:12px;height:12px;border-radius:50%;border:1px solid var(--line-strong)}
+.why{padding:6px 12px;border-bottom:1px solid var(--line);color:var(--text-3);font-size:var(--size-small)}
+.body{display:flex;flex:1;min-height:0}
+.rail{display:none;flex-direction:column;gap:4px;padding:8px 6px;border-right:1px solid var(--line)}
+.cards{flex:1;min-width:0;overflow:auto;padding:8px;display:flex;flex-direction:column;gap:8px}
+.card{border:1px solid var(--line);border-radius:var(--radius);background:var(--raise)}
+.ch{display:flex;align-items:center;gap:8px;padding:4px 4px 4px 12px;min-height:40px}
+.ch>button.t{flex:1;display:flex;align-items:center;justify-content:space-between;gap:8px;border:0;background:none;padding:0;text-align:left;font:600 var(--size-text)/1.25 var(--font-title);height:32px}
+.ch>button.t small{font:400 var(--size-small)/1 var(--font);color:var(--text-3)}
+.cb{display:none;flex-direction:column;gap:12px;padding:4px 12px 12px}
+.card.open>.cb{display:flex}
+.card.away>.cb{display:none}
+.card .gone{display:none;padding:0 12px 12px;color:var(--text-3);font-size:var(--size-small);margin:0}
+.card.away .gone{display:block}
+.pn.one .rail{display:flex}
+.pn.one .card{display:none;border:0;background:none}
+.pn.one .card.open{display:block}
+.pn.one .ch>button.t{pointer-events:none}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:var(--control)}
+.row>label,.row>.l{color:var(--text-2);flex:0 0 96px}
+.row>.f{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;min-width:0}
+.line{display:flex;flex-wrap:wrap;gap:6px}
+.row.flash,.line.flash,.grid.flash{outline:2px solid var(--accent);outline-offset:3px;border-radius:var(--radius-small)}
+.sw{width:22px;height:22px;border-radius:50%;border:1px solid var(--line-strong);padding:0}
+.sw.none{background:linear-gradient(135deg,transparent 45%,var(--bad) 45%,var(--bad) 55%,transparent 55%)}
+.drawer{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.grid{display:grid;gap:6px}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.ci{display:grid;place-items:center;color:var(--tc,var(--accent))}
+/* one rule for every card: a heading on top, its options under it from left to right, each a tile of an icon and a short word */
+.grp{display:flex;flex-direction:column;gap:6px;min-width:0}
+.gl{color:var(--text-2);font-size:var(--size-small)}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.tiles.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.two .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:62px;padding:7px 4px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);font-size:var(--size-small);line-height:1.15;text-align:center;min-width:0;transition:background var(--fast) var(--ease)}
+.tile:hover{background:var(--accent-tint)}
+.tile.on{border-color:var(--accent);background:var(--accent-tint)}
+.tile .pl{width:28px;height:28px;border-radius:var(--radius-small);display:grid;place-items:center;color:var(--tc,var(--accent));background:color-mix(in srgb,var(--tc,var(--accent)) 15%,transparent);flex:none}
+.tile .pl svg{width:17px;height:17px}
+.tile .pl b{font:600 11.5px/1 var(--font);font-variant-numeric:tabular-nums}
+.tile>span:last-child{overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.tile.smp>b{font:500 var(--size-text)/1.2 var(--font-title);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.tile.smp>span{color:var(--text-2)}
+.tile i.p{display:block;width:44px;height:28px;border:1px solid var(--line-strong);border-radius:3px;background:repeating-linear-gradient(to bottom,transparent 0 6px,var(--line) 6px 7px)}
+.tile i.accent{border-top:8px solid var(--tc,var(--accent))}
+.tile i.banded{background:repeating-linear-gradient(to bottom,transparent 0 6px,var(--line-strong) 6px 13px)}
+.tile i.ruled{border-left-color:transparent;border-right-color:transparent;border-top:2px solid var(--line-strong)}
+.tile i.scale{background:linear-gradient(to bottom,color-mix(in srgb,var(--tc,var(--accent)) 15%,transparent),color-mix(in srgb,var(--tc,var(--accent)) 80%,transparent))}
+.tile i.bars{background:linear-gradient(to right,var(--tc,var(--accent)) 0 70%,transparent 70%) 0 3px/100% 5px no-repeat,linear-gradient(to right,var(--tc,var(--accent)) 0 40%,transparent 40%) 0 11px/100% 5px no-repeat,linear-gradient(to right,var(--tc,var(--accent)) 0 85%,transparent 85%) 0 19px/100% 5px no-repeat}
+.tile i.off{background:none}
+.app.flat .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+.app.flat .tiles.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.app.flat .tile>span:last-child{white-space:nowrap}
+.app.flat .two .tiles{grid-template-columns:1fr}
+.app.flat .tile{flex-direction:row;justify-content:flex-start;min-height:38px;padding:4px 8px 4px 5px;gap:7px;text-align:left}
+.app.flat .tile.smp{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;min-height:46px;padding:5px 8px}
+.app.flat .tile i.p{width:30px;height:22px}
+.ctl{display:flex;gap:6px}
+.ctl select{flex:1}
+.ctl .step{flex:1}
+.ctl .step output{flex:1}
+.sws{display:flex;gap:8px;flex-wrap:wrap}
+.sws .sw{width:28px;height:28px}
+.sw.on{outline:2px solid var(--accent);outline-offset:2px}
+.grp.flash{outline:2px solid var(--accent);outline-offset:4px;border-radius:var(--radius-small)}
+.rail button svg{color:var(--tc,var(--accent))}
+
+.hint{color:var(--text-3);font-size:var(--size-small);margin:0}
+.fxin{width:100%;font-variant-numeric:tabular-nums}
+.sent{display:flex;flex-direction:column;gap:2px}
+.sent button{display:flex;align-items:center;gap:8px;height:var(--list-row);border:0;background:none;border-radius:var(--radius-small);padding:0 8px;text-align:left}
+.sent button:hover{background:var(--accent-tint)}
+.sent button.on{background:var(--accent-tint);box-shadow:inset 2px 0 0 var(--accent)}
+.only-big{display:none}
+.app.used :is(#c-formula .cb,#r-insert,#r-sort,#t-del){opacity:.4;pointer-events:none}
+
+/* the bigger view: a window in the middle, or a tray under the sheet */
+.scrim{position:absolute;inset:0;background:var(--scrim);z-index:20}
+.win{position:absolute;z-index:21;left:50%;top:50%;transform:translate(-50%,-50%);width:min(820px,calc(100% - 48px));min-width:min(420px,calc(100% - 48px));max-height:calc(100% - 48px);display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line-strong);border-radius:var(--radius);box-shadow:var(--shadow)}
+.win.aside{left:12px;right:auto;top:auto;bottom:56px;transform:none;width:min(520px,calc(100% - 436px))!important}
+.win.aside .wb,.win.aside #win-swap{display:none}
+.wh{display:flex;align-items:center;gap:8px;padding:8px 8px 8px 16px;border-bottom:1px solid var(--line)}
+.wh b{flex:1;font:500 var(--size-heading)/1.25 var(--font-title)}
+.win.aside .wh{border-bottom:0}
+.wb{overflow:auto;padding:16px}
+.win .wh{padding:8px 8px 8px 16px}
+.tray{border-top:1px solid var(--line-strong);background:var(--panel);max-height:300px;display:flex;flex-direction:column}
+.tray .wb{padding:12px 16px}
+[hidden]{display:none!important}
+.roomy{display:grid!important;grid-template-columns:repeat(var(--cols,6),minmax(0,1fr));gap:16px 8px;align-items:start;margin:0 auto;padding:0!important}
+.roomy .tiles,.roomy .ctl{gap:8px}
+.roomy>*{grid-column:1/-1}
+.roomy>.two{display:contents}
+.roomy>.grp,.roomy>.two>.grp{grid-column:span var(--n,2);order:var(--o,0)}
+.roomy .tiles,.roomy .tiles.three,.roomy .two .tiles{grid-template-columns:repeat(var(--n,2),minmax(0,1fr))}
+.roomy .ctl.stack{flex-direction:column}
+.roomy .sws{min-height:62px;align-items:center}
+.roomy>.fxin{grid-column:span 5;order:-2;align-self:end;margin-bottom:15px}
+.roomy>.hint,.roomy>.build{order:90}
+.roomy .only-big{display:flex}
+.roomy .only-small{display:none}
+@media (max-width:700px){.roomy{grid-template-columns:repeat(4,minmax(0,1fr))}.roomy>.grp,.roomy>.two>.grp,.roomy>.fxin{grid-column:1/-1}.roomy .tiles,.roomy .tiles.three,.roomy .two .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.build{flex-direction:row;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.build>.sent{flex:0 0 190px}
+.build>.mk{flex:1;min-width:280px;display:flex;flex-direction:column;gap:12px}
+.words{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:500 var(--size-heading)/1.4 var(--font-title)}
+.words select{height:var(--control);border:1px solid var(--accent);border-radius:var(--radius);background:var(--accent-tint);padding:0 8px;font:500 var(--size-text)/1 var(--font)}
+.prev{border:1px solid var(--line);border-radius:var(--radius);padding:10px 12px;display:flex;flex-direction:column;gap:4px}
+.prev b{font:500 22px/1.2 var(--font-title)}
+.prev small{color:var(--text-3);font-size:var(--size-small)}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+
+/* the lists under the mock */
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px}
+.item{padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.item p{margin:0;color:var(--text-2)}
+.item small{color:var(--text-3);font-size:var(--size-small)}
+table.sz{border-collapse:collapse;width:100%}
+.sz td,.sz th{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:middle}
+.sz th{color:var(--text-3);font-weight:400;font-size:var(--size-small)}
+.sz tr:last-child td{border-bottom:0}
+@media (max-width:900px){.app{grid-template-columns:1fr}.work{border-right:0;border-bottom:1px solid var(--line)}.win.aside{width:calc(100% - 24px)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="head">
+    <div>
+      <h1>A panel that feels <em>good.</em></h1>
+      <p class="sub">A mock to try. Nothing here is built yet. It puts the ideas from our talk into one sheet and one right panel, so you can feel each option before choosing.</p>
+    </div>
+    <div class="seg" id="o-theme" role="group" aria-label="Face"><button data-v="dark">Dark</button><button data-v="light">Light</button></div>
+  </header>
+
+  <section>
+    <div><h2>Try it</h2><p class="sub">Choose cells in the sheet, then use the panel. Change the options over the sheet to compare them.</p></div>
+    <div class="opts">
+      <div class="opt"><span>Panel</span><div class="seg" id="o-panel" role="group" aria-label="Panel"><button data-v="cards">Cards</button><button data-v="one">One card at a time</button></div></div>
+      <div class="opt"><span>Tiles</span><div class="seg" id="o-tile" role="group" aria-label="Tiles"><button data-v="tall">Icon over the word</button><button data-v="flat">Icon beside the word</button></div></div>
+      <div class="opt"><span>Colour</span><div class="seg" id="o-hue" role="group" aria-label="Colour"><button data-v="one">One colour</button><button data-v="many">A colour a card</button></div></div>
+      <div class="opt"><span>At the cells</span><div class="seg" id="o-quick" role="group" aria-label="At the cells"><button data-v="on">Quick bar</button><button data-v="off">Nothing</button></div></div>
+      <div class="opt"><span>This data source</span><div class="seg" id="o-src" role="group" aria-label="This data source"><button data-v="free">Can be edited</button><button data-v="used">In use: look only</button></div></div>
+      <div class="opt"><span>Bigger view</span><div class="seg" id="o-big" role="group" aria-label="Bigger view"><button data-v="centre">Centre window</button><button data-v="tray">Tray under the sheet</button></div></div>
+    </div>
+    <div class="box app" id="app">
+      <div class="work">
+        <div class="fx"><b id="fx-at">F2</b><span id="fx-v"></span></div>
+        <div class="scroll"><div class="wrap" id="wrap"><table class="sheet" id="sheet" aria-label="A small sheet to try"></table><div class="frame" id="frame"></div></div></div>
+        <div class="tray" id="tray" hidden><div class="wh"><b id="tray-t"></b><button class="btn" id="tray-pick">Pick cells</button><button class="btn" id="tray-swap">As a window</button><button class="ib bare" id="tray-x" title="Back into the panel" aria-label="Back into the panel"></button></div><div class="wb" id="tray-b"></div></div>
+        <div class="said" role="status"><span id="said">Choose some cells to begin.</span><span class="sp"></span><button class="btn" id="undo" hidden>Undo</button></div>
+      </div>
+      <aside class="pn" id="pn" aria-label="The right panel">
+        <div class="pn-h"><span class="mk" id="pn-mk"></span><span class="nm"><b id="pn-name">Cells</b><small id="pn-sub"></small></span><button class="ib bare" id="find-b" title="Find a setting" aria-label="Find a setting"></button></div>
+        <div class="find" id="find" hidden><input class="field" id="find-in" placeholder="Find a setting, for example border or euro" aria-label="Find a setting"><div id="find-out"></div></div>
+        <div class="late" id="late"><span>Used lately</span></div>
+        <div class="why" id="why" hidden></div>
+        <div class="body"><div class="rail" id="rail"></div><div class="cards" id="cards"></div></div>
+      </aside>
+      <div class="quick" id="quick" hidden></div><div class="qmenu" id="qmenu" hidden></div>
+      <div class="scrim" id="scrim" hidden></div>
+      <div class="win" id="win" hidden role="dialog" aria-label="The bigger view"><div class="wh"><b id="win-t"></b><button class="btn" id="win-pick">Pick cells in the sheet</button><button class="btn" id="win-swap">As a tray</button><button class="ib bare" id="win-x" title="Back into the panel" aria-label="Back into the panel"></button></div><div class="wb" id="win-b"></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div><h2>What to try</h2><p class="sub">Each of these is one idea from our talk. The line under it says where to find it in the mock.</p></div>
+    <div class="cols">
+      <div class="box item"><h3>One rule for every card</h3><p>A heading on top, its options under it from left to right, each a big tile with an icon and a short word. Compare the two tile shapes and the two ways of colour.</p><small>Tiles and Colour, over the sheet</small></div>
+      <div class="box item"><h3>Try it by pointing</h3><p>Point at a number format, a colour, a table style or a colour by value. The cells show it at once. Click to keep it.</p><small>Number, Look, Table style, Colour by value</small></div>
+      <div class="box item"><h3>It opens what you need</h3><p>Choose figures, then words, then a column letter, then the empty cell under Sales. The panel opens the card that fits and says why.</p><small>The quiet line under Used lately</small></div>
+      <div class="box item"><h3>Used lately</h3><p>Your last choices sit on top. One click uses one again on the cells you have now.</p><small>The row under the panel's head</small></div>
+      <div class="box item"><h3>Find a setting</h3><p>Type a word such as border, euro or sort. Click the answer and the panel goes there and lights the row.</p><small>The magnifier in the panel's head</small></div>
+      <div class="box item"><h3>A bigger view for heavy work</h3><p>Every card opens big, works there, and goes back. Formula gains room for the sentence, the first rows and the answer.</p><small>The arrows icon on each card</small></div>
+      <div class="box item"><h3>The window steps aside</h3><p>A window in the middle covers the sheet. Press Pick cells and it shrinks to a bar while you click cells, then comes back.</p><small>Formula, bigger view, Centre window</small></div>
+      <div class="box item"><h3>It tells you what happened</h3><p>One quiet line under the sheet says what changed and for how many cells, with Undo beside it.</p><small>Under the sheet</small></div>
+      <div class="box item"><h3>A quick bar at the cells</h3><p>What is used most sits right where you work: size, bold, colours, borders, centre, money, per cent, decimals, copy the look, sum. A button with several choices, such as left, centre and right, is one button with a small arrow that opens the others. Drag it by its dots to put it anywhere. The gear chooses what it holds, out of everything the right panel offers. Its cross makes it one small icon, which you can also drag anywhere; a press on the icon brings the bar back.</p><small>Over the chosen cells</small></div>
+      <div class="box item"><h3>The look of a source you cannot edit</h3><p>A data source that is in use keeps its data safe, but its colours, fonts, number formats and table style can still be changed, a whole column at a time, so a newer file keeps them.</p><small>This data source, over the sheet</small></div>
+    </div>
+  </section>
+
+  <section>
+    <div><h2>One rule for every card</h2><p class="sub">Your rule from today: the heading on top, its options under it from left to right, and every option a tile with an icon and a short word.</p></div>
+    <div class="box"><table class="sz">
+      <tr><th>What it is</th><th>How it is drawn</th><th>In the mock</th></tr>
+      <tr><td><b>A choice or an act</b></td><td>A tile: a clear icon in the brand colour, one or two words under it</td><td>Bold, Row above, Sort, Freeze, Copy look</td></tr>
+      <tr><td><b>A choice you judge by seeing it</b></td><td>The same tile, with your own value or a small picture in the icon's place</td><td>Number formats, table styles, colour by value</td></tr>
+      <tr><td><b>A value to set</b></td><td>The heading on top, the control under it</td><td>Font and size, decimals, column width, row height</td></tr>
+      <tr><td><b>A colour</b></td><td>The heading on top, the colours in a row under it</td><td>Fill colour, colour of the words</td></tr>
+    </table></div>
+    <p class="sub">This takes the place of your earlier panel rule, where a name stood on the left with its control on the right and icons had no words. If it goes across the app, the panels of slides and dashboards change to it too.</p>
+  </section>
+
+  <section>
+    <div><h2>What I would build</h2><p class="sub">The icon over the word, one colour, cards with the quick bar at the cells, and a bigger view that is a window or a tray, as you choose.</p></div>
+    <div class="cols">
+      <div class="box item"><h3>The icon over the word</h3><p>Four big tiles in a row, easy to read and to hit. The cards get longer, so the panel opens the card you need. The icon beside the word reads like a list, but fits only two in a row and ends up taking more room.</p></div>
+      <div class="box item"><h3>One colour</h3><p>Every icon wears the app's one brand colour, as you chose after trying a colour a card: calm, and it follows the theme you set.</p></div>
+      <div class="box item"><h3>Cards, with the quick bar</h3><p>Two cards can stay open at once. The quick bar keeps the six things used most right at the cells, and can be switched off.</p></div>
+      <div class="box item"><h3>Window and tray, your choice</h3><p>The bigger view opens as a window in the middle or as a tray under the sheet. One button in its head moves it, and the app remembers. On a phone it is always the window.</p></div>
+    </div>
+  </section>
+</div>
+
+<script>
+"use strict";
+const $ = (q) => document.querySelector(q), el = (h) => { const t = document.createElement("template"); t.innerHTML = h.trim(); return t.content.firstChild; };
+const IC = { b: "M7 5h6a3.5 3.5 0 0 1 0 7H7z|M7 12h7a3.5 3.5 0 0 1 0 7H7z", i: "M10 5h7|M7 19h7|M14 5l-4 14", u: "M7 4v7a5 5 0 0 0 10 0V4|M5 20h14", s: "M4 12h16|M16.5 7.5C16 5.8 14.3 5 12 5c-2.6 0-4.5 1.2-4.5 3.2|M7 16c.6 1.9 2.5 3 5 3 2.7 0 4.7-1.3 4.7-3.3",
+  left: "M4 6h16|M4 12h10|M4 18h13", center: "M4 6h16|M7 12h10|M5.5 18h13", right: "M4 6h16|M10 12h10|M7 18h13", top: "M4 4h16|M12 20V9|M8.5 12.5L12 9l3.5 3.5", mid: "M4 12h16|M12 3v5|M12 21v-5", bot: "M4 20h16|M12 4v11|M8.5 11.5L12 15l3.5-3.5",
+  wrap: "M4 6h16|M4 12h12.5a3 3 0 0 1 0 6H12|M14 15.8L11.8 18l2.2 2.2|M4 18h4", bord: "M4 4h16v16H4z|M12 4v16|M4 12h16", brush: "M5 4h12v5H5z|M17 6.5h3v5h-8V14|M10.5 14h3v6h-3z", back: "M4 12a8 8 0 1 0 2.4-5.7|M4 4v4h4",
+  big: "M15 3h6v6|M9 21H3v-6|M21 3l-7 7|M3 21l7-7", x: "M6 6l12 12|M18 6L6 18", find: "M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13z|M15.5 15.5L20 20", che: "M6 9l6 6 6-6",
+  ra: "M4 13h16v7H4z|M12 4v6|M9 7h6", rb: "M4 4h16v7H4z|M12 14v6|M9 17h6", cl: "M13 4h7v16h-7z|M4 12h6|M7 9v6", cr: "M4 4h7v16H4z|M14 12h6|M17 9v6", del: "M4 7h16|M10 11v6|M14 11v6|M6 7l1 13h10l1-13|M9 7V4h6v3", hide: "M3 3l18 18|M10.6 6.2A9.6 9.6 0 0 1 12 6c5 0 9 6 9 6a15 15 0 0 1-3 3.4|M6.3 7.7A15 15 0 0 0 3 12s4 6 9 6c1.2 0 2.3-.3 3.3-.8", fit: "M4 5v14|M20 5v14|M8 12h8|M10.5 9.5L8 12l2.5 2.5|M13.5 9.5L16 12l-2.5 2.5", fith: "M5 4h14|M5 20h14|M12 8v8|M9.5 10.5L12 8l2.5 2.5|M9.5 13.5L12 16l2.5-2.5", fzr: "M4 4h16v16H4z|M4 9h16|M4 9.8h16", fzc: "M4 4h16v16H4z|M9 4v16|M9.8 4v16",
+  merge: "M4 6h16v12H4z|M7 12h3.5|M8.75 10.25L10.5 12l-1.75 1.75|M17 12h-3.5|M15.25 10.25L13.5 12l1.75 1.75", small: "M5 19h14|M12 5v9|M8.5 10.5L12 14l3.5-3.5", tick: "M5 12.5l4.5 4.5L19 7.5", gear: "M4 7h9|M17 7h3|M15 5v4|M4 17h3|M11 17h9|M9 15v4", grip: "M9 6h.01|M15 6h.01|M9 12h.01|M15 12h.01|M9 18h.01|M15 18h.01", wand: "M4 20L15 9|M13.5 7.5l3 3|M18.5 3v4|M16.5 5h4|M6.5 4v3|M5 5.5h3|M19 14v3|M17.5 15.5h3", up: "M6 5v14|M3 16l3 3 3-3|M13 7h3|M13 12h5|M13 17h8", down: "M6 5v14|M3 16l3 3 3-3|M13 7h8|M13 12h5|M13 17h3", sum: "M18 7V5H6l6 7-6 7h12v-2", table: "M4 5h16v14H4z|M4 10h16|M10 5v14", look: "M4 20h16|M7 16L12 4l5 12|M8.7 12h6.6", num: "M9 4L7 20|M17 4l-2 16|M4 9h16|M4 15h16", drop: "M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z", style: "M4 5h16v14H4z|M4 10h16|M4 7.5h16", rows: "M4 5h16v14H4z|M4 12h16|M12 5v14", fx: "M15 4c-2.5 0-3 1.5-3.4 4L10 18c-.4 2-1.4 2.4-3 2|M7 10h8" };
+const ic = (n) => '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">' + IC[n].split("|").map((d) => '<path d="' + d + '"/>').join("") + "</svg>";
+
+/* ---- the sheet's values: headings, nine rows, one empty row */
+const COLS = [["Order", "text"], ["Region", "text"], ["Product", "text"], ["Units", "num"], ["Price", "num"], ["Sales", "num"], ["Margin", "num"]];
+const REG = ["North", "South", "East"], PRO = ["Lamp", "Chair", "Desk"];
+let S = { data: [], F: {}, style: "plain", cv: {} }, HIST = [], sel = { r0: 1, c0: 5, r1: 4, c1: 5 }, PRE = null, LATE = [], OPT = { panel: "cards", tile: "tall", hue: "one", quick: "on", big: "centre", src: "free", theme: "dark" }, OPEN = { number: 1 }, FOLLOW = true, BIG = null, PICK = false, drag = false;
+for (let i = 0; i < 9; i++) { const u = 12 + (i * 37) % 60, p = 19.5 + (i * 13) % 40; S.data.push(["SO-10" + (i + 10), REG[i % 3], PRO[(i * 2) % 3], u, p, Math.round(u * p * 100) / 100, Math.round((0.18 + (i % 5) * 0.06) * 100) / 100]); }
+S.data.push(["", "", "", "", "", "", ""]);
+const N = () => S.data.length, AZ = (c) => String.fromCharCode(65 + c), key = (r, c) => r + "," + c;
+const inSel = (r, c) => r >= sel.r0 && r <= sel.r1 && c >= sel.c0 && c <= sel.c1;
+function cells() { const l = []; for (let r = Math.max(1, sel.r0); r <= sel.r1; r++) for (let c = sel.c0; c <= sel.c1; c++) l.push([r, c]); return l; }
+function kind() { const l = cells(), v = l.map(([r, c]) => S.data[r - 1][c]); if (sel.col) return "column"; if (v.every((x) => x === "")) return "empty"; return v.every((x) => typeof x === "number") ? "figures" : "words"; }
+function short(v) { const a = Math.abs(v); return a >= 1e6 ? (v / 1e6).toFixed(1) + "M" : a >= 1e3 ? (v / 1e3).toFixed(1) + "K" : String(Math.round(v)); }
+function write(v, f) {
+  if (typeof v !== "number") return v; const d = f.dec, L = (x, a, b) => x.toLocaleString("en-US", { minimumFractionDigits: d == null ? a : d, maximumFractionDigits: d == null ? b : d });
+  if (f.nf === "num") return L(v, 0, 2); if (f.nf === "cur") return "\u20ac" + L(v, 2, 2); if (f.nf === "pct") return L(v * 100, 0, 1) + "%"; if (f.nf === "short") return short(v);
+  if (f.nf === "date") return new Date(Date.UTC(2026, 0, 1 + Math.round(v))).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+  return d == null ? String(v) : v.toFixed(d);
+}
+const eff = (r, c) => Object.assign({}, S.F[key(r, c)], PRE && PRE.f && inSel(r, c) ? PRE.f : null);
+
+function draw() {
+  const style = PRE && PRE.style ? PRE.style : S.style, cv = Object.assign({}, S.cv, PRE && PRE.cv ? PRE.cv : null), t = $("#sheet"); t.className = "sheet s-" + style;
+  const max = {}; COLS.forEach((k, c) => { if (cv[c]) max[c] = Math.max(...S.data.map((r) => typeof r[c] === "number" ? r[c] : 0)); });
+  let h = "<tr><th></th>" + COLS.map((k, c) => '<th data-col="' + c + '" class="' + (c >= sel.c0 && c <= sel.c1 ? "on" : "") + '">' + AZ(c) + "</th>").join("") + "</tr>";
+  h += '<tr class="hd"><th class="' + (sel.r0 === 0 ? "on" : "") + '">1</th>' + COLS.map((k, c) => '<td data-r="0" data-c="' + c + '" class="' + (k[1] === "num" ? "num" : "") + (sel.col && inSel(0, c) ? " sel" : "") + '">' + k[0] + "</td>").join("") + "</tr>";
+  S.data.forEach((row, i) => { const r = i + 1; h += '<tr class="' + (i % 2 ? "odd" : "") + '"><th class="' + (r >= sel.r0 && r <= sel.r1 ? "on" : "") + '">' + (r + 1) + "</th>" + row.map((v, c) => {
+    const f = eff(r, c), num = typeof v === "number", st = [], cl = [num ? "num" : "", inSel(r, c) ? "sel" : ""]; let bar = "";
+    if (f.b) st.push("font-weight:600"); if (f.i) st.push("font-style:italic"); if (f.u || f.s) st.push("text-decoration:" + [f.u ? "underline" : "", f.s ? "line-through" : ""].join(" ")); if (f.al) st.push("text-align:" + f.al); if (f.ink) st.push("color:" + f.ink);
+    if (f.fill) st.push("background:" + f.fill); else if (num && cv[c] === "scale") st.push("background:rgba(6,174,254," + (0.08 + 0.6 * v / max[c]).toFixed(2) + ")");
+    if (num && cv[c] === "bars") bar = '<span class="bar" style="width:' + Math.round(100 * v / max[c]) + '%"></span>';
+    return '<td data-r="' + r + '" data-c="' + c + '" class="' + cl.join(" ") + '" style="' + st.join(";") + '">' + bar + '<span class="v">' + write(v, f) + "</span></td>"; }).join("") + "</tr>"; });
+  t.innerHTML = h; frame(); head();
+}
+function frame() {
+  const a = $('#sheet td[data-r="' + sel.r0 + '"][data-c="' + sel.c0 + '"]'), b = $('#sheet td[data-r="' + sel.r1 + '"][data-c="' + sel.c1 + '"]'), w = $("#wrap").getBoundingClientRect(), fr = $("#frame"); if (!a || !b) return;
+  const p = a.getBoundingClientRect(), q = b.getBoundingClientRect(); fr.style.cssText = "left:" + (p.left - w.left - 1) + "px;top:" + (p.top - w.top - 1) + "px;width:" + (q.right - p.left + 1) + "px;height:" + (q.bottom - p.top + 1) + "px";
+  const qb = $("#quick"); qb.hidden = OPT.quick !== "on" || !!BIG; const ar = $("#app").getBoundingClientRect(), at = OPT.qpos || { x: Math.min(p.left - ar.left, w.right - ar.left - qb.offsetWidth), y: w.top - ar.top - 40 };      // where the reader put it, else over the letters in line with the chosen cells
+  qb.style.left = Math.max(4, Math.min(at.x, ar.width - qb.offsetWidth - 4)) + "px"; qb.style.top = Math.max(4, Math.min(at.y, ar.height - qb.offsetHeight - 4)) + "px";
+}
+function head() {
+  const l = cells(), k = kind(), one = l.length === 1 && !sel.col, figs = l.filter(([r, c]) => typeof S.data[r - 1][c] === "number").length, at = AZ(sel.c0) + (sel.r0 + 1), to = AZ(sel.c1) + (sel.r1 + 1);
+  $("#pn-name").textContent = sel.col ? (sel.c0 === sel.c1 ? "Column " + AZ(sel.c0) : "Columns " + AZ(sel.c0) + " to " + AZ(sel.c1)) : one ? "Cell " + at : "Cells " + at + ":" + to;
+  $("#pn-sub").textContent = l.length + (l.length === 1 ? " cell" : " cells") + (figs ? ", " + figs + (figs === 1 ? " figure" : " figures") : "");
+  $("#fx-at").textContent = at; const v = S.data[Math.max(1, sel.r0) - 1][sel.c0]; $("#fx-v").textContent = sel.r0 === 0 && !sel.col ? COLS[sel.c0][0] : v === "" ? "" : String(v);
+  samples();
+}
+
+/* ---- acts: every change is one step, said under the sheet, kept in Used lately */
+function snap() { HIST.push(JSON.stringify(S)); if (HIST.length > 40) HIST.shift(); $("#undo").hidden = false; }
+function say(t) { $("#said").innerHTML = t; }
+const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+function fmt(patch, words, keep, name) { snap(); const l = cells(); l.forEach(([r, c]) => { S.F[key(r, c)] = Object.assign({}, S.F[key(r, c)], patch); }); PRE = null; draw(); paint(); say("<b>" + l.length + (l.length === 1 ? " cell" : " cells") + "</b> " + words + "."); if (keep !== false) late(name || cap(words), () => fmt(patch, words, false), patch.fill || patch.ink); }
+function toggle(k, words) { const on = cells().every(([r, c]) => (S.F[key(r, c)] || {})[k]); fmt({ [k]: !on }, (on ? "no longer " : "") + words); }
+function late(words, fn, colour) { LATE = LATE.filter((x) => x.words !== words); LATE.unshift({ words, fn, colour }); LATE = LATE.slice(0, 4); const box = $("#late"); box.innerHTML = "<span>Used lately</span>"; LATE.forEach((x) => { const b = el('<button class="chip" title="Use it again on the chosen cells">' + (x.colour ? '<u style="background:' + x.colour + '"></u>' : "") + x.words + "</button>"); b.onclick = x.fn; box.appendChild(b); }); }
+function pre(o) { PRE = o; draw(); }
+function hover(b, o) { b.addEventListener("mouseenter", () => pre(o)); b.addEventListener("mouseleave", () => pre(null)); b.addEventListener("focus", () => pre(o)); b.addEventListener("blur", () => pre(null)); }
+function wears(k) { const l = cells().map(([r, c]) => (S.F[key(r, c)] || {})[k]); return l.every((x) => x === l[0]) ? l[0] : undefined; }
+
+/* ---- the cards */
+const CARDS = [["look", "Look", "look"], ["number", "Number", "num"], ["colour", "Colour by value", "drop"], ["style", "Table style", "style"], ["rows", "Rows and columns", "rows"], ["formula", "Formula", "fx"]];
+const NFS = [["typed", "As typed"], ["num", "Number"], ["cur", "Money"], ["pct", "Per cent"], ["short", "Short"], ["date", "Date"]], NFW = { typed: "as typed", num: "as a number", cur: "as money", pct: "in per cent", short: "in short", date: "as a date" };
+const INKS = [["", "None"], ["rgba(6,174,254,.28)", "Blue"], ["rgba(25,158,112,.3)", "Green"], ["rgba(201,133,0,.32)", "Amber"], ["rgba(217,89,38,.3)", "Orange"], ["rgba(232,123,164,.3)", "Pink"]];
+const BODY = {}, HUE = { look: "var(--sw1)", number: "var(--sw3)", colour: "var(--sw5)", style: "var(--sw4)", rows: "var(--sw2)", formula: "var(--sw6)" }, mock = (t) => () => say("Mock: " + t);
+function build() {
+  const box = $("#cards"), rail = $("#rail"); box.innerHTML = ""; rail.innerHTML = "";
+  CARDS.forEach(([id, name, icon]) => {
+    const c = el('<div class="card" id="c-' + id + '"><div class="ch"><span class="ci">' + ic(icon) + '</span><button class="t" aria-expanded="false"><span>' + name + '</span><small></small></button></div><div class="cb"></div><p class="gone">Open in the bigger view.</p></div>'), hd = c.querySelector(".ch");
+    const g = el('<button class="ib bare sm" title="Open it bigger" aria-label="Open ' + name + ' bigger">' + ic("big") + "</button>"); g.onclick = () => big(id); hd.appendChild(g);
+    c.querySelector(".t").onclick = () => { FOLLOW = false; OPEN[id] = !OPEN[id]; $("#why").hidden = true; paint(); };
+    box.appendChild(c); const r = el('<button class="ib bare" title="' + name + '" aria-label="' + name + '">' + ic(icon) + "</button>"); r.dataset.id = id; r.onclick = () => { FOLLOW = false; OPEN = { [id]: 1 }; $("#why").hidden = true; paint(); }; rail.appendChild(r);
+    BODY[id] = c.querySelector(".cb"); fill(id, BODY[id]);
+  });
+}
+/* a group: its heading on top, its options under it, left to right */
+function grp(name, id, cls, n, o) { const g = el('<div class="grp" id="r-' + id + '"><span class="gl">' + name + '</span><div class="' + (cls || "tiles") + '"></div></div>'); g.style.setProperty("--n", n || 2); g.style.setProperty("--o", o || 0); return [g, g.lastChild]; }
+function tile(icon, word, fn, o) { o = o || {}; const b = el('<button class="tile' + (o.cls ? " " + o.cls : "") + '" title="' + (o.title || word) + '"' + (o.k ? ' data-k="' + o.k + '"' : "") + (o.id ? ' id="' + o.id + '"' : "") + '><span class="pl">' + (IC[icon] ? ic(icon) : "<b>" + icon + "</b>") + "</span><span>" + word + "</span></button>"); b.onclick = fn; if (o.pre) hover(b, o.pre); return b; }
+function tiles(b, name, id, list, o) { const [g, t] = grp(name, id, "", list.filter((x) => !(x[3] && x[3].cls)).length, o); list.forEach((x) => t.appendChild(tile(...x))); b.appendChild(g); return g; }
+function stepper(less, more, id) { return el('<span class="step"><button aria-label="' + less + '">\u2212</button><output' + (id ? ' id="' + id + '"' : "") + '>Auto</output><button aria-label="' + more + '">+</button></span>'); }
+function pair(b, a, z) { const w = el('<div class="two"></div>'); w.appendChild(a); w.appendChild(z); b.appendChild(w); }
+function fill(id, b) {
+  if (id === "look") {
+    tiles(b, "Style", "style", [["b", "Bold", () => toggle("b", "bold"), { k: "b", title: "Bold (Ctrl+B)" }], ["i", "Italic", () => toggle("i", "italic"), { k: "i", title: "Italic (Ctrl+I)" }], ["u", "Underline", () => toggle("u", "underlined"), { k: "u", title: "Underline (Ctrl+U)" }], ["s", "Strike", () => toggle("s", "struck through"), { k: "s", title: "Strikethrough" }]], 1);
+    tiles(b, "Align", "align", [["left", "Left", () => fmt({ al: "left" }, "aligned left"), { k: "al:left" }], ["center", "Centre", () => fmt({ al: "center" }, "centred"), { k: "al:center" }], ["right", "Right", () => fmt({ al: "right" }, "aligned right"), { k: "al:right" }]], 4);
+    tiles(b, "Up and down", "vert", [["top", "Top", mock("the words would stand at the top.")], ["mid", "Middle", mock("the words would stand in the middle.")], ["bot", "Bottom", mock("the words would stand at the bottom.")]], 5);
+    tiles(b, "Wrap and borders", "wrap", [["wrap", "Wrap", mock("long words would wrap in the cell.")], ["bord", "Borders", mock("the borders' small gallery would open here.")]], 2);
+    const [g, t] = grp("Font and size", "font", "ctl stack", 2, 6); t.appendChild(el('<select class="field" aria-label="Font"><option>Source Serif 4</option><option>Inter</option><option>Fraunces</option></select>')); t.appendChild(stepper("Smaller", "Larger")); b.appendChild(g);
+    [["Fill colour", "fill", "filled"], ["Colour of the words", "ink", "coloured"]].forEach(([name, k, w]) => { const [g2, t2] = grp(name, k, "sws", 4, 7);
+      INKS.forEach(([hex, nm]) => { const v = k === "ink" ? hex.replace(/,\.\d+\)/, ",1)") : hex, o = el('<button class="sw' + (hex ? "" : " none") + '" data-swk="' + k + '" data-v="' + v + '" title="' + nm + '" aria-label="' + nm + '" style="' + (hex ? "background:" + v : "") + '"></button>'); hover(o, { f: { [k]: v } }); o.onclick = () => fmt({ [k]: v }, hex ? w + " " + nm.toLowerCase() : "without a " + name.toLowerCase(), !!hex, nm + (k === "fill" ? " fill" : " words")); t2.appendChild(o); }); b.appendChild(g2); });
+    tiles(b, "The look", "thelook", [["brush", "Copy look", () => say("The look is on the brush: click the cells that should wear it.")], ["back", "Clear look", () => { snap(); cells().forEach(([r, k]) => delete S.F[key(r, k)]); draw(); paint(); say("<b>" + cells().length + " cells</b> wear no look of their own."); }]], 3);
+  }
+  if (id === "number") {
+    const [g, t] = grp("Format", "format", "tiles three", 6, 1); NFS.forEach(([k, name]) => { const x = el('<button class="tile smp" data-nf="' + k + '"><b></b><span>' + name + "</span></button>"); hover(x, { f: { nf: k } }); x.onclick = () => fmt({ nf: k }, NFW[k], true, name); t.appendChild(x); }); b.appendChild(g);
+    const [d, dt] = grp("Decimals", "dec", "ctl", 4, 2), st = stepper("Fewer decimals", "More decimals", "dec-o"); dt.appendChild(st); const bs = st.querySelectorAll("button"), now = () => { const v = wears("dec"); return v == null ? 2 : v; };
+    bs[0].onclick = () => { const v = Math.max(0, now() - 1); fmt({ dec: v }, "with " + v + (v === 1 ? " decimal" : " decimals"), true, v + (v === 1 ? " decimal" : " decimals")); }; bs[1].onclick = () => { const v = Math.min(6, now() + 1); fmt({ dec: v }, "with " + v + (v === 1 ? " decimal" : " decimals")); };
+    const [n, nt] = grp("Below zero", "neg", "", 2, 3); nt.appendChild(tile("\u221212", "Minus", mock("figures below zero keep their minus."))); nt.appendChild(tile("(12)", "Brackets", mock("figures below zero would stand in brackets."))); pair(b, d, n);
+    b.appendChild(el('<p class="hint only-big">Each tile shows the first chosen figure as it would be written. Point at one to see it on the cells.</p>'));
+  }
+  if (id === "colour") {
+    const [g, t] = grp("Colour the figures by", "cv", "", 3, 1); [["", "None", "off"], ["scale", "Scale", "scale"], ["bars", "Bars", "bars"]].forEach(([k, name, pic]) => { const x = el('<button class="tile" data-cv="' + k + '"><i class="p ' + pic + '"></i><span>' + name + "</span></button>"), o = () => { const m = {}; for (let c = sel.c0; c <= sel.c1; c++) if (COLS[c][1] === "num") m[c] = k; return m; };
+      x.addEventListener("mouseenter", () => pre({ cv: o() })); x.addEventListener("mouseleave", () => pre(null)); x.onclick = () => { snap(); Object.assign(S.cv, o()); PRE = null; draw(); paint(); say(k ? "<b>" + Object.keys(o()).length + " column</b> coloured by its values: " + name.toLowerCase() + "." : "Colour by value is off for these columns."); }; t.appendChild(x); }); b.appendChild(g);
+    b.appendChild(el('<p class="hint">Arrows, a rule, top or bottom, duplicates and a small chart stand here too, each a tile with its picture.</p>'));
+  }
+  if (id === "style") {
+    const [g, t] = grp("Choose a style", "tstyle", "", 4, 1); [["plain", "Plain", ""], ["accent", "Accent", "accent"], ["banded", "Banded", "banded"], ["ruled", "Ruled", "ruled"]].forEach(([k, name, pic]) => { const x = el('<button class="tile" data-st="' + k + '"><i class="p ' + pic + '"></i><span>' + name + "</span></button>"); hover(x, { style: k }); x.onclick = () => { snap(); S.style = k; PRE = null; draw(); paint(); say("The table wears the style <b>" + name + "</b>."); late(name + " style", () => { snap(); S.style = k; draw(); paint(); }); }; t.appendChild(x); }); b.appendChild(g);
+  }
+  if (id === "rows") {
+    tiles(b, "Insert", "insert", [["ra", "Row above", mock("a row would be put in above.")], ["rb", "Row below", mock("a row would be put in below.")], ["cl", "Column left", mock("a column would be put in at the left.")], ["cr", "Column right", mock("a column would be put in at the right.")]], 1);
+    tiles(b, "Change", "change", [["del", "Delete", mock("it would be deleted, with Undo."), { id: "t-del" }], ["hide", "Hide", mock("the column would be hidden.")], ["fit", "Fit width", mock("the column would be as wide as its words.")], ["fith", "Fit height", mock("the row would be as high as its words.")]], 2);
+    const a = tiles(b, "Sort", "sort", [["up", "A to Z", () => sort(1), { title: "Sort A to Z, smallest first" }], ["down", "Z to A", () => sort(-1), { title: "Sort Z to A, largest first" }]], 3), z = tiles(b, "Freeze", "freeze", [["fzr", "Headings", mock("the heading row would stay in view.")], ["fzc", "First column", mock("the first column would stay in view.")]], 4); pair(b, a, z);
+    const [w, wt] = grp("Column width", "cw", "ctl", 2, 5), [h, ht] = grp("Row height", "rh", "ctl", 2, 6); wt.appendChild(stepper("Narrower", "Wider")); ht.appendChild(stepper("Lower", "Higher")); pair(b, w, h);
+  }
+  if (id === "formula") {
+    b.appendChild(el('<input class="field fxin" id="fx-in" aria-label="The formula" placeholder="= a formula, or choose below">'));
+    tiles(b, "In one press", "one", [["sum", "Sum", sum1, { id: "sum1" }], ["mid", "Average", mock("the average would stand under the column.")], ["num", "Count", mock("the count would stand under the column.")], ["big", "Build it", () => big("formula"), { id: "fx-big", cls: "only-small", title: "Build a formula as a sentence, in the bigger view" }]], -1);
+    b.appendChild(el('<div class="build only-big"><div class="sent" id="sent"></div><div class="mk"><div class="words" id="words"></div><div class="prev"><small>The answer</small><b id="ans"></b><small id="rowsaid"></small></div><div class="acts"><button class="btn pri" id="put">Put it in the cell</button><button class="btn" id="putcol">Fill the whole column</button></div></div></div>'));
+    b.appendChild(el('<p class="hint only-small">Sentences such as "Add up Sales where Region is North" are built in the bigger view.</p>'));
+  }
+}
+function sort(dir) { snap(); const c = sel.c0, last = S.data.pop(); S.data.sort((a, b) => (a[c] > b[c] ? 1 : a[c] < b[c] ? -1 : 0) * dir); S.data.push(last); S.F = {}; draw(); say("Rows sorted by <b>" + COLS[c][0] + "</b>, " + (dir > 0 ? "smallest first" : "largest first") + "."); }
+function samples() { const l = cells().map(([r, c]) => S.data[r - 1][c]).filter((x) => typeof x === "number"), v = l.length ? l[0] : 1234.5, on = wears("nf") || "typed"; document.querySelectorAll("[data-nf]").forEach((t) => { t.querySelector("b").textContent = write(v, { nf: t.dataset.nf, dec: wears("dec") }); t.classList.toggle("on", t.dataset.nf === on); }); const d = wears("dec"), o = $("#dec-o"); if (o) o.textContent = d == null ? "Auto" : d; }
+function paint() {
+  $("#pn").classList.toggle("one", OPT.panel === "one"); if (OPT.panel === "one" && Object.keys(OPEN).filter((k) => OPEN[k]).length !== 1) OPEN = { [Object.keys(OPEN).find((k) => OPEN[k]) || "look"]: 1 };
+  CARDS.forEach(([id]) => { const c = $("#c-" + id), on = !!OPEN[id]; c.classList.toggle("open", on); c.classList.toggle("away", !!BIG && BIG.id === id); c.querySelector(".t").setAttribute("aria-expanded", on); });
+  document.querySelectorAll("#rail button").forEach((b) => b.classList.toggle("on", !!OPEN[b.dataset.id]));
+  document.querySelectorAll("[data-k]").forEach((b) => { const k = b.dataset.k; if (!k) return; const [a, v] = k.split(":"); b.classList.toggle("on", v ? wears(a) === v : !!wears(a)); });
+  document.querySelectorAll("[data-swk]").forEach((b) => b.classList.toggle("on", (wears(b.dataset.swk) || "") === b.dataset.v));
+  document.querySelectorAll("[data-st]").forEach((b) => b.classList.toggle("on", b.dataset.st === S.style));
+  document.querySelectorAll("[data-cv]").forEach((b) => b.classList.toggle("on", (S.cv[sel.c0] || "") === b.dataset.cv));
+  $("#c-style .t small").textContent = S.style[0].toUpperCase() + S.style.slice(1); $("#c-number .t small").textContent = (NFS.find((x) => x[0] === (wears("nf") || "typed")) || ["", "Mixed"])[1];
+  samples();
+}
+/* the panel opens what fits the cells in hand, and says why */
+const FITS = { figures: ["number", "Number is open because you chose figures."], words: ["look", "Look is open because you chose words."], column: ["rows", "Rows and columns is open because you chose a column."], empty: ["formula", "Formula is open because the cell is empty."] };
+function chosen() { PRE = null; const used = OPT.src === "used"; if (used && !sel.col) sel = { r0: 0, c0: sel.c0, r1: N(), c1: sel.c1, col: true };      // in use: a look is a whole column's, so a newer file keeps it
+  draw(); const k = kind(), f = used ? [k === "column" && COLS[sel.c0][1] === "num" ? "number" : "look", "This data source is in use, so its data is not typed in here. Its look is yours to change, a whole column at a time."] : FITS[k]; if (FOLLOW && f && !BIG) { OPEN = { [f[0]]: 1 }; const w = $("#why"); w.textContent = f[1]; w.hidden = false; } paint(); if (BIG && BIG.id === "formula") formula(); }
+
+/* ---- choosing cells */
+const sheet = $("#sheet");
+function at(e) { const td = e.target.closest("td,th"); if (!td) return null; if (td.dataset.col != null) return { col: +td.dataset.col }; if (td.dataset.r == null) return null; return { r: +td.dataset.r, c: +td.dataset.c }; }
+sheet.addEventListener("mousedown", (e) => { const p = at(e); if (!p) return; e.preventDefault();
+  if (PICK && p.r > 0) { const i = $("#fx-in"); i.value = (i.value || "=") + (/[=(+,*\/-]$/.test(i.value || "=") ? "" : "+") + AZ(p.c) + (p.r + 1); say("Added <b>" + AZ(p.c) + (p.r + 1) + "</b> to the formula."); return; }
+  FOLLOW = true; if (p.col != null) sel = { r0: 0, c0: p.col, r1: N(), c1: p.col, col: true }; else { sel = { r0: p.r, c0: p.c, r1: p.r, c1: p.c, a: p }; drag = true; } chosen(); });
+sheet.addEventListener("mouseover", (e) => { if (!drag || !sel.a) return; const p = at(e); if (!p || p.r == null) return; const a = sel.a; if (a.to === p.r + "," + p.c) return; a.to = p.r + "," + p.c; sel = { r0: Math.min(a.r, p.r), c0: Math.min(a.c, p.c), r1: Math.max(a.r, p.r), c1: Math.max(a.c, p.c), a }; chosen(); });
+addEventListener("mouseup", () => { drag = false; });
+$("#undo").onclick = () => { const s = HIST.pop(); if (!s) return; S = JSON.parse(s); draw(); paint(); say("Taken back."); $("#undo").hidden = !HIST.length; };
+
+/* ---- the quick bar at the cells */
+// ---- the quick bar: a floating bar the reader places anywhere; it holds what the reader ticks, out of everything the right panel offers; its cross makes it one small icon, which is moved and pressed the same way
+const QDEF = ["size", "bold", "italic", "fill", "ink", "bord", "align", "merge", "cur", "pct", "num", "dec", "brush", "sum"], qon = (id) => (OPT.qon && id in OPT.qon ? OPT.qon[id] : QDEF.indexOf(id) >= 0);
+function cvOf(k) { const m = {}; for (let c = sel.c0; c <= sel.c1; c++) if (COLS[c][1] === "num") m[c] = k; return m; }
+function setCv(k, name) { snap(); Object.assign(S.cv, cvOf(k)); PRE = null; draw(); paint(); say(k ? "Coloured by its values: " + name.toLowerCase() + "." : "Colour by value is off for these columns."); }
+function setStyle(k, name) { snap(); S.style = k; PRE = null; draw(); paint(); say("The table wears the style <b>" + name + "</b>."); }
+function qshut() { const m = $("#qmenu"); m.hidden = true; m._by = null; }
+function qmenu(by, rows) { const m = $("#qmenu"), q = $("#quick"), a = $("#app"); m.innerHTML = ""; rows.forEach(([html, word, fn, o, on]) => { if (!fn) { m.appendChild(el('<small class="hd">' + word + "</small>")); return; } const b = el("<button>" + (html || '<span class="no"></span>') + "<span>" + word + "</span>" + (on ? '<span class="tk">' + ic("tick") + "</span>" : "") + "</button>"); b.onclick = fn; if (o) hover(b, o); m.appendChild(b); });
+  m.hidden = false; m._by = by; const top = q.offsetTop + q.offsetHeight + 4; m.style.left = Math.max(4, Math.min(q.offsetLeft + by.offsetLeft - 4, a.clientWidth - m.offsetWidth - 4)) + "px"; m.style.top = (top + m.offsetHeight > a.clientHeight - 4 ? Math.max(4, q.offsetTop - m.offsetHeight - 4) : top) + "px"; }
+// everything the right panel offers, by its card: [card, id, its name in the list, how it is drawn in the bar]
+function qitems(add, more, again) {
+  const AL = { left: ["left", "Left", "aligned left"], center: ["center", "Centre", "centred"], right: ["right", "Right", "aligned right"] }, al = OPT.qal || "center", fl = OPT.qfill || INKS[1], ik = OPT.qink || INKS[1], full = (h) => h.replace(/,\.\d+\)/, ",1)"), ST = [["plain", "Plain"], ["accent", "Accent"], ["banded", "Banded"], ["ruled", "Ruled"]];
+  return [
+    ["Look", "size", "Smaller and larger words", () => { add("A\u2212", "Smaller words", mock("the words would be one size smaller.")); add("A+", "Larger words", mock("the words would be one size larger.")); }],
+    ["Look", "bold", "Bold", () => add(ic("b"), "Bold (Ctrl+B)", () => toggle("b", "bold"))], ["Look", "italic", "Italic", () => add(ic("i"), "Italic (Ctrl+I)", () => toggle("i", "italic"))],
+    ["Look", "under", "Underline", () => add(ic("u"), "Underline (Ctrl+U)", () => toggle("u", "underlined"))], ["Look", "strike", "Strikethrough", () => add(ic("s"), "Strikethrough", () => toggle("s", "struck through"))],
+    ["Look", "fill", "Fill colour", () => { add('<u class="qsw" style="background:' + fl[0] + '"></u>', "Fill colour: " + fl[1], () => fmt({ fill: fl[0] }, "filled " + fl[1].toLowerCase(), true, fl[1] + " fill"), { f: { fill: fl[0] } });
+      more(() => INKS.map((c) => ['<u style="background:' + (c[0] || "none") + '"></u>', c[1], () => { if (c[0]) OPT.qfill = c; fmt({ fill: c[0] }, c[0] ? "filled " + c[1].toLowerCase() : "without a fill colour", !!c[0], c[1] + " fill"); again(); }, { f: { fill: c[0] } }, c[0] === fl[0]])); }],
+    ["Look", "ink", "Colour of the words", () => { add('<b class="qa" style="border-color:' + full(ik[0]) + '">A</b>', "Colour of the words: " + ik[1], () => fmt({ ink: full(ik[0]) }, "coloured " + ik[1].toLowerCase(), true, ik[1] + " words"), { f: { ink: full(ik[0]) } });
+      more(() => INKS.map((c) => ['<u style="background:' + (full(c[0]) || "none") + '"></u>', c[1], () => { if (c[0]) OPT.qink = c; fmt({ ink: full(c[0]) }, c[0] ? "coloured " + c[1].toLowerCase() : "in the usual colour", !!c[0], c[1] + " words"); again(); }, { f: { ink: full(c[0]) } }, c[0] === ik[0]])); }],
+    ["Look", "bord", "Borders", () => { add(ic("bord"), "Borders: all", mock("every chosen cell would get a border.")); more(() => [[ic("bord"), "All", mock("every chosen cell would get a border.")], [ic("rows"), "Outside", mock("a border would go round the chosen cells.")], [ic("x"), "None", mock("the borders would be taken off.")]]); }],
+    ["Look", "align", "Align", () => { add(ic(AL[al][0]), "Align: " + AL[al][1].toLowerCase(), () => fmt({ al: al }, AL[al][2])); more(() => Object.keys(AL).map((k) => [ic(AL[k][0]), AL[k][1], () => { OPT.qal = k; fmt({ al: k }, AL[k][2]); again(); }, { f: { al: k } }, k === al])); }],
+    ["Look", "vert", "Top, middle, bottom", () => { add(ic("mid"), "Up and down: middle", mock("the words would stand in the middle.")); more(() => [[ic("top"), "Top", mock("the words would stand at the top.")], [ic("mid"), "Middle", mock("the words would stand in the middle.")], [ic("bot"), "Bottom", mock("the words would stand at the bottom.")]]); }],
+    ["Look", "wrap", "Wrap the words", () => add(ic("wrap"), "Wrap the words", mock("long words would wrap in the cell."))], ["Look", "merge", "Merge and centre", () => add(ic("merge"), "Merge and centre", mock("the chosen cells would become one, its words in the middle."), null, "data")],
+    ["Look", "brush", "Copy the look", () => add(ic("brush"), "Copy the look", () => say("The look is on the brush: click the cells that should wear it."))], ["Look", "clear", "Clear the look", () => add(ic("back"), "Clear the look", () => { snap(); cells().forEach(([r, k]) => delete S.F[key(r, k)]); draw(); paint(); say("<b>" + cells().length + " cells</b> wear no look of their own."); })],
+    ["Number", "cur", "Money", () => add("\u20ac", "Money", () => fmt({ nf: "cur" }, NFW.cur, true, "Money"), { f: { nf: "cur" } })], ["Number", "pct", "Per cent", () => add("%", "Per cent", () => fmt({ nf: "pct" }, NFW.pct, true, "Per cent"), { f: { nf: "pct" } })],
+    ["Number", "num", "Thousands apart", () => add(",", "Thousands apart", () => fmt({ nf: "num" }, NFW.num, true, "Number"), { f: { nf: "num" } })], ["Number", "short", "Short (1.2K)", () => add("K", "Short", () => fmt({ nf: "short" }, NFW.short, true, "Short"), { f: { nf: "short" } })],
+    ["Number", "dec", "Decimals", () => { add(".0", "One decimal fewer", () => $("#r-dec .step button").click()); add(".00", "One decimal more", () => $("#r-dec .step button:last-child").click()); }],
+    ["Colour by value", "cv", "Colour by value", () => { add(ic("drop"), "Colour by value: scale", () => setCv("scale", "Scale")); more(() => [["", "None", () => { qshut(); setCv("", "None"); }, { cv: cvOf("") }], ["", "Scale", () => { qshut(); setCv("scale", "Scale"); }, { cv: cvOf("scale") }], ["", "Bars", () => { qshut(); setCv("bars", "Bars"); }, { cv: cvOf("bars") }]]); }],
+    ["Table style", "tstyle", "Table style", () => { add(ic("style"), "Table style", () => setStyle("banded", "Banded"), { style: "banded" }); more(() => ST.map(([k, n]) => ["", n, () => { qshut(); setStyle(k, n); }, { style: k }, S.style === k])); }],
+    ["Rows and columns", "insert", "Insert a row or column", () => { add(ic("rb"), "Insert: a row below", mock("a row would be put in below.")); more(() => [[ic("ra"), "Row above", mock("a row would be put in above.")], [ic("rb"), "Row below", mock("a row would be put in below.")], [ic("cl"), "Column left", mock("a column would be put in at the left.")], [ic("cr"), "Column right", mock("a column would be put in at the right.")]]); }],
+    ["Rows and columns", "del", "Delete", () => add(ic("del"), "Delete", mock("it would be deleted, with Undo."), null, "data")], ["Rows and columns", "hide", "Hide", () => add(ic("hide"), "Hide", mock("the column would be hidden."))], ["Rows and columns", "fit", "Fit width", () => add(ic("fit"), "Fit the width", mock("the column would be as wide as its words."))],
+    ["Rows and columns", "sort", "Sort", () => { add(ic("up"), "Sort A to Z", () => sort(1), null, "data"); more(() => [[ic("up"), "A to Z, smallest first", () => { qshut(); sort(1); }], [ic("down"), "Z to A, largest first", () => { qshut(); sort(-1); }]]); }],
+    ["Rows and columns", "freeze", "Freeze", () => { add(ic("fzr"), "Freeze the headings", mock("the heading row would stay in view.")); more(() => [[ic("fzr"), "Headings", mock("the heading row would stay in view.")], [ic("fzc"), "First column", mock("the first column would stay in view.")]]); }],
+    ["Formula", "sum", "Sum, average, count", () => { add(ic("sum"), "Sum", sum1, null, "data"); more(() => [[ic("sum"), "Sum", () => { qshut(); sum1(); }], [ic("mid"), "Average", mock("the average would stand under the column.")], [ic("num"), "Count", mock("the count would stand under the column.")]]); }]];
+}
+// the bar, or its small icon, is taken hold of and put anywhere; a press that does not move it is a press
+function hold(h, press) { h.addEventListener("pointerdown", (e) => { const q = $("#quick"), a = $("#app").getBoundingClientRect(), r = q.getBoundingClientRect(), dx = e.clientX - r.left, dy = e.clientY - r.top, x0 = e.clientX, y0 = e.clientY; let moved = false; qshut(); e.preventDefault(); try { h.setPointerCapture(e.pointerId); } catch (x) {}
+  const mv = (v) => { if (!moved && Math.hypot(v.clientX - x0, v.clientY - y0) < 4) return; moved = true; OPT.qpos = { x: v.clientX - a.left - dx, y: v.clientY - a.top - dy }; frame(); }, up = () => { h.removeEventListener("pointermove", mv); h.removeEventListener("pointerup", up); if (!moved && press) press(); };
+  h.addEventListener("pointermove", mv); h.addEventListener("pointerup", up); }); }
+function quick() { const q = $("#quick"); q.innerHTML = ""; qshut(); q.classList.toggle("min", !!OPT.qmin);
+  const add = (html, title, fn, o, cls) => { const b = el('<button title="' + title + '" aria-label="' + title + '"' + (cls ? ' class="' + cls + '"' : "") + ">" + html + "</button>"); if (fn) b.onclick = fn; if (o) hover(b, o); q.appendChild(b); return b; }, sep = () => { if (q.lastChild && q.lastChild.tagName === "BUTTON") q.appendChild(el("<i></i>")); };
+  const more = (rows) => { const c = add(ic("che"), "More choices", () => { if ($("#qmenu")._by === c) qshut(); else qmenu(c, rows()); }, null, "car"); }, again = () => { quick(); frame(); };
+  if (OPT.qmin) { hold(add(ic("wand"), "The quick bar: press to open it, drag to move it"), () => { OPT.qmin = false; again(); }); return; }
+  const g = el('<span class="grip" title="Drag to put the quick bar anywhere. Press twice to put it back over the cells.">' + ic("grip") + "</span>"); hold(g); g.ondblclick = () => { OPT.qpos = null; frame(); }; q.appendChild(g);
+  let card = ""; qitems(add, more, again).forEach(([c, id, word, fn]) => { if (!qon(id)) return; if (card && c !== card) sep(); card = c; fn(); }); sep();
+  add(ic("gear"), "Choose what the quick bar holds", custom, null, "gear"); add(ic("x"), "Make the quick bar a small icon", () => { OPT.qmin = true; again(); }); }
+function custom() { const g = $("#quick .gear"); if ($("#qmenu")._by === g) { qshut(); return; } pick(); }
+function pick() { const no = () => {}, rows = []; let card = ""; qitems(no, no, no).forEach(([c, id, word]) => { if (c !== card) rows.push(["", c]); card = c; rows.push(["", word, () => { const at = $("#qmenu").scrollTop; (OPT.qon = OPT.qon || {})[id] = !qon(id); quick(); frame(); pick(); $("#qmenu").scrollTop = at; }, null, qon(id)]); });
+  rows.push(["", "The bar"]); rows.push([ic("back"), "Back to the usual", () => { OPT.qon = {}; OPT.qal = OPT.qfill = OPT.qink = OPT.qpos = null; quick(); frame(); pick(); }]); qmenu($("#quick .gear"), rows); }
+document.addEventListener("mousedown", (e) => { if (!e.target.closest("#qmenu,#quick")) qshut(); });
+function sum1() { const c = sel.c0, vals = S.data.slice(0, 9).map((r) => r[c]).filter((x) => typeof x === "number"); if (!vals.length) { say("There are no figures in column " + AZ(c) + " to add up."); return; } snap(); const t = Math.round(vals.reduce((a, b) => a + b, 0) * 100) / 100; S.data[9][c] = t; S.F[key(10, c)] = Object.assign({ b: true }, S.F[key(9, c)]); sel = { r0: 10, c0: c, r1: 10, c1: c }; draw(); paint(); say("The total of <b>" + COLS[c][0] + "</b> stands under its column: " + write(t, { nf: "num" }) + "."); }
+
+/* ---- a formula as a sentence, in the bigger view */
+const SENT = [["sum", "Add up"], ["count", "Count"], ["avg", "Average"]]; let FS = { k: "sum", what: 5, by: 1, is: "North" };
+function formula() {
+  const s = $("#sent"), w = $("#words"); if (!s) return; s.innerHTML = ""; SENT.forEach(([k, name]) => { const b = el('<button class="' + (FS.k === k ? "on" : "") + '">' + name + " where\u2026</button>"); b.onclick = () => { FS.k = k; formula(); }; s.appendChild(b); });
+  const figs = COLS.map((c, i) => [i, c]).filter((x) => x[1][1] === "num"), txt = COLS.map((c, i) => [i, c]).filter((x) => x[1][1] === "text" && x[0] > 0), vals = [...new Set(S.data.slice(0, 9).map((r) => r[FS.by]))]; if (!vals.includes(FS.is)) FS.is = vals[0];
+  const pick = (list, v, fn) => { const e = el("<select>" + list.map(([a, t]) => '<option value="' + a + '"' + (String(a) === String(v) ? " selected" : "") + ">" + t + "</option>").join("") + "</select>"); e.onchange = () => { fn(e.value); formula(); }; return e; };
+  w.innerHTML = ""; w.append(SENT.find((x) => x[0] === FS.k)[1]); if (FS.k !== "count") w.append(pick(figs.map(([i, c]) => [i, c[0]]), FS.what, (v) => FS.what = +v)); else w.append("the rows"); w.append("where", pick(txt.map(([i, c]) => [i, c[0]]), FS.by, (v) => FS.by = +v), "is", pick(vals.map((v) => [v, v]), FS.is, (v) => FS.is = v));
+  const hit = S.data.slice(0, 9).filter((r) => r[FS.by] === FS.is), nums = hit.map((r) => r[FS.what]), tot = nums.reduce((a, b) => a + b, 0), ans = FS.k === "count" ? hit.length : FS.k === "avg" ? tot / (hit.length || 1) : tot; FS.ans = Math.round(ans * 100) / 100;
+  $("#ans").textContent = write(FS.ans, { nf: "num" }); $("#rowsaid").textContent = hit.length + " of 9 rows: " + hit.slice(0, 3).map((r) => r[0]).join(", ") + (hit.length > 3 ? " and " + (hit.length - 3) + " more" : "");
+  const fn = { sum: "SUMIFS(" + AZ(FS.what) + ":" + AZ(FS.what) + ",", count: "COUNTIFS(", avg: "AVERAGEIFS(" + AZ(FS.what) + ":" + AZ(FS.what) + "," }[FS.k]; $("#fx-in").value = "=" + fn + AZ(FS.by) + ":" + AZ(FS.by) + ',"' + FS.is + '")';
+}
+function put() { snap(); const r = Math.max(1, sel.r0), c = sel.c0; S.data[r - 1][c] = FS.ans; small(); draw(); paint(); say("The formula stands in <b>" + AZ(c) + (r + 1) + "</b>: " + write(FS.ans, { nf: "num" }) + "."); }
+
+/* ---- the bigger view: the card's own rows, moved into a window or a tray, and back */
+function big(id) { if (BIG) small(); const c = $("#c-" + id), body = c.querySelector(".cb"), tray = OPT.big === "tray", name = CARDS.find((x) => x[0] === id)[1]; const cols = { look: 8, number: 6, colour: 3, style: 4, rows: 8, formula: 8 }[id], wide = cols * 104 + (cols - 1) * 8; BIG = { id, body, home: c, tray }; body.classList.add("roomy"); body.style.setProperty("--cols", cols); body.style.maxWidth = wide + "px"; $("#win").style.width = "min(" + (wide + 34) + "px, calc(100% - 48px))";
+  $(tray ? "#tray-b" : "#win-b").appendChild(body); $(tray ? "#tray-t" : "#win-t").textContent = name; $("#tray").hidden = !tray; $("#win").hidden = tray; $("#scrim").hidden = tray; $("#win").classList.remove("aside");
+  $("#win-pick").hidden = $("#tray-pick").hidden = id !== "formula"; setPick(false); say("<b>" + name + "</b> is open in the bigger view. Escape or the cross brings it back."); paint(); frame(); if (id === "formula") { formula(); $("#put").onclick = put; $("#putcol").onclick = () => { small(); say("Mock: the formula would fill the whole column, one step of Undo."); }; } }
+function small() { if (!BIG) return; BIG.body.classList.remove("roomy"); BIG.body.style.maxWidth = ""; BIG.home.insertBefore(BIG.body, BIG.home.querySelector(".gone")); BIG = null; setPick(false); $("#win").hidden = $("#tray").hidden = $("#scrim").hidden = true; paint(); frame(); }
+function setPick(on) { PICK = on; const w = $("#win"); w.classList.toggle("aside", on && !!BIG && !BIG.tray); if (BIG && !BIG.tray) $("#scrim").hidden = on; $("#win-pick").textContent = on ? "Back to the big view" : "Pick cells in the sheet"; $("#tray-pick").textContent = on ? "Done picking" : "Pick cells"; $("#tray-pick").classList.toggle("pri", on); if (on) say("Click cells in the sheet: each is added to the formula."); }
+$("#win-x").innerHTML = $("#tray-x").innerHTML = ic("x"); $("#win-x").onclick = $("#tray-x").onclick = $("#scrim").onclick = small; $("#win-pick").onclick = $("#tray-pick").onclick = () => setPick(!PICK);
+$("#win-swap").onclick = $("#tray-swap").onclick = () => { const i = BIG.id; OPT.big = OPT.big === "tray" ? "centre" : "tray"; small(); big(i); opts(); };
+addEventListener("keydown", (e) => { if (e.key === "Escape" && BIG) small(); });
+
+/* ---- find a setting */
+const FIND = [["Bold, italic, underline", "look", "r-style", "bold italic underline strike style"], ["Align", "look", "r-align", "align left right centre center"], ["Top, middle, bottom", "look", "r-vert", "vertical top middle bottom up down"], ["Wrap and borders", "look", "r-wrap", "border borders line frame wrap"], ["Font and size", "look", "r-font", "font typeface size points"], ["Fill colour", "look", "r-fill", "fill colour color background highlight"], ["Colour of the words", "look", "r-ink", "words text colour color ink"], ["Copy or clear the look", "look", "r-thelook", "copy clear look brush format painter"],
+  ["Number format", "number", "r-format", "number format money euro currency per cent percent date short"], ["Decimals", "number", "r-dec", "decimals decimal places round"], ["Below zero", "number", "r-neg", "negative below zero minus brackets"], ["Colour scale and bars", "colour", "r-cv", "colour color scale bars heat conditional value"], ["Table style", "style", "r-tstyle", "table style banded header look"],
+  ["Insert a row or column", "rows", "r-insert", "insert add row column"], ["Sort", "rows", "r-sort", "sort order a to z largest smallest"], ["Freeze", "rows", "r-freeze", "freeze hold headings first column"], ["Delete, hide, fit", "rows", "r-change", "hide fit width height delete remove"], ["Column width and row height", "rows", "r-cw", "width height size column row"], ["Sum, average, count", "formula", "r-one", "sum total add up average count formula function where"]];
+$("#find-b").innerHTML = ic("find"); $("#pn-mk").innerHTML = ic("table");
+$("#find-b").onclick = () => { const f = $("#find"); f.hidden = !f.hidden; if (!f.hidden) { $("#find-in").value = ""; found(); $("#find-in").focus(); } };
+function found() { const q = $("#find-in").value.trim().toLowerCase(), out = $("#find-out"); out.innerHTML = ""; (q ? FIND.filter((x) => (x[0] + " " + x[3]).toLowerCase().includes(q)) : []).slice(0, 6).forEach((x) => { const b = el("<button><span>" + x[0] + "</span><small>" + CARDS.find((c) => c[0] === x[1])[1] + "</small></button>"); b.onclick = () => { if (BIG) small(); FOLLOW = false; OPEN = { [x[1]]: 1 }; $("#why").hidden = true; $("#find").hidden = true; paint(); const t = document.getElementById(x[2]); if (t) { t.scrollIntoView({ block: "nearest" }); t.classList.add("flash"); setTimeout(() => t.classList.remove("flash"), 1600); } }; out.appendChild(b); }); if (q && !out.children.length) out.innerHTML = '<p class="hint">Nothing by that word. Try "border", "euro" or "sort".</p>'; }
+$("#find-in").addEventListener("input", found);
+
+/* ---- the options */
+function opts() { [["o-panel", "panel"], ["o-tile", "tile"], ["o-hue", "hue"], ["o-quick", "quick"], ["o-big", "big"], ["o-src", "src"], ["o-theme", "theme"]].forEach(([id, k]) => { document.querySelectorAll("#" + id + " button").forEach((b) => { b.classList.toggle("on", b.dataset.v === OPT[k]); b.onclick = () => { OPT[k] = b.dataset.v; if (k === "big" && BIG) { const i = BIG.id; small(); big(i); } opts(); if (k === "src") { FOLLOW = true; chosen(); } paint(); frame(); }; }); }); document.documentElement.dataset.theme = OPT.theme; $("#app").classList.toggle("flat", OPT.tile === "flat"); $("#app").classList.toggle("used", OPT.src === "used");
+  CARDS.forEach(([id]) => { const v = OPT.hue === "many" ? HUE[id] : "var(--accent)"; [BODY[id], $("#c-" + id), document.querySelector('#rail button[data-id="' + id + '"]')].forEach((e) => e && e.style.setProperty("--tc", v)); }); }
+function start(d) { if (d && d.OPT) Object.assign(OPT, d.OPT); build(); quick(); opts(); draw(); chosen(); addEventListener("resize", frame); if (document.fonts && document.fonts.ready) document.fonts.ready.then(frame); }
+const hot = window.claude && window.claude.hot; if (hot && hot.snapshot) hot.snapshot(() => ({ OPT }));
+if (hot && hot.ready) hot.ready(start); else start((hot && hot.data) || {});
+</script>
+</body>
+</html>

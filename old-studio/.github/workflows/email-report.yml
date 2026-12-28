@@ -1,0 +1,37 @@
+name: Email report
+
+# The portal's figures in short, as an email, once a week (the owner chose "scheduled email report"). No model is involved:
+# `python -m engine report --send` fills fixed sentences from the same figures as the front page and hands the email to the
+# mail server named in report.json. Who gets it is written there too.
+#
+# The mail server's user and password are secrets of this repository (Settings > Secrets and variables > Actions), named
+# MAIL_USER and MAIL_PASSWORD (report.json names them). They are never written in a file, and nothing secret is printed.
+# What a step may hold (step SEC, the deep review's S7): the one step that sends is handed these two secrets by name and
+# nothing else, so a change to report.json alone can never send another secret of this repository anywhere; a secret
+# renamed in report.json is named here too, one line a secret. The checkout leaves no token on disk. Until report.json says "enabled": true, with an address and a mail server, this job says so
+# and sends nothing.
+#
+# Started by hand alone since 23 December 2026 (the owner: "Yes, switch off the two scheduled GitHub jobs"): it ran every Monday before, while
+# report.json sends nothing.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  report:
+    name: Send the figures in short
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Send the report
+        env:
+          MAIL_USER: ${{ secrets.MAIL_USER }}
+          MAIL_PASSWORD: ${{ secrets.MAIL_PASSWORD }}
+        run: python -m engine report --send

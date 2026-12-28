@@ -1,0 +1,128 @@
+{
+ "source": {
+  "kind": "start",
+  "name": "Front page",
+  "note": "The front page a company starts from: the sections in their order, each one's name, question and tiles. Copy it to data/sections.json to change it; names and texts can also be changed in the page with the pencil."
+ },
+ "sections": [
+  {
+   "id": "organization",
+   "name": "Organization",
+   "door": "Know your organization",
+   "ask": "Who are we, and who leads what?",
+   "icon": "organization",
+   "hero": true,
+   "kpis": [
+    "leaders",
+    "overview",
+    "impact",
+    "engagement"
+   ],
+   "tiles": [
+    {
+     "page": "overview",
+     "name": "Overview",
+     "text": "What the organization is, in one screen: its purpose, what defines it and its headline figures."
+    },
+    {
+     "page": "vision",
+     "name": "Vision and values",
+     "text": "The vision statement and the values the organization works by."
+    },
+    {
+     "page": "impact",
+     "name": "Business impact",
+     "text": "What the organization enables, in a few figures."
+    },
+    {
+     "page": "capabilities",
+     "name": "Capabilities",
+     "text": "Every capability by area, and who manages it."
+    },
+    {
+     "page": "footprint",
+     "name": "Footprint",
+     "text": "Where the hubs are, each one's share of headcount, and how their working days cover the clock."
+    },
+    {
+     "page": "operations",
+     "name": "Operations",
+     "text": "How the organization runs, in a few building blocks."
+    },
+    {
+     "page": "delivery",
+     "name": "Services delivery",
+     "text": "The flow of work, who owns what, the roles inside and the forums that govern it."
+    },
+    {
+     "page": "peoplestory",
+     "name": "People story",
+     "text": "The people metrics, in a few pillars."
+    },
+    {
+     "page": "finance",
+     "name": "Finance",
+     "text": "How costs are managed, step by step."
+    },
+    {
+     "page": "leadership",
+     "name": "Leadership team",
+     "text": "The leaders on one chart."
+    },
+    {
+     "page": "evolution",
+     "name": "Evolution",
+     "text": "The organization over the years on one timeline."
+    },
+    {
+     "page": "benchmark",
+     "name": "Benchmarking with peers",
+     "text": "Where the organization stands against its peers."
+    },
+    {
+     "page": "maturity",
+     "name": "Benchmarking: maturity",
+     "text": "Each team by maturity and tenure."
+    },
+    {
+     "page": "americas",
+     "name": "Operations KPIs",
+     "text": "This year in figures, each block leading to its page."
+    },
+    {
+     "page": "executive",
+     "name": "Executive summary",
+     "text": "The whole portal on one slide."
+    }
+   ]
+  },
+  {
+   "id": "chargeback",
+   "name": "Chargeback",
+   "ask": "What do we charge back, to whom, and how is it moving?",
+   "icon": "chargeback",
+   "page": "chargeback"
+  },
+  {
+   "id": "operational-kpis",
+   "name": "Operations KPIs",
+   "ask": "How well are we running the services we support?",
+   "icon": "pulse",
+   "tiles": []
+  },
+  {
+   "id": "projects",
+   "name": "Projects",
+   "ask": "What are we delivering, and what does each project cost?",
+   "icon": "projects",
+   "page": "projects"
+  },
+  {
+   "id": "people",
+   "name": "People",
+   "ask": "How many are we, where, and in which teams?",
+   "icon": "people",
+   "page": "people"
+  }
+ ]
+}

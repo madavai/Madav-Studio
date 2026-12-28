@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "manual",
+    "name": "STC operations slide",
+    "generated": "Nov 2026"
+  },
+  "title": "Shared Technology Centres – Operations",
+  "lead": "How we run the centres day to day",
+  "centre": [
+    "STC",
+    "Operations"
+  ],
+  "items": [
+    {
+      "title": "Demand & Capacity Management",
+      "icon": "trend",
+      "text": "Each CoE plans its own demand and capacity so that people go where the work is and forecasts stay honest; workforce operations keeps a second, central eye on the numbers."
+    },
+    {
+      "title": "Resource Management",
+      "icon": "people",
+      "text": "Every STC colleague, in every location, is set up in one **workforce platform**, with a clear reporting line that follows the organization chart."
+    },
+    {
+      "title": "Time tracking & Charge back",
+      "icon": "clock",
+      "text": "Every active colleague records their time in the **workforce platform**, and those timesheets charge the cost to the cost centre each person works for."
+    },
+    {
+      "title": "IT Service Management",
+      "icon": "service",
+      "text": "Service management is run centrally for every CoE and location, with the same KPIs and service levels set and followed across teams."
+    },
+    {
+      "title": "Performance Reporting",
+      "icon": "bars",
+      "text": "Productivity and utilization are reported centrally on shared dashboards and gone through regularly with each leader."
+    },
+    {
+      "title": "Operational Excellence",
+      "icon": "shield",
+      "text": "The quality team runs regular reviews and internal audits in every hub to check that the agreed processes are followed and to spot risks early. Improvement ideas are picked up and put in place to make the work simpler. Risk work, such as business continuity plans and control checks, is also run centrally so that disruptions stay small and the service stays up."
+    }
+  ]
+}

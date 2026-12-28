@@ -1,0 +1,240 @@
+{
+  "source": {
+    "kind": "manual",
+    "name": "Front page",
+    "note": "The front page's sections in their order: each one's name, the heading of its tile, its question, which of its figures the tile shows and the tiles inside it. Kept by hand. The names and texts can also be changed in the page with the pencil, on a section's own page."
+  },
+  "sections": [
+    {
+      "id": "organization",
+      "name": "Organization",
+      "door": "Know your organization",
+      "ask": "Who are we, and who leads what?",
+      "icon": "organization",
+      "hero": true,
+      "kpis": [
+        {
+          "key": "leaders",
+          "text": "people in the STC leadership team, led by {head}"
+        },
+        "digitalCoes",
+        "platformCoes",
+        "regions",
+        "overview",
+        {
+          "key": "impact",
+          "at": 0,
+          "label": "Yearly sales supported"
+        },
+        {
+          "key": "impact",
+          "at": 1,
+          "label": "Data records"
+        },
+        {
+          "key": "impact",
+          "at": 3,
+          "label": "Sites supported"
+        },
+        {
+          "key": "impact",
+          "at": 4,
+          "label": "Countries"
+        },
+        {
+          "key": "impact",
+          "at": 5,
+          "label": "Savings delivered"
+        },
+        "engagement"
+      ],
+      "tiles": [
+        {
+          "page": "overview",
+          "name": "STC overview",
+          "text": "What the Shared Technology Centres are, on one screen: the purpose, the three things that shape the organization, and the headline figures."
+        },
+        {
+          "page": "vision",
+          "name": "Vision and values",
+          "text": "The vision and the three values the organization lives by."
+        },
+        {
+          "page": "impact",
+          "name": "Business impact",
+          "text": "What the organization makes possible for the business, in six figures."
+        },
+        {
+          "page": "capabilities",
+          "name": "Capabilities",
+          "text": "Every digital capability by area, and which ones the STCs run."
+        },
+        {
+          "page": "footprint",
+          "name": "Footprint",
+          "text": "Where the hubs are, the share of headcount in each, and how their working days cover the clock."
+        },
+        {
+          "page": "operations",
+          "name": "Operations",
+          "text": "How the centres are run: demand and capacity, people, time and chargeback, service management, reporting and operational excellence."
+        },
+        {
+          "page": "delivery",
+          "name": "Services delivery",
+          "text": "A story in four chapters: the flow from demand to the regions, who owns what, the roles inside the STC, and the forums that steer it."
+        },
+        {
+          "page": "peoplestory",
+          "name": "People story",
+          "text": "The people metrics in four pillars: engagement, attrition against the market, diversity and early careers."
+        },
+        {
+          "page": "finance",
+          "name": "Finance",
+          "text": "How costs are kept in hand, in six steps: plan, structure, track, charge, control and govern."
+        },
+        {
+          "page": "leadership",
+          "name": "Leadership team",
+          "text": "Domain leaders, digital leaders, CoE leaders and hubs on one chart. Click a person to see every role they hold. Editable, with HTML and PowerPoint download."
+        },
+        {
+          "page": "benchmark",
+          "name": "Benchmarking with peers",
+          "text": "Where the STC stands against five peer centres by maturity and tenure, what changed since 2021 and how."
+        },
+        {
+          "page": "maturity",
+          "name": "Benchmarking: CoE maturity",
+          "text": "Each CoE by maturity, tenure and headcount, and the four kinds of hub they belong to."
+        },
+        {
+          "page": "executive",
+          "name": "Executive summary",
+          "text": "The whole portal on one slide: the figures in a few sentences and the way into every page."
+        },
+        {
+          "page": "americas",
+          "name": "Americas operations KPIs",
+          "trail": "Americas operations KPIs",
+          "text": "This year in figures: the support team, projects, CHRs and run support of the Americas, each leading to its detail."
+        },
+        {
+          "page": "people",
+          "name": "Hubs and locations",
+          "text": "Where the teams sit and how many people work from each hub: in People."
+        },
+        {
+          "name": "Applications we support",
+          "text": "A searchable catalog: owning CoE, users, criticality and health."
+        },
+        {
+          "page": "evolution",
+          "name": "Evolution of the organization",
+          "text": "From 2008 to today on one timeline: headcount, priorities, certifications, savings and milestones, period by period."
+        }
+      ]
+    },
+    {
+      "id": "chargeback",
+      "name": "Chargeback",
+      "ask": "What do we charge back, to whom, and how is it moving?",
+      "icon": "chargeback",
+      "page": "chargeback",
+      "kpis": [
+        "total",
+        "latest",
+        "growth",
+        "internal",
+        "external",
+        "average",
+        "peak",
+        "costCentres",
+        "vendors",
+        "coes",
+        "coe",
+        "function"
+      ]
+    },
+    {
+      "id": "operational-kpis",
+      "name": "Ops KPIs (Americas)",
+      "ask": "How well are we running the services we support?",
+      "icon": "pulse",
+      "kpis": [
+        "headcount",
+        "types",
+        "joined",
+        "left",
+        "coes",
+        "countries",
+        "projects",
+        "chrs",
+        "run",
+        "country"
+      ],
+      "tiles": [
+        {
+          "name": "Incidents by priority",
+          "text": "P1 to P4 opened and closed each month, by application."
+        },
+        {
+          "name": "Resolved within SLA",
+          "text": "Share of tickets closed inside target, against the target line."
+        },
+        {
+          "name": "Time to restore",
+          "text": "Mean time to restore service, by priority."
+        },
+        {
+          "name": "Availability",
+          "text": "Uptime of the business-critical applications."
+        },
+        {
+          "name": "Change success",
+          "text": "Changes delivered without incident or rollback."
+        },
+        {
+          "name": "Backlog and ageing",
+          "text": "Open tickets and how long they have waited."
+        }
+      ]
+    },
+    {
+      "id": "projects",
+      "name": "Projects",
+      "ask": "What are we delivering, and what does each project cost?",
+      "icon": "projects",
+      "page": "projects",
+      "kpis": [
+        "count",
+        "spend",
+        "largest",
+        "top3",
+        "top10",
+        "project"
+      ]
+    },
+    {
+      "id": "people",
+      "name": "People",
+      "ask": "How many are we, where, and in which teams?",
+      "icon": "people",
+      "page": "people",
+      "kpis": [
+        "now",
+        "internal",
+        "external",
+        "externalShare",
+        "locations",
+        "year",
+        "first",
+        "growth",
+        "lastMonth",
+        "largestSite",
+        "place"
+      ]
+    }
+  ]
+}

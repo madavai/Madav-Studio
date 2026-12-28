@@ -1,0 +1,6 @@
+Where each icon in this pack comes from.
+Keep this file with the icons. Icons converted from open-licence sets must keep that set's licence notice.
+
+Madav brand mark (owned by Madav) (5):
+  madav-ai-wordmark, madav-m, madav-m-web, madav-tagline, madav-wordmark
+

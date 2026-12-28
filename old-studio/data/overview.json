@@ -1,0 +1,78 @@
+{
+  "source": {
+    "kind": "manual",
+    "name": "STC overview slide",
+    "generated": "Nov 2026"
+  },
+  "title": "Shared Technology Centres",
+  "short": "STCs",
+  "tagline": [
+    {
+      "text": "A trusted, AI-first technology partner "
+    },
+    {
+      "text": "behind Orveno's operations and its digital change, known for ",
+      "accent": true
+    },
+    {
+      "text": "reliable service at a fair cost"
+    }
+  ],
+  "overview": {
+    "label": "STC Overview",
+    "heading": "STC is Orveno Group's global technology shared-services organization",
+    "points": [
+      {
+        "title": "One delivery engine",
+        "text": "The Shared Technology Centres (STCs) are Orveno Group's **single delivery engine**: they build, run, improve and look after the company's core business applications and digital platforms."
+      },
+      {
+        "title": "Services that look the same everywhere",
+        "text": "The STCs offer **the same services in every country** at scale, and work side by side with the business domains and regional teams so that technology follows the business's priorities."
+      },
+      {
+        "title": "Keeper of daily operations",
+        "text": "As a shared capability, the STCs own the day-to-day running of applications, grow capacity as demand grows, and carry Orveno's largest change programmes, among them **Fusion** and **Kestrel**."
+      }
+    ]
+  },
+  "highlights": {
+    "label": "STCs Highlights",
+    "items": [
+      {
+        "icon": "globe",
+        "value": "All",
+        "unit": "Countries",
+        "lead": "Digital support in",
+        "note": "where Orveno operates"
+      },
+      {
+        "icon": "people",
+        "value": "~1800",
+        "unit": "Headcount",
+        "note": "Includes employees, contractors, interns",
+        "href": "#people",
+        "go": "See the people"
+      },
+      {
+        "icon": "pin",
+        "value": "3",
+        "unit": "Global Hubs",
+        "chips": [
+          "India",
+          "Spain",
+          "Americas"
+        ],
+        "href": "#evolution",
+        "go": "See how we grew"
+      },
+      {
+        "icon": "building",
+        "value": "18+",
+        "unit": "Digital Centres of Excellence",
+        "href": "#leadership",
+        "go": "See who leads them"
+      }
+    ]
+  }
+}
