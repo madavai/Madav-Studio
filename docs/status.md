@@ -29,7 +29,8 @@ It took over from `session_01R7sWUJiS4t6Wjso1Si98Nv`, which has stopped: if the 
 
 - Step 3, the old Studio's checks run here: worker `session_01R7sWUJSLgTNCC2QAsKJSm3`, started 07:03 UTC, `claude-opus-5-6` at `high`, branch `claude/step-3-the-old-studio-s-checks-run-here`. No pull request yet.
   Its reviewer also decides on each check that tests the old project's rule pages and not the app: does it stay behind?
-- Step 4, every file has its place: worker `session_01R7sWUKRZLNnArDQBsxHey2`, started 07:11 UTC, `claude-fable-5-2` at `medium`, branch `claude/step-4-every-file-has-its-place`. No pull request yet.
+- Step 4, every file has its place: worker `session_01R7sWUKRZLNnArDQBsxHey2`, started 07:11 UTC, `claude-fable-5-2` at `medium`, branch `claude/step-4-every-file-has-its-place`, pull request 27, ready at 07:24 UTC: 2,183 rows, its checks pass.
+  In review since 07:25 UTC: reviewer `session_01R7sWUKhNLfxatDWTqdx7U9`, `claude-fable-5-2` at `medium`. The worker changes seven rows by decision 48 meanwhile.
   It asked ten places at 07:16 UTC (the eight, the new `madav/`, the old project's own papers). The owner answered them all (decision 47), and the worker was told at 07:20 UTC.
   It has `docs/materials/changed-since-the-reading.md`, and the patch of `templates/` and `engine/` on the branch `claude/scratch-since-the-reading`: never merged, deleted when step 4 merges.
   The old Studio, `DTCKit/DTCKit`, is added to the coordinator's session to read. Names and those two folders alone were fetched.
@@ -97,6 +98,8 @@ None.
   New too: `madav/` (5 files) and `madav.product.json`. No page of the plan or the reference names them: they are read and given their place in step 4.
   Its reviewer adds: `docs/reference/the-copy.md` names only `madav/` and `madav.product.json` as new outside those two folders. More is new, among it 13 files in `tools/`, 14 in `tests/` and `site/madav-connector.js`. The command on that page lists them all.
 - For the brief of the step that builds the shell: the guard of step 5 refuses a name put together as it runs in `apps/` too.
+- For the brief of step 8: the old copy of the theme's values, `old-studio/themes/house.json`, stays behind (decision 48), and `engine/theme.py` reads it until the page builder is replaced.
+- For the briefs of steps 48 and 216: in the copy, the left-behind stretch of `ingest.js` is lines 1039-1513 and 1594-1683. A step names lines as read on 27 December; `where-every-file-goes.md` has the copy's lines.
 - For the brief of step 6: no short names for parts in `tsconfig.json` or in the tool that builds the page. The guard of step 5 does not see through them.
 - For the owner, after step 5 merges: one line for `CLAUDE.md`, under "Commands", proposed by its worker: "The guard of the tiers: `node tools/check-tiers.mjs` (the gate runs it too)".
 - For the project template, not for this build: `tools/old-checks.mjs` does not protect `tools/check-tiers.mjs` itself. Its worker advises adding it to the guards there.
