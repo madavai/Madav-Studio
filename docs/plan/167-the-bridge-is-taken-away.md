@@ -17,7 +17,7 @@ The bridge is how the old way of hanging everything on one name survives. The mo
 
 - No part answers under the old shared name.
 - Every part names what it uses.
-- Studio behaves as before and every check passes.
+- Studio behaves as before, and the step's checks pass (`docs/reference/how-the-move-goes.md`, "Which checks, and when").
 
 ## Ifs and buts
 

@@ -43,8 +43,8 @@ A part cannot be understood or changed alone while its look stands in a sheet sh
 - Every row of the list stands at its new place.
 - The old stylesheet no longer holds these stretches.
 - Every screen looks as before, in light and in dark.
-- You open the Studio and it behaves as before. Every check passes.
-- The list of every file's place shows these rows as moved.
+- You open the Studio and it behaves as before. The step's checks pass (`docs/reference/how-the-move-goes.md`, "Which checks, and when").
+- `docs/reference/where-every-file-goes.md` shows these rows as moved.
 
 ## Ifs and buts
 

@@ -36,8 +36,8 @@ Every file that moves touches these lists. Kept by hand, one would be forgotten 
 - None of these lists is kept by hand any more.
 - A file moved in one place is moved in every list.
 - The built page is the same as before.
-- You open the Studio and it behaves as before. Every check passes.
-- The list of every file's place shows these rows as moved.
+- You open the Studio and it behaves as before. The step's checks pass (`docs/reference/how-the-move-goes.md`, "Which checks, and when").
+- `docs/reference/where-every-file-goes.md` shows these rows as moved.
 
 ## Ifs and buts
 

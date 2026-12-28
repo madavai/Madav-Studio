@@ -7,7 +7,9 @@
 
 ## What we agreed
 
-One list says for every file what it does, which part it belongs to, and which stretches of it belong to other parts.
+One list says for every file what it does, which part it belongs to, which stretches of it belong to other parts, and whether it has moved and with which step.
+
+The list is `docs/reference/where-every-file-goes.md`, one row a file, in the order of the paths. It is made in this step, from `docs/materials/reading/`. Afterwards every step that moves something marks its own rows there, and no others.
 
 It was prepared by reading all 366 files whole. On the day the Studio is brought over it is brought up to date with what changed since.
 
@@ -17,7 +19,7 @@ A file is moved by a list, never by a guess. The list is also what shows the mov
 
 ## Good looks like
 
-- Every file of the copy is in the list.
+- `docs/reference/where-every-file-goes.md` is there, every file of the copy has its row, and `docs/reference/README.md` names the page.
 - A file changed since the reading is read again.
 - The eight files whose place was not certain are decided.
 

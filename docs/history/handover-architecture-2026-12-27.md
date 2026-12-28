@@ -13,7 +13,7 @@ It is not written again, and what it does is not changed. The old Studio stays a
 
 - `docs/blueprint.md`: what is built and when it is finished, in six chapters. Chapter 3 is one page.
 - `docs/reference/`: the details of chapter 3, a page a subject. Their list: `docs/reference/README.md`.
-- `docs/decisions.md`: the decisions, 38 of them on 28 December 2026. Three have a page with their reasons in `docs/adr/`.
+- `docs/decisions.md`: the decisions. Three have a page with their reasons in `docs/adr/`.
 - `docs/plan/`: the 243 steps, in 11 stages.
 - `docs/materials/reading/`: for each part, what five readers found in every file of the old Studio.
 - `docs/materials/readers/`: what is kept of an earlier reading by nine readers. Start with its `findings.md`.

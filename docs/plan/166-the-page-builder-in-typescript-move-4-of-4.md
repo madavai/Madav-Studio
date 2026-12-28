@@ -40,8 +40,8 @@ It is the last part in another language. With it done, the whole project is one 
 - Every file of the list is written in TypeScript and does the same work.
 - The page that is built is the same as before.
 - The old files of the list are gone from the old folder.
-- You open the Studio and it behaves as before. Every check passes.
-- The list of every file's place shows these rows as moved.
+- You open the Studio and it behaves as before. The step's checks pass (`docs/reference/how-the-move-goes.md`, "Which checks, and when").
+- `docs/reference/where-every-file-goes.md` shows these rows as moved.
 
 ## Ifs and buts
 

@@ -9,7 +9,7 @@
 
 Every check of the Studio that exists is run on the copy, inside Madav-Studio: the unit checks, the small check programs and the walk through the app in a browser.
 
-From then on they are part of Madav-Studio's own gate, and nobody who builds may weaken one alone.
+From then on they are the proof of every step, and nobody who builds may weaken one alone. The quick ones become part of Madav-Studio's own gate. The full walk runs at the end of each stage (`docs/reference/how-the-move-goes.md`, "Which checks, and when").
 
 ## Why you want it
 
@@ -19,6 +19,7 @@ These checks are the proof of every later step. Without them nobody can say whet
 
 - Every check passes on the copy, or the ones that do not are listed with the reason.
 - A check that tests the old project's rule pages, not the app, is named and decided by a session that does not build.
+- `docs/reference/how-the-move-goes.md` names the commands: the quick checks, how one part is checked alone, and the full walk, with how long each takes.
 
 ## Ifs and buts
 

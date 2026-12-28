@@ -34,7 +34,7 @@ The ground cannot lean on a layout. The formulas and the sheet's rules must stan
 
 - Every file of the list says at its top what it offers and what it uses.
 - No file of the list reaches into another, except through what that one offers.
-- You open the Studio and it behaves as before. Every check passes.
+- You open the Studio and it behaves as before. The step's checks pass (`docs/reference/how-the-move-goes.md`, "Which checks, and when").
 
 ## Ifs and buts
 

@@ -32,7 +32,7 @@ Presenting and handing on are two tools in the blueprint. They can only be moved
 
 - Every file of the list says at its top what it offers and what it uses.
 - No file of the list reaches into another, except through what that one offers.
-- You open the Studio and it behaves as before. Every check passes.
+- You open the Studio and it behaves as before. The step's checks pass (`docs/reference/how-the-move-goes.md`, "Which checks, and when").
 
 ## Ifs and buts
 
