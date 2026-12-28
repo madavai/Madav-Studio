@@ -24,6 +24,7 @@ It took over from `session_01R7sWUJiS4t6Wjso1Si98Nv`, which has stopped: if the 
 - Step 1, with the blueprint, the plan and the reference pages: pull request 4.
 - Step 2, the old Studio is brought over unchanged: pull request 15, on `main` as `a3da7fe`. Its worker and its reviewer have ended.
 - Step 4, every file has its place: pull request 27, on `main` as `9092e39`. `docs/reference/where-every-file-goes.md`, 2,183 rows.
+- Step 265, a red check mended (the pressed point F516): pull request 48, on `main` as `3e78381`. 37 red checks are left on the page.
 - Step 3, the old Studio's checks run here: pull request 39, on `main` as `fe26dc0`. 38 red checks on `docs/reference/the-red-checks.md`; `tools/old-walk.mjs`, `tools/old-red.mjs` with `tools/old-red-known.json`; three quick old checks in the gate.
 - Step 8, the Madav look is taken in: pull request 36, on `main` as `a75291f`. The theme of 28 December 2026 in `design/house-theme/`, without four pictures of other companies (decision 55). `CLAUDE.md` names the theme and the screens (decision 54).
 - Step 7, the bridge to the old shared name (`window.PORTAL`): pull request 34, on `main` as `b45d505`. The carrying in `apps/bridge`, its build side in `tools/bridge.mjs`; the list is `docs/reference/what-goes-through-the-bridge.md`, 512 names.
@@ -35,8 +36,6 @@ It took over from `session_01R7sWUJiS4t6Wjso1Si98Nv`, which has stopped: if the 
 - The close of stage 1: walkthrough `session_01R7sWUM7cdZ3fNRXMnogQqf`, started 19:50 UTC, `claude-opus-5-6` at `medium`. It runs this project's checks and `node tools/old-red.mjs` whole, about six and a half hours, on a fresh copy, and reports to the coordinator. It changes nothing.
 - Step 245, a red check (the block of the walk at line 827): worker `session_01R7sWUJJ2NSdjMVpk6KHLQf`, started 20:23 UTC, `claude-opus-5-6` at `medium`, branch `claude/step-245-a-red-check-the-page-s-kpis`. No pull request yet.
   It may change that one check inside `old-studio/`, and nothing of the app. It meets the other mend of a check in `tools/old-red-known.json`, `the-red-checks.md` and `the-copy.md`.
-- Step 265, a red check (the pressed point F516): worker `session_01R7sWUK1jcQYVwiUzo74dLm`, started 20:45 UTC, `claude-opus-5-6` at `medium`, branch `claude/step-265-a-red-check-f516`. No pull request yet.
-  It may change that one check inside `old-studio/`, and nothing of the app.
 
 ### When a reviewer says "passes"
 
@@ -75,6 +74,7 @@ It took over from `session_01R7sWUJiS4t6Wjso1Si98Nv`, which has stopped: if the 
   After its first compaction the coordinator tells the owner what `node tools/memory-check.mjs --show` says: he asked for it.
 - The papers of a merge go to `main` in one pull request (decision 49). Between merges the status file is kept on the coordinator's own branch.
 - The branch `claude/scratch-since-the-reading` (a patch for step 4, never merged) could not be deleted from a session: the owner was told, and may delete it.
+- `node tools/old-checks.mjs` names an older line that is changed or removed, not one that is only added: a reviewer reads the added lines of a changed check.
 - A change of the built page needs `node tools/build-page.mjs --write-marks`; two branches that change it meet in `tools/page-marks.txt`. The check that opens the page in a browser does not run on GitHub's machine.
 - This session's worker process was restarted between 08:10 and 10:10 UTC; nothing was lost but two hours.
 - A prompt that waits (the tool for selectable prompts) was closed unanswered three times while the owner was away, each with two hours lost: when he is not in the chat, ask at the end of a message.

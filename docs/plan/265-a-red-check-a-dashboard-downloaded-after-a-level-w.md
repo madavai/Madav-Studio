@@ -1,6 +1,6 @@
 # 265. A red check: A dashboard downloaded after a level was gone down to, a table sorted or a colour put away (F516)
 
-- State: Building
+- State: Done
 - When: Now
 - Agreed: 28 December 2026, "Agree with the sorting"
 - Stage: 1. Before the move
@@ -69,4 +69,11 @@ None.
 
 ## Tried
 
-None.
+28 December 2026, by a reviewer who did not build it. Pull request 48.
+
+The older check was changed on purpose, and the reviewer decided on it: the check was behind and the app is right. One line was added and none taken out: it looks until the table's new line stands, then presses the heading.
+The check is as strict as before. In copies of the app, a heading that does not sort, one that sorts the wrong way round and a new line that never comes were each red.
+On a second machine it was green 10 times of 10 alone and 10 of 10 beside three other runs. Before the mend it was red 4 times of 4 alone.
+It is out of the list of known red checks and off the page: 37 are left. The page that says what the copy holds names this one check as changed.
+Nothing of the app changed: the old page builds with no change. Sixteen points near it and the unit file of the points stayed green.
+The project's checks all passed. Not run: all 523 points, the walk and the other unit files.
