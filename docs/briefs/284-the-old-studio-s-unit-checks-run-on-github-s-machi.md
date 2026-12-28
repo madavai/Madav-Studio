@@ -1,7 +1,7 @@
 Step 284: The old Studio's unit checks run on GitHub's machine
 
 - Build: the move. Its status file: `docs/status.md`.
-- Coordinator: the one the status file names under "Who coordinates". You report there, and ask there.
+- Coordinator: `session_01R7sWUKtjTrxHvv2aTGpWhh`. You report there, and ask there.
 - Branch: `claude/step-284-the-old-studio-s-checks-on-github`. Pull request: "Step 284: The old Studio's unit checks run on GitHub's machine".
 - Model: `claude-opus-5-6` at `high`. More than the least, because every later step is proven by this job: one that calls a red or a skipped check green hides a broken move.
 
