@@ -78,6 +78,21 @@ Row 4 above, for the step that moves an old script, for example `old-studio/temp
   The coordinator adds up the three counts against the totals on `docs/reference/the-red-checks.md`. A count that is short means the walk is not complete, and the stage does not close.
 - The full walk is left out when the built Studio is the same, byte for byte, as when every check last ran on it (decision 62). The coordinator writes the two marks it compared into the status file. A change in a check alone is proven by that check and those near it.
 - The next stage never begins while the walk of the last one runs.
+
+### Where each check runs
+
+The owner's rule (decisions 63, 64 and 65): each kind of check runs where it is faster and as sure, on GitHub's machines or in a session. Not everything goes to GitHub. The repository is public, so GitHub's machines are free.
+
+| Kind of check | Where | Why |
+|---|---|---|
+| **The gate** | GitHub, for every pull request | About a minute. |
+| **The checks of the part a step touched** | The worker's session, and again the reviewer's | Seconds to minutes, and the session has the answer at once. |
+| **The old Studio's unit checks** | GitHub, for every pull request, once step 284 is Done; until then the reviewer's session | Many machines side by side. |
+| **The full walk at the end of a stage** | GitHub's machines or three sessions, whichever step 284 measures as faster | The same checks, each exactly once. |
+| **Building a step, reviewing it** | Sessions | They need judgement. |
+
+- A coordinator may speed the build up without asking wherever that does not risk the stability of the solution (decision 63). It never starts the next stage while a walk runs, and never puts a mend inside a moving step.
+- A coordinator that changes a row of this table writes the measured times beside it.
 - A step touches what everything uses (the bridge, the build, the one list of files): the checks of every part it reaches are run, not only its own.
 - Every red check has an entry of its own, with its reason: `docs/reference/the-red-checks.md`. One that is not on that page is new. `node tools/old-red.mjs` runs all of it and gives the list again, in about six and a half hours.
 - What checks there are, and what a machine needs to run them: `docs/reference/the-old-checks.md`.
