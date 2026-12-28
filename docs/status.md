@@ -8,7 +8,7 @@ It is for agents. The owner reads his own page, which takes "In one line" and "W
 
 ## In one line
 
-You agreed with the blueprint on 28 December 2026, and the move has begun. Stage 1 is being built: steps 2 to 8. Step 2, the copy of the old Studio, has passed its review and is merged next. Step 5, the guard of the tiers, is being mended after its review.
+You agreed with the blueprint on 28 December 2026, and the move has begun. Stage 1 is being built: steps 2 to 8. Step 2 is done: the copy of the old Studio stands in the project. Step 5, the guard of the tiers, is being mended after its review. Step 3 is next.
 
 ## Which build
 
@@ -22,11 +22,10 @@ It took over from `session_01R7sWUJiS4t6Wjso1Si98Nv`, which has stopped: if the 
 ## Merged
 
 - Step 1, with the blueprint, the plan and the reference pages: pull request 4.
+- Step 2, the old Studio is brought over unchanged: pull request 15, on `main` as `a3da7fe`. Its worker and its reviewer have ended.
 
 ## Running
 
-- Step 2, the old Studio is brought over unchanged: built by worker `session_01R7sWUNQkJhMhH3o7n3wZrd`, pull request 15, branch `claude/step-2-the-old-studio-is-brought-over`, its checks green on `9725db3`.
-  Reviewer `session_01R7sWUMer6WZKj47fpUHWFH`: "passes" at `9725db3`, 06:55 UTC, with what it tried for each line. To merge next.
 - Step 5, the guard of the tiers: built by worker `session_01R7sWUKnbNB9rrdnhGLF2rd`, pull request 16, branch `claude/step-5-the-guard-of-the-tiers`, commit `27eba8e`.
   Reviewer `session_01R7sWUKerXeLgkFDttPxLZ9`: one gap at `27eba8e`. `tools/check-tiers.mjs`, lines 92 to 97: a part reached by a path through `node_modules` is not seen (also a style's `@import` by such a path or with "~", and an "imports" entry of `package.json`).
   Needed: each refused, with a line each in the check "a use is seen however it is written". The same worker mends it in pull request 16 (told 06:59 UTC), then the reviewer looks again. Both report to the second coordinator.
@@ -40,12 +39,12 @@ It took over from `session_01R7sWUJiS4t6Wjso1Si98Nv`, which has stopped: if the 
 
 ## What comes next
 
-- The order of stage 1: steps 2 and 5 run, two workers at once. Then steps 6 and 8, each as soon as a worker is free, with a brief written first.
+- The order of stage 1: step 5 is being mended. Step 3 is next (its brief is written, its worker starts once the brief is on `main`), then step 4, then steps 6 and 8, each as soon as a worker is free, with a brief written first.
   Step 6 starts once the owner has named its tool (the question below): his answer becomes a decision, and the brief names the tool and its exact version. If it is not answered when a worker is free, step 8 goes first.
   Step 8: its worker adds the repository `madavai/madav-house-theme` to read, and runs the skill `update-theme`. It reports the theme's date; the coordinator writes "The House theme" and "Screens" into `CLAUDE.md`. `old-studio/` is no screen for that check.
 - Each pull request of a worker is reviewed by a session of its own, tagged `reviewer`, before it merges. The step is Done when the reviewer has tried every line and it stands under "Tried".
 - The coordinator's own changes go on a branch `claude/coordinator-<number>`, a new one after each merge: a forced push is not allowed here.
-- The memory check counts to 400,000 tokens. At 70% no worker starts, and the build is handed over (decision 43). Steps 3 and 4 wait for step 2. Step 7 waits for steps 2 and 6.
+- The memory check counts to 400,000 tokens. At 70% no worker starts, and the build is handed over (decision 43). Step 7 waits for steps 2 and 6.
 - The briefs: `docs/briefs/`, one a step, written before its worker starts. A worker is a session of its own, tagged `worker`; a reviewer too, tagged `reviewer`.
 - The old Studio is `DTCKit/DTCKit`, branch `main`. The owner paused it on 28 December 2026, 06:20 UTC ("Pause everything."). Its newest state then: `0bb31357`, 2,183 files outside `private/`.
   Five pull requests are open and paused there, half done (its numbers 1499 to 1502 and 1504). They are not on its main branch, so they are not in the copy. By decision 13 they are done after the move.

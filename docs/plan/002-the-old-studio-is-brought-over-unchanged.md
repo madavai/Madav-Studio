@@ -1,6 +1,6 @@
 # 2. The old Studio is brought over unchanged
 
-- State: Building
+- State: Done
 - When: Now
 - Agreed: 28 December 2026, "I agree with the blueprint. Start building."
 - Stage: 1. Before the move
@@ -65,4 +65,13 @@ None.
 
 ## Tried
 
-None.
+28 December 2026, by a reviewer who did not build it. Pull request 15.
+
+The old Studio was taken afresh at `0bb31357`, without its `private/` folder, and its list of files compared with `old-studio/`: 2,183 against 2,183, and not one differs.
+The old page builder was run inside `old-studio/` (`python3 -m engine build`): it wrote 116 of the 117 files of the page anew, and nothing had changed afterwards.
+The folder is named in the layout of `CLAUDE.md` (decision 41), and stands on the main branch since the merge.
+The old Studio was asked again at 06:55 UTC: it was still at `0bb31357`, so the copy is of its newest state.
+Only one commit touches `old-studio/`, and nothing was changed after it was laid in. No commit holds `private/`, and nothing of it was opened.
+Besides the copy, only `README.md`, `docs/reference/the-copy.md` and `docs/reference/README.md` changed.
+The project's checks all passed: the shape check, the types, `npm test` 2 of 2, the tools' tests 69 of 69, the gate.
+Not tried here: the old Studio's own checks and its walk. They are step 3.
