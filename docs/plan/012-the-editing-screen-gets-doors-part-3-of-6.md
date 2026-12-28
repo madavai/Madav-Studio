@@ -1,7 +1,8 @@
 # 12. The editing screen gets doors: part 3 of 6
 
-- State: Wish
-- When: Next
+- State: Ready
+- When: Now
+- Agreed: 28 December 2026, "Agree, start when stage 1 closes"
 - Stage: 2. The knots are opened
 - Waits for: 3
 
@@ -54,6 +55,8 @@ Anything that is not a row of the list. No piece is moved to its part yet.
 
 ### You asked
 
+28 December 2026: "Nothing green turns red": a step is accepted when every check that was green before it is still green.
+The old Studio's known red ones stay red and are listed.
 27 December 2026: "Finish, then convert". 27 December 2026: "Madav-Studio is home". 27 December 2026: "Yes, this way" (one part at a time, checked after each, the ground first). 27 December 2026: "Smaller cards" (each step carries its own exact list: what is taken from the copy,
 and where it is put).
 
