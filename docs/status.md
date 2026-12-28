@@ -30,7 +30,9 @@ It took over from `session_01R7sWUJiS4t6Wjso1Si98Nv`, which has stopped: if the 
 
 - Step 3, the old Studio's checks run here: worker `session_01R7sWUJSLgTNCC2QAsKJSm3`, started 07:03 UTC, `claude-opus-5-6` at `high`, branch `claude/step-3-the-old-studio-s-checks-run-here`. No pull request yet.
   Its reviewer also decides on each check that tests the old project's rule pages and not the app: does it stay behind?
-- Step 6, TypeScript for a page in a browser: worker `session_01R7sWULCT4pyPyKfukM5EJe`, started 07:38 UTC, `claude-opus-5-6` at `high`, branch `claude/step-6-typescript-for-a-page-in-a-browser`. No pull request yet.
+- Step 6, TypeScript for a page in a browser: worker `session_01R7sWULCT4pyPyKfukM5EJe`, started 07:38 UTC, `claude-opus-5-6` at `high`, branch `claude/step-6-typescript-for-a-page-in-a-browser`, pull request 31, ready at 07:43 UTC at `e1a99e2`, its checks green.
+  In review since 07:43 UTC: reviewer `session_01R7sWULTqH9Nwn9QxDnV1eR`, `claude-opus-5-6` at `high`.
+  Its worker proposes for `CLAUDE.md`, "Commands": "Build: `npm run build`". A change of the page needs `node tools/build-page.mjs --write-marks`; two branches that change it meet in `tools/page-marks.txt`.
   It may meet the worker of step 3 in `tools/gate.mjs` (one command each in `CHECKS`) and in `package.json`: whoever merges second merges `main` first.
 
 ### When a reviewer says "passes"
