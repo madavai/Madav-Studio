@@ -30,8 +30,6 @@ Nobody yet. The owner starts the first session here himself (decision 25).
 
 Handed over by the architecture session, which wrote the blueprint with the owner from 25 to 27 December 2026. It built nothing.
 Everything a new session needs to know from that work: `docs/history/handover-architecture-2026-12-27.md`. Read it before anything else.
-It was written before the set-up. Since then: the project is set up as a big project (step 1), the list of the reference pages stands in `docs/reference/README.md`, and the template's fault with a filled-in blueprint is mended.
-The steps of stages 2 to 10 are for Next: they belong to this version. Only stage 11, after the move, is for Later. The table in the handover page still says it the old way.
 What comes first now: his words "I agree with the blueprint. Start building." Then the next steps of stage 1 become Ready (the skill `make-blueprint`).
 
 ### Decided for the owner since the last handover

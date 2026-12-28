@@ -190,6 +190,13 @@ test('a list stays one list when a long line of it is broken in two', () => {
   assert.equal(blocks('- one\n1. first'), '<div class="at-prose"><ul><li>one</li></ul><ol><li>first</li></ol></div>');
 });
 
+test('two sentences that stood in two paragraphs keep the space between them', () => {
+  const page = fs.readFileSync(path.join(HERE, 'report/page.html'), 'utf8');
+  const plain = vm.runInNewContext(/^const plain = (.*);$/m.exec(page)[1]);
+  assert.equal(plain('<p>One <b>bold</b>.</p><p>Two.</p>'), 'One bold. Two.');
+  assert.equal(plain('Dark <i>mode</i>'), 'Dark mode');
+});
+
 test('every picture the page asks for is there', () => {
   const page = fs.readFileSync(path.join(HERE, 'report/page.html'), 'utf8'), there = fs.readFileSync(path.join(HERE, 'report/icons.svg'), 'utf8');
   const asked = [...page.matchAll(/(?:\bic\(|icon: |points\()'([a-z][a-z0-9-]*)'/g), ...page.matchAll(/href="#i-([a-z0-9-]+)"/g)].map((m) => m[1]);
