@@ -14,8 +14,13 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  machine:
+    name: the machine
+    uses: ./.github/workflows/old-studio-machine.yml
+
   units:
     name: unit checks
+    needs: machine
     uses: ./.github/workflows/old-studio-part.yml
     with:
       kinds: units
@@ -23,6 +28,7 @@ jobs:
 
   own:
     name: this project's checks that open a page
+    needs: machine
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -38,7 +44,7 @@ jobs:
   sum:
     name: the old Studio's unit checks
     if: ${{ always() }}
-    needs: [units, own]
+    needs: [machine, units, own]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:

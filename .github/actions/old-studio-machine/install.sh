@@ -20,9 +20,14 @@ if ! ls "$kept"/packages/*.deb >/dev/null 2>&1; then
   echo "deb [signed-by=/usr/share/keyrings/ubuntu-archive-keyring.gpg check-valid-until=no] https://snapshot.ubuntu.com/ubuntu/$UBUNTU noble main universe
 deb [signed-by=/usr/share/keyrings/ubuntu-archive-keyring.gpg check-valid-until=no] https://snapshot.ubuntu.com/ubuntu/$UBUNTU noble-updates main universe
 deb [signed-by=/usr/share/keyrings/ubuntu-archive-keyring.gpg check-valid-until=no] https://snapshot.ubuntu.com/ubuntu/$UBUNTU noble-security main universe" | sudo tee /etc/apt/sources.list >/dev/null
-  sudo apt-get update -qq
-  # shellcheck disable=SC2086
-  sudo apt-get install -y -qq --no-install-recommends --allow-downgrades --download-only -o Dir::Cache::Archives="$kept/packages" $PACKAGES
+  sudo apt-get update -qq -o Acquire::Retries=5
+  # That archive drops a download now and then: what came is kept, and the rest is asked for again.
+  for try in 1 2 3 4 5; do
+    # shellcheck disable=SC2086
+    sudo apt-get install -y -qq --no-install-recommends --allow-downgrades --download-only -o Acquire::Retries=5 -o Dir::Cache::Archives="$kept/packages" $PACKAGES && break
+    [ "$try" -lt 5 ] || { echo '::error::The packages could not be downloaded in five tries'; exit 1; }
+    sleep 10
+  done
   sudo rm -rf "$kept/packages/partial" "$kept/packages/lock"
   sudo chown -R "$USER" "$kept/packages"
 fi
