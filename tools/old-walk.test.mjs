@@ -82,7 +82,7 @@ test('a run: every block is counted, a red one runs again alone, and a new red o
   assert.match(r.stdout, /red beside others, right alone\s+busy/);
   assert.match(r.stdout, /red, known \(on the old Studio's own list\)\s+old fault/);
   assert.match(r.stdout, /red, new\s+new fault/);
-  assert.match(r.stdout, /red, new\s+thrown/);
+  assert.match(r.stdout, /red, new\s+thrown.*\n\s+stopped by an error: Error: stopped/);
   assert.deepEqual(fs.readdirSync(path.join(dir, 'tools')).sort(), ['check-block.js', 'check-served.js'], 'nothing is left behind');
 });
 test('a run with known red ones alone passes, and still names them', () => {
@@ -90,11 +90,17 @@ test('a run with known red ones alone passes, and still names them', () => {
   assert.equal(r.status, 0, r.stdout + r.stderr);
   assert.match(r.stdout, /red, known .*old fault/);
 });
+test('a block that an error stops is known by that error alone, never by its name', () => {
+  const run = (words) => walk(project([['thrown', 'throw new Error("stopped at the third");']], [{ block: 'thrown', red: [`stopped by an error: ${words}`], old: false, why: 'x' }]));
+  assert.match(run('Error: stopped at the third').stdout, /red, known \(not on the old Studio's own list\)\s+thrown/);
+  assert.equal(run('Error: something else').status, 1);
+});
 test('one part alone: --only runs the blocks whose first line has those words, and says that it is not the full walk', () => {
   const r = walk(project([['good', 'check(true, "a");'], ['bad', 'check(false, "b");']]), '--only', 'good');
   assert.equal(r.status, 0, r.stdout + r.stderr);
   assert.match(r.stdout, /1 of 2 blocks ran\. This is not the full walk/);
   assert.equal(walk(project([['good', '']]), '--only', 'nothing like it').status, 2);
+  assert.match(walk(project([['good', '']]), '--only', 'The opening and the end').stdout, /0 of 1 blocks and the opening with the end ran\. This is not the full walk: 2 checks/);
 });
 test('the list of known red blocks: each is a block of the walk, and stands on the page with its reason', () => {
   const page = fs.readFileSync(path.join(root, 'docs/reference/the-old-checks.md'), 'utf8');

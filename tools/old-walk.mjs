@@ -4,6 +4,7 @@
 //   node tools/old-walk.mjs                   every block of the walk, its opening and its end, three at once
 //   node tools/old-walk.mjs --app             the app page: the old Studio's own short list, old-studio/tools/walk-app.json
 //   node tools/old-walk.mjs --only "<words>"  the blocks alone whose first line has those words: one part, never the full walk
+//                                             ("The opening and the end" runs that one)
 //     --at-once 4   so many side by side      --logs <folder>   where each block's own words go
 //
 // The old command, `node tools/check-served.js` in old-studio/, runs all blocks in one process, and a block that throws ends it.
@@ -21,6 +22,7 @@ import vm from 'node:vm';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const KNOWN = path.join(here, 'old-walk-known.json');
 const HEAD = '  // ---- ';
+const OPENING = 'The opening and the end of the walk';
 const nameOf = (line) => line.slice(HEAD.length).trim();
 export const readKnown = (file = KNOWN) => JSON.parse(fs.readFileSync(file, 'utf8'));
 
@@ -84,6 +86,9 @@ function run(old, args, log) {
       const red = said.filter((l) => l.startsWith('  FAIL  ')).map((l) => l.slice(8));
       const last = said.findLast((l) => l.startsWith('FAILED: ')) ?? '';
       red.push(...(last.match(/an error of the page: [^|]*/g) ?? []));
+      // An error stopped it before its last words: that error is what is red.
+      const threw = !last && code !== 0 && said.find((l) => /^(\S+: )?\w*Error: /.test(l));
+      if (threw) red.push(`stopped by an error: ${threw}`);
       resolve({ ok: code === 0, red, checks: said.filter((l) => /^ {2}(ok {4}|FAIL {2})/.test(l)).length, seconds: (Date.now() - start) / 1000 });
     };
     child.on('error', () => done(1));
@@ -113,7 +118,8 @@ async function main(args) {
   const wrong = all.filter((b) => asTheOldProgramCuts(walk, b) !== b.text.trim());
   if (wrong.length) { console.error(`These blocks cannot be run as they stand in the walk: ${wrong.map((b) => b.line).join(', ')}`); return 2; }
   const todo = only ? all.filter((b) => b.name.includes(only)) : all;
-  if (!todo.length) { console.error(`No block's first line has the words "${only}".`); return 2; }
+  const opens = !app && (!only || OPENING.includes(only));
+  if (!todo.length && !opens) { console.error(`No block's first line has the words "${only}".`); return 2; }
 
   const logs = path.resolve(logsAt ?? fs.mkdtempSync(path.join(os.tmpdir(), 'old-walk-logs-')));
   fs.mkdirSync(logs, { recursive: true });
@@ -121,9 +127,9 @@ async function main(args) {
   // The opening and the end, as one run: the walk itself with no block in it. Written beside the walk, where git passes it over.
   const openingFile = path.join(old, 'tools', `_block_opening_${process.pid}.js`);
   const jobs = todo.map((b) => ({ block: b, args: ['tools/check-block.js', b.first, b.next, ...page], log: path.join(logs, `${b.line}.log`) }));
-  if (!app && !only) {
+  if (opens) {
     fs.writeFileSync(openingFile, whole.opening + whole.end);
-    jobs.unshift({ block: { line: 1, name: 'The opening and the end of the walk' }, args: [openingFile], log: path.join(logs, '1.log') });
+    jobs.unshift({ block: { line: 1, name: OPENING }, args: [openingFile], log: path.join(logs, '1.log') });
   }
   console.log(`${jobs.length} runs, ${atOnce} at once. Each one's own words: ${logs}`);
 
@@ -145,14 +151,14 @@ async function main(args) {
 
   const results = jobs.map((j) => ({ ...j, ...verdict(j.block, j.first, j.again, known) }));
   const of = (say) => results.filter((r) => r.say === say);
-  console.log(`\n${todo.length} of ${all.length} blocks${only ? ' ran. This is not the full walk' : `${app ? '' : ' and the opening with the end'} ran`}: `
+  console.log(`\n${todo.length} of ${all.length} blocks${opens ? ' and the opening with the end' : ''} ran${only ? '. This is not the full walk' : ''}: `
     + `${results.reduce((n, r) => n + r.first.checks, 0)} checks, ${Math.round((Date.now() - start) / 60000)} minutes.`);
   console.log(`green: ${of('green').length}, red beside others and right alone: ${of('red beside others, right alone').length}, red and known: ${of('red, known').length}, red and new: ${of('red, new').length}`);
   for (const r of results.filter((x) => x.say !== 'green')) {
     const whose = r.known ? (r.known.old ? ' (on the old Studio\'s own list)' : ' (not on the old Studio\'s own list)') : '';
     console.log(`\n${r.say}${whose}  ${r.block.name.slice(0, 140)}  (line ${r.block.line})`);
     if (r.known) console.log(`    why: ${r.known.why}`);
-    for (const l of r.red.length ? r.red : ['stopped by an error: read its words in the folder above']) console.log(`    ${l.slice(0, 300)}`);
+    for (const l of r.red.length ? r.red : ['it ended without saying why: read its words in the folder above']) console.log(`    ${l.slice(0, 300)}`);
   }
   return of('red, new').length ? 1 : 0;
 }
