@@ -82,6 +82,11 @@ function skips(said) {
   return out;
 }
 
+// The checks that fell in a unit file, each with the last line of what it said: one that is right alone says what it showed beside others.
+function falls(said) {
+  return said.split(/^={70}$/m).slice(1).map((t) => `${t.match(/^(?:FAIL|ERROR): (\w+)/m)?.[1] ?? '?'}: ${t.split(/^-{70}$/m)[1]?.trim().split('\n').findLast((l) => /^\S/.test(l)) ?? 'it does not say why'}`);
+}
+
 const DO = {
   async page() {
     if (!mine('page', [PAGE]).length) return;
@@ -110,9 +115,9 @@ const DO = {
     const one = (f, name) => run(['python3', '-m', 'unittest', '-v', `tests.${f}`], name), red = [], last = new Map();
     await several(files, 4, async (f) => { const r = await one(f, f); last.set(f, r); mark('units', f, r.seconds); if (!r.ok) red.push(f); });
     for (const f of red.sort()) {
-      const r = await one(f, `${f}.alone`);
+      const was = last.get(f), r = await one(f, `${f}.alone`);
       last.set(f, r);
-      found(r.ok ? 'red beside others, right alone' : known.some((k) => k.unit === f && k.red) ? 'red, known' : 'red, new', 'unit check', f);
+      found(r.ok ? 'red beside others, right alone' : known.some((k) => k.unit === f && k.red) ? 'red, known' : 'red, new', 'unit check', f, falls((r.ok ? was : r).said));
     }
     // Asked as the old programs ask it.
     const has = { office: hasOffice(), browser: spawnSync(process.execPath, ['-e', 'require("playwright").chromium'], { cwd: path.join(old, 'tools') }).status === 0 };

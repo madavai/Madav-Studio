@@ -141,3 +141,9 @@ test('every known one exists, and stands on its page: a red one with an entry of
   for (const k of red) assert.equal(entries.filter((l) => l.includes(`\`${k.block ?? k.unit ?? k.point}\``)).length, 1, `the page has no entry of its own for ${k.block ?? k.unit ?? k.point}`);
   assert.equal(entries.length, red.length, 'an entry on the page that the list of known red ones does not have');
 });
+test('a red unit file names the check in it that fell, and what it said', () => {
+  const once = 'f = "once2"; was = os.path.exists(f); open(f, "w").close(); self.assertTrue(was, "too early")';
+  const r = run(project({ units: { test_bad: 'self.fail("lost")', test_busy: once } }), 'units');
+  assert.match(r.stdout, /red, new\s+unit check\s+test_bad\n\s+test_it: AssertionError: lost/);
+  assert.match(r.stdout, /right alone\s+unit check\s+test_busy\n\s+test_it: AssertionError: .*too early/);
+});
