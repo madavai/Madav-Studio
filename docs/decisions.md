@@ -39,4 +39,5 @@ A big one, hard to undo or long discussed, has a page with its reasons in `docs/
 34. 27 December 2026: a check refuses two abilities with the same words, and the 54 shared names get names of their own. Built after the move.
 35. 27 December 2026: an empty cell in "Ranges of a figure" stays counted as 0.
 36. 27 December 2026: nothing is built before the owner says so.
-37. 28 December 2026: two stop rules, so that the move cannot run without end: a step that fails twice stops and comes to the owner, and a fault found during the move waits as a step for Later.
+37. 28 December 2026: two stop rules, so that the move cannot run without end: a step that fails twice stops and comes to the owner, and a fault found during the move waits as a step for Later. (the second rule is made exact by 38)
+38. 28 December 2026: a fault that was already in the old Studio waits as a step for Later. A fault that the move itself causes is mended at once, in the same step, so that the Studio works as before after every step.
