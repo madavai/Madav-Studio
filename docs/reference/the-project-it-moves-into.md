@@ -50,8 +50,14 @@ About 46 parts. The chart is three parts because the template allows a part at m
   It reads what each part uses, in its code and its `package.json`, and fails when a part uses what the table above does not allow.
   A part is judged from the moment its folder is there with a tier's word in its name. Without one it is not judged, and the guard names it.
 - **The page for a browser:** `npm run build` (`tools/build-page.mjs`). It turns what runs in `apps/`, with the parts it uses by their names, into a page.
-  An app has a page when it holds `src/page.html`: that file and `src/page.ts` become `dist/<app>/index.html` and `page.js`. `dist/` is not committed.
+  An app has a page when it holds `src/page.html`: that file and `src/page.ts` become `dist/<app>/index.html` and `page.js`. Its own style sheet, where it has one, is `src/page.css`. `dist/` is not committed.
   The tool is esbuild, MIT licence, held at exactly 0.28.2 in `package.json`. It does not check types: that stays `npm run types`.
+- **The look of a page:** a page that loads `theme.css` gets the House theme beside it when it is built (`tools/theme-sheet.mjs`).
+  `theme.css` is made from `design/house-theme/tokens.json`: a value named `canvas` there is `var(--canvas)` on the page, and a font family `title` is `var(--font-title)`. The fonts and their licences go along.
+  Dark is the first face. The page puts `data-theme="light"` on its root for light, and `data-phone` for a phone, as the theme says.
+  The theme's ready-made objects (its bundle) are not taken in: the template takes the values, the fonts, the logos and the theme's own page.
+- **The House theme, less four pictures:** the marks of other makers under `brand/` in the theme's home have no licence beside them, and are left out.
+  To take a newer theme in: `node tools/theme.mjs --from <a copy of the checkout whose project/brand/ is empty>`.
 - **The same build on every computer:** `node tools/build-page.mjs --check`, which the gate runs too.
   The page is built in two folders and compared byte for byte, and then with the marks (SHA-256) in `tools/page-marks.txt`, so that every computer is held to the same page.
   Who changes the page on purpose writes the marks anew, with `node tools/build-page.mjs --write-marks`, and commits them. After a merge that meets another change of the page: the same command.
@@ -91,7 +97,7 @@ Two parts that do not meet can move at once. Two workers are never in one part. 
 
 ### The look comes from its own home
 
-The House theme is taken in from its own repository before the first screen. The session that sets the project up needs access to it.
+The House theme is taken in from its own repository, `madavai/madav-house-theme`, with the skill `update-theme`. The session that does it needs access to that repository.
 
 ## What was not checked
 

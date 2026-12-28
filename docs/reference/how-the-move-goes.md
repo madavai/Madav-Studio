@@ -44,6 +44,10 @@ Row 4 above, for the step that moves an old script, for example `old-studio/temp
 - A name that has moved keeps on the list who asks for it. A name under another (`shell.lang`, `history.moved`) is hung as long as it is asked for by name, or the name it hangs under is: the reader does not see every way through a home.
 - A name the old script hung only where its home stood (`if (PORTAL.history) PORTAL.history.moved = …`) is marked so on the list, read from the old script. The bridge hangs it the same way: where the home is absent, as in a downloaded file that takes the script without the home, it is silently absent.
   Only the home is carried over from the old condition; anything else the old script asked there (a setting, the kind of page) the moving step keeps in the part or says in its pull request. A name hung without that condition fails loudly where its home is missing.
+- What the home already holds under a name is written over, as the old script did: a home often keeps the place (`moved: null` in `history.js`) or a working default (`seam.folder` in `bringin.js`) until the other script comes.
+- **A script kept in parts** (`shell/`, `canvas/`, `editor/`, `present/`, `views/lib/widgets/`, each with a `parts.txt`) is one script: its pieces share one function. A piece is carried only after it is cut free:
+  it becomes a file of its own, its line goes out of `parts.txt`, and it gets a line of its own in `shell.html` (row 2 of "How one part moves"). So `shell.lang`, which `shell/speak.js` hangs, is cut free before it is carried.
+  A piece that is deleted and still named in `parts.txt` stops `--write` with a sentence that says so.
 - A name no old script asks for any more stays on the list, marked so, and is no longer hung. The build says that it can go from the carried file. A carried file with no name left is deleted, and its made script goes with it.
 - `node tools/bridge.mjs --check` holds all of it, and the gate runs it: the list is what the old scripts say today, and every made script is what its carried file builds today.
   Who changes an old script so that a name or who asks for it changes writes the list anew, with `--write`.

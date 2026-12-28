@@ -1,0 +1,19 @@
+{
+  "theme": "28 December 2026",
+  "files": {
+    "README.md": "b45ebc1cafedb05770c1aa44e7e9a964f6eec71f8278618d23c6f7776bcda22d",
+    "VERSION.md": "7d8cdc63cc99a4e23a0ab1f3558bf63aa98743dbf47754b79649c87630f14936",
+    "fonts/OFL-Fraunces.txt": "bdf4c22802eaf804f998195871c6b8938aac2ac14b2d78a8bd66a6f1eced833b",
+    "fonts/OFL-Inter.txt": "5b9321a4298cfeb6b34354164a1c3afc3db114569984c502b9b35d988fd58c57",
+    "fonts/OFL-SourceSerif4.txt": "5f94c3fd3a23131a417ab5a0c8452de57e70c3cfb9f604d88241f7065ebf9fd9",
+    "fonts/fraunces-italic.woff2": "066710ce7ed235a339d3d6cdcc8b55c0bea5632232662d83aacea25852108271",
+    "fonts/fraunces-roman.woff2": "7234ed860a9cc83045413c4faee63c960a8f2d1917adcf728119307d56e0d783",
+    "fonts/inter-var.woff2": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62",
+    "fonts/source-serif-4-italic.woff2": "96e6393209728ab93c334ae739af8a040cd2006c82e8614d6465a8084db88f89",
+    "fonts/source-serif-4-roman.woff2": "f2ea9c12d2fe9bd3a9589b02ad2c0909da88f30938c91adc838c4f4098f9f9e0",
+    "logos/README.md": "0b48364c6348f981d93dd28949b0be67ecbac5bbb5d2f8f59f34119df09b061e",
+    "logos/m.png": "e57e426a725ebc7f0a060a17b173c058eed51d952d93ae20e54292bffe30c485",
+    "logos/wordmark.png": "11400f299e41d41974ce84e0236bf567e23f3cdc763d7106dad5ff381d86a037",
+    "tokens.json": "bb0f1074b22c63f885b8daac01321b1516c0321bf71e088afa3f1fed30164660"
+  }
+}

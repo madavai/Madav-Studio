@@ -70,6 +70,9 @@ export function scripts(folder) {
     const text = (name) => fs.readFileSync(path.join(dir, name), 'utf8').replace(/\r\n/g, '\n');
     if (here.some((e) => e.name === PARTS)) {
       const list = text(PARTS).split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('#'));
+      for (const name of list) {
+        if (!fs.existsSync(path.join(dir, name))) throw new Error(`${path.join(dir, PARTS)} names ${name}, which is not there. A piece of a script kept in parts is cut free of ${PARTS} before it is carried: it gets a file and a line of its own in the page.`);
+      }
       out.push({ name: `${rel('')}.js`.replace('/.js', '.js'), pieces: list.map((name) => ({ file: rel(name), text: text(name) })) });
       for (const e of here) if (e.isFile() && e.name.endsWith('.js') && !list.includes(e.name)) out.push({ name: rel(e.name), pieces: [{ file: rel(e.name), text: text(e.name) }] });
     } else {

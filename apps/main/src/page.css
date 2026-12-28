@@ -1,0 +1,20 @@
+/* The page's look. Every value is one of the House theme's, by its name: design/house-theme/tokens.json. */
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  max-width: var(--column);
+  margin: 0 auto;
+  padding: var(--page-padding);
+  background: var(--canvas);
+  color: var(--text);
+  font: var(--weight-regular) var(--size-text)/var(--line-height) var(--font-reading);
+  overflow-wrap: anywhere;
+}
+::selection { background: var(--selection); }
+
+/* A page's title: the title font, its last word in the accent italic. */
+h1 { margin: 0; font: var(--weight-medium) var(--size-title)/var(--line-tight) var(--font-title); }
+h1 em { color: var(--accent); }
+
+/* On a phone: the theme's smaller margin and title. */
+[data-phone] body { padding: var(--space-4); }
+[data-phone] h1 { font-size: var(--size-title-small); }

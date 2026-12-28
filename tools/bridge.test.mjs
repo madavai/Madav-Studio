@@ -206,21 +206,21 @@ function moveNotes(dir) {
   return writeList(dir);
 }
 const HOMES = ['boot.js', 'log.js', 'notes.js'];
-const ASK = 'PORTAL.log.add("a"); PORTAL.log.lines[0] + "|" + PORTAL.log.say("x") + "|" + PORTAL.log.size()';
+const ASK = 'PORTAL.log.add("a"); PORTAL.log.lines[0] + "|" + PORTAL.log.say("x") + "|" + PORTAL.log.size() + "|" + PORTAL.log.last()';
 
 test('a name under another name keeps who asks for it when its script moves, and is still hung', async () => {
   const dir = homes();
   const before = keptList(dir);
   assert.deepEqual(before.names['log.moved'], { offers: ['notes.js'], moved: [], asks: ['log.js'], where: true });
   assert.deepEqual(before.names['views.count'], { offers: ['notes.js'], moved: [], asks: ['log.js'] });
-  assert.equal(page(dir, HOMES, ASK), 'a (moved)|said x|3', 'before the move');
+  assert.equal(page(dir, HOMES, ASK), 'a (moved)|said x|3|the last line', 'before the move');
   const list = moveNotes(dir);
   assert.deepEqual(list.names['log.moved'], { offers: [], moved: ['notes.js'], asks: ['log.js'], where: true }, 'the old script that asks for it is still named, and how it was hung is kept');
   assert.deepEqual(list.names['views.count'], { offers: [], moved: ['notes.js'], asks: ['log.js'] });
   assert.deepEqual(list.names.log.asks, [], 'and what asks for log.moved is not counted for log instead');
   assert.deepEqual(droppedOf(list, carriedOf(dir)[0]), []);
   assert.deepEqual(await buildIn(dir), []);
-  assert.equal(page(dir, HOMES, ASK), 'a (moved)|said x|3', 'after the move: the same answer, through the made script');
+  assert.equal(page(dir, HOMES, ASK), 'a (moved)|said x|3|the last line', 'after the move: the home kept a place by null and a default, and both are written over as before');
   assert.deepEqual(await bridgeProblems(dir), []);
 });
 
@@ -246,6 +246,18 @@ test('what hangs under a name is never dropped while that name is still asked fo
   assert.deepEqual(droppedOf(list, { names: ['home.under', 'home.under.deep', 'lone.under'] }), ['lone.under']);
   assert.match(pageText(list), /\| `home\.under` \| moved, was `gone\.js` \| through its home: 1 \|/);
   assert.deepEqual(carryProblems(list, []).length, 2, 'and the build asks for both of them');
+});
+
+test('without the made script the home keeps what it held: nothing moved, and the default', () => {
+  const dir = homes();
+  assert.equal(page(dir, ['boot.js', 'log.js'], 'PORTAL.log.add("a"); PORTAL.log.lines[0] + "|" + PORTAL.log.last()'), 'a|the default');
+});
+
+test('a piece of a script kept in parts that is deleted and still named in parts.txt: a plain sentence, not a raw error', () => {
+  const dir = project();
+  put(dir, `${OLD}/shell/parts.txt`, 'head.js\nspeak.js\n');
+  put(dir, `${OLD}/shell/head.js`, 'PORTAL.shell = {};');
+  assert.throws(() => freshList(dir), /old-studio\/templates\/shell\/parts\.txt names speak\.js, which is not there\. A piece of a script kept in parts is cut free of parts\.txt before it is carried/);
 });
 
 test('a name hung only where its home stands: the made script is silent in a downloaded file, which takes it without the home', async () => {

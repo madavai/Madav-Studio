@@ -42,8 +42,13 @@ test('a name nobody asks for any more is on the list and is no longer hung', () 
   assert.deepEqual(Object.keys(shared), ['sums']);
 });
 
-test('a name an old script still offers is not written over', () => {
-  assert.throws(() => carry({ sums: { old: true } }, { sums: { add } }, list(['sums'])), /"sums" is already there/);
+test('what a home already holds under the name is written over, as the old script did: a place kept by null, and a working default', () => {
+  const kept: Record<string, unknown> = { history: { moved: null } };
+  carry(kept, { 'history.moved': add }, list(['history.moved'], [], ['history.moved']));
+  assert.equal((kept.history as { moved: typeof add }).moved(1, 2), 3);
+  const byDefault: Record<string, unknown> = { bringin: { seam: { folder: { offer: () => 'the default' } } } };
+  carry(byDefault, { 'bringin.seam.folder': { offer: () => 'the folder' } }, list(['bringin.seam.folder']));
+  assert.equal((byDefault.bringin as { seam: { folder: { offer: () => string } } }).seam.folder.offer(), 'the folder');
 });
 
 test('without the shared name there is nothing to hang on', () => {

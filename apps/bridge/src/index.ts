@@ -38,9 +38,8 @@ export function carry(shared: unknown, offered: Readonly<Record<string, unknown>
       }
       holder = next;
     }
-    if (Object.hasOwn(holder, last) && holder[last] !== undefined && holder[last] !== offered[name]) {
-      throw new Error(`The bridge (${list.from}): "${name}" is already there. An old script still offers it: take it off the old file first.`);
-    }
+    // What the home already holds under that name is written over, as the old script did: a home often keeps the place (`moved: null`)
+    // or a default until the other script comes. That no old script still offers the name is held by the build, from the list.
     holder[last] = offered[name];
   }
 }
