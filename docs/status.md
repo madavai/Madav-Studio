@@ -8,7 +8,7 @@ It is for agents. The owner reads his own page, which takes "In one line" and "W
 
 ## In one line
 
-You agreed with the blueprint on 28 December 2026, and the move has begun. Stage 1 is being built: steps 2 to 8. Step 2, the copy of the old Studio, has passed its review and is merged next. Step 5, the guard of the tiers, has one gap from its review, which its worker is mending. A second coordinator has taken over.
+You agreed with the blueprint on 28 December 2026, and the move has begun. Stage 1 is being built: steps 2 to 8. Step 2, the copy of the old Studio, has passed its review and is merged next. Step 5, the guard of the tiers, is being mended after its review.
 
 ## Which build
 
