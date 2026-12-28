@@ -29,6 +29,8 @@ Where it lands (the skill `add-feature`): workflows in `.github/workflows/`, and
    A last job adds up what every machine ran and compares it with the totals, fails when a count is short or a red check is new, and writes one list: its counts by kind, every red one by name, every one red only beside others.
    If `tools/old-red.mjs` and `tools/old-walk.mjs` cannot yet run "one part of N", add that to them, with tests: the parts together are exactly the whole, proven by a test.
 3. **What GitHub's machine needs**, each at one exact version, named in the workflow and on the reference page: Python 3.13, Node 22, Playwright 1.63.0 with its Chromium, LibreOffice. Hold what can be held between runs (a cache), so a run does not install for minutes.
+   With the browser on GitHub's machine, this project's own checks that open a page (`tools/build-page.test.mjs`, the bridge's proof) run there too, where today they say "NOT CHECKED HERE".
+   Do that in your own workflow, not in the gate's: the gate's file comes from the template.
 4. **A stranger's pull request runs nothing by itself**: the workflows ask for no secret and no write permission (`permissions: contents: read`), and never use `pull_request_target`.
    Say in your report what the owner sets in the repository's settings (approval for workflows of outside contributors).
 5. **The times**: measure them on GitHub, three runs each, and write them on `docs/reference/how-the-move-goes.md`. If the unit checks of a pull request need more than about fifteen minutes, or the full walk more than about half an hour, say what stands in the way.

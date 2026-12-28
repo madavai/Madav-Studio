@@ -26,6 +26,7 @@ Every step of the move is proven by these checks. Run by a machine each time, no
 - The unit checks of a pull request end within about fifteen minutes, the full walk within about half an hour.
 - Every check runs exactly once in a run: the counts are added up and compared with the totals (214 unit files less those left out by name, 558 blocks, 523 points), and a count that is short fails the run.
 - A pull request of a stranger runs nothing until the owner has allowed it.
+- This project's own checks that open a page in a browser run on GitHub too, and are no longer skipped there.
 
 ## Ifs and buts
 
