@@ -58,5 +58,7 @@ On your last commit, all of them, with their counts in the pull request:
 
 ## 6. The report
 
+The owner has asked for the comparison of before and with GitHub: give the coordinator a small table, kind by kind, of the time in a session (from the reference pages) beside the three measured times on GitHub, with the number of machines used.
+
 To the coordinator's session, in ten lines at most: the pull request, the two workflows and how they are started, the times, how the split is proven whole,
 every check that behaves differently on GitHub's machines, what the owner sets in the settings, what was red and what you did about it, and what is not checked or not finished. The details stand once, in the pull request.
