@@ -25,4 +25,5 @@ The reading of every file was made at the state `1b653ab0` of 27 December 2026. 
 - New, so on none of the reading's pages: the folder `madav/` (5 files), `madav.product.json`, in `tools/` 11 check programs and 2 helpers, in `tests/` 7 unit checks and 7 test files,
   and 10 documents of the old project.
 - Changed outside the app: 11 files in `tools/` and `tests/`, 6 rule pages in `.claude/rules/`, 26 documents in `docs/`. In `site/`, the built page of the newer state: 3 files changed, 5 new, 4 gone, 12 renamed.
-- Every file of the copy has its row, with its place: `docs/reference/where-every-file-goes.md`. A row of a file that changed says "read again", and its lines are those of the copy.
+- Every file of the copy has its row, with its place: `docs/reference/where-every-file-goes.md`. The rows of the 38 changed files of `templates/` and `engine/` that were read whole say "read again", and their lines are those of the copy; the row of the Help's words says that what changed was read.
+  The other changed files (in `tools/`, `tests/`, `.claude/rules/`, `docs/`, `site/`) were read by their first words or titles, as in the reading, and their rows do not say it.

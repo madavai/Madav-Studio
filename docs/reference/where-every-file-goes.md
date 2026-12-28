@@ -19,7 +19,7 @@ A file is moved by this list, never by a guess. Made in step 4, on 28 December 2
   For a check it is the file's own first words. For a document it is its own title.
 - **Where it goes**: a part, named as `docs/reference/the-project-it-moves-into.md` names it (`packages/…`, `apps/…`). A file that goes to no part says where it goes instead:
   the page builder, the checks and their test files, the content (`docs/reference/beside-the-tiers.md`), or that it stays behind.
-  "Left behind" is one of the nine things the owner left behind on 27 December 2026 (decision 22). "asked" means the place is not certain: the question is with the coordinator, and the file is not moved until it is answered.
+  "Left behind" is one of the nine things the owner left behind on 27 December 2026 (decision 22). "Left behind with …, placed in step 4" is a file that serves one of the nine alone and goes the same way. "asked" means the place is not certain: the question is with the coordinator, and the file is not moved until it is answered.
 - **Stretches that go elsewhere**: the lines of the file that belong to another part, each with that part's name. They are cut out in the old folder first, then moved.
   The reading cut main blocks only, and a line number is a reader's estimate: whoever cuts looks at the file.
   The lines are those of the file as it was read at `1b653ab0`. Where the file changed since, the row says "read again" under Moved, and its lines are those of the file as it lies in the copy.
@@ -208,7 +208,7 @@ No row says "asked" today. A place that turns out uncertain later is asked, and 
 | `assets/icons/yours/README.md` | Says what this folder holds: icons/yours. | Content: its named place with the words, sample content and test data | none | no |
 | `assets/people/README.md` | Says what this folder holds: people. | Content: its named place with the words, sample content and test data | none | no |
 | `assets/shapes/README.md` | Says what this folder holds: shapes. | Content: its named place with the words, sample content and test data | none | no |
-| `connectors.json` | The list of web addresses data is pulled from. Empty today, so nothing is fetched. | Left behind, not moved (decision 22): it serves `engine/pull.py` alone | none | no |
+| `connectors.json` | The list of web addresses data is pulled from. Empty today, so nothing is fetched. Read by `engine/pull.py`, and by `tests/test_pull.py` and the old repository's job `.github/workflows/refresh-data.yml`; `engine/__main__.py` names it in its help. | Left behind with `engine/pull.py`, the script it serves (placed in step 4) | none | no |
 | `data/README.md` | Says what the data files of the test company are and who writes them. | Content: its named place with the words, sample content and test data | none | no |
 | `data/americas.json` | The test company's data for the page: americas. | Content: its named place with the words, sample content and test data | none | no |
 | `data/benchmark.json` | The test company's data for the page: benchmark. | Content: its named place with the words, sample content and test data | none | no |
@@ -1141,7 +1141,7 @@ No row says "asked" today. A place that turns out uncertain later is asked, and 
 | `pics/jump-desk.png` | A picture of a screen on a desk computer; nothing names it. | Stays behind: a picture that nothing names (decision 50) | none | no |
 | `pics/jump-phone.png` | A picture of a screen on a phone; nothing names it. | Stays behind: a picture that nothing names (decision 50) | none | no |
 | `portal.config.json` | The app's own settings, read by the build: its title, its pages and where each is published, the company's name, look and switches. | The page builder: a settings file it reads, goes with it | none | no |
-| `report.json` | Who gets the weekly email report and through which mail server. Switched off today. | Left behind, not moved (decision 22): it serves `engine/report.py` alone | none | no |
+| `report.json` | Who gets the weekly email report and through which mail server. Switched off today. Read by `engine/report.py`, and by `tests/test_report.py`, `tests/test_load.py`, `tools/load/guard.mjs` and the old repository's job `.github/workflows/email-report.yml`. | Left behind with `engine/report.py`, the script it serves (placed in step 4) | none | no |
 | `roles.json` | Who is an editor and who a viewer, kept by hand; the build turns it into scrambled marks. | The page builder: a settings file it reads, goes with it | none | no |
 | `sample/README.md` | About the sample content: sample. | Content: its named place with the words, sample content and test data | none | no |
 | `sample/brenvo/HANDOFF.md` | About the sample content: Brenvo (was Norvelo): hand-over to the next session. | Content: its named place with the words, sample content and test data | none | no |
@@ -1658,15 +1658,15 @@ No row says "asked" today. A place that turns out uncertain later is asked, and 
 | `templates/working.js` | Hold a press, or the key W, and every figure on the page shows a card saying where it comes from: file, rows, sum, filters. | `packages/object-chart` | `ground-words`: the working said in sentences (lines 17-35) | no |
 | `templates/workspace.js` | Describes everything a person keeps as one document, for backup and restore. It also holds the home's folders, the bin, and the rule for unused sources. | `packages/ground-keeping` | `apps/studio`: the home's folders and where a document stands (lines 88-197); `process-data-source`: which unused sources are set aside (lines 235-283) | no |
 | `tests/__init__.py` | Names the folder of the unit checks. It does nothing by itself. | The unit checks: written again in TypeScript | none | no |
-| `tests/addchart_cases.json` | A table of cases with their answers: addchart_cases.json. Read by `tests/test_example_rows.py`. | Test file: goes with the check that reads it | none | no |
+| `tests/addchart_cases.json` | A table of cases with their answers: addchart_cases.json. Read by `tests/test_example_rows.py`, `tools/check-served.js`. | Test file: goes with the check that reads it | none | no |
 | `tests/aswritten_main.json` | The answers the main branch gave, kept to compare: aswritten_main.json. Read by `tools/check-aswritten.mjs`. | Test file: goes with the check that reads it | none | no |
 | `tests/charts-before.json` | What the app did before a step, kept to compare: charts-before.json. Read by `tests/test_charts_before.py`, `tools/charts-acts.js`, `tools/charts-before.js`. | Test file: goes with the check that reads it | none | no |
-| `tests/companies/ostmere/data/overview.json` | A made-up company for the checks: its front page data: overview.json. Read by `tests/test_host.py`, `tools/sample_pages.py`. | Test file: goes with the check that reads it | none | no |
-| `tests/companies/ostmere/roles.json` | A made-up company for the checks: its roles: roles.json. Read by `engine/__main__.py`, `engine/access.py`, `engine/build/portal.py` and 11 more. | Test file: goes with the check that reads it | none | no |
-| `tests/companies/ostmere/settings.json` | A made-up company for the checks: its settings: settings.json. Read by `engine/__main__.py`, `engine/host.py`, `tests/test_company.py` and 4 more. | Test file: goes with the check that reads it | none | no |
-| `tests/companies/vandrel/data/overview.json` | A made-up company for the checks: its front page data: overview.json. Read by `tests/test_host.py`, `tools/sample_pages.py`. | Test file: goes with the check that reads it | none | no |
-| `tests/companies/vandrel/roles.json` | A made-up company for the checks: its roles: roles.json. Read by `engine/__main__.py`, `engine/access.py`, `engine/build/portal.py` and 11 more. | Test file: goes with the check that reads it | none | no |
-| `tests/companies/vandrel/settings.json` | A made-up company for the checks: its settings: settings.json. Read by `engine/__main__.py`, `engine/host.py`, `tests/test_company.py` and 4 more. | Test file: goes with the check that reads it | none | no |
+| `tests/companies/ostmere/data/overview.json` | A made-up company for the checks: its front page data: overview.json. Read by `tests/test_host.py`. | Test file: goes with the check that reads it | none | no |
+| `tests/companies/ostmere/roles.json` | A made-up company for the checks: its roles: roles.json. Read by `tests/test_host.py`. | Test file: goes with the check that reads it | none | no |
+| `tests/companies/ostmere/settings.json` | A made-up company for the checks: its settings: settings.json. Read by `tests/test_host.py`. | Test file: goes with the check that reads it | none | no |
+| `tests/companies/vandrel/data/overview.json` | A made-up company for the checks: its front page data: overview.json. Read by `tests/test_host.py`. | Test file: goes with the check that reads it | none | no |
+| `tests/companies/vandrel/roles.json` | A made-up company for the checks: its roles: roles.json. Read by `tests/test_host.py`. | Test file: goes with the check that reads it | none | no |
+| `tests/companies/vandrel/settings.json` | A made-up company for the checks: its settings: settings.json. Read by `tests/test_host.py`. | Test file: goes with the check that reads it | none | no |
 | `tests/core_engine_allowed.json` | A list of what a check allows: core_engine_allowed.json. Read by `tests/test_core_engine.py`, `tools/check-core.mjs`. | Test file: goes with the check that reads it | none | no |
 | `tests/dashreads_allowed.json` | A list of what a check allows: dashreads_allowed.json. Read by `tests/test_dashreads.py`. | Test file: goes with the check that reads it | none | no |
 | `tests/day_cases.json` | A table of cases with their answers: day_cases.json. Read by `tests/test_daycases.py`, `tools/check-daycases.mjs`, `tools/check-hourcases.mjs`. | Test file: goes with the check that reads it | none | no |
@@ -1675,48 +1675,48 @@ No row says "asked" today. A place that turns out uncertain later is asked, and 
 | `tests/days_since.json` | Values for the checks: days_since.json. Read by `tests/test_keptorder.py`, `tools/check-daycases.mjs`, `tools/check-hourcases.mjs`. | Test file: goes with the check that reads it | none | no |
 | `tests/decks.py` | Presentation files made for the tests | The unit checks: written again in TypeScript | none | no |
 | `tests/divided_main.json` | The answers the main branch gave, kept to compare: divided_main.json. Read by `tests/test_divided.py`, `tools/check-divided.mjs`. | Test file: goes with the check that reads it | none | no |
-| `tests/dw1/fee-twice.json` | Values for the checks: fee-twice.json. | Test file: goes with the check that reads it | none | no |
-| `tests/dw1/halves.json` | Values for the checks: halves.json. | Test file: goes with the check that reads it | none | no |
-| `tests/dw1/mended-total.json` | Values for the checks: mended-total.json. | Test file: goes with the check that reads it | none | no |
-| `tests/dw1/mended.json` | Values for the checks: mended.json. | Test file: goes with the check that reads it | none | no |
-| `tests/dw1/reader.json` | Values for the checks: reader.json. | Test file: goes with the check that reads it | none | no |
-| `tests/dw1/totals.json` | Values for the checks: totals.json. | Test file: goes with the check that reads it | none | no |
-| `tests/dy1/late.json` | Values for the checks: late.json. | Test file: goes with the check that reads it | none | no |
-| `tests/ff1/beside.xlsx` | A workbook for the checks: beside.xlsx. Read by `tools/check-tablepressed.mjs`. | Test file: goes with the check that reads it | none | no |
+| `tests/dw1/fee-twice.json` | Values for the checks: fee-twice.json. Named in `tests/points.json`, the list of points that `tools/points.js` presses. | Test file: goes with the check that reads it | none | no |
+| `tests/dw1/halves.json` | Values for the checks: halves.json. Named in `tests/points.json`, the list of points that `tools/points.js` presses. | Test file: goes with the check that reads it | none | no |
+| `tests/dw1/mended-total.json` | Values for the checks: mended-total.json. Named in `tests/points.json`, the list of points that `tools/points.js` presses. | Test file: goes with the check that reads it | none | no |
+| `tests/dw1/mended.json` | Values for the checks: mended.json. Named in `tests/points.json`, the list of points that `tools/points.js` presses. | Test file: goes with the check that reads it | none | no |
+| `tests/dw1/reader.json` | Values for the checks: reader.json. Named in `tests/points.json`, the list of points that `tools/points.js` presses. | Test file: goes with the check that reads it | none | no |
+| `tests/dw1/totals.json` | Values for the checks: totals.json. Named in `tests/points.json`, the list of points that `tools/points.js` presses. | Test file: goes with the check that reads it | none | no |
+| `tests/dy1/late.json` | Values for the checks: late.json. Named in `tests/points.json`, the list of points that `tools/points.js` presses. | Test file: goes with the check that reads it | none | no |
+| `tests/ff1/beside.xlsx` | A workbook for the checks: beside.xlsx. Read with its folder by `tools/check-served.js`. | Test file: goes with the check that reads it | none | no |
 | `tests/ff1/town-kept.json` | A source as an older version kept it: town-kept.json. Read by `tools/check-served.js`. | Test file: goes with the check that reads it | none | no |
 | `tests/fill_cases.json` | A table of cases with their answers: fill_cases.json. Read by `tests/test_fillfns.py`, `tools/check-fillfns.mjs`, `tools/check-morefns.mjs`. | Test file: goes with the check that reads it | none | no |
 | `tests/floor_main.json` | The answers the main branch gave, kept to compare: floor_main.json. Read by `tools/check-floor.mjs`. | Test file: goes with the check that reads it | none | no |
 | `tests/formula_cases.json` | A table of cases with their answers: formula_cases.json. Read by `tests/test_morefns.py`, `tools/check-cells.mjs`, `tools/check-morefns.mjs`. | Test file: goes with the check that reads it | none | no |
 | `tests/formulas_before.json` | What the app did before a step, kept to compare: formulas_before.json. Read by `tests/test_fillfns.py`, `tools/check-fillfns.mjs`. | Test file: goes with the check that reads it | none | no |
-| `tests/habits.json` | Values for the checks: habits.json. Read by `tests/test_points.py`, `tools/habits.js`, `tools/points.js`. | Test file: goes with the check that reads it | none | no |
+| `tests/habits.json` | Values for the checks: habits.json. Read by `tests/test_points.py`, `tools/check-served.js`, `tools/habits.js` and 1 more. | Test file: goes with the check that reads it | none | no |
 | `tests/help_steps.json` | Values for the checks: help_steps.json. Read by `tests/test_enter.py`, `tests/test_help.py`, `tools/check-help.mjs`. | Test file: goes with the check that reads it | none | no |
 | `tests/hour_cases.json` | A table of cases with their answers: hour_cases.json. Read by `tools/check-hourcases.mjs`. | Test file: goes with the check that reads it | none | no |
-| `tests/kinds/mixed-more.xlsx` | A workbook for the checks: mixed-more.xlsx. Read by `tests/test_panel_living.py`, `tools/check-cells.mjs`, `tools/check-filters.mjs` and 3 more. | Test file: goes with the check that reads it | none | no |
-| `tests/kinds/mixed.xlsx` | A workbook for the checks: mixed.xlsx. Read by `tests/test_panel_living.py`, `tools/check-cells.mjs`, `tools/check-filters.mjs` and 4 more. | Test file: goes with the check that reads it | none | no |
-| `tests/kinds/money.xlsx` | A workbook for the checks: money.xlsx. Read by `tests/messy.py`, `tests/test_panel_living.py`, `tools/check-cells.mjs` and 5 more. | Test file: goes with the check that reads it | none | no |
-| `tests/kinds/rates-more.xlsx` | A workbook for the checks: rates-more.xlsx. Read by `tests/test_panel_living.py`, `tools/check-cells.mjs`, `tools/check-filters.mjs` and 3 more. | Test file: goes with the check that reads it | none | no |
-| `tests/kinds/rates.xlsx` | A workbook for the checks: rates.xlsx. Read by `tests/test_panel_living.py`, `tools/check-cells.mjs`, `tools/check-filters.mjs` and 4 more. | Test file: goes with the check that reads it | none | no |
+| `tests/kinds/mixed-more.xlsx` | A workbook for the checks: mixed-more.xlsx. Read with its folder by `tools/check-served.js`. | Test file: goes with the check that reads it | none | no |
+| `tests/kinds/mixed.xlsx` | A workbook for the checks: mixed.xlsx. Read with its folder by `tools/check-served.js`. | Test file: goes with the check that reads it | none | no |
+| `tests/kinds/money.xlsx` | A workbook for the checks: money.xlsx. Read by `tools/check-served.js`. | Test file: goes with the check that reads it | none | no |
+| `tests/kinds/rates-more.xlsx` | A workbook for the checks: rates-more.xlsx. Read with its folder by `tools/check-served.js`. | Test file: goes with the check that reads it | none | no |
+| `tests/kinds/rates.xlsx` | A workbook for the checks: rates.xlsx. Read with its folder by `tools/check-served.js`. | Test file: goes with the check that reads it | none | no |
 | `tests/kinds_cases.json` | A table of cases with their answers: kinds_cases.json. Read by `tests/test_kinds.py`, `tools/check-kinds.mjs`. | Test file: goes with the check that reads it | none | no |
 | `tests/kinds_family.json` | Values for the checks: kinds_family.json. Read by `tests/test_kindstay.py`, `tools/check-kindfamily.mjs`. | Test file: goes with the check that reads it | none | no |
 | `tests/messy.py` | The sample chargeback export, written out again the untidy ways a person or a tool might h | The unit checks: written again in TypeScript | none | no |
-| `tests/mn1/err.xlsx` | A workbook for the checks: err.xlsx. Read by `tests/test_srctabs.py`, `tools/check-srctabs.mjs`. | Test file: goes with the check that reads it | none | no |
-| `tests/mn1/fn.xlsx` | A workbook for the checks: fn.xlsx. Read by `tests/test_srctabs.py`, `tools/check-srctabs.mjs`. | Test file: goes with the check that reads it | none | no |
-| `tests/mn1/jours-newer.xlsx` | A workbook for the checks: jours-newer.xlsx. Read by `tests/test_srctabs.py`, `tools/check-srctabs.mjs`, `tools/make-linkedbook.mjs`. | Test file: goes with the check that reads it | none | no |
-| `tests/mn1/jours.xlsx` | A workbook for the checks: jours.xlsx. Read by `tests/test_srctabs.py`, `tools/check-srctabs.mjs`, `tools/make-linkedbook.mjs`. | Test file: goes with the check that reads it | none | no |
-| `tests/mn1/meses.xlsx` | A workbook for the checks: meses.xlsx. Read by `tests/test_srctabs.py`, `tools/check-srctabs.mjs`. | Test file: goes with the check that reads it | none | no |
-| `tests/mn1/mesi.xlsx` | A workbook for the checks: mesi.xlsx. Read by `tests/test_srctabs.py`, `tools/check-srctabs.mjs`. | Test file: goes with the check that reads it | none | no |
-| `tests/mn1/mois.xlsx` | A workbook for the checks: mois.xlsx. Read by `tests/test_srctabs.py`, `tools/check-srctabs.mjs`. | Test file: goes with the check that reads it | none | no |
-| `tests/mn1/noms.xlsx` | A workbook for the checks: noms.xlsx. Read by `tests/test_srctabs.py`, `tools/check-srctabs.mjs`. | Test file: goes with the check that reads it | none | no |
-| `tests/mn1/ordC.xlsx` | A workbook for the checks: ordC.xlsx. Read by `tests/test_srctabs.py`, `tools/check-srctabs.mjs`. | Test file: goes with the check that reads it | none | no |
-| `tests/mn1/ordD.xlsx` | A workbook for the checks: ordD.xlsx. Read by `tests/test_srctabs.py`, `tools/check-srctabs.mjs`. | Test file: goes with the check that reads it | none | no |
-| `tests/mn1/orders.xlsx` | A workbook for the checks: orders.xlsx. Read by `tests/test_srctabs.py`, `tools/check-datarules.mjs`, `tools/check-grid.mjs` and 4 more. | Test file: goes with the check that reads it | none | no |
-| `tests/mn1/prix.xlsx` | A workbook for the checks: prix.xlsx. Read by `tests/test_srctabs.py`, `tools/check-srctabs.mjs`. | Test file: goes with the check that reads it | none | no |
-| `tests/mn1/rowno.xlsx` | A workbook for the checks: rowno.xlsx. Read by `tests/test_srctabs.py`, `tools/check-srctabs.mjs`. | Test file: goes with the check that reads it | none | no |
-| `tests/mn1/rows.xlsx` | A workbook for the checks: rows.xlsx. Read by `tests/test_srctabs.py`, `tools/check-srctabs.mjs`, `tools/check-twice.mjs`. | Test file: goes with the check that reads it | none | no |
-| `tests/mn1/ticked-kept.json` | A source as an older version kept it: ticked-kept.json. Read by `tests/test_srctabs.py`, `tools/check-srctabs.mjs`, `tools/points.js`. | Test file: goes with the check that reads it | none | no |
-| `tests/mn1/twelve.xlsx` | A workbook for the checks: twelve.xlsx. Read by `tests/test_srctabs.py`, `tools/check-srctabs.mjs`. | Test file: goes with the check that reads it | none | no |
-| `tests/mn1/whole.xlsx` | A workbook for the checks: whole.xlsx. Read by `tests/test_srctabs.py`, `tools/check-srctabs.mjs`. | Test file: goes with the check that reads it | none | no |
-| `tests/names_allowed.json` | A list of what a check allows: names_allowed.json. Read by `tests/test_names.py`, `tests/test_older_checks.py`, `tests/test_oldnames.py`. | Test file: goes with the check that reads it | none | no |
+| `tests/mn1/err.xlsx` | A workbook for the checks: err.xlsx. Read with its folder by `tools/check-served.js`. | Test file: goes with the check that reads it | none | no |
+| `tests/mn1/fn.xlsx` | A workbook for the checks: fn.xlsx. Read with its folder by `tools/check-served.js`. | Test file: goes with the check that reads it | none | no |
+| `tests/mn1/jours-newer.xlsx` | A workbook for the checks: jours-newer.xlsx. Read by `tools/check-served.js`. | Test file: goes with the check that reads it | none | no |
+| `tests/mn1/jours.xlsx` | A workbook for the checks: jours.xlsx. Read by `tools/check-served.js`, `tools/check-srctabs.mjs`. | Test file: goes with the check that reads it | none | no |
+| `tests/mn1/meses.xlsx` | A workbook for the checks: meses.xlsx. Read by `tools/check-served.js`, `tools/check-srctabs.mjs`. | Test file: goes with the check that reads it | none | no |
+| `tests/mn1/mesi.xlsx` | A workbook for the checks: mesi.xlsx. Read with its folder by `tools/check-served.js`. | Test file: goes with the check that reads it | none | no |
+| `tests/mn1/mois.xlsx` | A workbook for the checks: mois.xlsx. Read by `tools/check-served.js`, `tools/check-srctabs.mjs`. | Test file: goes with the check that reads it | none | no |
+| `tests/mn1/noms.xlsx` | A workbook for the checks: noms.xlsx. Read by `tools/check-srctabs.mjs`. | Test file: goes with the check that reads it | none | no |
+| `tests/mn1/ordC.xlsx` | A workbook for the checks: ordC.xlsx. Read by `tools/check-served.js`. | Test file: goes with the check that reads it | none | no |
+| `tests/mn1/ordD.xlsx` | A workbook for the checks: ordD.xlsx. Read by `tools/check-served.js`. | Test file: goes with the check that reads it | none | no |
+| `tests/mn1/orders.xlsx` | A workbook for the checks: orders.xlsx. Read with its folder by `tools/check-served.js`. | Test file: goes with the check that reads it | none | no |
+| `tests/mn1/prix.xlsx` | A workbook for the checks: prix.xlsx. Read with its folder by `tools/check-served.js`. | Test file: goes with the check that reads it | none | no |
+| `tests/mn1/rowno.xlsx` | A workbook for the checks: rowno.xlsx. Read by `tools/check-served.js`. | Test file: goes with the check that reads it | none | no |
+| `tests/mn1/rows.xlsx` | A workbook for the checks: rows.xlsx. Read by `tools/check-srctabs.mjs`. | Test file: goes with the check that reads it | none | no |
+| `tests/mn1/ticked-kept.json` | A source as an older version kept it: ticked-kept.json. Read with its folder by `tools/check-served.js`. | Test file: goes with the check that reads it | none | no |
+| `tests/mn1/twelve.xlsx` | A workbook for the checks: twelve.xlsx. Read with its folder by `tools/check-served.js`. | Test file: goes with the check that reads it | none | no |
+| `tests/mn1/whole.xlsx` | A workbook for the checks: whole.xlsx. Read with its folder by `tools/check-served.js`. | Test file: goes with the check that reads it | none | no |
+| `tests/names_allowed.json` | A list of what a check allows: names_allowed.json. Read by `tests/test_names.py`, `tests/test_older_checks.py`, `tools/check-served.js`. | Test file: goes with the check that reads it | none | no |
 | `tests/names_doc.json` | Values for the checks: names_doc.json. Read by `tools/check-namesdoc.js`, `tools/make-namesdoc.mjs`. | Test file: goes with the check that reads it | none | no |
 | `tests/names_doors.json` | Values for the checks: names_doors.json. Read by `tools/check-namesdoors.mjs`. | Test file: goes with the check that reads it | none | no |
 | `tests/names_formulas.json` | Values for the checks: names_formulas.json. Read by `tools/check-membernames.mjs`. | Test file: goes with the check that reads it | none | no |
@@ -1733,44 +1733,44 @@ No row says "asked" today. A place that turns out uncertain later is asked, and 
 | `tests/pasted-before.json` | What the app did before a step, kept to compare: pasted-before.json. Read by `tools/check-served.js`. | Test file: goes with the check that reads it | none | no |
 | `tests/percent-before.json` | What the app did before a step, kept to compare: percent-before.json. Read by `tools/check-canvas.mjs`, `tools/percent-before.mjs`. | Test file: goes with the check that reads it | none | no |
 | `tests/points-planted.json` | Values for the checks: points-planted.json. Read by `tests/test_points.py`. | Test file: goes with the check that reads it | none | no |
-| `tests/points.json` | The one list of the owner's requirements (the points), each with how it is pressed. Read by `tests/opendecks.py`, `tests/test_appears.py`, `tests/test_deckfind.py` and 25 more. | Test file: goes with the check that reads it | none | no |
+| `tests/points.json` | The one list of the owner's requirements (the points), each with how it is pressed. Read by `tests/opendecks.py`, `tests/test_appears.py`, `tests/test_deckfind.py` and 26 more. | Test file: goes with the check that reads it | none | no |
 | `tests/richdecks.py` | Four presentation files made for the tests | The unit checks: written again in TypeScript | none | no |
-| `tests/rr2/codes-kept.json` | A source as an older version kept it: codes-kept.json. | Test file: goes with the check that reads it | none | no |
-| `tests/rr2/codes-old.json` | A source as an older version kept it: codes-old.json. | Test file: goes with the check that reads it | none | no |
-| `tests/rr3/pages-kept.json` | A source as an older version kept it: pages-kept.json. | Test file: goes with the check that reads it | none | no |
-| `tests/rules/claude-before-rs1.md.gz` | The old project's rule page as it stood before its rules were shortened, packed. Read by `tests/test_core_engine.py`, `tests/test_rules.py`, `tools/check-judge.mjs` and 3 more. | Test file of a check of the old project's rule pages: goes or stays with that check (step 3 decides) | none | no |
-| `tests/rules/retired.txt` | The lines taken out of the old project's rule pages, kept so a check can prove none was lost. Read by `tests/test_core_engine.py`, `tests/test_rules.py`, `tools/check-judge.mjs` and 3 more. | Test file of a check of the old project's rule pages: goes or stays with that check (step 3 decides) | none | no |
+| `tests/rr2/codes-kept.json` | A source as an older version kept it: codes-kept.json. Named in `tests/points.json`, the list of points that `tools/points.js` presses. | Test file: goes with the check that reads it | none | no |
+| `tests/rr2/codes-old.json` | A source as an older version kept it: codes-old.json. Named in `tests/points.json`, the list of points that `tools/points.js` presses. | Test file: goes with the check that reads it | none | no |
+| `tests/rr3/pages-kept.json` | A source as an older version kept it: pages-kept.json. Named in `tests/points.json`, the list of points that `tools/points.js` presses. | Test file: goes with the check that reads it | none | no |
+| `tests/rules/claude-before-rs1.md.gz` | The old project's rule page as it stood before its rules were shortened, packed. Read by `tests/test_rules.py`. | Test file of a check of the old project's rule pages: goes or stays with that check (step 3 decides) | none | no |
+| `tests/rules/retired.txt` | The lines taken out of the old project's rule pages, kept so a check can prove none was lost. Read by `tests/test_rules.py`. | Test file of a check of the old project's rule pages: goes or stays with that check (step 3 decides) | none | no |
 | `tests/saved_templates.json` | Values for the checks: saved_templates.json. Read by `tools/check-served.js`. | Test file: goes with the check that reads it | none | no |
-| `tests/sheets_cases.json` | A table of cases with their answers: sheets_cases.json. Read by `tests/test_srctabs.py`, `tools/check-srctabs.mjs`, `tools/sheetsbook.mjs`. | Test file: goes with the check that reads it | none | no |
+| `tests/sheets_cases.json` | A table of cases with their answers: sheets_cases.json. Read by `tests/test_srctabs.py`, `tools/check-served.js`, `tools/check-srctabs.mjs` and 1 more. | Test file: goes with the check that reads it | none | no |
 | `tests/square.png` | A small picture for the checks: square.png. Read by `tools/check-records.mjs`, `tools/points.js`. | Test file: goes with the check that reads it | none | no |
 | `tests/square2.png` | A small picture for the checks: square2.png. Read by `tools/points.js`. | Test file: goes with the check that reads it | none | no |
 | `tests/table-acts-before.json` | What the app did before a step, kept to compare: table-acts-before.json. Read by `tests/test_cells.py`, `tools/check-cells.mjs`, `tools/table-acts.mjs`. | Test file: goes with the check that reads it | none | no |
-| `tests/templates/Agenda.pptx` | A presentation file for the checks: Agenda.pptx. Read by `engine/build/gallery.py`, `engine/company.py`, `engine/host.py` and 303 more. | Test file: goes with the check that reads it | none | no |
-| `tests/templates/Animated.pptx` | A presentation file for the checks: Animated.pptx. Read by `engine/build/gallery.py`, `engine/company.py`, `engine/host.py` and 303 more. | Test file: goes with the check that reads it | none | no |
-| `tests/templates/Beehive.pptx` | A presentation file for the checks: Beehive.pptx. Read by `engine/build/gallery.py`, `engine/company.py`, `engine/host.py` and 303 more. | Test file: goes with the check that reads it | none | no |
-| `tests/templates/Collage.pptx` | A presentation file for the checks: Collage.pptx. Read by `engine/build/gallery.py`, `engine/company.py`, `engine/host.py` and 303 more. | Test file: goes with the check that reads it | none | no |
-| `tests/templates/Corner.pptx` | A presentation file for the checks: Corner.pptx. Read by `engine/build/gallery.py`, `engine/company.py`, `engine/host.py` and 304 more. | Test file: goes with the check that reads it | none | no |
-| `tests/templates/Dial.pptx` | A presentation file for the checks: Dial.pptx. Read by `engine/build/gallery.py`, `engine/company.py`, `engine/host.py` and 303 more. | Test file: goes with the check that reads it | none | no |
-| `tests/templates/Focus.pptx` | A presentation file for the checks: Focus.pptx. Read by `engine/build/gallery.py`, `engine/company.py`, `engine/host.py` and 304 more. | Test file: goes with the check that reads it | none | no |
-| `tests/templates/Forms.pptx` | A presentation file for the checks: Forms.pptx. Read by `engine/build/gallery.py`, `engine/company.py`, `engine/host.py` and 303 more. | Test file: goes with the check that reads it | none | no |
-| `tests/templates/Midnightblue.pptx` | A presentation file for the checks: Midnightblue.pptx. Read by `engine/build/gallery.py`, `engine/company.py`, `engine/host.py` and 303 more. | Test file: goes with the check that reads it | none | no |
-| `tests/templates/README.md` | Says where the presentation files of others, kept for the checks, come from and under which licence. | Test file: goes with the check that reads it | none | no |
-| `tests/templates/golden/Animated.json` | What the reader drew from a presentation file, frozen as values: Animated.json. Read by `engine/build/gallery.py`, `engine/company.py`, `engine/host.py` and 302 more. | Test file: goes with the check that reads it | none | no |
-| `tests/templates/golden/Beehive.json` | What the reader drew from a presentation file, frozen as values: Beehive.json. Read by `engine/build/gallery.py`, `engine/company.py`, `engine/host.py` and 302 more. | Test file: goes with the check that reads it | none | no |
-| `tests/templates/golden/Focus.json` | What the reader drew from a presentation file, frozen as values: Focus.json. Read by `engine/build/gallery.py`, `engine/company.py`, `engine/host.py` and 302 more. | Test file: goes with the check that reads it | none | no |
-| `tests/templates/golden/Forms.json` | What the reader drew from a presentation file, frozen as values: Forms.json. Read by `engine/build/gallery.py`, `engine/company.py`, `engine/host.py` and 302 more. | Test file: goes with the check that reads it | none | no |
-| `tests/templates/golden/Midnightblue.json` | What the reader drew from a presentation file, frozen as values: Midnightblue.json. Read by `engine/build/gallery.py`, `engine/company.py`, `engine/host.py` and 302 more. | Test file: goes with the check that reads it | none | no |
-| `tests/templates/open/Again.pptx` | A presentation file for the checks: Again.pptx. Read by `engine/build/gallery.py`, `engine/company.py`, `engine/host.py` and 302 more. | Test file: goes with the check that reads it | none | no |
-| `tests/templates/open/Bare.pptx` | A presentation file for the checks: Bare.pptx. Read by `engine/build/gallery.py`, `engine/company.py`, `engine/host.py` and 302 more. | Test file: goes with the check that reads it | none | no |
-| `tests/templates/open/Charts.pptx` | A presentation file for the checks: Charts.pptx. Read by `engine/build/gallery.py`, `engine/company.py`, `engine/host.py` and 302 more. | Test file: goes with the check that reads it | none | no |
-| `tests/templates/open/Comes.pptx` | A presentation file for the checks: Comes.pptx. Read by `engine/build/gallery.py`, `engine/company.py`, `engine/host.py` and 302 more. | Test file: goes with the check that reads it | none | no |
-| `tests/templates/open/Drawn.pptx` | A presentation file for the checks: Drawn.pptx. Read by `engine/build/gallery.py`, `engine/company.py`, `engine/host.py` and 302 more. | Test file: goes with the check that reads it | none | no |
-| `tests/templates/open/Everything.pptx` | A presentation file for the checks: Everything.pptx. Read by `engine/build/gallery.py`, `engine/company.py`, `engine/host.py` and 302 more. | Test file: goes with the check that reads it | none | no |
-| `tests/templates/open/Kinds.pptx` | A presentation file for the checks: Kinds.pptx. Read by `engine/build/gallery.py`, `engine/company.py`, `engine/host.py` and 302 more. | Test file: goes with the check that reads it | none | no |
-| `tests/templates/open/Odd.pptx` | A presentation file for the checks: Odd.pptx. Read by `engine/build/gallery.py`, `engine/company.py`, `engine/host.py` and 302 more. | Test file: goes with the check that reads it | none | no |
-| `tests/templates/open/Ours.pptx` | A presentation file for the checks: Ours.pptx. Read by `engine/build/gallery.py`, `engine/company.py`, `engine/host.py` and 302 more. | Test file: goes with the check that reads it | none | no |
-| `tests/templates/open/Torn.pptx` | A presentation file for the checks: Torn.pptx. Read by `engine/build/gallery.py`, `engine/company.py`, `engine/host.py` and 302 more. | Test file: goes with the check that reads it | none | no |
-| `tests/templates/open/Usual.pptx` | A presentation file for the checks: Usual.pptx. Read by `engine/build/gallery.py`, `engine/company.py`, `engine/host.py` and 303 more. | Test file: goes with the check that reads it | none | no |
+| `tests/templates/Agenda.pptx` | A presentation file for the checks: Agenda.pptx. Read by `tests/richdecks.py`, `tests/test_brand.py`, `tools/check-served.js` and 1 more. | Test file: goes with the check that reads it | none | no |
+| `tests/templates/Animated.pptx` | A presentation file for the checks: Animated.pptx. Read by `tools/check-canvas.mjs`, `tools/check-deckfile.mjs`, `tools/check-served.js` and 1 more. | Test file: goes with the check that reads it | none | no |
+| `tests/templates/Beehive.pptx` | A presentation file for the checks: Beehive.pptx. Read by `tools/check-deckfile.mjs`, `tools/check-served.js`. | Test file: goes with the check that reads it | none | no |
+| `tests/templates/Collage.pptx` | A presentation file for the checks: Collage.pptx. Read by `tests/richdecks.py`, `tools/check-served.js`, `tools/make-richdecks.py`. | Test file: goes with the check that reads it | none | no |
+| `tests/templates/Corner.pptx` | A presentation file for the checks: Corner.pptx. Read by `tests/richdecks.py`, `tests/test_brand.py`, `tools/check-direct.mjs` and 4 more. | Test file: goes with the check that reads it | none | no |
+| `tests/templates/Dial.pptx` | A presentation file for the checks: Dial.pptx. Read by `tests/richdecks.py`, `tools/check-deckfile.mjs`, `tools/check-served.js` and 1 more. | Test file: goes with the check that reads it | none | no |
+| `tests/templates/Focus.pptx` | A presentation file for the checks: Focus.pptx. Read by `tests/decks.py`, `tests/test_brand.py`, `tools/check-deckfile.mjs` and 3 more. | Test file: goes with the check that reads it | none | no |
+| `tests/templates/Forms.pptx` | A presentation file for the checks: Forms.pptx. Read by `tests/decks.py`, `tests/test_brand.py`, `tools/check-deckfile.mjs` and 2 more. | Test file: goes with the check that reads it | none | no |
+| `tests/templates/Midnightblue.pptx` | A presentation file for the checks: Midnightblue.pptx. Read by `tools/make-animdeck.py`. | Test file: goes with the check that reads it | none | no |
+| `tests/templates/README.md` | Says where the presentation files of others, kept for the checks, come from and under which licence. Read with its folder by `engine/build/gallery.py`, `engine/parts.py`, `tests/test_dashreads.py` and 15 more. | Test file: goes with the check that reads it | none | no |
+| `tests/templates/golden/Animated.json` | What the reader drew from a presentation file, frozen as values: Animated.json. Read with its folder by `tests/test_brand.py`. | Test file: goes with the check that reads it | none | no |
+| `tests/templates/golden/Beehive.json` | What the reader drew from a presentation file, frozen as values: Beehive.json. Read with its folder by `tests/test_brand.py`. | Test file: goes with the check that reads it | none | no |
+| `tests/templates/golden/Focus.json` | What the reader drew from a presentation file, frozen as values: Focus.json. Read with its folder by `tests/test_brand.py`. | Test file: goes with the check that reads it | none | no |
+| `tests/templates/golden/Forms.json` | What the reader drew from a presentation file, frozen as values: Forms.json. Read with its folder by `tests/test_brand.py`. | Test file: goes with the check that reads it | none | no |
+| `tests/templates/golden/Midnightblue.json` | What the reader drew from a presentation file, frozen as values: Midnightblue.json. Read with its folder by `tests/test_brand.py`. | Test file: goes with the check that reads it | none | no |
+| `tests/templates/open/Again.pptx` | A presentation file for the checks: Again.pptx. Read by `tests/opendecks.py`, `tools/check-opendeck.mjs`. | Test file: goes with the check that reads it | none | no |
+| `tests/templates/open/Bare.pptx` | A presentation file for the checks: Bare.pptx. Read by `tests/opendecks.py`, `tools/check-opendeck.mjs`, `tools/check-served.js`. | Test file: goes with the check that reads it | none | no |
+| `tests/templates/open/Charts.pptx` | A presentation file for the checks: Charts.pptx. Read by `tests/opendecks.py`, `tools/check-opendeck.mjs`, `tools/check-served.js`. | Test file: goes with the check that reads it | none | no |
+| `tests/templates/open/Comes.pptx` | A presentation file for the checks: Comes.pptx. Read by `tests/opendecks.py`, `tools/check-opendeck.mjs`. | Test file: goes with the check that reads it | none | no |
+| `tests/templates/open/Drawn.pptx` | A presentation file for the checks: Drawn.pptx. Read by `tests/opendecks.py`, `tools/check-opendeck.mjs`. | Test file: goes with the check that reads it | none | no |
+| `tests/templates/open/Everything.pptx` | A presentation file for the checks: Everything.pptx. Read by `tests/opendecks.py`, `tools/check-opendeck.mjs`, `tools/check-served.js`. | Test file: goes with the check that reads it | none | no |
+| `tests/templates/open/Kinds.pptx` | A presentation file for the checks: Kinds.pptx. Read by `tests/opendecks.py`, `tools/check-direct.mjs`, `tools/check-opendeck.mjs` and 1 more. | Test file: goes with the check that reads it | none | no |
+| `tests/templates/open/Odd.pptx` | A presentation file for the checks: Odd.pptx. Read by `tests/opendecks.py`, `tools/check-opendeck.mjs`. | Test file: goes with the check that reads it | none | no |
+| `tests/templates/open/Ours.pptx` | A presentation file for the checks: Ours.pptx. Read by `tests/opendecks.py`, `tools/check-opendeck.mjs`. | Test file: goes with the check that reads it | none | no |
+| `tests/templates/open/Torn.pptx` | A presentation file for the checks: Torn.pptx. Read by `tests/opendecks.py`, `tools/check-opendeck.mjs`. | Test file: goes with the check that reads it | none | no |
+| `tests/templates/open/Usual.pptx` | A presentation file for the checks: Usual.pptx. Read by `tests/opendecks.py`, `tools/check-direct.mjs`, `tools/check-opendeck.mjs` and 1 more. | Test file: goes with the check that reads it | none | no |
 | `tests/test_access.py` | Who may sign in | The unit checks: written again in TypeScript | none | no |
 | `tests/test_adr.py` | Procedures as skills and decisions a page each. | The unit checks: written again in TypeScript | none | no |
 | `tests/test_anywhere.py` | A tile that lives anywhere | The unit checks: written again in TypeScript | none | no |
@@ -1874,7 +1874,7 @@ No row says "asked" today. A place that turns out uncertain later is asked, and 
 | `tests/test_layouts.py` | The layouts of a slide | The unit checks: written again in TypeScript | none | no |
 | `tests/test_ledger.py` | A figure asked once | The unit checks: written again in TypeScript | none | no |
 | `tests/test_living.py` | A living sentence | The unit checks: written again in TypeScript | none | no |
-| `tests/test_load.py` | The load test's scripts | The unit checks: written again in TypeScript | none | no |
+| `tests/test_load.py` | The load test's scripts. It reads the link in `report.json`, which is left behind: the check needs another place for that link, or loses that part, before `report.json` goes. | The unit checks: written again in TypeScript | none | no |
 | `tests/test_looks.py` | Looks: the same things arranged more than once, the app moving between them (plan step L3 of docs/plan-editor.md, section 17; the | The unit checks: written again in TypeScript | none | no |
 | `tests/test_masters.py` | Names written differently, matched to one list | The unit checks: written again in TypeScript | none | no |
 | `tests/test_matter.py` | Depth, weight and material | The unit checks: written again in TypeScript | none | no |
@@ -1922,14 +1922,14 @@ No row says "asked" today. A place that turns out uncertain later is asked, and 
 | `tests/test_presets.py` | The presentation format's own preset shapes, read from their table | The unit checks: written again in TypeScript | none | no |
 | `tests/test_printed.py` | A list printed page by page: a line that says the whole line of names again is no row, and nothing else is left out. | The unit checks: written again in TypeScript | none | no |
 | `tests/test_profile.py` | One profile of a table | The unit checks: written again in TypeScript | none | no |
-| `tests/test_pull.py` | Checks for the connectors | The unit checks: written again in TypeScript | none | no |
+| `tests/test_pull.py` | Checks for the connectors | Left behind with `engine/pull.py`, the script it checks (placed in step 4) | none | no |
 | `tests/test_rails.py` | One rail: every row of two to six choices on the app's own screens is the house's one rail, the tray `.seg` | The unit checks: written again in TypeScript | none | no |
 | `tests/test_recipes.py` | Recipes, "When.. | The unit checks: written again in TypeScript | none | no |
 | `tests/test_records.py` | What is kept beside the slides is never written over before it has been read | The unit checks: written again in TypeScript | none | no |
 | `tests/test_register.py` | The self-updating register | The unit checks: written again in TypeScript | none | no |
 | `tests/test_remark.py` | The story finds itself and the real world feeds the slide | The unit checks: written again in TypeScript | none | no |
 | `tests/test_reorder.py` | One drag in every list | The unit checks: written again in TypeScript | none | no |
-| `tests/test_report.py` | The email report | The unit checks: written again in TypeScript | none | no |
+| `tests/test_report.py` | The email report | Left behind with `engine/report.py`, the script it checks (placed in step 4) | none | no |
 | `tests/test_roles.py` | roles.json: who may change things in the app. The page holds only the SHA-256 of each address. | The unit checks: written again in TypeScript | none | no |
 | `tests/test_rowsadded.py` | Rows added to a source are never lost, and what cannot be counted is named before they are | The unit checks: written again in TypeScript | none | no |
 | `tests/test_ruled.py` | The mark a kept source remembers of the rules its formulas were worked out by | The unit checks: written again in TypeScript | none | no |
@@ -1987,29 +1987,29 @@ No row says "asked" today. A place that turns out uncertain later is asked, and 
 | `tests/test_yours.py` | Icons and shapes of one's own built in from the repository. | The unit checks: written again in TypeScript | none | no |
 | `tests/tile_keys.json` | Values for the checks: tile_keys.json. Read by `tests/test_tilecopy.py`, `tools/check-tilecopy.mjs`, `tools/check-tilekeys.mjs`. | Test file: goes with the check that reads it | none | no |
 | `tests/totalacts_main.json` | The answers the main branch gave, kept to compare: totalacts_main.json. Read by `tests/test_totalacts.py`, `tools/check-totalacts.mjs`. | Test file: goes with the check that reads it | none | no |
-| `tests/twice/more.xlsx` | A workbook for the checks: more.xlsx. Read by `engine/ingest/chr.py`, `engine/ingest/incidents.py`, `engine/ingest/resources.py` and 7 more. | Test file: goes with the check that reads it | none | no |
-| `tests/twice/rows.xlsx` | A workbook for the checks: rows.xlsx. Read by `engine/ingest/chr.py`, `engine/ingest/incidents.py`, `engine/ingest/resources.py` and 8 more. | Test file: goes with the check that reads it | none | no |
+| `tests/twice/more.xlsx` | A workbook for the checks: more.xlsx. Read with its folder by `tests/test_portal.py`, `tools/check-canvas.mjs`, `tools/check-profile.mjs` and 1 more. | Test file: goes with the check that reads it | none | no |
+| `tests/twice/rows.xlsx` | A workbook for the checks: rows.xlsx. Read by `tools/check-twice.mjs`. | Test file: goes with the check that reads it | none | no |
 | `tests/twice_main.json` | The answers the main branch gave, kept to compare: twice_main.json. Read by `tests/test_twice.py`, `tools/check-twice.mjs`. | Test file: goes with the check that reads it | none | no |
-| `tests/walk_dashboard.json` | Values for the checks: walk_dashboard.json. Read by `tools/make-walkdash.js`, `tools/perf/lib.js`, `tools/walkdash.js`. | Test file: goes with the check that reads it | none | no |
-| `tests/wb1b/budget-newer.xlsx` | A workbook for the checks: budget-newer.xlsx. Read by `tests/test_srctabs.py`, `tools/make-linkedbook.mjs`. | Test file: goes with the check that reads it | none | no |
-| `tests/wb1b/budget.xlsx` | A workbook for the checks: budget.xlsx. Read by `tests/test_srctabs.py`, `tools/check-srctabs.mjs`, `tools/make-linkedbook.mjs`. | Test file: goes with the check that reads it | none | no |
-| `tests/wb1b/circle.xlsx` | A workbook for the checks: circle.xlsx. Read by `tests/test_srctabs.py`, `tools/check-srctabs.mjs`, `tools/make-linkedbook.mjs`. | Test file: goes with the check that reads it | none | no |
-| `tests/wb1b/people.xlsx` | A workbook for the checks: people.xlsx. Read by `tests/test_srctabs.py`, `tools/check-srctabs.mjs`, `tools/make-linkedbook.mjs`. | Test file: goes with the check that reads it | none | no |
-| `tests/wb1b/year.xlsx` | A workbook for the checks: year.xlsx. Read by `tests/test_srctabs.py`, `tools/check-srctabs.mjs`, `tools/make-linkedbook.mjs`. | Test file: goes with the check that reads it | none | no |
+| `tests/walk_dashboard.json` | Values for the checks: walk_dashboard.json. Read by `tools/check-served.js`, `tools/make-walkdash.js`, `tools/perf/lib.js` and 1 more. | Test file: goes with the check that reads it | none | no |
+| `tests/wb1b/budget-newer.xlsx` | A workbook for the checks: budget-newer.xlsx. Named in `tests/points.json`, the list of points that `tools/points.js` presses. | Test file: goes with the check that reads it | none | no |
+| `tests/wb1b/budget.xlsx` | A workbook for the checks: budget.xlsx. Named in `tests/points.json`, the list of points that `tools/points.js` presses. | Test file: goes with the check that reads it | none | no |
+| `tests/wb1b/circle.xlsx` | A workbook for the checks: circle.xlsx. Read with its folder by `tests/test_srctabs.py`. | Test file: goes with the check that reads it | none | no |
+| `tests/wb1b/people.xlsx` | A workbook for the checks: people.xlsx. Named in `tests/points.json`, the list of points that `tools/points.js` presses. | Test file: goes with the check that reads it | none | no |
+| `tests/wb1b/year.xlsx` | A workbook for the checks: year.xlsx. Named in `tests/points.json`, the list of points that `tools/points.js` presses. | Test file: goes with the check that reads it | none | no |
 | `tests/words_twice.json` | Values for the checks: words_twice.json. Read by `tests/test_wordsonce.py`. | Test file: goes with the check that reads it | none | no |
 | `tests/workbooks.json` | Values for the checks: workbooks.json. Read by `tests/test_workbook.py`, `tools/check-halves.mjs`, `tools/check-workbook.mjs`. | Test file: goes with the check that reads it | none | no |
-| `tests/workbooks/01-budget-groups.xlsx` | A workbook for the checks: 01-budget-groups.xlsx. Read by `tests/test_points.py`, `tests/test_workbook.py`, `tools/check-aswritten.mjs` and 4 more. | Test file: goes with the check that reads it | none | no |
-| `tests/workbooks/02-pl-months.xlsx` | A workbook for the checks: 02-pl-months.xlsx. Read by `tests/test_points.py`, `tests/test_workbook.py`, `tools/check-aswritten.mjs` and 4 more. | Test file: goes with the check that reads it | none | no |
-| `tests/workbooks/03-project-plan.xlsx` | A workbook for the checks: 03-project-plan.xlsx. Read by `tests/test_points.py`, `tests/test_workbook.py`, `tools/check-aswritten.mjs` and 4 more. | Test file: goes with the check that reads it | none | no |
-| `tests/workbooks/04-timesheet-rates.xlsx` | A workbook for the checks: 04-timesheet-rates.xlsx. Read by `tests/test_points.py`, `tests/test_workbook.py`, `tools/check-aswritten.mjs` and 4 more. | Test file: goes with the check that reads it | none | no |
-| `tests/workbooks/05-headcount-table.xlsx` | A workbook for the checks: 05-headcount-table.xlsx. Read by `tests/test_points.py`, `tests/test_workbook.py`, `tools/check-aswritten.mjs` and 4 more. | Test file: goes with the check that reads it | none | no |
-| `tests/workbooks/06-stock-lookups.xlsx` | A workbook for the checks: 06-stock-lookups.xlsx. Read by `tests/test_points.py`, `tests/test_workbook.py`, `tools/check-aswritten.mjs` and 4 more. | Test file: goes with the check that reads it | none | no |
-| `tests/workbooks/07-dashboard.xlsx` | A workbook for the checks: 07-dashboard.xlsx. Read by `tests/test_points.py`, `tests/test_workbook.py`, `tools/check-aswritten.mjs` and 4 more. | Test file: goes with the check that reads it | none | no |
-| `tests/workbooks/08-invoice-form.xlsx` | A workbook for the checks: 08-invoice-form.xlsx. Read by `tests/test_points.py`, `tests/test_workbook.py`, `tools/check-aswritten.mjs` and 4 more. | Test file: goes with the check that reads it | none | no |
-| `tests/workbooks/09-report-several-tables.xlsx` | A workbook for the checks: 09-report-several-tables.xlsx. Read by `tests/test_points.py`, `tests/test_workbook.py`, `tools/check-aswritten.mjs` and 4 more. | Test file: goes with the check that reads it | none | no |
-| `tests/workbooks/10-model-macros.xlsm` | A workbook for the checks: 10-model-macros.xlsm. Read by `tests/test_points.py`, `tests/test_workbook.py`, `tools/check-aswritten.mjs` and 4 more. | Test file: goes with the check that reads it | none | no |
-| `tests/workbooks/11-orders-words-dates.xlsx` | A workbook for the checks: 11-orders-words-dates.xlsx. Read by `tests/test_points.py`, `tests/test_workbook.py`, `tools/check-aswritten.mjs` and 4 more. | Test file: goes with the check that reads it | none | no |
-| `tests/workbooks/12-dates-1904.xlsx` | A workbook for the checks: 12-dates-1904.xlsx. Read by `tests/test_points.py`, `tests/test_workbook.py`, `tools/check-aswritten.mjs` and 4 more. | Test file: goes with the check that reads it | none | no |
+| `tests/workbooks/01-budget-groups.xlsx` | A workbook for the checks: 01-budget-groups.xlsx. Read by `tests/test_workbook.py`. | Test file: goes with the check that reads it | none | no |
+| `tests/workbooks/02-pl-months.xlsx` | A workbook for the checks: 02-pl-months.xlsx. Read by `tools/check-served.js`. | Test file: goes with the check that reads it | none | no |
+| `tests/workbooks/03-project-plan.xlsx` | A workbook for the checks: 03-project-plan.xlsx. Read with its folder by `tools/check-aswritten.mjs`, `tools/check-parts.mjs`, `tools/check-served.js` and 1 more. | Test file: goes with the check that reads it | none | no |
+| `tests/workbooks/04-timesheet-rates.xlsx` | A workbook for the checks: 04-timesheet-rates.xlsx. Read by `tools/check-served.js`. | Test file: goes with the check that reads it | none | no |
+| `tests/workbooks/05-headcount-table.xlsx` | A workbook for the checks: 05-headcount-table.xlsx. Read with its folder by `tools/check-aswritten.mjs`, `tools/check-parts.mjs`, `tools/check-served.js` and 1 more. | Test file: goes with the check that reads it | none | no |
+| `tests/workbooks/06-stock-lookups.xlsx` | A workbook for the checks: 06-stock-lookups.xlsx. Read by `tools/check-parts.mjs`. | Test file: goes with the check that reads it | none | no |
+| `tests/workbooks/07-dashboard.xlsx` | A workbook for the checks: 07-dashboard.xlsx. Read with its folder by `tools/check-aswritten.mjs`, `tools/check-parts.mjs`, `tools/check-served.js` and 1 more. | Test file: goes with the check that reads it | none | no |
+| `tests/workbooks/08-invoice-form.xlsx` | A workbook for the checks: 08-invoice-form.xlsx. Read with its folder by `tools/check-aswritten.mjs`, `tools/check-parts.mjs`, `tools/check-served.js` and 1 more. | Test file: goes with the check that reads it | none | no |
+| `tests/workbooks/09-report-several-tables.xlsx` | A workbook for the checks: 09-report-several-tables.xlsx. Read by `tools/check-served.js`, `tools/check-tablepressed.mjs`. | Test file: goes with the check that reads it | none | no |
+| `tests/workbooks/10-model-macros.xlsm` | A workbook for the checks: 10-model-macros.xlsm. Read by `tools/check-served.js`. | Test file: goes with the check that reads it | none | no |
+| `tests/workbooks/11-orders-words-dates.xlsx` | A workbook for the checks: 11-orders-words-dates.xlsx. Read with its folder by `tools/check-aswritten.mjs`, `tools/check-parts.mjs`, `tools/check-served.js` and 1 more. | Test file: goes with the check that reads it | none | no |
+| `tests/workbooks/12-dates-1904.xlsx` | A workbook for the checks: 12-dates-1904.xlsx. Read with its folder by `tools/check-aswritten.mjs`, `tools/check-parts.mjs`, `tools/check-served.js` and 1 more. | Test file: goes with the check that reads it | none | no |
 | `themes/README.md` | Says what a theme is: one set of values, never code. | Stays behind: the House theme has its own home (decision 50) | none | no |
 | `themes/fonts/OFL-Fraunces.txt` | The licence of a font of the house theme. | Content: its named place with the words, sample content and test data | none | no |
 | `themes/fonts/OFL-SourceSerif4.txt` | The licence of a font of the house theme. | Content: its named place with the words, sample content and test data | none | no |
@@ -2206,7 +2206,7 @@ No row says "asked" today. A place that turns out uncertain later is asked, and 
 | `tools/habits.js` | The habits people bring with them from a spreadsheet, pressed by a real mouse and real key | The checks that press the app: written again in TypeScript | none | no |
 | `tools/heard.js` | One ear for a browser of a check | The checks that press the app: written again in TypeScript | none | no |
 | `tools/help-book.mjs` | The manual as Node reads it: the pure rules (templates/help.js) loaded in a stand-in browser and the content | A helper of the checks: written again in TypeScript with them | none | no |
-| `tools/load/guard.mjs` | The load test's guard | The checks that press the app: written again in TypeScript | none | no |
+| `tools/load/guard.mjs` | The load test's guard. It reads the link in `report.json` where the file is there, and goes on without it. | The checks that press the app: written again in TypeScript | none | no |
 | `tools/load/phones.mjs` | Scenario 4's browsers | The checks that press the app: written again in TypeScript | none | no |
 | `tools/load/roles.md` | The load test's scenario 6: roles by group (prepared by step SC-sign, not run). | Stays behind: the old project's own papers (decision 47) | none | no |
 | `tools/load/run.mjs` | The load test's runner | The checks that press the app: written again in TypeScript | none | no |
@@ -2286,7 +2286,7 @@ No row says "asked" today. A place that turns out uncertain later is asked, and 
 | `tools/table-acts.mjs` | What each card of a slide's table did before step TE4a (one panel for every table): read by tools/check-cells.mjs (parts 16 and 28). | The checks that press the app: written again in TypeScript | none | no |
 | `tools/testpage.js` | The page the checks walk | A helper of the checks: written again in TypeScript with them | none | no |
 | `tools/tokens.py` | Turn the values a stylesheet writes into the theme's tokens | A helper of the checks: written again in TypeScript with them | none | no |
-| `tools/walk-app.json` | The short list of blocks the walk runs on the app page. Read by `tests/test_walk.py`. | Test file: goes with the check that reads it | none | no |
+| `tools/walk-app.json` | The short list of blocks the walk runs on the app page. Read by `tests/test_walk.py`, `tools/check-served.js`. | Test file: goes with the check that reads it | none | no |
 | `tools/walkdash.js` | The walk's own small dashboard | The checks that press the app: written again in TypeScript | none | no |
 | `tools/whole.js` | The built page as the one file | The checks that press the app: written again in TypeScript | none | no |
 | `tools/workbooks.mjs` | Made-up workbooks, one a shape, for the check of every cell | A helper of the checks: written again in TypeScript with them | none | no |
