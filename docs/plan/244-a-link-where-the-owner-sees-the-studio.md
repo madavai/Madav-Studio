@@ -1,8 +1,9 @@
 # 244. A link where the owner sees the Studio
 
-- State: Done
+- State: Approved
 - When: Now
 - Agreed: 28 December 2026, "Agree, start building"
+- Approved: 28 December 2026, "Madav Studio link looks good"
 - Stage: 1. Before the move
 - Waits for: 265
 
