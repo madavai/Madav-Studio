@@ -15,7 +15,7 @@ All of it ran on 28 December 2026 on a machine with 4 cores. Nothing in `old-stu
 | **The walk** through the app in a browser, `tools/check-served.js` | an opening, 558 blocks and an end | 541 blocks pass, and the opening with the end. 17 are red, two of them by turns. |
 | **The app page's short walk**, `tools/walk-app.json` | 240 of those blocks | 231 pass. 9 are red, all among the 17. |
 | **The empty start**, `tools/check-start.js` | 10 checks | Passes. |
-| **The pressed points**, `tests/points.json` | 523 | 519 work to their end. Three never do, and one, F516, by turns. |
+| **The pressed points**, `tests/points.json` | 523 | 519 work to their end. Three never do, and one, F516, did by turns: step 265 has mended it since. |
 
 The programs that measure speed and load (`tools/perf/`, `tools/load/`) belong to no suite of the old Studio and were not run.
 
