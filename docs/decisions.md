@@ -80,3 +80,5 @@ A big one, hard to undo or long discussed, has a page with its reasons in `docs/
     The coordinator had advised first to look through the copy's old papers, test files and the other branches for real names; the owner said it is not needed.
 65. 28 December 2026: the best of both: "if it is better to run faster and efficiently on this or Claude, run it on Claude. Use GitHub wherever you feel it can be done faster. I did not say run everything on GitHub."
     For each kind of check the coordinator takes the place that is faster and as sure, by the times step 284 measures, and writes it on `docs/reference/how-the-move-goes.md`. Building and reviewing stay with sessions.
+66. 28 December 2026: the ten steps of stage 1 (1 to 8, 245 and 265) are approved: "Approve all ten". Steps 285 and 286 are agreed: "Agree to both".
+    Step 285 gives the guard of older checks the project's own list of files to hold, and the template is not changed by it: "This project's own list".
