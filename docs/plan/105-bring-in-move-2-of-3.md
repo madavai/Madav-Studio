@@ -21,7 +21,7 @@ file before: the lines are those of the file as it was read.
    Put into `packages/tool-bring-in/src/editor-files.ts`.
 4. Take `old-studio/templates/opendeck.js`, the whole file (about 194 lines): Opens a presentation file as it is: lays its slides out, makes its pictures, brings its charts to life, and says slide by slide what did not come along.
    Put into `packages/tool-bring-in/src/opendeck.ts`.
-5. Take `old-studio/templates/shell/drive.js`, the rest of the file (about 141 lines): Signs in to a person's cloud drive, lets them choose a file there, and, as a second subject, saves all their work into that drive by itself and brings it back on another device. Step 51 took
+5. Take `old-studio/templates/shell/drive.js`, lines 105-140 (about 36 lines): lets a person choose a file in their cloud drive. Signing in and keeping went to the ground with step 51 (decision 47). Step 51 took
 stretches out of this file before: the lines are those of the file as it was read. First cut out, each into a file of its own in the old folder, for a later step: lines 280-354 into `old-studio/templates/shell/drive.for-apps-studio.js`.
    Put into `packages/tool-bring-in/src/shell-drive.ts`.
 6. Take `old-studio/templates/editor/pastein.js`, the rest of the file (about 136 lines): Takes what is pasted: cells become a table, figures a living block, words a text with their looks, a picture a picture; what fits nowhere is said. Step 69 took stretches out of this file
@@ -60,7 +60,7 @@ So that everything about "Bring in" has one home, can be understood alone, and c
 - Something it needs has not moved yet: that stays in the old folder and is reached through the bridge.
 - A check that passed before fails after the move: the step is not accepted. The check is never changed by whoever builds.
 - A row of the list turns out to be wrong (the place, or the lines): nothing is moved on a guess. The question goes to the coordinator, the recommended answer first.
-- The reader was not sure of the place of `templates/shell/drive.js`: it is read again whole before it moves.
+- The place of `templates/shell/drive.js` is decided (decision 47): only choosing a file is Bring in's. It is read again whole before it moves.
 
 ## Not included
 
