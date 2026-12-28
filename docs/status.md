@@ -43,7 +43,9 @@ The second, `session_01R7sWUJM9Pfy2V8BvR8bPLL`, has stopped: it starts, merges a
   At 22:38 UTC: block 214 of 559 of the walk, then the app page (240 blocks); its end is expected about 02:15 UTC. Nothing new is red so far; block 17044, not on the page, was red beside others and runs alone yet.
   Silent for 30 minutes: ask it, and look that its run is alive. A red check it finds that is not on the page becomes a new one in the plan; a fault of `tools/old-red.mjs` itself goes to whoever puts the checks on GitHub's machines.
 - Step 9, the lists of files become one: the worker `session_01R7sWUMEhnHPo4shF5z5S37`, started 28 December 2026, 22:44 UTC, `claude-opus-5-6` at `high`,
-  on the branch `claude/step-9-the-lists-of-files-become-one`. It was told "The locks are on". No pull request yet. Its brief: `docs/briefs/009-the-lists-of-files-become-one.md`.
+  on the branch `claude/step-9-the-lists-of-files-become-one`. It was told "The locks are on". Its brief: `docs/briefs/009-the-lists-of-files-become-one.md`.
+  Built: pull request 63, head `bdf673b`, reported 23:18 UTC. The one list is `old-studio/templates/scripts.json`; `old-studio/engine/scripts.py` makes the other lists from it.
+  Its reviewer: `session_01R7sWUK42Xcf6vU8BMuWZsF`, started 23:18 UTC, `claude-opus-5-6` at `high`, runs all unit checks once and reports by 01:30 UTC.
   Decided for its brief: the five `parts.txt` stay as files, written by a program from the one list, because about fifty older checks open them by their path. The owner is told with the merge.
 
 - Step 284, the old Studio's unit checks run on GitHub's machine: the worker `session_01R7sWUKqZxsRVuAviAcv8xV`, started 28 December 2026, 22:45 UTC, `claude-opus-5-6` at `high`,
