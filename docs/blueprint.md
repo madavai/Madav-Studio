@@ -75,7 +75,7 @@ The details of every part, the pictures and what the reading found: `docs/refere
 - After every step the Studio works as before, and the old Studio's checks prove it. Whoever builds never changes a check to make it pass.
 - One part has one worker at a time. No new ability while the move runs.
 - A step that fails twice stops and comes to the owner. There is no third try.
-- A fault found during the move is written down as a step for Later. It is never mended inside the move.
+- A fault that was already in the old Studio is written down as a step for Later, and is not mended during the move. A fault that the move itself causes is mended at once, in the same step.
 - A step takes only what its list names. A row that turns out wrong is asked about, never guessed.
 - Rules that draw nothing live with the tool or thing they are about, not in the ground.
 - The owner's own files are never opened. No name of another company's product stands in anything we write.
