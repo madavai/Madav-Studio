@@ -52,18 +52,25 @@ The move: the Studio that exists is moved into this project, into three tiers, i
 
 ## The short list of the handover
 
-Handed over by the architecture session (`session_01R7sWUM12kbxW4A6BTXovUQ`), which wrote the blueprint with the owner from 25 to 27 December 2026. It built nothing.
-What this page held before, and everything a new session needs to know from that work: `docs/history/handover-architecture-2026-12-27.md`.
+Handed over by `session_01R7sWUJiS4t6Wjso1Si98Nv`. What this page held before: `docs/history/handover-the-move-2026-12-28.md`.
+It hands over at 66% of the memory check's count, with two reviews running: what is left of its count could not carry a merge.
 
 ### Decided for the owner since the last handover
 
-- Step 2 takes the copy from the old Studio's main branch as it stood when he paused it. The five paused pull requests there are left out (decision 13).
-- Step 5: the guard holds the table "The parts, by tier" exactly as it is written. What the table does not name is refused until he decides (see the question below).
-- The models: step 2 on `claude-opus-5-6` at `medium`, step 5 at `high` (decision 42).
+- Step 2 took the copy from the old Studio's main branch as it stood when he paused it (`0bb31357`). The five paused pull requests there are left out (decision 13). He was told, and has not answered.
+- Step 5: the guard holds the table "The parts, by tier" exactly as it is written. What the table does not name is refused until he decides (the question before step 65 below).
+- The models: step 2 on `claude-opus-5-6` at `medium`, step 5 at `high`; the reviewers the same as their step (decision 42).
+- His page has a new link, at the top of this file: the old one could not be reached from this account. He was told.
 
 ### Faults found since the last handover
 
-Seven faults were seen while reading the old Studio. Each is a step for after the move (steps 230 to 236). None since.
+None in the product. In the tools: the memory check counts to 400,000 tokens, and this session's own setting compacts it near 900,000. The owner was told. It is the template's to mend, not this build's.
+
+### For the next coordinator
+
+- Read little. The blueprint, stage 1, the tools and the notices of the pull requests took 265,000 tokens here in 35 minutes. This file, the skill of the moment and the step being briefed are enough.
+- Every notice of a pull request this session opens costs about 1,200 tokens. Read a worker's pull request with one call, never its whole diff.
+- If the owner answers the question below in the old coordinator's chat, it sends his words on.
 
 ## Waiting for the owner
 
