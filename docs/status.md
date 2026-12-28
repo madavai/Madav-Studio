@@ -38,7 +38,7 @@ The second, `session_01R7sWUJM9Pfy2V8BvR8bPLL`, has stopped: it starts, merges a
 ## Running
 
 - The walkthrough `session_01R7sWUM7cdZ3fNRXMnogQqf`, started 28 December 2026, 19:50 UTC, `claude-opus-5-6` at `medium`: `node tools/old-red.mjs` whole on `main` as it was then, about six and a half hours.
-  Nothing waits for it (decision 62). It reports to the third coordinator (told 22:38 UTC). Its copy is `fe26dc0`, older than steps 245 and 265: those two checks may be red there.
+  Nothing waits for it (decision 62). It reports to the third coordinator (told 22:38 UTC). Its copy is `fe26dc0`, older than the two checks mended since: those two may be red there.
   At 22:38 UTC: block 214 of 559 of the walk, then the app page (240 blocks); its end is expected about 02:15 UTC. Nothing new is red so far; block 17044, not on the page, was red beside others and runs alone yet.
   Silent for 30 minutes: ask it, and look that its run is alive. A red check it finds that is not on the page becomes a new one in the plan; a fault of `tools/old-red.mjs` itself goes to whoever puts the checks on GitHub's machines.
 - Step 244, a link where the owner sees the Studio: made by the second coordinator (the link is at the top of this file). It is Done when somebody who did not make it has tried it: the owner was given the link and asked to open it. His word makes it Done.
