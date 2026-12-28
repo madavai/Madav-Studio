@@ -8,7 +8,7 @@ It is for agents. The owner reads his own page, which takes "In one line" and "W
 
 ## In one line
 
-You agreed with the blueprint on 28 December 2026, and the move has begun. Stage 1 is being built: steps 2 to 8. Steps 2, 4, 5 and 6 are done; the newest is the page built from TypeScript. Step 3, the old Studio's checks, is being built. Step 7, the bridge, is being built too. Step 8 is next.
+You agreed with the blueprint on 28 December 2026, and the move has begun. Stage 1 is being built: steps 2 to 8. Steps 2, 4, 5 and 6 are done. Step 3, the old Studio's checks, and step 8, the Madav look, are being built. Step 7, the bridge, is in review.
 
 ## Which build
 
@@ -36,6 +36,8 @@ It took over from `session_01R7sWUJiS4t6Wjso1Si98Nv`, which has stopped: if the 
   The carrying stands in `apps/bridge`, its build side in `tools/bridge.mjs`. 512 names on the list, 485 still asked for.
   In review since 08:06 UTC: reviewer `session_01R7sWUKvW7gPcpmeVsoXMGJ`, `claude-fable-5-2` at `medium`. It also judges: a made script committed in `old-studio/templates/` by a moving step; `workspace.js`, which walks over the whole shared name; names asked for from outside `templates/`.
   Its worker proposes for `CLAUDE.md`, "Commands": "The bridge: `node tools/bridge.mjs --write`, after an old script changes or moves".
+- Step 8, the Madav look is taken in: worker `session_01R7sWULvKzNDbszeYKe512t`, started 08:08 UTC, `claude-opus-5-6` at `medium`, branch `claude/step-8-the-madav-look-is-taken-in`. No pull request yet.
+  It reports the theme's date and the two lines for `CLAUDE.md` ("The House theme", "Screens"), which the owner is asked for.
 
 ### When a reviewer says "passes"
 
@@ -46,7 +48,7 @@ It took over from `session_01R7sWUJiS4t6Wjso1Si98Nv`, which has stopped: if the 
 
 ## What comes next
 
-- The order of stage 1: step 3 runs. Steps 3 and 7 run, two workers at once. Step 8 starts as soon as a worker is free: its brief is written.
+- The order of stage 1: step 3 runs. Step 3 is being built, step 7 is in review, step 8 is being built: two workers build at once. These are the last steps of stage 1.
   Step 6 is built with esbuild (decision 46): its brief names the exact version.
   Step 8: its worker adds the repository `madavai/madav-house-theme` to read, and runs the skill `update-theme`. It reports the theme's date; the coordinator writes "The House theme" and "Screens" into `CLAUDE.md`. `old-studio/` is no screen for that check.
 - Each pull request of a worker is reviewed by a session of its own, tagged `reviewer`, before it merges. The step is Done when the reviewer has tried every line and it stands under "Tried".
