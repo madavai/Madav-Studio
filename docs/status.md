@@ -8,7 +8,7 @@ It is for agents. The owner reads his own page, which takes "In one line" and "W
 
 ## In one line
 
-You agreed with the blueprint on 28 December 2026, and the move has begun. Stage 1 is being built: steps 2 to 8. Step 2 is done: the copy of the old Studio stands in the project. Step 5, the guard of the tiers, is mended and its reviewer looks again. Step 3, the old Studio's checks, is being built.
+You agreed with the blueprint on 28 December 2026, and the move has begun. Stage 1 is being built: steps 2 to 8. Steps 2 and 5 are done: the copy of the old Studio stands in the project, and the guard of the tiers holds. Step 3, the old Studio's checks, is being built. You chose esbuild for step 6.
 
 ## Which build
 
@@ -23,25 +23,23 @@ It took over from `session_01R7sWUJiS4t6Wjso1Si98Nv`, which has stopped: if the 
 
 - Step 1, with the blueprint, the plan and the reference pages: pull request 4.
 - Step 2, the old Studio is brought over unchanged: pull request 15, on `main` as `a3da7fe`. Its worker and its reviewer have ended.
+- Step 5, the guard of the tiers: pull request 16, on `main` as `e265f90`. Its worker and its reviewer have ended.
 
 ## Running
 
 - Step 3, the old Studio's checks run here: worker `session_01R7sWUJSLgTNCC2QAsKJSm3`, started 07:03 UTC, `claude-opus-5-6` at `high`, branch `claude/step-3-the-old-studio-s-checks-run-here`. No pull request yet.
   Its reviewer also decides on each check that tests the old project's rule pages and not the app: does it stay behind?
-- Step 5, the guard of the tiers: built by worker `session_01R7sWUKnbNB9rrdnhGLF2rd`, pull request 16, branch `claude/step-5-the-guard-of-the-tiers`, mended at `92af8ad`.
-  Reviewer `session_01R7sWUKerXeLgkFDttPxLZ9`: one gap at `27eba8e`. `tools/check-tiers.mjs`, lines 92 to 97: a part reached by a path through `node_modules` is not seen (also a style's `@import` by such a path or with "~", and an "imports" entry of `package.json`).
-  Needed: each refused, with a line each in the check "a use is seen however it is written". Mended by the same worker at `92af8ad` (07:00 UTC): 8 forms tried, all refused now. The reviewer was asked at 07:02 UTC to look again. Both report to the second coordinator.
-  The three stricter readings of the builder are inside the brief.
 
 ### When a reviewer says "passes"
 
 1. Look that the pull request's checks are green on its newest commit, and that no other open pull request touches its files.
-2. Merge it (squash). Then on a coordinator's branch: the step is Done, with what the reviewer tried under "Tried"; it leaves "Running"; its brief is deleted; the report is made anew; the owner's link is updated.
+2. Merge it (squash), and archive the worker's and the reviewer's sessions: the owner asked for it on 28 December 2026, for every worker that completes.
+   Then on a coordinator's branch: the step is Done, with what the reviewer tried under "Tried"; it leaves "Running"; its brief is deleted; the report is made anew; the owner's link is updated.
 3. Gaps instead: a new worker on a new branch with the same number, and a changed brief (the skill `write-brief`).
 
 ## What comes next
 
-- The order of stage 1: steps 3 and 5 run. Then step 4, then steps 6 and 8, each as soon as a worker is free, with a brief written first.
+- The order of stage 1: step 3 runs. Step 4 is next: its brief is written, and its worker starts once the brief is on `main`. Then then steps 6 and 8, each as soon as a worker is free, with a brief written first.
   Step 6 is built with esbuild (decision 46): its brief names the exact version.
   Step 8: its worker adds the repository `madavai/madav-house-theme` to read, and runs the skill `update-theme`. It reports the theme's date; the coordinator writes "The House theme" and "Screens" into `CLAUDE.md`. `old-studio/` is no screen for that check.
 - Each pull request of a worker is reviewed by a session of its own, tagged `reviewer`, before it merges. The step is Done when the reviewer has tried every line and it stands under "Tried".
