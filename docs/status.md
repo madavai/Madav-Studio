@@ -24,6 +24,7 @@ It took over from `session_01R7sWUJiS4t6Wjso1Si98Nv`, which has stopped: if the 
 - Step 1, with the blueprint, the plan and the reference pages: pull request 4.
 - Step 2, the old Studio is brought over unchanged: pull request 15, on `main` as `a3da7fe`. Its worker and its reviewer have ended.
 - Step 4, every file has its place: pull request 27, on `main` as `9092e39`. `docs/reference/where-every-file-goes.md`, 2,183 rows.
+- Step 265, a red check mended (the pressed point F516): pull request 48, on `main` as `3e78381`. 37 red checks are left on the page.
 - Step 3, the old Studio's checks run here: pull request 39, on `main` as `fe26dc0`. 38 red checks on `docs/reference/the-red-checks.md`; `tools/old-walk.mjs`, `tools/old-red.mjs` with `tools/old-red-known.json`; three quick old checks in the gate.
 - Step 8, the Madav look is taken in: pull request 36, on `main` as `a75291f`. The theme of 28 December 2026 in `design/house-theme/`, without four pictures of other companies (decision 55). `CLAUDE.md` names the theme and the screens (decision 54).
 - Step 7, the bridge to the old shared name (`window.PORTAL`): pull request 34, on `main` as `b45d505`. The carrying in `apps/bridge`, its build side in `tools/bridge.mjs`; the list is `docs/reference/what-goes-through-the-bridge.md`, 512 names.
@@ -50,12 +51,16 @@ It took over from `session_01R7sWUJiS4t6Wjso1Si98Nv`, which has stopped: if the 
 - Step 244, a link where the owner sees the Studio (decision 56), is Ready and waits for step 3: when stage 1 has closed, the coordinator makes a new private artifact, the old Studio's way
   (`old-studio/.claude/skills/publish/SKILL.md`: `python3 -m engine artifact`, the example unpacked beside it), writes its link here and into `CLAUDE.md` only on the owner's yes, and has a session that did not make it try it.
   It is renewed after each stage, the same link. The old Studio's own link is another artifact and is not touched.
+- From stage 2 on, the full walk is split over three sessions side by side (decision 61): the walk's blocks in two halves, and the points, unit checks and programs. The counts are added up against 558 blocks, 523 points and 214 unit files, less what a mend took off.
+  The owner was asked twice more whether the walk may be left out when the built page is unchanged, and whether the next stage may start while it runs. He did not say yes to either: both stay as decision 38 has them.
+- The newest session records show the plan's seven-day limit with a warning. If it is reached, sessions stop until it resets: fewer side by side then.
 - **Between stage 1 and stage 2, in this order (decision 59, the owner's words of 28 December 2026). Nothing that runs is stopped for it.**
   1. Stage 1 closes as planned: step 3 merged, the red checks written as steps and their sorting shown to the owner (decisions 57, 58), all checks and the full walk by a session that did not build, the link of step 244.
   2. Done on 28 December 2026, while the walk ran (the owner's yes): the rules are updated from the template at `f227ac7`.
      `AGENTS.md` has one new line under "Everyone" ("The locks are on") and two lines joined; `.claude/settings.json` tells a session and a subagent at their start that the locks are on; `tools/locks-on.test.mjs` is new.
      `tools/gate.mjs` and `tools/setup.mjs` keep the project's lines; the template did not change them.
-  3. Does stage 2 need anything of `DTCKit/DTCKit` that is not in `old-studio/`? If it does, the owner is told before anything goes on.
+  3. Checked on 28 December 2026: stage 2 needs nothing of `DTCKit/DTCKit` that is not in `old-studio/`. The copy lacks only `private/`; the old builder does not read it, and every check of step 3 ran without it.
+     The old Studio's main branch is still at `0bb31357`, the state of the copy. Its five paused pull requests are not needed for stage 2 (decision 13). The owner was told.
   4. Handover (the skill `handoff`) to a new coordinator, started with the Madav-Studio repository alone. This session has two (it added `DTCKit/DTCKit` at 07:14 UTC), and then the app does not run the project's own locks.
   5. The new coordinator first tells the owner whether it was told "The locks are on". If it was not, it starts no worker and tells him.
   6. Then it starts stage 2, as agreed. It and its workers add no second repository to their sessions: a brief never asks for one.
@@ -69,6 +74,7 @@ It took over from `session_01R7sWUJiS4t6Wjso1Si98Nv`, which has stopped: if the 
   After its first compaction the coordinator tells the owner what `node tools/memory-check.mjs --show` says: he asked for it.
 - The papers of a merge go to `main` in one pull request (decision 49). Between merges the status file is kept on the coordinator's own branch.
 - The branch `claude/scratch-since-the-reading` (a patch for step 4, never merged) could not be deleted from a session: the owner was told, and may delete it.
+- `node tools/old-checks.mjs` names an older line that is changed or removed, not one that is only added: a reviewer reads the added lines of a changed check.
 - A change of the built page needs `node tools/build-page.mjs --write-marks`; two branches that change it meet in `tools/page-marks.txt`. The check that opens the page in a browser does not run on GitHub's machine.
 - This session's worker process was restarted between 08:10 and 10:10 UTC; nothing was lost but two hours.
 - A prompt that waits (the tool for selectable prompts) was closed unanswered three times while the owner was away, each with two hours lost: when he is not in the chat, ask at the end of a message.
