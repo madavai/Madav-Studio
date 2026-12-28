@@ -1,5 +1,5 @@
 [
-  {"block": "the page's KPIs arranged by the reader", "red": ["stopped by an error: page.evaluate: TypeError: Cannot read properties of null (reading 'getRootNode')"], "old": false, "why": "The check's own: it waits one second and a half after a reload, too short here when the block runs alone. It is right in the one long run, and alone when it waits longer."},
+  {"block": "the page's KPIs arranged by the reader", "red": ["stopped by an error: page.evaluate: TypeError: Cannot read properties of null (reading 'getRootNode')"], "old": false, "why": "The check's own, by turns: it moves a tile and waits 0.12 seconds after each step, too short when the machine draws slowly. Right with a longer wait."},
   {"block": "on each tile, without the pencil", "red": ["KPIs: every tile has its own menu, and a page left standard shows nothing over its KPIs but its tools"], "old": true, "why": "The check is behind: the row of tools has one more, Copy a link to this view, and the check does not know it."},
   {"block": "the further forms and choices of a KPI", "red": ["KPIs: the window that adds a KPI offers the new forms and choices"], "old": true, "why": "The check is behind: it asks for Height on bars, and the app offers Height for other forms."},
   {"block": "combined charts, trends, small charts", "red": ["KPIs: radar, histogram, box and whisker, sunburst and bubble all draw from the data", "KPIs: a slicer tile and a timeline tile filter the whole page by a click"], "old": true, "why": "The check is behind: an earlier part of the block leaves one month chosen. With none chosen the figures are right."},
@@ -19,6 +19,7 @@
   {"point": "D10", "red": ["a", "b", "e"], "old": true, "why": "Never built."},
   {"point": "D11", "red": ["f"], "old": true, "why": "Never built."},
   {"point": "F254", "red": ["a", "b", "e"], "old": true, "why": "Not finished."},
+  {"point": "F516", "red": ["a", "d"], "old": true, "why": "The check's own, by turns: it presses a heading at the moment the table changes."},
   {"unit": "test_notices", "load": true, "old": true, "why": "Right alone."},
   {"block": "FX15: the presenter window keeps the show", "load": true, "old": false, "why": "Right alone."},
   {"block": "Observation 460", "load": true, "old": false, "why": "Right alone."},
