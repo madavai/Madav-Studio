@@ -31,8 +31,8 @@ So that everything about "Media" has one home, can be understood alone, and can 
 - The old folder no longer holds what moved.
 - None of the new files uses anything of a higher tier.
 - The part is used only through its front door.
-- You open the Studio and it behaves as before. Every check passes.
-- The list of every file's place shows these rows as moved.
+- You open the Studio and it behaves as before. The step's checks pass (`docs/reference/how-the-move-goes.md`, "Which checks, and when").
+- `docs/reference/where-every-file-goes.md` shows these rows as moved.
 
 ## Ifs and buts
 

@@ -72,7 +72,8 @@ The details of every part, the pictures and what the reading found: `docs/refere
 - Every screen follows the Madav House theme, in light and in dark, and works on a phone, by touch and by the keys.
 - Everything is moved. Nothing is written again, except what is written twice, the page builder and the checks.
 - A cut comes before a move: a piece is cut out in the old folder first, and only then moved.
-- After every step the Studio works as before, and the old Studio's checks prove it. Whoever builds never changes a check to make it pass.
+- After every step the Studio works as before, and the old Studio's checks prove it: after a step the quick ones and those of the part it touched, at the end of every stage all of them and the full walk.
+- Whoever builds never changes a check to make it pass.
 - One part has one worker at a time. No new ability while the move runs.
 - A step that fails twice stops and comes to the owner. There is no third try.
 - A fault that was already in the old Studio is written down as a step for Later, and is not mended during the move. A fault that the move itself causes is mended at once, in the same step.

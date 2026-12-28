@@ -19,7 +19,7 @@ An object must not know which process it stands in, and no place should have to 
 
 - A new kind of thing needs no change in those places.
 - No thing asks which process it stands in.
-- Studio behaves as before and every check passes.
+- Studio behaves as before, and the step's checks pass (`docs/reference/how-the-move-goes.md`, "Which checks, and when").
 
 ## Ifs and buts
 

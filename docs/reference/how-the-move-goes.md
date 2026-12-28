@@ -24,6 +24,20 @@ Like moving house, one room at a time, while still living in it.
 | **5. The checks decide** | The old Studio's checks run. A failing check stops the step. |
 | **6. Its page is written** | The part's own rules, from the old rules of its area. |
 
+## Which checks, and when
+
+"The step's checks pass" on a step means the first two rows. The full walk is never run for one step.
+
+| When | What is run | Who runs it |
+|---|---|---|
+| **After every step** | The quick checks: the types, the unit checks, and that the built page is made without an error. | Whoever builds, and again whoever reviews. |
+| **After every step** | The checks of the part that was touched: its check programs, and its own blocks of the walk in a browser. | Whoever builds, and again whoever reviews. |
+| **At the end of every stage** | Everything: all checks, and the full walk through the app in a browser (25 to 30 minutes in the old Studio). | One session that did not build. |
+
+- The full walk finds a fault: the stage is not closed, and the next stage does not begin before it is mended (decision 38).
+- A step touches what everything uses (the bridge, the build, the one list of files): the checks of every part it reaches are run, not only its own.
+- Step 3 writes the commands and their times here, once they have run on the copy.
+
 ## Why from the bottom up
 
 | Reason | What it means |

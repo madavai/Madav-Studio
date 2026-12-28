@@ -19,7 +19,7 @@ A big one, hard to undo or long discussed, has a page with its reasons in `docs/
 14. 27 December 2026: every file of the app was read whole, 366 files by five readers, before the plan was written in detail.
 15. 27 December 2026: a cut comes before a move. The plan was reworked after the reading: open the knots, cut, then move. `docs/adr/0015-a-cut-before-a-move.md`
 16. 27 December 2026: the Studio that exists stays as it is, for reference. The move works on a copy in one folder of its own, `old-studio/`, which is removed when it is empty.
-17. 27 December 2026: the copy stays on a side branch until the owner says it goes onto the main branch.
+17. 27 December 2026: the copy stays on a side branch until the owner says it goes onto the main branch. (replaced by 41)
 18. 27 December 2026: a step is one small move, about ten files or pieces, and carries its own exact list: what is taken from the copy, and where it is put ("Smaller cards").
 19. 27 December 2026: what is left of the first reading is kept: seven pages, 460 test cases and the nine reports, in `docs/materials/readers/`.
 20. 27 December 2026: rules that draw nothing live with the tool or thing they are about, not in the ground.
@@ -41,3 +41,6 @@ A big one, hard to undo or long discussed, has a page with its reasons in `docs/
 36. 27 December 2026: nothing is built before the owner says so.
 37. 28 December 2026: two stop rules, so that the move cannot run without end: a step that fails twice stops and comes to the owner, and a fault found during the move waits as a step for Later. (the second rule is made exact by 38)
 38. 28 December 2026: a fault that was already in the old Studio waits as a step for Later. A fault that the move itself causes is mended at once, in the same step, so that the Studio works as before after every step.
+39. 28 December 2026: the list of every file's place is one page, `docs/reference/where-every-file-goes.md`, made in step 4. Every step marks its own rows there.
+40. 28 December 2026: after a step the quick checks and those of the part it touched are run. All checks and the full walk are run at the end of every stage.
+41. 28 December 2026: the copy of the old Studio may go onto the main branch, in step 2, and `old-studio/` is named in the project's layout.

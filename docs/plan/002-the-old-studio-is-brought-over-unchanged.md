@@ -19,7 +19,7 @@ The move works on a copy, so the Studio that exists stays untouched as the refer
 
 - The copy equals the Studio that exists, file by file.
 - It builds the same page, byte for byte.
-- The folder is named in the project's layout, with the owner's yes.
+- The folder stands on the main branch and is named in the project's layout. The owner has said yes to both (decision 41).
 
 ## Ifs and buts
 
