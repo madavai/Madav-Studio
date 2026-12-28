@@ -18,8 +18,8 @@ What we build, and in which order: `docs/blueprint.md`. It says where each thing
 - What the owner gives (screenshots, examples, files): `docs/materials/`. What is always true: `docs/blueprint.md`, chapter 3; every worker reads it.
 - Project type: product of several parts
 - A part's shape: `CLAUDE.md`, `package.json`, `src/`, `test/`
-- The House theme: (not taken in: step 8)
-- Screens: (none yet: step 8)
+- The House theme: 28 December 2026
+- Screens: `apps/*/src/**`, `packages/*/src/**`
 - Who reviews a pull request: the `reviewer` role
 - Workers at once: 2. Work that one session can do needs no coordinator, worker or brief: a direct session talks to the owner and builds it.
 - Before a worker is started, its brief is written with the skill `write-brief`: it says how the start names the step by its number, the branch and the role.
@@ -33,7 +33,7 @@ What we build, and in which order: `docs/blueprint.md`. It says where each thing
 - Targeted checks for one change: `npm run types`, then `node --test "<part>/test/*.test.ts"`
 - Try it: `npm start`
 - The full walk: (not set)
-- Build: (not set)
+- Build: `npm run build`
 - Publish: (not set)
 - The shape check: `node tools/check-shape.mjs`
 - What is built next: `node tools/plan.mjs --next`
