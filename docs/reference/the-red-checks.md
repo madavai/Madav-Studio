@@ -1,21 +1,21 @@
 # The red checks of the old Studio
 
-Every check of the old Studio that was red on the copy in `old-studio/` on 28 December 2026, an entry each. 38 were found, and 37 are left.
-Gone, because it is mended: entry 21, the pressed point `F516` (step 265). The other entries keep their numbers.
-Two of them are red by turns (827 and 13823): a green run of one proves nothing.
+Every check of the old Studio that was red on the copy in `old-studio/` on 28 December 2026, an entry each. 38 were found, and 36 are left.
+Gone, because they are mended: entry 1, the block of the walk at line 827 (step 245), and entry 21, the pressed point `F516` (step 265). The other entries keep their numbers.
+One of them is red by turns (13823): a green run of it proves nothing.
 What was green then stays green: a step of the move is accepted when nothing green turns red (decision 51). What checks there are and what they need: `docs/reference/the-old-checks.md`.
 
 | Kind | How many there are | Red always, or by turns | Red beside others, right alone |
 |---|---|---|---|
 | Unit check files | 214 | 0 | 6 |
 | Check programs no unit check starts, the colours and sizes, the empty start | 4 | 0 | 0 |
-| Blocks of the walk | 558 | 17 | 8 |
+| Blocks of the walk | 558 | 16 | 8 |
 | Pressed points | 523 | 3 | 3 |
-| **Together** | | **20** | **17** |
+| **Together** | | **19** | **17** |
 
 The app page is walked with 240 of the same 558 blocks. 9 of them are red there, all in the first part below: lines 1034, 1070, 1366, 3486, 6104, 25562, 34389, 37466 and 43841. 38843 and 44504 were red there beside others and right alone.
 
-The old one long run of all 558 blocks was red in 20 of them: the first part below without 827 and 13823, and five of the second part (30665, 36387, 40602, 40697 and 41627). Its end is right: no error of the page on any page of the walk.
+The old one long run of all 558 blocks was red in 20 of them: the first part below without 13823, and five of the second part (30665, 36387, 40602, 40697 and 41627). Its end is right: no error of the page on any page of the walk.
 
 ## How to get this list again
 
@@ -29,14 +29,6 @@ One command, at the top of the project: `node tools/old-red.mjs`. It runs every 
 - A step that mends a cause takes its line out of `tools/old-red-known.json` and its entry off this page, in the same pull request.
 
 ## Red always, or by turns
-
-### 1. Block of the walk, line 827: `the page's KPIs arranged by the reader`
-
-- **What it tries**: A reader adds figures of their own to a dashboard, removes and moves them, saves the arrangement, and reloads the page. The figures stand as they were left.
-- **What it shows instead**: The check stops with an error. It moves the last tile forward step by step and waits 0.12 seconds after each step. When the page draws more slowly than that, the tile is not there to be pressed. A person does not press that fast: nothing is wrong in the app.
-- **When it is red**: By turns, alone too: red five times out of ten here, most often beside other runs. With 0.6 seconds between the steps it was right three times out of three, with 0.04 it was red three times out of three.
-- **On the old Studio's own list**: No. The old Studio ran this block alone too, and it was right there.
-- **Red in the old Studio at `0bb31357` too**: Not as a fault: it depends on how fast the machine draws. The files are the same, and the set-up lacks nothing.
 
 ### 2. Block of the walk, line 1034: `on each tile, without the pencil`
 

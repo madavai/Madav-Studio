@@ -1,6 +1,9 @@
 # The copy, as it stands
 
-The Studio that exists was copied into this project on 28 December 2026, from its newest state, after the owner had paused it there. Nothing has been moved out of it, and nothing of the app has been changed in it. One check has been changed since: the pressed point `F516` in `old-studio/tests/points.json`, by step 265.
+The Studio that exists was copied into this project on 28 December 2026, from its newest state, after the owner had paused it there. Nothing has been moved out of it, and nothing of the app has been changed in it. Two checks have been changed since:
+
+- the pressed point `F516` in `old-studio/tests/points.json`, by step 265;
+- the block of the walk at line 827 in `old-studio/tools/check-served.js` (`the page's KPIs arranged by the reader`), by step 245.
 
 ## The facts
 
