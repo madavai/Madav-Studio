@@ -81,7 +81,7 @@ Row 4 above, for the step that moves an old script, for example `old-studio/temp
 
 ### The commands of the old Studio's checks
 
-The times are from 28 December 2026, on a machine with 4 cores. The first two groups run inside `old-studio/`; the programs with "old-walk" run at the top of the project.
+The times are from 28 December 2026, on a machine with 4 cores. They run inside `old-studio/`; the programs with "old-red" or "old-walk" run at the top of the project.
 
 | What | Command | Time here |
 |---|---|---|
@@ -89,13 +89,12 @@ The times are from 28 December 2026, on a machine with 4 cores. The first two gr
 | The page is built | `python3 -m engine build`, then `git status` shows nothing changed | 13 seconds |
 | The colours and sizes | `python3 tools/tokens.py --check` | 1 second |
 | Two programs no unit check starts | `node tools/check-fictional.mjs`, `node tools/check-parts.mjs` | 15 and 44 seconds |
-| All unit checks, four files at once | the line under this table | 50 minutes, and 5 to 15 more for the red ones again, alone |
-| All unit checks, the old way | `python3 -m unittest discover -s tests` | about 3 and a half hours: the files' times added up, not run this way |
+| All unit checks, four files at once | at the top of the project: `node tools/old-red.mjs --kind units` | 50 minutes, and 5 to 15 more for the red ones again, alone |
 | **One part alone** | | |
 | Which checks are the part's | `grep -rl "<its file or its name>" tests tools` | |
 | Its unit checks | `python3 -m unittest tests.test_<name>` | 183 of the 214 files under a minute, the longest 26 minutes (`test_panel_living`) |
 | Its check programs | `node tools/check-<name>.mjs` | seconds to a few minutes |
-| Its blocks of the walk | `node tools/old-walk.mjs --only "<words of the block's first line>"` | about a minute a block, three at once |
+| Its blocks of the walk | `node tools/old-walk.mjs --only "<words of the block's first line>"` | about 2 minutes and a quarter for one block, the page built first; each further one about a minute |
 | Its pressed points | `node tools/points.js <their numbers>` | from a few seconds to 2 minutes a point |
 | **The full walk** | | |
 | All 558 blocks, the opening and the end | `node tools/old-walk.mjs` | 3 hours and 10 minutes, three at once |
@@ -104,11 +103,16 @@ The times are from 28 December 2026, on a machine with 4 cores. The first two gr
 | The empty start | `node tools/check-start.js` | 45 seconds |
 | All 523 pressed points | `node tools/points.js all` | 42 minutes, run in groups of twenty, two groups at once; not run as one command |
 
-All unit checks, four files at once, each with a temporary folder of its own. It ends by naming the red ones:
-
-`ls tests/test_*.py | sed 's|tests/\(.*\)\.py|tests.\1|' | xargs -P 4 -I{} sh -c 'TMPDIR=$(mktemp -d) python3 -m unittest -q {} >/dev/null 2>&1 || echo "red: {}"'`
-
 `tools/old-walk.mjs` runs the very blocks of the old walk, each in a process of its own, by the old Studio's own program for one block. It runs a red one again alone, and says of each whether it is known.
+
+**The gate runs three of the quick ones by itself**: the page is built and is the one that is kept, the colours and sizes, and `check-fictional.mjs`. Together about 40 seconds.
+
+**The unit checks would need a job of their own on GitHub.** They are not in the gate, which gives a command 150 seconds. Such a job needs:
+
+- Python 3.13 and Node 22;
+- Playwright 1.63.0 with its Chromium, and LibreOffice;
+- a time limit well over an hour, or the files split over several machines;
+- a skipped check counted as not passed, as `node tools/old-red.mjs --kind units` does.
 
 ## Why from the bottom up
 

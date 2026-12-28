@@ -10,7 +10,10 @@ import { openProblems } from './check-shape.mjs';
 
 // The project's fast checks, one command each. The skill start-project fills this in, for example ['npm test'].
 export const CHECKS = ['npm run types --silent', 'npm test --silent', 'node tools/check-tiers.mjs', 'node tools/build-page.mjs --check',
-  'node tools/bridge.mjs --check'];
+  'node tools/bridge.mjs --check',
+  // The quick checks of the old Studio: its colours, its made-up names, and that the page kept there is the one its files build.
+  'cd old-studio && python3 tools/tokens.py --check', 'cd old-studio && node tools/check-fictional.mjs',
+  'cd old-studio && was=$(git status --porcelain . && git diff . | git hash-object --stdin) && python3 -m engine build && now=$(git status --porcelain . && git diff . | git hash-object --stdin) && { [ "$was" = "$now" ] || { echo "The page kept in old-studio/ is not the one its files build. It is built now: look at git status, and commit it."; exit 1; }; }'];
 // How often the gate holds the same failing state back before the session may stop and say that it fails.
 const HOLDS = 2;
 

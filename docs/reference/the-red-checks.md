@@ -1,16 +1,16 @@
 # The red checks of the old Studio
 
-Every check of the old Studio that was red on the copy in `old-studio/` on 28 December 2026, an entry each: 33 in all.
+Every check of the old Studio that was red on the copy in `old-studio/` on 28 December 2026, an entry each: 38 in all.
 Three of them are red by turns (827, 13823 and F516): a green run of one proves nothing.
 What was green then stays green: a step of the move is accepted when nothing green turns red (decision 51). What checks there are and what they need: `docs/reference/the-old-checks.md`.
 
 | Kind | How many there are | Red always, or by turns | Red beside others, right alone |
 |---|---|---|---|
-| Unit check files | 214 | 0 | 1 |
+| Unit check files | 214 | 0 | 6 |
 | Check programs no unit check starts, the colours and sizes, the empty start | 4 | 0 | 0 |
 | Blocks of the walk | 558 | 17 | 8 |
 | Pressed points | 523 | 4 | 3 |
-| **Together** | | **21** | **12** |
+| **Together** | | **21** | **17** |
 
 The app page is walked with 240 of the same 558 blocks. 9 of them are red there, all in the first part below: lines 1034, 1070, 1366, 3486, 6104, 25562, 34389, 37466 and 43841. 38843 and 44504 were red there beside others and right alone.
 
@@ -20,11 +20,11 @@ The old one long run of all 558 blocks was red in 20 of them: the first part bel
 
 One command, at the top of the project: `node tools/old-red.mjs`. It runs every kind, runs each red one again alone, and ends with the list. It takes about six and a half hours.
 
-- `red, known` is on this page. `red, new` is not, and the command fails for it. `red beside others, right alone` is no fault, and is compared with the second part below.
+- `red, known` is on this page. `red, new` is not, and the command fails for it. In a known block it also names a further line that was red only beside others. `red beside others, right alone` is no fault, and is compared with the second part below.
 - Some kinds alone: `node tools/old-red.mjs --kind units,points`. The kinds are `page`, `programs`, `units`, `points`, `walk` and `app`.
 - One part alone, so that a step checks what it touched: `node tools/old-red.mjs --only test_cells,D2,"EN5: "`. Unit files go by a word of their name, points by their number, blocks by words of their first line. A name that nothing has is refused.
 - It changes nothing in `old-studio/`, and it is not part of the gate.
-- The command knows the red ones from `tools/old-red-known.json`. A check of its own holds that file and this page to each other: every entry there has its entry here, and no other stands here.
+- The command knows the red ones, the skipped one and what stays behind from one file, `tools/old-red-known.json`. A check of its own holds that file and this page to each other.
 - A step that mends a cause takes its line out of `tools/old-red-known.json` and its entry off this page, in the same pull request.
 
 ## Red always, or by turns
@@ -152,7 +152,7 @@ One command, at the top of the project: `node tools/old-red.mjs`. It runs every 
 ### 16. Block of the walk, line 37680: `TE2f: `
 
 - **What it tries**: A person looks for a word in a sheet of 250,000 rows and replaces one. The right word is found and replaced, and the app reads only the small part of the sheet that holds it: 20,000 values at most.
-- **What it shows instead**: The right word is found and replaced. But the app reads 262,406 values. Since the old step R-Read-3 it reads one whole column again after each change (`addNames` in `templates/cells.js`), to find headings that stand again further down. Whether the app reads too much, or the check is behind, **is not decided**.
+- **What it shows instead**: The right word is found and replaced. But the app reads 262,406 values. Since the old step R-Read-3 it reads one whole column again after each change (`addNames` in `templates/cells.js`), to find headings that stand again further down. **The check is right, and the app reads too much**: with `addNames` switched off it reads 12,405 values and the check is green. The reviewer of step 3 tried it and decided so. It is an old fault of the app.
 - **When it is red**: Always, alone too.
 - **On the old Studio's own list**: No. The old Studio's full test was made before that step came in.
 - **Red in the old Studio at `0bb31357` too**: Yes. The copy is the same byte for byte, and what is red is a count, the same in every run here, not a time.
@@ -199,7 +199,7 @@ One command, at the top of the project: `node tools/old-red.mjs`. It runs every 
 
 ## Red beside other runs, right alone
 
-No fault of the app was seen in these. They are here so that nobody takes them for new.
+No fault of the app was seen in these. **This part holds what has been seen so far.** On a busy machine another check may fall. One that is right when it runs again alone is added here, and is never called a new fault.
 
 ### 22. Unit check file `test_notices`: the line under a chart
 
@@ -209,7 +209,47 @@ No fault of the app was seen in these. They are here so that nobody takes them f
 - **On the old Studio's own list**: Yes: `docs/handoff.md`, section 7, as one that can fall when the machine is busy.
 - **Red in the old Studio at `0bb31357` too**: Only while the machine is busy, there as here: the check waits a set time, and a busy machine needs longer. Nothing is wrong in the app as far as this check shows.
 
-### 23. Block of the walk, line 30665: `FX15: the presenter window keeps the show`
+### 23. Unit check file `test_charts_file`: the downloaded page says what the app says
+
+- **What it tries**: Every form of a chart is drawn in the app and in the downloaded page, from the same rows, also after a filter is pressed. Both show the same figures and names.
+- **What it shows instead**: Its own words were not kept, so what it showed is not known.
+- **When it is red**: Beside other runs, in the review of this step, on a busier machine. Right when it ran again alone. It was right in the builder's own run.
+- **On the old Studio's own list**: No.
+- **Red in the old Studio at `0bb31357` too**: Not known: the old Studio does not name it. The files are the same, and the check waits a set time that a busy machine does not keep to. Nothing is wrong in the app as far as this check shows.
+
+### 24. Unit check file `test_members`: a name is what the sheet shows
+
+- **What it tries**: A person opens a data source kept from before, brings in a newer file, adds rows and changes a column's kind. Every name in it stays what the sheet shows.
+- **What it shows instead**: Its own words were not kept, so what it showed is not known.
+- **When it is red**: Beside other runs, in the review of this step, on a busier machine. Right when it ran again alone. It was right in the builder's own run.
+- **On the old Studio's own list**: Yes: `docs/handoff.md`, section 7, as one that can fall when the machine is busy.
+- **Red in the old Studio at `0bb31357` too**: Only while the machine is busy, there as here: the check waits a set time, and a busy machine needs longer. Nothing is wrong in the app as far as this check shows.
+
+### 25. Unit check file `test_points`: the list of points holds itself
+
+- **What it tries**: The points finished last and the everyday habits are pressed as a person does, and each works to its end. The rest of the file holds the form of the old list.
+- **What it shows instead**: Its own words were not kept, so what it showed is not known.
+- **When it is red**: Beside other runs, in the review of this step, on a busier machine. Right when it ran again alone. It was right in the builder's own run.
+- **On the old Studio's own list**: No.
+- **Red in the old Studio at `0bb31357` too**: Not known: the old Studio does not name it. The files are the same, and the check waits a set time that a busy machine does not keep to. Nothing is wrong in the app as far as this check shows.
+
+### 26. Unit check file `test_presenting`: is it presented?
+
+- **What it tries**: A show runs in the app and in a downloaded page. Everything that asks whether something is being presented asks at one place, and the keys of a show stand where a finger reaches them.
+- **What it shows instead**: Its own words were not kept, so what it showed is not known.
+- **When it is red**: Beside other runs, in the review of this step, on a busier machine. Right when it ran again alone. It was right in the builder's own run.
+- **On the old Studio's own list**: No.
+- **Red in the old Studio at `0bb31357` too**: Not known: the old Studio does not name it. The files are the same, and the check waits a set time that a busy machine does not keep to. Nothing is wrong in the app as far as this check shows.
+
+### 27. Unit check file `test_records`: what is kept beside the slides
+
+- **What it tries**: A cover's files, a design theme's and the band of the front page are kept, and the browser gives them back late or not at all. Nothing is written over before it has been read.
+- **What it shows instead**: Its own words were not kept, so what it showed is not known.
+- **When it is red**: Beside other runs, in the review of this step, on a busier machine. Right when it ran again alone. It was right in the builder's own run.
+- **On the old Studio's own list**: Yes: `docs/handoff.md`, section 7, as one that can fall when the machine is busy.
+- **Red in the old Studio at `0bb31357` too**: Only while the machine is busy, there as here: the check waits a set time, and a busy machine needs longer. Nothing is wrong in the app as far as this check shows.
+
+### 28. Block of the walk, line 30665: `FX15: the presenter window keeps the show`
 
 - **What it tries**: A person starts the show from the home, as on a screen on the wall. The page reloads, and the show goes on with the same pages.
 - **What it shows instead**: The show went on, with four pages where three were counted before the reload: the first count came before the last page was there.
@@ -217,7 +257,7 @@ No fault of the app was seen in these. They are here so that nobody takes them f
 - **On the old Studio's own list**: No.
 - **Red in the old Studio at `0bb31357` too**: Not known: the old Studio does not name it. The files are the same, and the check waits a set time that a busy machine does not keep to. Nothing is wrong in the app as far as this check shows.
 
-### 24. Block of the walk, line 33994: `Observation 460`
+### 29. Block of the walk, line 33994: `Observation 460`
 
 - **What it tries**: A person rolls the home page until a tile comes into view. Its figure counts up from nought to 169k.
 - **What it shows instead**: The counting had begun before the check looked: the first figure it saw was 134k. The last one was right.
@@ -225,7 +265,7 @@ No fault of the app was seen in these. They are here so that nobody takes them f
 - **On the old Studio's own list**: No.
 - **Red in the old Studio at `0bb31357` too**: Not known: the old Studio does not name it. The files are the same, and the check waits a set time that a busy machine does not keep to. Nothing is wrong in the app as far as this check shows.
 
-### 25. Block of the walk, line 36387: `XH1: the everyday habits of a spreadsheet`
+### 30. Block of the walk, line 36387: `XH1: the everyday habits of a spreadsheet`
 
 - **What it tries**: A person types a figure into a running total. A line says that it stays as the rows are put in order.
 - **What it shows instead**: The line under the sheet still had its older words when the check looked.
@@ -233,7 +273,7 @@ No fault of the app was seen in these. They are here so that nobody takes them f
 - **On the old Studio's own list**: No.
 - **Red in the old Studio at `0bb31357` too**: Not known: the old Studio does not name it. The files are the same, and the check waits a set time that a busy machine does not keep to. Nothing is wrong in the app as far as this check shows.
 
-### 26. Block of the walk, line 38843: `EN5: one list of values to tick`
+### 31. Block of the walk, line 38843: `EN5: one list of values to tick`
 
 - **What it tries**: On a dark screen a person filters a dashboard by a figure, from 110 up, and then presses Clear. Every row comes back.
 - **What it shows instead**: Only four of the seven tiles were drawn when the check looked first, so it counted wrongly. The filter and Clear did what they should.
@@ -241,7 +281,7 @@ No fault of the app was seen in these. They are here so that nobody takes them f
 - **On the old Studio's own list**: Yes: `docs/handoff.md`, section 7, as EN5, one that can fall when the machine is busy.
 - **Red in the old Studio at `0bb31357` too**: Only while the machine is busy, there as here: the check waits a set time, and a busy machine needs longer. Nothing is wrong in the app as far as this check shows.
 
-### 27. Block of the walk, line 40602: `PW1: the presenter's window`
+### 32. Block of the walk, line 40602: `PW1: the presenter's window`
 
 - **What it tries**: A presenter goes on and back, in their own window and in the room. Both windows stand at the same place after each press.
 - **What it shows instead**: After one press on Back the two windows did not yet stand at the same place. Before and after it they did.
@@ -249,7 +289,7 @@ No fault of the app was seen in these. They are here so that nobody takes them f
 - **On the old Studio's own list**: No.
 - **Red in the old Studio at `0bb31357` too**: Not known: the old Studio does not name it. The files are the same, and the check waits a set time that a busy machine does not keep to. Nothing is wrong in the app as far as this check shows.
 
-### 28. Block of the walk, line 40697: `PS1: presenting and slides as people know them`
+### 33. Block of the walk, line 40697: `PS1: presenting and slides as people know them`
 
 - **What it tries**: A presenter presses on, and each press brings the next point of the slide, flying in. Back takes the last one away.
 - **What it shows instead**: The first point had not yet flown in when the check looked. The later ones were right.
@@ -257,7 +297,7 @@ No fault of the app was seen in these. They are here so that nobody takes them f
 - **On the old Studio's own list**: No.
 - **Red in the old Studio at `0bb31357` too**: Not known: the old Studio does not name it. The files are the same, and the check waits a set time that a busy machine does not keep to. Nothing is wrong in the app as far as this check shows.
 
-### 29. Block of the walk, line 41627: `SV1e: each tab of the browser keeps its own words`
+### 34. Block of the walk, line 41627: `SV1e: each tab of the browser keeps its own words`
 
 - **What it tries**: A person pastes more than the browser has room for and reloads at once. The app says so, and what was kept before still stands.
 - **What it shows instead**: What was kept before stood, and the app offered the changes that were not saved. The sentence the check waits for was not there when it looked.
@@ -265,7 +305,7 @@ No fault of the app was seen in these. They are here so that nobody takes them f
 - **On the old Studio's own list**: No.
 - **Red in the old Studio at `0bb31357` too**: Not known: the old Studio does not name it. The files are the same, and the check waits a set time that a busy machine does not keep to. Nothing is wrong in the app as far as this check shows.
 
-### 30. Block of the walk, line 44504: `PN2c: the right panels of living blocks`
+### 35. Block of the walk, line 44504: `PN2c: the right panels of living blocks`
 
 - **What it tries**: A person chooses a living block, a strip of steps or a controller. Its right panel stands in the new form, in the light, in the dark and in two languages.
 - **What it shows instead**: The page did not answer within 15 seconds, so the panel was not read.
@@ -273,7 +313,7 @@ No fault of the app was seen in these. They are here so that nobody takes them f
 - **On the old Studio's own list**: No.
 - **Red in the old Studio at `0bb31357` too**: Not known: the old Studio does not name it. The files are the same, and the check waits a set time that a busy machine does not keep to. Nothing is wrong in the app as far as this check shows.
 
-### 31. Pressed point `B35`: Send a link that opens the page with these filters
+### 36. Pressed point `B35`: Send a link that opens the page with these filters
 
 - **What it tries**: A person copies a link to a filtered dashboard, and someone opens it. The same filters stand. A link that is damaged opens the page and says "This link could not be read whole".
 - **What it shows instead**: That sentence was not there when the check looked.
@@ -281,7 +321,7 @@ No fault of the app was seen in these. They are here so that nobody takes them f
 - **On the old Studio's own list**: No.
 - **Red in the old Studio at `0bb31357` too**: Not known: the old Studio does not name it. The files are the same, and the check waits a set time that a busy machine does not keep to. Nothing is wrong in the app as far as this check shows.
 
-### 32. Pressed point `P71`: Entrances and exits
+### 37. Pressed point `P71`: Entrances and exits
 
 - **What it tries**: A person lets a box rise into a slide at the next press. While it comes in, it moves.
 - **What it shows instead**: The movement was not to be seen at the moment the check looked.
@@ -289,7 +329,7 @@ No fault of the app was seen in these. They are here so that nobody takes them f
 - **On the old Studio's own list**: No.
 - **Red in the old Studio at `0bb31357` too**: Not known: the old Studio does not name it. The files are the same, and the check waits a set time that a busy machine does not keep to. Nothing is wrong in the app as far as this check shows.
 
-### 33. Pressed point `V1`: See in one sentence what a pivot shows
+### 38. Pressed point `V1`: See in one sentence what a pivot shows
 
 - **What it tries**: A person drags the field Shop into the rows of a pivot table. The sentence above it says "for each Country, then Shop".
 - **What it shows instead**: The sentence said "for each Country" alone: the drag did not arrive.
@@ -297,7 +337,15 @@ No fault of the app was seen in these. They are here so that nobody takes them f
 - **On the old Studio's own list**: No.
 - **Red in the old Studio at `0bb31357` too**: Not known: the old Studio does not name it. The files are the same, and the check waits a set time that a busy machine does not keep to. Nothing is wrong in the app as far as this check shows.
 
+## Skipped, so not passed
+
+A check that is skipped did not pass. The command names each one, never counts it as green, and fails for one that is not known. One is known:
+
+- `test_the_emblem_is_shown_the_same_way`, in the unit check file `test_brand`: no emblem is plugged in, here and in the old Studio.
+
+On a machine with no browser many more are skipped, and the command fails for each. Without LibreOffice it names `test_deckfile`, which says nothing itself.
+
 ## Not on this list
 
 - **A fault with no check**: the old full test found by hand that the list of slides beside a slide being read jumps back to the top (`old-studio/docs/briefs/FULL1-MENDS.md`, half 1, number 1). No check is red for it.
-- The checks of the old rule pages are green. They stand in `docs/reference/the-old-checks.md`.
+- The six unit files that test only the old rule pages are green. They stay behind, and the command leaves them out: `docs/reference/the-old-checks.md`.

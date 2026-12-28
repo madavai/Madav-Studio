@@ -56,6 +56,37 @@ test('known red ones alone: the run passes, and names them', () => {
 test('a known point that is red in a new place is new', () => {
   assert.equal(run(project({ points: { B2: 'ac' }, known: [{ point: 'B2', red: ['a'], old: true, why: 'x' }] }), 'points').status, 1);
 });
+test('a skipped check is named and never green: a known skip passes, a new one fails the run', () => {
+  const units = { test_good: 'pass', test_bare: 'self.skipTest("no browser here")', test_mark: '"""What it is."""\n        self.skipTest("no emblem")' };
+  const known = [{ unit: 'test_mark', skip: ['test_it'], old: true, why: 'no emblem is plugged in' }];
+  const r = run(project({ units, known }), 'units');
+  assert.equal(r.status, 1, r.stdout + r.stderr);
+  assert.match(r.stdout, /unit check files: 3 ran, 1 green, 2 with skipped checks/);
+  assert.match(r.stdout, /skipped, new\s+unit check\s+test_bare\n\s+test_it: no browser here/);
+  assert.match(r.stdout, /skipped, known\s+unit check\s+test_mark/);
+  assert.equal(run(project({ units: { test_mark: units.test_mark }, known }), 'units').status, 0, 'a known skip alone');
+  const both = run(project({ units: { test_half: 'pass\n    def test_two(self):\n        self.skipTest("x")\n    def test_three(self):\n        self.fail("lost")' } }), 'units');
+  assert.match(both.stdout, /red, new\s+unit check\s+test_half/);
+  assert.match(both.stdout, /skipped, new\s+unit check\s+test_half\n\s+test_two: x/, 'a red file with a skip says both');
+});
+test('the file that opens a deck in another program is not green on a machine that has none, though it says nothing itself', () => {
+  const list = fs.readFileSync(path.join(old, 'tools/check-deckfile.mjs'), 'utf8').match(/for \(const p of (\["[^\]]*soffice"\])\)/)[1];
+  assert.ok(fs.readFileSync(path.join(root, 'tools/old-red.mjs'), 'utf8').includes(list.replaceAll('"', "'")), 'the command looks in the places the old check looks in');
+  const r = run(project({ units: { test_deckfile: 'pass' } }), 'units');
+  assert.match(r.stdout, JSON.parse(list).some((f) => fs.existsSync(f)) ? /1 ran, 1 green\n/ : /skipped, new\s+unit check\s+test_deckfile/);
+});
+test('a unit file that stays behind is left out by its name, and said so', () => {
+  const dir = project({ units: { test_good: 'pass', test_rules: 'self.fail("the old rule page")' }, known: [{ unit: 'test_rules', left: true, why: 'the old rule pages' }] });
+  const r = run(dir, 'units');
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  assert.match(r.stdout, /unit check files: 1 ran, 1 green/);
+  assert.match(r.stdout, /Left out[^\n]*test_rules/);
+  assert.equal(run(dir, 'units', '--only', 'test_rules').status, 2, 'asked for by name it is refused, never called green');
+});
+test('the gate runs the three quick ones that need no browser, inside old-studio/', () => {
+  const gate = fs.readFileSync(path.join(root, 'tools/gate.mjs'), 'utf8');
+  for (const c of ['python3 tools/tokens.py --check', 'node tools/check-fictional.mjs', 'python3 -m engine build']) assert.match(gate, new RegExp(`CHECKS = \\[[^;]*cd old-studio && [^;]*${c.replace(/[.]/g, '\\.')}`), c);
+});
 test('one part alone: --only runs what has that name, says that it is not everything, and refuses a name nothing has', () => {
   const dir = project({ units: { test_good: 'pass', test_bad: 'self.fail("lost")' }, points: { A1: '', B2: 'a', B22: 'a' } });
   const r = run(dir, 'units,points', '--only', 'test_good,A1');
@@ -75,16 +106,20 @@ test('a check program that is red fails the run', () => {
 test('a kind that does not exist is refused, never passed over', () => {
   assert.equal(run(project({}), 'unit').status, 2);
 });
-test('every known red check exists, and has an entry of its own on the page', () => {
-  const page = fs.readFileSync(path.join(root, 'docs/reference/the-red-checks.md'), 'utf8');
+test('every known one exists, and stands on its page: a red one with an entry of its own', () => {
+  const read = (n) => fs.readFileSync(path.join(root, 'docs/reference', n), 'utf8');
+  const page = read('the-red-checks.md'), checks = read('the-old-checks.md');
   const entries = page.split('\n').filter((l) => l.startsWith('### '));
   const points = JSON.parse(fs.readFileSync(path.join(old, 'tests/points.json'), 'utf8')).points.map((p) => p.id);
-  const known = readKnown();
+  const known = readKnown(), red = known.filter((k) => !k.skip && !k.left);
   for (const k of known) {
     const name = k.block ?? k.unit ?? k.point;
-    assert.equal(entries.filter((l) => l.includes(`\`${name}\``)).length, 1, `the page has no entry of its own for ${name}`);
+    assert.ok(k.why, name);
     if (k.unit) assert.ok(fs.existsSync(path.join(old, 'tests', `${k.unit}.py`)), k.unit);
     if (k.point) assert.ok(points.includes(k.point), k.point);
+    if (k.left) assert.match(checks, new RegExp(`\\| \`${name}\``), `${name} stays behind: the page says why`);
+    for (const s of k.skip ?? []) assert.ok(page.includes(`\`${s}\``), `the page does not name the skipped ${s}`);
   }
-  assert.equal(entries.length, known.length, 'an entry on the page that the list of known red ones does not have');
+  for (const k of red) assert.equal(entries.filter((l) => l.includes(`\`${k.block ?? k.unit ?? k.point}\``)).length, 1, `the page has no entry of its own for ${k.block ?? k.unit ?? k.point}`);
+  assert.equal(entries.length, red.length, 'an entry on the page that the list of known red ones does not have');
 });

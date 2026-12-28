@@ -8,8 +8,10 @@
 //     --logs <folder>   where each check's own words go
 //
 // Each check is the old Studio's own, run inside old-studio/ and unchanged. One that is red beside others runs once more, alone.
-// What is known stands in tools/old-red-known.json, and in plain words, an entry each, on docs/reference/the-red-checks.md.
-// Ends with 1 when something is red that is not known. It is not part of the gate.
+// A check that was skipped did not pass: it is named, and never counted as green.
+// What is known stands in tools/old-red-known.json alone: a red one (`red`, or `load` where it is right alone), a skipped one (`skip`),
+// and a unit file that is left out because it tests the old rule pages (`left`). In plain words: docs/reference/the-red-checks.md.
+// Ends with 1 when something is red or skipped that is not known. It is not part of the gate.
 import { spawn, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -20,6 +22,9 @@ import { KNOWN, firstLines as linesOf, readKnown } from './old-walk.mjs';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const KINDS = ['page', 'programs', 'units', 'points', 'walk', 'app'];
 const PROGRAMS = ['python3 tools/tokens.py --check', 'node tools/check-fictional.mjs', 'node tools/check-parts.mjs', 'node tools/check-start.js'];
+
+// Without one of these, tools/check-deckfile.mjs passes over opening the deck in another program, and says nothing.
+const OFFICE = ['/usr/bin/soffice', '/usr/local/bin/soffice', '/usr/bin/libreoffice', '/Applications/LibreOffice.app/Contents/MacOS/soffice'];
 
 const args = process.argv.slice(2);
 const take = (n) => { const i = args.indexOf(n); return i < 0 ? null : args.splice(i, 2)[1]; };
@@ -52,7 +57,21 @@ async function several(jobs, atOnce, one) {
 const firstLines = (app) => linesOf(old, app);
 const list = [], counts = [];
 const found = (say, what, name, red = []) => list.push({ say, what, name, red });
-const count = (what, ran, red) => { if (!ran) return; counts.push(`${what}: ${ran} ran, ${ran - red} green`); console.log(`${new Date().toISOString().slice(11, 16)} UTC  ${counts.at(-1)}`); };
+const count = (what, ran, red, skipped = 0) => { if (!ran) return; counts.push(`${what}: ${ran} ran, ${ran - red - skipped} green${skipped ? `, ${skipped} with skipped checks` : ''}`); console.log(`${new Date().toISOString().slice(11, 16)} UTC  ${counts.at(-1)}`); };
+
+// The checks that a unit file skipped, by what it said of each. One it counts and does not name is said too.
+function skips(said) {
+  const out = [];
+  let name = '?';
+  for (const l of said.split('\n')) {
+    name = l.match(/^(\w+) \(tests\.[\w.]+\)/)?.[1] ?? name;
+    const why = l.match(/\.\.\. skipped (.*)$/);
+    if (why) out.push({ name, why: why[1].replace(/^(['"])(.*)\1$/, '$2') });
+  }
+  const many = Number(said.match(/^(?:OK|FAILED) \(.*skipped=(\d+)/m)?.[1] ?? 0);
+  if (many > out.length) out.push({ name: `${many - out.length} more`, why: 'the file does not say which' });
+  return out;
+}
 
 const DO = {
   async page() {
@@ -69,14 +88,25 @@ const DO = {
     count('check programs no unit check starts', some.length, red);
   },
   async units() {
-    const files = fs.readdirSync(path.join(old, 'tests')).filter((f) => /^test_.*\.py$/.test(f)).map((f) => f.slice(0, -3)).filter(asked).sort();
-    const one = (f, name) => run(['python3', '-m', 'unittest', '-v', `tests.${f}`], name), red = [];
-    await several(files, 4, async (f) => { if (!(await one(f, f)).ok) red.push(f); });
+    const left = known.filter((k) => k.left).map((k) => k.unit);
+    const files = fs.readdirSync(path.join(old, 'tests')).filter((f) => /^test_.*\.py$/.test(f)).map((f) => f.slice(0, -3)).filter((f) => !left.includes(f) && asked(f)).sort();
+    const one = (f, name) => run(['python3', '-m', 'unittest', '-v', `tests.${f}`], name), red = [], last = new Map();
+    await several(files, 4, async (f) => { const r = await one(f, f); last.set(f, r); if (!r.ok) red.push(f); });
     for (const f of red.sort()) {
-      const alone = (await one(f, `${f}.alone`)).ok;
-      found(alone ? 'red beside others, right alone' : known.some((k) => k.unit === f && !k.load) ? 'red, known' : 'red, new', 'unit check', f);
+      const r = await one(f, `${f}.alone`);
+      last.set(f, r);
+      found(r.ok ? 'red beside others, right alone' : known.some((k) => k.unit === f && k.red) ? 'red, known' : 'red, new', 'unit check', f);
     }
-    count('unit check files', files.length, red.length);
+    let skipped = 0;
+    for (const f of files) {
+      const s = skips(last.get(f).said), may = known.find((k) => k.unit === f && k.skip)?.skip ?? [];
+      if (f === 'test_deckfile' && !OFFICE.some((p) => fs.existsSync(p))) s.push({ name: 'the deck opened in another program', why: 'LibreOffice is not on this machine' });
+      if (!s.length) continue;
+      if (!red.includes(f)) skipped++;
+      found(s.every((x) => may.includes(x.name)) ? 'skipped, known' : 'skipped, new', 'unit check', f, s.map((x) => `${x.name}: ${x.why}`));
+    }
+    count('unit check files', files.length, red.length, skipped);
+    if (left.length) console.log(`Left out, because they test the old rule pages and not the app: ${left.join(', ')}`);
   },
   async points() {
     const all = JSON.parse(fs.readFileSync(path.join(old, 'tests/points.json'), 'utf8')).points.filter((p) => p.press && (!only || meets(only.filter((w) => w === p.id)))).map((p) => p.id);
@@ -110,17 +140,17 @@ async function walked(many, one, more) {
   const r = spawnSync(process.execPath, [path.join(here, 'old-walk.mjs'), '--old', old, '--known', knownAt, '--logs', path.join(logs, `walk${mark}`), '--results', file, ...more], { stdio: ['ignore', 'inherit', 'inherit'] });
   if (!fs.existsSync(file)) { found('red, new', one, 'the walk did not run', [`it ended with ${r.status}`]); return; }
   const all = JSON.parse(fs.readFileSync(file, 'utf8')), red = all.filter((b) => b.say !== 'green');
-  for (const b of red) found(b.say, one, `${b.line}  ${b.name.slice(0, 110)}`, b.red);
+  for (const b of red) found(b.say, one, `${b.line}  ${b.name.slice(0, 110)}`, [...b.red, ...b.beside.map((l) => `red beside others alone: ${l}`)]);
   count(many, all.length, red.length);
 }
 
 console.log(`Each check's own words: ${logs}`);
 for (const k of KINDS.filter((x) => kinds.includes(x))) await DO[k]();
 const unmet = (only ?? []).filter((w) => !met.has(w));
-console.log(`\n${counts.join('\n')}\n\n${list.length} red${only || kinds.length < KINDS.length ? '. This was not everything' : ''}:`);
+console.log(`\n${counts.join('\n')}\n\n${list.filter((r) => r.say.startsWith('red')).length} red, ${list.filter((r) => r.say.startsWith('skipped')).length} with skipped checks${only || kinds.length < KINDS.length ? '. This was not everything' : ''}:`);
 for (const r of list) {
   console.log(`${r.say}  ${r.what}  ${r.name}`);
   for (const l of r.red) console.log(`    ${l.slice(0, 200)}`);
 }
 if (unmet.length) console.error(`\nNothing in these kinds has a name like that, so it was not checked: ${unmet.join(', ')}`);
-process.exitCode = unmet.length ? 2 : list.some((r) => r.say === 'red, new') ? 1 : 0;
+process.exitCode = unmet.length ? 2 : list.some((r) => r.say.endsWith(', new')) ? 1 : 0;

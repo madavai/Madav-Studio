@@ -85,6 +85,14 @@ test('a run: every block is counted, a red one runs again alone, and a new red o
   assert.match(r.stdout, /red, new\s+thrown.*\n\s+stopped by an error: Error: stopped/);
   assert.deepEqual(fs.readdirSync(path.join(dir, 'tools')).sort(), ['check-block.js', 'check-served.js'], 'nothing is left behind');
 });
+test('a further line that is red only beside others is shown in a known red block', () => {
+  const once = 'const f = __dirname + "/../twice"; const was = fs.existsSync(f); fs.writeFileSync(f, ""); check(was, "a slow line  (" + Date.now() + ")"); check(false, "the figure stays  (" + Date.now() + ")");';
+  const r = walk(project([['old fault', once]], KNOWN.map((k) => ({ ...k, block: 'old fault' }))));
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  assert.match(r.stdout, /red, known .*old fault/);
+  assert.match(r.stdout, /red beside others alone: a slow line/);
+  assert.doesNotMatch(r.stdout, /red beside others alone: the figure stays/);
+});
 test('a run with known red ones alone passes, and still names them', () => {
   const r = walk(project([['good', 'check(true, "a");'], ['old fault', 'check(false, "the figure stays");']], KNOWN.map((k) => ({ ...k, block: 'old fault' }))));
   assert.equal(r.status, 0, r.stdout + r.stderr);

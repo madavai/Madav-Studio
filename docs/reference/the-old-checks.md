@@ -9,7 +9,7 @@ All of it ran on 28 December 2026 on a machine with 4 cores. Nothing in `old-stu
 
 | Kind | How many | How it ran on the copy |
 |---|---|---|
-| **Unit checks**, `tests/test_*.py` | 214 files, 1,028 checks | All 214 files pass. One check is skipped, here and in the old Studio: `test_brand`, the emblem, because no emblem is plugged in. |
+| **Unit checks**, `tests/test_*.py` | 214 files, 1,028 checks | All 214 files pass, but for one check in `test_brand`: it is skipped, here and in the old Studio, because no emblem is plugged in. 208 of the files are run from now on. |
 | **Check programs**, `tools/check-*` and `*-check.js` | 188 | The unit checks start all but two. Those two, `check-fictional.mjs` and `check-parts.mjs`, pass. |
 | **The colours and sizes**, `tools/tokens.py --check` | 1 | Passes. |
 | **The walk** through the app in a browser, `tools/check-served.js` | an opening, 558 blocks and an end | 541 blocks pass, and the opening with the end. 17 are red, two of them by turns. |
@@ -23,26 +23,31 @@ What does not pass has an entry of its own, each with what it tries, what it sho
 
 ## The checks of the old rule pages, not of the app
 
-They pass today. They hold the old project's rules and ways of working, which are not this project's. **Whether they stay behind is not decided here**: a session that did not build this decides, and its answer is written into this table.
+Decided by the reviewer of step 3, a session that did not build it, on 28 December 2026.
 
-| Unit check | What it tests | Decided |
-|---|---|---|
-| `test_rules` (5) | The old `CLAUDE.md`, `AGENTS.md` and `.claude/rules/`: their parts, lengths and paths. | open |
-| `test_adr` (3) | The form of the old skills and decision pages. | open |
-| `test_handover_lock` (39) | A hook of the old sessions, `.claude/hooks/handover_lock.py`. | open |
-| `test_one_step` (18) | A hook of the old sessions, `.claude/hooks/one_step.py`. | open |
-| `test_older_checks` (7) | A hook of the old sessions, `.claude/hooks/older_checks.py`. | open |
-| `test_points_list` (34) | The old list of points and its scripts: `tools/points-list.py`, `tools/pointsrule.py`, `docs/points.md`. | open |
+**Six unit files stay behind.** They test only the old project's rules and ways of working, which are not this project's. `node tools/old-red.mjs` leaves them out by name; the names stand in `tools/old-red-known.json` alone. Nothing in `old-studio/` was changed or taken away for it.
 
-**In part.** These test the app too, so the file as a whole cannot stay behind:
-
-| Unit check | The part that is not the app |
+| Unit check | What it tests |
 |---|---|
-| `test_points` | The form of the old list of points and its tracker. The rest presses the app. |
-| `test_names`, `test_oldnames` | They look for names that may not be used, in the old documents as well as in the code. |
-| `test_sec` | Four of its checks read the old `.github/workflows/`. |
-| `test_inbox` | One of its checks reads the old `.github/workflows/refresh-data.yml`. |
-| `test_workspace`, `test_panel_before` | They test the app, and read an old document to do it: `docs/workspace-contract.md`, `docs/briefs/PN1-list.json`. |
+| `test_rules` (5) | The old `CLAUDE.md`, `AGENTS.md` and `.claude/rules/`: their parts, lengths and paths. |
+| `test_adr` (3) | The form of the old skills and decision pages. |
+| `test_handover_lock` (39) | A hook of the old sessions, `.claude/hooks/handover_lock.py`. |
+| `test_one_step` (18) | A hook of the old sessions, `.claude/hooks/one_step.py`. |
+| `test_older_checks` (7) | A hook of the old sessions, `.claude/hooks/older_checks.py`. |
+| `test_points_list` (34) | The old list of points and its scripts: `tools/points-list.py`, `tools/pointsrule.py`, `docs/points.md`. |
+
+**Eight run whole**, because they test the app too. When an old page they read is taken away, the last column says what still counts:
+
+| Unit check | The part that is not the app | What it is kept for |
+|---|---|---|
+| `test_points` | The form of the old list of points and its tracker. | The three checks that press the app in a browser. |
+| `test_names`, `test_oldnames` | They look for names that may not be used in the old documents too. | The code. |
+| `test_sec` | Three checks read the old `.github/workflows/`. | All but those three. |
+| `test_inbox` | Three checks (the class `Job`) read the old `.github/workflows/refresh-data.yml`. | All but those three. |
+| `test_workspace`, `test_panel_before` | None: they read an old document to test the app, `docs/workspace-contract.md` and `docs/briefs/PN1-list.json`. | The whole file. |
+| `test_help` | `check-help.mjs`, part 6, reads the old plan `docs/plan-editor.md`. Its part 7 and `make-guide.mjs --check` read `docs/guide/how-to.md`. | All but part 6 and the guide. |
+
+`test_sec` and `test_inbox` read `old-studio/.github/workflows/` as they load: without that folder the whole file is red, not only the three.
 
 ## What the machine needs
 
@@ -50,12 +55,14 @@ They pass today. They hold the old project's rules and ways of working, which ar
 |---|---|---|
 | **Python 3**, its standard library | 3.13.18 | No page is built, and no unit check runs. |
 | **Node** | 22.24.0 | No check program runs. |
-| **Playwright** and its Chromium | 1.63.0, the version `old-studio/package.json` names | No walk, no points. 16 unit files are red, and others skip their part in the browser **without being red**: a skip is not a pass. |
-| **LibreOffice** | 24.2.7 | `tools/check-deckfile.mjs` does not open the downloaded file in another program, and is **not red** for it. |
+| **Playwright** and its Chromium | 1.63.0, the version `old-studio/package.json` names | No walk, no points. 16 unit files are red, and others skip their part in the browser **without being red**. `node tools/old-red.mjs` names each skipped check and fails for it. |
+| **LibreOffice** | 24.2.7 | `tools/check-deckfile.mjs` does not open the downloaded file in another program, and is **not red** for it. `node tools/old-red.mjs` names it as skipped. |
 
 This machine has all of it when a session starts. GitHub's machine has no browser.
 
-## Why this project's gate does not run them
+## What this project's gate runs of them
 
-The gate gives each command 150 seconds. The unit checks take 50 minutes here, four at once. On a machine with no browser they still take 18 minutes, four at once: one file alone (`test_twotables`) takes 8, and 16 files are red.
-No check was cut or left out to make them fit. They would need a job of their own on GitHub, with a browser.
+Three that need no browser: the colours and sizes, `check-fictional.mjs`, and that the page kept in `old-studio/` is the one its files build. Together about 40 seconds.
+
+The unit checks stay out. The gate gives each command 150 seconds, and they take 50 minutes here, four at once. On a machine with no browser they still take 18 minutes, one file alone (`test_twotables`) takes 8, and 16 files are red.
+No check was cut to make them fit. What a job of their own needs: `docs/reference/how-the-move-goes.md`, "Which checks, and when".

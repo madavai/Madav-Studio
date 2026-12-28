@@ -68,6 +68,9 @@ export function firstLines(old, app) {
   return (app ? appBlocks(walk, JSON.parse(fs.readFileSync(path.join(old, 'tools/walk-app.json'), 'utf8')).blocks) : cut(walk).blocks).map((b) => b.name);
 }
 
+// What a red line says, without the figures it adds, which differ from run to run.
+const wordsOf = (line) => line.split('  (')[0];
+
 // One block's result: `first` is its run beside others, `again` its run alone (only where the first was red).
 export function verdict(block, first, again, known) {
   if (first.ok) return { say: 'green' };
@@ -75,7 +78,8 @@ export function verdict(block, first, again, known) {
   const red = (again ?? first).red;
   const k = known.find((e) => block.name.startsWith(e.block));
   const all = k && red.length > 0 && red.every((r) => k.red.some((l) => r.startsWith(l)));
-  return all ? { say: 'red, known', red, known: k } : { say: 'red, new', red };
+  const still = new Set(red.map(wordsOf)), beside = again ? first.red.filter((r) => !still.has(wordsOf(r))) : [];
+  return { say: all ? 'red, known' : 'red, new', red, ...(all && { known: k }), ...(beside.length && { beside }) };
 }
 
 // Runs one program of the old Studio with a temporary folder of its own, and keeps what it wrote.
@@ -156,7 +160,7 @@ async function main(args) {
   } finally { fs.rmSync(openingFile, { force: true }); }
 
   const results = jobs.map((j) => ({ ...j, ...verdict(j.block, j.first, j.again, known) }));
-  if (resultsAt) fs.writeFileSync(resultsAt, JSON.stringify(results.map((r) => ({ line: r.block.line, name: r.block.name, say: r.say, red: r.red ?? [] })), null, 1));
+  if (resultsAt) fs.writeFileSync(resultsAt, JSON.stringify(results.map((r) => ({ line: r.block.line, name: r.block.name, say: r.say, red: r.red ?? [], beside: r.beside ?? [] })), null, 1));
   const of = (say) => results.filter((r) => r.say === say);
   console.log(`\n${todo.length} of ${all.length} blocks${opens ? ' and the opening with the end' : ''} ran${only ? '. This is not the full walk' : ''}: `
     + `${results.reduce((n, r) => n + r.first.checks, 0)} checks, ${Math.round((Date.now() - start) / 60000)} minutes.`);
@@ -166,6 +170,7 @@ async function main(args) {
     console.log(`\n${r.say}${whose}  ${r.block.name.slice(0, 140)}  (line ${r.block.line})`);
     if (r.known) console.log(`    why: ${r.known.why}`);
     for (const l of r.red.length ? r.red : ['it ended without saying why: read its words in the folder above']) console.log(`    ${l.slice(0, 300)}`);
+    for (const l of r.beside ?? []) console.log(`    red beside others alone: ${l.slice(0, 300)}`);
   }
   return of('red, new').length ? 1 : 0;
 }
