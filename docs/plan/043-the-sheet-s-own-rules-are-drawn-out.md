@@ -1,7 +1,7 @@
 # 43. The sheet's own rules are drawn out
 
 - State: Wish
-- When: Later
+- When: Next
 - Stage: 3. The ground is drawn out
 - Waits for: 32
 

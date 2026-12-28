@@ -1,7 +1,7 @@
 # 84. The chart's forms: move 1 of 3
 
 - State: Wish
-- When: Later
+- When: Next
 - Stage: 4. The things are cut and moved
 - Waits for: 68, 83
 

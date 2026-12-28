@@ -1,7 +1,7 @@
 # 38. Counting: move 1 of 5
 
 - State: Wish
-- When: Later
+- When: Next
 - Stage: 3. The ground is drawn out
 - Waits for: 31
 

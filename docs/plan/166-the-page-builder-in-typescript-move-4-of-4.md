@@ -1,7 +1,7 @@
 # 166. The page builder in TypeScript: move 4 of 4
 
 - State: Wish
-- When: Later
+- When: Next
 - Stage: 9. The last steps
 - Waits for: 49, 165
 

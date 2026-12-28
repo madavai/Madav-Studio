@@ -1,7 +1,7 @@
 # 203. The checks that press the app in TypeScript: part 14 of 26
 
 - State: Wish
-- When: Later
+- When: Next
 - Stage: 9. The last steps
 - Waits for: 167
 

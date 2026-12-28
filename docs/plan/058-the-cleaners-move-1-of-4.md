@@ -1,7 +1,7 @@
 # 58. The cleaners: move 1 of 4
 
 - State: Wish
-- When: Later
+- When: Next
 - Stage: 3. The ground is drawn out
 - Waits for: 42, 43, 49, 56
 

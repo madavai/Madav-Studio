@@ -1,7 +1,7 @@
 # 140. Dashboard: move 4 of 4
 
 - State: Wish
-- When: Later
+- When: Next
 - Stage: 7. The processes and what runs
 - Waits for: 139
 

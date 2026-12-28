@@ -1,7 +1,7 @@
 # 179. The unit checks in TypeScript: part 12 of 22
 
 - State: Wish
-- When: Later
+- When: Next
 - Stage: 9. The last steps
 - Waits for: 167
 

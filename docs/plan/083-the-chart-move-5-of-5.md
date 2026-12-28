@@ -1,7 +1,7 @@
 # 83. The chart: move 5 of 5
 
 - State: Wish
-- When: Later
+- When: Next
 - Stage: 4. The things are cut and moved
 - Waits for: 82
 

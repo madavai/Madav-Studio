@@ -1,7 +1,7 @@
 # 217. The full walk after the move
 
 - State: Wish
-- When: Later
+- When: Next
 - Stage: 9. The last steps
 - Waits for: 216
 

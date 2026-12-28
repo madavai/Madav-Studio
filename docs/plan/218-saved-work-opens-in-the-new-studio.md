@@ -1,7 +1,7 @@
 # 218. Saved work opens in the new Studio
 
 - State: Wish
-- When: Later
+- When: Next
 - Stage: 10. People move to the new Studio
 - Waits for: 217
 

@@ -1,7 +1,7 @@
 # 153. The reader of a file draws and counts with the app
 
 - State: Wish
-- When: Later
+- When: Next
 - Stage: 8. What is written twice is made one
 - Waits for: 146
 

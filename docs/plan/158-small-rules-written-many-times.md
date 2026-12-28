@@ -1,7 +1,7 @@
 # 158. Small rules written many times
 
 - State: Wish
-- When: Later
+- When: Next
 - Stage: 8. What is written twice is made one
 - Waits for: 42
 

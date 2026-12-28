@@ -1,7 +1,7 @@
 # 93. The free page: move 2 of 2
 
 - State: Wish
-- When: Later
+- When: Next
 - Stage: 5. The layouts are cut and moved
 - Waits for: 92
 

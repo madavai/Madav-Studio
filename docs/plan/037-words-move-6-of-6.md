@@ -1,7 +1,7 @@
 # 37. Words: move 6 of 6
 
 - State: Wish
-- When: Later
+- When: Next
 - Stage: 3. The ground is drawn out
 - Waits for: 23, 28, 36
 

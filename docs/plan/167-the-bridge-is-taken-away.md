@@ -1,7 +1,7 @@
 # 167. The bridge is taken away
 
 - State: Wish
-- When: Later
+- When: Next
 - Stage: 9. The last steps
 - Waits for: 46, 64, 91, 133, 140, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 161, 162
 

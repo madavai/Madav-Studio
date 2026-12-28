@@ -1,7 +1,7 @@
 # 104. Bring in: move 1 of 3
 
 - State: Wish
-- When: Later
+- When: Next
 - Stage: 6. The tools are cut and moved
 - Waits for: 81
 

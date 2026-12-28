@@ -1,7 +1,7 @@
 # 31. Figures and dates: move 2 of 2
 
 - State: Wish
-- When: Later
+- When: Next
 - Stage: 3. The ground is drawn out
 - Waits for: 30
 

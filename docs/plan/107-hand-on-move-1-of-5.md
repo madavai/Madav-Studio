@@ -1,7 +1,7 @@
 # 107. Hand on: move 1 of 5
 
 - State: Wish
-- When: Later
+- When: Next
 - Stage: 6. The tools are cut and moved
 - Waits for: 88, 90, 99
 

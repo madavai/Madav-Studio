@@ -1,7 +1,7 @@
 # 65. Typography is drawn out
 
 - State: Wish
-- When: Later
+- When: Next
 - Stage: 4. The things are cut and moved
 - Waits for: 15, 61
 

@@ -1,7 +1,7 @@
 # 132. Working together: what exists: move 1 of 2
 
 - State: Wish
-- When: Later
+- When: Next
 - Stage: 6. The tools are cut and moved
 - Waits for: 119, 130
 

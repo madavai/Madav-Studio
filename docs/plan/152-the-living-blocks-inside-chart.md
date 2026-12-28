@@ -1,7 +1,7 @@
 # 152. The living blocks inside Chart
 
 - State: Wish
-- When: Later
+- When: Next
 - Stage: 8. What is written twice is made one
 - Waits for: 83, 89
 

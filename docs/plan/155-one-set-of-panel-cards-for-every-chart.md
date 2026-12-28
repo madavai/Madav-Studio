@@ -1,7 +1,7 @@
 # 155. One set of panel cards for every chart
 
 - State: Wish
-- When: Later
+- When: Next
 - Stage: 8. What is written twice is made one
 - Waits for: 101
 

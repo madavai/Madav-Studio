@@ -1,7 +1,7 @@
 # 72. Shape: move 2 of 2
 
 - State: Wish
-- When: Later
+- When: Next
 - Stage: 4. The things are cut and moved
 - Waits for: 12, 69, 71
 

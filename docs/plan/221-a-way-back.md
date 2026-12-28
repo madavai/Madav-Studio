@@ -1,7 +1,7 @@
 # 221. A way back
 
 - State: Wish
-- When: Later
+- When: Next
 - Stage: 10. People move to the new Studio
 - Waits for: 220
 

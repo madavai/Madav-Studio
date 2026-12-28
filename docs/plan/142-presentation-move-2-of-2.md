@@ -1,7 +1,7 @@
 # 142. Presentation: move 2 of 2
 
 - State: Wish
-- When: Later
+- When: Next
 - Stage: 7. The processes and what runs
 - Waits for: 141
 

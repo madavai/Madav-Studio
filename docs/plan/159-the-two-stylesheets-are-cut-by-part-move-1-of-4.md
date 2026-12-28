@@ -1,7 +1,7 @@
 # 159. The two stylesheets are cut by part: move 1 of 4
 
 - State: Wish
-- When: Later
+- When: Next
 - Stage: 8. What is written twice is made one
 - Waits for: 103, 106, 116, 127, 131, 146
 

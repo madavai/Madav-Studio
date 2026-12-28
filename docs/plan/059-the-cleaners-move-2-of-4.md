@@ -1,7 +1,7 @@
 # 59. The cleaners: move 2 of 4
 
 - State: Wish
-- When: Later
+- When: Next
 - Stage: 3. The ground is drawn out
 - Waits for: 58
 

@@ -1,7 +1,7 @@
 # 42. Counting: move 5 of 5
 
 - State: Wish
-- When: Later
+- When: Next
 - Stage: 3. The ground is drawn out
 - Waits for: 41
 

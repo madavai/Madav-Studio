@@ -1,7 +1,7 @@
 # 78. The table: move 4 of 4
 
 - State: Wish
-- When: Later
+- When: Next
 - Stage: 4. The things are cut and moved
 - Waits for: 77
 

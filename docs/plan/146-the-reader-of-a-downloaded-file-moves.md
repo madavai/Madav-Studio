@@ -1,7 +1,7 @@
 # 146. The reader of a downloaded file moves
 
 - State: Wish
-- When: Later
+- When: Next
 - Stage: 7. The processes and what runs
 - Waits for: 125
 

@@ -1,7 +1,7 @@
 # 99. The right panel: move 1 of 3
 
 - State: Wish
-- When: Later
+- When: Next
 - Stage: 6. The tools are cut and moved
 - Waits for: 95, 96
 

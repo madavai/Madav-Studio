@@ -1,7 +1,7 @@
 # 115. Find, ideas and help: move 2 of 3
 
 - State: Wish
-- When: Later
+- When: Next
 - Stage: 6. The tools are cut and moved
 - Waits for: 62, 114
 

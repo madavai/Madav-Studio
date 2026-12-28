@@ -1,7 +1,7 @@
 # 113. The filter: move 2 of 2
 
 - State: Wish
-- When: Later
+- When: Next
 - Stage: 6. The tools are cut and moved
 - Waits for: 112
 

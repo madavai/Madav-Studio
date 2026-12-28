@@ -1,7 +1,7 @@
 # 220. The new Studio takes the place of the old
 
 - State: Wish
-- When: Later
+- When: Next
 - Stage: 10. People move to the new Studio
 - Waits for: 219
 

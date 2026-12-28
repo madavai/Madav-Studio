@@ -1,7 +1,7 @@
 # 98. The parts of the screen: move 3 of 3
 
 - State: Wish
-- When: Later
+- When: Next
 - Stage: 6. The tools are cut and moved
 - Waits for: 97
 
