@@ -1,12 +1,11 @@
 # 284. The old Studio's unit checks run on GitHub's machine
 
-- State: Wish
-- When: Next
+- State: Ready
+- When: Now
+- Agreed: 28 December 2026, "Agree with the sorting"
 - Stage: 2. The knots are opened
 
 ## What we agreed
-
-(not agreed yet: the owner sees where it is placed first, decision 58)
 
 The old Studio's 208 unit check files that test the app run by themselves on GitHub's machine for every pull request, as a job of their own beside the gate.
 
@@ -40,6 +39,7 @@ The walk in a browser and the pressed points: they stay with the full walk at th
 
 ### You asked
 
+28 December 2026: "Agree with the sorting" (where each of steps 245 to 284 is placed).
 28 December 2026: the step 3 the owner agreed says "The quick ones become part of Madav-Studio's own gate"; the unit checks did not fit there.
 
 ### Agent understood
@@ -56,7 +56,7 @@ None.
 
 ### Still open
 
-Where it is placed: the owner sees the sorting before anything is mended (decision 58).
+None.
 
 ## Reference
 

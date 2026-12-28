@@ -6,8 +6,6 @@
 
 ## What we agreed
 
-(not agreed yet: the owner sees where it is placed first, decision 58)
-
 The list of slides beside a slide that is being read jumps back to the top. The old Studio's last full test found it by hand; no check is red for it.
 
 It is mended, with a check that fails without the mend.
@@ -38,6 +36,7 @@ Nothing else of the old full test's list.
 
 ### You asked
 
+28 December 2026: "Agree with the sorting" (where each of steps 245 to 284 is placed).
 28 December 2026: "Write every red check from step 3 as its own step for Later in stage 11, so that none lives only in a list." 28 December 2026: "Yes" (sorted into three places, the sorting shown to him first).
 
 ### Agent understood
@@ -55,7 +54,7 @@ None.
 
 ### Still open
 
-Where it is placed: the owner sees the sorting before anything is mended (decision 58).
+None.
 
 ## Reference
 
