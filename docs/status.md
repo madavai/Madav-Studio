@@ -8,7 +8,7 @@ It is for agents. The owner reads his own page, which takes "In one line" and "W
 
 ## In one line
 
-You agreed with the blueprint on 28 December 2026, and the move has begun. Stage 1 is being built: steps 2 to 8. Step 2 is done: the copy of the old Studio stands in the project. Step 5, the guard of the tiers, is being mended after its review. Step 3 is next.
+You agreed with the blueprint on 28 December 2026, and the move has begun. Stage 1 is being built: steps 2 to 8. Steps 2 and 5 are done: the copy of the old Studio and the guard of the tiers. Steps 3 and 4 are being built. You chose esbuild for step 6.
 
 ## Which build
 
@@ -23,28 +23,32 @@ It took over from `session_01R7sWUJiS4t6Wjso1Si98Nv`, which has stopped: if the 
 
 - Step 1, with the blueprint, the plan and the reference pages: pull request 4.
 - Step 2, the old Studio is brought over unchanged: pull request 15, on `main` as `a3da7fe`. Its worker and its reviewer have ended.
+- Step 5, the guard of the tiers: pull request 16, on `main` as `e265f90`. Its worker and its reviewer have ended.
 
 ## Running
 
-- Step 5, the guard of the tiers: built by worker `session_01R7sWUKnbNB9rrdnhGLF2rd`, pull request 16, branch `claude/step-5-the-guard-of-the-tiers`, commit `27eba8e`.
-  Reviewer `session_01R7sWUKerXeLgkFDttPxLZ9`: one gap at `27eba8e`. `tools/check-tiers.mjs`, lines 92 to 97: a part reached by a path through `node_modules` is not seen (also a style's `@import` by such a path or with "~", and an "imports" entry of `package.json`).
-  Needed: each refused, with a line each in the check "a use is seen however it is written". The same worker mends it in pull request 16 (told 06:59 UTC), then the reviewer looks again. Both report to the second coordinator.
-  The three stricter readings of the builder are inside the brief.
+- Step 3, the old Studio's checks run here: worker `session_01R7sWUJSLgTNCC2QAsKJSm3`, started 07:03 UTC, `claude-opus-5-6` at `high`, branch `claude/step-3-the-old-studio-s-checks-run-here`. No pull request yet.
+  Its reviewer also decides on each check that tests the old project's rule pages and not the app: does it stay behind?
+- Step 4, every file has its place: worker `session_01R7sWUKRZLNnArDQBsxHey2`, started 07:11 UTC, `claude-fable-5-2` at `medium`, branch `claude/step-4-every-file-has-its-place`. No pull request yet.
+  It asks the coordinator the place of the eight uncertain files, the recommended place first. Each is the owner's to answer, as a selectable prompt.
 
 ### When a reviewer says "passes"
 
 1. Look that the pull request's checks are green on its newest commit, and that no other open pull request touches its files.
-2. Merge it (squash). Then on a coordinator's branch: the step is Done, with what the reviewer tried under "Tried"; it leaves "Running"; its brief is deleted; the report is made anew; the owner's link is updated.
+2. Merge it (squash), and archive the worker's and the reviewer's sessions: the owner asked for it on 28 December 2026, for every worker that completes.
+   Then on a coordinator's branch: the step is Done, with what the reviewer tried under "Tried"; it leaves "Running"; its brief is deleted; the report is made anew; the owner's link is updated.
 3. Gaps instead: a new worker on a new branch with the same number, and a changed brief (the skill `write-brief`).
 
 ## What comes next
 
-- The order of stage 1: step 5 is being mended. Step 3 is next (its brief is written, its worker starts once the brief is on `main`), then step 4, then steps 6 and 8, each as soon as a worker is free, with a brief written first.
-  Step 6 starts once the owner has named its tool (the question below): his answer becomes a decision, and the brief names the tool and its exact version. If it is not answered when a worker is free, step 8 goes first.
+- The order of stage 1: steps 3 and 4 run, two workers at once. Then steps 6 and 8, each as soon as a worker is free, with a brief written first.
+  Step 6 is built with esbuild (decision 46): its brief names the exact version.
   Step 8: its worker adds the repository `madavai/madav-house-theme` to read, and runs the skill `update-theme`. It reports the theme's date; the coordinator writes "The House theme" and "Screens" into `CLAUDE.md`. `old-studio/` is no screen for that check.
 - Each pull request of a worker is reviewed by a session of its own, tagged `reviewer`, before it merges. The step is Done when the reviewer has tried every line and it stands under "Tried".
 - The coordinator's own changes go on a branch `claude/coordinator-<number>`, a new one after each merge: a forced push is not allowed here.
-- The memory check counts to 400,000 tokens. At 70% no worker starts, and the build is handed over (decision 43). Step 7 waits for steps 2 and 6.
+- The memory check counts wrongly, to 400,000 tokens, and is repaired in the template. No handover on its count: one compact is allowed, then a handover at 70% of the second round (decision 45).
+  If it refuses a new worker, wait for the repair on `main` and merge it in. Step 7 waits for steps 2 and 6.
+- The sessions of steps 2 and 5 (two workers, two reviewers) are archived.
 - The briefs: `docs/briefs/`, one a step, written before its worker starts. A worker is a session of its own, tagged `worker`; a reviewer too, tagged `reviewer`.
 - The old Studio is `DTCKit/DTCKit`, branch `main`. The owner paused it on 28 December 2026, 06:20 UTC ("Pause everything."). Its newest state then: `0bb31357`, 2,183 files outside `private/`.
   Five pull requests are open and paused there, half done (its numbers 1499 to 1502 and 1504). They are not on its main branch, so they are not in the copy. By decision 13 they are done after the move.
@@ -78,17 +82,11 @@ None in the product. In the tools: the memory check counts to 400,000 tokens, an
 
 - Read little. The blueprint, stage 1, the tools and the notices of the pull requests took 265,000 tokens here in 35 minutes. This file, the skill of the moment and the step being briefed are enough.
 - Every notice of a pull request this session opens costs about 1,200 tokens. Read a worker's pull request with one call, never its whole diff.
-- If the owner answers the question below in the old coordinator's chat, it sends his words on.
+- If the owner writes in the first coordinator's chat, it sends his words on. It did so for decision 46.
 
 ## Waiting for the owner
 
-### Which tool turns the TypeScript parts into the page?
-
-Step 6 needs one tool from outside, free to use, held at one exact version. It is named to you before it is taken. No worker waits for this yet.
-
-- **esbuild** (recommended). Licence: MIT, free. For: one small program with nothing else behind it, so it is easy to hold at one version and gives the same page on every computer. Against: it joins the files and does not check the types: the type check the project has does that.
-- **Rollup**. Licence: MIT, free. For: widely used, many add-ons. Against: it needs several add-ons to read TypeScript, so there are more outside pieces to hold at one version.
-- **No tool from outside**: we write the joiner ourselves. For: nothing from outside. Against: weeks of work that is already done elsewhere, and faults of our own in the one place every part goes through.
+None.
 
 ## Questions waiting for their step
 

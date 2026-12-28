@@ -44,9 +44,14 @@ About 46 parts. The chart is three parts because the template allows a part at m
 - One small file a step; no step built before it says what good looks like.
 - One worker a step, a reviewer who did not build it, a handover by itself.
 
+### Already added by this project
+
+- **The guard of the tiers:** `node tools/check-tiers.mjs`, which the gate runs too. The template knows front doors, not tiers.
+  It reads what each part uses, in its code and its `package.json`, and fails when a part uses what the table above does not allow.
+  A part is judged from the moment its folder is there with a tier's word in its name. Without one it is not judged, and the guard names it.
+
 ### To be added by this project
 
-- **The guard of the tiers.** The template knows front doors, not tiers. A check reads each part's list of what it uses and fails when a part looks up or a process uses another process.
 - **Tools for a page in a browser.** The starter runs TypeScript in Node alone. Studio needs a bundler for the page and a browser for the walk, each pinned.
 - **The same build on every computer**, as a check.
 - **The old Studio's own checks**, run after every part moved.

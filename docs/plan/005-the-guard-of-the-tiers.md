@@ -1,6 +1,6 @@
 # 5. The guard of the tiers
 
-- State: Building
+- State: Done
 - When: Now
 - Agreed: 28 December 2026, "I agree with the blueprint. Start building."
 - Stage: 1. Before the move
@@ -62,4 +62,14 @@ None.
 
 ## Tried
 
-None.
+28 December 2026, by a reviewer who did not build it. Pull request 16, looked at twice: the first look found one gap, which was mended.
+
+A ground part was made to use a tool, a thing and a process, one at a time. The guard and the gate failed each time, with a plain sentence: "The ground uses other parts of the ground only."
+A process was made to use another process, by its name and by a path through `node_modules`. Both failed: "... and never another process."
+A part without a tier's word in its name, using a tool, was named as not judged and passed. Renamed to begin with `ground-`, it was refused at once.
+`packages/core` is named as not judged in every run. Eleven names that only look like a tier are not judged either, and are named.
+A process handed a tool's value to a function of a ground part: the whole gate passed.
+The gap of the first look: a part reached by a path through `node_modules`, by a style's `@import` or `url()`, with "~", or by an "imports" entry of `package.json` was not seen. Each is refused now.
+All 47 parts were tried against each other by name, 2,162 pairs: no difference from the table. Nine damaged versions of the guard were each caught by its own checks.
+The project's checks all passed: the shape check, the tools' tests 91 of 91, the types, `npm test` 2 of 2, the gate. No older check was changed.
+Not seen by the guard, and named in the pull request: a path put together from pieces, and set-ups in `tsconfig.json`.
