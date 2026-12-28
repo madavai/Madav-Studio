@@ -8,7 +8,7 @@ It is for agents. The owner reads his own page, which takes "In one line" and "W
 
 ## In one line
 
-You agreed with the blueprint on 28 December 2026, and the move has begun. Stage 1 is being built: steps 2 to 8. Steps 2 and 5 are done: the copy of the old Studio stands in the project, and the guard of the tiers holds. Step 3, the old Studio's checks, and step 4, the list of every file's place, are being built. You chose esbuild for step 6.
+You agreed with the blueprint on 28 December 2026, and the move has begun. Stage 1 is being built: steps 2 to 8. Steps 2 and 5 are done: the copy of the old Studio and the guard of the tiers. Steps 3 and 4 are being built. You chose esbuild for step 6.
 
 ## Which build
 
