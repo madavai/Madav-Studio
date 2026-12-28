@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // The page builder. It turns what runs in apps/, with the parts it uses by their names, into a page for a browser.
 // An app has a page when it holds src/page.html: that file and src/page.ts become dist/<app>/index.html and page.js.
+// Its own style sheet is src/page.css, where it has one. A page that loads "theme.css" gets the House theme beside it (theme-sheet.mjs).
 //   npm run build                            makes the page in dist/, which is not committed
 //   node tools/build-page.mjs --check        two folders give the same page, and it has the marks written down
 //   node tools/build-page.mjs --write-marks  writes the marks down anew, after the page was changed on purpose
@@ -11,6 +12,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
+import { PLACE } from './theme.mjs';
+import { themeFiles } from './theme-sheet.mjs';
 
 // One line a built file, its SHA-256 and its name: `sha256sum -c ../tools/page-marks.txt` in dist/ reads it too.
 export const MARKS = 'tools/page-marks.txt';
@@ -26,7 +29,7 @@ export async function buildPages(folder) {
     const html = fs.readFileSync(path.join(src, 'page.html'), 'utf8').replace(/\r\n/g, '\n');
     const { outputFiles } = await build({
       absWorkingDir: root,             // the names of files inside the page are counted from here, never from the computer
-      entryPoints: [path.join(src, 'page.ts')],
+      entryPoints: ['page.ts', 'page.css'].map((f) => path.join(src, f)).filter((f) => fs.existsSync(f)),
       outdir: path.join(root, OUT, app),
       bundle: true,
       format: 'iife',                  // one plain script, so that the page also opens from a folder, without a server
@@ -40,6 +43,7 @@ export async function buildPages(folder) {
       if (!html.includes(`"${name}"`)) throw new Error(`apps/${app}/src/page.html does not load ${name}, which the build makes.`);
       pages.set(`${app}/${name}`, Buffer.from(file.contents));
     }
+    if (html.includes('"theme.css"')) for (const [name, bytes] of themeFiles(root)) pages.set(`${app}/${name}`, bytes);
     pages.set(`${app}/index.html`, Buffer.from(html));
   }
   return pages;
@@ -61,7 +65,8 @@ export const marksOf = (pages) => [...pages.keys()].sort()
 function copyOf(root) {
   const dir = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'the-same-page-')));
   // The parts are linked under node_modules by their names. The links are taken as they are, so they lead to the copy's parts.
-  for (const what of ['package.json', 'tsconfig.json', 'apps', 'packages', 'node_modules/@madav-studio', MARKS]) {
+  for (const what of ['package.json', 'tsconfig.json', 'apps', 'packages', 'node_modules/@madav-studio', MARKS, PLACE]) {
+    if (what === PLACE && !fs.existsSync(path.join(root, what))) continue;   // a project without a screen has no theme
     fs.cpSync(path.join(root, what), path.join(dir, what), { recursive: true, verbatimSymlinks: true });
   }
   return dir;

@@ -1,0 +1,538 @@
+# What goes through the bridge
+
+Every name the old Studio's scripts hang on their one shared name (`PORTAL`), with the script that offers it and the scripts that ask for it.
+Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by hand. The whole of it, every file named: `apps/bridge/src/names.json`.
+
+## The count
+
+- **512 names** hang on the shared name.
+- **512 are still asked for** by an old script: 486 by their own name, 26 because the name they hang under is. This is what shrinks as the parts move.
+- 506 are still offered by an old script, 0 have moved. Of those that moved, **0 go through the bridge today**.
+- 6 are offered by no script: the old page builder or a check writes them.
+
+## How to read it
+
+- A name is a path under the shared name: `exact` is `PORTAL.exact`, and `shell.lang` is `PORTAL.shell.lang`, hung by another script than `shell` itself.
+- What is asked counts for the longest name that is offered: `PORTAL.exact.add(1, 2)` asks for `exact`.
+- A script that hands a name on whole (to a function, or `PORTAL.kpiHost[which]`) asks for everything that hangs under it too.
+- A name under another stays as long as the name it hangs under is asked for: the reader does not see every way through it. "Through its home" says so.
+- "Only where its home stands": the old script hangs it only if the name it hangs under is there (`if (PORTAL.history) PORTAL.history.moved = …`). The bridge hangs it the same way.
+- A script does not ask itself. Only `old-studio/templates/` is read: the old checks and the old page builder are not.
+- `workspace.js` walks over the whole shared name, so it asks for every name at the first level. It is counted in.
+
+## The names
+
+| Name | Offered by | Asked by |
+|---|---|---|
+| `RULES` | no script: the page builder or a check writes it | 2: `shell/documents.js`, `workspace.js` |
+| `SIGNS` | `shell.html` | 9: `canvas/files.js`, `canvas/sheetbook.js`, `cells.js` and 6 more |
+| `anywhere` | `anywhere.js` | 5: `editor/drawing.js`, `editor/pane.js`, `viewlink.js` and 2 more |
+| `assist` | `assist.js` | 6: `shell/bar.js`, `shell/documents.js`, `shell/shared.js` and 3 more |
+| `atlas` | `views/lib/widgets/model.js` | 7: `deckcharts.js`, `helpview.js`, `shell/views.js` and 4 more |
+| `away` | `away.js` | 9: `canvas/tabletools.js`, `editor/hero.js`, `menu.js` and 6 more |
+| `axes` | `views/lib/widgets/axes.js` | 6: `viewer.js`, `views/lib/widgets/coldraw.js`, `views/lib/widgets/kpi.js` and 3 more |
+| `barplan` | `barplan.js` | 5: `present/export.js`, `rowfit.js`, `shell/bar.js` and 2 more |
+| `beside` | `views/lib/widgets/beside.js` | 10: `viewer.js`, `views/lib/widgets/coldraw.js`, `views/lib/widgets/forms.js` and 7 more |
+| `blocks` | `blocks.js` | 27: `canvas/moving.js`, `canvas/objects.js`, `canvas/renderer.js` and 24 more |
+| `board` | `board.js` | 5: `views/lib/widgets/forms.js`, `views/lib/widgets/kpi.js`, `views/lib/widgets/lines.js` and 2 more |
+| `borders` | `views/lib/widgets/model.js` | 4: `deckcharts.js`, `shell/views.js`, `views/lib/widgets/cforms.js` and 1 more |
+| `brand` | `brand.js` | 12: `deckread.js`, `editor/files.js`, `editor/head.js` and 9 more |
+| `bringin` | `bringin.js` | 13: `assist.js`, `editor/gestures.js`, `editor/head.js` and 10 more |
+| `bringin.seam.drive` (only where its home stands) | `shell/drive.js` | through its home: 13 |
+| `bringin.seam.folder` (only where its home stands) | `shell/watched.js` | through its home: 13 |
+| `callouts` | `callouts.js` | 8: `canvas/objects.js`, `canvas/renderer.js`, `editor/notes.js` and 5 more |
+| `camera` | `camera.js` | 6: `canvas/guides.js`, `canvas/objects.js`, `editor/camstep.js` and 3 more |
+| `canvas` | `canvas/guides.js` | 103: `brand.js`, `callouts.js`, `canvas/forms.js` and 100 more |
+| `canvas.HAND` | `canvas/ownforms.js` | 7: `cells.js`, `deckfile.js`, `layouts.js` and 4 more |
+| `canvas.MERGES` | `canvas/forms.js` | 7: `cells.js`, `deckfile.js`, `layouts.js` and 4 more |
+| `canvas.SHADED` | `canvas/ownforms.js` | 9: `brand.js`, `cells.js`, `deckfile.js` and 6 more |
+| `canvas.UNITS` | `canvas/guides.js` | 9: `cells.js`, `deckfile.js`, `editor/drawing.js` and 6 more |
+| `canvas.adjust` | `canvas/forms.js` | 9: `cells.js`, `deckfile.js`, `editor/gestures.js` and 6 more |
+| `canvas.grow` | `canvas/grow.js` | 8: `cells.js`, `deckfile.js`, `editor/shapes.js` and 5 more |
+| `canvas.hand` | `canvas/ownforms.js` | 7: `cells.js`, `deckfile.js`, `layouts.js` and 4 more |
+| `canvas.handFx` | `canvas/ownforms.js` | 8: `cells.js`, `deckfile.js`, `layouts.js` and 5 more |
+| `canvas.inUnit` | `canvas/guides.js` | 8: `cells.js`, `deckfile.js`, `editor/drawing.js` and 5 more |
+| `canvas.join` | `canvas/guides.js` | 9: `cells.js`, `deckfile.js`, `editor/gestures.js` and 6 more |
+| `canvas.merge` | `canvas/forms.js` | 8: `cells.js`, `deckfile.js`, `editor/insert.js` and 5 more |
+| `canvas.nfCode` | `canvas/guides.js` | 8: `cells.js`, `deckfile.js`, `layouts.js` and 5 more |
+| `canvas.ofUnit` | `canvas/guides.js` | 8: `cells.js`, `deckfile.js`, `editor/drawing.js` and 5 more |
+| `canvas.order` | `canvas/guides.js` | 7: `cells.js`, `deckfile.js`, `layouts.js` and 4 more |
+| `canvas.outline` | `canvas/forms.js` | 8: `cells.js`, `deckfile.js`, `editor/insert.js` and 5 more |
+| `canvas.own` | `canvas/ownforms.js` | 15: `canvas/renderer.js`, `cells.js`, `deckfile.js` and 12 more |
+| `canvas.points` | `canvas/forms.js` | 11: `cells.js`, `deckfile.js`, `editor/gestures.js` and 8 more |
+| `canvas.series` | `canvas/guides.js` | 8: `cells.js`, `deckfile.js`, `editor/tables.js` and 5 more |
+| `canvas.smooth` | `canvas/forms.js` | 9: `cells.js`, `deckfile.js`, `editor/gestures.js` and 6 more |
+| `canvas.snap` | `canvas/guides.js` | 10: `cells.js`, `deckfile.js`, `editor/gestures.js` and 7 more |
+| `canvas.svgOf` | `canvas/forms.js` | 9: `cells.js`, `deckfile.js`, `editor/insert.js` and 6 more |
+| `canvas.tail` | `canvas/ownforms.js` | 9: `cells.js`, `deckfile.js`, `editor/gestures.js` and 6 more |
+| `canvas.unit` | `canvas/guides.js` | 8: `cells.js`, `deckfile.js`, `editor/drawing.js` and 5 more |
+| `canvas.win` | `canvas/window.js` | 13: `cells.js`, `deckfile.js`, `editor/dashpanel.js` and 10 more |
+| `canvas.wordsAt` | `canvas/forms.js` | 9: `cells.js`, `deckfile.js`, `editor/gestures.js` and 6 more |
+| `canvas.wordsIns` | `canvas/forms.js` | 8: `cells.js`, `deckfile.js`, `editor/shapes.js` and 5 more |
+| `cards` | `views/lib/widgets/cards.js` | 11: `editor/pane.js`, `editor/typing.js`, `shell/bar.js` and 8 more |
+| `cells` | `cells.js` | 30: `canvas/files.js`, `canvas/guides.js`, `canvas/objects.js` and 27 more |
+| `chapters` | `chapters.js` | 5: `shell/bar.js`, `views/lib/kpihost.js`, `views/lib/widgets/chead.js` and 2 more |
+| `chartCards` | `chartcards.js` | 3: `editor/chartpart.js`, `views/lib/widgets/options.js`, `workspace.js` |
+| `chead` | `views/lib/widgets/chead.js` | 5: `viewer.js`, `views/lib/widgets/headdraw.js`, `views/lib/widgets/heads.js` and 2 more |
+| `chipf` | `chipf.js` | 5: `editor/drawing.js`, `editor/motion.js`, `shell/slides.js` and 2 more |
+| `chooser` | `chooser.js` | 13: `editor/blocks.js`, `editor/drawing.js`, `editor/files.js` and 10 more |
+| `clearSpot` | `presenting.js` | 2: `present/corner.js`, `workspace.js` |
+| `code` | `shell.html` | 3: `ingest.js`, `shell/views.js`, `workspace.js` |
+| `code.got` | `shell.html` | through its home: 3 |
+| `colDraw` | `views/lib/widgets/coldraw.js` | 3: `viewer.js`, `views/lib/widgets/forms.js`, `workspace.js` |
+| `collect` | `collect.js` | 4: `shell/basket.js`, `views/lib/widgets/heads.js`, `views/lib/widgets/reading.js` and 1 more |
+| `colour` | `shell/head.js` | 11: `editor/dashpanel.js`, `editor/head.js`, `editor/panel.js` and 8 more |
+| `columns` | `views/lib/widgets/columns.js` | 3: `views/lib/widgets/lines.js`, `views/lib/widgets/pivots.js`, `workspace.js` |
+| `company` | no script: the page builder or a check writes it | 37: `anywhere.js`, `brand.js`, `canvas/renderer.js` and 34 more |
+| `core` | `core.js` | 37: `brand.js`, `bringin.js`, `chapters.js` and 34 more |
+| `core.tab` | `core.js` | 7: `chapters.js`, `shell/basket.js`, `shell/decks.js` and 4 more |
+| `currency` | `shell.html` | 4: `canvas/renderer.js`, `editor/drawing.js`, `shell/views.js` and 1 more |
+| `dashfit` | `dashfit.js` | 8: `present/export.js`, `present/pages.js`, `present/paging.js` and 5 more |
+| `dataAgain` | `views/data.js` | 5: `shell/documents.js`, `shell/slides.js`, `shell/versions.js` and 2 more |
+| `dataAt` | `views/data.js` | 2: `shell/documents.js`, `workspace.js` |
+| `dataTyping` | `views/data.js` | 2: `shell/documents.js`, `workspace.js` |
+| `datarules` | `datarules.js` | 4: `shell/documents.js`, `sources.js`, `views/data.js` and 1 more |
+| `dbOpen` | `dbopen.js` | 6: `ingest.js`, `shell/settings.js`, `shell/slides.js` and 3 more |
+| `dctl` | `views/lib/widgets/dctl.js` | 15: `canvas/moving.js`, `chipf.js`, `editor/motion.js` and 12 more |
+| `deckAppears` | `deckappears.js` | 2: `deckread.js`, `workspace.js` |
+| `deckCharts` | `deckcharts.js` | 4: `canvas/files.js`, `deckread.js`, `opendeck.js` and 1 more |
+| `deckIn` | `deckin.js` | 4: `opendeck.js`, `shell/shared.js`, `shell/templates.js` and 1 more |
+| `deckOpen` | `opendeck.js` | 3: `editor/files.js`, `shell/templates.js`, `workspace.js` |
+| `deckRead` | `deckread.js` | 4: `deckin.js`, `opendeck.js`, `shell/templates.js` and 1 more |
+| `deckStrip` | `views/lib/slide.js` | 2: `views/home.js`, `workspace.js` |
+| `deckfile` | `deckfile.js` | 3: `present/deck.js`, `present/export.js`, `workspace.js` |
+| `deckfind` | `deckfind.js` | 2: `editor/screen.js`, `workspace.js` |
+| `decksecs` | `decksecs.js` | 6: `editor/ends.js`, `editor/screen.js`, `filecut.js` and 3 more |
+| `dive` | `dive.js` | 6: `present/see.js`, `views/lib/slide.js`, `views/lib/widgets/heads.js` and 3 more |
+| `divider` | `shell/head.js` | 3: `editor/screen.js`, `views/lib/widgets/hand.js`, `workspace.js` |
+| `dlook` | `views/lib/widgets/dlook.js` | 11: `editor/sections.js`, `shell/slides.js`, `shell/themes.js` and 8 more |
+| `dmove` | `views/lib/widgets/dmove.js` | 7: `views/lib/widgets/hand.js`, `views/lib/widgets/heads.js`, `views/lib/widgets/kpi.js` and 4 more |
+| `docicon` | `docicon.js` | 3: `shell/archive.js`, `views/home.js`, `workspace.js` |
+| `docsAgain` | `views/home.js` | 3: `shell/slides.js`, `shell/watched.js`, `workspace.js` |
+| `docsKind` | `views/home.js` | 3: `shell/bar.js`, `shell/documents.js`, `workspace.js` |
+| `drive` | `drive.js` | 2: `shell/drive.js`, `workspace.js` |
+| `drive.keep` | `drive.js` | 1: `shell/drive.js` |
+| `dsteps` | `views/lib/widgets/dsteps.js` | 8: `views/lib/widgets/hand.js`, `views/lib/widgets/heads.js`, `views/lib/widgets/kpi.js` and 5 more |
+| `dyes` | `dyes.js` | 3: `gridsheet.js`, `views/data.js`, `workspace.js` |
+| `editor` | `editor/files.js` | 16: `deckfind.js`, `editor/ends.js`, `helpview.js` and 13 more |
+| `endless` | `endless.js` | 8: `canvas/moving.js`, `editor/blocks.js`, `editor/stepgal.js` and 5 more |
+| `exact` | `exact.js` | 28: `blocks.js`, `canvas/renderer.js`, `cells.js` and 25 more |
+| `eyelist` | `eyelist.js` | 3: `shell/shared.js`, `viewer.js`, `workspace.js` |
+| `farCame` | `views/lib/widgets/model.js` | 2: `views/sheet.js`, `workspace.js` |
+| `farCols` | `views/lib/widgets/model.js` | 2: `shell/templates.js`, `workspace.js` |
+| `farCopy` | `views/lib/widgets/model.js` | 7: `editor/drawing.js`, `editor/figin.js`, `editor/forks.js` and 4 more |
+| `farCorner` | `views/lib/widgets/model.js` | 1: `workspace.js` |
+| `farDashes` | `views/lib/widgets/model.js` | 2: `editor/drawing.js`, `workspace.js` |
+| `farEng` | `views/lib/widgets/model.js` | 3: `editor/drawing.js`, `views/home.js`, `workspace.js` |
+| `farField` | `views/lib/widgets/model.js` | 2: `views/lib/widgets/options.js`, `workspace.js` |
+| `farGo` | `views/lib/widgets/model.js` | 4: `chapters.js`, `editor/drawing.js`, `editor/figin.js` and 1 more |
+| `farNew` | `views/lib/widgets/model.js` | 4: `editor/blocks.js`, `editor/drawing.js`, `editor/shapes.js` and 1 more |
+| `farNode` | `views/lib/widgets/model.js` | 10: `anywhere.js`, `editor/drawing.js`, `present/pview.js` and 7 more |
+| `farNode.dots` | `views/lib/widgets/model.js` | 1: `views/lib/widgets/heads.js` |
+| `farNode.due` | `views/lib/widgets/model.js` | through its home: 10 |
+| `farNode.head` | `views/lib/widgets/model.js` | 2: `views/lib/widgets/heads.js`, `views/lib/widgets/window.js` |
+| `farNode.held` | `views/lib/widgets/model.js` | 2: `editor/drawing.js`, `views/lib/slide.js` |
+| `farNode.stick` | `views/lib/widgets/model.js` | 1: `views/lib/widgets/heads.js` |
+| `farNode.touched` | `views/lib/widgets/model.js` | 1: `views/lib/slide.js` |
+| `farPages` | `views/lib/widgets/model.js` | 6: `editor/drawing.js`, `editor/figin.js`, `editor/forks.js` and 3 more |
+| `farReady` | `views/lib/widgets/model.js` | 2: `editor/drawing.js`, `workspace.js` |
+| `farShot` | `views/lib/widgets/model.js` | 3: `editor/drawing.js`, `shell/templates.js`, `workspace.js` |
+| `farSources` | `views/lib/widgets/model.js` | 1: `workspace.js` |
+| `farTile` | `views/lib/widgets/model.js` | 3: `shell/templates.js`, `views/lib/widgets/hand.js`, `workspace.js` |
+| `farTiles` | `views/lib/widgets/model.js` | 5: `editor/drawing.js`, `editor/figin.js`, `editor/forks.js` and 2 more |
+| `farTitle` | `views/lib/widgets/model.js` | 10: `canvas/renderer.js`, `editor/blocks.js`, `editor/drawing.js` and 7 more |
+| `farTitled` | `views/lib/widgets/model.js` | 5: `deckfile.js`, `editor/blocks.js`, `editor/drawing.js` and 2 more |
+| `farWake` | `views/lib/widgets/model.js` | 18: `canvas/moving.js`, `chipf.js`, `editor/motion.js` and 15 more |
+| `farWhere` | `views/lib/widgets/model.js` | 4: `chapters.js`, `editor/drawing.js`, `editor/figin.js` and 1 more |
+| `fcard` | `fcard.js` | 3: `editor/tabletools.js`, `views/data.js`, `workspace.js` |
+| `fieldBoxes` | `fieldboxes.js` | 3: `panel.js`, `views/data.js`, `workspace.js` |
+| `figArt` | `figart.js` | 4: `editor/figart.js`, `editor/matter.js`, `matter.js` and 1 more |
+| `figs` | `figs.js` | 11: `canvas/model.js`, `canvas/objects.js`, `canvas/renderer.js` and 8 more |
+| `figs.under` (only where its home stands) | `views/lib/kpihost.js` | 1: `figs.js` |
+| `figures` | `views/lib/widgets/figures.js` | 18: `pivotdraw.js`, `viewer.js`, `views/lib/kpihost.js` and 15 more |
+| `figuresWin` | `views/lib/widgets/model.js` | 2: `views/lib/widgets/window.js`, `workspace.js` |
+| `filePanel` | `views/lib/widgets/model.js` | 2: `views/lib/kpihost.js`, `workspace.js` |
+| `filePlain` | `views/lib/widgets/model.js` | 2: `views/lib/kpihost.js`, `workspace.js` |
+| `fileWorn` | `views/lib/widgets/model.js` | 2: `views/lib/kpihost.js`, `workspace.js` |
+| `filecut` | `filecut.js` | 2: `shell/views.js`, `workspace.js` |
+| `filelook` | `filelook.js` | 15: `brand.js`, `canvas/objects.js`, `editor/ground.js` and 12 more |
+| `fileplay` | `fileplay.js` | 3: `blocks.js`, `viewer.js`, `workspace.js` |
+| `fillMap` | `views/lib/widgets/fillmap.js` | 6: `shell/views.js`, `viewer.js`, `views/lib/widgets/cforms.js` and 3 more |
+| `filters` | `filters.js` | 28: `cells.js`, `chapters.js`, `filecut.js` and 25 more |
+| `filterways` | `filterways.js` | 4: `gridsheet.js`, `views/data.js`, `views/lib/kpihost.js` and 1 more |
+| `findbar` | `findbar.js` | 4: `deckfind.js`, `editor/tabletools.js`, `views/data.js` and 1 more |
+| `finder` | `finder.js` | 3: `fieldboxes.js`, `tguide.js`, `workspace.js` |
+| `flow` | `views/lib/widgets/coldraw.js` | 2: `views/lib/widgets/axes.js`, `workspace.js` |
+| `flow.runs` | `views/lib/widgets/coldraw.js` | 3: `viewer.js`, `views/lib/widgets/axes.js`, `views/lib/widgets/forms.js` |
+| `foot` | no script: the page builder or a check writes it | 4: `brand.js`, `editor/sections.js`, `shell/views.js` and 1 more |
+| `forks` | `forks.js` | 6: `canvas/guides.js`, `canvas/objects.js`, `canvas/renderer.js` and 3 more |
+| `formula` | `formula.js` | 27: `canvas/renderer.js`, `canvas/sheetbook.js`, `canvas/tables.js` and 24 more |
+| `formula.about` | `fpicks.js` | 3: `cells.js`, `fcard.js`, `views/data.js` |
+| `formula.asked` | `fpicks.js` | 2: `cells.js`, `fcard.js` |
+| `formula.box` | `fpicks.js` | 2: `cells.js`, `fcard.js` |
+| `formula.cards` | `fpicks.js` | 2: `cells.js`, `fcard.js` |
+| `formula.column` | `fpicks.js` | 2: `cells.js`, `fcard.js` |
+| `formula.dayed` | `fpicks.js` | 2: `cells.js`, `sources.js` |
+| `formula.example` | `fpicks.js` | 2: `cells.js`, `fcard.js` |
+| `formula.farAt` | `fpicks.js` | 2: `cells.js`, `fcard.js` |
+| `formula.farFig` | `fpicks.js` | 1: `cells.js` |
+| `formula.farListed` | `fpicks.js` | 2: `cells.js`, `fcard.js` |
+| `formula.farPast` | `fpicks.js` | 2: `cells.js`, `fcard.js` |
+| `formula.fileMeta` | `fpicks.js` | 3: `canvas/tabletools.js`, `cells.js`, `views/lib/kpihost.js` |
+| `formula.fixed` | `fpicks.js` | 2: `cells.js`, `fcard.js` |
+| `formula.form` | `fpicks.js` | 2: `cells.js`, `fcard.js` |
+| `formula.full` | `fpicks.js` | 2: `cells.js`, `fcard.js` |
+| `formula.heading` | `fpicks.js` | 2: `cells.js`, `fcard.js` |
+| `formula.hold` | `fpicks.js` | 3: `cells.js`, `gridsheet.js`, `views/data.js` |
+| `formula.how` | `fhow.js` | 5: `cells.js`, `editor/tabletools.js`, `fcard.js` and 2 more |
+| `formula.inner` | `formula.js` | 2: `cells.js`, `fpicks.js` |
+| `formula.insert` | `fpicks.js` | 3: `cells.js`, `gridsheet.js`, `views/data.js` |
+| `formula.isAll` | `fpicks.js` | 2: `cells.js`, `fcard.js` |
+| `formula.isFar` | `fpicks.js` | 2: `cells.js`, `fcard.js` |
+| `formula.letter` | `fpicks.js` | 2: `cells.js`, `fcard.js` |
+| `formula.lit` | `fpicks.js` | 2: `cells.js`, `fcard.js` |
+| `formula.nameOf` | `fpicks.js` | 4: `cells.js`, `fcard.js`, `gridsheet.js` and 1 more |
+| `formula.namesAt` | `fpicks.js` | 2: `cells.js`, `views/data.js` |
+| `formula.others` | `fpicks.js` | 3: `cells.js`, `fcard.js`, `views/data.js` |
+| `formula.out` | `fpicks.js` | 3: `canvas/tabletools.js`, `cells.js`, `sources.js` |
+| `formula.parts` | `fpicks.js` | 2: `cells.js`, `fcard.js` |
+| `formula.refs` | `fpicks.js` | 3: `cells.js`, `fcard.js`, `views/data.js` |
+| `formula.rise` | `fpicks.js` | 2: `cells.js`, `fcard.js` |
+| `formula.sentence` | `fpicks.js` | 2: `cells.js`, `views/data.js` |
+| `formula.short` | `fpicks.js` | 2: `cells.js`, `fcard.js` |
+| `formula.shown` | `fpicks.js` | 2: `cells.js`, `fcard.js` |
+| `formula.term` | `fpicks.js` | 2: `cells.js`, `fcard.js` |
+| `formula.told` | `fpicks.js` | 2: `cells.js`, `fcard.js` |
+| `formula.why` | `fpicks.js` | 4: `cells.js`, `editor/tabletools.js`, `fcard.js` and 1 more |
+| `formula.whyAway` | `fpicks.js` | 5: `canvas/renderer.js`, `cells.js`, `editor/tabletools.js` and 2 more |
+| `formula.whyKept` | `fpicks.js` | 3: `cells.js`, `gridsheet.js`, `views/data.js` |
+| `formula.words` | `fpicks.js` | 2: `cells.js`, `fcard.js` |
+| `formula.write` | `fpicks.js` | 2: `cells.js`, `fcard.js` |
+| `from` | `shell.html` | 3: `shell/slides.js`, `shell/views.js`, `workspace.js` |
+| `fullscale` | `fullscale.js` | 3: `shell/views.js`, `viewer.js`, `workspace.js` |
+| `fxFile` | `views/lib/widgets/window.js` | 2: `views/lib/widgets/model.js`, `workspace.js` |
+| `fxTone` | `views/lib/widgets/window.js` | 2: `views/lib/kpihost.js`, `workspace.js` |
+| `gallery` | `gallery.js` | 5: `shell/documents.js`, `shell/shared.js`, `shell/templates.js` and 2 more |
+| `glass` | `glass.js` | 5: `present/see.js`, `views/lib/slide.js`, `views/lib/widgets/heads.js` and 2 more |
+| `goal` | `views/lib/widgets/goal.js` | 11: `cells.js`, `tcards.js`, `viewer.js` and 8 more |
+| `grid` | `grid.js` | 12: `cells.js`, `editor/tables.js`, `editor/tabletools.js` and 9 more |
+| `grid.guesses` | `gridsheet.js` | 1: `views/data.js` |
+| `grid.sheet` | `gridsheet.js` | 1: `grid.js` |
+| `gridWith` | `views/lib/widgets/model.js` | 1: `workspace.js` |
+| `handle` | `handle.js` | 2: `views/lib/widgets/forms.js`, `workspace.js` |
+| `headDraw` | `views/lib/widgets/headdraw.js` | 6: `viewer.js`, `views/lib/widgets/heads.js`, `views/lib/widgets/markmenu.js` and 3 more |
+| `help` | `help.js` | 3: `helpview.js`, `shell.html`, `workspace.js` |
+| `helpview` | `helpview.js` | 2: `shell/archive.js`, `workspace.js` |
+| `history` | `history.js` | 11: `editor/drawing.js`, `editor/head.js`, `gridsheet.js` and 8 more |
+| `history.moved` (only where its home stands) | `said.js` | 1: `history.js` |
+| `homeplan` | `homeplan.js` | 5: `living.js`, `motion.js`, `shell/bar.js` and 2 more |
+| `howmade` | `howmade.js` | 11: `canvas/renderer.js`, `cells.js`, `deckfile.js` and 8 more |
+| `icons` | `icons.js` | 25: `canvas/moving.js`, `canvas/objects.js`, `canvas/renderer.js` and 22 more |
+| `icons.keptRules` | `icons.js` | 1: `canvas/objects.js` |
+| `icons.mine` | `icons.js` | 1: `canvas/objects.js` |
+| `icons.open` | `icons.js` | 4: `canvas/objects.js`, `editor/blocks.js`, `editor/insert.js` and 1 more |
+| `icons.shut` | `icons.js` | 1: `canvas/objects.js` |
+| `ideabox` | `ideabox.js` | 6: `editor/ideas.js`, `shell/documents.js`, `shell/shared.js` and 3 more |
+| `ideas` | `ideas.js` | 6: `editor/ideas.js`, `ideabox.js`, `views/lib/widgets/hand.js` and 3 more |
+| `ingest` | `ingest.js` | 16: `bringin.js`, `cells.js`, `formula.js` and 13 more |
+| `ingest._ws` (only where its home stands) | `shell/settings.js` | through its home: 16 |
+| `inplace` | `inplace.js` | 17: `editor/dash.js`, `editor/gestures.js`, `editor/head.js` and 14 more |
+| `inserts` | `views/lib/widgets/inserts.js` | 6: `editor/head.js`, `shell/documents.js`, `sources.js` and 3 more |
+| `join` | `join.js` | 7: `editor/head.js`, `shell/decks.js`, `shell/slides.js` and 4 more |
+| `judge` | `judge.js` | 1: `workspace.js` |
+| `keptAnswers` | `shell/views.js` | 6: `views/lib/kpihost.js`, `views/lib/widgets/kpi.js`, `views/lib/widgets/lines.js` and 3 more |
+| `kpiHost` | `views/lib/kpihost.js` | 18: `cells.js`, `editor/pagefilt.js`, `eyelist.js` and 15 more |
+| `kpiHost.alsoIn` | `views/lib/kpihost.js` | through its home: 18 |
+| `kpiHost.api` | `views/lib/kpihost.js` | 4: `linkcard.js`, `shell/settings.js`, `shell/views.js` and 1 more |
+| `kpiHost.auto` | `views/lib/kpihost.js` | 1: `shell/documents.js` |
+| `kpiHost.block` | `views/lib/kpihost.js` | through its home: 18 |
+| `kpiHost.byOwn` | `views/lib/kpihost.js` | 1: `views/lib/widgets/reading.js` |
+| `kpiHost.card` | `views/lib/kpihost.js` | 1: `views/home.js` |
+| `kpiHost.carried` | `views/lib/kpihost.js` | through its home: 18 |
+| `kpiHost.chips` | `views/lib/kpihost.js` | 2: `grid.js`, `gridsheet.js` |
+| `kpiHost.choose` | `views/lib/kpihost.js` | through its home: 18 |
+| `kpiHost.dayIn` | `views/lib/kpihost.js` | 1: `views/lib/widgets/lines.js` |
+| `kpiHost.described` | `views/lib/kpihost.js` | 2: `shell/documents.js`, `views/sheet.js` |
+| `kpiHost.fill` | `views/lib/kpihost.js` | 1: `shell/documents.js` |
+| `kpiHost.filtOn` | `views/lib/kpihost.js` | 2: `views/lib/slide.js`, `views/lib/widgets/window.js` |
+| `kpiHost.filters` | `views/lib/kpihost.js` | through its home: 18 |
+| `kpiHost.head` | `views/lib/kpihost.js` | through its home: 18 |
+| `kpiHost.hundred` | `views/lib/kpihost.js` | 2: `shell/views.js`, `views/sheet.js` |
+| `kpiHost.iso` | `views/lib/kpihost.js` | through its home: 18 |
+| `kpiHost.layouts` | `views/lib/kpihost.js` | 1: `shell/views.js` |
+| `kpiHost.lostSaid` | `views/lib/kpihost.js` | through its home: 18 |
+| `kpiHost.missSaid` | `views/lib/kpihost.js` | through its home: 18 |
+| `kpiHost.monYear` | `views/lib/kpihost.js` | 1: `views/home.js` |
+| `kpiHost.newest` | `views/lib/kpihost.js` | 1: `views/lib/widgets/lines.js` |
+| `kpiHost.overs` | `views/lib/kpihost.js` | 2: `views/lib/widgets/heads.js`, `views/lib/widgets/reading.js` |
+| `kpiHost.own` | `views/lib/kpihost.js` | 1: `views/lib/widgets/reading.js` |
+| `kpiHost.ownData` | `views/lib/kpihost.js` | 2: `verslist.js`, `views/data.js` |
+| `kpiHost.ownTitle` | `views/lib/kpihost.js` | 2: `views/lib/widgets/kpi.js`, `views/lib/widgets/model.js` |
+| `kpiHost.page` | `views/lib/kpihost.js` | 1: `views/sheet.js` |
+| `kpiHost.percent` | `views/lib/kpihost.js` | 2: `shell/views.js`, `views/sheet.js` |
+| `kpiHost.period` | `views/lib/kpihost.js` | 1: `views/lib/widgets/lines.js` |
+| `kpiHost.phone` | `views/lib/kpihost.js` | 2: `views/lib/widgets/forms.js`, `views/lib/widgets/reading.js` |
+| `kpiHost.picked` | `views/lib/kpihost.js` | 1: `shell/documents.js` |
+| `kpiHost.pinned` | `views/lib/kpihost.js` | through its home: 18 |
+| `kpiHost.pop` | `views/lib/kpihost.js` | 1: `grid.js` |
+| `kpiHost.present` | `views/lib/kpihost.js` | 3: `glass.js`, `views/lib/widgets/goals.js`, `views/lib/widgets/lines.js` |
+| `kpiHost.renew` | `views/lib/kpihost.js` | 2: `shell/documents.js`, `views/sheet.js` |
+| `kpiHost.saysOf` | `views/lib/kpihost.js` | through its home: 18 |
+| `kpiHost.seek` | `views/lib/kpihost.js` | through its home: 18 |
+| `kpiHost.shownOf` | `views/lib/kpihost.js` | through its home: 18 |
+| `kpiHost.slideFilt` | `views/lib/kpihost.js` | 3: `editor/pagefilt.js`, `shell/slides.js`, `views/lib/slide.js` |
+| `kpiHost.state` | `views/lib/kpihost.js` | 1: `views/lib/widgets/reading.js` |
+| `kpiHost.tapCard` | `views/lib/kpihost.js` | through its home: 18 |
+| `kpiHost.tapOn` | `views/lib/kpihost.js` | through its home: 18 |
+| `kpiHost.things` | `views/lib/kpihost.js` | 3: `shell/documents.js`, `shell/views.js`, `views/sheet.js` |
+| `kpiHost.timeLend` | `views/lib/kpihost.js` | through its home: 18 |
+| `kpiHost.today` | `views/lib/kpihost.js` | 4: `cells.js`, `grid.js`, `sheetface.js` and 1 more |
+| `kpiHost.why` | `views/lib/kpihost.js` | 1: `views/sheet.js` |
+| `kpiHost.words` | `views/lib/kpihost.js` | 3: `eyelist.js`, `shell/speak.js`, `views/lib/widgets/reading.js` |
+| `kpiLive` | `views/lib/widgets/model.js` | 12: `canvas/moving.js`, `editor/drawing.js`, `shell/archive.js` and 9 more |
+| `kpiLive.shown` | `views/lib/kpihost.js` | through its home: 12 |
+| `kpiLiveOf` | `views/lib/widgets/model.js` | 6: `editor/drawing.js`, `views/data.js`, `views/home.js` and 3 more |
+| `kpiNames` | `shell/documents.js`, `shell/slides.js`, `views/lib/widgets/model.js` | 1: `workspace.js` |
+| `land` | `viewer.js`, `views/lib/widgets/model.js` | 5: `canvas/moving.js`, `helpview.js`, `shell/views.js` and 2 more |
+| `late` | `shell.html` | 35: `anywhere.js`, `bringin.js`, `deckread.js` and 32 more |
+| `lateTiles` | no script: the page builder or a check writes it | 3: `views/lib/widgets/heads.js`, `views/lib/widgets/reading.js`, `workspace.js` |
+| `layouts` | `layouts.js` | 3: `editor/layoutcard.js`, `shell/templates.js`, `workspace.js` |
+| `ledger` | `views/lib/widgets/ledger.js` | 31: `canvas/renderer.js`, `cells.js`, `datarules.js` and 28 more |
+| `ledger.done.cellAsk` (only where its home stands) | `ingest.js` | through its home: 31 |
+| `ledger.done.cellRule` (only where its home stands) | `ingest.js` | through its home: 31 |
+| `leftAs` | `leftas.js` | 4: `shell/documents.js`, `views/lib/kpihost.js`, `views/lib/widgets/heads.js` and 1 more |
+| `linkcard` | `linkcard.js` | 2: `views/lib/widgets/way.js`, `workspace.js` |
+| `liveCode` | `shell/views.js` | 3: `present/export.js`, `present/paper.js`, `workspace.js` |
+| `livecode` | `livecode.js` | 4: `present/export.js`, `present/paper.js`, `shell/views.js` and 1 more |
+| `living` | `living.js` | 4: `canvas/objects.js`, `canvas/renderer.js`, `editor/living.js` and 1 more |
+| `logoStill` | `logostill.js` | 6: `pictures.js`, `present/export.js`, `present/paper.js` and 3 more |
+| `looks` | `looks.js` | 15: `canvas/moving.js`, `canvas/objects.js`, `editor/head.js` and 12 more |
+| `mark` | no script: the page builder or a check writes it | 5: `assist.js`, `editor/head.js`, `shell/bar.js` and 2 more |
+| `masters` | `masters.js` | 1: `workspace.js` |
+| `matter` | `matter.js` | 12: `canvas/objects.js`, `canvas/renderer.js`, `deckfile.js` and 9 more |
+| `menu` | `menu.js` | 44: `bringin.js`, `canvas/moving.js`, `editor/dash.js` and 41 more |
+| `mixDraw` | `views/lib/widgets/axes.js` | 3: `viewer.js`, `views/lib/widgets/forms.js`, `workspace.js` |
+| `moneyWord` | `shell.html` | 2: `views/lib/widgets/model.js`, `workspace.js` |
+| `motion` | `motion.js` | 22: `blocks.js`, `canvas/guides.js`, `canvas/moving.js` and 19 more |
+| `names` | `names.js` | 22: `cells.js`, `grid.js`, `gridsheet.js` and 19 more |
+| `newer` | `newer.js` | 1: `workspace.js` |
+| `notice` | `notice.js` | 5: `viewer.js`, `views/lib/slide.js`, `views/lib/widgets/noted.js` and 2 more |
+| `oldLinks` | `oldlinks.js` | 2: `shell/slides.js`, `workspace.js` |
+| `optRows` | `views/lib/widgets/optrows.js` | 5: `chartcards.js`, `editor/drawing.js`, `editor/pane.js` and 2 more |
+| `order` | `views/lib/widgets/order.js` | 7: `viewer.js`, `views/lib/widgets/forms.js`, `views/lib/widgets/lines.js` and 4 more |
+| `overRoot` | `views/lib/widgets/model.js` | 4: `editor/drawing.js`, `views/lib/widgets/pivots.js`, `views/lib/widgets/reading.js` and 1 more |
+| `panel` | `panel.js` | 26: `anywhere.js`, `bringin.js`, `chooser.js` and 23 more |
+| `partCol` | `views/lib/widgets/partcol.js` | 5: `chartcards.js`, `viewer.js`, `views/lib/widgets/kpi.js` and 2 more |
+| `pasteany` | `pasteany.js` | 6: `editor/files.js`, `editor/pastein.js`, `editor/tables.js` and 3 more |
+| `periods` | `periods.js` | 16: `notice.js`, `pivot.js`, `pivotcards.js` and 13 more |
+| `phoneNav` | `shell/head.js` | 8: `present/corner.js`, `shell/bar.js`, `shell/rail.js` and 5 more |
+| `phoneSheet` | `shell/head.js` | 7: `editor/screen.js`, `present/show.js`, `shell/bar.js` and 4 more |
+| `phoneSheet.FLICK` | `shell/head.js` | 2: `editor/screen.js`, `shell/views.js` |
+| `phoneSheet.from` | `shell/head.js`, `win.js` | through its home: 7 |
+| `phoneSheet.grab` | `shell/head.js` | 1: `editor/screen.js` |
+| `phoneSheet.key` | `shell/head.js` | 4: `editor/screen.js`, `present/show.js`, `shell/bar.js` and 1 more |
+| `phoneSheet.look` | `shell/head.js` | 1: `win.js` |
+| `phoneSheet.swipe` | `shell/head.js` | through its home: 7 |
+| `phrase` | `phrase.js` | 8: `editor/blocks.js`, `editor/figin.js`, `editor/phrase.js` and 5 more |
+| `pictures` | `pictures.js` | 17: `bringin.js`, `deckread.js`, `editor/blocks.js` and 14 more |
+| `pieTwo` | `views/lib/widgets/pie2.js` | 3: `viewer.js`, `views/lib/widgets/cforms.js`, `workspace.js` |
+| `pivot` | `pivot.js` | 11: `filecut.js`, `pivotcards.js`, `pivotdraw.js` and 8 more |
+| `pivotCards` | `pivotcards.js` | 2: `views/lib/widgets/pivots.js`, `workspace.js` |
+| `pivotDraw` | `pivotdraw.js` | 3: `viewer.js`, `views/lib/widgets/pivots.js`, `workspace.js` |
+| `places` | `views/lib/widgets/places.js` | 8: `views/lib/widgets/dmove.js`, `views/lib/widgets/hand.js`, `views/lib/widgets/kpi.js` and 5 more |
+| `plot` | `views/lib/widgets/plot.js` | 20: `cells.js`, `editor/drawing.js`, `names.js` and 17 more |
+| `popMid` | `shell/head.js` | 3: `editor/hero.js`, `win.js`, `workspace.js` |
+| `presenting` | `presenting.js` | 27: `chapters.js`, `deckfind.js`, `dive.js` and 24 more |
+| `profile` | `profile.js` | 10: `cells.js`, `datarules.js`, `judge.js` and 7 more |
+| `profile.alike` | `profile.js` | 3: `cells.js`, `masters.js`, `newer.js` |
+| `profile.id` | `profile.js` | 4: `masters.js`, `newer.js`, `sources.js` and 1 more |
+| `profile.more` | `profile.js` | 2: `newer.js`, `views/data.js` |
+| `profile.rows` | `profile.js` | 2: `newer.js`, `views/data.js` |
+| `pvFit` | `views/lib/widgets/pivots.js` | 2: `views/lib/slide.js`, `workspace.js` |
+| `quickKept` | `shell/settings.js` | 2: `quickbar.js`, `workspace.js` |
+| `quickOn` | `shell/settings.js` | 2: `views/data.js`, `workspace.js` |
+| `quickbar` | `quickbar.js` | 2: `views/data.js`, `workspace.js` |
+| `recipes` | `editor/recipes.js`, `recipes.js` | 11: `canvas/moving.js`, `canvas/objects.js`, `deckfile.js` and 8 more |
+| `register` | `register.js` | 16: `canvas/moving.js`, `editor/blocks.js`, `editor/head.js` and 13 more |
+| `register.reg` | `register.js` | 11: `canvas/moving.js`, `editor/blocks.js`, `editor/phrase.js` and 8 more |
+| `remark` | `remark.js` | 4: `editor/stepsby.js`, `views/lib/slide.js`, `views/lib/widgets/kpi.js` and 1 more |
+| `renamed` | `shell.html` | 2: `shell/documents.js`, `workspace.js` |
+| `reorder` | `reorder.js` | 11: `editor/gestures.js`, `editor/screen.js`, `editor/timeline.js` and 8 more |
+| `rowfit` | `rowfit.js` | 1: `workspace.js` |
+| `said` | `said.js` | 45: `editor/ends.js`, `editor/head.js`, `editor/screen.js` and 42 more |
+| `saved` | `shell/bar.js` | 7: `chapters.js`, `shell/slides.js`, `shell/views.js` and 4 more |
+| `scenes` | `scenes.js` | 4: `canvas/moving.js`, `editor/motion.js`, `motion.js` and 1 more |
+| `scrolly` | `scrolly.js` | 5: `canvas/moving.js`, `viewer.js`, `views/lib/slide.js` and 2 more |
+| `sendto` | `sendto.js` | 4: `shell/decks.js`, `shell/documents.js`, `views/lib/widgets/heads.js` and 1 more |
+| `shapeArt` | `shapeart.js` | 4: `canvas/renderer.js`, `present/export.js`, `present/shapes.js` and 1 more |
+| `sheet` | `views/lib/kpihost.js` | 5: `shell/archive.js`, `shell/documents.js`, `shell/shared.js` and 2 more |
+| `sheetAgain` | `views/sheet.js` | 3: `shell/documents.js`, `shell/watched.js`, `workspace.js` |
+| `sheetTabs` | `sheettabs.js` | 2: `views/data.js`, `workspace.js` |
+| `sheetWake` | `views/sheet.js` | 4: `shell/shared.js`, `shell/templates.js`, `views/lib/widgets/model.js` and 1 more |
+| `sheetface` | `sheetface.js` | 4: `shell/documents.js`, `verslist.js`, `views/data.js` and 1 more |
+| `sheets` | `shell.html` | 20: `chooser.js`, `editor/hero.js`, `editor/pagefilt.js` and 17 more |
+| `sheetviews` | `sheetviews.js` | 2: `views/data.js`, `workspace.js` |
+| `shell` | `shell/bar.js` | 95: `anywhere.js`, `bringin.js`, `canvas/guides.js` and 92 more |
+| `shell.actions` | `shell/archive.js` | 2: `shell/documents.js`, `shell/views.js` |
+| `shell.admin` | `shell/admin.js` | 1: `shell/documents.js` |
+| `shell.arrange` | `shell/shared.js` | 2: `shell/documents.js`, `views/home.js` |
+| `shell.arrange.home` (only where its home stands) | `views/home.js` | 2: `shell/documents.js`, `shell/shared.js` |
+| `shell.assist` | `shell/shared.js` | 3: `shell/documents.js`, `shell/templates.js`, `views/home.js` |
+| `shell.bar` | `shell/bar.js` | 5: `helpview.js`, `present/export.js`, `shell/archive.js` and 2 more |
+| `shell.barDown` | `shell/bar.js` | 4: `shell/documents.js`, `views/home.js`, `views/lib/kpihost.js` and 1 more |
+| `shell.barFilt` | `shell/bar.js` | 2: `shell/documents.js`, `views/lib/kpihost.js` |
+| `shell.barNew` | `shell/bar.js` | 2: `shell/documents.js`, `views/home.js` |
+| `shell.barNewKey` | `shell/bar.js` | 2: `shell/documents.js`, `views/home.js` |
+| `shell.bookmarks` | `shell/archive.js` | 9: `editor/files.js`, `shell/bar.js`, `shell/documents.js` and 6 more |
+| `shell.company` | `shell/themes.js` | 1: `shell/documents.js` |
+| `shell.crumbIcon` | `shell/archive.js` | 3: `shell/documents.js`, `shell/views.js`, `views/home.js` |
+| `shell.dashOpen` | `shell/bar.js` | 2: `shell/documents.js`, `views/lib/widgets/hand.js` |
+| `shell.dashPlan` | `present/paper.js` | 3: `present/export.js`, `shell/documents.js`, `shell/settings.js` |
+| `shell.decks` | `shell/templates.js` | 19: `editor/drawing.js`, `editor/ends.js`, `editor/files.js` and 16 more |
+| `shell.devFonts` | `shell/settings.js` | 4: `editor/panel.js`, `shell/documents.js`, `views/data.js` and 1 more |
+| `shell.docIcon` | `shell/archive.js` | 1: `shell/documents.js` |
+| `shell.dock` | `shell/bar.js` | 3: `shell/documents.js`, `views/data.js`, `views/home.js` |
+| `shell.documents` | `shell/shared.js` | 5: `editor/ends.js`, `shell/documents.js`, `views/home.js` and 2 more |
+| `shell.dress` | `shell/bar.js` | 5: `anywhere.js`, `editor/screen.js`, `shell/documents.js` and 2 more |
+| `shell.drive` | `shell/drive.js` | 3: `shell/documents.js`, `shell/settings.js`, `views/data.js` |
+| `shell.edgeBack` | `shell/views.js` | 1: `shell/documents.js` |
+| `shell.editing` | `shell/bar.js` | 7: `present/map.js`, `present/mode.js`, `present/pages.js` and 4 more |
+| `shell.editor` | `shell/bar.js` | 6: `shell/documents.js`, `views/home.js`, `views/lib/kpihost.js` and 3 more |
+| `shell.eyes` | `shell/shared.js` | 3: `shell/bar.js`, `shell/documents.js`, `views/lib/widgets/kpi.js` |
+| `shell.fileLook` | `shell/views.js` | 2: `editor/sections.js`, `shell/documents.js` |
+| `shell.fontMenu` | `shell/settings.js` | 3: `panel.js`, `quickbar.js`, `shell/documents.js` |
+| `shell.help` | `shell/archive.js` | 3: `helpview.js`, `shell/documents.js`, `shell/settings.js` |
+| `shell.hero` | `shell/themes.js` | 5: `editor/head.js`, `editor/sections.js`, `shell/documents.js` and 2 more |
+| `shell.homeTop` | `views/home.js` | 2: `shell/bar.js`, `shell/documents.js` |
+| `shell.kept` | `shell/settings.js` | 3: `shell/documents.js`, `shell/themes.js`, `views/lib/widgets/window.js` |
+| `shell.keptRules` | `shell/slides.js` | 1: `shell/documents.js` |
+| `shell.keys` | `shell/archive.js` | 2: `helpview.js`, `shell/documents.js` |
+| `shell.lang` | `shell/speak.js` | 85: `anywhere.js`, `canvas/guides.js`, `canvas/moving.js` and 82 more |
+| `shell.mine` | `shell/mine.js` | 1: `shell/documents.js` |
+| `shell.navPaint` | `shell/views.js` | 2: `shell/documents.js`, `views/home.js` |
+| `shell.notes` | `shell/speak.js` | 10: `editor/saynotes.js`, `editor/stepsby.js`, `present/deck.js` and 7 more |
+| `shell.onRoute` | `present/shapes.js` | 2: `shell/documents.js`, `shell/views.js` |
+| `shell.opened` | `present/shapes.js` | 1: `shell/documents.js` |
+| `shell.pages` | `shell/themes.js` | 24: `canvas/renderer.js`, `deckfile.js`, `editor/drawing.js` and 21 more |
+| `shell.pages.calculate` | `views/data.js` | 3: `shell/documents.js`, `views/home.js`, `views/sheet.js` |
+| `shell.pages.copied` | `shell/themes.js` | 4: `shell/documents.js`, `views/data.js`, `views/home.js` and 1 more |
+| `shell.pages.copy` | `shell/themes.js` | 5: `shell/documents.js`, `shell/templates.js`, `views/data.js` and 2 more |
+| `shell.pages.copyWays` | `shell/themes.js` | 4: `shell/documents.js`, `shell/templates.js`, `views/home.js` and 1 more |
+| `shell.pages.fold` | `shell/themes.js` | 4: `shell/documents.js`, `views/data.js`, `views/home.js` and 1 more |
+| `shell.pages.look` | `shell/themes.js` | 4: `shell/documents.js`, `views/data.js`, `views/home.js` and 1 more |
+| `shell.pages.tabs` | `shell/themes.js` | 5: `shell/documents.js`, `sourceout.js`, `views/data.js` and 2 more |
+| `shell.prefCss` | `shell/settings.js` | 2: `present/export.js`, `shell/documents.js` |
+| `shell.present` | `present/export.js` | 15: `chapters.js`, `editor/drawing.js`, `editor/ends.js` and 12 more |
+| `shell.printText` | `present/paper.js` | 2: `shell/documents.js`, `sourcepaper.js` |
+| `shell.reframe` | `present/shapes.js` | 4: `present/export.js`, `present/paper.js`, `present/show.js` and 1 more |
+| `shell.refreshEdit` | `shell/bar.js` | 8: `editor/dash.js`, `present/export.js`, `shell/documents.js` and 5 more |
+| `shell.reportDress` | `shell/views.js` | 2: `present/paper.js`, `shell/documents.js` |
+| `shell.reportHtml` | `present/paper.js` | 1: `shell/documents.js` |
+| `shell.saveHtml` | `shell/settings.js` | 2: `present/deck.js`, `shell/documents.js` |
+| `shell.savePdf` | `present/paper.js` | 3: `present/deck.js`, `shell/documents.js`, `shell/settings.js` |
+| `shell.savePictures` | `present/paper.js` | 2: `present/deck.js`, `shell/documents.js` |
+| `shell.shared` | `shell/shared.js` | 2: `shell/archive.js`, `shell/documents.js` |
+| `shell.shelf` | `shell/archive.js` | 2: `shell/documents.js`, `views/home.js` |
+| `shell.shown` | `shell/views.js` | 6: `helpview.js`, `present/shapes.js`, `shell/bar.js` and 3 more |
+| `shell.site` | `shell/settings.js` | 1: `shell/documents.js` |
+| `shell.slideSize` | `shell/settings.js` | 2: `present/show.js`, `shell/documents.js` |
+| `shell.slides` | `shell/templates.js` | 22: `editor/ends.js`, `editor/head.js`, `editor/layoutcard.js` and 19 more |
+| `shell.stored` | `shell/slides.js` | 4: `editor/head.js`, `shell/documents.js`, `shell/mine.js` and 1 more |
+| `shell.story` | `shell/speak.js` | 5: `editor/ends.js`, `present/shapes.js`, `shell/decks.js` and 2 more |
+| `shell.tabs` | `shell/slides.js` | 8: `present/deck.js`, `present/show.js`, `shell/documents.js` and 5 more |
+| `shell.templates` | `shell/templates.js` | 2: `editor/files.js`, `shell/documents.js` |
+| `shell.themes` | `shell/themes.js` | 9: `editor/dashpanel.js`, `editor/ends.js`, `editor/head.js` and 6 more |
+| `shell.tilePicture` | `present/paper.js` | 2: `shell/documents.js`, `views/lib/widgets/heads.js` |
+| `shell.trail` | `shell/shared.js` | 6: `present/deck.js`, `shell/archive.js`, `shell/bar.js` and 3 more |
+| `shell.trailList` | `shell/shared.js` | 1: `shell/documents.js` |
+| `shell.upFirst` | `views/home.js` | 2: `shell/documents.js`, `shell/views.js` |
+| `shell.viewer` | `shell/shared.js` | 9: `editor/head.js`, `shell/bar.js`, `shell/basket.js` and 6 more |
+| `shell.watch` | `shell/watched.js` | 2: `shell/documents.js`, `views/data.js` |
+| `shell.who` | `shell/shared.js` | 1: `shell/documents.js` |
+| `showBar` | `presenting.js` | 3: `present/show.js`, `viewer.js`, `workspace.js` |
+| `sidePane` | `shell/head.js` | 4: `assist.js`, `editor/screen.js`, `shell/bar.js` and 1 more |
+| `sign` | `shell.html` | 4: `cells.js`, `tcards.js`, `views/lib/kpihost.js` and 1 more |
+| `sketch` | `sketch.js` | 2: `editor/sketch.js`, `workspace.js` |
+| `slideKeys` | `slidekeys.js` | 4: `editor/leads.js`, `editor/steps.js`, `shell/archive.js` and 1 more |
+| `slideKit` | `views/lib/slide.js` | 4: `editor/drawing.js`, `present/paper.js`, `shell/slides.js` and 1 more |
+| `slideView` | `views/lib/slide.js` | 2: `shell/slides.js`, `workspace.js` |
+| `smallChart` | `views/lib/widgets/small.js` | 7: `present/pview.js`, `verslist.js`, `views/data.js` and 4 more |
+| `sortcard` | `sortcard.js` | 2: `views/data.js`, `workspace.js` |
+| `sorter` | `sorter.js` | 4: `editor/screen.js`, `shell/documents.js`, `views/home.js` and 1 more |
+| `sources` | `sources.js` | 37: `canvas/tabletools.js`, `cells.js`, `chartcards.js` and 34 more |
+| `sources.PILED` | `sources.js` | 2: `shell/documents.js`, `sourceout.js` |
+| `sources.PILED_ADD` | `sources.js` | 2: `shell/documents.js`, `sourceout.js` |
+| `sources.PILED_DOWN` | `sources.js` | 1: `sourceout.js` |
+| `sources.anewHolds` | `sources.js` | 2: `shell/documents.js`, `sourceout.js` |
+| `sources.apartRows` | `sources.js` | 2: `shell/documents.js`, `sourceout.js` |
+| `sources.calledBy` | `sources.js` | 2: `sourceout.js`, `views/sheet.js` |
+| `sources.calledNext` | `sources.js` | 3: `shell/documents.js`, `shell/versions.js`, `sourceout.js` |
+| `sources.fillsKept` | `sources.js` | 2: `shell/documents.js`, `sourceout.js` |
+| `sources.follows` | `sources.js` | 2: `shell/documents.js`, `sourceout.js` |
+| `sources.followsSaid` | `sources.js` | 2: `shell/documents.js`, `sourceout.js` |
+| `sources.formulas` | `sources.js` | 2: `shell/documents.js`, `sourceout.js` |
+| `sources.formulasAll` | `sources.js` | 2: `shell/documents.js`, `sourceout.js` |
+| `sources.formulasOther` | `sources.js` | 2: `shell/documents.js`, `sourceout.js` |
+| `sources.formulasSaid` | `sources.js` | 3: `shell/documents.js`, `sourceout.js`, `views/data.js` |
+| `sources.formulasWhy` | `sources.js` | 2: `sourceout.js`, `views/data.js` |
+| `sources.laidOver` | `sources.js` | 3: `shell/documents.js`, `sourceout.js`, `versdiff.js` |
+| `sources.macros` | `sources.js` | 2: `shell/documents.js`, `sourceout.js` |
+| `sources.namesNow` | `sources.js` | 2: `shell/documents.js`, `sourceout.js` |
+| `sources.pastFits` | `sources.js` | 2: `shell/documents.js`, `sourceout.js` |
+| `sources.pastNext` | `sources.js` | 2: `shell/documents.js`, `sourceout.js` |
+| `sources.piled` | `sources.js` | 3: `shell/documents.js`, `sourceout.js`, `views/data.js` |
+| `sources.piledSaid` | `sources.js` | 2: `sourceout.js`, `views/data.js` |
+| `sources.refilled` | `sources.js` | 2: `shell/documents.js`, `sourceout.js` |
+| `sources.sameFormula` | `sources.js` | 2: `shell/documents.js`, `sourceout.js` |
+| `sources.tabs` | `sources.js` | 4: `opendeck.js`, `shell/archive.js`, `shell/documents.js` and 1 more |
+| `sources.tickOnes` | `sources.js` | 2: `shell/documents.js`, `sourceout.js` |
+| `sources.ticked` | `sources.js` | 1: `sourceout.js` |
+| `sources.twins` | `sources.js` | 2: `sourceout.js`, `views/data.js` |
+| `sources.twinsSaid` | `sources.js` | 2: `sourceout.js`, `views/data.js` |
+| `spark` | `views/lib/widgets/coldraw.js` | 3: `viewer.js`, `views/lib/widgets/forms.js`, `workspace.js` |
+| `spotbox` | `spotbox.js` | 7: `canvas/guides.js`, `dive.js`, `present/paging.js` and 4 more |
+| `spotlight` | `spotlight.js` | 8: `canvas/guides.js`, `editor/spotstep.js`, `helpview.js` and 5 more |
+| `srcout` | `sourceout.js` | 2: `views/data.js`, `workspace.js` |
+| `srcpaper` | `sourcepaper.js` | 2: `sourceout.js`, `workspace.js` |
+| `stack` | `stack.js` | 5: `viewer.js`, `views/lib/widgets/coldraw.js`, `views/lib/widgets/forms.js` and 2 more |
+| `stamp` | `stamp.js` | 5: `viewer.js`, `views/lib/kpihost.js`, `views/lib/widgets/reading.js` and 2 more |
+| `stand` | `stand.js` | 3: `chartcards.js`, `views/lib/widgets/options.js`, `workspace.js` |
+| `stem` | `shell.html` | 5: `editor/tabletools.js`, `shell/documents.js`, `shell/views.js` and 2 more |
+| `stepTime` | `steptime.js` | 6: `canvas/guides.js`, `canvas/objects.js`, `deckfile.js` and 3 more |
+| `stepby` | `stepby.js` | 4: `editor/stepsby.js`, `remark.js`, `steptime.js` and 1 more |
+| `stickers` | `stickers.js` | 4: `views/lib/widgets/kpi.js`, `views/lib/widgets/lines.js`, `views/lib/widgets/model.js` and 1 more |
+| `stock` | `views/lib/widgets/stock.js` | 3: `viewer.js`, `views/lib/widgets/cforms.js`, `workspace.js` |
+| `stood` | `shell/slides.js` | 3: `shell/views.js`, `views/lib/slide.js`, `workspace.js` |
+| `sviews` | `views/lib/widgets/sviews.js` | 11: `canvas/model.js`, `chapters.js`, `sheetviews.js` and 8 more |
+| `sviews.open` | `views/lib/widgets/svpanel.js` | 3: `views/data.js`, `views/lib/slide.js`, `views/lib/widgets/heads.js` |
+| `swipe` | `presenting.js` | 4: `present/pview.js`, `present/show.js`, `viewer.js` and 1 more |
+| `tables` | `views/lib/widgets/tables.js` | 15: `editor/dashpanel.js`, `editor/dashtable.js`, `editor/drawing.js` and 12 more |
+| `tabletNav` | `shell/head.js` | 5: `editor/head.js`, `editor/hero.js`, `editor/screen.js` and 2 more |
+| `tablook` | `views/lib/widgets/tablook.js` | 7: `editor/figtable.js`, `viewer.js`, `views/lib/widgets/forms.js` and 4 more |
+| `tabs` | `views/lib/widgets/tabs.js` | 6: `viewer.js`, `views/lib/widgets/dsteps.js`, `views/lib/widgets/hand.js` and 3 more |
+| `tcards` | `tcards.js` | 4: `editor/figtable.js`, `editor/tabletools.js`, `views/data.js` and 1 more |
+| `tguide` | `tguide.js` | 2: `views/data.js`, `workspace.js` |
+| `theme` | no script: the page builder or a check writes it | 22: `brand.js`, `canvas/slides.js`, `deckfile.js` and 19 more |
+| `thenNow` | `thennow.js` | 8: `canvas/objects.js`, `canvas/renderer.js`, `editor/thennow.js` and 5 more |
+| `ticks` | `ticks.js` | 13: `canvas/tabletools.js`, `findbar.js`, `gridsheet.js` and 10 more |
+| `tidy` | `tidy.js` | 3: `editor/tabletools.js`, `views/data.js`, `workspace.js` |
+| `tilecopy` | `tilecopy.js` | 5: `shell/documents.js`, `shell/templates.js`, `views/lib/widgets/heads.js` and 2 more |
+| `timeBar` | `timebar.js` | 3: `present/time.js`, `viewer.js`, `workspace.js` |
+| `timePlay` | `timeplay.js` | 12: `canvas/objects.js`, `canvas/renderer.js`, `editor/steptime.js` and 9 more |
+| `travel` | `travel.js` | 5: `canvas/renderer.js`, `present/export.js`, `present/shapes.js` and 2 more |
+| `unsaved` | `unsaved.js` | 7: `editor/head.js`, `shell/versions.js`, `verslist.js` and 4 more |
+| `versdiff` | `versdiff.js` | 4: `shell/versions.js`, `versions.js`, `verslist.js` and 1 more |
+| `versions` | `versions.js` | 7: `ingest.js`, `newer.js`, `shell/documents.js` and 4 more |
+| `verslist` | `verslist.js` | 2: `shell/versions.js`, `workspace.js` |
+| `view` | `shell.html` | 4: `views/data.js`, `views/home.js`, `views/sheet.js` and 1 more |
+| `viewlink` | `viewlink.js` | 6: `leftas.js`, `linkcard.js`, `views/lib/kpihost.js` and 3 more |
+| `views` | `shell.html` | 4: `shell/bar.js`, `shell/slides.js`, `shell/views.js` and 1 more |
+| `watch` | `watch.js` | 3: `shell/watched.js`, `sources.js`, `workspace.js` |
+| `wearFace` | `shell/views.js` | 2: `chooser.js`, `workspace.js` |
+| `widgets` | `views/lib/widgets/model.js` | 2: `views/lib/kpihost.js`, `workspace.js` |
+| `win` | `win.js` | 22: `anywhere.js`, `assist.js`, `bringin.js` and 19 more |
+| `wired` | `wired.js` | 4: `canvas/moving.js`, `editor/forks.js`, `motion.js` and 1 more |
+| `words` | `shell.html` | 4: `ingest.js`, `shell/languages.js`, `shell/speak.js` and 1 more |
+| `working` | `working.js` | 3: `views/lib/slide.js`, `views/lib/widgets/reading.js`, `workspace.js` |
+| `workspace` | `workspace.js` | 11: `editor/ends.js`, `ingest.js`, `shell/archive.js` and 8 more |
+| `zip` | `present/export.js` | 3: `editor/tabletools.js`, `views/lib/kpihost.js`, `workspace.js` |

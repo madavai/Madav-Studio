@@ -25,6 +25,7 @@ Today the old Studio lies in `old-studio/` as an unchanged copy, and of the new 
 | What the reading found | `docs/reference/what-the-reading-found.md` | Before any step of the move: the totals, the knots, what reaches up, what is written twice. |
 | What is not in TypeScript | `docs/reference/what-is-not-in-typescript.md` | For what has to become TypeScript, and how much. |
 | How the move goes | `docs/reference/how-the-move-goes.md` | Before a step of the move: how a part moves, and what can go wrong. |
+| What goes through the bridge | `docs/reference/what-goes-through-the-bridge.md` | Before a script of the old Studio moves: every name it hangs on the shared name, and who asks for it. Made by `node tools/bridge.mjs --write`, never by hand. |
 | Beside the tiers | `docs/reference/beside-the-tiers.md` | When you need the page builder, the check programs, the unit checks or the content. |
 | What the first reading found | `docs/reference/what-the-first-reading-found.md` | For what the old Studio does not have, and what the first nine readers noticed. |
 | The copy, as it stands | `docs/reference/the-copy.md` | Before the copy is touched: where it is, what was checked and what was not. |
