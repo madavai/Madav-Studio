@@ -52,6 +52,9 @@ It took over from `session_01R7sWUJiS4t6Wjso1Si98Nv`, which has stopped: if the 
 - Step 244, a link where the owner sees the Studio (decision 56), is Ready and waits for step 3: when stage 1 has closed, the coordinator makes a new private artifact, the old Studio's way
   (`old-studio/.claude/skills/publish/SKILL.md`: `python3 -m engine artifact`, the example unpacked beside it), writes its link here and into `CLAUDE.md` only on the owner's yes, and has a session that did not make it try it.
   It is renewed after each stage, the same link. The old Studio's own link is another artifact and is not touched.
+- From stage 2 on, the full walk is split over three sessions side by side (decision 61): the walk's blocks in two halves, and the points, unit checks and programs. The counts are added up against 558 blocks, 523 points and 214 unit files, less what a mend took off.
+  The owner was asked twice more whether the walk may be left out when the built page is unchanged, and whether the next stage may start while it runs. He did not say yes to either: both stay as decision 38 has them.
+- The newest session records show the plan's seven-day limit with a warning. If it is reached, sessions stop until it resets: fewer side by side then.
 - **Between stage 1 and stage 2, in this order (decision 59, the owner's words of 28 December 2026). Nothing that runs is stopped for it.**
   1. Stage 1 closes as planned: step 3 merged, the red checks written as steps and their sorting shown to the owner (decisions 57, 58), all checks and the full walk by a session that did not build, the link of step 244.
   2. Done on 28 December 2026, while the walk ran (the owner's yes): the rules are updated from the template at `f227ac7`.
