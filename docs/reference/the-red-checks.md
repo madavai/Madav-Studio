@@ -1,7 +1,8 @@
 # The red checks of the old Studio
 
-Every check of the old Studio that was red on the copy in `old-studio/` on 28 December 2026, an entry each: 38 in all.
-Three of them are red by turns (827, 13823 and F516): a green run of one proves nothing.
+Every check of the old Studio that was red on the copy in `old-studio/` on 28 December 2026, an entry each. 38 were found, and 37 are left.
+Gone, because it is mended: entry 21, the pressed point `F516` (step 265). The other entries keep their numbers.
+Two of them are red by turns (827 and 13823): a green run of one proves nothing.
 What was green then stays green: a step of the move is accepted when nothing green turns red (decision 51). What checks there are and what they need: `docs/reference/the-old-checks.md`.
 
 | Kind | How many there are | Red always, or by turns | Red beside others, right alone |
@@ -9,8 +10,8 @@ What was green then stays green: a step of the move is accepted when nothing gre
 | Unit check files | 214 | 0 | 6 |
 | Check programs no unit check starts, the colours and sizes, the empty start | 4 | 0 | 0 |
 | Blocks of the walk | 558 | 17 | 8 |
-| Pressed points | 523 | 4 | 3 |
-| **Together** | | **21** | **17** |
+| Pressed points | 523 | 3 | 3 |
+| **Together** | | **20** | **17** |
 
 The app page is walked with 240 of the same 558 blocks. 9 of them are red there, all in the first part below: lines 1034, 1070, 1366, 3486, 6104, 25562, 34389, 37466 and 43841. 38843 and 44504 were red there beside others and right alone.
 
@@ -187,14 +188,6 @@ One command, at the top of the project: `node tools/old-red.mjs`. It runs every 
 - **What it shows instead**: Two things. A picture is cut to a narrow strip, 9 by 0.63 inches: **a fault of the app**, not finished. On another slide a shape is larger than the check wants, and can be read well: there the check is behind.
 - **When it is red**: Always, alone too.
 - **On the old Studio's own list**: Yes: `docs/handoff.md`, section 7, and `full-1-b.md`, `full-1-c.md`, as unfinished.
-- **Red in the old Studio at `0bb31357` too**: Yes. The copy is the same byte for byte, and the old Studio found it red itself, on 27 December 2026.
-
-### 21. Pressed point `F516`: A dashboard downloaded after a level was gone down to, a table sorted or a colour put away
-
-- **What it tries**: A person goes down to Spain in one chart, sorts the table beside it by Hours, and downloads the page. The table stands sorted, in the app and in the downloaded page.
-- **What it shows instead**: The table is not sorted. The check presses the heading at the very moment the table gets a new line over it, and the press is lost. After 0.2 seconds it sorts: the old Studio tried it. Nothing is wrong for a person.
-- **When it is red**: By turns, alone too: right in the run of all points, then red four times out of six alone.
-- **On the old Studio's own list**: Yes: `docs/handoff.md`, section 7, and `full-1-b.md`, as a check that is behind.
 - **Red in the old Studio at `0bb31357` too**: Yes. The copy is the same byte for byte, and the old Studio found it red itself, on 27 December 2026.
 
 ## Red beside other runs, right alone

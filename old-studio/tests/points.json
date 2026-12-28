@@ -40799,6 +40799,7 @@
    "press": [
     "go tour stood",
     "click css [data-wg]:nth-child(1) .cols .col:nth-of-type(3)",
+    "see a {\"text\": {\"tile Countries\": \"Spain: Oct jumped to 44,898\"}}",
     "click css [data-wg]:nth-child(2) th:nth-child(3) button",
     "wait 900",
     "click css .wg-lk[title*=Online]",
