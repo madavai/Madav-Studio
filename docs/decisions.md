@@ -78,3 +78,5 @@ A big one, hard to undo or long discussed, has a page with its reasons in `docs/
 64. 28 December 2026: the repository is public, by the owner's own hand: "Nothing is private. We are good. I've already made it public, so run everything on Git test wherever you can speed things." GitHub's machines are free for it.
     Step 284 is widened: the old Studio's unit checks for every pull request, and the full walk at the end of a stage, both on GitHub's machines, split over many side by side. When it works, it takes the place of the three sessions of decision 61.
     The coordinator had advised first to look through the copy's old papers, test files and the other branches for real names; the owner said it is not needed.
+65. 28 December 2026: the best of both: "if it is better to run faster and efficiently on this or Claude, run it on Claude. Use GitHub wherever you feel it can be done faster. I did not say run everything on GitHub."
+    For each kind of check the coordinator takes the place that is faster and as sure, by the times step 284 measures, and writes it on `docs/reference/how-the-move-goes.md`. Building and reviewing stay with sessions.

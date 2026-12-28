@@ -33,7 +33,7 @@ Where it lands (the skill `add-feature`): workflows in `.github/workflows/`, and
    Do that in your own workflow, not in the gate's: the gate's file comes from the template.
 4. **A stranger's pull request runs nothing by itself**: the workflows ask for no secret and no write permission (`permissions: contents: read`), and never use `pull_request_target`.
    Say in your report what the owner sets in the repository's settings (approval for workflows of outside contributors).
-5. **The times**: measure them on GitHub, three runs each, and write them on `docs/reference/how-the-move-goes.md`. If the unit checks of a pull request need more than about fifteen minutes, or the full walk more than about half an hour, say what stands in the way.
+5. **The times**: measure them on GitHub, three runs each, and write them on `docs/reference/how-the-move-goes.md`. Put them beside the times in a session (`docs/reference/the-red-checks.md` and that page have them), kind by kind: the owner wants each kind of check run where it is faster and as sure (decision 65), so the coordinator needs both numbers. If the unit checks of a pull request need more than about fifteen minutes, or the full walk more than about half an hour, say what stands in the way.
 6. **The checks that fall on a slower machine**: GitHub's machines have fewer processors than a session's. A check that is red there and green here is run again alone, as the tool does.
    One that stays red there alone and is green here is not hidden and not added to the known list by you: report it, with what it showed. The coordinator decides.
 
