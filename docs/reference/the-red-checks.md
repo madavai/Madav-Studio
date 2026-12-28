@@ -22,6 +22,7 @@ The old one long run of all 558 blocks was red in 20 of them: the first part bel
 One command, at the top of the project: `node tools/old-red.mjs`. It runs every kind, runs each red one again alone, and ends with the list. It takes about six and a half hours.
 
 - `red, known` is on this page. `red, new` is not, and the command fails for it. In a known block it also names a further line that was red only beside others. `red beside others, right alone` is no fault, and is compared with the second part below.
+- On GitHub's machines, all kinds side by side, in about @@WT: `docs/reference/how-the-move-goes.md`, "The old Studio's checks on GitHub's machines".
 - Some kinds alone: `node tools/old-red.mjs --kind units,points`. The kinds are `page`, `programs`, `units`, `points`, `walk` and `app`.
 - One part alone, so that a step checks what it touched: `node tools/old-red.mjs --only test_cells,D2,"EN5: "`. Unit files go by a word of their name, points by their number, blocks by words of their first line. A name that nothing has is refused.
 - It changes nothing in `old-studio/`, and it is not part of the gate.

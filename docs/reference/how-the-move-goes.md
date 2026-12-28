@@ -65,17 +65,18 @@ Row 4 above, for the step that moves an old script, for example `old-studio/temp
 
 ## Which checks, and when
 
-"The step's checks pass" on a step means the first two rows. The full walk is never run for one step.
+"The step's checks pass" on a step means the first three rows. The full walk is never run for one step.
 
 | When | What is run | Who runs it |
 |---|---|---|
-| **After every step** | The quick checks: the types, the unit checks, and that the built page is made without an error. | Whoever builds, and again whoever reviews. |
+| **After every step** | The quick checks: the types, this project's own checks, and that the built page is made without an error. | Whoever builds, and again whoever reviews. |
+| **For every pull request, by itself** | All 208 unit check files of the old Studio, and this project's checks that open a page in a browser: the result "the old Studio's unit checks". | GitHub's machines. Nobody runs them all in a session. |
 | **After every step** | The checks of the part that was touched: its check programs, and its own blocks of the walk in a browser. | Whoever builds, and again whoever reviews. |
-| **At the end of every stage** | Everything: all checks, and the full walk through the app in a browser (its time here: below). | Three sessions that did not build, side by side (decision 61). |
+| **At the end of every stage** | Everything: all checks, and the full walk through the app in a browser (its time here: below). | GitHub's machines, side by side, started by the coordinator (decision 64): "The full walk on GitHub", below. |
 
 - The full walk finds a fault: the stage is not closed, and the next stage does not begin before it is mended (decision 38).
-- The full walk is split over three sessions (decision 61): the walk's blocks in two halves, and the pressed points, the unit checks and the check programs. Every check runs exactly once.
-  The coordinator adds up the three counts against the totals on `docs/reference/the-red-checks.md`. A count that is short means the walk is not complete, and the stage does not close.
+- Every check runs exactly once. The last job, "the one list", adds up what each machine ran and compares it with the totals. A count that is short makes the run red: the walk is not complete, and the stage does not close.
+- GitHub cannot run it: three sessions that did not build do it, side by side (decision 61), each with `node tools/old-red.mjs --part 1/3 --results <file>` and so on; `node tools/old-sum.mjs <the folder with the three files>` adds them up the same way.
 - The full walk is left out when the built Studio is the same, byte for byte, as when every check last ran on it (decision 62). The coordinator writes the two marks it compared into the status file. A change in a check alone is proven by that check and those near it.
 - The next stage never begins while the walk of the last one runs.
 
@@ -87,8 +88,8 @@ The owner's rule (decisions 63, 64 and 65): each kind of check runs where it is 
 |---|---|---|
 | **The gate** | GitHub, for every pull request | About a minute. |
 | **The checks of the part a step touched** | The worker's session, and again the reviewer's | Seconds to minutes, and the session has the answer at once. |
-| **The old Studio's unit checks** | GitHub, for every pull request, once step 284 is Done; until then the reviewer's session | Many machines side by side. |
-| **The full walk at the end of a stage** | GitHub's machines or three sessions, whichever step 284 measures as faster | The same checks, each exactly once. |
+| **The old Studio's unit checks** | GitHub, for every pull request | @@UNITS |
+| **The full walk at the end of a stage** | GitHub, started by hand | @@WALK |
 | **Building a step, reviewing it** | Sessions | They need judgement. |
 
 - A coordinator may speed the build up without asking wherever that does not risk the stability of the solution (decision 63). It never starts the next stage while a walk runs, and never puts a mend inside a moving step.
@@ -126,12 +127,28 @@ The times are from 28 December 2026, on a machine with 4 cores. They run inside 
 
 **The gate runs three of the quick ones by itself**: the page is built and is the one that is kept, the colours and sizes, and `check-fictional.mjs`. Together about 40 seconds.
 
-**The unit checks would need a job of their own on GitHub.** They are not in the gate, which gives a command 150 seconds. Such a job needs:
+### The old Studio's checks on GitHub's machines
 
-- Python 3.13 and Node 22;
-- Playwright 1.63.0 with its Chromium, and LibreOffice;
-- a time limit well over an hour, or the files split over several machines;
-- a skipped check counted as not passed, as `node tools/old-red.mjs --kind units` does.
+| | The unit checks of a pull request | The full walk |
+|---|---|---|
+| **Its file** | `.github/workflows/old-studio.yml` | `.github/workflows/full-walk.yml` |
+| **It starts** | By itself, for every pull request and every newer commit of it | By hand alone: GitHub, Actions, "full walk", "Run workflow". Never for a pull request |
+| **Its machines** | @@UM | @@WM |
+| **Its result** | "the old Studio's unit checks", a line of its own beside the gate | "the one list" |
+
+- **Where to read it**: open the run. Its first page has the list: the counts by kind, every red check by name, every one red only beside others, and every known red one that was right this time.
+- **What makes it red**: a red check that is not known; a skipped check that is not known; a check that ran in no part or in two; a part that did not come; fewer checks than the totals; a machine that ended badly without saying why.
+- **What does not**: the known red checks, and one that is red beside others and right when the same machine runs it again alone. Both are named. One that is right alone and not yet on `docs/reference/the-red-checks.md` is marked so: the coordinator decides whether it gets an entry.
+- **The split**: each machine works out its own share from the files themselves (`tools/old-split.mjs`), so a new check is taken in by itself. The totals stand in `tools/old-split.json`.
+  **A step that takes an old check away brings its number down there**, in the same pull request. Otherwise the run is red, and that is meant: a check that is lost is never lost quietly.
+- The times in that file only share the work out evenly. Where a machine is often the last by far, they are written anew from a run's results.
+- **What a check said**: a machine that was red keeps the words of all its checks for 14 days, under "Artifacts" on the run's page.
+- **What the machines have**: `docs/reference/the-old-checks.md`, "What the machine needs".
+- **A stranger's pull request**: the workflows ask for no secret and may only read. Whether they start at all for somebody from outside is the owner's setting: Settings, Actions, General, "Require approval for all external contributors".
+
+### The times, in a session and on GitHub
+
+@@TIMES
 
 ## Why from the bottom up
 
