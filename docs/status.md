@@ -29,10 +29,13 @@ It took over from `session_01R7sWUJiS4t6Wjso1Si98Nv`, which has stopped: if the 
 
 ## Running
 
-- Step 3, the old Studio's checks run here: worker `session_01R7sWUJSLgTNCC2QAsKJSm3`, started 07:03 UTC, `claude-opus-5-6` at `high`, branch `claude/step-3-the-old-studio-s-checks-run-here`. No pull request yet.
+- Step 3, the old Studio's checks run here: worker `session_01R7sWUJSLgTNCC2QAsKJSm3`, started 07:03 UTC, `claude-opus-5-6` at `high`, branch `claude/step-3-the-old-studio-s-checks-run-here`. No pull request yet. Silent since 07:09 UTC; asked at 08:06 UTC how far it is.
+  It adds the old Studio's quick checks to `CHECKS` in `tools/gate.mjs` if they fit (told 07:14 UTC).
   Its reviewer also decides on each check that tests the old project's rule pages and not the app: does it stay behind?
-- Step 7, the bridge to the old shared name (`window.PORTAL`): worker `session_01R7sWUNcS1gaW4yfrdL57N6`, started 07:49 UTC, `claude-fable-5-2` at `medium`, branch `claude/step-7-the-bridge-to-the-old-shared-name`. No pull request yet.
-  It tells the coordinator where the bridge stands (in `apps/` or `tools/`), the recommended place first, and carries on.
+- Step 7, the bridge to the old shared name (`window.PORTAL`): worker `session_01R7sWUNcS1gaW4yfrdL57N6`, started 07:49 UTC, `claude-fable-5-2` at `medium`, branch `claude/step-7-the-bridge-to-the-old-shared-name`, pull request 34, ready at 08:06 UTC, its checks green.
+  The carrying stands in `apps/bridge`, its build side in `tools/bridge.mjs`. 512 names on the list, 485 still asked for.
+  In review since 08:06 UTC: reviewer `session_01R7sWUKvW7gPcpmeVsoXMGJ`, `claude-fable-5-2` at `medium`. It also judges: a made script committed in `old-studio/templates/` by a moving step; `workspace.js`, which walks over the whole shared name; names asked for from outside `templates/`.
+  Its worker proposes for `CLAUDE.md`, "Commands": "The bridge: `node tools/bridge.mjs --write`, after an old script changes or moves".
 
 ### When a reviewer says "passes"
 
