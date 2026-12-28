@@ -46,3 +46,4 @@ A big one, hard to undo or long discussed, has a page with its reasons in `docs/
 41. 28 December 2026: the copy of the old Studio may go onto the main branch, in step 2, and `old-studio/` is named in the project's layout.
 42. 28 December 2026: a worker starts on Opus 5.6 at medium effort at least. For a harder step the coordinator chooses a higher effort, or Fable 5.2 at medium. A start with less is refused.
 43. 28 December 2026: a program tells a session how full its context window is, at 60% and at 70%, counted to where it is compacted. From 70% on no new worker is started.
+44. 28 December 2026: the owner agrees with the blueprint and the move begins: "I agree with the blueprint. Start building." The steps of stage 1 are agreed with these words. A later stage gets its details and his yes when its turn comes.

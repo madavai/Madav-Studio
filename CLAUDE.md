@@ -49,6 +49,7 @@ The shape check holds the project to it: nothing new at the top, and every part 
 - `packages/*`: one job a part, used by others only by its name, through `src/index.ts`. The first word of its name is its tier:
   `process-` what a person comes to do, `layout-` where things stand, `object-` what is put on a page, `tool-` what acts on it, `ground-` what nobody sees. A part uses only what is below it (`docs/reference/the-framework.md`).
 - `apps/*`: what a person or a machine runs (a page, a server, a phone app). It puts packages together.
+- `old-studio/`: the copy of the old Studio, which the parts are taken out of one at a time. It keeps its own shape and its own rule pages, which are not this project's. Removed when it is empty.
 - Each part's own `CLAUDE.md` holds the rules for that part alone. It is read when the part is worked on.
 - `docs/reference/`: the details, one page a subject. A page is opened only when the work needs it (the skill `reference-pages`).
 
