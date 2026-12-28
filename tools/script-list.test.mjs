@@ -76,10 +76,12 @@ test('a script in no list is named, a line with no file is named, and nothing is
   c.put('templates/shell/forgotten.js', 'PORTAL.forgotten = 1;\n');
   fs.rmSync(path.join(c.dir, 'templates/canvas/grow.js'));
   c.change('templates/present/parts.txt', 'deck.js\n', '');
+  c.put('templates/styles/parts.txt', 'one.js\n');
   const r = run(c.dir, '--write');
   assert.equal(r.status, 1);
   assert.match(r.said, /Nothing is written/);
   assert.match(r.said, /templates\/shell\/forgotten\.js stands in no row of the list/);
+  assert.match(r.said, /templates\/styles\/parts\.txt is left over/);
   assert.match(r.said, /the list names templates\/canvas\/grow\.js, which is not there/);
   assert.doesNotMatch(c.text('templates/present/parts.txt'), /^deck\.js$/m);
 });

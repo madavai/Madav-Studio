@@ -137,7 +137,7 @@ def made(data):
 # what does not agree
 
 def wrong(data):
-    """The sentences on the list itself, on the files on the disk and on the page's scripts. None: lists can be made from it."""
+    """The sentences on the list itself, on the files on the disk and on the page's scripts. Without one, the other lists can be made from it."""
     out, seen, places = [], {}, {}
     for kind, all_ in (("script", data["page"]), ("file", list(rows(data)))):
         for r in all_:
@@ -149,7 +149,6 @@ def wrong(data):
             for k in ("viewer", "handed", "asked", "never"):
                 if k in r and places.setdefault((k, r[k]), r[kind]) != r[kind]:
                     out.append("%s and %s have the same place under %s: %s" % (places[(k, r[k])], r[kind], k, r[k]))
-    named = [r["file"] for r in rows(data)]
     for r in rows(data):
         f = r["file"]
         if "parts" in r:
@@ -157,10 +156,14 @@ def wrong(data):
                 out.append("templates/%s stands as a file, and the list says that it is joined from parts" % f)
         elif not (TEMPLATES / f).exists():
             out.append("the list names templates/%s, which is not there" % f)
-    have = set(named)
+    have = set(r["file"] for r in rows(data))
     for p in sorted(TEMPLATES.rglob("*.js")):
         if p.relative_to(TEMPLATES).as_posix() not in have:
             out.append("templates/%s stands in no row of the list" % p.relative_to(TEMPLATES).as_posix())
+    folders = [folder(n) for n in joined(data)]
+    for p in sorted(TEMPLATES.rglob("parts.txt")):
+        if p.parent.relative_to(TEMPLATES).as_posix() not in folders:
+            out.append("templates/%s is left over: the list joins no script from that folder" % p.relative_to(TEMPLATES).as_posix())
     # what a file carries is never what is refused, and a script handed by its id holds what slice.py can say of it
     no = refused(data)
     carried = [r["file"] for r in rows(data) if "viewer" in r] + [f["file"] for s in data["page"] if "handed" in s or "asked" in s for f in s["files"]]
