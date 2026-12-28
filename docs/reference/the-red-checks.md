@@ -1,17 +1,17 @@
 # The red checks of the old Studio
 
-Every check of the old Studio that was red on the copy in `old-studio/` on 28 December 2026, an entry each: 26 in all.
+Every check of the old Studio that was red on the copy in `old-studio/` on 28 December 2026, an entry each: 32 in all.
 What was green then stays green: a step of the move is accepted when nothing green turns red (decision 51). What checks there are and what they need: `docs/reference/the-old-checks.md`.
 
 | Kind | How many there are | Red always, or by turns | Red beside others, right alone |
 |---|---|---|---|
 | Unit check files | 214 | 0 | 1 |
 | Check programs no unit check starts, the colours and sizes, the empty start | 4 | 0 | 0 |
-| Blocks of the walk | 558 | 17 | 2 |
+| Blocks of the walk | 558 | 17 | 8 |
 | Pressed points | 523 | 3 | 3 |
-| **Together** | | **20** | **6** |
+| **Together** | | **20** | **12** |
 
-The app page is walked with 240 of the same 558 blocks. (being measured)
+The app page is walked with 240 of the same 558 blocks. 9 of them are red there, all in the first part below: lines 1034, 1070, 1366, 3486, 6104, 25562, 34389, 37466 and 43841. 38843 and 44504 were red there beside others and right alone.
 
 ## How to get this list again
 
@@ -198,15 +198,31 @@ No fault of the app was seen in these. They are here so that nobody takes them f
 - **On the old Studio's own list**: Yes: `docs/handoff.md`, section 7, as one that can fall when the machine is busy.
 - **Red in the old Studio at `0bb31357` too**: Only while the machine is busy, there as here: the check waits a set time, and a busy machine needs longer. Nothing is wrong in the app as far as this check shows.
 
-### 22. Block of the walk, line 33994: `Observation 460`
+### 22. Block of the walk, line 30665: `FX15: the presenter window keeps the show`
 
-- **What it tries**: A person rolls the home page until a tile comes into view. Its figure counts up from nought to 169k.
-- **What it shows instead**: The counting had begun before the check looked: the first figure it saw was 134k. The last one was right.
-- **When it is red**: Beside other runs, three times. Right when it ran alone.
+- **What it tries**: A person starts the show from the home, as on a screen on the wall. The page reloads, and the show goes on with the same pages.
+- **What it shows instead**: The show went on, with four pages where three were counted before the reload: the first count came before the last page was there.
+- **When it is red**: In the one long run of the whole walk, with other runs beside it. Right in a process of its own, with two others beside it.
 - **On the old Studio's own list**: No.
 - **Red in the old Studio at `0bb31357` too**: Only while the machine is busy, there as here: the check waits a set time, and a busy machine needs longer. Nothing is wrong in the app as far as this check shows.
 
-### 23. Block of the walk, line 38843: `EN5: one list of values to tick`
+### 23. Block of the walk, line 33994: `Observation 460`
+
+- **What it tries**: A person rolls the home page until a tile comes into view. Its figure counts up from nought to 169k.
+- **What it shows instead**: The counting had begun before the check looked: the first figure it saw was 134k. The last one was right.
+- **When it is red**: Beside other runs, four times. Right when it ran alone.
+- **On the old Studio's own list**: No.
+- **Red in the old Studio at `0bb31357` too**: Only while the machine is busy, there as here: the check waits a set time, and a busy machine needs longer. Nothing is wrong in the app as far as this check shows.
+
+### 24. Block of the walk, line 36387: `XH1: the everyday habits of a spreadsheet`
+
+- **What it tries**: A person types a figure into a running total. A line says that it stays as the rows are put in order.
+- **What it shows instead**: The line under the sheet still had its older words when the check looked.
+- **When it is red**: In the one long run of the whole walk, with other runs beside it. Right in a process of its own, with two others beside it.
+- **On the old Studio's own list**: No.
+- **Red in the old Studio at `0bb31357` too**: Only while the machine is busy, there as here: the check waits a set time, and a busy machine needs longer. Nothing is wrong in the app as far as this check shows.
+
+### 25. Block of the walk, line 38843: `EN5: one list of values to tick`
 
 - **What it tries**: On a dark screen a person filters a dashboard by a figure, from 110 up, and then presses Clear. Every row comes back.
 - **What it shows instead**: Only four of the seven tiles were drawn when the check looked first, so it counted wrongly. The filter and Clear did what they should.
@@ -214,7 +230,39 @@ No fault of the app was seen in these. They are here so that nobody takes them f
 - **On the old Studio's own list**: Yes: `docs/handoff.md`, section 7, as EN5, one that can fall when the machine is busy.
 - **Red in the old Studio at `0bb31357` too**: Only while the machine is busy, there as here: the check waits a set time, and a busy machine needs longer. Nothing is wrong in the app as far as this check shows.
 
-### 24. Pressed point `B35`: Send a link that opens the page with these filters
+### 26. Block of the walk, line 40602: `PW1: the presenter's window`
+
+- **What it tries**: A presenter goes on and back, in their own window and in the room. Both windows stand at the same place after each press.
+- **What it shows instead**: After one press on Back the two windows did not yet stand at the same place. Before and after it they did.
+- **When it is red**: In the one long run of the whole walk, with other runs beside it. Right in a process of its own, with two others beside it.
+- **On the old Studio's own list**: No.
+- **Red in the old Studio at `0bb31357` too**: Only while the machine is busy, there as here: the check waits a set time, and a busy machine needs longer. Nothing is wrong in the app as far as this check shows.
+
+### 27. Block of the walk, line 40697: `PS1: presenting and slides as people know them`
+
+- **What it tries**: A presenter presses on, and each press brings the next point of the slide, flying in. Back takes the last one away.
+- **What it shows instead**: The first point had not yet flown in when the check looked. The later ones were right.
+- **When it is red**: In the one long run of the whole walk, with other runs beside it. Right in a process of its own, with two others beside it.
+- **On the old Studio's own list**: No.
+- **Red in the old Studio at `0bb31357` too**: Only while the machine is busy, there as here: the check waits a set time, and a busy machine needs longer. Nothing is wrong in the app as far as this check shows.
+
+### 28. Block of the walk, line 41627: `SV1e: each tab of the browser keeps its own words`
+
+- **What it tries**: A person pastes more than the browser has room for and reloads at once. The app says so, and what was kept before still stands.
+- **What it shows instead**: What was kept before stood, and the app offered the changes that were not saved. The sentence the check waits for was not there when it looked.
+- **When it is red**: In the one long run of the whole walk, with other runs beside it. Right in a process of its own, with two others beside it.
+- **On the old Studio's own list**: No.
+- **Red in the old Studio at `0bb31357` too**: Only while the machine is busy, there as here: the check waits a set time, and a busy machine needs longer. Nothing is wrong in the app as far as this check shows.
+
+### 29. Block of the walk, line 44504: `PN2c: the right panels of living blocks`
+
+- **What it tries**: A person chooses a living block, a strip of steps or a controller. Its right panel stands in the new form, in the light, in the dark and in two languages.
+- **What it shows instead**: The page did not answer within 15 seconds, so the panel was not read.
+- **When it is red**: On the app page, with other runs beside it. Right when it ran again alone, and right on the test page.
+- **On the old Studio's own list**: No.
+- **Red in the old Studio at `0bb31357` too**: Only while the machine is busy, there as here: the check waits a set time, and a busy machine needs longer. Nothing is wrong in the app as far as this check shows.
+
+### 30. Pressed point `B35`: Send a link that opens the page with these filters
 
 - **What it tries**: A person copies a link to a filtered dashboard, and someone opens it. The same filters stand. A link that is damaged opens the page and says "This link could not be read whole".
 - **What it shows instead**: That sentence was not there when the check looked.
@@ -222,7 +270,7 @@ No fault of the app was seen in these. They are here so that nobody takes them f
 - **On the old Studio's own list**: No.
 - **Red in the old Studio at `0bb31357` too**: Only while the machine is busy, there as here: the check waits a set time, and a busy machine needs longer. Nothing is wrong in the app as far as this check shows.
 
-### 25. Pressed point `P71`: Entrances and exits
+### 31. Pressed point `P71`: Entrances and exits
 
 - **What it tries**: A person lets a box rise into a slide at the next press. While it comes in, it moves.
 - **What it shows instead**: The movement was not to be seen at the moment the check looked.
@@ -230,7 +278,7 @@ No fault of the app was seen in these. They are here so that nobody takes them f
 - **On the old Studio's own list**: No.
 - **Red in the old Studio at `0bb31357` too**: Only while the machine is busy, there as here: the check waits a set time, and a busy machine needs longer. Nothing is wrong in the app as far as this check shows.
 
-### 26. Pressed point `V1`: See in one sentence what a pivot shows
+### 32. Pressed point `V1`: See in one sentence what a pivot shows
 
 - **What it tries**: A person drags the field Shop into the rows of a pivot table. The sentence above it says "for each Country, then Shop".
 - **What it shows instead**: The sentence said "for each Country" alone: the drag did not arrive.
