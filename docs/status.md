@@ -30,7 +30,10 @@ It took over from `session_01R7sWUJiS4t6Wjso1Si98Nv`, which has stopped: if the 
 - Step 3, the old Studio's checks run here: worker `session_01R7sWUJSLgTNCC2QAsKJSm3`, started 07:03 UTC, `claude-opus-5-6` at `high`, branch `claude/step-3-the-old-studio-s-checks-run-here`. No pull request yet.
   Its reviewer also decides on each check that tests the old project's rule pages and not the app: does it stay behind?
 - Step 4, every file has its place: worker `session_01R7sWUKRZLNnArDQBsxHey2`, started 07:11 UTC, `claude-fable-5-2` at `medium`, branch `claude/step-4-every-file-has-its-place`, pull request 27, ready at 07:24 UTC: 2,183 rows, its checks pass.
-  In review since 07:25 UTC: reviewer `session_01R7sWUKhNLfxatDWTqdx7U9`, `claude-fable-5-2` at `medium`. The worker changes seven rows by decision 50 meanwhile.
+  In review since 07:25 UTC: reviewer `session_01R7sWUKhNLfxatDWTqdx7U9`, `claude-fable-5-2` at `medium`. The seven rows are changed (decision 50).
+  The review found three small gaps at `6457704` (07:28 UTC), all in rows outside the app; the same worker mends them in pull request 27 (told 07:29 UTC), then the reviewer looks again:
+  "Read by" names readers that do not read the file (a loose word match), and 11 test-file rows name none; `connectors.json`, `report.json` and their two checks cite decision 22, which does not name them; one sentence of `the-copy.md` is true of 39 of 85 files.
+  Decided by the coordinator, for the owner to know: those four files are left behind with the scripts they serve (`engine/pull.py`, `engine/report.py`, which decision 22 leaves behind), written as "placed in step 4".
   It asked ten places at 07:16 UTC (the eight, the new `madav/`, the old project's own papers). The owner answered them all (decision 47), and the worker was told at 07:20 UTC.
   It has `docs/materials/changed-since-the-reading.md`, and the patch of `templates/` and `engine/` on the branch `claude/scratch-since-the-reading`: never merged, deleted when step 4 merges.
   The old Studio, `DTCKit/DTCKit`, is added to the coordinator's session to read. Names and those two folders alone were fetched.
