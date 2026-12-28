@@ -26,7 +26,7 @@ Read the plan: open `docs/status-report.html`. It shows what is built, in which 
 | `docs/reference/` | The details, one page a subject. Its `README.md` lists them |
 | `docs/materials/` | What was found while the old Studio was read |
 | `packages/` | The parts of the Studio, one folder each. Today only an example |
-| `apps/` | What a person runs. Today only an example |
+| `apps/` | What a person runs. Today an example, and the bridge that lets the old Studio's scripts find a part that has moved |
 | `design/house-theme/` | The Madav House theme: a copy of the one the project `madavai/madav-house-theme` publishes, never edited here |
 | `old-studio/` | The copy of the old Studio, unchanged. The parts are taken out of it one at a time, and it is removed when it is empty |
 | `tools/` | The checks, and the programs that keep the plan and the page |
