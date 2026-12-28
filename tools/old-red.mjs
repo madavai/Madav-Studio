@@ -17,14 +17,18 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { KNOWN, firstLines as linesOf, readKnown } from './old-walk.mjs';
+import { KNOWN, NO_OFFICE, asksOffice, firstLines as linesOf, hasOffice, readKnown } from './old-walk.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const KINDS = ['page', 'programs', 'units', 'points', 'walk', 'app'];
 const PROGRAMS = ['python3 tools/tokens.py --check', 'node tools/check-fictional.mjs', 'node tools/check-parts.mjs', 'node tools/check-start.js'];
 
-// Without one of these, tools/check-deckfile.mjs passes over opening the deck in another program, and says nothing.
-const OFFICE = ['/usr/bin/soffice', '/usr/local/bin/soffice', '/usr/bin/libreoffice', '/Applications/LibreOffice.app/Contents/MacOS/soffice'];
+// Unit checks that pass over their part on a bare machine and still say "ok": their own words do not show it, so it is said here.
+const QUIET = [
+  { unit: 'test_endless', name: 'test_the_rule', lacks: 'browser' },
+  { unit: 'test_core_engine', name: 'test_a_rule_is_given_once', lacks: 'browser' },
+  { unit: 'test_deckfile', name: 'the deck opened in another program', lacks: 'office' },
+];
 
 const args = process.argv.slice(2);
 const take = (n) => { const i = args.indexOf(n); return i < 0 ? null : args.splice(i, 2)[1]; };
@@ -82,10 +86,14 @@ const DO = {
     count('the built page', 1, red ? 1 : 0);
   },
   async programs() {
-    let red = 0;
+    let red = 0, skipped = 0;
     const some = PROGRAMS.filter(asked);
-    for (const p of some) if (!(await run(p.split(' '), p)).ok) { red++; found('red, new', 'check program', p); }
-    count('check programs no unit check starts', some.length, red);
+    for (const p of some) {
+      const file = p.split(' ')[1];
+      if (!(await run(p.split(' '), p)).ok) { red++; found('red, new', 'check program', p); }
+      else if (!hasOffice() && asksOffice(fs.readFileSync(path.join(old, file), 'utf8'))) { skipped++; found('skipped, new', 'check program', p, [NO_OFFICE]); }
+    }
+    count('check programs no unit check starts', some.length, red, skipped);
   },
   async units() {
     const left = known.filter((k) => k.left).map((k) => k.unit);
@@ -97,10 +105,12 @@ const DO = {
       last.set(f, r);
       found(r.ok ? 'red beside others, right alone' : known.some((k) => k.unit === f && k.red) ? 'red, known' : 'red, new', 'unit check', f);
     }
+    // Asked as the old programs ask it.
+    const has = { office: hasOffice(), browser: spawnSync(process.execPath, ['-e', 'require("playwright").chromium'], { cwd: path.join(old, 'tools') }).status === 0 };
     let skipped = 0;
     for (const f of files) {
       const s = skips(last.get(f).said), may = known.find((k) => k.unit === f && k.skip)?.skip ?? [];
-      if (f === 'test_deckfile' && !OFFICE.some((p) => fs.existsSync(p))) s.push({ name: 'the deck opened in another program', why: 'LibreOffice is not on this machine' });
+      for (const q of QUIET.filter((x) => x.unit === f && !has[x.lacks])) s.push({ name: q.name, why: q.lacks === 'office' ? NO_OFFICE : 'no browser, or no Playwright' });
       if (!s.length) continue;
       if (!red.includes(f)) skipped++;
       found(s.every((x) => may.includes(x.name)) ? 'skipped, known' : 'skipped, new', 'unit check', f, s.map((x) => `${x.name}: ${x.why}`));
@@ -139,9 +149,9 @@ async function walked(many, one, more) {
   const mark = more.join('').replace(/[^\w-]+/g, '-'), file = path.join(logs, `walk${mark}.json`);
   const r = spawnSync(process.execPath, [path.join(here, 'old-walk.mjs'), '--old', old, '--known', knownAt, '--logs', path.join(logs, `walk${mark}`), '--results', file, ...more], { stdio: ['ignore', 'inherit', 'inherit'] });
   if (!fs.existsSync(file)) { found('red, new', one, 'the walk did not run', [`it ended with ${r.status}`]); return; }
-  const all = JSON.parse(fs.readFileSync(file, 'utf8')), red = all.filter((b) => b.say !== 'green');
-  for (const b of red) found(b.say, one, `${b.line}  ${b.name.slice(0, 110)}`, [...b.red, ...b.beside.map((l) => `red beside others alone: ${l}`)]);
-  count(many, all.length, red.length);
+  const all = JSON.parse(fs.readFileSync(file, 'utf8')), not = all.filter((b) => b.say !== 'green'), skipped = not.filter((b) => b.say.startsWith('skipped'));
+  for (const b of not) found(b.say, one, `${b.line}  ${b.name.slice(0, 110)}`, [...b.red, ...b.beside.map((l) => `red beside others alone: ${l}`)]);
+  count(many, all.length, not.length - skipped.length, skipped.length);
 }
 
 console.log(`Each check's own words: ${logs}`);

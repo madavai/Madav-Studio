@@ -56,7 +56,7 @@ Decided by the reviewer of step 3, a session that did not build it, on 28 Decemb
 | **Python 3**, its standard library | 3.13.18 | No page is built, and no unit check runs. |
 | **Node** | 22.24.0 | No check program runs. |
 | **Playwright** and its Chromium | 1.63.0, the version `old-studio/package.json` names | No walk, no points. 16 unit files are red, and others skip their part in the browser **without being red**. `node tools/old-red.mjs` names each skipped check and fails for it. |
-| **LibreOffice** | 24.2.7 | `tools/check-deckfile.mjs` does not open the downloaded file in another program, and is **not red** for it. `node tools/old-red.mjs` names it as skipped. |
+| **LibreOffice** | 24.2.7 | `test_deckfile`, the empty start and eleven blocks of the walk do not open the downloaded file in it, and are **not red** for it. The two commands name them as skipped, and fail. |
 
 This machine has all of it when a session starts. GitHub's machine has no browser.
 

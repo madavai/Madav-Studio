@@ -35,7 +35,7 @@ One command, at the top of the project: `node tools/old-red.mjs`. It runs every 
 - **What it shows instead**: The check stops with an error. It moves the last tile forward step by step and waits 0.12 seconds after each step. When the page draws more slowly than that, the tile is not there to be pressed. A person does not press that fast: nothing is wrong in the app.
 - **When it is red**: By turns, alone too: red five times out of ten here, most often beside other runs. With 0.6 seconds between the steps it was right three times out of three, with 0.04 it was red three times out of three.
 - **On the old Studio's own list**: No. The old Studio ran this block alone too, and it was right there.
-- **Red in the old Studio at `0bb31357` too**: Not as a fault: it depends on how fast the machine draws. The files are the same, and the set-up lacks nothing. **It is no step for Later.**
+- **Red in the old Studio at `0bb31357` too**: Not as a fault: it depends on how fast the machine draws. The files are the same, and the set-up lacks nothing.
 
 ### 2. Block of the walk, line 1034: `on each tile, without the pencil`
 
@@ -212,39 +212,39 @@ No fault of the app was seen in these. **This part holds what has been seen so f
 ### 23. Unit check file `test_charts_file`: the downloaded page says what the app says
 
 - **What it tries**: Every form of a chart is drawn in the app and in the downloaded page, from the same rows, also after a filter is pressed. Both show the same figures and names.
-- **What it shows instead**: Its own words were not kept, so what it showed is not known.
+- **What it shows instead**: The page did not load again within 30 seconds, and the check stopped after 56 (`page.reload: Timeout 30000ms exceeded`).
 - **When it is red**: Beside other runs, in the review of this step, on a busier machine. Right when it ran again alone. It was right in the builder's own run.
 - **On the old Studio's own list**: No.
 - **Red in the old Studio at `0bb31357` too**: Not known: the old Studio does not name it. The files are the same, and the check waits a set time that a busy machine does not keep to. Nothing is wrong in the app as far as this check shows.
 
 ### 24. Unit check file `test_members`: a name is what the sheet shows
 
-- **What it tries**: A person opens a data source kept from before, brings in a newer file, adds rows and changes a column's kind. Every name in it stays what the sheet shows.
-- **What it shows instead**: Its own words were not kept, so what it showed is not known.
+- **What it tries**: A person opens a data source kept from before, brings in a newer file, adds rows and changes a column's kind. Every name in it stays what the sheet shows, and the work for 5,000 names takes under 5 seconds.
+- **What it shows instead**: One line was red, about the names that went ("the names that went are bounded: 5,000"). Every value in it was right but the last, the time: the work took longer than 5 seconds.
 - **When it is red**: Beside other runs, in the review of this step, on a busier machine. Right when it ran again alone. It was right in the builder's own run.
 - **On the old Studio's own list**: Yes: `docs/handoff.md`, section 7, as one that can fall when the machine is busy.
-- **Red in the old Studio at `0bb31357` too**: Only while the machine is busy, there as here: the check waits a set time, and a busy machine needs longer. Nothing is wrong in the app as far as this check shows.
+- **Red in the old Studio at `0bb31357` too**: Only while the machine is busy, there as here. The check measures how long the work takes, and on a busy machine it takes longer. Nothing is wrong in the app as far as this check shows.
 
 ### 25. Unit check file `test_points`: the list of points holds itself
 
 - **What it tries**: The points finished last and the everyday habits are pressed as a person does, and each works to its end. The rest of the file holds the form of the old list.
-- **What it shows instead**: Its own words were not kept, so what it showed is not known.
+- **What it shows instead**: The habit `looktwice`: three cells that should be bold were not bold yet when the check looked.
 - **When it is red**: Beside other runs, in the review of this step, on a busier machine. Right when it ran again alone. It was right in the builder's own run.
 - **On the old Studio's own list**: No.
 - **Red in the old Studio at `0bb31357` too**: Not known: the old Studio does not name it. The files are the same, and the check waits a set time that a busy machine does not keep to. Nothing is wrong in the app as far as this check shows.
 
 ### 26. Unit check file `test_presenting`: is it presented?
 
-- **What it tries**: A show runs in the app and in a downloaded page. Everything that asks whether something is being presented asks at one place, and the keys of a show stand where a finger reaches them.
-- **What it shows instead**: Its own words were not kept, so what it showed is not known.
+- **What it tries**: A show runs in the app and in a downloaded page. Everything that asks whether something is being presented asks at one place, and the keys of a show stand where a finger reaches them. To ask 330 words takes a few milliseconds.
+- **What it shows instead**: To ask the 330 words took 46.6 milliseconds, longer than the check allows.
 - **When it is red**: Beside other runs, in the review of this step, on a busier machine. Right when it ran again alone. It was right in the builder's own run.
 - **On the old Studio's own list**: No.
-- **Red in the old Studio at `0bb31357` too**: Not known: the old Studio does not name it. The files are the same, and the check waits a set time that a busy machine does not keep to. Nothing is wrong in the app as far as this check shows.
+- **Red in the old Studio at `0bb31357` too**: Not known: the old Studio does not name it. The check measures how long the work takes, and on a busy machine it takes longer. Nothing is wrong in the app as far as this check shows.
 
 ### 27. Unit check file `test_records`: what is kept beside the slides
 
 - **What it tries**: A cover's files, a design theme's and the band of the front page are kept, and the browser gives them back late or not at all. Nothing is written over before it has been read.
-- **What it shows instead**: Its own words were not kept, so what it showed is not known.
+- **What it shows instead**: One line was red. A cover is set as the theme has it while its record is still on its way, and then Undo is pressed. The file's cover was not back, whole, when the check looked.
 - **When it is red**: Beside other runs, in the review of this step, on a busier machine. Right when it ran again alone. It was right in the builder's own run.
 - **On the old Studio's own list**: Yes: `docs/handoff.md`, section 7, as one that can fall when the machine is busy.
 - **Red in the old Studio at `0bb31357` too**: Only while the machine is busy, there as here: the check waits a set time, and a busy machine needs longer. Nothing is wrong in the app as far as this check shows.
@@ -343,7 +343,7 @@ A check that is skipped did not pass. The command names each one, never counts i
 
 - `test_the_emblem_is_shown_the_same_way`, in the unit check file `test_brand`: no emblem is plugged in, here and in the old Studio.
 
-On a machine with no browser many more are skipped, and the command fails for each. Without LibreOffice it names `test_deckfile`, which says nothing itself.
+On a machine with no browser many more are skipped, and the command fails for each. Some checks pass over a part and still say that they passed. The command names those too: with no browser `test_endless` and `test_core_engine`; without LibreOffice `test_deckfile`, the empty start and eleven blocks of the walk.
 
 ## Not on this list
 

@@ -93,6 +93,13 @@ test('a further line that is red only beside others is shown in a known red bloc
   assert.match(r.stdout, /red beside others alone: a slow line/);
   assert.doesNotMatch(r.stdout, /red beside others alone: the figure stays/);
 });
+test('without LibreOffice a block that opens a file in it is not green, though it says ok', () => {
+  const dir = project([['good', 'check(true, "a");'], ['a file', 'const how = "--render"; check(true, "b");']]);
+  const r = spawnSync(process.execPath, [TOOL, '--old', dir, '--known', path.join(dir, 'known.json'), '--no-build'], { encoding: 'utf8', env: { ...process.env, OLD_STUDIO_WITHOUT_OFFICE: '1' } });
+  assert.equal(r.status, 1, r.stdout + r.stderr);
+  assert.match(r.stdout, /green: 2,.*skipped: 1/);
+  assert.match(r.stdout, /skipped, new\s+a file/);
+});
 test('a run with known red ones alone passes, and still names them', () => {
   const r = walk(project([['good', 'check(true, "a");'], ['old fault', 'check(false, "the figure stays");']], KNOWN.map((k) => ({ ...k, block: 'old fault' }))));
   assert.equal(r.status, 0, r.stdout + r.stderr);

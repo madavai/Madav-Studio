@@ -69,11 +69,29 @@ test('a skipped check is named and never green: a known skip passes, a new one f
   assert.match(both.stdout, /red, new\s+unit check\s+test_half/);
   assert.match(both.stdout, /skipped, new\s+unit check\s+test_half\n\s+test_two: x/, 'a red file with a skip says both');
 });
-test('the file that opens a deck in another program is not green on a machine that has none, though it says nothing itself', () => {
+// What passes over a part and still says "passed": nothing in its own words shows it, so the command says it.
+const without = (dir, kinds, env) => spawnSync(process.execPath, [path.join(root, 'tools/old-red.mjs'), '--old', dir, '--known', path.join(dir, 'known.json'), '--kind', kinds], { encoding: 'utf8', env: { ...process.env, ...env } });
+for (const f of ['test_endless', 'test_core_engine']) test(`${f} is not green on a machine with no browser, though its own words say ok`, () => {
+  const r = without(project({ units: { [f]: 'pass' } }), 'units', { NODE_PATH: '' });
+  assert.equal(r.status, 1, r.stdout + r.stderr);
+  assert.match(r.stdout, new RegExp(`1 ran, 0 green, 1 with skipped checks[^]*skipped, new\\s+unit check\\s+${f}\\n\\s+\\w+: no browser`));
+});
+test('no other unit file of the old Studio takes "skipped" for right', () => {
+  const quiet = fs.readdirSync(path.join(old, 'tests')).filter((f) => f.endsWith('.py') && /assert\w+\(.*skipped: no browser/.test(fs.readFileSync(path.join(old, 'tests', f), 'utf8'))).map((f) => f.slice(0, -3));
+  const named = [...fs.readFileSync(path.join(root, 'tools/old-red.mjs'), 'utf8').matchAll(/unit: '(\w+)', name: '\w+', lacks: 'browser'/g)].map((m) => m[1]);
+  assert.deepEqual(named.sort(), quiet.sort());
+});
+test('without LibreOffice what opens a downloaded file in it is not green: test_deckfile and the empty start', () => {
+  const dir = project({ units: { test_deckfile: 'pass', test_good: 'pass' } });
+  fs.writeFileSync(path.join(dir, 'tools/check-start.js'), '// "--render"');
+  const r = without(dir, 'programs,units', { OLD_STUDIO_WITHOUT_OFFICE: '1' });
+  assert.equal(r.status, 1, r.stdout + r.stderr);
+  assert.match(r.stdout, /unit check files: 2 ran, 1 green, 1 with skipped checks/);
+  assert.match(r.stdout, /4 ran, 3 green, 1 with skipped checks/);
+  assert.match(r.stdout, /skipped, new\s+unit check\s+test_deckfile\n.*LibreOffice/);
+  assert.match(r.stdout, /skipped, new\s+check program\s+node tools\/check-start\.js\n.*LibreOffice/);
   const list = fs.readFileSync(path.join(old, 'tools/check-deckfile.mjs'), 'utf8').match(/for \(const p of (\["[^\]]*soffice"\])\)/)[1];
-  assert.ok(fs.readFileSync(path.join(root, 'tools/old-red.mjs'), 'utf8').includes(list.replaceAll('"', "'")), 'the command looks in the places the old check looks in');
-  const r = run(project({ units: { test_deckfile: 'pass' } }), 'units');
-  assert.match(r.stdout, JSON.parse(list).some((f) => fs.existsSync(f)) ? /1 ran, 1 green\n/ : /skipped, new\s+unit check\s+test_deckfile/);
+  assert.ok(fs.readFileSync(path.join(root, 'tools/old-walk.mjs'), 'utf8').includes(list.replaceAll('"', "'")), 'the command looks in the places the old check looks in');
 });
 test('a unit file that stays behind is left out by its name, and said so', () => {
   const dir = project({ units: { test_good: 'pass', test_rules: 'self.fail("the old rule page")' }, known: [{ unit: 'test_rules', left: true, why: 'the old rule pages' }] });

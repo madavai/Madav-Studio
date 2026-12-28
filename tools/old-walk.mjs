@@ -11,7 +11,7 @@
 // Here each block runs in a process of its own, by the old Studio's own program for one block (old-studio/tools/check-block.js).
 // Nothing in old-studio/ is changed. A block that is red beside others runs once more, alone, and is never called green for it.
 // Red blocks that are known stand in tools/old-red-known.json, with their reasons: `old` says that the old Studio lists them itself.
-// Ends with 1 when a block is red that is not known, or when a known one has a red line that is new. It is not part of the gate.
+// Ends with 1 when a block is red that is not known, when a known one has a red line that is new, or when one was passed over. It is not part of the gate.
 import { spawn, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -25,6 +25,12 @@ const HEAD = '  // ---- ';
 const OPENING = 'The opening and the end of the walk';
 const nameOf = (line) => line.slice(HEAD.length).trim();
 export const readKnown = (file = KNOWN) => JSON.parse(fs.readFileSync(file, 'utf8'));
+
+// Without LibreOffice in one of these places the old checks pass over opening a downloaded file in it, and still say that they passed.
+const OFFICE = ['/usr/bin/soffice', '/usr/local/bin/soffice', '/usr/bin/libreoffice', '/Applications/LibreOffice.app/Contents/MacOS/soffice'];
+export const NO_OFFICE = 'LibreOffice is not on this machine, so the downloaded file was not opened in it';
+export const hasOffice = () => !process.env.OLD_STUDIO_WITHOUT_OFFICE && OFFICE.some((p) => fs.existsSync(p));   // the word is for the tests alone
+export const asksOffice = (text) => text.includes('"--render"');
 
 const parses = (text) => { try { new vm.Script(`(async () => {\n${text}\n});`); return true; } catch { return false; } };
 
@@ -159,12 +165,14 @@ async function main(args) {
     }
   } finally { fs.rmSync(openingFile, { force: true }); }
 
-  const results = jobs.map((j) => ({ ...j, ...verdict(j.block, j.first, j.again, known) }));
+  const office = hasOffice();
+  const results = jobs.map((j) => ({ ...j, ...verdict(j.block, j.first, j.again, known) }))
+    .map((r) => (r.say === 'green' && !office && asksOffice(r.block.text ?? '') ? { ...r, say: 'skipped, new', red: [NO_OFFICE] } : r));
   if (resultsAt) fs.writeFileSync(resultsAt, JSON.stringify(results.map((r) => ({ line: r.block.line, name: r.block.name, say: r.say, red: r.red ?? [], beside: r.beside ?? [] })), null, 1));
   const of = (say) => results.filter((r) => r.say === say);
   console.log(`\n${todo.length} of ${all.length} blocks${opens ? ' and the opening with the end' : ''} ran${only ? '. This is not the full walk' : ''}: `
     + `${results.reduce((n, r) => n + r.first.checks, 0)} checks, ${Math.round((Date.now() - start) / 60000)} minutes.`);
-  console.log(`green: ${of('green').length}, red beside others and right alone: ${of('red beside others, right alone').length}, red and known: ${of('red, known').length}, red and new: ${of('red, new').length}`);
+  console.log(`green: ${of('green').length}, red beside others and right alone: ${of('red beside others, right alone').length}, red and known: ${of('red, known').length}, red and new: ${of('red, new').length}, skipped: ${of('skipped, new').length}`);
   for (const r of results.filter((x) => x.say !== 'green')) {
     const whose = r.known ? (r.known.old ? ' (on the old Studio\'s own list)' : ' (not on the old Studio\'s own list)') : '';
     console.log(`\n${r.say}${whose}  ${r.block.name.slice(0, 140)}  (line ${r.block.line})`);
@@ -172,7 +180,7 @@ async function main(args) {
     for (const l of r.red.length ? r.red : ['it ended without saying why: read its words in the folder above']) console.log(`    ${l.slice(0, 300)}`);
     for (const l of r.beside ?? []) console.log(`    red beside others alone: ${l.slice(0, 300)}`);
   }
-  return of('red, new').length ? 1 : 0;
+  return of('red, new').length + of('skipped, new').length ? 1 : 0;
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) process.exitCode = await main(process.argv.slice(2));
