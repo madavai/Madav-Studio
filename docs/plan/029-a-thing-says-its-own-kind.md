@@ -3,7 +3,7 @@
 - State: Wish
 - When: Next
 - Stage: 2. The knots are opened
-- Waits for: 3
+- Waits for: 28
 
 ## What we agreed
 
@@ -54,7 +54,7 @@ None.
 
 ### Still open
 
-None.
+Its exact list: once steps 10 to 28 are done, the places that name every kind of thing are listed, the step is cut into smaller ones if it is big, and it is read back to the owner before it is built (28 December 2026: "List it after the doors").
 
 ## Reference
 
