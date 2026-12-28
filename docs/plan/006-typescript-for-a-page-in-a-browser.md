@@ -1,6 +1,6 @@
 # 6. TypeScript for a page in a browser
 
-- State: Building
+- State: Done
 - When: Now
 - Agreed: 28 December 2026, "I agree with the blueprint. Start building."
 - Stage: 1. Before the move
@@ -62,4 +62,13 @@ None.
 
 ## Tried
 
-None.
+28 December 2026, by a reviewer who did not build it. Pull request 31.
+
+A fresh copy of the project was installed and built with `npm run build`, and `dist/main/index.html` was opened in Chromium, in light, in dark and at phone width. It says "Hello." and the console is empty.
+The page gets the word from `packages/core` by its name, through its front door, and `npm start` still says "Hello.". A second part, put in for the test, reached the page too.
+Two fresh copies, in folders of different depth, gave the same bytes, and both match the marks written down in `tools/page-marks.txt`. GitHub's machine built the same marks.
+Each fault put in on purpose was refused: a time, a date, the folder's path, a random file name, a changed part and a changed page without new marks.
+esbuild, MIT, stands as `0.28.2` in `package.json` and the lock file, without `^` or `~`. With `^` put in front, the check refuses it. Nothing else from outside came with it but its own binaries.
+The owner named the tool before it was taken (decision 46).
+The project's checks all passed: the shape check, the guard of the tiers, the tools' tests 110 of 110, the types, `npm test` 2 of 2, the gate in 1.2 seconds.
+To know: only Linux was tried. The check that opens the page in a browser runs where a browser is, not on GitHub's machine.

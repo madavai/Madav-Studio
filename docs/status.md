@@ -8,7 +8,7 @@ It is for agents. The owner reads his own page, which takes "In one line" and "W
 
 ## In one line
 
-You agreed with the blueprint on 28 December 2026, and the move has begun. Stage 1 is being built: steps 2 to 8. Steps 2, 4 and 5 are done: the copy of the old Studio, the list of every file's place, the guard of the tiers. Steps 3 and 6 are being built.
+You agreed with the blueprint on 28 December 2026, and the move has begun. Stage 1 is being built: steps 2 to 8. Steps 2, 4, 5 and 6 are done; the newest is the page built from TypeScript. Step 3, the old Studio's checks, is being built. Step 8 is next, then step 7.
 
 ## Which build
 
@@ -24,16 +24,13 @@ It took over from `session_01R7sWUJiS4t6Wjso1Si98Nv`, which has stopped: if the 
 - Step 1, with the blueprint, the plan and the reference pages: pull request 4.
 - Step 2, the old Studio is brought over unchanged: pull request 15, on `main` as `a3da7fe`. Its worker and its reviewer have ended.
 - Step 4, every file has its place: pull request 27, on `main` as `9092e39`. `docs/reference/where-every-file-goes.md`, 2,183 rows.
+- Step 6, TypeScript for a page in a browser: pull request 31, on `main` as `d818cd2`. `npm run build`, then `dist/main/index.html`. esbuild 0.28.2.
 - Step 5, the guard of the tiers: pull request 16, on `main` as `e265f90`. Its worker and its reviewer have ended.
 
 ## Running
 
 - Step 3, the old Studio's checks run here: worker `session_01R7sWUJSLgTNCC2QAsKJSm3`, started 07:03 UTC, `claude-opus-5-6` at `high`, branch `claude/step-3-the-old-studio-s-checks-run-here`. No pull request yet.
   Its reviewer also decides on each check that tests the old project's rule pages and not the app: does it stay behind?
-- Step 6, TypeScript for a page in a browser: worker `session_01R7sWULCT4pyPyKfukM5EJe`, started 07:38 UTC, `claude-opus-5-6` at `high`, branch `claude/step-6-typescript-for-a-page-in-a-browser`, pull request 31, ready at 07:43 UTC at `e1a99e2`, its checks green.
-  In review since 07:43 UTC: reviewer `session_01R7sWULTqH9Nwn9QxDnV1eR`, `claude-opus-5-6` at `high`.
-  Its worker proposes for `CLAUDE.md`, "Commands": "Build: `npm run build`". A change of the page needs `node tools/build-page.mjs --write-marks`; two branches that change it meet in `tools/page-marks.txt`.
-  It may meet the worker of step 3 in `tools/gate.mjs` (one command each in `CHECKS`) and in `package.json`: whoever merges second merges `main` first.
 
 ### When a reviewer says "passes"
 
@@ -44,7 +41,7 @@ It took over from `session_01R7sWUJiS4t6Wjso1Si98Nv`, which has stopped: if the 
 
 ## What comes next
 
-- The order of stage 1: steps 3 and 6 run, two workers at once. Then step 8, each as soon as a worker is free, with a brief written first.
+- The order of stage 1: step 3 runs. Step 8 is next: its brief is written, its worker starts once the brief is on `main`. Then step 7, which waited for step 6, as soon as a worker is free, with a brief written first.
   Step 6 is built with esbuild (decision 46): its brief names the exact version.
   Step 8: its worker adds the repository `madavai/madav-house-theme` to read, and runs the skill `update-theme`. It reports the theme's date; the coordinator writes "The House theme" and "Screens" into `CLAUDE.md`. `old-studio/` is no screen for that check.
 - Each pull request of a worker is reviewed by a session of its own, tagged `reviewer`, before it merges. The step is Done when the reviewer has tried every line and it stands under "Tried".
@@ -53,7 +50,8 @@ It took over from `session_01R7sWUJiS4t6Wjso1Si98Nv`, which has stopped: if the 
   After its first compaction the coordinator tells the owner what `node tools/memory-check.mjs --show` says: he asked for it.
 - The papers of a merge go to `main` in one pull request (decision 49). Between merges the status file is kept on the coordinator's own branch.
 - The branch `claude/scratch-since-the-reading` (a patch for step 4, never merged) could not be deleted from a session: the owner was told, and may delete it.
-- The sessions of steps 2, 4 and 5 (workers and reviewers) are archived.
+- A change of the built page needs `node tools/build-page.mjs --write-marks`; two branches that change it meet in `tools/page-marks.txt`. The check that opens the page in a browser does not run on GitHub's machine.
+- The sessions of steps 2, 4, 5 and 6 (workers and reviewers) are archived.
 - Decided by the coordinator, for the owner to know: `connectors.json`, `report.json` and their two checks are left behind with the scripts they serve, which decision 22 leaves behind.
 - For a step for Later: `tests/test_load.py` reads the link in `report.json` and needs another place for it before that file goes. Two possible older faults in `ingest.js` (lines 2606, 3669) stand in `what-the-reading-found.md`, not tried.
 - The briefs: `docs/briefs/`, one a step, written before its worker starts. A worker is a session of its own, tagged `worker`; a reviewer too, tagged `reviewer`.
@@ -105,6 +103,7 @@ None.
 - For the brief of step 8: the old copy of the theme's values, `old-studio/themes/house.json`, stays behind (decision 50), and `engine/theme.py` reads it until the page builder is replaced.
 - For the briefs of steps 48 and 216: in the copy, the left-behind stretch of `ingest.js` is lines 1039-1513 and 1594-1683. A step names lines as read on 27 December; `where-every-file-goes.md` has the copy's lines.
 - For the brief of step 6: no short names for parts in `tsconfig.json` or in the tool that builds the page. The guard of step 5 does not see through them.
+- For the owner: one line for `CLAUDE.md`, under "Commands", proposed by the worker of step 6: "Build: `npm run build`". Asked together with the lines of steps 5 and 8.
 - For the owner, after step 5 merges: one line for `CLAUDE.md`, under "Commands", proposed by its worker: "The guard of the tiers: `node tools/check-tiers.mjs` (the gate runs it too)".
 - For the project template, not for this build: `tools/old-checks.mjs` does not protect `tools/check-tiers.mjs` itself. Its worker advises adding it to the guards there.
 
