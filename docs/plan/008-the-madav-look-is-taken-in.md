@@ -1,6 +1,6 @@
 # 8. The Madav look is taken in
 
-- State: Building
+- State: Done
 - When: Now
 - Agreed: 28 December 2026, "I agree with the blueprint. Start building."
 - Stage: 1. Before the move
@@ -60,7 +60,7 @@ None.
 
 ## Tried
 
-28 December 2026, by a reviewer who did not build it. Pull request 36. The step is not Done yet: two things wait for the owner (the status file names them).
+28 December 2026, by a reviewer who did not build it. Pull request 36.
 
 Every file of the theme in `design/house-theme/` was compared with its home at `4677ec9` by its mark: all 14 taken in are the same. Four pictures of other companies in the home were not taken in, for want of a licence.
 The three fonts have their licence beside them (SIL Open Font License 1.1), as the home gives it. The M and the wordmark are Madav's own.
@@ -69,3 +69,4 @@ Without those lines the same colour passes: the check knows where the screens ar
 The page was built fresh and opened in Chromium, in dark, in light and at phone width: the console is empty, and its background, ink, accent, title font and sizes are the theme's.
 The home was reached, so nothing was rebuilt from memory. The project's checks all passed: the tools' tests 114 of 114, the types, `npm test` 2 of 2, the gate.
 To know: taken straight from its home again, the four pictures come back, and no check warns of it. A colour written by its name, like `red`, passes the template's check.
+Since then the owner has answered: the two lines stand in `CLAUDE.md` (decision 54), so the check looks at the screens, and the four pictures stay out (decision 55).
