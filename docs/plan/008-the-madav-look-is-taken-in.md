@@ -60,4 +60,12 @@ None.
 
 ## Tried
 
-None.
+28 December 2026, by a reviewer who did not build it. Pull request 36. The step is not Done yet: two things wait for the owner (the status file names them).
+
+Every file of the theme in `design/house-theme/` was compared with its home at `4677ec9` by its mark: all 14 taken in are the same. Four pictures of other companies in the home were not taken in, for want of a licence.
+The three fonts have their licence beside them (SIL Open Font License 1.1), as the home gives it. The M and the wordmark are Madav's own.
+In a copy with the two lines for `CLAUDE.md` written in, a colour written by hand was refused in the page's styles, its HTML and its code, in a package and in the bridge. The theme's own values pass, and `old-studio/` is not looked at.
+Without those lines the same colour passes: the check knows where the screens are only once they are written.
+The page was built fresh and opened in Chromium, in dark, in light and at phone width: the console is empty, and its background, ink, accent, title font and sizes are the theme's.
+The home was reached, so nothing was rebuilt from memory. The project's checks all passed: the tools' tests 114 of 114, the types, `npm test` 2 of 2, the gate.
+To know: taken straight from its home again, the four pictures come back, and no check warns of it. A colour written by its name, like `red`, passes the template's check.
