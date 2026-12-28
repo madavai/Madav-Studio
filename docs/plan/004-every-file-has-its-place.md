@@ -1,6 +1,6 @@
 # 4. Every file has its place
 
-- State: Ready
+- State: Building
 - When: Now
 - Agreed: 28 December 2026, "I agree with the blueprint. Start building."
 - Stage: 1. Before the move

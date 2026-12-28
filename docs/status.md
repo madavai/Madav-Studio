@@ -8,7 +8,7 @@ It is for agents. The owner reads his own page, which takes "In one line" and "W
 
 ## In one line
 
-You agreed with the blueprint on 28 December 2026, and the move has begun. Stage 1 is being built: steps 2 to 8. Steps 2 and 5 are done: the copy of the old Studio stands in the project, and the guard of the tiers holds. Step 3, the old Studio's checks, is being built. You chose esbuild for step 6.
+You agreed with the blueprint on 28 December 2026, and the move has begun. Stage 1 is being built: steps 2 to 8. Steps 2 and 5 are done: the copy of the old Studio stands in the project, and the guard of the tiers holds. Step 3, the old Studio's checks, and step 4, the list of every file's place, are being built. You chose esbuild for step 6.
 
 ## Which build
 
@@ -29,6 +29,8 @@ It took over from `session_01R7sWUJiS4t6Wjso1Si98Nv`, which has stopped: if the 
 
 - Step 3, the old Studio's checks run here: worker `session_01R7sWUJSLgTNCC2QAsKJSm3`, started 07:03 UTC, `claude-opus-5-6` at `high`, branch `claude/step-3-the-old-studio-s-checks-run-here`. No pull request yet.
   Its reviewer also decides on each check that tests the old project's rule pages and not the app: does it stay behind?
+- Step 4, every file has its place: worker `session_01R7sWUKRZLNnArDQBsxHey2`, started 07:11 UTC, `claude-fable-5-2` at `medium`, branch `claude/step-4-every-file-has-its-place`. No pull request yet.
+  It asks the coordinator the place of the eight uncertain files, the recommended place first. Each is the owner's to answer, as a selectable prompt.
 
 ### When a reviewer says "passes"
 
@@ -39,13 +41,14 @@ It took over from `session_01R7sWUJiS4t6Wjso1Si98Nv`, which has stopped: if the 
 
 ## What comes next
 
-- The order of stage 1: step 3 runs. Step 4 is next: its brief is written, and its worker starts once the brief is on `main`. Then then steps 6 and 8, each as soon as a worker is free, with a brief written first.
+- The order of stage 1: steps 3 and 4 run, two workers at once. Then steps 6 and 8, each as soon as a worker is free, with a brief written first.
   Step 6 is built with esbuild (decision 46): its brief names the exact version.
   Step 8: its worker adds the repository `madavai/madav-house-theme` to read, and runs the skill `update-theme`. It reports the theme's date; the coordinator writes "The House theme" and "Screens" into `CLAUDE.md`. `old-studio/` is no screen for that check.
 - Each pull request of a worker is reviewed by a session of its own, tagged `reviewer`, before it merges. The step is Done when the reviewer has tried every line and it stands under "Tried".
 - The coordinator's own changes go on a branch `claude/coordinator-<number>`, a new one after each merge: a forced push is not allowed here.
 - The memory check counts wrongly, to 400,000 tokens, and is repaired in the template. No handover on its count: one compact is allowed, then a handover at 70% of the second round (decision 45).
   If it refuses a new worker, wait for the repair on `main` and merge it in. Step 7 waits for steps 2 and 6.
+- The sessions of steps 2 and 5 (two workers, two reviewers) are archived.
 - The briefs: `docs/briefs/`, one a step, written before its worker starts. A worker is a session of its own, tagged `worker`; a reviewer too, tagged `reviewer`.
 - The old Studio is `DTCKit/DTCKit`, branch `main`. The owner paused it on 28 December 2026, 06:20 UTC ("Pause everything."). Its newest state then: `0bb31357`, 2,183 files outside `private/`.
   Five pull requests are open and paused there, half done (its numbers 1499 to 1502 and 1504). They are not on its main branch, so they are not in the copy. By decision 13 they are done after the move.
