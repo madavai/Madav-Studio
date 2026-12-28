@@ -1,0 +1,55 @@
+name: full walk
+
+# Everything the old Studio has of checks, split over many machines side by side, with one list at the end. Started by hand alone:
+# Actions, "full walk", "Run workflow". When it is run, and by whom: docs/reference/how-the-move-goes.md.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  walk:
+    name: the walk
+    uses: ./.github/workflows/old-studio-part.yml
+    with:
+      kinds: walk
+      parts: '[1, 2, 3, 4, 5, 6, 7, 8, 9]'
+  app:
+    name: the app page
+    uses: ./.github/workflows/old-studio-part.yml
+    with:
+      kinds: app
+      parts: '[1, 2, 3, 4, 5]'
+  units:
+    name: unit checks
+    uses: ./.github/workflows/old-studio-part.yml
+    with:
+      kinds: units
+      parts: '[1, 2, 3, 4]'
+  points:
+    name: pressed points and programs
+    uses: ./.github/workflows/old-studio-part.yml
+    with:
+      kinds: page,programs,points
+      parts: '[1, 2]'
+
+  sum:
+    name: the one list
+    if: ${{ always() }}
+    needs: [walk, app, units, points]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.24.0'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: result-*
+          path: results
+      - name: Every check ran exactly once, and nothing new is red
+        run: node tools/old-sum.mjs results --ended "$ENDED"
+        env:
+          ENDED: ${{ join(needs.*.result, ',') }}

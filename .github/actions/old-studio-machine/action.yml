@@ -1,0 +1,40 @@
+name: The machine of the old Studio's checks
+description: Everything the old Studio's checks need, each at one exact version (docs/reference/the-old-checks.md, "What the machine needs").
+
+# What is downloaded is kept between runs. A new version here makes a new key, so nothing old is used by mistake.
+inputs:
+  python:
+    default: '3.13.18'
+    description: Python, its standard library alone
+  node:
+    default: '22.24.0'
+    description: Node
+  playwright:
+    default: '1.63.0'
+    description: Playwright, the version old-studio/package.json names, with the Chromium that belongs to it
+  ubuntu:
+    default: '20261228T000000Z'
+    description: The day of Ubuntu 24.04's own archive that LibreOffice (24.2.7), the fonts and the browser's libraries are taken from
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: ${{ inputs.python }}
+    - uses: actions/setup-node@v4
+      with:
+        node-version: ${{ inputs.node }}
+    - id: kept
+      uses: actions/cache@v4
+      with:
+        path: |
+          ~/kept/browsers
+          ~/kept/packages
+        key: old-studio-machine-${{ runner.os }}-${{ inputs.playwright }}-${{ inputs.ubuntu }}-${{ hashFiles('.github/actions/old-studio-machine/**') }}
+    - name: Playwright, its Chromium, LibreOffice and the fonts
+      shell: bash
+      run: bash "$GITHUB_ACTION_PATH/install.sh"
+      env:
+        PLAYWRIGHT: ${{ inputs.playwright }}
+        UBUNTU: ${{ inputs.ubuntu }}

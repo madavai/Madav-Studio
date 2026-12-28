@@ -1,0 +1,12 @@
+{
+  "about": "How the old Studio's checks are split over several machines (tools/old-split.mjs). totals: how many of each kind a whole run has; a run with fewer fails (tools/old-sum.mjs), so the step that takes a check away brings its number down here. seconds: about how long one takes, measured on GitHub's machines; `each` for all that are not named. They only share the work out evenly: a new check needs no line here.",
+  "totals": { "page": 1, "programs": 4, "units": 208, "points": 523, "walk": 559, "app": 240 },
+  "seconds": {
+    "page": { "each": 15 },
+    "programs": { "each": 30 },
+    "units": { "each": 50, "test_panel_living": 1500, "test_twotables": 480, "test_notices": 480 },
+    "points": { "each": 180 },
+    "walk": { "each": 60 },
+    "app": { "each": 70 }
+  }
+}
