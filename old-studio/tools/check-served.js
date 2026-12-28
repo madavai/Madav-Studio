@@ -827,8 +827,8 @@ if (Array.isArray(CO.pages) && !CO.pages.length && require.main === module) {
   // ---- the page's KPIs arranged by the reader (views/lib/widgets.js): add any form, mistakes are said, remove, undo, kept, reset
   {
   const sl = await browser.newPage({ dash: true, viewport: { width: 1366, height: 768 } }); sl.on("pageerror", (e) => errors.push("KPIs: " + e.message));
-  await sl.route("https://portal.test/**", (r) => r.fulfill({ contentType: "text/html", body: raw })); await WD.open(sl);
-  const wg = await sl.evaluate(async () => { const r = () => PORTAL.shell.shown.host.shadowRoot, wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
+  await sl.route("https://portal.test/**", (r) => r.fulfill({ contentType: "text/html", body: raw })); await sl.addInitScript(() => { window.STANDS = async (id) => { const there = () => { const h = window.PORTAL && PORTAL.shell && PORTAL.shell.shown && PORTAL.shell.shown.host, r = h && h.shadowRoot; return !!r && (id ? !!r.querySelector('[data-wg="' + id + '"]') : !!r.querySelector(".wg") && !r.querySelector(".wg-late")); }; for (const t0 = Date.now(); !there() && Date.now() - t0 < 30000;) await new Promise((ok) => setTimeout(ok, 20)); }; }); await WD.open(sl);      // STANDS(id) waits until that tile is drawn, STANDS() until every tile is: a page drawn again shows an empty place (`.wg-late`) for a tile below the fold until then
+  const wg = await sl.evaluate(async () => { await STANDS(); const r = () => PORTAL.shell.shown.host.shadowRoot, wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
     const ids = () => [...r().querySelectorAll(".wg")].map((x) => x.dataset.wg), std = ids();
     // "A new chart" as a user reaches it: the pencil, the insert bar's Chart (plan step D6; NEWCHART gives the builder's root, `B`)
     let B = null; const set = (k, v) => WSET(B, k, v);      // an option of the window, set as a reader sets it in the panel's own cards (step EN7)
@@ -839,7 +839,7 @@ if (Array.isArray(CO.pages) && !CO.pages.length && require.main === module) {
       if (f !== "figure") { for (let i = 0; i < 30 && !WOPT(B, "dim.0"); i++) await wait(100); set("dim.0", WD.way); await wait(100); }      // the form's rows drawn again first (S19: a busy machine takes longer than 100 ms)
       ADDOK(B); await wait(250);
     }
-    const drawn = forms.filter((f) => { const e = r().querySelector(".wg-" + f); return e && !e.classList.contains("wg-bad") && e.getBoundingClientRect().height > 40; });
+    await STANDS(); const drawn = forms.filter((f) => { const e = r().querySelector(".wg-" + f); return e && !e.classList.contains("wg-bad") && e.getBoundingClientRect().height > 40; });
     B = await NEWCHART(WD.key); set("per", WD.hours); await wait(100);
     const pieOff = B.querySelector(".wg-form[data-form=pie]").disabled;
     set("per", ""); await wait(100); B.querySelector(".wg-form[data-form=gauge]").click(); await wait(150);
@@ -849,14 +849,14 @@ if (Array.isArray(CO.pages) && !CO.pages.length && require.main === module) {
     for (const k of [WD.way, WD.who, WD.land, "month"]) { set("dim.add", k); await wait(120); }
     // (step CP1a) five fields along the axis, and a sixth is refused there and in the colours
     ADDTITLE(B); const five = [0, 1, 2, 3, 4].every((j) => !!WOPT(B, "dim." + j)) && !WOPT(B, "dim.5") && !WGO(B, "d3", "ax") && !WGO(B, "d3", "sp") && B.querySelectorAll(".wg-prev thead th").length >= 6 && !WOK(B).disabled;
-    WNO(B).click(); await wait(150); await NEWDONE();
-    TILE(r().querySelector("[data-wg=page-walkdash-rows-d0-d1]"), "remove"); await wait(300); const removed = !ids().includes(WD.table);
-    r().getElementById("wg-qundo").click(); await wait(300); const undone = ids().includes(WD.table);
-    TILE(r().querySelector("[data-wg=page-walkdash-rows-d0-d1]"), "remove"); await wait(300);
+    WNO(B).click(); await wait(150); await NEWDONE(); await STANDS();
+    TILE(r().querySelector("[data-wg=page-walkdash-rows-d0-d1]"), "remove"); await wait(300); await STANDS(); const removed = !ids().includes(WD.table);
+    r().getElementById("wg-qundo").click(); await wait(300); await STANDS(); const undone = ids().includes(WD.table);
+    TILE(r().querySelector("[data-wg=page-walkdash-rows-d0-d1]"), "remove"); await wait(300); await STANDS();
     const all = r().querySelector("[data-wg=page-walkdash-lead-m0] .wg-fig b").textContent;
     r().querySelector(".wg-pie .wg-slice").dispatchEvent(new MouseEvent("click", { bubbles: true })); await wait(300);
     const one = r().querySelector("[data-wg=page-walkdash-lead-m0] .wg-fig b").textContent, chips = r().querySelectorAll(".chips .chipx").length;
-    r().querySelector(".chips .chipx.clear").click(); await wait(300);
+    r().querySelector(".chips .chipx.clear").click(); await wait(300); await STANDS();
     const kept = JSON.parse(localStorage.getItem("portal.widgets") || "{}")[WD.key];
     // as if the reader had last been here before one of its tiles existed, with a description nobody could have made
     const v0 = kept.views[0]; v0.items = v0.items.filter((x) => x.id !== WD.bars2).concat([{ type: "kpi", id: "odd", form: "spiral", m: 7, f: "x" }, null]); v0.seen = v0.seen.filter((x) => x !== WD.bars2);
@@ -868,22 +868,22 @@ if (Array.isArray(CO.pages) && !CO.pages.length && require.main === module) {
   check(wg.removed && wg.undone && !wg.tools, "KPIs: a standard KPI can be removed, Undo brings it back, and nothing waits to be saved");
   check(wg.one !== wg.all && wg.chips === 2, "KPIs: a click on a reader's own KPI filters the whole page", wg.all + " -> " + wg.one);
   await sl.reload(); await sl.waitForTimeout(1500); await sl.waitForFunction(() => PORTAL.shell.shown && PORTAL.shell.shown.host, null, { timeout: 30000 });
-  const wg2 = await sl.evaluate(async () => { const r = () => PORTAL.shell.shown.host.shadowRoot, wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
+  const wg2 = await sl.evaluate(async () => { await STANDS(); const r = () => PORTAL.shell.shown.host.shadowRoot, wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
     const ids = [...r().querySelectorAll(".wg")].map((x) => x.dataset.wg), bad = r().querySelector("[data-wg=odd]");
     const out = { kept: ids.length, heat: ids.includes(WD.table), fresh: ids.includes(WD.bars2), pie: !!r().querySelector(".wg-pie"), bad: !!bad && bad.classList.contains("wg-bad") && bad.querySelector(".wg-why").textContent.length > 10 };
-    await VIEW(r(), "Standard"); await VIEWDO(r(), "My view", "del");
+    await VIEW(r(), "Standard"); await VIEWDO(r(), "My view", "del"); await STANDS();
     out.reset = [...r().querySelectorAll(".wg")].map((x) => x.dataset.wg).join(","); out.store = !JSON.parse(localStorage.getItem("portal.widgets") || "{}")[WD.key];
     return out; });
   check(wg2.pie && !wg2.heat && wg2.fresh, "KPIs: the reader's arrangement is kept; what they removed stays removed and a standard KPI new since their visit is added", JSON.stringify(wg2));
   check(wg2.bad && wg2.kept > 10, "KPIs: a description that cannot be drawn says so in its own tile and the page still opens");
   check(wg2.reset === wg.std && wg2.store, "KPIs: Reset to standard brings the page's own KPIs back", wg2.reset);
   // "A new chart" through the pencil and the insert bar's Chart (plan step D6; the hidden plus is deleted): Add puts it on the page and keeps it
-  const plus = await sl.evaluate(async () => { const r = () => PORTAL.shell.shown.host.shadowRoot, wait = (ms) => new Promise((ok) => setTimeout(ok, ms)), n = () => r().querySelectorAll(".wg").length;
+  const plus = await sl.evaluate(async () => { await STANDS(); const r = () => PORTAL.shell.shown.host.shadowRoot, wait = (ms) => new Promise((ok) => setTimeout(ok, ms)), n = () => r().querySelectorAll(".wg").length;
     const out = { shown: !!PORTAL.shell.bar.can().add, n0: n() }; let B = await NEWCHART(WD.key); out.win = !!B && !!WOK(B); out.forms = B ? B.querySelectorAll(".wg-form").length : 0; out.calm = !r().querySelector(".wg-tools") && document.getElementById("edit-save").hidden;
     if (B) WNO(B).click(); await wait(300); out.cancelled = n() === out.n0 && !JSON.parse(localStorage.getItem("portal.widgets") || "{}")[WD.key];
     B = await NEWCHART(WD.key); if (!B) return out; B.querySelector(".wg-form[data-form=ring]").click(); await wait(100);
     WSET(B, "dim.0", WD.way); await wait(100); const t = B.getElementById("wg-f-title"); t.value = "Sales by way"; t.dispatchEvent(new Event("input")); t.dispatchEvent(new Event("change")); await wait(100);
-    ADDOK(B); await wait(500); await NEWDONE();
+    ADDOK(B); await wait(500); await NEWDONE(); await STANDS();
     out.added = n() === out.n0 + 1 && [...r().querySelectorAll(".wg-kpi h3, .wg-kpi h4")].some((x) => x.textContent === "Sales by way"); out.kept = !!JSON.parse(localStorage.getItem("portal.widgets") || "{}")[WD.key]; out.done = !r().querySelector(".wg-tools") && document.getElementById("edit-save").hidden;
     localStorage.removeItem("portal.widgets"); return out; });
   check(plus.shown && plus.win && plus.forms >= 16 && plus.calm && plus.cancelled, "KPIs: the pencil and the insert bar's Chart open \"A new chart\", with every chart to choose from; Cancel changes nothing", JSON.stringify(plus));
@@ -896,21 +896,21 @@ if (Array.isArray(CO.pages) && !CO.pages.length && require.main === module) {
       mk("table", WD.sales, [WD.shop], { calc: "share" }), mk("figure", WD.sales, [], { calc: "prevp" }), mk("gauge", WD.sales, []), mk("map", WD.sales, [WD.shop]), mk("pie", WD.sales, [WD.shop], { per: WD.hours })];
     localStorage.setItem("portal.widgets", JSON.stringify({ [WD.key]: { v: 1, items, seen: std.split(",") } })); }, wg.std);
   await sl.reload(); await sl.waitForTimeout(1500);
-  const wg3 = await sl.evaluate(async () => { const r = () => PORTAL.shell.shown.host.shadowRoot, wait = (ms) => new Promise((ok) => setTimeout(ok, ms)), q = (id) => r().querySelector("[data-wg=" + id + "]");
+  const wg3 = await sl.evaluate(async () => { await STANDS(); const r = () => PORTAL.shell.shown.host.shadowRoot, wait = (ms) => new Promise((ok) => setTimeout(ok, ms)), q = (id) => r().querySelector("[data-wg=" + id + "]");
     const order = () => [...r().querySelectorAll(".wg")].map((x) => x.dataset.wg).join(","), bad = (id) => !!q(id) && q(id).classList.contains("wg-bad") && q(id).querySelector(".wg-why").textContent.length > 10;
     const out = { good: ["x0", "x1", "x2", "x3", "x4", "x5", "x6", "x7", "x8", "x9", "x10"].filter((id) => !q(id) || q(id).classList.contains("wg-bad")).join(","), bad: bad("x11") && bad("x12") && bad("x13"),
       heat: q("x0").querySelectorAll("td.can").length, dots: q("x1").querySelectorAll(".wg-dot").length, hubs: q("x6").querySelectorAll(".wg-hub").length, lost: (q("x6").querySelector(".wg-lost") || {}).textContent || "", aim: !!q("x7").querySelector(".wg-aim"),
       views: await VIEWS(r(), true), dl: r().querySelectorAll(".wg-more").length, caps: [...r().querySelectorAll(".wg *")].filter((e) => getComputedStyle(e).textTransform === "uppercase").length };
-    q("x6").querySelector(".wg-hub").dispatchEvent(new MouseEvent("click", { bubbles: true })); await wait(400); out.chip = r().querySelector(".chips").textContent; r().querySelector(".chips .clear, .chips button:last-child").click(); await wait(400);
+    q("x6").querySelector(".wg-hub").dispatchEvent(new MouseEvent("click", { bubbles: true })); await wait(400); out.chip = r().querySelector(".chips").textContent; r().querySelector(".chips .clear, .chips button:last-child").click(); await wait(400); await STANDS();
     // a KPI is moved in front of the first from its own menu ("Move earlier"), and every tile has an edge to drag for its width
     const all = [...r().querySelectorAll(".wg")], last = all[all.length - 1].dataset.wg;
-    for (let n = 0; n < all.length - 1; n++) { TILE(q(last), "earlier"); await wait(120); }
+    for (let n = 0; n < all.length - 1; n++) { TILE(q(last), "earlier"); await wait(120); await STANDS(last); } await STANDS();
     out.dragged = order().split(",")[0] === last; out.edge = r().querySelectorAll(".wg-size").length;
     await VIEWNAME(r(), "My view", "Finance"); out.named = await VIEWS(r());
     // a second view beside it, then Standard, then back
-    await VIEWSAVE(r(), "Finance 2"); TILE(q("x13"), "remove"); await wait(300);
+    await VIEWSAVE(r(), "Finance 2"); await STANDS("x13"); TILE(q("x13"), "remove"); await wait(300); await STANDS();
     out.two = await VIEWS(r()); out.second = !q("x13");
-    await VIEW(r(), "Standard"); out.std = order();
+    await VIEW(r(), "Standard"); await STANDS(); out.std = order();
     out.noShare = !r().getElementById("wg-share") && !r().getElementById("wg-load") && !r().getElementById("wg-file");
     return out; });
   check(!wg3.good && wg3.heat > 5 && wg3.dots > 5 && wg3.aim, "KPIs: heat map, scatter, combination, waterfall, gauge, figure with its trend, map, calculations, a ratio of the reader's own and a target all draw", JSON.stringify(wg3).slice(0, 300));
@@ -921,7 +921,7 @@ if (Array.isArray(CO.pages) && !CO.pages.length && require.main === module) {
   check(wg3.views === "Standard,My view" && wg3.named === "Standard,Finance*" && wg3.two === "Standard,Finance,Finance 2*" && wg3.second && wg3.std === wg.std, "KPIs: a reader keeps several views of a page under names and switches between them; Standard is always there", wg3.named + " | " + wg3.two);
   check(wg3.noShare, "KPIs: a view is not shared or loaded as a file (the owner removed Share and Load)");
   {
-    await sl.evaluate(() => VIEW(PORTAL.shell.shown.host.shadowRoot, "Finance")); await sl.waitForTimeout(500);
+    await sl.evaluate(async () => { await VIEW(PORTAL.shell.shown.host.shadowRoot, "Finance"); await STANDS("x8"); }); await sl.waitForTimeout(500);
     const pick = (label) => sl.evaluate((label) => { const n = PORTAL.shell.shown.host.shadowRoot.querySelector("[data-wg=x8]"); TILE(n, "download", label); }, label);
     const [xl] = await Promise.all([sl.waitForEvent("download", { timeout: 15000 }).catch(() => null), pick("xls")]);
     const [png] = await Promise.all([sl.waitForEvent("download", { timeout: 15000 }).catch(() => null), pick("png")]);

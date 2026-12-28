@@ -1,6 +1,8 @@
 # The copy, as it stands
 
-The Studio that exists was copied into this project on 28 December 2026, from its newest state, after the owner had paused it there. Nothing has been changed in the copy, and nothing has been moved out of it.
+The Studio that exists was copied into this project on 28 December 2026, from its newest state, after the owner had paused it there. Nothing has been moved out of the copy, and nothing of the app has been changed in it. What has been changed is a check, named here by the step that did it:
+
+- Step 245: `old-studio/tools/check-served.js`, the block of the walk at line 827 (`the page's KPIs arranged by the reader`). It waits until the tiles it needs are drawn.
 
 ## The facts
 
