@@ -50,7 +50,10 @@ It took over from `session_01R7sWUJiS4t6Wjso1Si98Nv`, which has stopped: if the 
 
 ## What comes next
 
-- The order of stage 1: step 3 runs. Step 3 is being built (pull request 39 is open, not ready), step 8 is merged and waits for the owner. These are the last steps of stage 1. Then: all checks and the full walk, and the details of stage 2 are asked.
+- The order of stage 1: step 3 runs. Step 3 is being built (pull request 39 is open, not ready), step 8 is merged and waits for the owner. These are the last steps of stage 1. Then: all checks and the full walk by a session that did not build.
+- Stage 2, steps 9 to 28, is agreed and Ready (decision 53): it starts by itself once stage 1 has closed, with no word of the owner needed. Its steps are accepted when nothing green turns red (decision 51); nothing is put on a link (decision 52).
+  Step 29 waits for step 28: its exact list is written then and read back to the owner.
+  To know for step 9's brief: step 7 found that a script kept in parts is cut free of `parts.txt` before it is carried (`how-the-move-goes.md`); step 9 makes those lists one.
   Step 6 is built with esbuild (decision 46): its brief names the exact version.
   Step 8: its worker adds the repository `madavai/madav-house-theme` to read, and runs the skill `update-theme`. It reports the theme's date; the coordinator writes "The House theme" and "Screens" into `CLAUDE.md`. `old-studio/` is no screen for that check.
 - Each pull request of a worker is reviewed by a session of its own, tagged `reviewer`, before it merges. The step is Done when the reviewer has tried every line and it stands under "Tried".
@@ -70,7 +73,7 @@ It took over from `session_01R7sWUJiS4t6Wjso1Si98Nv`, which has stopped: if the 
   Five pull requests are open and paused there, half done (its numbers 1499 to 1502 and 1504). They are not on its main branch, so they are not in the copy. By decision 13 they are done after the move.
 - `private/` is tracked in the old Studio. It is never fetched: the brief of step 2 says how (a clone without that folder).
 - `CLAUDE.md` asks the owner at every edit. The layout line for `old-studio/` is written (decision 41). For step 8 the worker reports the theme's date, and the coordinator writes the two settings.
-- At the end of stage 1: all checks and the full walk, by a session that did not build. Before stage 2 begins, its details are asked and read back to the owner.
+- At the end of stage 1: all checks and the full walk, by a session that did not build.
 
 ## The short list of the handover
 
