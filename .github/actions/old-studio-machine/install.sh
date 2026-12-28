@@ -4,7 +4,7 @@ set -euo pipefail
 kept="$HOME/kept"; mkdir -p "$kept/packages" "$kept/browsers"
 export PLAYWRIGHT_BROWSERS_PATH="$kept/browsers"
 
-# LibreOffice, and the fonts a session's machine has: the checks measure words on the page.
+# LibreOffice, and the fonts a session's machine has: the checks measure words on the page. The libraries the browser needs are on GitHub's machine already.
 PACKAGES="libreoffice-calc libreoffice-impress libreoffice-writer
   fonts-crosextra-caladea fonts-crosextra-carlito fonts-dejavu-core fonts-dejavu-mono fonts-freefont-ttf fonts-inter fonts-ipafont-gothic fonts-jetbrains-mono
   fonts-liberation fonts-noto-color-emoji fonts-opensymbol fonts-tlwg-loma-otf fonts-unifont fonts-wqy-zenhei"
@@ -15,7 +15,6 @@ playwright install chromium
 
 if ! ls "$kept"/packages/*.deb >/dev/null 2>&1; then
   # The archive as it stood on one day, so that every run gets the same packages.
-  libraries="$(playwright install-deps --dry-run chromium | grep -oE '\b(lib|fonts-)[a-z0-9.+-]+' | sort -u | tr '\n' ' ')"
   sudo mv /etc/apt/sources.list.d /etc/apt/sources.list.d.off
   sudo mkdir -p /etc/apt/sources.list.d
   echo "deb [signed-by=/usr/share/keyrings/ubuntu-archive-keyring.gpg check-valid-until=no] https://snapshot.ubuntu.com/ubuntu/$UBUNTU noble main universe
@@ -23,7 +22,7 @@ deb [signed-by=/usr/share/keyrings/ubuntu-archive-keyring.gpg check-valid-until=
 deb [signed-by=/usr/share/keyrings/ubuntu-archive-keyring.gpg check-valid-until=no] https://snapshot.ubuntu.com/ubuntu/$UBUNTU noble-security main universe" | sudo tee /etc/apt/sources.list >/dev/null
   sudo apt-get update -qq
   # shellcheck disable=SC2086
-  sudo apt-get install -y -qq --no-install-recommends --allow-downgrades --download-only -o Dir::Cache::Archives="$kept/packages" $PACKAGES $libraries
+  sudo apt-get install -y -qq --no-install-recommends --allow-downgrades --download-only -o Dir::Cache::Archives="$kept/packages" $PACKAGES
   sudo rm -rf "$kept/packages/partial" "$kept/packages/lock"
   sudo chown -R "$USER" "$kept/packages"
 fi

@@ -14,7 +14,7 @@ inputs:
     description: Playwright, the version old-studio/package.json names, with the Chromium that belongs to it
   ubuntu:
     default: '20261228T000000Z'
-    description: The day of Ubuntu 24.04's own archive that LibreOffice (24.2.7), the fonts and the browser's libraries are taken from
+    description: The day of Ubuntu 24.04's own archive that LibreOffice (24.2.7) and the fonts are taken from
 
 runs:
   using: composite
