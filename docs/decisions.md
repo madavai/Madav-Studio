@@ -44,3 +44,4 @@ A big one, hard to undo or long discussed, has a page with its reasons in `docs/
 39. 28 December 2026: the list of every file's place is one page, `docs/reference/where-every-file-goes.md`, made in step 4. Every step marks its own rows there.
 40. 28 December 2026: after a step the quick checks and those of the part it touched are run. All checks and the full walk are run at the end of every stage.
 41. 28 December 2026: the copy of the old Studio may go onto the main branch, in step 2, and `old-studio/` is named in the project's layout.
+42. 28 December 2026: a worker starts on Opus 5.6 at medium effort at least. For a harder step the coordinator chooses a higher effort, or Fable 5.2 at medium. A start with less is refused.
