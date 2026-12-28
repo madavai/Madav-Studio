@@ -1,6 +1,6 @@
 # 245. A red check: the page's KPIs arranged by the reader
 
-- State: Building
+- State: Done
 - When: Now
 - Agreed: 28 December 2026, "Agree with the sorting"
 - Stage: 1. Before the move
@@ -70,4 +70,12 @@ None.
 
 ## Tried
 
-None.
+28 December 2026, by a reviewer who did not build it. Pull request 54.
+
+The older check was changed on purpose, and the reviewer decided on it: the check was behind and the app is right. It pressed a tile while its empty place still stood there; now it waits until the tile is drawn.
+The check is as strict as before: with the added words taken out, each of its 18 changed lines is the old line letter for letter. No press, expected value or check line changed.
+In copies of the app, tiles that are not kept after the reload, a tile that does not move and a tile that is never drawn were each red.
+On the reviewer's machine it was green 10 times of 10 alone and 11 of 11 beside other blocks. As it was before, it was red 1 time of 6 there.
+It is out of the list of known red checks and off the page: 36 are left. The other 557 blocks of the walk are the same as before, by comparison.
+Nothing of the app changed, and the old page builds with no change. 22 other blocks and the four old unit files that read the walk stayed green.
+To know: a tile drawn late, but within 30 seconds, is green now; the block never had a line on speed. An older blind spot of the same block is step 286.
