@@ -55,6 +55,8 @@ It took over from `session_01R7sWUJiS4t6Wjso1Si98Nv`, which has stopped: if the 
   then the files `index.html` (from `.artifacts/dtc-portal.html`), `example/brenvo.json.gz` (unpacked first: an artifact refuses gz bytes) and `example/brenvo.v`,
   with the abilities of `old-studio/portal.config.json` declared after it. What the two commands write in `old-studio/` is not committed. The old Studio's own link is another artifact and is never touched.
 - The coordinator speeds up where the stability of the solution is not at risk, without asking (decision 63).
+- The repository is public since 28 December 2026 (decision 64), so GitHub's machines are free. Step 284, the first of stage 2 to start, puts the old Studio's unit checks on them for every pull request, and the full walk for the end of a stage. Its brief is written.
+  Until step 284 is Done, the full walk is run by three sessions (decision 61). In the repository's settings the owner should require his approval for workflows of outside contributors: he was told.
 - From stage 2 on, the full walk is split over three sessions side by side (decision 61): the walk's blocks in two halves, and the points, unit checks and programs. The counts are added up against 558 blocks, 523 points and 214 unit files, less what a mend took off.
   The full walk is left out when the built Studio is the same byte for byte as when every check last ran (decision 62). The next stage never starts while a walk runs: the owner did not want that. Both rules stand in `docs/reference/how-the-move-goes.md`, for every coordinator.
 - The newest session records show the plan's seven-day limit with a warning. If it is reached, sessions stop until it resets: fewer side by side then.
