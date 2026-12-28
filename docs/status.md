@@ -10,7 +10,7 @@ It is for agents. The owner reads his own page, which takes "In one line" and "W
 
 ## In one line
 
-Stage 1 is closed: the old Studio is in the new project, unchanged and proven, and everything is ready to change its inside safely. Stage 2, steps 9 to 28 and step 284, starts now: the knots are opened. A new coordinator has taken over.
+Stage 1 is closed: the old Studio is in the new project, unchanged and proven, and everything is ready to change its inside safely. Stage 2, steps 9 to 28 and step 284, starts now: the knots are opened. The third coordinator has taken over.
 
 ## Which build
 
@@ -18,9 +18,9 @@ The move: the Studio that exists is moved into this project, into three tiers, i
 
 ## Who coordinates
 
-`session_01R7sWUJM9Pfy2V8BvR8bPLL`, the second coordinator of the move, until the third has taken over: the third writes its own session here as its first change.
-The second hands over on the owner's word (decision 59), and starts and merges nothing once it has said that it has stopped. If the owner writes there, it sends his words on.
-Model: `claude-fable-5-2`. The new coordinator's session has the Madav-Studio repository alone, and never adds a second.
+`session_01R7sWUKtjTrxHvv2aTGpWhh`, the third coordinator of the move, since 28 December 2026, 22:38 UTC. Model: `claude-fable-5-2`.
+It was told "The locks are on" at its start. Its session has the Madav-Studio repository alone, and never adds a second.
+The second, `session_01R7sWUJM9Pfy2V8BvR8bPLL`, has stopped: it starts, merges and writes nothing. If the owner writes there, it sends his words on.
 
 ## Merged
 
@@ -38,7 +38,9 @@ Model: `claude-fable-5-2`. The new coordinator's session has the Madav-Studio re
 ## Running
 
 - The walkthrough `session_01R7sWUM7cdZ3fNRXMnogQqf`, started 28 December 2026, 19:50 UTC, `claude-opus-5-6` at `medium`: `node tools/old-red.mjs` whole on `main` as it was then, about six and a half hours.
-  Nothing waits for it (decision 62). It reports to the second coordinator, which sends the report on. A red check it finds that is not on the page becomes a new one in the plan; a fault of `tools/old-red.mjs` itself goes to whoever puts the checks on GitHub's machines.
+  Nothing waits for it (decision 62). It reports to the third coordinator (told 22:38 UTC). Its copy is `fe26dc0`, older than the two checks mended since: those two may be red there.
+  At 22:38 UTC: block 214 of 559 of the walk, then the app page (240 blocks); its end is expected about 02:15 UTC. Nothing new is red so far; block 17044, not on the page, was red beside others and runs alone yet.
+  Silent for 30 minutes: ask it, and look that its run is alive. A red check it finds that is not on the page becomes a new one in the plan; a fault of `tools/old-red.mjs` itself goes to whoever puts the checks on GitHub's machines.
 - Step 244, a link where the owner sees the Studio: made by the second coordinator (the link is at the top of this file). It is Done when somebody who did not make it has tried it: the owner was given the link and asked to open it. His word makes it Done.
   For `CLAUDE.md`, on the owner's yes alone: "The link where the owner tries the app" is this link.
 
@@ -51,9 +53,9 @@ Model: `claude-fable-5-2`. The new coordinator's session has the Madav-Studio re
 
 ## What comes next
 
-- **First, before any worker starts (decision 59):** the new coordinator tells the owner whether it was told "The locks are on" at its start. If it was not, it starts no worker and tells him.
+- Decision 59 is kept: the third coordinator was told "The locks are on" at its start, and told the owner so before any worker started.
 - **Then stage 2 starts, with no further word of the owner (decision 53).** `node tools/plan.mjs --next` gives the order. Two workers at once (`CLAUDE.md`).
-  - The lock starts steps in the order of their numbers. So: write the brief of step 9 (the lists of files become one), start its worker, bring "Building" to `main`, and then start step 284 beside it. Its brief is written: put the new coordinator's session into it first.
+  - The lock starts steps in the order of their numbers. So: write the brief of step 9 (the lists of files become one), start its worker, bring "Building" to `main`, and then start step 284 beside it. Its brief is written: the coordinator's session goes into it first.
     Step 284 puts the old Studio's unit checks on GitHub's machines for every pull request, and the full walk there for the end of a stage.
   - The doors, steps 10 to 28, wait for step 9 (written on them by the second coordinator): step 9 changes how the five scripts are joined, and the doors change those same scripts. Their briefs are not written.
     To know for step 9's brief: a script kept in parts is cut free of `parts.txt` before it is carried (`how-the-move-goes.md`); step 9 makes those lists one.
@@ -70,6 +72,7 @@ Model: `claude-fable-5-2`. The new coordinator's session has the Madav-Studio re
   - The coordinator speeds up without asking wherever the stability of the solution is not at risk, and says what it changed with the next merge.
 - New from the review of step 245, both Wish and not yet shown to the owner as placed: step 285 (the guard of older checks does not look at the old Studio's check programs in `old-studio/tools/`: advised early in stage 2, and the tool is the template's)
   and step 286 (a check that cannot see one lost tile: stage 9).
+  They were named to the owner at 22:37 UTC as not agreed: ask him for his yes when he is in the chat.
   Until step 285 is built, a reviewer of any step that touches `old-studio/tools/` or `old-studio/tests/` compares those files with `main` itself.
 - The red checks (decision 60): steps 246 to 283 are Wish, each placed in a stage: 252, 254 and 260 at the end of stage 3; 261 at the end of stage 6; the checks that are behind or red only under load in stage 9; 250, 262, 263, 264 and 283 in stage 11.
   Each is read back and agreed when its stage comes.
@@ -80,7 +83,8 @@ Model: `claude-fable-5-2`. The new coordinator's session has the Madav-Studio re
   A prompt that waits (the tool for selectable prompts) blocks the coordinator until he answers: use it only while he is in the chat. Otherwise ask at the end of a message, and put the question under "Waiting for the owner".
 - `CLAUDE.md` and `AGENTS.md` change only on his yes, each time, for the exact lines shown to him first. Never a command that the gate runs anyway or that stands in `docs/reference/` (decision 54).
 - The repository is public since 28 December 2026 (decision 64). He set: pull requests by collaborators only (a session can still open one: tried), merged branches deleted by GitHub, squash merging alone.
-  Advised and not known to be set: approval for workflows of outside contributors (Settings, Actions, General); a rule for `main` with required approvals at zero.
+  At about 22:15 UTC he switched on that GitHub deletes a merged branch, and at about 22:20 UTC he set a ruleset "Protect main". The older merged branches stay until he deletes them by hand.
+  Advised and not known to be set: "Require approval for all external contributors" (Settings, Actions, General).
 - The plan's seven-day limit showed a warning in session records of 28 December 2026. If it is reached, sessions stop until it resets: fewer side by side then.
 - The memory check says when to hand over (decision 48): one compaction is allowed; the handover is at 70% of the round after it, and at once after a second.
   After a first compaction the coordinator tells the owner what `node tools/memory-check.mjs --show` says: he asked for it.
@@ -89,6 +93,7 @@ Model: `claude-fable-5-2`. The new coordinator's session has the Madav-Studio re
 - `node tools/old-checks.mjs` names an older line that is changed or removed, not one that is only added: a reviewer reads the added lines of a changed check.
 - A change of the built page needs `node tools/build-page.mjs --write-marks`; two branches that change it meet in `tools/page-marks.txt`.
 - The old Studio is `DTCKit/DTCKit`, paused by the owner at `0bb31357`. Stage 2 needs nothing of it that is not in `old-studio/` (checked 28 December 2026). Its five paused pull requests are done after the move (decision 13). `private/` is never fetched.
+- "Handoff review", `session_01R7sWUJQ9E8hUJX9bCEovBA`, is the owner's own session for the project template and not of the move: it is left alone. The template is public: it is read by cloning, never by adding it.
 - GitHub's check sometimes hangs at fetching the code for ten minutes and then goes on by itself. Twice on 28 December 2026.
 
 ## The short list of the handover
