@@ -43,6 +43,7 @@ It took over from `session_01R7sWUJiS4t6Wjso1Si98Nv`, which has stopped: if the 
 
 ## What comes next
 
+- Steps 245 to 284 are placed as the owner agreed (decision 60). Steps 245 and 265 are Ready and are mended now, at the close of stage 1, each by a worker; their briefs are written. Step 284 is Ready in stage 2. The others are Wish, and are read back when their stage comes.
 - Stage 1: all its steps are merged. It closes when the walkthrough above reports that nothing is red that is not on the page of red checks. A fault it finds is mended first (decision 38).
 - Step 244, a link where the owner sees the Studio (decision 56), is Ready and waits for step 3: when stage 1 has closed, the coordinator makes a new private artifact, the old Studio's way
   (`old-studio/.claude/skills/publish/SKILL.md`: `python3 -m engine artifact`, the example unpacked beside it), writes its link here and into `CLAUDE.md` only on the owner's yes, and has a session that did not make it try it.
@@ -108,9 +109,7 @@ None in the product. In the tools: the memory check counted wrongly. It is repai
 
 ## Waiting for the owner
 
-- The sorting of steps 245 to 284 (decision 58), shown to him in the chat at 19:55 UTC: 38 red checks, one fault no check shows, and the unit checks on GitHub. All are Wish; none is built before his yes.
-  Proposed: steps 245 and 265 (red by timing, also alone) at the close of stage 1; step 284 (the unit checks on GitHub) in stage 2; steps 252, 254 and 260 (faults in the ground) at the end of stage 3; step 261 (the Help's notes) at the end of stage 6;
-  the eleven checks that are behind and the seventeen red only under load in stage 9, with the checks themselves; steps 250, 262, 263, 264 and 283 in stage 11.
+None.
 
 ## Questions waiting for their step
 

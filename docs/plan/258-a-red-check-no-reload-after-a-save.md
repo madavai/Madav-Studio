@@ -6,8 +6,6 @@
 
 ## What we agreed
 
-(not agreed yet: the owner sees where it is placed first, decision 58)
-
 Block of the walk, line 34655: `No reload after a save (plan step DA3p2c`, is red in the old Studio. What it tries: A person changes a data source and saves. The dashboard shows it without a reload, and reads the same after a true reload.
 The check wants a sorted column to be unsorted after that reload.
 
@@ -45,6 +43,7 @@ Any other red check. Nothing is mended inside a step that moves something (decis
 
 ### You asked
 
+28 December 2026: "Agree with the sorting" (where each of steps 245 to 284 is placed).
 28 December 2026: "Write every red check from step 3 as its own step for Later in stage 11, so that none lives only in a list." 28 December 2026: "Yes" (sorted into three places, the sorting shown to him first).
 
 ### Agent understood
@@ -61,7 +60,7 @@ None.
 
 ### Still open
 
-Where it is placed: the owner sees the sorting before anything is mended (decision 58).
+None.
 
 ## Reference
 

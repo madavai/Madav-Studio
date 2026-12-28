@@ -6,8 +6,6 @@
 
 ## What we agreed
 
-(not agreed yet: the owner sees where it is placed first, decision 58)
-
 Block of the walk, line 6104: `A design theme's Look and Main`, is red in the old Studio. What it tries: A person puts a logo into the logo box of a slide and presses Undo. The box is empty again, and the logo is gone from the theme's record too.
 
 What it shows instead: The box is empty, and Redo brings the logo back. The file stays in the theme's record, where nothing shows it. No rule says that it must leave.
@@ -44,6 +42,7 @@ Any other red check. Nothing is mended inside a step that moves something (decis
 
 ### You asked
 
+28 December 2026: "Agree with the sorting" (where each of steps 245 to 284 is placed).
 28 December 2026: "Write every red check from step 3 as its own step for Later in stage 11, so that none lives only in a list." 28 December 2026: "Yes" (sorted into three places, the sorting shown to him first).
 
 ### Agent understood
@@ -60,7 +59,7 @@ None.
 
 ### Still open
 
-Where it is placed: the owner sees the sorting before anything is mended (decision 58).
+None.
 
 ## Reference
 

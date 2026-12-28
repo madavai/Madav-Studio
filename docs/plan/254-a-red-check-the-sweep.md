@@ -6,8 +6,6 @@
 
 ## What we agreed
 
-(not agreed yet: the owner sees where it is placed first, decision 58)
-
 Block of the walk, line 15212: `The sweep (plan step D4`, is red in the old Studio. What it tries: A person uses the app in French and Spanish and reads its sentences. The check wants the French sentence for a full tab word for word.
 
 What it shows instead: The sentence says "montrez" where the check wants "affichez". Both are right French. It stands twice in the app's dictionary.
@@ -44,6 +42,7 @@ Any other red check. Nothing is mended inside a step that moves something (decis
 
 ### You asked
 
+28 December 2026: "Agree with the sorting" (where each of steps 245 to 284 is placed).
 28 December 2026: "Write every red check from step 3 as its own step for Later in stage 11, so that none lives only in a list." 28 December 2026: "Yes" (sorted into three places, the sorting shown to him first).
 
 ### Agent understood
@@ -60,7 +59,7 @@ None.
 
 ### Still open
 
-Where it is placed: the owner sees the sorting before anything is mended (decision 58).
+None.
 
 ## Reference
 

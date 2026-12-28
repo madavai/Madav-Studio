@@ -6,8 +6,6 @@
 
 ## What we agreed
 
-(not agreed yet: the owner sees where it is placed first, decision 58)
-
 Block of the walk, line 43841: `BU1: a step the example's notes name`, is red in the old Studio. What it tries: A person opens the example dashboard How to and reads the note under a chart, which says step by step how it was made.
 Each card it names is in the app under that name.
 
@@ -46,6 +44,7 @@ Any other red check. Nothing is mended inside a step that moves something (decis
 
 ### You asked
 
+28 December 2026: "Agree with the sorting" (where each of steps 245 to 284 is placed).
 28 December 2026: "Write every red check from step 3 as its own step for Later in stage 11, so that none lives only in a list." 28 December 2026: "Yes" (sorted into three places, the sorting shown to him first).
 
 ### Agent understood
@@ -62,7 +61,7 @@ None.
 
 ### Still open
 
-Where it is placed: the owner sees the sorting before anything is mended (decision 58).
+None.
 
 ## Reference
 

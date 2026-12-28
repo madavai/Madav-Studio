@@ -6,8 +6,6 @@
 
 ## What we agreed
 
-(not agreed yet: the owner sees where it is placed first, decision 58)
-
 Block of the walk, line 37466: `NE1: a data source started empty`, is red in the old Studio. What it tries: A person starts an empty data source and pastes nine tables into it. What is kept is the very record that the Paste window makes.
 
 What it shows instead: The record has one entry more (`alias`, the name a heading had before). Rows, figures and kinds are the same.
@@ -44,6 +42,7 @@ Any other red check. Nothing is mended inside a step that moves something (decis
 
 ### You asked
 
+28 December 2026: "Agree with the sorting" (where each of steps 245 to 284 is placed).
 28 December 2026: "Write every red check from step 3 as its own step for Later in stage 11, so that none lives only in a list." 28 December 2026: "Yes" (sorted into three places, the sorting shown to him first).
 
 ### Agent understood
@@ -60,7 +59,7 @@ None.
 
 ### Still open
 
-Where it is placed: the owner sees the sorting before anything is mended (decision 58).
+None.
 
 ## Reference
 
