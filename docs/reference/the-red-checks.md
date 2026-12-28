@@ -19,8 +19,10 @@ One command, at the top of the project: `node tools/old-red.mjs`. It runs every 
 
 - `red, known` is on this page. `red, new` is not, and the command fails for it. `red beside others, right alone` is no fault, and is compared with the second part below.
 - Some kinds alone: `node tools/old-red.mjs --kind units,points`. The kinds are `page`, `programs`, `units`, `points`, `walk` and `app`.
+- One part alone, so that a step checks what it touched: `node tools/old-red.mjs --only test_cells,D2,"EN5: "`. Unit files go by a word of their name, points by their number, blocks by words of their first line. A name that nothing has is refused.
+- It changes nothing in `old-studio/`, and it is not part of the gate.
 - The command knows the red ones from `tools/old-red-known.json`. A check of its own holds that file and this page to each other: every entry there has its entry here, and no other stands here.
-- An entry whose cause is mended leaves both, in the same pull request.
+- A step that mends a cause takes its line out of `tools/old-red-known.json` and its entry off this page, in the same pull request.
 
 ## Red always, or by turns
 

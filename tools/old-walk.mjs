@@ -62,6 +62,12 @@ export function appBlocks(walk, list) {
   });
 }
 
+// The first lines of the blocks, for a program that asks which there are.
+export function firstLines(old, app) {
+  const walk = fs.readFileSync(path.join(old, 'tools/check-served.js'), 'utf8');
+  return (app ? appBlocks(walk, JSON.parse(fs.readFileSync(path.join(old, 'tools/walk-app.json'), 'utf8')).blocks) : cut(walk).blocks).map((b) => b.name);
+}
+
 // One block's result: `first` is its run beside others, `again` its run alone (only where the first was red).
 export function verdict(block, first, again, known) {
   if (first.ok) return { say: 'green' };

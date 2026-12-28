@@ -31,7 +31,7 @@ process.exit(0);`);
   write('known.json', JSON.stringify(known));
   return dir;
 }
-const run = (dir, kinds) => spawnSync(process.execPath, [path.join(root, 'tools/old-red.mjs'), '--old', dir, '--known', path.join(dir, 'known.json'), '--kind', kinds], { encoding: 'utf8' });
+const run = (dir, kinds, ...more) => spawnSync(process.execPath, [path.join(root, 'tools/old-red.mjs'), '--old', dir, '--known', path.join(dir, 'known.json'), '--kind', kinds, ...more], { encoding: 'utf8' });
 
 test('every kind but the walk: what is red is named, known or new, and a new one fails the run', () => {
   const once = 'f = "once"; was = os.path.exists(f); open(f, "w").close(); self.assertTrue(was)';
@@ -55,6 +55,17 @@ test('known red ones alone: the run passes, and names them', () => {
 });
 test('a known point that is red in a new place is new', () => {
   assert.equal(run(project({ points: { B2: 'ac' }, known: [{ point: 'B2', red: ['a'], old: true, why: 'x' }] }), 'points').status, 1);
+});
+test('one part alone: --only runs what has that name, says that it is not everything, and refuses a name nothing has', () => {
+  const dir = project({ units: { test_good: 'pass', test_bad: 'self.fail("lost")' }, points: { A1: '', B2: 'a', B22: 'a' } });
+  const r = run(dir, 'units,points', '--only', 'test_good,A1');
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  assert.match(r.stdout, /unit check files: 1 ran, 1 green\n/);
+  assert.match(r.stdout, /pressed points: 1 ran, 1 green\n/);
+  assert.match(r.stdout, /This was not everything/);
+  assert.match(run(dir, 'points', '--only', 'B2').stdout, /pressed points: 1 ran, 0 green/, 'a point is named by its whole number');
+  assert.equal(run(dir, 'units,points', '--only', 'nothing_like_it').status, 2);
+  assert.equal(run(dir, 'units,points', '--only', 'test_good,nothing_like_it').status, 2, 'one name of two that nothing has');
 });
 test('a check program that is red fails the run', () => {
   const r = run(project({ colours: 1 }), 'programs');
