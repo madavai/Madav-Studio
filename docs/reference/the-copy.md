@@ -19,6 +19,10 @@ The Studio that exists was copied into this project on 28 December 2026, from it
 
 The reading of every file was made at the state `1b653ab0` of 27 December 2026. The copy is newer. A file that changed is read again before it is moved.
 
-- In `templates/` and `engine/`, 39 files changed and one is new: `templates/views/lib/widgets/apiece.js`.
-- New since the reading, so on none of the pages about it: the folder `madav/` (5 files) and `madav.product.json`.
-- To list them all, in a checkout of the Studio that exists: `git diff --name-status 1b653ab0 0bb31357 -- . ':!private'`.
+- What differs between the two states, outside `private/`: `docs/materials/changed-since-the-reading.md`. 150 names: 85 changed, 49 new, 4 gone, 12 renamed.
+- In `templates/` and `engine/`, 39 files changed and one is new: `templates/views/lib/widgets/apiece.js`. Each was read again, whole, in step 4, but the Help's words,
+  of which only what changed was read. Nothing in `functions/` differs.
+- New, so on none of the reading's pages: the folder `madav/` (5 files), `madav.product.json`, in `tools/` 11 check programs and 2 helpers, in `tests/` 7 unit checks and 7 test files,
+  and 10 documents of the old project.
+- Changed outside the app: 11 files in `tools/` and `tests/`, 6 rule pages in `.claude/rules/`, 26 documents in `docs/`. In `site/`, the built page of the newer state: 3 files changed, 5 new, 4 gone, 12 renamed.
+- Every file of the copy has its row, with its place: `docs/reference/where-every-file-goes.md`. A row of a file that changed says "read again", and its lines are those of the copy.
