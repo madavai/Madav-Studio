@@ -75,7 +75,8 @@ Row 4 above, for the step that moves an old script, for example `old-studio/temp
 
 - The full walk finds a fault: the stage is not closed, and the next stage does not begin before it is mended (decision 38).
 - A step touches what everything uses (the bridge, the build, the one list of files): the checks of every part it reaches are run, not only its own.
-- What does not pass, with the reason for each, and what a machine needs: `docs/reference/the-old-checks.md`. A red check that is not on that page is new.
+- Every red check has an entry of its own, with its reason: `docs/reference/the-red-checks.md`. One that is not on that page is new. `node tools/old-red.mjs` runs all of it and gives the list again, in about six and a half hours.
+- What checks there are, and what a machine needs to run them: `docs/reference/the-old-checks.md`.
 - A check that is red beside others is run again alone before anything is said of it. A check that was skipped did not pass.
 
 ### The commands of the old Studio's checks
@@ -98,7 +99,7 @@ The times are from 28 December 2026, on a machine with 4 cores. The first two gr
 | Its pressed points | `node tools/points.js <their numbers>` | from a few seconds to 2 minutes a point |
 | **The full walk** | | |
 | All 558 blocks, the opening and the end | `node tools/old-walk.mjs` | 3 hours and 10 minutes, three at once |
-| The same in one long run, the old way | `python3 -m engine build --test`, then `node tools/check-served.js` | @@MAIN@@ |
+| The same in one long run, the old way | `python3 -m engine build --test`, then `node tools/check-served.js` | (being measured) |
 | The app page's 240 blocks | `node tools/old-walk.mjs --app` | about 1 hour and a half; 3 hours 43 minutes the old way (`node tools/check-served.js site/index.html`) |
 | The empty start | `node tools/check-start.js` | 45 seconds |
 | All 523 pressed points | `node tools/points.js all` | 42 minutes, run in groups of twenty, two groups at once; not run as one command |

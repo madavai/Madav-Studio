@@ -12,7 +12,7 @@ The Studio that exists was copied into this project on 28 December 2026, from it
 | **Left out** | The owner's own files (the folder `private/`). They were not fetched and not opened. Also the five paused pull requests: they were not on its main branch. |
 | **Checked: the same files** | Git's list of the copy and its list of the Studio that exists (mode, kind, mark of the content, path) are the same, line by line: 2,183 of 2,183. The files on the disk are the same too, byte for byte. |
 | **Checked: the same page** | The old page builder ran inside the copy (`python3 -m engine build` in `old-studio/`). It wrote 116 of the 117 files of `site/` anew, and each equals the one that was copied. The one it does not write is the list of kept months, `site/snapshots/index.json`. |
-| **Checked: its own checks** | The old Studio's unit checks, its check programs, its walk in a browser and its pressed points ran on the copy on 28 December 2026. What does not pass, each with its reason: `docs/reference/the-old-checks.md`. |
+| **Checked: its own checks** | The old Studio's unit checks, its check programs, its walk in a browser and its pressed points ran on the copy on 28 December 2026. What does not pass, each with its reason: `docs/reference/the-red-checks.md`. |
 | **To know** | The folder carries the old Studio's own rule pages (its `CLAUDE.md`, `AGENTS.md` and `.claude/`). A session that works inside the folder may load them. They are not this project's rules. |
 
 ## Newer than the reading

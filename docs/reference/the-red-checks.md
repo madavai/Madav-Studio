@@ -1,0 +1,243 @@
+# The red checks of the old Studio
+
+Every check of the old Studio that was red on the copy in `old-studio/` on 28 December 2026, an entry each: 26 in all.
+What was green then stays green: a step of the move is accepted when nothing green turns red (decision 51). What checks there are and what they need: `docs/reference/the-old-checks.md`.
+
+| Kind | How many there are | Red always, or by turns | Red beside others, right alone |
+|---|---|---|---|
+| Unit check files | 214 | 0 | 1 |
+| Check programs no unit check starts, the colours and sizes, the empty start | 4 | 0 | 0 |
+| Blocks of the walk | 558 | 17 | 2 |
+| Pressed points | 523 | 3 | 3 |
+| **Together** | | **20** | **6** |
+
+The app page is walked with 240 of the same 558 blocks. (being measured)
+
+## How to get this list again
+
+One command, at the top of the project: `node tools/old-red.mjs`. It runs every kind, runs each red one again alone, and ends with the list. It takes about six and a half hours.
+
+- `red, known` is on this page. `red, new` is not, and the command fails for it. `red beside others, right alone` is no fault, and is compared with the second part below.
+- Some kinds alone: `node tools/old-red.mjs --kind units,points`. The kinds are `page`, `programs`, `units`, `points`, `walk` and `app`.
+- The command knows the red ones from `tools/old-red-known.json`. A check of its own holds that file and this page to each other: every entry there has its entry here, and no other stands here.
+- An entry whose cause is mended leaves both, in the same pull request.
+
+## Red always, or by turns
+
+### 1. Block of the walk, line 827: `the page's KPIs arranged by the reader`
+
+- **What it tries**: A reader adds figures of their own to a dashboard, removes and moves them, saves the arrangement, and reloads the page. The figures stand as they were left.
+- **What it shows instead**: (being measured)
+- **When it is red**: (being measured)
+- **On the old Studio's own list**: No. The old Studio ran this block alone too, and it was right there.
+- **Red in the old Studio at `0bb31357` too**: (being measured)
+
+### 2. Block of the walk, line 1034: `on each tile, without the pencil`
+
+- **What it tries**: A reader opens a dashboard and changes nothing. Above it stand its tools: Play this dashboard, the lens, Dive in and the way to its source.
+- **What it shows instead**: One tool more, Copy a link to this view. It was added on purpose, and the check does not know it. Nothing is wrong in the app.
+- **When it is red**: Always, alone too.
+- **On the old Studio's own list**: Yes: `full-1-d.md`, there line 1034.
+- **Red in the old Studio at `0bb31357` too**: Yes. The copy is the same byte for byte, and the old Studio found it red itself, on 27 December 2026.
+
+### 3. Block of the walk, line 1070: `the further forms and choices of a KPI`
+
+- **What it tries**: A person opens the window that adds a figure and looks at the forms and choices it offers. The check wants Height among the choices for bars.
+- **What it shows instead**: Height is not offered for bars, only for other forms. The app was changed on purpose. Nothing is wrong in it.
+- **When it is red**: Always, alone too.
+- **On the old Studio's own list**: Yes: `full-1-d.md`, there line 1070.
+- **Red in the old Studio at `0bb31357` too**: Yes. The copy is the same byte for byte, and the old Studio found it red itself, on 27 December 2026.
+
+### 4. Block of the walk, line 1366: `combined charts, trends, small charts`
+
+- **What it tries**: A person puts a histogram and other forms on a dashboard, and filters the page with a slicer and a timeline. The check has fixed figures it wants to see. Two of its lines are red.
+- **What it shows instead**: Smaller figures, because an earlier part of the same block leaves one month chosen. With no month chosen every figure is right.
+- **When it is red**: Always, alone too.
+- **On the old Studio's own list**: Yes: `full-1-d.md`, there line 1366.
+- **Red in the old Studio at `0bb31357` too**: Yes. The copy is the same byte for byte, and the old Studio found it red itself, on 27 December 2026.
+
+### 5. Block of the walk, line 3486: `reading in parts: a large file`
+
+- **What it tries**: A person brings in untidy files. The app reads them a piece at a time and must give exactly what a second reader, in Python, gives.
+- **What it shows instead**: The app's answer has one empty field more (`face`). No figure, day or word differs.
+- **When it is red**: Always, alone too.
+- **On the old Studio's own list**: Yes: `full-1-d.md`, there line 3486.
+- **Red in the old Studio at `0bb31357` too**: Yes. The copy is the same byte for byte, and the old Studio found it red itself, on 27 December 2026.
+
+### 6. Block of the walk, line 6104: `A design theme's Look and Main`
+
+- **What it tries**: A person puts a logo into the logo box of a slide and presses Undo. The box is empty again, and the logo is gone from the theme's record too.
+- **What it shows instead**: The box is empty, and Redo brings the logo back. The file stays in the theme's record, where nothing shows it. No rule says that it must leave.
+- **When it is red**: Always, alone too.
+- **On the old Studio's own list**: Yes: `full-1-d.md`, there line 6070.
+- **Red in the old Studio at `0bb31357` too**: Yes. The copy is the same byte for byte, and the old Studio found it red itself, on 27 December 2026.
+
+### 7. Block of the walk, line 8560: `The slide create screen (plan step S11`
+
+- **What it tries**: A person links a text on a slide to another page and opens the list of pages. Each page stands whole on its line, inside the window.
+- **What it shows instead**: Every page does. The check also measures a newer button above the list, Put it, and fails on that.
+- **When it is red**: Always, alone too.
+- **On the old Studio's own list**: Yes: `full-1-d.md`, there line 8526.
+- **Red in the old Studio at `0bb31357` too**: Yes. The copy is the same byte for byte, and the old Studio found it red itself, on 27 December 2026.
+
+### 8. Block of the walk, line 13823: `A table's formulas (plan step N15c`
+
+- **What it tries**: A slide's table has a figure that came with its file, 312.4, made by a formula the app cannot work out. A person changes another cell and opens that figure within half a second. The figure stays.
+- **What it shows instead**: The figure is lost: the text of the formula is saved over it, and a reload keeps it so. **This is a fault of the app: work is lost, rarely.**
+- **When it is red**: By turns, alone too. It was right in both runs here, so a green run of it proves nothing.
+- **On the old Studio's own list**: Yes: `full-1-d.md`, there line 13789.
+- **Red in the old Studio at `0bb31357` too**: Yes. The copy is the same byte for byte, and the old Studio found it red itself, on 27 December 2026.
+
+### 9. Block of the walk, line 14567: `Charts on a slide stay live`
+
+- **What it tries**: A person adds a chart to a slide with the Chart button. It stands in its place, chosen, with its whole panel. The check wants the row Legend in that panel.
+- **What it shows instead**: The panel has no row Legend, because this chart has one series only. That is as it should be.
+- **When it is red**: Always, alone too.
+- **On the old Studio's own list**: Yes: `full-1-d.md`, there line 14533.
+- **Red in the old Studio at `0bb31357` too**: Yes. The copy is the same byte for byte, and the old Studio found it red itself, on 27 December 2026.
+
+### 10. Block of the walk, line 15212: `The sweep (plan step D4`
+
+- **What it tries**: A person uses the app in French and Spanish and reads its sentences. The check wants the French sentence for a full tab word for word.
+- **What it shows instead**: The sentence says "montrez" where the check wants "affichez". Both are right French. It stands twice in the app's dictionary.
+- **When it is red**: Always, alone too.
+- **On the old Studio's own list**: Yes: `full-1-d.md`, there line 15178.
+- **Red in the old Studio at `0bb31357` too**: Yes. The copy is the same byte for byte, and the old Studio found it red itself, on 27 December 2026.
+
+### 11. Block of the walk, line 24749: `One right-pane builder, every capability`
+
+- **What it tries**: A person chooses the big figure of a dashboard and finds every setting of it in the right panel. The check wants a card named A figure.
+- **What it shows instead**: That card is now four: Goal, How it shows, Compare with, and Size. Every setting is there.
+- **When it is red**: Always, alone too.
+- **On the old Studio's own list**: Yes: `full-1-e.md`, there line 24715.
+- **Red in the old Studio at `0bb31357` too**: Yes. The copy is the same byte for byte, and the old Studio found it red itself, on 27 December 2026.
+
+### 12. Block of the walk, line 25562: `CS1: the tour deleted`
+
+- **What it tries**: A person opens How to and reads its page Keyboard shortcuts. The check wants one sentence there word for word.
+- **What it shows instead**: The sentence now also says "on a slide", and the page has one part more. Both are right.
+- **When it is red**: Always, alone too.
+- **On the old Studio's own list**: Yes: `full-1-e.md`, there line 25528.
+- **Red in the old Studio at `0bb31357` too**: Yes. The copy is the same byte for byte, and the old Studio found it red itself, on 27 December 2026.
+
+### 13. Block of the walk, line 34389: `FX21: a dashboard's title row holds the page's tools`
+
+- **What it tries**: A person looks at the title row of a dashboard on wide and narrow screens, on a tablet, in the dark, in French and Spanish. The tools stand in a fixed order. Six of its lines are red.
+- **What it shows instead**: The row has the newer tool Copy a link to this view, which the check does not know. All six lines are red for that alone.
+- **When it is red**: Always, alone too.
+- **On the old Studio's own list**: Yes: `full-1-e.md`, there line 34355.
+- **Red in the old Studio at `0bb31357` too**: Yes. The copy is the same byte for byte, and the old Studio found it red itself, on 27 December 2026.
+
+### 14. Block of the walk, line 34655: `No reload after a save (plan step DA3p2c`
+
+- **What it tries**: A person changes a data source and saves. The dashboard shows it without a reload, and reads the same after a true reload. The check wants a sorted column to be unsorted after that reload.
+- **What it shows instead**: The sort stays after the reload. The app was changed on purpose.
+- **When it is red**: Always, alone too.
+- **On the old Studio's own list**: Yes: `full-1-e.md`, there line 34621.
+- **Red in the old Studio at `0bb31357` too**: Yes. The copy is the same byte for byte, and the old Studio found it red itself, on 27 December 2026.
+
+### 15. Block of the walk, line 37466: `NE1: a data source started empty`
+
+- **What it tries**: A person starts an empty data source and pastes nine tables into it. What is kept is the very record that the Paste window makes.
+- **What it shows instead**: The record has one entry more (`alias`, the name a heading had before). Rows, figures and kinds are the same.
+- **When it is red**: Always, alone too.
+- **On the old Studio's own list**: Yes: `full-1-e.md`, there line 37432.
+- **Red in the old Studio at `0bb31357` too**: Yes. The copy is the same byte for byte, and the old Studio found it red itself, on 27 December 2026.
+
+### 16. Block of the walk, line 37680: `TE2f: `
+
+- **What it tries**: A person looks for a word in a sheet of 250,000 rows and replaces one. The right word is found and replaced, and the app reads only the small part of the sheet that holds it: 20,000 values at most.
+- **What it shows instead**: The right word is found and replaced. But the app reads 262,406 values. Since the old step R-Read-3 it reads one whole column again after each change (`addNames` in `templates/cells.js`), to find headings that stand again further down. Whether the app reads too much, or the check is behind, **is not decided**.
+- **When it is red**: Always, alone too.
+- **On the old Studio's own list**: No. The old Studio's full test was made before that step came in.
+- **Red in the old Studio at `0bb31357` too**: Yes. The copy is the same byte for byte, and what is red is a count, the same in every run here, not a time.
+
+### 17. Block of the walk, line 43841: `BU1: a step the example's notes name`
+
+- **What it tries**: A person opens the example dashboard How to and reads the note under a chart, which says step by step how it was made. Each card it names is in the app under that name.
+- **What it shows instead**: Many notes name cards by names they no longer have, for example What it counts and Numbers and dates. **This is a fault of the app: the reader looks for something that is not there.** The old Studio counted 117 of the 128 notes.
+- **When it is red**: Always, alone too.
+- **On the old Studio's own list**: Yes: `full-1-e.md`, there line 43807.
+- **Red in the old Studio at `0bb31357` too**: Yes. The copy is the same byte for byte, and the old Studio found it red itself, on 27 December 2026.
+
+### 18. Pressed point `D10`: A workbook's look
+
+- **What it tries**: A person brings in a workbook with a coloured heading, a bold column, a yellow cell and a wide column. It looks the same here.
+- **What it shows instead**: The cells come in right, and none of the look does: no colour, no bold, no width. It was never built.
+- **When it is red**: Always, alone too.
+- **On the old Studio's own list**: Yes: `docs/handoff.md`, section 7, and `full-1-b.md`, `full-1-c.md`, as unfinished.
+- **Red in the old Studio at `0bb31357` too**: Yes. The copy is the same byte for byte, and the old Studio found it red itself, on 27 December 2026.
+
+### 19. Pressed point `D11`: A workbook's rules, lists, notes and links
+
+- **What it tries**: A person brings in a workbook with a list to choose from, a note, a link and a colour rule. One line says "1 list, 1 note, 1 link, 1 rule left out".
+- **What it shows instead**: The cells come in right, and nothing says what was left out. It was never built.
+- **When it is red**: Always, alone too.
+- **On the old Studio's own list**: Yes: `docs/handoff.md`, section 7, and `full-1-b.md`, `full-1-c.md`, as unfinished.
+- **Red in the old Studio at `0bb31357` too**: Yes. The copy is the same byte for byte, and the old Studio found it red itself, on 27 December 2026.
+
+### 20. Pressed point `F254`: Things left over when a layout is changed
+
+- **What it tries**: A person gives a full slide another layout. What does not fit the new layout stays readable, at a fair size.
+- **What it shows instead**: Two things. A picture is cut to a narrow strip, 9 by 0.63 inches: **a fault of the app**, not finished. On another slide a shape is larger than the check wants, and can be read well: there the check is behind.
+- **When it is red**: Always, alone too.
+- **On the old Studio's own list**: Yes: `docs/handoff.md`, section 7, and `full-1-b.md`, `full-1-c.md`, as unfinished.
+- **Red in the old Studio at `0bb31357` too**: Yes. The copy is the same byte for byte, and the old Studio found it red itself, on 27 December 2026.
+
+## Red beside other runs, right alone
+
+No fault of the app was seen in these. They are here so that nobody takes them for new.
+
+### 21. Unit check file `test_notices`: the line under a chart
+
+- **What it tries**: Files are brought in, and every kind of chart that has a line of words under it is put on a dashboard and on a slide, in three languages. Each line says what the rows say.
+- **What it shows instead**: For some charts in Spanish the line was still empty when the check looked.
+- **When it is red**: Beside three other files it was red, after 18 minutes. Alone it was right, in 5 minutes.
+- **On the old Studio's own list**: Yes: `docs/handoff.md`, section 7, as one that can fall when the machine is busy.
+- **Red in the old Studio at `0bb31357` too**: Only while the machine is busy, there as here: the check waits a set time, and a busy machine needs longer. Nothing is wrong in the app as far as this check shows.
+
+### 22. Block of the walk, line 33994: `Observation 460`
+
+- **What it tries**: A person rolls the home page until a tile comes into view. Its figure counts up from nought to 169k.
+- **What it shows instead**: The counting had begun before the check looked: the first figure it saw was 134k. The last one was right.
+- **When it is red**: Beside other runs, three times. Right when it ran alone.
+- **On the old Studio's own list**: No.
+- **Red in the old Studio at `0bb31357` too**: Only while the machine is busy, there as here: the check waits a set time, and a busy machine needs longer. Nothing is wrong in the app as far as this check shows.
+
+### 23. Block of the walk, line 38843: `EN5: one list of values to tick`
+
+- **What it tries**: On a dark screen a person filters a dashboard by a figure, from 110 up, and then presses Clear. Every row comes back.
+- **What it shows instead**: Only four of the seven tiles were drawn when the check looked first, so it counted wrongly. The filter and Clear did what they should.
+- **When it is red**: Beside other runs. Right when it ran again alone.
+- **On the old Studio's own list**: Yes: `docs/handoff.md`, section 7, as EN5, one that can fall when the machine is busy.
+- **Red in the old Studio at `0bb31357` too**: Only while the machine is busy, there as here: the check waits a set time, and a busy machine needs longer. Nothing is wrong in the app as far as this check shows.
+
+### 24. Pressed point `B35`: Send a link that opens the page with these filters
+
+- **What it tries**: A person copies a link to a filtered dashboard, and someone opens it. The same filters stand. A link that is damaged opens the page and says "This link could not be read whole".
+- **What it shows instead**: That sentence was not there when the check looked.
+- **When it is red**: Beside other runs. Right when it ran again alone.
+- **On the old Studio's own list**: No.
+- **Red in the old Studio at `0bb31357` too**: Only while the machine is busy, there as here: the check waits a set time, and a busy machine needs longer. Nothing is wrong in the app as far as this check shows.
+
+### 25. Pressed point `P71`: Entrances and exits
+
+- **What it tries**: A person lets a box rise into a slide at the next press. While it comes in, it moves.
+- **What it shows instead**: The movement was not to be seen at the moment the check looked.
+- **When it is red**: Beside other runs. Right when it ran again alone.
+- **On the old Studio's own list**: No.
+- **Red in the old Studio at `0bb31357` too**: Only while the machine is busy, there as here: the check waits a set time, and a busy machine needs longer. Nothing is wrong in the app as far as this check shows.
+
+### 26. Pressed point `V1`: See in one sentence what a pivot shows
+
+- **What it tries**: A person drags the field Shop into the rows of a pivot table. The sentence above it says "for each Country, then Shop".
+- **What it shows instead**: The sentence said "for each Country" alone: the drag did not arrive.
+- **When it is red**: Beside other runs. Right when it ran again alone.
+- **On the old Studio's own list**: No.
+- **Red in the old Studio at `0bb31357` too**: Only while the machine is busy, there as here: the check waits a set time, and a busy machine needs longer. Nothing is wrong in the app as far as this check shows.
+
+## Not on this list
+
+- **F516**, a pressed point: the old Studio lists it as red, because its check presses 0.2 seconds too early. (being measured)
+- **A fault with no check**: the old full test found by hand that the list of slides beside a slide being read jumps back to the top (`old-studio/docs/briefs/FULL1-MENDS.md`, half 1, number 1). No check is red for it.
+- The checks of the old rule pages are green. They stand in `docs/reference/the-old-checks.md`.

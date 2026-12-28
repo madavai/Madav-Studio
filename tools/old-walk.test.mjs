@@ -102,12 +102,10 @@ test('one part alone: --only runs the blocks whose first line has those words, a
   assert.equal(walk(project([['good', '']]), '--only', 'nothing like it').status, 2);
   assert.match(walk(project([['good', '']]), '--only', 'The opening and the end').stdout, /0 of 1 blocks and the opening with the end ran\. This is not the full walk: 2 checks/);
 });
-test('the list of known red blocks: each is a block of the walk, and stands on the page with its reason', () => {
-  const page = fs.readFileSync(path.join(root, 'docs/reference/the-old-checks.md'), 'utf8');
+test('the list of known red blocks: each is one block of the walk, with its reason, and its red lines where it is not right alone', () => {
   const names = cut(WALK).blocks.map((b) => b.name);
-  for (const k of readKnown()) {
+  for (const k of readKnown().filter((e) => e.block)) {
     assert.equal(names.filter((n) => n.startsWith(k.block)).length, 1, k.block);
-    assert.ok(k.red.length && k.why, k.block);
-    assert.ok(page.includes(`\`${k.block}\``), `the page does not name ${k.block}`);
+    assert.ok(k.why && (k.load || k.red.length), k.block);
   }
 });

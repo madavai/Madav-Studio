@@ -5,12 +5,12 @@
 //   node tools/old-walk.mjs --app             the app page: the old Studio's own short list, old-studio/tools/walk-app.json
 //   node tools/old-walk.mjs --only "<words>"  the blocks alone whose first line has those words: one part, never the full walk
 //                                             ("The opening and the end" runs that one)
-//     --at-once 4   so many side by side      --logs <folder>   where each block's own words go
+//     --at-once 4   so many side by side      --logs <folder>   where each block's own words go      --results <file>   the result of each, for a program
 //
 // The old command, `node tools/check-served.js` in old-studio/, runs all blocks in one process, and a block that throws ends it.
 // Here each block runs in a process of its own, by the old Studio's own program for one block (old-studio/tools/check-block.js).
 // Nothing in old-studio/ is changed. A block that is red beside others runs once more, alone, and is never called green for it.
-// Red blocks that are known stand in tools/old-walk-known.json, with their reasons: `old` says that the old Studio lists them itself.
+// Red blocks that are known stand in tools/old-red-known.json, with their reasons: `old` says that the old Studio lists them itself.
 // Ends with 1 when a block is red that is not known, or when a known one has a red line that is new. It is not part of the gate.
 import { spawn, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -20,7 +20,7 @@ import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const KNOWN = path.join(here, 'old-walk-known.json');
+export const KNOWN = path.join(here, 'old-red-known.json');
 const HEAD = '  // ---- ';
 const OPENING = 'The opening and the end of the walk';
 const nameOf = (line) => line.slice(HEAD.length).trim();
@@ -100,8 +100,8 @@ async function main(args) {
   const flag = (n) => { const i = args.indexOf(n); return i >= 0 && !!args.splice(i, 1); };
   const take = (n) => { const i = args.indexOf(n); return i < 0 ? null : args.splice(i, 2)[1]; };
   const old = path.resolve(take('--old') ?? path.join(here, '..', 'old-studio'));
-  const known = readKnown(take('--known') ?? KNOWN);
-  const atOnce = Number(take('--at-once') ?? 3), only = take('--only'), logsAt = take('--logs');
+  const known = readKnown(take('--known') ?? KNOWN).filter((k) => k.block && !k.load);
+  const atOnce = Number(take('--at-once') ?? 3), only = take('--only'), logsAt = take('--logs'), resultsAt = take('--results');
   const app = flag('--app'), noBuild = flag('--no-build');
   if (args.length || !(atOnce >= 1)) { console.error('usage: node tools/old-walk.mjs [--app] [--only "<words>"] [--at-once 3] [--logs <folder>]'); return 2; }
 
@@ -150,6 +150,7 @@ async function main(args) {
   } finally { fs.rmSync(openingFile, { force: true }); }
 
   const results = jobs.map((j) => ({ ...j, ...verdict(j.block, j.first, j.again, known) }));
+  if (resultsAt) fs.writeFileSync(resultsAt, JSON.stringify(results.map((r) => ({ line: r.block.line, name: r.block.name, say: r.say, red: r.red ?? [] })), null, 1));
   const of = (say) => results.filter((r) => r.say === say);
   console.log(`\n${todo.length} of ${all.length} blocks${opens ? ' and the opening with the end' : ''} ran${only ? '. This is not the full walk' : ''}: `
     + `${results.reduce((n, r) => n + r.first.checks, 0)} checks, ${Math.round((Date.now() - start) / 60000)} minutes.`);

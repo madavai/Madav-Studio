@@ -15,5 +15,14 @@
   {"block": "No reload after a save (plan step DA3p2c", "red": ["DA3p2c: the page drawn in place and the dashboard read the same as after a true reload"], "old": true, "why": "The check is behind: it wants the sort gone after a reload, and it stays now."},
   {"block": "NE1: a data source started empty", "red": ["NE1: nine tables pasted by a real Ctrl+V and saved"], "old": true, "why": "The check is behind: the record has one entry more (alias, a heading's earlier name). Rows and figures are the same."},
   {"block": "TE2f: ", "red": ["TE2f: in a sheet of 250,000 rows what is found is counted and led to"], "old": false, "why": "Not decided: the check allows 20,000 values read for one word replaced, and the app reads 262,406. Since step R-Read-3 it reads one whole column again after a change, to find headings that stand again further down. The old Studio's full test was before that step."},
-  {"block": "BU1: a step the example's notes name", "red": ["BU1: each of the "], "old": true, "why": "The app's own fault: notes of the example name cards by names they no longer have."}
+  {"block": "BU1: a step the example's notes name", "red": ["BU1: each of the "], "old": true, "why": "The app's own fault: notes of the example name cards by names they no longer have."},
+  {"point": "D10", "red": ["a", "b", "e"], "old": true, "why": "Never built."},
+  {"point": "D11", "red": ["f"], "old": true, "why": "Never built."},
+  {"point": "F254", "red": ["a", "b", "e"], "old": true, "why": "Not finished."},
+  {"unit": "test_notices", "load": true, "old": true, "why": "Right alone."},
+  {"block": "Observation 460", "load": true, "old": false, "why": "Right alone."},
+  {"block": "EN5: one list of values to tick", "load": true, "old": true, "why": "Right alone."},
+  {"point": "B35", "load": true, "old": false, "why": "Right alone."},
+  {"point": "P71", "load": true, "old": false, "why": "Right alone."},
+  {"point": "V1", "load": true, "old": false, "why": "Right alone."}
 ]
