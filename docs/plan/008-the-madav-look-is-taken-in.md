@@ -1,6 +1,6 @@
 # 8. The Madav look is taken in
 
-- State: Ready
+- State: Building
 - When: Now
 - Agreed: 28 December 2026, "I agree with the blueprint. Start building."
 - Stage: 1. Before the move
