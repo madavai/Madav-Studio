@@ -8,7 +8,7 @@ It is for agents. The owner reads his own page, which takes "In one line" and "W
 
 ## In one line
 
-You agreed with the blueprint on 28 December 2026, and the move has begun. Stage 1 is being built: steps 2 to 8. Steps 2 and 5 are done: the copy of the old Studio and the guard of the tiers. Steps 3 and 4 are being built. You chose esbuild for step 6.
+You agreed with the blueprint on 28 December 2026, and the move has begun. Stage 1 is being built: steps 2 to 8. Steps 2, 4 and 5 are done: the copy of the old Studio, the list of every file's place, the guard of the tiers. Step 3 is being built, step 6 is next.
 
 ## Which build
 
@@ -23,20 +23,13 @@ It took over from `session_01R7sWUJiS4t6Wjso1Si98Nv`, which has stopped: if the 
 
 - Step 1, with the blueprint, the plan and the reference pages: pull request 4.
 - Step 2, the old Studio is brought over unchanged: pull request 15, on `main` as `a3da7fe`. Its worker and its reviewer have ended.
+- Step 4, every file has its place: pull request 27, on `main` as `9092e39`. `docs/reference/where-every-file-goes.md`, 2,183 rows.
 - Step 5, the guard of the tiers: pull request 16, on `main` as `e265f90`. Its worker and its reviewer have ended.
 
 ## Running
 
 - Step 3, the old Studio's checks run here: worker `session_01R7sWUJSLgTNCC2QAsKJSm3`, started 07:03 UTC, `claude-opus-5-6` at `high`, branch `claude/step-3-the-old-studio-s-checks-run-here`. No pull request yet.
   Its reviewer also decides on each check that tests the old project's rule pages and not the app: does it stay behind?
-- Step 4, every file has its place: worker `session_01R7sWUKRZLNnArDQBsxHey2`, started 07:11 UTC, `claude-fable-5-2` at `medium`, branch `claude/step-4-every-file-has-its-place`, pull request 27, ready at 07:24 UTC: 2,183 rows, its checks pass.
-  In review since 07:25 UTC: reviewer `session_01R7sWUKhNLfxatDWTqdx7U9`, `claude-fable-5-2` at `medium`. The seven rows are changed (decision 50).
-  The review found three small gaps at `6457704` (07:28 UTC), all in rows outside the app; the same worker mends them in pull request 27 (told 07:29 UTC), then the reviewer looks again:
-  "Read by" names readers that do not read the file (a loose word match), and 11 test-file rows name none; `connectors.json`, `report.json` and their two checks cite decision 22, which does not name them; one sentence of `the-copy.md` is true of 39 of 85 files.
-  Decided by the coordinator, for the owner to know: those four files are left behind with the scripts they serve (`engine/pull.py`, `engine/report.py`, which decision 22 leaves behind), written as "placed in step 4".
-  It asked ten places at 07:16 UTC (the eight, the new `madav/`, the old project's own papers). The owner answered them all (decision 47), and the worker was told at 07:20 UTC.
-  It has `docs/materials/changed-since-the-reading.md`, and the patch of `templates/` and `engine/` on the branch `claude/scratch-since-the-reading`: never merged, deleted when step 4 merges.
-  The old Studio, `DTCKit/DTCKit`, is added to the coordinator's session to read. Names and those two folders alone were fetched.
 
 ### When a reviewer says "passes"
 
@@ -47,7 +40,7 @@ It took over from `session_01R7sWUJiS4t6Wjso1Si98Nv`, which has stopped: if the 
 
 ## What comes next
 
-- The order of stage 1: steps 3 and 4 run, two workers at once. Then steps 6 and 8, each as soon as a worker is free, with a brief written first.
+- The order of stage 1: step 3 runs. Step 6 is next: its brief is written, its worker starts once the brief is on `main`. Then step 8, each as soon as a worker is free, with a brief written first.
   Step 6 is built with esbuild (decision 46): its brief names the exact version.
   Step 8: its worker adds the repository `madavai/madav-house-theme` to read, and runs the skill `update-theme`. It reports the theme's date; the coordinator writes "The House theme" and "Screens" into `CLAUDE.md`. `old-studio/` is no screen for that check.
 - Each pull request of a worker is reviewed by a session of its own, tagged `reviewer`, before it merges. The step is Done when the reviewer has tried every line and it stands under "Tried".
@@ -55,7 +48,9 @@ It took over from `session_01R7sWUJiS4t6Wjso1Si98Nv`, which has stopped: if the 
 - The memory check is repaired (pull request 21, decision 48): it counts to where this session is compacted, and says when. One compaction is allowed; the handover is at 70% of the round after it, and at once after a second.
   After its first compaction the coordinator tells the owner what `node tools/memory-check.mjs --show` says: he asked for it.
 - The papers of a merge go to `main` in one pull request (decision 49). Between merges the status file is kept on the coordinator's own branch.
-- The sessions of steps 2 and 5 (two workers, two reviewers) are archived.
+- The sessions of steps 2, 4 and 5 (workers and reviewers) are archived.
+- Decided by the coordinator, for the owner to know: `connectors.json`, `report.json` and their two checks are left behind with the scripts they serve, which decision 22 leaves behind.
+- For a step for Later: `tests/test_load.py` reads the link in `report.json` and needs another place for it before that file goes. Two possible older faults in `ingest.js` (lines 2606, 3669) stand in `what-the-reading-found.md`, not tried.
 - The briefs: `docs/briefs/`, one a step, written before its worker starts. A worker is a session of its own, tagged `worker`; a reviewer too, tagged `reviewer`.
 - The old Studio is `DTCKit/DTCKit`, branch `main`. The owner paused it on 28 December 2026, 06:20 UTC ("Pause everything."). Its newest state then: `0bb31357`, 2,183 files outside `private/`.
   Five pull requests are open and paused there, half done (its numbers 1499 to 1502 and 1504). They are not on its main branch, so they are not in the copy. By decision 13 they are done after the move.
