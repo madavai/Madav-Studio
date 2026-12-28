@@ -30,15 +30,21 @@ It took over from `session_01R7sWUJiS4t6Wjso1Si98Nv`, which has stopped: if the 
 ## Running
 
 - Step 3, the old Studio's checks run here: worker `session_01R7sWUJSLgTNCC2QAsKJSm3`, started 07:03 UTC, `claude-opus-5-6` at `high`, branch `claude/step-3-the-old-studio-s-checks-run-here`. No pull request yet.
-  At 08:07 UTC: 212 of 214 unit check files run (50 minutes), all right but `test_notices`, which is right alone; the walk in a browser and the 523 pressed points of `tests/points.json` come next. It expects to report at about 11:00 UTC.
+  At 08:07 UTC: 212 of 214 unit check files run (50 minutes), all right but `test_notices`, which is right alone; the walk in a browser and
+  At 10:20 UTC all 214 unit files and the empty start pass.
+  The full walk is at block 164 of 558, its red blocks all on the old Studio's own list; the 523 pressed points come next. It expects to report at about 15:00 UTC.
   It adds the old Studio's quick checks to `CHECKS` in `tools/gate.mjs` if they fit (told 07:14 UTC).
   Its reviewer also decides on each check that tests the old project's rule pages and not the app: does it stay behind?
 - Step 7, the bridge to the old shared name (`window.PORTAL`): worker `session_01R7sWUNcS1gaW4yfrdL57N6`, started 07:49 UTC, `claude-fable-5-2` at `medium`, branch `claude/step-7-the-bridge-to-the-old-shared-name`, pull request 34, ready at 08:06 UTC, its checks green.
   The carrying stands in `apps/bridge`, its build side in `tools/bridge.mjs`. 512 names on the list, 485 still asked for.
-  In review since 08:06 UTC: reviewer `session_01R7sWUKvW7gPcpmeVsoXMGJ`, `claude-fable-5-2` at `medium`. It also judges: a made script committed in `old-studio/templates/` by a moving step; `workspace.js`, which walks over the whole shared name; names asked for from outside `templates/`.
+  Reviewer `session_01R7sWUKvW7gPcpmeVsoXMGJ`: two gaps at `167cef9` (08:16 UTC), both against "used by the old scripts exactly as before"; all else passes.
+  Gap 1: a name under another name (`history.moved`, `shell.lang`, 255 such) is dropped silently once its script moves, and some askers are not counted. Gap 2: the bridge cannot hang a name "only where its home stands", as old scripts do; a made script would throw in a downloaded file.
+  The same worker mends them in pull request 34 (told 10:11 UTC), then the reviewer looks again.
   Its worker proposes for `CLAUDE.md`, "Commands": "The bridge: `node tools/bridge.mjs --write`, after an old script changes or moves".
-- Step 8, the Madav look is taken in: worker `session_01R7sWULvKzNDbszeYKe512t`, started 08:08 UTC, `claude-opus-5-6` at `medium`, branch `claude/step-8-the-madav-look-is-taken-in`. No pull request yet.
-  It reports the theme's date and the two lines for `CLAUDE.md` ("The House theme", "Screens"), which the owner is asked for.
+- Step 8, the Madav look is taken in: worker `session_01R7sWULvKzNDbszeYKe512t`, started 08:08 UTC, `claude-opus-5-6` at `medium`, branch `claude/step-8-the-madav-look-is-taken-in`, pull request 36, ready at 08:11 UTC at `bed3b01`. Theme of 28 December 2026, commit `4677ec9`, 14 files.
+  In review since 10:11 UTC: reviewer `session_01R7sWUKqx2FcnbmQropc6qj`, `claude-opus-5-6` at `medium`.
+  Four pictures of other companies in the theme have no licence and were left out; the owner is asked (below). Pull requests 34 and 36 both change `README.md` and `the-project-it-moves-into.md`: the second merges `main` first.
+  For `CLAUDE.md`, proposed: "- The House theme: 28 December 2026" and "- Screens: `apps/*/src/**`, `packages/*/src/**`". Until the second is written, the colour check looks at no screen.
 
 ### When a reviewer says "passes"
 
@@ -59,6 +65,7 @@ It took over from `session_01R7sWUJiS4t6Wjso1Si98Nv`, which has stopped: if the 
 - The papers of a merge go to `main` in one pull request (decision 49). Between merges the status file is kept on the coordinator's own branch.
 - The branch `claude/scratch-since-the-reading` (a patch for step 4, never merged) could not be deleted from a session: the owner was told, and may delete it.
 - A change of the built page needs `node tools/build-page.mjs --write-marks`; two branches that change it meet in `tools/page-marks.txt`. The check that opens the page in a browser does not run on GitHub's machine.
+- This session's worker process was restarted between 08:10 and 10:10 UTC; nothing was lost but two hours.
 - The sessions of steps 2, 4, 5 and 6 (workers and reviewers) are archived.
 - Decided by the coordinator, for the owner to know: `connectors.json`, `report.json` and their two checks are left behind with the scripts they serve, which decision 22 leaves behind.
 - For a step for Later: `tests/test_load.py` reads the link in `report.json` and needs another place for it before that file goes. Two possible older faults in `ingest.js` (lines 2606, 3669) stand in `what-the-reading-found.md`, not tried.
@@ -100,7 +107,8 @@ None in the product. In the tools: the memory check counted wrongly. It is repai
 
 ## Waiting for the owner
 
-None.
+- Step 8: take the theme's four pictures of other companies in, which have no licence (two LinkedIn marks, two Apple logos)? Asked in the chat at 10:12 UTC; recommended: leave them out.
+- Three lines for `CLAUDE.md`, asked together when stage 1 closes: the guard's and the build's commands, the theme's date and the screens.
 
 ## Questions waiting for their step
 
