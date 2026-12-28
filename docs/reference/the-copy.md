@@ -1,17 +1,24 @@
 # The copy, as it stands
 
-The Studio that exists was copied into Madav-Studio on 27 December 2026. Nothing has been moved out of the copy.
+The Studio that exists was copied into this project on 28 December 2026, from its newest state, after the owner had paused it there. Nothing has been changed in the copy, and nothing has been moved out of it.
 
 ## The facts
 
 |  | What |
 |---|---|
-| **Where** | The repository Madav-Studio, the side branch claude/copy-dtckit, one commit: a4729b9 ("The old Studio, copied in unchanged"). |
-| **What** | The folder old-studio/: the Studio that exists at its state 6927204e (27 December 2026), 2,158 files. |
-| **Left out** | The owner's own files (the folder private/). They were not opened. |
-| **Checked** | The copy equals the Studio that exists, file by file. It builds the same page, byte for byte. The project's own shape check and gate pass with the folder in place. |
-| **Not checked** | The old Studio's unit checks, its small check programs and its walk in a browser were not run on the copy. One trial of the unit checks ran out of time and gave no result. |
-| **Not done** | No pull request. Nothing on the main branch. The folder is not yet named in the project's layout. |
-| **To know** | The folder carries the old Studio's own rule pages (its CLAUDE.md, AGENTS.md and .claude/). A session that works inside the folder may load them. |
-| **Behind already** | The whole reading was made at the state 1b653ab0. The copy is newer: 26 files changed and one is new. The steps mark every row that touches one of them. |
-| **Before the move starts** | The copy is taken again from the newest state of the Studio that exists, once its running work is finished. |
+| **Where** | The folder `old-studio/`. |
+| **Which state** | The main branch of the Studio that exists at its state `0bb31357` (28 December 2026, 06:24 UTC, "Observation 612: everything is paused"). |
+| **How many** | 2,183 files: every file the Studio that exists keeps, outside `private/`. |
+| **Left out** | The owner's own files (the folder `private/`). They were not fetched and not opened. Also the five paused pull requests: they were not on its main branch. |
+| **Checked: the same files** | Git's list of the copy and its list of the Studio that exists (mode, kind, mark of the content, path) are the same, line by line: 2,183 of 2,183. The files on the disk are the same too, byte for byte. |
+| **Checked: the same page** | The old page builder ran inside the copy (`python3 -m engine build` in `old-studio/`). It wrote 116 of the 117 files of `site/` anew, and each equals the one that was copied. The one it does not write is the list of kept months, `site/snapshots/index.json`. |
+| **Not checked** | The old Studio's unit checks, its check programs and its walk in a browser were not run on the copy. That is step 3. |
+| **To know** | The folder carries the old Studio's own rule pages (its `CLAUDE.md`, `AGENTS.md` and `.claude/`). A session that works inside the folder may load them. They are not this project's rules. |
+
+## Newer than the reading
+
+The reading of every file was made at the state `1b653ab0` of 27 December 2026. The copy is newer. A file that changed is read again before it is moved.
+
+- In `templates/` and `engine/`, 39 files changed and one is new: `templates/views/lib/widgets/apiece.js`.
+- New since the reading, so on none of the pages about it: the folder `madav/` (5 files) and `madav.product.json`.
+- To list them all, in a checkout of the Studio that exists: `git diff --name-status 1b653ab0 0bb31357 -- . ':!private'`.
