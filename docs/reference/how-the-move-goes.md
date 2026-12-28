@@ -71,11 +71,48 @@ Row 4 above, for the step that moves an old script, for example `old-studio/temp
 |---|---|---|
 | **After every step** | The quick checks: the types, the unit checks, and that the built page is made without an error. | Whoever builds, and again whoever reviews. |
 | **After every step** | The checks of the part that was touched: its check programs, and its own blocks of the walk in a browser. | Whoever builds, and again whoever reviews. |
-| **At the end of every stage** | Everything: all checks, and the full walk through the app in a browser (25 to 30 minutes in the old Studio). | One session that did not build. |
+| **At the end of every stage** | Everything: all checks, and the full walk through the app in a browser (its time here: below). | One session that did not build. |
 
 - The full walk finds a fault: the stage is not closed, and the next stage does not begin before it is mended (decision 38).
 - A step touches what everything uses (the bridge, the build, the one list of files): the checks of every part it reaches are run, not only its own.
-- Step 3 writes the commands and their times here, once they have run on the copy.
+- Every red check has an entry of its own, with its reason: `docs/reference/the-red-checks.md`. One that is not on that page is new. `node tools/old-red.mjs` runs all of it and gives the list again, in about six and a half hours.
+- What checks there are, and what a machine needs to run them: `docs/reference/the-old-checks.md`.
+- A check that is red beside others is run again alone before anything is said of it. A check that was skipped did not pass.
+
+### The commands of the old Studio's checks
+
+The times are from 28 December 2026, on a machine with 4 cores. They run inside `old-studio/`; the programs with "old-red" or "old-walk" run at the top of the project.
+
+| What | Command | Time here |
+|---|---|---|
+| **The quick checks** | | |
+| The page is built | `python3 -m engine build`, then `git status` shows nothing changed | 13 seconds |
+| The colours and sizes | `python3 tools/tokens.py --check` | 1 second |
+| Two programs no unit check starts | `node tools/check-fictional.mjs`, `node tools/check-parts.mjs` | 15 and 44 seconds |
+| All unit checks, four files at once | at the top of the project: `node tools/old-red.mjs --kind units` | 50 minutes, and 5 to 15 more for the red ones again, alone |
+| **One part alone** | | |
+| Which checks are the part's | `grep -rl "<its file or its name>" tests tools` | |
+| Its unit checks | `python3 -m unittest tests.test_<name>` | 183 of the 214 files under a minute, the longest 26 minutes (`test_panel_living`) |
+| Its check programs | `node tools/check-<name>.mjs` | seconds to a few minutes |
+| Its blocks of the walk | `node tools/old-walk.mjs --only "<words of the block's first line>"` | about 2 minutes and a quarter for one block, the page built first; each further one about a minute |
+| Its pressed points | `node tools/points.js <their numbers>` | from a few seconds to 2 minutes a point |
+| **The full walk** | | |
+| All 558 blocks, the opening and the end | `node tools/old-walk.mjs` | 3 hours and 10 minutes, three at once |
+| The same in one long run, the old way | `python3 -m engine build --test`, then `node tools/check-served.js` | 9 hours and 5 minutes, most of it with other runs beside it |
+| The app page's 240 blocks | `node tools/old-walk.mjs --app` | 1 hour and 36 minutes, three at once; 3 hours 43 minutes the old way (`node tools/check-served.js site/index.html`) |
+| The empty start | `node tools/check-start.js` | 45 seconds |
+| All 523 pressed points | `node tools/points.js all` | 42 minutes, run in groups of twenty, two groups at once; not run as one command |
+
+`tools/old-walk.mjs` runs the very blocks of the old walk, each in a process of its own, by the old Studio's own program for one block. It runs a red one again alone, and says of each whether it is known.
+
+**The gate runs three of the quick ones by itself**: the page is built and is the one that is kept, the colours and sizes, and `check-fictional.mjs`. Together about 40 seconds.
+
+**The unit checks would need a job of their own on GitHub.** They are not in the gate, which gives a command 150 seconds. Such a job needs:
+
+- Python 3.13 and Node 22;
+- Playwright 1.63.0 with its Chromium, and LibreOffice;
+- a time limit well over an hour, or the files split over several machines;
+- a skipped check counted as not passed, as `node tools/old-red.mjs --kind units` does.
 
 ## Why from the bottom up
 
