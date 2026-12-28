@@ -16,6 +16,8 @@ Read the plan: open `docs/status-report.html`. It shows what is built, in which 
 
 `npm start` runs the small example the project was set up with. The first real part takes its place.
 
+`npm run build` makes the same example into a page for a browser. Then open `dist/main/index.html`: it says "Hello.".
+
 ## Where things are
 
 | Folder | What is in it |

@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { openProblems } from './check-shape.mjs';
 
 // The project's fast checks, one command each. The skill start-project fills this in, for example ['npm test'].
-export const CHECKS = ['npm run types --silent', 'npm test --silent', 'node tools/check-tiers.mjs'];
+export const CHECKS = ['npm run types --silent', 'npm test --silent', 'node tools/check-tiers.mjs', 'node tools/build-page.mjs --check'];
 // How often the gate holds the same failing state back before the session may stop and say that it fails.
 const HOLDS = 2;
 
