@@ -66,10 +66,12 @@ A session's machine has all of it when it starts. GitHub's machine gets it from 
 | **Python** | 3.13.18 | `action.yml` |
 | **Node** | 22.24.0 | `action.yml`, and the last job of the two workflows |
 | **Playwright** and its Chromium | 1.63.0, with Chromium 153.0.8010.12 | `action.yml` |
-| **LibreOffice** and the fonts | 24.2.7, from Ubuntu's own archive as it stood on 28 December 2026 | `action.yml` names the day, `install.sh` the packages |
+| **LibreOffice** | 24.2.7, as Ubuntu 24.04 packs it (`4:24.2.7-0ubuntu0.24.04.7`) | `action.yml` |
+| **The fonts** | Those of a session's machine, as Ubuntu 24.04 packs them | `install.sh` |
 
 - **The fonts are part of it.** The old checks hold the widths of words and marks of drawings. `56-old-studio.conf` draws words as a session's machine does, and the fonts only GitHub's machine has are taken away. @@FONTS
-- It is downloaded once and kept: the first job of a run, "the machine", does it, and the others take it from there in under a minute. What `main` keeps is there for every pull request. Not used for a week, GitHub throws it away, and the next run downloads it again: one to four minutes.
+- It is downloaded once and kept: the first job of a run, "the machine", does it, and the others take it from there in under a minute. What `main` keeps is there for every pull request. Not used for a week, GitHub throws it away, and the next run downloads it again.
+- When Ubuntu brings a newer LibreOffice, the same old one is taken from Ubuntu's archive as it stood on 28 December 2026. That can take a quarter of an hour, once.
 
 ## What this project's gate runs of them
 
