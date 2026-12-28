@@ -16,6 +16,15 @@
   "hooks": {
     "SessionStart": [
       {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -p \"'The locks are on. They go off when another repository is added to this session: then say so (AGENTS.md, Everyone).'\"",
+            "timeout": 20
+          }
+        ]
+      },
+      {
         "matcher": "startup",
         "hooks": [
           {
@@ -31,6 +40,17 @@
           {
             "type": "command",
             "command": "cat \"$CLAUDE_PROJECT_DIR/.claude/after-compact.md\""
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -p \"JSON.stringify({hookSpecificOutput:{hookEventName:'SubagentStart',additionalContext:'The locks are on. They go off when another repository is added to this session: then say so (AGENTS.md, Everyone).'}})\"",
+            "timeout": 20
           }
         ]
       }

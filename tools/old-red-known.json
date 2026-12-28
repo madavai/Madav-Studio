@@ -18,7 +18,6 @@
   {"point": "D10", "red": ["a", "b", "e"], "old": true, "why": "Never built."},
   {"point": "D11", "red": ["f"], "old": true, "why": "Never built."},
   {"point": "F254", "red": ["a", "b", "e"], "old": true, "why": "Not finished."},
-  {"point": "F516", "red": ["a", "d"], "old": true, "why": "The check's own, by turns: it presses a heading at the moment the table changes."},
   {"unit": "test_notices", "load": true, "old": true, "why": "Right alone."},
   {"unit": "test_charts_file", "load": true, "old": false, "why": "Right alone."},
   {"unit": "test_members", "load": true, "old": true, "why": "Right alone."},

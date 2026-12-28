@@ -1,6 +1,6 @@
 # 245. A red check: the page's KPIs arranged by the reader
 
-- State: Ready
+- State: Building
 - When: Now
 - Agreed: 28 December 2026, "Agree with the sorting"
 - Stage: 1. Before the move

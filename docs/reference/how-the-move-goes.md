@@ -71,9 +71,13 @@ Row 4 above, for the step that moves an old script, for example `old-studio/temp
 |---|---|---|
 | **After every step** | The quick checks: the types, the unit checks, and that the built page is made without an error. | Whoever builds, and again whoever reviews. |
 | **After every step** | The checks of the part that was touched: its check programs, and its own blocks of the walk in a browser. | Whoever builds, and again whoever reviews. |
-| **At the end of every stage** | Everything: all checks, and the full walk through the app in a browser (its time here: below). | One session that did not build. |
+| **At the end of every stage** | Everything: all checks, and the full walk through the app in a browser (its time here: below). | Three sessions that did not build, side by side (decision 61). |
 
 - The full walk finds a fault: the stage is not closed, and the next stage does not begin before it is mended (decision 38).
+- The full walk is split over three sessions (decision 61): the walk's blocks in two halves, and the pressed points, the unit checks and the check programs. Every check runs exactly once.
+  The coordinator adds up the three counts against the totals on `docs/reference/the-red-checks.md`. A count that is short means the walk is not complete, and the stage does not close.
+- The full walk is left out when the built Studio is the same, byte for byte, as when every check last ran on it (decision 62). The coordinator writes the two marks it compared into the status file. A change in a check alone is proven by that check and those near it.
+- The next stage never begins while the walk of the last one runs.
 - A step touches what everything uses (the bridge, the build, the one list of files): the checks of every part it reaches are run, not only its own.
 - Every red check has an entry of its own, with its reason: `docs/reference/the-red-checks.md`. One that is not on that page is new. `node tools/old-red.mjs` runs all of it and gives the list again, in about six and a half hours.
 - What checks there are, and what a machine needs to run them: `docs/reference/the-old-checks.md`.
