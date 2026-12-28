@@ -1,6 +1,6 @@
 # 244. A link where the owner sees the Studio
 
-- State: Ready
+- State: Building
 - When: Now
 - Agreed: 28 December 2026, "Agree, start building"
 - Stage: 1. Before the move
@@ -70,4 +70,10 @@ How the old Studio does it: `old-studio/.claude/skills/publish/SKILL.md`. The ol
 
 ## Tried
 
-None.
+28 December 2026, by the coordinator, who made the link; not yet by a session that did not make it, and not yet by the owner.
+
+The Studio was built from the copy and prepared as one artifact page, the old Studio's own way (`python3 -m engine artifact`), with its example unpacked beside it. A new private artifact was created from it: https://claude.ai/artifact/ALnimdxuPuTZs278jcpFXE
+The page was opened in Chromium from a copy of the same three files: the home shows with the Madav band and the example's documents (a presentation of 19 slides, dashboards with their figures). The console had two "not found" lines for files a plain folder does not serve, and no error of the page.
+The files were searched for keys and real addresses before they were put on the link: none, only `ann@example.com` of the example.
+The page asks for five abilities of an artifact, as the old Studio's own settings name them (`portal.config.json`): keeping shared data, the viewer's name, asking Claude, dictation and downloads. They are declared as there.
+Not tried: the link itself as claude.ai serves it; a session cannot open it. Going into a dashboard, a slide, the data place and the show.

@@ -7,9 +7,12 @@
 
 ## What we agreed
 
-The old Studio's 208 unit check files that test the app run by themselves on GitHub's machine for every pull request, as a job of their own beside the gate.
+The old Studio's checks run on GitHub's machines, which are free for this repository since it is public (decision 64).
 
-Today they run only where a session runs them: they take 50 minutes and need a browser, so the gate cannot hold them.
+1. For every pull request: the old Studio's 208 unit check files that test the app, split over several machines side by side, as a job of their own beside the gate.
+2. Started by hand, and at the end of every stage: the full walk, every kind of check (the unit files, the 558 blocks of the walk, the pressed points, the check programs, the empty start), split over many machines side by side, with one list of results at the end.
+
+Today all of it runs only where a session runs it: the unit files take 50 minutes and the full walk six and a half hours.
 
 ## Why you want it
 
@@ -20,7 +23,9 @@ Every step of the move is proven by these checks. Run by a machine each time, no
 - A pull request shows the job's result, with every red check by name.
 - A skipped check is counted as not passed.
 - It knows the red ones of `tools/old-red-known.json` and fails only for a new one.
-- It ends in a usable time: the files are split over several machines if one needs more than an hour.
+- The unit checks of a pull request end within about fifteen minutes, the full walk within about half an hour.
+- Every check runs exactly once in a run: the counts are added up and compared with the totals (214 unit files less those left out by name, 558 blocks, 523 points), and a count that is short fails the run.
+- A pull request of a stranger runs nothing until the owner has allowed it.
 
 ## Ifs and buts
 
@@ -29,7 +34,7 @@ Every step of the move is proven by these checks. Run by a machine each time, no
 
 ## Not included
 
-The walk in a browser and the pressed points: they stay with the full walk at the end of a stage.
+The gate stays as it is. No check of the old Studio is changed.
 
 ---
 
@@ -39,6 +44,7 @@ The walk in a browser and the pressed points: they stay with the full walk at th
 
 ### You asked
 
+28 December 2026: "I've already made it public, so run everything on Git test wherever you can speed things."
 28 December 2026: "Agree with the sorting" (where each of steps 245 to 284 is placed).
 28 December 2026: the step 3 the owner agreed says "The quick ones become part of Madav-Studio's own gate"; the unit checks did not fit there.
 
@@ -48,7 +54,7 @@ What step 3 could not put into the gate, proposed by its reviewer and its coordi
 
 ### Options and advice
 
-Proposed place: stage 2. The knots are opened, beside its first steps: the sooner it runs, the more steps it proves.
+Placed in stage 2, as its first step to start (decision 60). On 28 December 2026 the coordinator warned that it would cost GitHub minutes on a private repository; the owner made the repository public, and widened the step to the full walk (decision 64).
 
 ### Turned down, and why
 
