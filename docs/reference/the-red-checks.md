@@ -14,6 +14,8 @@ What was green then stays green: a step of the move is accepted when nothing gre
 
 The app page is walked with 240 of the same 558 blocks. 9 of them are red there, all in the first part below: lines 1034, 1070, 1366, 3486, 6104, 25562, 34389, 37466 and 43841. 38843 and 44504 were red there beside others and right alone.
 
+The old one long run of all 558 blocks was red in 20 of them: the first part below without 827 and 13823, and five of the second part (30665, 36387, 40602, 40697 and 41627). Its end is right: no error of the page on any page of the walk.
+
 ## How to get this list again
 
 One command, at the top of the project: `node tools/old-red.mjs`. It runs every kind, runs each red one again alone, and ends with the list. It takes about six and a half hours.

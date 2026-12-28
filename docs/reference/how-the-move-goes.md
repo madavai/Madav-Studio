@@ -99,8 +99,8 @@ The times are from 28 December 2026, on a machine with 4 cores. The first two gr
 | Its pressed points | `node tools/points.js <their numbers>` | from a few seconds to 2 minutes a point |
 | **The full walk** | | |
 | All 558 blocks, the opening and the end | `node tools/old-walk.mjs` | 3 hours and 10 minutes, three at once |
-| The same in one long run, the old way | `python3 -m engine build --test`, then `node tools/check-served.js` | (being measured) |
-| The app page's 240 blocks | `node tools/old-walk.mjs --app` | about 1 hour and a half; 3 hours 43 minutes the old way (`node tools/check-served.js site/index.html`) |
+| The same in one long run, the old way | `python3 -m engine build --test`, then `node tools/check-served.js` | 9 hours and 5 minutes, most of it with other runs beside it |
+| The app page's 240 blocks | `node tools/old-walk.mjs --app` | 1 hour and 36 minutes, three at once; 3 hours 43 minutes the old way (`node tools/check-served.js site/index.html`) |
 | The empty start | `node tools/check-start.js` | 45 seconds |
 | All 523 pressed points | `node tools/points.js all` | 42 minutes, run in groups of twenty, two groups at once; not run as one command |
 
