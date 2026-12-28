@@ -8,7 +8,7 @@ It is for agents. The owner reads his own page, which takes "In one line" and "W
 
 ## In one line
 
-You agreed with the blueprint on 28 December 2026, and the move has begun. Stage 1 is being built: steps 2 to 8. Two workers are at work: step 2, the copy of the old Studio, and step 5, the guard of the tiers.
+You agreed with the blueprint on 28 December 2026, and the move has begun. Stage 1 is being built: steps 2 to 8. Step 2, the copy of the old Studio, and step 5, the guard of the tiers, are built and are being reviewed. Neither is merged yet.
 
 ## Which build
 
@@ -24,8 +24,16 @@ The move: the Studio that exists is moved into this project, into three tiers, i
 
 ## Running
 
-- Step 2, the old Studio is brought over unchanged: worker `session_01R7sWUNQkJhMhH3o7n3wZrd`, branch `claude/step-2-the-old-studio-is-brought-over`, `claude-opus-5-6` at `medium`. Started 28 December 2026, 06:49 UTC. No pull request yet.
-- Step 5, the guard of the tiers: worker `session_01R7sWUKnbNB9rrdnhGLF2rd`, branch `claude/step-5-the-guard-of-the-tiers`, `claude-opus-5-6` at `high`. Started 28 December 2026, 06:51 UTC. No pull request yet.
+- Step 2, the old Studio is brought over unchanged: built by worker `session_01R7sWUNQkJhMhH3o7n3wZrd`, pull request 15, branch `claude/step-2-the-old-studio-is-brought-over`, its checks green on `9725db3`.
+  In review since 06:53 UTC: reviewer `session_01R7sWUMer6WZKj47fpUHWFH`. It reports "passes" or the gaps, and what it tried for each line of the step.
+- Step 5, the guard of the tiers: built by worker `session_01R7sWUKnbNB9rrdnhGLF2rd`, pull request 16, branch `claude/step-5-the-guard-of-the-tiers`, commit `27eba8e`.
+  In review since 06:55 UTC: reviewer `session_01R7sWUKerXeLgkFDttPxLZ9`. It also judges three places where the builder read the table more strictly than it is written.
+
+### When a reviewer says "passes"
+
+1. Look that the pull request's checks are green on its newest commit, and that no other open pull request touches its files.
+2. Merge it (squash). Then on a coordinator's branch: the step is Done, with what the reviewer tried under "Tried"; it leaves "Running"; its brief is deleted; the report is made anew; the owner's link is updated.
+3. Gaps instead: a new worker on a new branch with the same number, and a changed brief (the skill `write-brief`).
 
 ## What comes next
 
@@ -68,6 +76,12 @@ Step 6 needs one tool from outside, free to use, held at one exact version. It i
 - **No tool from outside**: we write the joiner ourselves. For: nothing from outside. Against: weeks of work that is already done elsewhere, and faults of our own in the one place every part goes through.
 
 ## Questions waiting for their step
+
+- For the brief of step 4: since the reading (`1b653ab0`), 39 files in `templates/` and `engine/` of the old Studio changed and one is new (`templates/views/lib/widgets/apiece.js`).
+  New too: `madav/` (5 files) and `madav.product.json`. No page of the plan or the reference names them: they are read and given their place in step 4.
+- For the brief of step 6: no short names for parts in `tsconfig.json` or in the tool that builds the page. The guard of step 5 does not see through them.
+- For the owner, after step 5 merges: one line for `CLAUDE.md`, under "Commands", proposed by its worker: "The guard of the tiers: `node tools/check-tiers.mjs` (the gate runs it too)".
+- For the project template, not for this build: `tools/old-checks.mjs` does not protect `tools/check-tiers.mjs` itself. Its worker advises adding it to the guards there.
 
 - Before step 65, the first of stage 4: may a thing use another thing (the chart's forms and its living blocks use the chart), a tool another tool, a layout another layout?
   The table "The parts, by tier" in `docs/reference/the-project-it-moves-into.md` names none of these, so the guard of step 5 refuses them. Asked with the details of stage 4.
