@@ -1,6 +1,6 @@
 # 3. The old Studio's checks run here
 
-- State: Building
+- State: Done
 - When: Now
 - Agreed: 28 December 2026, "I agree with the blueprint. Start building."
 - Stage: 1. Before the move
@@ -65,4 +65,15 @@ None.
 
 ## Tried
 
-None.
+28 December 2026, by a reviewer who did not build it. Pull request 39, looked at three times: the first two looks found small gaps, which were mended.
+
+The reviewer ran all 214 unit check files, 58 of the 558 blocks of the walk, the walk's opening with its end, 43 of the 523 pressed points and the four programs no unit check starts.
+Every check that was red has its entry on `docs/reference/the-red-checks.md`, 38 in all: 21 red always or by turns, 17 only beside other runs and right alone. None comes from the copy.
+A check that was skipped is named and never called green, also where it says itself that it passed.
+The checks of the old rule pages were decided by the reviewer: six files stay behind and are left out by name; eight run whole, because they test the app too.
+The commands on `docs/reference/how-the-move-goes.md` were followed on one part, and all work. One block of the walk takes about two and a quarter minutes with the page built first.
+No check was found that fails here and passes in the old Studio because of the surroundings. No check was changed, and nothing in `old-studio/`.
+The browser the walk needs was already on the machine, so the set-up adds nothing. Seen in a fresh copy.
+Three quick checks of the old Studio run in the gate, and a changed style file made it fail. The unit checks are not in it: they take 50 minutes and need a browser (step 284).
+Two programs were built beyond the brief, each with its test: `tools/old-walk.mjs` runs the old walk's 558 blocks, letter for letter, in 3 hours 10 minutes against 9 hours the old way; `tools/old-red.mjs` gives the list of red checks again.
+Not tried by the reviewer: the other 500 blocks and 480 points, and `tools/old-red.mjs` from beginning to end. The session that closes stage 1 runs it whole.

@@ -8,7 +8,7 @@ It is for agents. The owner reads his own page, which takes "In one line" and "W
 
 ## In one line
 
-You agreed with the blueprint on 28 December 2026, and the move has begun. Stage 1, steps 2 to 8: all are done but step 3, which runs the old Studio's checks on the copy. Stage 2, steps 9 to 28, is agreed and starts by itself once stage 1 has closed.
+You agreed with the blueprint on 28 December 2026, and the move has begun. Every step of stage 1, steps 2 to 8, is built and merged. A session that did not build now runs all checks and the full walk, about six and a half hours. Then stage 2, steps 9 to 28, starts.
 
 ## Which build
 
@@ -24,6 +24,7 @@ It took over from `session_01R7sWUJiS4t6Wjso1Si98Nv`, which has stopped: if the 
 - Step 1, with the blueprint, the plan and the reference pages: pull request 4.
 - Step 2, the old Studio is brought over unchanged: pull request 15, on `main` as `a3da7fe`. Its worker and its reviewer have ended.
 - Step 4, every file has its place: pull request 27, on `main` as `9092e39`. `docs/reference/where-every-file-goes.md`, 2,183 rows.
+- Step 3, the old Studio's checks run here: pull request 39, on `main` as `fe26dc0`. 38 red checks on `docs/reference/the-red-checks.md`; `tools/old-walk.mjs`, `tools/old-red.mjs` with `tools/old-red-known.json`; three quick old checks in the gate.
 - Step 8, the Madav look is taken in: pull request 36, on `main` as `a75291f`. The theme of 28 December 2026 in `design/house-theme/`, without four pictures of other companies (decision 55). `CLAUDE.md` names the theme and the screens (decision 54).
 - Step 7, the bridge to the old shared name (`window.PORTAL`): pull request 34, on `main` as `b45d505`. The carrying in `apps/bridge`, its build side in `tools/bridge.mjs`; the list is `docs/reference/what-goes-through-the-bridge.md`, 512 names.
 - Step 6, TypeScript for a page in a browser: pull request 31, on `main` as `d818cd2`. `npm run build`, then `dist/main/index.html`. esbuild 0.28.2.
@@ -31,18 +32,8 @@ It took over from `session_01R7sWUJiS4t6Wjso1Si98Nv`, which has stopped: if the 
 
 ## Running
 
-- Step 3, the old Studio's checks run here: worker `session_01R7sWUJSLgTNCC2QAsKJSm3`, started 07:03 UTC, `claude-opus-5-6` at `high`, branch `claude/step-3-the-old-studio-s-checks-run-here`. No pull request yet.
-  At 08:07 UTC: 212 of 214 unit check files run (50 minutes), all right but `test_notices`, which is right alone; the walk in a browser and
-  At 10:20 UTC all 214 unit files and the empty start pass.
-  The full walk is at block 164 of 558, its red blocks all on the old Studio's own list; the 523 pressed points come next. It expects to report at about 15:00 UTC.
-  At 12:11 UTC: the app page's walk has ended, 240 blocks, 9 red, each on the old Studio's list. The walk as one command needs about eight hours here.
-  At 13:30 UTC: all 558 blocks have run once, 19 red: 15 on the old Studio's own list, one right when run again, three being run again alone. It expects to report at about 17:00 UTC.
-  Decisions 57 and 58: when it reports, the coordinator writes every red check as its own step (`node tools/plan.mjs --new`), from the worker's page, one entry a check (told 14:45 UTC), and proposes a place for each:
-  when stage 1 closes (red only by timing), at the end of the stage in which its part has moved, or stage 11. The owner sees the sorting before anything is mended. A mend is never inside a moving step.
-  A check red only here and not in the old Studio is no such step: its cause is mended in step 3.
-  Allowed by the coordinator: one program beyond the brief, `tools/old-walk.mjs` with its test, which runs the same 558 blocks several at once (about three hours).
-  It adds the old Studio's quick checks to `CHECKS` in `tools/gate.mjs` if they fit (told 07:14 UTC).
-  Its reviewer also decides on each check that tests the old project's rule pages and not the app: does it stay behind?
+- The close of stage 1: walkthrough `session_01R7sWUM7cdZ3fNRXMnogQqf`, started 19:50 UTC, `claude-opus-5-6` at `medium`. It runs this project's checks and `node tools/old-red.mjs` whole, about six and a half hours, on a fresh copy, and reports to the coordinator. It changes nothing.
+
 ### When a reviewer says "passes"
 
 1. Look that the pull request's checks are green on its newest commit, and that no other open pull request touches its files.
@@ -52,7 +43,7 @@ It took over from `session_01R7sWUJiS4t6Wjso1Si98Nv`, which has stopped: if the 
 
 ## What comes next
 
-- The order of stage 1: step 3 runs. Step 3 is being built (pull request 39 is open, not ready), It is the last step of stage 1. Then: all checks and the full walk by a session that did not build.
+- Stage 1: all its steps are merged. It closes when the walkthrough above reports that nothing is red that is not on the page of red checks. A fault it finds is mended first (decision 38).
 - Step 244, a link where the owner sees the Studio (decision 56), is Ready and waits for step 3: when stage 1 has closed, the coordinator makes a new private artifact, the old Studio's way
   (`old-studio/.claude/skills/publish/SKILL.md`: `python3 -m engine artifact`, the example unpacked beside it), writes its link here and into `CLAUDE.md` only on the owner's yes, and has a session that did not make it try it.
   It is renewed after each stage, the same link. The old Studio's own link is another artifact and is not touched.
@@ -76,7 +67,7 @@ It took over from `session_01R7sWUJiS4t6Wjso1Si98Nv`, which has stopped: if the 
 - A change of the built page needs `node tools/build-page.mjs --write-marks`; two branches that change it meet in `tools/page-marks.txt`. The check that opens the page in a browser does not run on GitHub's machine.
 - This session's worker process was restarted between 08:10 and 10:10 UTC; nothing was lost but two hours.
 - A prompt that waits (the tool for selectable prompts) was closed unanswered three times while the owner was away, each with two hours lost: when he is not in the chat, ask at the end of a message.
-- The sessions of steps 2, 4, 5, 6, 7 and 8 (workers and reviewers) are archived.
+- The sessions of steps 2 to 8 (workers and reviewers) are archived.
 - Decided by the coordinator, for the owner to know: `connectors.json`, `report.json` and their two checks are left behind with the scripts they serve, which decision 22 leaves behind.
 - For a step for Later: `tests/test_load.py` reads the link in `report.json` and needs another place for it before that file goes. Two possible older faults in `ingest.js` (lines 2606, 3669) stand in `what-the-reading-found.md`, not tried.
 - The briefs: `docs/briefs/`, one a step, written before its worker starts. A worker is a session of its own, tagged `worker`; a reviewer too, tagged `reviewer`.
@@ -117,7 +108,9 @@ None in the product. In the tools: the memory check counted wrongly. It is repai
 
 ## Waiting for the owner
 
-None.
+- The sorting of steps 245 to 284 (decision 58), shown to him in the chat at 19:55 UTC: 38 red checks, one fault no check shows, and the unit checks on GitHub. All are Wish; none is built before his yes.
+  Proposed: steps 245 and 265 (red by timing, also alone) at the close of stage 1; step 284 (the unit checks on GitHub) in stage 2; steps 252, 254 and 260 (faults in the ground) at the end of stage 3; step 261 (the Help's notes) at the end of stage 6;
+  the eleven checks that are behind and the seventeen red only under load in stage 9, with the checks themselves; steps 250, 262, 263, 264 and 283 in stage 11.
 
 ## Questions waiting for their step
 
