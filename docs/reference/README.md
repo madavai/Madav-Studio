@@ -29,6 +29,8 @@ Today the old Studio lies in `old-studio/` as an unchanged copy, and of the new 
 | Beside the tiers | `docs/reference/beside-the-tiers.md` | When you need the page builder, the check programs, the unit checks or the content. |
 | What the first reading found | `docs/reference/what-the-first-reading-found.md` | For what the old Studio does not have, and what the first nine readers noticed. |
 | The copy, as it stands | `docs/reference/the-copy.md` | Before the copy is touched: where it is, what was checked and what was not. |
+| The red checks of the old Studio | `docs/reference/the-red-checks.md` | When a check of the old Studio is red: an entry for each one that is known, and the one command that gives the list again. |
+| The old Studio's checks | `docs/reference/the-old-checks.md` | To know what checks there are, what a machine needs to run them, and which test the old rule pages. |
 | Where every file goes | `docs/reference/where-every-file-goes.md` | Before a file is moved: one row a file of the old Studio, with its place. Every step that moves something marks its own rows there, and no others. |
 | What this is, and is not | `docs/reference/what-this-is-and-is-not.md` | To know how far to trust these pages. |
 
