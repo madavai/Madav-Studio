@@ -30,7 +30,7 @@ It took over from `session_01R7sWUJiS4t6Wjso1Si98Nv`, which has stopped: if the 
 - Step 3, the old Studio's checks run here: worker `session_01R7sWUJSLgTNCC2QAsKJSm3`, started 07:03 UTC, `claude-opus-5-6` at `high`, branch `claude/step-3-the-old-studio-s-checks-run-here`. No pull request yet.
   Its reviewer also decides on each check that tests the old project's rule pages and not the app: does it stay behind?
 - Step 4, every file has its place: worker `session_01R7sWUKRZLNnArDQBsxHey2`, started 07:11 UTC, `claude-fable-5-2` at `medium`, branch `claude/step-4-every-file-has-its-place`. No pull request yet.
-  It asked ten places at 07:16 UTC (the eight, the new `madav/`, the old project's own papers). The owner is asked in the chat; his answers go to the worker and become decisions.
+  It asked ten places at 07:16 UTC (the eight, the new `madav/`, the old project's own papers). The owner answered them all (decision 47), and the worker was told at 07:20 UTC.
   It has `docs/materials/changed-since-the-reading.md`, and the patch of `templates/` and `engine/` on the branch `claude/scratch-since-the-reading`: never merged, deleted when step 4 merges.
   The old Studio, `DTCKit/DTCKit`, is added to the coordinator's session to read. Names and those two folders alone were fetched.
 
@@ -89,7 +89,7 @@ None in the product. In the tools: the memory check counts to 400,000 tokens, an
 
 ## Waiting for the owner
 
-- Step 4 asks where ten files or groups of files of the old Studio go. Asked in the chat as selectable prompts, the recommended place first.
+None.
 
 ## Questions waiting for their step
 
