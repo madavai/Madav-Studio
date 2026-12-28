@@ -34,6 +34,11 @@ put() { ls "$kept"/packages/*.deb >/dev/null 2>&1 && sudo dpkg --install "$kept"
 # What was kept no longer fits GitHub's machine: it is downloaded again.
 put || { fetch; put || { tail -40 "$kept.log"; exit 1; }; }
 
+# Words are drawn as on a session's machine: its settings, and none of the fonts that only GitHub's machine has.
+sudo dpkg --remove --force-depends fonts-dejavu fonts-dejavu-extra fonts-lato >/dev/null
+sudo cp "$(dirname "$0")/56-old-studio.conf" /etc/fonts/conf.d/
+sudo fc-cache --force
+
 { echo "NODE_PATH=$NODE_PATH"; echo "PLAYWRIGHT_BROWSERS_PATH=$PLAYWRIGHT_BROWSERS_PATH"; } >> "$GITHUB_ENV"
 
 # What is here now. A machine that lacks one of them stops at this line, before any check is run.
