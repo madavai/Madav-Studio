@@ -1,0 +1,21 @@
+[
+{"name":"contains, small letters","given":{"rule":{"contains":"BERG"},"cell":"Heidelberg"},"expect":{"passes":true},"from":"tools/check-filters.mjs"},
+{"name":"contains finds the start too","given":{"rule":{"contains":"berg"},"cell":"Bergen"},"expect":{"passes":true},"from":"tools/check-filters.mjs"},
+{"name":"contains, not there","given":{"rule":{"contains":"berg"},"cell":"Rome"},"expect":{"passes":false},"from":"tools/check-filters.mjs"},
+{"name":"begins with","given":{"rule":{"beginsWith":"berg"},"cell":"Bergen"},"expect":{"passes":true},"from":"tools/check-filters.mjs"},
+{"name":"begins with is not contains","given":{"rule":{"beginsWith":"berg"},"cell":"Heidelberg"},"expect":{"passes":false},"from":"tools/check-filters.mjs"},
+{"name":"does not contain","given":{"rule":{"doesNotContain":"berg"},"cell":"Nuremberg"},"expect":{"passes":false},"from":"tools/check-filters.mjs"},
+{"name":"does not contain lets an empty cell in","given":{"rule":{"doesNotContain":"berg"},"cell":""},"expect":{"passes":true},"from":"tools/check-filters.mjs"},
+{"name":"accents in the name do not count","given":{"rule":{"contains":"zur"},"cell":"Zürich"},"expect":{"passes":true},"from":"tools/check-filters.mjs"},
+{"name":"accents in what is typed do not count","given":{"rule":{"contains":"ü"},"cell":"Zurich"},"expect":{"passes":true},"from":"tools/check-filters.mjs"},
+{"name":"accents, begins with","given":{"rule":{"beginsWith":"SAO"},"cell":"São Paulo"},"expect":{"passes":true},"from":"tools/check-filters.mjs"},
+{"name":"accents, does not contain","given":{"rule":{"doesNotContain":"koln"},"cell":"Köln"},"expect":{"passes":false},"from":"tools/check-filters.mjs"},
+{"name":"all but these leaves the name out","given":{"rule":{"names":["Rome"],"allBut":true},"cell":"Rome"},"expect":{"passes":false},"from":"tools/check-filters.mjs"},
+{"name":"all but these lets another in","given":{"rule":{"names":["Rome"],"allBut":true},"cell":"Bergen"},"expect":{"passes":true},"from":"tools/check-filters.mjs"},
+{"name":"all but the empty one leaves an empty cell out","given":{"rule":{"names":[""],"allBut":true},"cell":""},"expect":{"passes":false},"from":"tools/check-filters.mjs"},
+{"name":"an empty cell is found by the words it is shown with","given":{"rule":{"contains":"given"},"cell":""},"expect":{"passes":true},"from":"tools/check-filters.mjs"},
+{"name":"the parts of a rule hold together: in","given":{"rule":{"beginsWith":"b","contains":"g","names":["Rome"],"allBut":true},"cell":"Bergen"},"expect":{"passes":true},"from":"tools/check-filters.mjs"},
+{"name":"the parts of a rule hold together: out","given":{"rule":{"beginsWith":"b","contains":"z"},"cell":"Bergen"},"expect":{"passes":false},"from":"tools/check-filters.mjs"},
+{"name":"ticked names: in","given":{"rule":{"names":["Rome","Paris"]},"cell":"Paris"},"expect":{"passes":true},"from":"tools/check-filters.mjs"},
+{"name":"ticked names: out","given":{"rule":{"names":["Rome","Paris"]},"cell":"Bergen"},"expect":{"passes":false},"from":"tools/check-filters.mjs"}
+]

@@ -1,0 +1,82 @@
+# 13. The editing screen gets doors: part 4 of 6
+
+- State: Wish
+- When: Next
+- Stage: 2. The knots are opened
+- Waits for: 3
+
+## What we agreed
+
+The editing screen is one script cut into 54 files that share one bundle of hidden names. Opening, saving, Undo and the work of two tabs all run through it.
+
+Each piece is made to say what it uses and what it offers. This is done in the old folder.
+
+The list for this step:
+
+1. `old-studio/templates/editor/window.js` (98 lines): Any shape as a window: a picture, a chart or a block shows through it, moved and zoomed behind it.
+2. `old-studio/templates/editor/stepgal.js` (215 lines): The windows Steps and Controllers: cards that play, their options, and what each does when used.
+3. `old-studio/templates/editor/ideas.js` (168 lines): Offers ideas for a thing just added, shows one on the real thing before it is taken, and says a thing in words that can be changed.
+4. `old-studio/templates/editor/pagefilt.js` (36 lines): Puts the dashboard’s filter bar above the slide being edited and keeps what is chosen with the slide.
+5. `old-studio/templates/editor/figin.js` (108 lines): Puts a live figure of a dashboard, or one of the clock, into the words being typed, and the step that lists them.
+6. `old-studio/templates/editor/notes.js` (50 lines): The step Callouts: a note pinned to a point of a chart by a click, its words typed in the step.
+7. `old-studio/templates/editor/living.js` (60 lines): The step Living sentence: which figures of a text can be moved or are worked out, and which words are pressed to change.
+8. `old-studio/templates/editor/thennow.js` (36 lines): The step Then and now of a chart: its switch and the two periods compared.
+9. `old-studio/templates/editor/timeplay.js` (32 lines): The step Play through time of a monthly chart: its switch and its speed.
+10. `old-studio/templates/editor/matter.js` (48 lines): Three cards: height above the page, material (glass, paper, neon), and a chart drawn with matter.
+
+A door is a short list at the top of a file: what it offers to other files, and what it uses from them. Nothing is moved, and nothing a person sees changes. After this, a file of this script can be taken out alone.
+
+## Why you want it
+
+No file of it can move alone today. With doors, its pieces can be taken out one at a time.
+
+## Good looks like
+
+- Every file of the list says at its top what it offers and what it uses.
+- No file of the list reaches into another, except through what that one offers.
+- You open the Studio and it behaves as before. Every check passes.
+
+## Ifs and buts
+
+- A piece cannot be given a door without changing what the screen does: it stays, and the reason is written on the step.
+- A check that passed before fails: the step is not accepted.
+- A row of the list turns out to be wrong (the place, or the lines): nothing is moved on a guess. The question goes to the coordinator, the recommended answer first.
+
+## Not included
+
+Anything that is not a row of the list. No piece is moved to its part yet.
+
+---
+
+## How we got there
+
+(one short line for each point that mattered, "None." where there was none; nothing is built from this part)
+
+### You asked
+
+27 December 2026: "Finish, then convert". 27 December 2026: "Madav-Studio is home". 27 December 2026: "Yes, this way" (one part at a time, checked after each, the ground first). 27 December 2026: "Smaller cards" (each step carries its own exact list: what is taken from the copy,
+and where it is put).
+
+### Agent understood
+
+One step of moving the Studio that exists into the new structure.
+
+### Options and advice
+
+None.
+
+### Turned down, and why
+
+None.
+
+### Still open
+
+None.
+
+## Reference
+
+`docs/blueprint.md`, chapter 3. The details: `docs/reference/`. Stage 2 of the plan: The knots are opened. This is part 4 of 6 of "The editing screen gets doors".
+
+## Tried
+
+None.

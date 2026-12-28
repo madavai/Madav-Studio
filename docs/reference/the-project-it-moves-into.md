@@ -1,0 +1,83 @@
+# The project it moves into
+
+How the blueprint sits in the structure of Madav-Studio.
+
+## What the template gives, and what the blueprint puts there
+
+| Place in the project | What the template says it is | What of the blueprint stands there |
+|---|---|---|
+| **packages/*** | One job a part. Others use it only by its name, through its front door (src/index.ts). | Every part of the ground, every layout, thing and tool, and every process. One part each. |
+| **apps/*** | What a person or a machine runs. It puts packages together and holds no rule of the product. | The Studio page with the shell; what runs at the host; the reader of a downloaded file. |
+| **A part's own CLAUDE.md** | The rules for that part alone, at most 60 lines, read when the part is worked on. | The part's promises from the blueprint, and which parts it may use. |
+| **docs/reference/** | The details, one page a subject, written when the subject is about to be built. | One page per section of this blueprint, with its list to cover. |
+| **docs/plan/** | One small file a step, made by the project's own tool, with "Good looks like". | The 243 steps of the move, each made with the project's tool. |
+| **docs/decisions.md, docs/adr/** | One line a decision; a big one has a page with its reasons. | The three tiers, the six rules, everything in TypeScript, everything is moved. |
+| **docs/blueprint.md** | Six chapters. Chapters 1 to 3 are written there; the decisions, the plan and the open questions are kept in their own places. | Chapters 1 to 3 of this blueprint. Chapter 3 is one page, and its details are these reference pages. |
+| **docs/materials/** | What the owner gives: screenshots, examples, files. | What the readers found in the old Studio, part by part, and what is kept of the first reading. |
+| **design/house-theme/** | A copy of the Madav House theme, never edited here; every colour, font and size comes from its values. | What "Words and the look" reads. |
+| **tools/** | The shape check, the gate, the plan, the locks. They run by themselves. | The guard of the tiers is added to the gate as a check of the project. |
+
+## The parts, by tier
+
+Chosen by the owner on 26 December 2026: the template's two folders are kept, and the first word of a part's name is its tier, so the folder reads in the order of the blueprint and a check can tell which way a part looks.
+
+| Tier | Parts in packages/ | May use |
+|---|---|---|
+| **The ground** | ground-values, ground-keeping, ground-switchboard, ground-formulas, ground-reading, ground-counting, ground-figures, ground-words, ground-door, ground-links, ground-access, ground-host, ground-jobs, ground-sheet | other parts of the ground only |
+| **Layouts** | layout-free-page, layout-grid, layout-flow | the ground |
+| **Things and what they wear** | object-text, object-table, object-chart, object-chart-forms, object-chart-blocks, object-shape, object-media, object-controller, object-typography, object-appearance | the ground; Typography and Appearance |
+| **Tools** | tool-workbench, tool-panel, tool-filter, tool-steps, tool-presenting, tool-bring-in, tool-hand-on, tool-undo, tool-find, tool-themes, tool-screen, tool-together | the ground, layouts and things |
+| **Processes** | process-data-source, process-dashboard, process-presentation, process-documents | everything below; never another process |
+| **What runs** (apps/) | studio (the page and the shell), host (the store and the assistant at the web address), viewer (a downloaded file) | packages by their names |
+
+About 46 parts. The chart is three parts because the template allows a part at most 100 code files, and the chart family is larger than that.
+
+## What the template already holds, and what must be added
+
+### Already held by the template
+
+- A part is used only through its front door: the shape check refuses a path that reaches past it.
+- A part stays small: at most 100 code files, its own rules at most 60 lines.
+- TypeScript, strict, checked on every pull request.
+- Nothing new at the top of the repository without the owner's yes.
+- No colour written by hand in a screen.
+- One small file a step; no step built before it says what good looks like.
+- One worker a step, a reviewer who did not build it, a handover by itself.
+
+### To be added by this project
+
+- **The guard of the tiers.** The template knows front doors, not tiers. A check reads each part's list of what it uses and fails when a part looks up or a process uses another process.
+- **Tools for a page in a browser.** The starter runs TypeScript in Node alone. Studio needs a bundler for the page and a browser for the walk, each pinned.
+- **The same build on every computer**, as a check.
+- **The old Studio's own checks**, run after every part moved.
+- **The bridge** to the old shared name, until the last part has moved.
+
+## Observations and advice
+
+### The fit is good
+
+The template's "part with a front door" is the blueprint's "one object, asked by its name". Nothing in the blueprint has to bend to fit it.
+
+### Tiers by name, not by folder
+
+Chosen by the owner. The template's two folders stay and the tier is in the part's name, so every update of the template's rules keeps working.
+
+### The first thing to show is the same Studio
+
+The template asks what a person can do when a version is finished. For the move the answer is plain: everything the old Studio can do, from the new structure.
+
+### A part's page is written as it moves
+
+The rules of an area exist in the old Studio. They move with their part and become that part's own page.
+
+### Workers by parts
+
+Two parts that do not meet can move at once. Two workers are never in one part. How many run at once is the owner's.
+
+### The look comes from its own home
+
+The House theme is taken in from its own repository before the first screen. The session that sets the project up needs access to it.
+
+## What was not checked
+
+**What was not checked:** the set-up of the project was not run. The steps were made with the template's own tool, and its shape check passes with these pages in place. The names of the parts are a proposal.

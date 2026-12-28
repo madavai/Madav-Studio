@@ -1,0 +1,99 @@
+# 33. Words: move 2 of 6
+
+- State: Wish
+- When: Next
+- Stage: 3. The ground is drawn out
+- Waits for: 32
+
+## What we agreed
+
+One small move for "Words and the look" (`packages/ground-words`): 10 pieces cut out of other files. Every sentence in every language, and the company's look. What each of them does is not changed.
+
+The move list:
+
+1. Take `old-studio/templates/filterways.js`, lines 117-127 (about 11 lines): its words in French and Spanish.
+   Put into `packages/ground-words/src/filterways-words-french-spanish.ts`.
+2. Take `old-studio/templates/fpicks.js`, lines 243-466, 617-650 (about 258 lines): what functions do, examples, reasons.
+   Put into `packages/ground-words/src/fpicks-functions-do-examples.ts`.
+   This file changed after it was read: find the stretch by what it does, not by the line numbers.
+3. Take `old-studio/templates/gridsheet.js`, lines 1334-1342 (about 9 lines): french and Spanish.
+   Put into `packages/ground-words/src/gridsheet-french-spanish.ts`.
+   This file changed after it was read: find the stretch by what it does, not by the line numbers.
+4. Take `old-studio/templates/handle.js`, lines 73-78 (about 6 lines): the sentence of a what-if or a plan.
+   Put into `packages/ground-words/src/handle-sentence-if-plan.ts`.
+5. Take `old-studio/templates/judge.js`, lines 72-89, 460-644 (about 203 lines): a rule as a sentence, read back, its words.
+   Put into `packages/ground-words/src/judge-rule-sentence-read.ts`.
+6. Take `old-studio/templates/masters.js`, lines 347-403 (about 57 lines): its sentences in three languages.
+   Put into `packages/ground-words/src/masters-sentences-three-languages.ts`.
+7. Take `old-studio/templates/newer.js`, lines 59-78, 247-270, 307 (about 45 lines): its sentences in three languages.
+   Put into `packages/ground-words/src/newer-sentences-three-languages.ts`.
+8. Take `old-studio/templates/notice.js`, lines 118-130 (about 13 lines): the sentence, by language.
+   Put into `packages/ground-words/src/notice-sentence-language.ts`.
+9. Take `old-studio/templates/pivot.js`, lines 506-543 (about 38 lines): it said in sentences.
+   Put into `packages/ground-words/src/pivot-said-sentences.ts`.
+   This file changed after it was read: find the stretch by what it does, not by the line numbers.
+10. Take `old-studio/templates/profile.js`, lines 178-207 (about 30 lines): findings and facts said in sentences.
+   Put into `packages/ground-words/src/profile-findings-facts-said.ts`.
+
+A piece is first cut out inside the old folder and the checks are run. Then it is moved, made TypeScript, and the checks are run again. The file it came from reaches it through the bridge. The line numbers are from the reading. The new names are proposals: a clearer name is
+written on this step.
+
+## Why you want it
+
+So that everything about "Words and the look" has one home, can be understood alone, and can be changed without touching the rest.
+
+## Good looks like
+
+- Every row of the list stands at its new place.
+- Each new file is TypeScript, with its types.
+- The old folder no longer holds what moved.
+- None of the new files uses anything of a higher tier.
+- The part is used only through its front door.
+- You open the Studio and it behaves as before. Every check passes.
+- The list of every file's place shows these rows as moved.
+
+## Ifs and buts
+
+- A stretch cannot be cut out without changing what the app does: it stays where it is, and the reason is written on this step.
+- Something it needs has not moved yet: that stays in the old folder and is reached through the bridge.
+- A check that passed before fails after the move: the step is not accepted. The check is never changed by whoever builds.
+- A row of the list turns out to be wrong (the place, or the lines): nothing is moved on a guess. The question goes to the coordinator, the recommended answer first.
+
+## Not included
+
+Anything that is not a row of the list. Making one what is written twice (stage 8). Any new ability. Any change to what a person sees.
+
+---
+
+## How we got there
+
+(one short line for each point that mattered, "None." where there was none; nothing is built from this part)
+
+### You asked
+
+27 December 2026: "Finish, then convert". 27 December 2026: "Madav-Studio is home". 27 December 2026: "Yes, this way" (one part at a time, checked after each, the ground first). 27 December 2026: "Smaller cards" (each step carries its own exact list: what is taken from the copy,
+and where it is put).
+
+### Agent understood
+
+One small move: the rows of the list are taken from the copy and put at their new place as they are, not written again.
+
+### Options and advice
+
+None.
+
+### Turned down, and why
+
+None.
+
+### Still open
+
+None.
+
+## Reference
+
+`docs/blueprint.md`, chapter 3. The details: `docs/reference/`. Stage 3 of the plan: The ground is drawn out. What the reading found for this part, file by file: `docs/materials/reading/ground-words.md`. This is move 2 of 6 for this part.
+
+## Tried
+
+None.

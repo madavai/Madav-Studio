@@ -2,3 +2,41 @@
 
 One line a decision, numbered and dated. A recorded decision is not reopened without the owner.
 A big one, hard to undo or long discussed, has a page with its reasons in `docs/adr/`, named at the end of its line (the skill `record-decision`).
+
+1. 25 December 2026: the Studio is sorted into three tiers: the processes on top, the common objects in the middle, the ground below. Six rules hold them. `docs/adr/0001-three-tiers.md`
+2. 26 December 2026: living blocks belong inside Chart, as its moving family.
+3. 26 December 2026: Text and Typography are two objects. Text borrows Typography, as the table, the chart and the shape do.
+4. 26 December 2026: a downloaded file has no restrictions: whatever a person sees on the screen and downloads goes into the file.
+5. 26 December 2026: something that is used cannot be deleted. Studio names what uses it.
+6. 26 December 2026: a copied dashboard keeps its data source. Its charts point at the same one.
+7. 26 December 2026: sharing a dashboard gives its data source too.
+8. 26 December 2026: English first. Every sentence stands in one table of words, ready for more languages.
+9. 26 December 2026: everything is TypeScript: the app, the page builder, what runs at the web address, and the checks.
+10. 26 December 2026: the project is Madav-Studio, a big project. The first word of a part's name is its tier.
+11. 27 December 2026: the Studio that exists is moved, not written again ("Finish, then convert"). `docs/adr/0011-moved-not-written-again.md`
+12. 27 December 2026: Madav-Studio is the home. The Studio is moved into it.
+13. 27 December 2026: the Studio that exists pauses at a clean point. Its running work is finished first, and its remaining points are done after the move.
+14. 27 December 2026: every file of the app was read whole, 366 files by five readers, before the plan was written in detail.
+15. 27 December 2026: a cut comes before a move. The plan was reworked after the reading: open the knots, cut, then move. `docs/adr/0015-a-cut-before-a-move.md`
+16. 27 December 2026: the Studio that exists stays as it is, for reference. The move works on a copy in one folder of its own, `old-studio/`, which is removed when it is empty.
+17. 27 December 2026: the copy stays on a side branch until the owner says it goes onto the main branch.
+18. 27 December 2026: a step is one small move, about ten files or pieces, and carries its own exact list: what is taken from the copy, and where it is put ("Smaller cards").
+19. 27 December 2026: what is left of the first reading is kept: seven pages, 460 test cases and the nine reports, in `docs/materials/readers/`.
+20. 27 December 2026: rules that draw nothing live with the tool or thing they are about, not in the ground.
+21. 27 December 2026: the sheet's own rules get a part of the ground of their own, `ground-sheet`. The ground has fourteen parts.
+22. 27 December 2026: the nine things that seem to serve nothing any more are all left behind, not moved. They are listed on the step "The old folder is empty".
+23. 27 December 2026: the seven faults seen while reading are mended after the move, each as a step of its own.
+24. 27 December 2026: the unit checks become TypeScript at the last stage, so that the proof stays untouched while everything else moves.
+25. 27 December 2026: the owner starts the new session in Madav-Studio himself.
+26. 27 December 2026: a figure is written the way the sheet of a data source writes it, everywhere. Built after the move.
+27. 27 December 2026: "1.000" typed in English is 1. Built after the move.
+28. 27 December 2026: Recently deleted keeps a document and a data source 30 days alike. Built after the move.
+29. 27 December 2026: deleting a data source that is used is refused, and what uses it is named (decision 5 stands). Built after the move.
+30. 27 December 2026: Copy a dashboard is added after the move.
+31. 27 December 2026: who may see what stays as it is today: two roles for the whole app.
+32. 27 December 2026: the assistant may change what exists later, with Undo, once every action goes through one door.
+33. 27 December 2026: Save as stays out (the decision of 23 December 2026 in the old Studio stands).
+34. 27 December 2026: a check refuses two abilities with the same words, and the 54 shared names get names of their own. Built after the move.
+35. 27 December 2026: an empty cell in "Ranges of a figure" stays counted as 0.
+36. 27 December 2026: nothing is built before the owner says so.
+37. 28 December 2026: two stop rules, so that the move cannot run without end: a step that fails twice stops and comes to the owner, and a fault found during the move waits as a step for Later.

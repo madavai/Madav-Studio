@@ -10,7 +10,12 @@
 > **Write here.** One to three sentences. Then two short lines: **Who uses it**, and **Why**, the problem it takes away.
 > **Not here.** What it can do goes to chapter 2, how it is built to chapter 3, single wishes to chapter 5.
 
-(not answered yet)
+Madav Studio is one place where a person brings data in, builds dashboards on it and presents it as slides.
+It already exists and works, but it grew quickly and its code is tangled.
+This project moves it into a clean structure of three tiers, in TypeScript, without writing it again and without changing what it does.
+
+**Who uses it:** people who work with figures and have to show them to others, on a computer, a tablet or a phone.
+**Why:** today a change in one place breaks another, and the same thing is built twice. In the new structure each part can be understood and changed alone.
 
 ## 2. Finished when
 
@@ -20,11 +25,19 @@
 
 ### It is finished when
 
-(not answered yet)
+- You open the new Studio at the address you always used, and your data sources, dashboards and presentations from the old Studio are there and open.
+- You bring a file in, build a dashboard on it, put one of its charts on a slide and present it, as you do today. It looks and behaves the same.
+- You download a dashboard as a file and open it by itself. A file you downloaded from the old Studio still opens too.
+- You open the project and see every part in its own folder, named by its tier. The folder of the old Studio is gone, and no file is in another language than TypeScript.
+- You open your status report: every check of the old Studio passes in the new one, and the full walk found nothing.
 
 ### Not in this version
 
-(not answered yet)
+- No new ability while the move runs. A wish is written down as a step and waits.
+- No screen is redesigned. The Studio looks and behaves as it does today.
+- Flowing text, Documents and working together. They are steps for Later.
+- The seven faults seen while reading, and what you decided on 27 December 2026 about figures, deleting and copying. They are steps for Later, after the move.
+- The old Studio itself is not changed. The move works on a copy.
 
 ## 3. How it works
 
@@ -34,11 +47,38 @@
 
 ### The main parts
 
-(not answered yet)
+- **The processes (tier 1):** what a person comes to do (Data source, Dashboard, Presentation, and later Documents), each with a layout and a short list of its own things.
+- **The shell:** the bar, the home, the addresses and Settings: the frame the processes stand in.
+- **The layouts (tier 2):** where things stand and how big they are: a free page, a grid, flowing text.
+- **The things (tier 2):** what is put on a page, and what every thing wears: text, table, chart: what every chart shares, chart: its forms, chart: the living blocks, shape, media, controller, typography, appearance.
+- **The tools (tier 2):** what acts on a thing, the same on every thing: the workbench and the hands, right panel, filter, steps and motion, presenting, bring in, hand on, undo and versions, find, ideas and help, design theme and templates, parts of the screen, working together.
+- **The ground (tier 3):** fourteen parts that nobody sees, with no screen inside: values and their cleaners, keeping and sharing, the switchboard, formulas, reading a file, counting and data rules, how a figure and a date are written, words and the look, one door for every
+  action, links between documents, who may see and change, a place in a host product, running by itself, the sheet's own rules.
+- **What runs:** the app, what answers at the web address, and the reader of a downloaded file, which put the parts together and hold no rule of the product.
+- **The old Studio's folder, `old-studio/`:** the copy the parts are taken out of one at a time, removed when it is empty.
+
+A part's folder is named by its tier: `packages/ground-…`, `packages/layout-…`, `packages/object-…`, `packages/tool-…`, `packages/process-…`, and `apps/…` for what runs.
+The details of every part, the pictures and what the reading found: `docs/reference/`, listed in its `README.md`.
 
 ### What is always true
 
-(not answered yet)
+- Look down only: a part uses only what is below it, and a process never reaches into another process. A check refuses the rest.
+- Decide by what it is: if another process could want it, it is common from its first day.
+- Own things on top: a process adds to a common object. It never builds a second one beside it.
+- Seen and unseen apart: what a person sees is tier 2. How it is worked out and kept is tier 3.
+- An object does not know which process it stands in. It asks the switchboard what is on.
+- One door for every action: a click, a key, Undo and the assistant all change a thing the same way.
+- What is kept or handed on is values, never code.
+- Every screen follows the Madav House theme, in light and in dark, and works on a phone, by touch and by the keys.
+- Everything is moved. Nothing is written again, except what is written twice, the page builder and the checks.
+- A cut comes before a move: a piece is cut out in the old folder first, and only then moved.
+- After every step the Studio works as before, and the old Studio's checks prove it. Whoever builds never changes a check to make it pass.
+- One part has one worker at a time. No new ability while the move runs.
+- A step that fails twice stops and comes to the owner. There is no third try.
+- A fault found during the move is written down as a step for Later. It is never mended inside the move.
+- A step takes only what its list names. A row that turns out wrong is asked about, never guessed.
+- Rules that draw nothing live with the tool or thing they are about, not in the ground.
+- The owner's own files are never opened. No name of another company's product stands in anything we write.
 
 ## 4. Decisions
 
