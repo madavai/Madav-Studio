@@ -69,7 +69,10 @@ A session's machine has all of it when it starts. GitHub's machine gets it from 
 | **LibreOffice** | 24.2.7, as Ubuntu 24.04 packs it (`4:24.2.7-0ubuntu0.24.04.7`) | `action.yml` |
 | **The fonts** | Those of a session's machine, as Ubuntu 24.04 packs them | `install.sh` |
 
-- **The fonts are part of it.** The old checks hold the widths of words and marks of drawings. `56-old-studio.conf` draws words as a session's machine does, and the fonts only GitHub's machine has are taken away. @@FONTS
+- **The fonts are part of it.** The old checks hold the widths of words and marks of drawings. So `install.sh` starts the browser as a session does, with `--font-render-hinting=none`
+  (words are measured as they are, not fitted to a screen's dots), `56-old-studio.conf` gives a page the same plain font (Inter), and the fonts only GitHub's machine has are taken away.
+  Without the first a chart cuts "Harbour shop" to "Harbour s…", and about fifteen good checks are red. Tried on 28 December 2026, on both machines.
+- A session's browser is a newer Chromium (159) than the one that belongs to Playwright 1.63.0 (153). With the same start option both measure the same.
 - It is downloaded once and kept: the first job of a run, "the machine", does it, and the others take it from there in under a minute. What `main` keeps is there for every pull request. Not used for a week, GitHub throws it away, and the next run downloads it again.
 - When Ubuntu brings a newer LibreOffice, the same old one is taken from Ubuntu's archive as it stood on 28 December 2026. That can take a quarter of an hour, once.
 

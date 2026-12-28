@@ -13,6 +13,15 @@ npm install --global --no-audit --no-fund "playwright@$PLAYWRIGHT"
 export NODE_PATH="$(npm root --global)"
 playwright install chromium
 
+# The browser is started as on a session's machine: it measures words as they are, not fitted to the dots of a screen. Without it the same words
+# are wider or narrower, a chart cuts other names short, and good checks are red. The old Studio's checks start it themselves, so it is said here.
+shell="$(ls -d "$kept"/browsers/chromium_headless_shell-*/chrome-headless-shell-linux64)/chrome-headless-shell"
+if [ ! -e "$shell.own" ]; then
+  mv "$shell" "$shell.own"
+  printf '#!/bin/sh\nexec "%s" --font-render-hinting=none --disable-lcd-text "$@"\n' "$shell.own" >"$shell"
+  chmod +x "$shell"
+fi
+
 load() {
   # shellcheck disable=SC2086
   sudo apt-get update -qq -o Acquire::Retries=5 &&
