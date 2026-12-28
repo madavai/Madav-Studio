@@ -1,6 +1,6 @@
 # 284. The old Studio's unit checks run on GitHub's machine
 
-- State: Ready
+- State: Building
 - When: Now
 - Agreed: 28 December 2026, "Agree with the sorting"
 - Stage: 2. The knots are opened
