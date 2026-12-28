@@ -49,11 +49,16 @@ About 46 parts. The chart is three parts because the template allows a part at m
 - **The guard of the tiers:** `node tools/check-tiers.mjs`, which the gate runs too. The template knows front doors, not tiers.
   It reads what each part uses, in its code and its `package.json`, and fails when a part uses what the table above does not allow.
   A part is judged from the moment its folder is there with a tier's word in its name. Without one it is not judged, and the guard names it.
+- **The page for a browser:** `npm run build` (`tools/build-page.mjs`). It turns what runs in `apps/`, with the parts it uses by their names, into a page.
+  An app has a page when it holds `src/page.html`: that file and `src/page.ts` become `dist/<app>/index.html` and `page.js`. `dist/` is not committed.
+  The tool is esbuild, MIT licence, held at exactly 0.28.2 in `package.json`. It does not check types: that stays `npm run types`.
+- **The same build on every computer:** `node tools/build-page.mjs --check`, which the gate runs too.
+  The page is built in two folders and compared byte for byte, and then with the marks (SHA-256) in `tools/page-marks.txt`, so that every computer is held to the same page.
+  Who changes the page on purpose writes the marks anew, with `node tools/build-page.mjs --write-marks`, and commits them. After a merge that meets another change of the page: the same command.
 
 ### To be added by this project
 
-- **Tools for a page in a browser.** The starter runs TypeScript in Node alone. Studio needs a bundler for the page and a browser for the walk, each pinned.
-- **The same build on every computer**, as a check.
+- **A browser for the walk**, held at one exact version. Today the page is opened in the browser of the machine a session runs on; on GitHub's machine that one check is left out, and says so.
 - **The old Studio's own checks**, run after every part moved.
 - **The bridge** to the old shared name, until the last part has moved.
 
