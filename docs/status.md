@@ -29,7 +29,7 @@ It took over from `session_01R7sWUJiS4t6Wjso1Si98Nv`, which has stopped: if the 
 
 ## Running
 
-- Step 3, the old Studio's checks run here: worker `session_01R7sWUJSLgTNCC2QAsKJSm3`, started 07:03 UTC, `claude-opus-5-6` at `high`, branch `claude/step-3-the-old-studio-s-checks-run-here`. No pull request yet. Silent since 07:09 UTC; asked at 08:06 UTC how far it is.
+- Step 3, the old Studio's checks run here: worker `session_01R7sWUJSLgTNCC2QAsKJSm3`, started 07:03 UTC, `claude-opus-5-6` at `high`, branch `claude/step-3-the-old-studio-s-checks-run-here`. No pull request yet. At 08:07 UTC: 212 of 214 unit check files run (50 minutes), all right but `test_notices`, which is right alone; the walk in a browser and the 523 pressed points of `tests/points.json` come next. It expects to report at about 11:00 UTC.
   It adds the old Studio's quick checks to `CHECKS` in `tools/gate.mjs` if they fit (told 07:14 UTC).
   Its reviewer also decides on each check that tests the old project's rule pages and not the app: does it stay behind?
 - Step 7, the bridge to the old shared name (`window.PORTAL`): worker `session_01R7sWUNcS1gaW4yfrdL57N6`, started 07:49 UTC, `claude-fable-5-2` at `medium`, branch `claude/step-7-the-bridge-to-the-old-shared-name`, pull request 34, ready at 08:06 UTC, its checks green.
