@@ -20,9 +20,32 @@ Like moving house, one room at a time, while still living in it.
 | **1. Its files and pieces are named** | By the list of the reading. Nothing is guessed. |
 | **2. A piece is cut out first** | A stretch that belongs to this part becomes a file of its own, still in the old folder. What it does is not changed. The checks pass. |
 | **3. The files move and get types** | Into the part's folder, as TypeScript. |
-| **4. The bridge holds** | The part still answers under the old shared name until everything that calls it has moved too. |
+| **4. The bridge holds** | The part still answers under the old shared name until everything that calls it has moved too. How: "How a part is put on the bridge", below. |
 | **5. The checks decide** | The old Studio's checks run. A failing check stops the step. |
 | **6. Its page is written** | The part's own rules, from the old rules of its area. |
+
+## How a part is put on the bridge
+
+The old scripts hang what they offer on one shared name of the page, and ask each other through it. A moved part never reads or writes that name: the bridge (`apps/bridge`) does it for the part.
+Row 4 above, for the step that moves an old script, for example `old-studio/templates/exact.js`:
+
+| What the step does | Where |
+|---|---|
+| **1. It looks up what the script offers and who asks** | `docs/reference/what-goes-through-the-bridge.md`; every file named in `apps/bridge/src/names.json`. |
+| **2. The part offers the same through its front door** | `packages/<part>/src/index.ts`. Nothing there names the shared name. |
+| **3. The old script is taken away** | `old-studio/templates/exact.js` is deleted. Where the old page names it (`shell.html`, the old builder's lists) stays as it is. |
+| **4. It says what the old names are now** | `apps/bridge/src/carried/exact.ts`: `export const names = { exact }`, each old name written out and brought in from the part by its name. A name under another, in quotes: `"shell.lang": lang`. The part is added to `apps/bridge/package.json`. |
+| **5. The list is written anew and the bridge is built** | `node tools/bridge.mjs --write`. It makes `old-studio/templates/exact.js` again, now as a made script that hangs the part's functions on the shared name. It is committed, and never changed by hand. |
+| **6. The old page is built and the checks decide** | `python3 -m engine build` in `old-studio/`, then the checks of the part. |
+
+- The made script stands where the old one stood, under its old file name. So the old page takes it in at the same place, before the scripts that ask for it, a downloaded file carries it as before, and an old check that reads the file by its name still finds it.
+- The build refuses, with a sentence that names the name: a name that is not on the list (nothing new is written against the bridge); a name an old script still asks for that no moved part offers, and who asks;
+  a name an old script still offers; a name the part does not bring.
+- A name no old script asks for any more stays on the list, marked so, and is no longer hung. The build says that it can go from the carried file. A carried file with no name left is deleted, and its made script goes with it.
+- `node tools/bridge.mjs --check` holds all of it, and the gate runs it: the list is what the old scripts say today, and every made script is what its carried file builds today.
+  Who changes an old script so that a name or who asks for it changes writes the list anew, with `--write`.
+- What the reader of the names cannot see: a name asked for from outside `old-studio/templates/` (the old checks, the old page builder), and a name put together while the page runs.
+  A script that walks over the whole shared name is counted as asking for every name at the first level; the list names it.
 
 ## Which checks, and when
 

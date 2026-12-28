@@ -1,0 +1,51 @@
+// The carrying itself: what a moved part offers hangs on the old shared name, and only what existed.
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { carry } from '../src/index.ts';
+
+const add = (a: number, b: number): number => a + b;
+const list = (carried: string[], dropped: string[] = []) => ({ from: 'carried/sums.ts', carried, dropped });
+
+test('an old script finds a moved function under the name it had', () => {
+  const shared: Record<string, unknown> = { views: {} };
+  carry(shared, { sums: { add } }, list(['sums']));
+  assert.equal((shared.sums as { add: typeof add }).add(2, 3), 5);
+  assert.deepEqual(Object.keys(shared), ['views', 'sums']);
+});
+
+test('a name under another name hangs where it hung, and its home must stand first', () => {
+  const shared: Record<string, unknown> = { shell: { lang: 'en' } };
+  carry(shared, { 'shell.add': add }, list(['shell.add']));
+  assert.equal((shared.shell as { add: typeof add }).add(1, 1), 2);
+  assert.throws(() => carry({}, { 'shell.add': add }, list(['shell.add'])), /"shell.add" cannot be hung, because "shell" is not there yet/);
+});
+
+test('both a name and what hangs under it: the name first, whatever the order they are written in', () => {
+  const shared: Record<string, unknown> = {};
+  carry(shared, { 'sums.add': add, sums: {} }, list(['sums.add', 'sums']));
+  assert.equal((shared.sums as { add: typeof add }).add(4, 4), 8);
+});
+
+test('a name that is not on the list is refused, and the sentence names it', () => {
+  const shared: Record<string, unknown> = {};
+  assert.throws(() => carry(shared, { sums: { add }, brandNew: add }, list(['sums'])), /"brandNew" is not on the list of what existed/);
+  assert.deepEqual(shared, {}, 'and nothing was hung');
+});
+
+test('a name an old script still asks for, and the moved part does not offer: refused, and the sentence names it', () => {
+  assert.throws(() => carry({}, { sums: { add } }, list(['sums', 'half'])), /"half" is still asked for by an old script, and the moved part does not offer it/);
+});
+
+test('a name nobody asks for any more is on the list and is no longer hung', () => {
+  const shared: Record<string, unknown> = {};
+  carry(shared, { sums: { add }, spare: add }, list(['sums'], ['spare']));
+  assert.deepEqual(Object.keys(shared), ['sums']);
+});
+
+test('a name an old script still offers is not written over', () => {
+  assert.throws(() => carry({ sums: { old: true } }, { sums: { add } }, list(['sums'])), /"sums" is already there/);
+});
+
+test('without the shared name there is nothing to hang on', () => {
+  assert.throws(() => carry(undefined, { sums: { add } }, list(['sums'])), /the old shared name is not there/);
+});

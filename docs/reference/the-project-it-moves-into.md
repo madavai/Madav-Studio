@@ -28,7 +28,7 @@ Chosen by the owner on 26 December 2026: the template's two folders are kept, an
 | **Things and what they wear** | object-text, object-table, object-chart, object-chart-forms, object-chart-blocks, object-shape, object-media, object-controller, object-typography, object-appearance | the ground; Typography and Appearance |
 | **Tools** | tool-workbench, tool-panel, tool-filter, tool-steps, tool-presenting, tool-bring-in, tool-hand-on, tool-undo, tool-find, tool-themes, tool-screen, tool-together | the ground, layouts and things |
 | **Processes** | process-data-source, process-dashboard, process-presentation, process-documents | everything below; never another process |
-| **What runs** (apps/) | studio (the page and the shell), host (the store and the assistant at the web address), viewer (a downloaded file) | packages by their names |
+| **What runs** (apps/) | studio (the page and the shell), host (the store and the assistant at the web address), viewer (a downloaded file); during the move, bridge (the old shared name) | packages by their names |
 
 About 46 parts. The chart is three parts because the template allows a part at most 100 code files, and the chart family is larger than that.
 
@@ -56,11 +56,16 @@ About 46 parts. The chart is three parts because the template allows a part at m
   The page is built in two folders and compared byte for byte, and then with the marks (SHA-256) in `tools/page-marks.txt`, so that every computer is held to the same page.
   Who changes the page on purpose writes the marks anew, with `node tools/build-page.mjs --write-marks`, and commits them. After a merge that meets another change of the page: the same command.
 
+- **The bridge to the old shared name:** `apps/bridge`, with its build side `tools/bridge.mjs`. It stays until the last part has moved.
+  A moved part offers its functions through its front door; the bridge hangs them on the old Studio's shared name, under the names they had, so the scripts that have not moved find them as before.
+  `node tools/bridge.mjs` makes the scripts that stand where the moved ones stood; `--write` also writes anew the list of what existed;
+  `--check`, which the gate runs too, fails when the list is behind the old scripts or something is carried that may not be.
+  The list for a person: `docs/reference/what-goes-through-the-bridge.md`. How a step uses it: `docs/reference/how-the-move-goes.md`, "How a part is put on the bridge".
+
 ### To be added by this project
 
 - **A browser for the walk**, held at one exact version. Today the page is opened in the browser of the machine a session runs on; on GitHub's machine that one check is left out, and says so.
 - **The old Studio's own checks**, run after every part moved.
-- **The bridge** to the old shared name, until the last part has moved.
 
 ## Observations and advice
 
