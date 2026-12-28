@@ -37,7 +37,8 @@ It took over from `session_01R7sWUJiS4t6Wjso1Si98Nv`, which has stopped: if the 
   The full walk is at block 164 of 558, its red blocks all on the old Studio's own list; the 523 pressed points come next. It expects to report at about 15:00 UTC.
   At 12:11 UTC: the app page's walk has ended, 240 blocks, 9 red, each on the old Studio's list. The walk as one command needs about eight hours here.
   At 13:30 UTC: all 558 blocks have run once, 19 red: 15 on the old Studio's own list, one right when run again, three being run again alone. It expects to report at about 17:00 UTC.
-  Decision 57: when it reports, the coordinator writes every red check as its own step for Later in stage 11 (`node tools/plan.mjs --new`, `- Stage: 11. After the move`), from the worker's page, one entry a check (told 14:45 UTC).
+  Decisions 57 and 58: when it reports, the coordinator writes every red check as its own step (`node tools/plan.mjs --new`), from the worker's page, one entry a check (told 14:45 UTC), and proposes a place for each:
+  when stage 1 closes (red only by timing), at the end of the stage in which its part has moved, or stage 11. The owner sees the sorting before anything is mended. A mend is never inside a moving step.
   A check red only here and not in the old Studio is no such step: its cause is mended in step 3.
   Allowed by the coordinator: one program beyond the brief, `tools/old-walk.mjs` with its test, which runs the same 558 blocks several at once (about three hours).
   It adds the old Studio's quick checks to `CHECKS` in `tools/gate.mjs` if they fit (told 07:14 UTC).
