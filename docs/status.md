@@ -60,7 +60,9 @@ It took over from `session_01R7sWUJiS4t6Wjso1Si98Nv`, which has stopped: if the 
   **Owed to the owner, asked on 28 December 2026: the comparison "before GitHub and with GitHub", for his knowledge.** When step 284 is merged, the coordinator tells him the measured times side by side, kind by kind
   (the unit checks for one step: 50 to 75 minutes in a session before; the full walk: 6.5 hours in one session, about 2 in three), what was gained, and which kind stays in sessions.
   It also writes them as a page he can read, `docs/pages/checks-on-github.md` (the skill `status-report`, a Comparison). Not done until he has it.
-  Until step 284 is Done, the full walk is run by three sessions (decision 61). In the repository's settings the owner should require his approval for workflows of outside contributors: he was told.
+  Until step 284 is Done, the full walk is run by three sessions (decision 61). The owner set on 28 December 2026: pull requests by collaborators only, merged branches deleted by GitHub, squash merging alone,
+  and a ruleset "Protect main" (a pull request with the check `checks` green, no forced push, no deletion, approvals at zero).
+  Advised and not known to be set: approval for workflows of outside contributors (Settings, Actions, General).
 - From stage 2 on, the full walk is split over three sessions side by side (decision 61): the walk's blocks in two halves, and the points, unit checks and programs. The counts are added up against 558 blocks, 523 points and 214 unit files, less what a mend took off.
   The full walk is left out when the built Studio is the same byte for byte as when every check last ran (decision 62). The next stage never starts while a walk runs: the owner did not want that. Both rules stand in `docs/reference/how-the-move-goes.md`, for every coordinator.
 - The newest session records show the plan's seven-day limit with a warning. If it is reached, sessions stop until it resets: fewer side by side then.
