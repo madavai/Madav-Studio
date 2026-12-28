@@ -4,7 +4,7 @@ Rewritten at every step, never added to. What it no longer needs moves to `docs/
 One file a build: a second build has its own, `docs/status-<build>.md`, with these same parts.
 It is for agents. The owner reads his own page, which takes "In one line" and "Waiting for the owner" from here (the skill `status-report`).
 
-- The report's link: https://claude.ai/artifact/8k8EBzHbhWzzBp6h34YoK2
+- The report's link: https://claude.ai/artifact/22nGnXG1HKZp1EWAY2MzG3
 
 ## In one line
 
