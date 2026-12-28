@@ -10,7 +10,7 @@ It is for agents. The owner reads his own page, which takes "In one line" and "W
 
 ## In one line
 
-Stage 1 is closed: the old Studio is in the new project, unchanged and proven, and everything is ready to change its inside safely. Stage 2, steps 9 to 28 and step 284, starts now: the knots are opened. The third coordinator has taken over.
+Stage 1 is closed: the old Studio is in the new project, unchanged and proven, and everything is ready to change its inside safely. Stage 2, the knots are opened, has started: step 9 is being built, the lists of files become one. Step 284 starts beside it.
 
 ## Which build
 
@@ -43,6 +43,10 @@ The second, `session_01R7sWUJM9Pfy2V8BvR8bPLL`, has stopped: it starts, merges a
   Silent for 30 minutes: ask it, and look that its run is alive. A red check it finds that is not on the page becomes a new one in the plan; a fault of `tools/old-red.mjs` itself goes to whoever puts the checks on GitHub's machines.
 - Step 244, a link where the owner sees the Studio: made by the second coordinator (the link is at the top of this file). It is Done when somebody who did not make it has tried it: the owner was given the link and asked to open it. His word makes it Done.
   For `CLAUDE.md`, on the owner's yes alone: "The link where the owner tries the app" is this link.
+
+- Step 9, the lists of files become one: the worker `session_01R7sWUMEhnHPo4shF5z5S37`, started 28 December 2026, 22:44 UTC, `claude-opus-5-6` at `high`,
+  on the branch `claude/step-9-the-lists-of-files-become-one`. No pull request yet. Its brief: `docs/briefs/009-the-lists-of-files-become-one.md`.
+  Decided for its brief: the five `parts.txt` stay as files, written by a program from the one list, because about fifty older checks open them by their path. The owner is told with the merge.
 
 ### When a reviewer says "passes"
 
