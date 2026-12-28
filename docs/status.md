@@ -8,7 +8,7 @@ It is for agents. The owner reads his own page, which takes "In one line" and "W
 
 ## In one line
 
-You agreed with the blueprint on 28 December 2026, and the move has begun. Stage 1 is being built: steps 2 to 8. Steps 2, 4, 5 and 6 are done; the newest is the page built from TypeScript. Step 3, the old Studio's checks, is being built. Step 8 is next, then step 7.
+You agreed with the blueprint on 28 December 2026, and the move has begun. Stage 1 is being built: steps 2 to 8. Steps 2, 4, 5 and 6 are done; the newest is the page built from TypeScript. Step 3, the old Studio's checks, is being built. Step 7 is next, then step 8.
 
 ## Which build
 
@@ -41,7 +41,7 @@ It took over from `session_01R7sWUJiS4t6Wjso1Si98Nv`, which has stopped: if the 
 
 ## What comes next
 
-- The order of stage 1: step 3 runs. Step 8 is next: its brief is written, its worker starts once the brief is on `main`. Then step 7, which waited for step 6, as soon as a worker is free, with a brief written first.
+- The order of stage 1: step 3 runs. Step 7 is next, now that step 6 is done: the start of step 8's worker was refused for it. Both briefs are written. Step 8 starts as soon as a worker is free.
   Step 6 is built with esbuild (decision 46): its brief names the exact version.
   Step 8: its worker adds the repository `madavai/madav-house-theme` to read, and runs the skill `update-theme`. It reports the theme's date; the coordinator writes "The House theme" and "Screens" into `CLAUDE.md`. `old-studio/` is no screen for that check.
 - Each pull request of a worker is reviewed by a session of its own, tagged `reviewer`, before it merges. The step is Done when the reviewer has tried every line and it stands under "Tried".
