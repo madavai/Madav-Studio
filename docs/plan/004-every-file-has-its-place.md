@@ -1,6 +1,6 @@
 # 4. Every file has its place
 
-- State: Building
+- State: Done
 - When: Now
 - Agreed: 28 December 2026, "I agree with the blueprint. Start building."
 - Stage: 1. Before the move
@@ -67,4 +67,14 @@ None.
 
 ## Tried
 
-None.
+28 December 2026, by a reviewer who did not build it. Pull request 27, looked at three times: the first two looks found gaps in rows outside the app, which were mended.
+
+The 2,183 paths of the copy were compared with the 2,183 rows of the page, line by line: the same paths in the same order, none missing, twice or extra. `docs/reference/README.md` names the page.
+Every stretch of the reading was shifted through the changes since the reading by a script, and compared with the rows of all 38 changed files of the app. 14 were opened: each stretch begins and ends at the file's own headings.
+The 43 changed files outside the app were read by their first words; the 11 checks and tools among them were opened, and their rows are true.
+All 44 new files have a row; six were opened, and their rows and places are right.
+The eight uncertain files, the new `madav/` and the old project's papers say what decision 47 says. The last seven say decision 50. No row says "asked".
+All 328 files of the reading carry the part of the page that read them, and every part named is in the table "The parts, by tier". Over forty rows outside the app were read by eye.
+The readers of the test files: by a script over all 137 rows, every reader named holds the file's path, or its name with its folder as a path; more than twenty were opened, among them the seven that were wrong twice.
+The list moves nothing: only four pages in `docs/reference/` changed. The project's checks all passed.
+Not tried: the rows not opened one by one, the Help's words, and whether two possible older faults in `ingest.js` hold.
