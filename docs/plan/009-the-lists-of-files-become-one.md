@@ -1,6 +1,6 @@
 # 9. The lists of files become one
 
-- State: Ready
+- State: Building
 - When: Now
 - Agreed: 28 December 2026, "Agree, start when stage 1 closes"
 - Stage: 2. The knots are opened
