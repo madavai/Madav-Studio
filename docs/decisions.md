@@ -45,5 +45,7 @@ A big one, hard to undo or long discussed, has a page with its reasons in `docs/
 40. 28 December 2026: after a step the quick checks and those of the part it touched are run. All checks and the full walk are run at the end of every stage.
 41. 28 December 2026: the copy of the old Studio may go onto the main branch, in step 2, and `old-studio/` is named in the project's layout.
 42. 28 December 2026: a worker starts on Opus 5.6 at medium effort at least. For a harder step the coordinator chooses a higher effort, or Fable 5.2 at medium. A start with less is refused.
-43. 28 December 2026: a program tells a session how full its context window is, at 60% and at 70%, counted to where it is compacted. From 70% on no new worker is started.
+43. 28 December 2026: a program tells a session how full its context window is, at 60% and at 70%, counted to where it is compacted. From 70% on no new worker is started. (replaced by 45)
 44. 28 December 2026: the owner agrees with the blueprint and the move begins: "I agree with the blueprint. Start building." The steps of stage 1 are agreed with these words. A later stage gets its details and his yes when its turn comes.
+45. 28 December 2026: a coordinator is compacted once and carries on. It hands over at 70% of the round after that, counted from where its own session was compacted, and at once after a second compaction.
+46. 28 December 2026: the papers of a merge go to the main branch in one pull request. A coordinator looks at a session only when it reports or was silent for 30 minutes.
