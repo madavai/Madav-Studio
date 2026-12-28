@@ -8,7 +8,8 @@ import path from 'node:path';
 
 export const SHARED = 'PORTAL';
 export const MADE = '// Made by tools/bridge.mjs from';      // the first line of a script the bridge made: no old script, and not read
-const PARTS = 'parts.txt';      // a script kept in parts is its parts joined in this list's order (old-studio/engine/parts.py)
+const LIST = 'scripts.json';      // the one list of the page's scripts: a script kept in parts is its parts joined in its order (old-studio/engine/scripts.py)
+const PARTS = 'parts.txt';      // a folder of scripts with no such list says the order beside the parts themselves
 
 const ID = /[A-Za-z_$\u00c0-\uffff][\w$\u00c0-\uffff]*/y;
 const NUM = /0[xXoObB][\da-fA-F_]+n?|(?:\d[\d_]*\.?[\d_]*|\.\d[\d_]*)(?:[eE][+-]?\d+)?n?/y;
@@ -60,17 +61,24 @@ export function words(text, file) {
   return out;
 }
 
+// The scripts the one list joins from parts: the folder of the parts, and the parts in their order, both from the folder of all scripts.
+const joinedIn = (list) => new Map([...list.page.flatMap((s) => s.files), ...list.beside].filter((f) => f.parts).map((f) => [f.file.replace(/\.js$/, ''), f.parts.map((p) => p.file)]));
+
 // The scripts of a folder of the old Studio, each as it is read by the page: [{ name, pieces: [{ file, text }] }].
 // A script kept in parts is one script; the scripts written inside a page (.html) are one script each.
 export function scripts(folder) {
   const out = [];
+  const one = path.join(folder, LIST);
+  const joined = fs.existsSync(one) ? joinedIn(JSON.parse(fs.readFileSync(one, 'utf8'))) : null;
   const walk = (dir) => {
     const here = fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => (a.name < b.name ? -1 : 1));
     const rel = (name) => path.relative(folder, path.join(dir, name)).split(path.sep).join('/');
     const text = (name) => fs.readFileSync(path.join(dir, name), 'utf8').replace(/\r\n/g, '\n');
-    if (here.some((e) => e.name === PARTS)) {
-      const list = text(PARTS).split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('#'));
+    const at = rel('');      // this folder, from the folder of all scripts
+    if (joined ? joined.has(at) : here.some((e) => e.name === PARTS)) {
+      const list = joined ? joined.get(at).map((f) => path.posix.relative(at, f)) : text(PARTS).split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('#'));
       for (const name of list) {
+        if (!fs.existsSync(path.join(dir, name)) && joined) throw new Error(`${one} names ${path.posix.join(at, name)}, which is not there. A piece of a script kept in parts is cut free of it before it is carried: it gets a script of its own in the list and in the page.`);
         if (!fs.existsSync(path.join(dir, name))) throw new Error(`${path.join(dir, PARTS)} names ${name}, which is not there. A piece of a script kept in parts is cut free of ${PARTS} before it is carried: it gets a file and a line of its own in the page.`);
       }
       out.push({ name: `${rel('')}.js`.replace('/.js', '.js'), pieces: list.map((name) => ({ file: rel(name), text: text(name) })) });

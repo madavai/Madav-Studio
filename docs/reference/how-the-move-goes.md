@@ -33,7 +33,7 @@ Row 4 above, for the step that moves an old script, for example `old-studio/temp
 |---|---|
 | **1. It looks up what the script offers and who asks** | `docs/reference/what-goes-through-the-bridge.md`; every file named in `apps/bridge/src/names.json`. |
 | **2. The part offers the same through its front door** | `packages/<part>/src/index.ts`. Nothing there names the shared name. |
-| **3. The old script is taken away** | `old-studio/templates/exact.js` is deleted. Where the old page names it (`shell.html`, the old builder's lists) stays as it is. |
+| **3. The old script is taken away** | `old-studio/templates/exact.js` is deleted. Its row in the one list of scripts stays as it is, and so does the old page: the file has the same name again after row 5. |
 | **4. It says what the old names are now** | `apps/bridge/src/carried/exact.ts`: `export const names = { exact }`, each old name written out and brought in from the part by its name. A name under another, in quotes: `"shell.lang": lang`. The part is added to `apps/bridge/package.json`. |
 | **5. The list is written anew and the bridge is built** | `node tools/bridge.mjs --write`. It makes `old-studio/templates/exact.js` again, now as a made script that hangs the part's functions on the shared name. It is committed, and never changed by hand. |
 | **6. The old page is built and the checks decide** | `python3 -m engine build` in `old-studio/`, then the checks of the part. |
@@ -45,14 +45,32 @@ Row 4 above, for the step that moves an old script, for example `old-studio/temp
 - A name the old script hung only where its home stood (`if (PORTAL.history) PORTAL.history.moved = …`) is marked so on the list, read from the old script. The bridge hangs it the same way: where the home is absent, as in a downloaded file that takes the script without the home, it is silently absent.
   Only the home is carried over from the old condition; anything else the old script asked there (a setting, the kind of page) the moving step keeps in the part or says in its pull request. A name hung without that condition fails loudly where its home is missing.
 - What the home already holds under a name is written over, as the old script did: a home often keeps the place (`moved: null` in `history.js`) or a working default (`seam.folder` in `bringin.js`) until the other script comes.
-- **A script kept in parts** (`shell/`, `canvas/`, `editor/`, `present/`, `views/lib/widgets/`, each with a `parts.txt`) is one script: its pieces share one function. A piece is carried only after it is cut free:
-  it becomes a file of its own, its line goes out of `parts.txt`, and it gets a line of its own in `shell.html` (row 2 of "How one part moves"). So `shell.lang`, which `shell/speak.js` hangs, is cut free before it is carried.
-  A piece that is deleted and still named in `parts.txt` stops `--write` with a sentence that says so.
+- **A script kept in parts** (`shell/`, `canvas/`, `editor/`, `present/`, `views/lib/widgets/`) is one script: its pieces share one function. A piece is carried only after it is cut free:
+  it becomes a file of its own, its row in the one list goes from the joined script to a script of its own, and that script gets its tag in `shell.html` ("The one list of scripts", below; row 2 of "How one part moves"). So `shell.lang`, which `shell/speak.js` hangs, is cut free before it is carried.
+  A piece that is deleted and still named in the one list stops `node tools/bridge.mjs --write`, and the build of the old page, with a sentence that says so.
 - A name no old script asks for any more stays on the list, marked so, and is no longer hung. The build says that it can go from the carried file. A carried file with no name left is deleted, and its made script goes with it.
 - `node tools/bridge.mjs --check` holds all of it, and the gate runs it: the list is what the old scripts say today, and every made script is what its carried file builds today.
   Who changes an old script so that a name or who asks for it changes writes the list anew, with `--write`.
 - What the reader of the names cannot see: a name asked for from outside `old-studio/templates/` (the old checks, the old page builder), and a name put together while the page runs.
   A script that walks over the whole shared name is counted as asking for every name at the first level; the list names it.
+
+### The one list of scripts
+
+`old-studio/templates/scripts.json` names every script of the old page once, in a row of its own: where the file is, which script of the page or which joined script it is a part of and at which place, and whether a downloaded file carries it.
+It is the only one kept by hand. What each field means stands at its top. `old-studio/engine/scripts.py` makes the others from it:
+
+| Made from the one list | What it holds |
+|---|---|
+| The five `parts.txt` in `old-studio/templates/` | The parts of the joined scripts, in their order. No program of the build reads them: they stay for the older checks that open them, and go when the page builder is written again. |
+| The scripts' lines in `old-studio/templates/shell.html` | The files of each script of the page, and the files of `viewer-src`, the text a downloaded file takes. |
+| `PARTS`, `SCRIPTS`, `ASKED` and `REFUSED` in `old-studio/engine/build/slice.py` | What a downloaded file carries, and what never goes into one. |
+
+- **A file that moves or gets another name inside `old-studio/templates/`**: move it, change its path in its one row, then `python3 -m engine.scripts --write` in `old-studio/`. Every list above follows. Never change a made list by hand.
+- **A file that is carried into a part and comes back as a made script** ("How a part is put on the bridge") keeps its name, so its row does not change.
+- **A new script of the page**: its row in the one list, and its tag with one line in `shell.html` by hand. **A new part of a joined script**: its row alone.
+- **What does not agree is said**: `python3 -m engine.scripts --check` names a script in no list, a row with no file, a made list somebody changed by hand, and a file that is carried and refused at once.
+  The build of the old page says the same and stops, so the gate holds it. `node --test tools/script-list.test.mjs` proves it on copies.
+- **Still named by hand elsewhere**: the list says what, each with its reason, under `byHand`. A moving step reads those four lines.
 
 ### What a moving step has to know, beyond the bridge
 

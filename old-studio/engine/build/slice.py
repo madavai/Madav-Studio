@@ -1,8 +1,9 @@
 """The playing slice: the parts of the app a downloaded dashboard file carries (step DF1, the owner's observations 349 and 350).
 
 The owner chose "Same view and animation" and "Yes, playing slice only": a dashboard downloaded as HTML shows and plays what the app
-shows, and carries only what shows and plays that dashboard. This is the one list of it. Each part is the app's own, carried whole and
-unchanged (never a copy written a second time), in two ways:
+shows, and carries only what shows and plays that dashboard. What it carries is said in the one list of the page's scripts
+(templates/scripts.json): PARTS, SCRIPTS, ASKED and REFUSED below are made from it (python3 -m engine.scripts --write), never by hand.
+Each part is the app's own, carried whole and unchanged (never a copy written a second time), in two ways:
 
   PARTS    files of templates/ written into the text block `viewer-src` of templates/shell.html, in this order, the file's own viewer last
   SCRIPTS  scripts the page already holds, named by their id: the page hands their own text to the file when it writes one
@@ -26,7 +27,8 @@ PARTS = (
     "periods.js",                      # a day's week, month, quarter and year: the app's, a chart's axis and a pivot's in a file (PT1, CP1b)
     "views/lib/widgets/chead.js",      # a chart's head and its three dots, one rule for the app and a file (U11)
     "views/lib/widgets/headdraw.js",   # the head drawn: its icons, Measure and By, the three dots, the app's and a file's one drawer (HD1)
-    "views/lib/widgets/plot.js", "views/lib/widgets/figures.js",       # what every drawn chart asks: room for its figures, a rise's colour, the whole (CP1f)
+    "views/lib/widgets/plot.js",       # what every drawn chart asks: room for its figures, a rise's colour, the whole (CP1f)
+    "views/lib/widgets/figures.js",
     "views/lib/widgets/order.js",      # the order a chart's members stand in: by another figure, by hand, turned round (CP1b)
     "views/lib/widgets/partcol.js",    # the colour of one part of a chart, of a rise, a fall and what is below zero (CP1b)
     "views/lib/widgets/beside.js",     # two or three measures of a chart beside each other (CP1a)
@@ -85,13 +87,45 @@ ASKED = (
 
 # never in a file: a part whose path starts with one of these, or is one of these
 REFUSED = (
-    "editor", "panel.js", "inplace.js", "sorter.js", "chooser.js", "gallery.js", "views/lib/slide.js",      # editing screens, slides' own screens
-    "present", "deckfile.js", "deckin.js", "deckcharts.js", "deckappears.js", "deckread.js", "opendeck.js", "decksecs.js", "brand.js",                                                      # presentations and their files
-    "help", "help.js", "helpview.js",                                                                                           # the Help
-    "register.js", "register.json", "core.js", "shell",                                                                         # Admin Control's table, the app's shell
-    "ingest.js", "bringin.js", "pictures.js", "dbopen.js", "sources.js", "sheetface.js", "gridsheet.js", "sheettabs.js", "watch.js", "views/lib/kpihost.js",                        # the readers and the joins
-    "workspace.js", "drive.js", "history.js",                                                                      # the shared store, a drive, what is kept
-    "assist.js", "assistant.json", "ideabox.js",                                                                                # the assistant
+    "editor",                          # editing screens, slides' own screens
+    "panel.js",
+    "inplace.js",
+    "sorter.js",
+    "chooser.js",
+    "gallery.js",
+    "views/lib/slide.js",
+    "present",                         # presentations and their files
+    "deckfile.js",
+    "deckin.js",
+    "deckcharts.js",
+    "deckappears.js",
+    "deckread.js",
+    "opendeck.js",
+    "decksecs.js",
+    "brand.js",
+    "help",                            # the Help
+    "help.js",
+    "helpview.js",
+    "register.js",                     # Admin Control's table, the app's shell
+    "register.json",
+    "core.js",
+    "shell",
+    "ingest.js",                       # the readers and the joins
+    "bringin.js",
+    "pictures.js",
+    "dbopen.js",
+    "sources.js",
+    "sheetface.js",
+    "gridsheet.js",
+    "sheettabs.js",
+    "watch.js",
+    "views/lib/kpihost.js",
+    "workspace.js",                    # the shared store, a drive, what is kept
+    "drive.js",
+    "history.js",
+    "assist.js",                       # the assistant
+    "assistant.json",
+    "ideabox.js",
 )
 
 MARK = "@@slice@@"

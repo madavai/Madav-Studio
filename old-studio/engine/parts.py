@@ -1,35 +1,37 @@
 """The large scripts in parts (step RS7 of docs/plan-restructure.md): one rule puts each back together.
 
 A script too large for one file is a folder beside where the file stood, named after it without ".js" (templates/shell.js is
-templates/shell/), holding its parts and `parts.txt`, the list of its parts in their order: one file name a line; an empty line
-or a line starting with "#" is a note. The script is its parts' text joined as it is, nothing added and nothing taken, so the
+templates/shell/), holding its parts. Which parts, and in which order, the one list of the page's scripts says (templates/scripts.json,
+engine/scripts.py); the folder's `parts.txt` is made from it, for whoever reads that (one file name a line; a line starting with "#"
+is a note). The script is its parts' text joined as it is, nothing added and nothing taken, so the
 built page is byte for byte what it was when the script was one file. Every reader goes through `read`: the build
 (engine/build/portal.py), the tests and the Node checks (`python3 -m engine.parts <name>` writes the script to the standard output).
 
     python3 -m engine.parts shell.js            the joined script, as the build reads it
     python3 -m engine.parts --list              each script in parts, its parts and their sizes
 """
+import posixpath
 import sys
 
+from . import scripts as one
 from .paths import TEMPLATES
 
-LIST = "parts.txt"
+LIST = "parts.txt"      # made from the one list (engine/scripts.py), never read here
 
 
 def folder(name):
     """The folder of parts of a script named as it was (relative to templates/, e.g. "views/lib/widgets.js")."""
-    return TEMPLATES / (name[:-3] if name.endswith(".js") else name)
+    return TEMPLATES / one.folder(name)
 
 
 def names(name):
-    """The parts of a script, in their order, as its list names them."""
-    text = (folder(name) / LIST).read_text(encoding="utf-8")
-    return [l.strip() for l in text.split("\n") if l.strip() and not l.strip().startswith("#")]
+    """The parts of a script, in their order, as the one list names them: each as it is found from the script's folder."""
+    return [posixpath.relpath(p, one.folder(name)) for p in one.joined()[name]]
 
 
 def scripts():
     """Every script kept in parts: the name it is read by, relative to templates/."""
-    return sorted(str(p.parent.relative_to(TEMPLATES).as_posix()) + ".js" for p in TEMPLATES.rglob(LIST))
+    return sorted(one.joined())
 
 
 def read(name):
@@ -38,8 +40,8 @@ def read(name):
     if whole.is_file():
         return whole.read_text(encoding="utf-8")
     d = folder(name)
-    if not (d / LIST).is_file():
-        raise FileNotFoundError("templates/%s is neither a file nor a folder of parts with %s" % (name, LIST))
+    if name not in one.joined():
+        raise FileNotFoundError("templates/%s is neither a file nor a script the one list joins from parts (templates/scripts.json)" % name)
     return "".join((d / p).read_text(encoding="utf-8") for p in names(name))
 
 
