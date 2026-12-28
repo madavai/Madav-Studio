@@ -11,7 +11,10 @@ import { named, names } from './plan.mjs';
 import { blocks, gather, makeReport, REPORT, reportProblems } from './report.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const BLUEPRINT = fs.readFileSync(path.join(HERE, '../docs/blueprint.md'), 'utf8');
+// The empty form of a blueprint, of these tests' own: a real project's is filled in, so it is never read here.
+// That the template's own is this form, still blank, is held by tools/onboarding-kit.test.mjs.
+const BLUEPRINT = ['# Blueprint\n\n> Six chapters.\n', ...[['What it is'], ['Finished when', 'It is finished when', 'Not in this version'], ['How it works', 'The main parts', 'What is always true'], ['Decisions'], ['The plan'], ['Open questions']]
+  .map(([name, ...parts], k) => `## ${k + 1}. ${name}\n\n> **What it is about.** Words.\n> **Write here.** Words.\n> **Not here.** Words.\n${k === 0 ? '\n(not answered yet)\n' : k > 2 ? '\nKept in `docs/decisions.md`.\n' : ''}${parts.map((p) => `\n### ${p}\n\n(not answered yet)\n`).join('')}`)].join('\n');
 // The template's blueprint with an answer under one of its headings.
 const fill = (heading, words, text = BLUEPRINT) => text.replace(new RegExp(`(^${heading}\\n[\\s\\S]*?)\\(not answered yet\\)`, 'm'), (_, a) => a + words);
 const made = [];
@@ -61,6 +64,16 @@ test('the blueprint: six chapters, each with its guide, and every answer on the 
   assert.deepEqual(d.stages, [{ n: 1, name: 'The shop', steps: [1] }, { n: null, name: '', steps: [2] }]);
   const blank = gather(project().root);
   assert.deepEqual([blank.what, blank.finish, blank.without, blank.parts, blank.always], ['', [], [], '', []], 'a hint or a guide is never an answer');
+});
+
+test('these tests hold in a project whose blueprint is filled in', { skip: Boolean(process.env.FILLED_IN) }, () => {
+  const p = project();
+  fs.cpSync(HERE, path.join(p.root, 'tools'), { recursive: true, filter: (f) => !/starters/.test(f) });
+  fs.writeFileSync(path.join(p.root, 'docs/blueprint.md'), BLUEPRINT.replaceAll('(not answered yet)', '- One.\n\n> It must be quick.\n\nKept simple.\n\n#### Detail\n\n| A | B |\n|---|---|\n| c | d |'));
+  const env = { ...process.env, FILLED_IN: '1' };
+  delete env.NODE_TEST_CONTEXT;
+  const r = spawnSync(process.execPath, ['--test', path.join(p.root, 'tools', 'report.test.mjs')], { cwd: p.root, encoding: 'utf8', env });
+  assert.equal(r.status, 0, r.stdout.split('\n').filter((l) => /not ok|✖/.test(l)).join('\n'));
 });
 
 test('a blueprint in a form of its own is refused, and so is what stands in the wrong chapter', () => {
