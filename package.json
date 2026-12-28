@@ -6,11 +6,13 @@
   "workspaces": ["packages/*", "apps/*"],
   "scripts": {
     "start": "node apps/main/src/index.ts",
+    "build": "node tools/build-page.mjs",
     "types": "tsc --noEmit",
     "test": "node --test \"packages/*/test/*.test.ts\" \"apps/*/test/*.test.ts\""
   },
   "devDependencies": {
     "@types/node": "^22.20.0",
+    "esbuild": "0.28.2",
     "typescript": "^7.1.0"
   }
 }
