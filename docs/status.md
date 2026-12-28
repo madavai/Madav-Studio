@@ -31,18 +31,16 @@ It took over from `session_01R7sWUJiS4t6Wjso1Si98Nv`, which has stopped: if the 
 
 ## Running
 
-- Step 3, the old Studio's checks run here: worker `session_01R7sWUJSLgTNCC2QAsKJSm3`, started 07:03 UTC, `claude-opus-5-6` at `high`, branch `claude/step-3-the-old-studio-s-checks-run-here`. No pull request yet.
-  At 08:07 UTC: 212 of 214 unit check files run (50 minutes), all right but `test_notices`, which is right alone; the walk in a browser and
-  At 10:20 UTC all 214 unit files and the empty start pass.
-  The full walk is at block 164 of 558, its red blocks all on the old Studio's own list; the 523 pressed points come next. It expects to report at about 15:00 UTC.
-  At 12:11 UTC: the app page's walk has ended, 240 blocks, 9 red, each on the old Studio's list. The walk as one command needs about eight hours here.
-  At 13:30 UTC: all 558 blocks have run once, 19 red: 15 on the old Studio's own list, one right when run again, three being run again alone. It expects to report at about 17:00 UTC.
-  Decisions 57 and 58: when it reports, the coordinator writes every red check as its own step (`node tools/plan.mjs --new`), from the worker's page, one entry a check (told 14:45 UTC), and proposes a place for each:
-  when stage 1 closes (red only by timing), at the end of the stage in which its part has moved, or stage 11. The owner sees the sorting before anything is mended. A mend is never inside a moving step.
-  A check red only here and not in the old Studio is no such step: its cause is mended in step 3.
-  Allowed by the coordinator: one program beyond the brief, `tools/old-walk.mjs` with its test, which runs the same 558 blocks several at once (about three hours).
-  It adds the old Studio's quick checks to `CHECKS` in `tools/gate.mjs` if they fit (told 07:14 UTC).
-  Its reviewer also decides on each check that tests the old project's rule pages and not the app: does it stay behind?
+- Step 3, the old Studio's checks run here: worker `session_01R7sWUJSLgTNCC2QAsKJSm3`, `claude-opus-5-6` at `high`, branch `claude/step-3-the-old-studio-s-checks-run-here`, pull request 39, ready at 17:20 UTC at `3acb69d`.
+  Every check ran on the copy: 214 unit files, 558 blocks of the walk, 523 pressed points. 33 red, each an entry on `docs/reference/the-red-checks.md`: 21 always or by turns, 12 only beside other runs. None comes from the copy.
+  Two programs beyond the brief, allowed by the coordinator, each with its test: `tools/old-walk.mjs` (the walk by blocks, 3 h 10 min against 9 h the old way) and `tools/old-red.mjs` (the same list again, about 6.5 hours, or one kind or part alone; known red ones in `tools/old-red-known.json`).
+  Reviewer `session_01R7sWUL4nh1xn34wqnaFVCF`, `claude-opus-5-6` at `high`, at 19:12 UTC: two small gaps (`old-red.mjs` counts skipped checks as green; three rows of the table in `the-old-checks.md`), and five more unit files red only under load to write down.
+  The reviewer decided: six unit files test only the old rule pages and stay behind (`test_rules`, `test_adr`, `test_handover_lock`, `test_one_step`, `test_older_checks`, `test_points_list`); TE2f is an old fault of the app, the check is right.
+  The coordinator decided: three quick checks without a browser go into the gate (`tokens.py --check`, `engine build`, `check-fictional.mjs`), as the step says; the unit checks need a job of their own on GitHub, which becomes a step.
+  The same worker mends it in pull request 39 (told 19:14 UTC), then the reviewer looks again.
+  Decisions 57 and 58: when it has passed, the coordinator writes every red check as its own step (`node tools/plan.mjs --new`) from that page, one entry a check, and the fault no check is red for (the list of slides jumps to the top), and proposes a place for each:
+  when stage 1 closes (red only by timing), at the end of the stage in which its part has moved (a check that is behind moves with the checks, stage 9), or stage 11. The owner sees the sorting before anything is mended. A mend is never inside a moving step.
+
 ### When a reviewer says "passes"
 
 1. Look that the pull request's checks are green on its newest commit, and that no other open pull request touches its files.
