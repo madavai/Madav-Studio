@@ -58,11 +58,26 @@ Decided by the reviewer of step 3, a session that did not build it, on 28 Decemb
 | **Playwright** and its Chromium | 1.63.0, the version `old-studio/package.json` names | No walk, no points. 16 unit files are red, and others skip their part in the browser **without being red**. `node tools/old-red.mjs` names each skipped check and fails for it. |
 | **LibreOffice** | 24.2.7 | `test_deckfile`, the empty start and eleven blocks of the walk do not open the downloaded file in it, and are **not red** for it. The two commands name them as skipped, and fail. |
 
-This machine has all of it when a session starts. GitHub's machine has no browser.
+A session's machine has all of it when it starts. GitHub's machine gets it from `.github/actions/old-studio-machine/`, each at one exact version:
+
+| What | On GitHub | Where the version stands |
+|---|---|---|
+| **The machine itself** | Ubuntu 24.04, 4 processors | `runs-on` in each workflow |
+| **Python** | 3.13.18 | `action.yml` |
+| **Node** | 22.24.0 | `action.yml`, and the last job of the two workflows |
+| **Playwright** and its Chromium | 1.63.0, with Chromium 153.0.8010.12 | `action.yml` |
+| **LibreOffice** | 24.2.7, as Ubuntu 24.04 packs it (`4:24.2.7-0ubuntu0.24.04.7`) | `action.yml` |
+| **The fonts** | Those of a session's machine, as Ubuntu 24.04 packs them | `install.sh` |
+
+- **The fonts are part of it.** The old checks hold the widths of words and marks of drawings. So `install.sh` starts the browser as a session does, with `--font-render-hinting=none`
+  (words are measured as they are, not fitted to a screen's dots), `56-old-studio.conf` gives a page the same plain font (Inter), and the fonts only GitHub's machine has are taken away.
+  Without the first a chart cuts "Harbour shop" to "Harbour s…", and about fifteen good checks are red. Tried on 28 December 2026, on both machines.
+- A session's browser is a newer Chromium (159) than the one that belongs to Playwright 1.63.0 (153). With the same start option both measure the same.
+- It is downloaded once and kept: the first job of a run, "the machine", does it, and the others take it from there in under a minute. What `main` keeps is there for every pull request. Not used for a week, GitHub throws it away, and the next run downloads it again.
+- When Ubuntu brings a newer LibreOffice, the same old one is taken from Ubuntu's archive as it stood on 28 December 2026. That can take a quarter of an hour, once.
 
 ## What this project's gate runs of them
 
 Three that need no browser: the colours and sizes, `check-fictional.mjs`, and that the page kept in `old-studio/` is the one its files build. Together about 40 seconds.
 
-The unit checks stay out. The gate gives each command 150 seconds, and they take 50 minutes here, four at once. On a machine with no browser they still take 18 minutes, one file alone (`test_twotables`) takes 8, and 16 files are red.
-No check was cut to make them fit. What a job of their own needs: `docs/reference/how-the-move-goes.md`, "Which checks, and when".
+The unit checks stay out: the gate gives each command 150 seconds. They have a job of their own beside it, on many machines: `docs/reference/how-the-move-goes.md`, "The old Studio's checks on GitHub's machines".

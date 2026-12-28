@@ -12,9 +12,12 @@ inputs:
   playwright:
     default: '1.63.0'
     description: Playwright, the version old-studio/package.json names, with the Chromium that belongs to it
+  office:
+    default: '4:24.2.7-0ubuntu0.24.04.7'
+    description: LibreOffice, as Ubuntu 24.04 packs it
   ubuntu:
     default: '20261228T000000Z'
-    description: The day of Ubuntu 24.04's own archive that LibreOffice (24.2.7) and the fonts are taken from
+    description: A day on which Ubuntu's archive had that LibreOffice, asked for when today's no longer has it
 
 runs:
   using: composite
@@ -31,10 +34,11 @@ runs:
         path: |
           ~/kept/browsers
           ~/kept/packages
-        key: old-studio-machine-${{ runner.os }}-${{ inputs.playwright }}-${{ inputs.ubuntu }}-${{ hashFiles('.github/actions/old-studio-machine/**') }}
+        key: old-studio-machine-${{ runner.os }}-${{ inputs.playwright }}-${{ hashFiles('.github/actions/old-studio-machine/action.yml', '.github/actions/old-studio-machine/install.sh') }}
     - name: Playwright, its Chromium, LibreOffice and the fonts
       shell: bash
       run: bash "$GITHUB_ACTION_PATH/install.sh"
       env:
         PLAYWRIGHT: ${{ inputs.playwright }}
+        OFFICE: ${{ inputs.office }}
         UBUNTU: ${{ inputs.ubuntu }}
