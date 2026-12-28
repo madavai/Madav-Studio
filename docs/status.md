@@ -8,7 +8,7 @@ It is for agents. The owner reads his own page, which takes "In one line" and "W
 
 ## In one line
 
-You agreed with the blueprint on 28 December 2026, and the move has begun. Stage 1 is being built: steps 2 to 8. Step 2, the copy of the old Studio, and step 5, the guard of the tiers, are built and are being reviewed. Neither is merged yet.
+You agreed with the blueprint on 28 December 2026, and the move has begun. Stage 1 is being built: steps 2 to 8. Step 2, the copy of the old Studio, has passed its review and is merged next. Step 5, the guard of the tiers, is being mended after its review.
 
 ## Which build
 
@@ -16,7 +16,8 @@ The move: the Studio that exists is moved into this project, into three tiers, i
 
 ## Who coordinates
 
-`session_01R7sWUJiS4t6Wjso1Si98Nv`, the first coordinator of the move, started by the owner on 28 December 2026 (decision 25). Model: `claude-fable-5-2`.
+`session_01R7sWUJM9Pfy2V8BvR8bPLL`, the second coordinator of the move, since 28 December 2026, 07:00 UTC. Model: `claude-fable-5-2`.
+It took over from `session_01R7sWUJiS4t6Wjso1Si98Nv`, which has stopped: if the owner writes there, it sends his words on.
 
 ## Merged
 
@@ -25,9 +26,11 @@ The move: the Studio that exists is moved into this project, into three tiers, i
 ## Running
 
 - Step 2, the old Studio is brought over unchanged: built by worker `session_01R7sWUNQkJhMhH3o7n3wZrd`, pull request 15, branch `claude/step-2-the-old-studio-is-brought-over`, its checks green on `9725db3`.
-  In review since 06:53 UTC: reviewer `session_01R7sWUMer6WZKj47fpUHWFH`. It reports "passes" or the gaps, and what it tried for each line of the step.
+  Reviewer `session_01R7sWUMer6WZKj47fpUHWFH`: "passes" at `9725db3`, 06:55 UTC, with what it tried for each line. To merge next.
 - Step 5, the guard of the tiers: built by worker `session_01R7sWUKnbNB9rrdnhGLF2rd`, pull request 16, branch `claude/step-5-the-guard-of-the-tiers`, commit `27eba8e`.
-  In review since 06:55 UTC: reviewer `session_01R7sWUKerXeLgkFDttPxLZ9`. It also judges three places where the builder read the table more strictly than it is written.
+  Reviewer `session_01R7sWUKerXeLgkFDttPxLZ9`: one gap at `27eba8e`. `tools/check-tiers.mjs`, lines 92 to 97: a part reached by a path through `node_modules` is not seen (also a style's `@import` by such a path or with "~", and an "imports" entry of `package.json`).
+  Needed: each refused, with a line each in the check "a use is seen however it is written". The same worker mends it in pull request 16 (told 06:59 UTC), then the reviewer looks again. Both report to the second coordinator.
+  The three stricter readings of the builder are inside the brief.
 
 ### When a reviewer says "passes"
 
@@ -66,6 +69,12 @@ It hands over at 66% of the memory check's count, with two reviews running: what
 
 None in the product. In the tools: the memory check counts to 400,000 tokens, and this session's own setting compacts it near 900,000. The owner was told. It is the template's to mend, not this build's.
 
+### What the second coordinator found missing
+
+- The review of step 2 had ended with "passes" before the handover merged; the page said "in review". Its report for "Tried" stood nowhere: the reviewer has sent it again.
+- The review of step 5 ended with one gap after the handover. It stands under "Running".
+- The first coordinator has no reminder set, and the owner has answered nothing since "Start building".
+
 ### For the next coordinator
 
 - Read little. The blueprint, stage 1, the tools and the notices of the pull requests took 265,000 tokens here in 35 minutes. This file, the skill of the moment and the step being briefed are enough.
@@ -86,6 +95,8 @@ Step 6 needs one tool from outside, free to use, held at one exact version. It i
 
 - For the brief of step 4: since the reading (`1b653ab0`), 39 files in `templates/` and `engine/` of the old Studio changed and one is new (`templates/views/lib/widgets/apiece.js`).
   New too: `madav/` (5 files) and `madav.product.json`. No page of the plan or the reference names them: they are read and given their place in step 4.
+  Its reviewer adds: `docs/reference/the-copy.md` names only `madav/` and `madav.product.json` as new outside those two folders. More is new, among it 13 files in `tools/`, 14 in `tests/` and `site/madav-connector.js`. The command on that page lists them all.
+- For the brief of the step that builds the shell: the guard of step 5 refuses a name put together as it runs in `apps/` too.
 - For the brief of step 6: no short names for parts in `tsconfig.json` or in the tool that builds the page. The guard of step 5 does not see through them.
 - For the owner, after step 5 merges: one line for `CLAUDE.md`, under "Commands", proposed by its worker: "The guard of the tiers: `node tools/check-tiers.mjs` (the gate runs it too)".
 - For the project template, not for this build: `tools/old-checks.mjs` does not protect `tools/check-tiers.mjs` itself. Its worker advises adding it to the guards there.
