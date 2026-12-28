@@ -25,11 +25,13 @@ The move: the Studio that exists is moved into this project, into three tiers, i
 ## Running
 
 - Step 2, the old Studio is brought over unchanged: worker `session_01R7sWUNQkJhMhH3o7n3wZrd`, branch `claude/step-2-the-old-studio-is-brought-over`, `claude-opus-5-6` at `medium`. Started 28 December 2026, 06:49 UTC. No pull request yet.
-- Step 5, the guard of the tiers: branch `claude/step-5-the-guard-of-the-tiers`, `claude-opus-5-6` at `high`. Its worker starts the moment this line is on main; its session is named in the list of sessions, tagged `worker`.
+- Step 5, the guard of the tiers: worker `session_01R7sWUKnbNB9rrdnhGLF2rd`, branch `claude/step-5-the-guard-of-the-tiers`, `claude-opus-5-6` at `high`. Started 28 December 2026, 06:51 UTC. No pull request yet.
 
 ## What comes next
 
 - The order of stage 1: steps 2 and 5 run, two workers at once. Then steps 6 and 8, each as soon as a worker is free, with a brief written first.
+  Step 6 starts once the owner has named its tool (the question below): his answer becomes a decision, and the brief names the tool and its exact version. If it is not answered when a worker is free, step 8 goes first.
+  Step 8: its worker adds the repository `madavai/madav-house-theme` to read, and runs the skill `update-theme`. It reports the theme's date; the coordinator writes "The House theme" and "Screens" into `CLAUDE.md`. `old-studio/` is no screen for that check.
 - Each pull request of a worker is reviewed by a session of its own, tagged `reviewer`, before it merges. The step is Done when the reviewer has tried every line and it stands under "Tried".
 - The coordinator's own changes go on a branch `claude/coordinator-<number>`, a new one after each merge: a forced push is not allowed here.
 - The memory check counts to 400,000 tokens. At 70% no worker starts, and the build is handed over (decision 43). Steps 3 and 4 wait for step 2. Step 7 waits for steps 2 and 6.
@@ -57,7 +59,13 @@ Seven faults were seen while reading the old Studio. Each is a step for after th
 
 ## Waiting for the owner
 
-Nothing.
+### Which tool turns the TypeScript parts into the page?
+
+Step 6 needs one tool from outside, free to use, held at one exact version. It is named to you before it is taken. No worker waits for this yet.
+
+- **esbuild** (recommended). Licence: MIT, free. For: one small program with nothing else behind it, so it is easy to hold at one version and gives the same page on every computer. Against: it joins the files and does not check the types: the type check the project has does that.
+- **Rollup**. Licence: MIT, free. For: widely used, many add-ons. Against: it needs several add-ons to read TypeScript, so there are more outside pieces to hold at one version.
+- **No tool from outside**: we write the joiner ourselves. For: nothing from outside. Against: weeks of work that is already done elsewhere, and faults of our own in the one place every part goes through.
 
 ## Questions waiting for their step
 
