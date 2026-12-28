@@ -8,7 +8,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 // The project's install commands, in order. The skill start-project fills this in, for example ['npm ci'].
-export const STEPS = [];
+export const STEPS = ['npm install --no-audit --no-fund'];
 // The files that decide whether the steps must run again.
 export const WATCH = ['package-lock.json', 'requirements.txt'];
 

@@ -1,3 +1,3 @@
-import { greeting } from '@__NAME__/core';
+import { greeting } from '@madav-studio/core';
 
 console.log(greeting(process.argv[2] ?? ''));

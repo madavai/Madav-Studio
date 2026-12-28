@@ -1,12 +1,13 @@
 {
-  "name": "__NAME__",
+  "name": "madav-studio",
   "private": true,
   "type": "module",
   "engines": { "node": ">=22.18" },
+  "workspaces": ["packages/*", "apps/*"],
   "scripts": {
-    "start": "node src/index.ts",
+    "start": "node apps/main/src/index.ts",
     "types": "tsc --noEmit",
-    "test": "node --test \"tests/*.test.ts\""
+    "test": "node --test \"packages/*/test/*.test.ts\" \"apps/*/test/*.test.ts\""
   },
   "devDependencies": {
     "@types/node": "^22.20.0",

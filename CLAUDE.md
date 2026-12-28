@@ -1,16 +1,12 @@
 @AGENTS.md
 
-# (project name)
-
-> Not set up yet. Before anything else, run the skill `start-project`. It fills this file in and removes this note.
-> In the template repository itself (`madav-project-template`), do not set it up: its project files stay blank. The rulebook and the procedures are changed here, on the owner's word.
-> There, `README.md` and `docs/onboarding-kit.html` explain the template to people: a change that makes them untrue updates them, and the kit's pictures in `docs/readme/`.
+# Madav Studio
 
 What we build, and in which order: `docs/blueprint.md`. It says where each thing the owner says is written down.
 
 ## This project's settings
 
-- The owner's first name: (not set)
+- The owner's first name: Chaithru
 - Status file: `docs/status.md`
 - One status file for each build at work, never one a handover. A coordinator the owner gives another build makes its own before anything else: `docs/status-<build>.md`, with the parts of `docs/status.md`.
 - The page the owner reads, his blueprint and his status report: `docs/status-report.html`, made by `node tools/report.mjs`. Its link stands in the status file. What he asks to read on a page: `docs/pages/`.
@@ -20,10 +16,10 @@ What we build, and in which order: `docs/blueprint.md`. It says where each thing
 - A round is ten steps Done. The owner gets one list to try, and building carries on without waiting for his answer.
 - Decisions: `docs/decisions.md`, a line each; a big one has a page with its reasons in `docs/adr/`. At the end of a long discussion, write down what was agreed without being asked (the skill `record-decision`).
 - What the owner gives (screenshots, examples, files): `docs/materials/`. What is always true: `docs/blueprint.md`, chapter 3; every worker reads it.
-- Project type: (not set)
-- A part's shape: (not set)
-- The House theme: (not taken in)
-- Screens: (not set)
+- Project type: product of several parts
+- A part's shape: `CLAUDE.md`, `package.json`, `src/`, `test/`
+- The House theme: (not taken in: step 8)
+- Screens: (none yet: step 8)
 - Who reviews a pull request: the `reviewer` role
 - Workers at once: 2. Work that one session can do needs no coordinator, worker or brief: a direct session talks to the owner and builds it.
 - Before a worker is started, its brief is written with the skill `write-brief`: it says how the start names the step by its number, the branch and the role.
@@ -34,7 +30,8 @@ What we build, and in which order: `docs/blueprint.md`. It says where each thing
 
 ## Commands
 
-- Targeted checks for one change: (not set)
+- Targeted checks for one change: `npm run types`, then `node --test "<part>/test/*.test.ts"`
+- Try it: `npm start`
 - The full walk: (not set)
 - Build: (not set)
 - Publish: (not set)
@@ -49,7 +46,10 @@ What we build, and in which order: `docs/blueprint.md`. It says where each thing
 The layout. One line a part: its path in backticks, then what it is for. `packages/*` means every folder inside is a part.
 The shape check holds the project to it: nothing new at the top, and every part in its shape.
 
-(not set)
+- `packages/*`: one job a part, used by others only by its name, through `src/index.ts`. The first word of its name is its tier (decision 10).
+- `apps/*`: what a person or a machine runs (a page, a server, a phone app). It puts packages together.
+- Each part's own `CLAUDE.md` holds the rules for that part alone. It is read when the part is worked on.
+- `docs/reference/`: the details, one page a subject. A page is opened only when the work needs it (the skill `reference-pages`).
 
 ## Project rules
 

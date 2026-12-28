@@ -1,80 +1,29 @@
-# Madav project template
+# Madav Studio
 
-The starting point for every Madav project. You bring the idea. Claude does the building, and this template makes sure it works in an organised way.
-You do not need to read code.
+Madav Studio is one place where a person brings data in, builds dashboards on it and presents it as slides. It is for people who work with figures and have to show them to others, on a computer, a tablet or a phone.
 
-<a href="https://madavai.github.io/madav-project-template/onboarding-kit.html#top"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/hero-dark.webp"><img alt="You say what you want, the project writes it down, agents build it." src="docs/readme/hero-light.webp"></picture></a>
-
-**New here? Click the picture.** It opens the [onboarding kit](https://madavai.github.io/madav-project-template/onboarding-kit.html): one page that explains everything, with examples you can click through.
-Every picture on this page opens that part of the kit. Does it not open? Download [`docs/onboarding-kit.html`](docs/onboarding-kit.html) and double-click it.
+The project is built by the Madav way of working. New here? Read the onboarding kit: `docs/onboarding-kit.html` in the repository [madavai/madav-project-template](https://github.com/madavai/madav-project-template).
 
 ## What it is
 
-An agent is a Claude session that does a job for you. A new session knows nothing about your project, and a long one can lose track. This template solves that: **everything that matters is written in the project itself.** Any session, on any Claude account, can pick up where the last one stopped.
+The Studio already exists and works, in another project. Its code grew quickly and is tangled. This project moves it, part by part, into a clean structure, without changing what it does.
 
-- **It remembers.** What you want, what you decided and where things stand are files, not lines in an old chat.
-- **It sets the rules.** Every agent follows one rulebook, so you never explain how to work twice.
-- **It shows you one page**, the same in every project: the blueprint, what you build, and the status, how far it is. [See the page](https://madavai.github.io/madav-project-template/onboarding-kit.html#blueprint).
-- **It checks.** Work that fails a check is sent back, and the agent that built it cannot change that check to pass.
-- **It is not your product.** It is the workshop. Your project starts as a copy of your own.
+**Where it stands:** the project is set up, and the move has not begun. Nothing of the Studio can be used from here yet.
 
 ## How to try it
 
-Have ready: a GitHub account that may open this template, and a Claude account that can open your GitHub projects. For a project with screens you also need access to `madavai/madav-house-theme`, which holds the Madav look.
+Read the plan: open `docs/status-report.html`. It shows what is built, in which order, and how far it is.
 
-1. Press **Use this template** at the top of this page, then **Create a new repository**. Choose Private. Never build in the template itself.
-2. Open your new project in a Claude Code session.
-3. Say **"start project"** and answer two questions: your first name, and whether you build something small, something big or an agent. The session sets up the rest.
-4. Talk freely about what you want. The session sorts it into the six chapters of your blueprint: what it is, when it is finished, how it works, what is decided, the plan, and what is still open.
-5. Say **"I agree with the blueprint. Start building."**
-
-Your project then gets a page of its own in place of this one. Some folders appear only later: see [when each folder appears](https://madavai.github.io/madav-project-template/onboarding-kit.html#when-folders-appear).
-
-## Small, big or an agent
-
-| You are building | Who works on it | How it runs |
-|---|---|---|
-| **Something small** | One session | It talks to you, builds, and shows you. You say when it is good. |
-| **Something big** | A coordinator, workers and a reviewer | You talk to the coordinator. Each step gets a new worker, and somebody else checks it. |
-| **An AI agent** | One session | Like something small. At first your agent can only read. It may change something only after your yes. |
-
-Not sure? Choose small. It can grow later. [See every folder each one gets](https://madavai.github.io/madav-project-template/onboarding-kit.html#whole-project).
-
-## How it works
-
-<a href="https://madavai.github.io/madav-project-template/onboarding-kit.html#flow"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/flow-dark.webp"><img alt="From your words to the main version, and back to you." src="docs/readme/flow-light.webp"></picture></a>
-
-<a href="https://madavai.github.io/madav-project-template/onboarding-kit.html#worker"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/worker-dark.webp"><img alt="A worker session in eight steps." src="docs/readme/worker-light.webp"></picture></a>
-
-<a href="https://madavai.github.io/madav-project-template/onboarding-kit.html#handover"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/handover-dark.webp"><img alt="A coordinator hands over by itself." src="docs/readme/handover-light.webp"></picture></a>
-
-## Working day to day
-
-| You say | What happens |
-|---|---|
-| "Write this down: I want …" | Your wish becomes a step of the plan, and you get its number. That number never changes, and everybody uses it |
-| "Draft what we discussed" | The whole talk is sorted into the blueprint, each decision with its reason, and you hear what is still missing |
-| "Start building" | The steps you agreed to are built, in the order of the plan. Before that, nothing is |
-| "You are the coordinator of this build" | For a big build: this session plans it and starts workers |
-| "Status" | Your page is brought up to date: what waits for you, what is done, what is being built and what comes next |
-| "Explain this to me on a page" | A page to read, in the same form, beside your blueprint |
-| "I want a review" | A coordinator pauses and shows you where things stand |
-| "Update the rules" | Your project gets the newest version of this template's rules |
-
-Every message to you starts with your first name. If it is missing, say: "Read `AGENTS.md` and the status file again, then say your role."
-You decide what is built, whether it is right, and what goes live. Never put a password or a key in the chat.
+`npm start` runs the small example the project was set up with. The first real part takes its place.
 
 ## Where things are
 
-| Place | What it is for |
+| Folder | What is in it |
 |---|---|
-| `AGENTS.md` | The rulebook every agent follows, by role |
-| `CLAUDE.md` | The settings of one project |
-| `docs/` | **The blueprint**, `docs/blueprint.md`, every decision in one line, and **your page**, `docs/status-report.html`. In a big project also the details, in `docs/reference/`: one page a subject, opened only when needed |
-| `docs/plan/` | **The plan: what to build.** A small file for each numbered step, such as step 12, "Dark mode". Somebody builds it, and you try it |
-| `docs/adr/` | **Decision pages (ADRs): why.** A choice that is hard to undo or took a long discussion, with its reasons. Nothing is built from it |
-| `.claude/` | Step-by-step procedures, ready-made roles, and what is allowed |
-| `tools/` | The checks and locks that run by themselves, and the first folders of a new project |
-| `docs/onboarding-kit.html` | The onboarding kit |
-
-**To change the template itself:** the rules and procedures are changed here, on its owner's yes, and projects take them in with "Update the rules". A change that makes this page or the onboarding kit untrue updates them too.
+| `docs/` | What is built and in which order (`blueprint.md`, `plan/`), what was decided, and the owner's page |
+| `docs/reference/` | The details, one page a subject. Its `README.md` lists them |
+| `docs/materials/` | What was found while the old Studio was read |
+| `packages/` | The parts of the Studio, one folder each. Today only an example |
+| `apps/` | What a person runs. Today only an example |
+| `tools/` | The checks, and the programs that keep the plan and the page |
+| `.claude/` | How the agents work here |

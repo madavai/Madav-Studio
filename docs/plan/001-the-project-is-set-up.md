@@ -1,7 +1,8 @@
 # 1. The project is set up
 
-- State: Wish
+- State: Building
 - When: Now
+- Agreed: 27 December 2026, "Can you fix Madav-Studio since no session is running in that repo?"
 - Stage: 1. Before the move
 
 ## What we agreed

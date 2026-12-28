@@ -58,7 +58,7 @@ This project moves it into a clean structure of three tiers, in TypeScript, with
 - **The old Studio's folder, `old-studio/`:** the copy the parts are taken out of one at a time, removed when it is empty.
 
 A part's folder is named by its tier: `packages/ground-…`, `packages/layout-…`, `packages/object-…`, `packages/tool-…`, `packages/process-…`, and `apps/…` for what runs.
-The details of every part, the pictures and what the reading found: `docs/reference/`, listed in its `README.md` (before the set-up: in `the-pages.md`).
+The details of every part, the pictures and what the reading found: `docs/reference/`, listed in its `README.md`.
 
 ### What is always true
 
