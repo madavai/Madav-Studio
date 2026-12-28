@@ -1,0 +1,8 @@
+[
+{"name":"pages: two rows on one page","given":{"do":"cut into pages","tiles":[{"id":"a","top":0,"height":200},{"id":"b","top":0,"height":200},{"id":"c","top":216,"height":200}],"pageHolds":500},"expect":{"pages":[["a","b","c"]]},"from":"rules of templates/dashfit.js"},
+{"name":"pages: the third row goes to the next page","given":{"do":"cut into pages","tiles":[{"id":"a","top":0,"height":200},{"id":"b","top":216,"height":200},{"id":"c","top":432,"height":200}],"pageHolds":500},"expect":{"pages":[["a","b"],["c"]]},"from":"rules of templates/dashfit.js"},
+{"name":"pages: a tall tile takes those beside it along","given":{"do":"cut into pages","tiles":[{"id":"a","top":0,"height":400},{"id":"b","top":0,"height":190},{"id":"c","top":206,"height":194},{"id":"d","top":416,"height":200}],"pageHolds":500},"expect":{"pages":[["a","b","c"],["d"]]},"from":"rules of templates/dashfit.js"},
+{"name":"pages: a heading never ends a page","given":{"do":"cut into pages","tiles":[{"id":"a","top":0,"height":300},{"id":"h","top":316,"height":50,"heading":true},{"id":"b","top":382,"height":300}],"pageHolds":400},"expect":{"pages":[["a"],["h","b"]]},"from":"rules of templates/dashfit.js"},
+{"name":"pages: a row taller than a page has one of its own","given":{"do":"cut into pages","tiles":[{"id":"a","top":0,"height":100},{"id":"b","top":116,"height":900},{"id":"c","top":1032,"height":100}],"pageHolds":500},"expect":{"pages":[["a"],["b"],["c"]]},"from":"rules of templates/dashfit.js"},
+{"name":"pages: nothing","given":{"do":"cut into pages","tiles":[],"pageHolds":500},"expect":{"pages":[]},"from":"rules of templates/dashfit.js"}
+]

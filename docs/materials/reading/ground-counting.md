@@ -1,0 +1,116 @@
+# Counting and data rules: what the reading found
+
+The part `packages/ground-counting`. Read from the Studio that exists at its state 1b653ab0, 27 December 2026, each file whole.
+
+## Its files today
+
+- `templates/judge.js` (648 lines): Business rules on a data source (when this, then mark, set or group): cleaned, tried, run over the rows, and written and read as a sentence in three languages.
+  - Holds pieces of other parts: Values and their cleaners: rules cleaned (lines 135-213); Words and the look: a rule as a sentence, read back, its words (lines 72-89, 460-644).
+  - Uses of a higher tier: Data source, Find, ideas and help.
+  - Written twice: templates/periods.js and core.js hold the same day arithmetic
+  - Worth knowing: Rules built, screen to come: the page (shell.html) does not load it. Reading a sentence back asks the phrase reader (labelled Find).
+  - Why this place: Running rules over rows is counting; a third of the file is the sentence a person builds.
+- `templates/pivot.js` (622 lines): The rules of a pivot table: what is kept of it, every total worked out from its rows, its order and shares, the sentence that says it, ready pivots, and where a field may be dropped.
+  - Holds pieces of other parts: Values and their cleaners: what is kept, cleaned, an older pivot read (lines 57-123, 420-447); Words and the look: it said in sentences (lines 506-543); Find, ideas and help: ready pivots for a source (lines 545-562); Chart: its forms: a part
+    moved between the boxes (lines 563-616).
+  - Worth knowing: Clean ground as it stands: who asks hands in the rows. It also writes the older way a chart keeps its fields, so charts depend on its inner form.
+- `templates/masters.js` (407 lines): Matches names written differently to one list of right names, says how sure it is and why, and remembers what a person accepted.
+  - Holds pieces of other parts: Values and their cleaners: what was accepted, cleaned and changed (lines 96-128); Words and the look: its sentences in three languages (lines 347-403).
+  - Uses of a higher tier: Data source.
+  - Worth knowing: Rules built, screen to come: the page (shell.html) does not load it. Looks up only for how two headings are compared.
+- `templates/newer.js` (309 lines): Compares a data source before and after a newer file: rows and columns new or gone, values never seen, figures far off, duplicates, totals that moved, each with what one can do.
+  - Holds pieces of other parts: Words and the look: its sentences in three languages (lines 59-78, 247-270, 307); Values and their cleaners: what is kept of a comparison, cleaned (lines 272-304).
+  - Uses of a higher tier: Data source, The shell.
+  - Worth knowing: Rules built, screen to come: the page (shell.html) does not load it. Needs the versions' and the data sources' rules.
+  - Why this place: Counting. It reads no file; it compares two tables that are already values.
+- `templates/profile.js` (285 lines): The facts of every column of a table (how many are empty, the smallest, the most common, what is far off, look-alikes) and what is wrong with the data, said in words.
+  - Holds pieces of other parts: Words and the look: findings and facts said in sentences (lines 178-207).
+  - Uses of a higher tier: Data source.
+  - Worth knowing: Looks up only for the rule of how two headings are compared (in sources.js); that rule should come down. Sentences are English only.
+  - Why this place: It reads no file: it counts over a table that is already values.
+- `templates/filters.js` (214 lines): The one rule of what a filter is: a list of names, a condition, the largest, a time that moves on. It cleans it, works out which rows pass, and says it in words.
+  - Holds pieces of other parts: Values and their cleaners: a filter cleaned (lines 44-71); Words and the look: the filter said in words (lines 183-209).
+  - Written twice: Its calendar arithmetic is done again, the other way, in filterways.js.
+  - Worth knowing: Its words are English, put into other languages from outside by pattern. It goes into downloaded files.
+  - Why this place: No screen, page or clock: values in, values out; a sheet, a page, a slide and a file all ask it.
+- `templates/datarules.js` (181 lines): Checks on a data source: proposes what each column should hold (never empty, one of a list, between two figures), finds the rows that do not, and says it in words.
+  - Holds pieces of other parts: Words and the look: a check and its result said in sentences (lines 147-163).
+  - Worth knowing: Its sentences are written here in English only, put together from pieces.
+- `templates/views/lib/widgets/ledger.js` (150 lines): Remembers a figure already worked out for the same data and the same question, so that it is counted once, and gives lists of lines a name and a print.
+  - Worth knowing: Pure. One memory for the whole page; it also counts work done, for the speed checks. Answers can be kept between visits through a keeper handed in.
+- `templates/names.js` (148 lines): The name of a value in a column: a workbook's 25% stays 25% as a name, one amount has one name, and names stand in their right order. It also picks which names a downloaded page may carry.
+  - Holds pieces of other parts: Hand on: a tile's names cut to what a file shows (lines 108-145).
+  - Uses of a higher tier: Filter, Chart: what every chart shares, Data source.
+  - Worth knowing: The second part knows every option of a tile, a pivot and a living block that keeps a name; each new one must be added there.
+  - Why this place: Naming, ordering and meeting of values is ground; the list of what a tile hands to a file is not.
+- `templates/views/lib/widgets/figures.js` (115 lines): The rules of right figures: an empty cell is no nought, how an average, a count or a smallest is worked out, which figure a label shows, and running totals, shares and changes on the year before.
+  - Holds pieces of other parts: Chart: what every chart shares: which figure a group's label shows (lines 54-67).
+  - Worth knowing: Pure. Some answers carry an English sentence, so words sit inside the counting.
+- `templates/views/lib/widgets/columns.js` (113 lines): Adds up a great many lines quickly by reading each column once as plain numbers, giving exactly the same sums as counting line by line.
+  - Worth knowing: Pure and ready to move. It remembers its columns by the very list it was handed, so the same list must keep being handed in.
+- `templates/board.js` (98 lines): The rules of a board to decide at: which card stands in which column, what each column's per cent makes of its figure, and the decision with its date.
+  - Holds pieces of other parts: Values and their cleaners: cleaning and moving of cards (lines 28-69); Words and the look: the foot's words in three languages (lines 87-95).
+  - Written twice: The small text cleaner is written again in stickers.js, anywhere.js, dive.js and more.
+  - Worth knowing: Holds its own words in three languages, outside the one list of words.
+  - Why this place: Neither. No drawing at all: values in, values out; the chart engine draws the board.
+- `templates/remark.js` (97 lines): Finds what is remarkable in charts’ figures (the largest, over half, fastest riser, who fell), says each in a sentence and makes a step of each.
+  - Holds pieces of other parts: Steps and motion: steps made (lines 81-92).
+  - Uses of a higher tier: Steps and motion.
+  - Why this place: Not Find (nothing is looked for by a person). The finding is counting with a sentence; only making the steps is Steps.
+- `templates/periods.js` (87 lines): Days grouped by year, quarter, month, week and day: which period a day belongs to, the one before and after, and how a period is written.
+  - Holds pieces of other parts: How a figure and a date are written: a period written in words, long and short (lines 27, 49-64, 80-84).
+  - Written twice: templates/core.js and judge.js hold the same count of days from a date
+  - Worth knowing: Month names and words are in English only here.
+- `templates/handle.js` (81 lines): The sums behind dragging a chart's own marks: a what-if on one bar, money poured from one bar into another with the total unchanged, and which month lies under the pointer.
+  - Holds pieces of other parts: Values and their cleaners: the marks a person moved, cleaned (lines 25-36); Words and the look: the sentence of a what-if or a plan (lines 73-78).
+  - Written twice: The limits of a what-if stand here and in views/lib/widgets/dctl.js.
+  - Worth knowing: The name says a control, the file is arithmetic.
+  - Why this place: No handle is drawn here: only sums and cleaners, asked by the chart drawings.
+- `engine/exact.py` (49 lines): Adds figures exactly, so a total is the same in any order, and rounds to whole units as the page does.
+  - Holds pieces of other parts: How a figure and a date are written: whole units (lines 44-48).
+  - Written twice: templates/exact.js: the same rule in another language.
+  - Worth knowing: Only the email report uses it.
+  - Why this place: A double of the page's exact decimals; three of its four rules add up, only the last rounds a figure for writing.
+- `templates/views/lib/widgets/order.js` (43 lines): The one rule of the order in which a chart's members stand: by figure, by name, as in the data, by another figure or by hand.
+  - Uses of a higher tier: Chart: what every chart shares.
+  - Worth knowing: Pure but for one look upward: the order as in the data is asked of plot.js, which belongs to charts. That small rule must come down with it.
+- `templates/stack.js` (37 lines): Works out where each part of a stacked column, bar or area begins and ends, so that no white line shows between parts.
+  - Worth knowing: Also used by a downloaded file. Its comment names a page script (views/lib/explore.js) that no longer exists.
+  - Why this place: Pure sums with no screen in them; it could as well stay beside the forms that ask it.
+- `templates/fileplay.js` (16 lines): Works out what a set of what-if sliders does to a figure: each per cent multiplied in, and which sliders were moved.
+  - Worth knowing: Its comment says it counts as the app counts, so the dashboard's own what-if may hold the same sum a second time.
+  - Why this place: It is one small sum, asked by a downloaded page and by a living block alike; nothing in it is about a file.
+
+## Its pieces in other files
+
+- Own columns, changes, headings, health: in `templates/sources.js`, lines 405-484, 569-748, 1353-1411.
+- Lines let through, sums, order: in `templates/views/lib/widgets/lines.js`, lines 217-439.
+- Rows filtered, searched and ordered; what a filter offers: in `templates/grid.js`, lines 75-260.
+- Kind of work, vendor names, totals: in `engine/ingest/chargeback.py`, lines 131-261.
+- Two states of a sheet compared: in `templates/versdiff.js`, lines 14-128.
+- Budget, burn-down, break-even: in `templates/blocks.js`, lines 3108-3202.
+- What counts as a spike or a record, and which period is over: in `templates/notice.js`, lines 32-117.
+- Records, pace, stock: in `templates/blocks.js`, lines 2190-2271.
+- Adding up, order: in `templates/viewer.js`, lines 88-158.
+- Series: in `templates/canvas/guides.js`, lines 1076-1144.
+- Goal, borders, change, the same months a year before: in `templates/views/lib/widgets/goal.js`, lines 29-85.
+- Forecast, outlier: in `templates/blocks.js`, lines 1788-1840.
+- Rows and columns of two states matched: in `templates/versions.js`, lines 95-135.
+- Which grouping comes next and what each level shows: in `templates/dive.js`, lines 20-58.
+- Front page totals: in `templates/ingest.js`, lines 1121-1156.
+- The totals: in `engine/report.py`, lines 206-239.
+- Which months a frame shows, what each act does: in `templates/timeplay.js`, lines 27-60.
+- A name matched to a country, the five steps: in `templates/views/lib/widgets/fillmap.js`, lines 18-50.
+- Which period is over, whether a figure can only grow: in `templates/views/lib/widgets/noted.js`, lines 10-36.
+- Does a line pass the filters; the what-if's factor: in `templates/views/lib/widgets/dctl.js`, lines 168-193.
+- Sort: in `templates/canvas/guides.js`, lines 723-746.
+- Table as figures: in `templates/canvas/tabletools.js`, lines 16-37.
+- Which years and months may be compared, and the two chosen: in `templates/thennow.js`, lines 18-39.
+- Figures of a joined source: in `templates/views/sheet.js`, lines 10-28.
+- Exact adding: in `templates/exact.js`, lines 37-54.
+- The period of each line: in `templates/views/lib/widgets/times.js`, lines 35-49.
+- An own order begun, laid on the values there are now, and kept: in `templates/sortcard.js`, lines 11-20.
+- Totals, averages and changes of a column: in `templates/views/lib/widgets/tablook.js`, lines 52-61.
+- Figures of several measures or years side by side: in `templates/views/lib/widgets/beside.js`, lines 19-27.
+- Which word a total needs, and which form fits: in `templates/howmade.js`, lines 16-20, 31.
+- A press on a mark: in `templates/views/lib/widgets/dctl.js`, lines 248-252.

@@ -1,0 +1,137 @@
+# Chart: what every chart shares: what the reading found
+
+The part `packages/object-chart`. Read from the Studio that exists at its state 1b653ab0, 27 December 2026, each file whole.
+
+## Its files today
+
+- `templates/styles/portal.css` (3,117 lines): The look inside a page: dashboards, charts, tables, home, data source, slide read.
+  - Holds pieces of other parts: Chart: its forms: forms (lines 867-1063); Table: table (lines 1552-1577); The shell: home (lines 1895-2067); A grid: placing tiles (lines 2082-2108); A free page: canvas, twin (lines 2211-2378); Parts of the screen: window, twin (lines
+    2729-2780); Data source: its page (lines 3019-3073).
+  - Written twice: Menu, rail, window, field, card, canvas: shell.css
+  - Worth knowing: Leftovers of removed pages (420-693). Names fa- serve home and chart art.
+  - Why this place: Split it; charts are only a part. Cut: main blocks only.
+  - The reader was not sure of its place.
+- `templates/views/lib/widgets/model.js` (874 lines): Two things in one: shared parts for any chart far from its page (countries, chart as a file's panel, picking a source, stickers), then the start of the chart engine with its forms, measures and controllers.
+  - Holds pieces of other parts: Bring in: typed figures, sources, new chart (lines 162-387).
+  - Uses of a higher tier: The shell, Dashboard, Parts of the screen.
+  - Worth knowing: Waking another page's engine (367) mounts that page.
+  - Why this place: Chart. The list of a page's tiles is only read here.
+- `templates/views/lib/widgets/options.js` (834 lines): Every option of a chart as plain values and how each is set, the window that makes a new chart, small drawings of the forms, and a dashboard handed to its downloaded file.
+  - Holds pieces of other parts: Parts of the screen: the window Create a chart (lines 440-558); Chart: its forms: small drawings (lines 559-649); Hand on: the dashboard for its file (lines 652-831).
+  - Uses of a higher tier: Dashboard, Right panel, Parts of the screen.
+  - Written twice: What a form can do is listed also in model.js and templates/stand.js.
+  - Worth knowing: The last stretch of the one engine: it closes it. A new option needs both its row and its setter.
+- `templates/views/lib/widgets/lines.js` (575 lines): Cleans a chart's description, says why one cannot be drawn, finds the lines it counts under every filter and adds them up; also titles, colours and a press on a mark.
+  - Holds pieces of other parts: Counting and data rules: lines let through, sums, order (lines 217-439).
+  - Uses of a higher tier: Dashboard, Right panel, Steps and motion, Parts of the screen.
+  - Worth knowing: A stretch of the one engine. Which view is in force sits in shared names switched while a chart is drawn.
+  - Why this place: The cleaner is the chart's; it knows every form and thing a tile can hold.
+- `templates/stand.js` (260 lines): The rules of where a chart's fields stand: which boxes each form has, what a field dropped or moved makes of the chart, which option belongs in which card, and the sentence that says the chart.
+  - Worth knowing: Its list of forms must agree with the engine's own: a new form needs both. Cards are recognised by the keys of the options.
+  - Why this place: No screen in it, yet it is all about charts and their forms, which the ground may not know.
+- `templates/views/lib/widgets/plot.js` (225 lines): What every drawn chart asks: colours of a rise and a fall, room for the figures, scales with noughts, which form cannot show figures below zero, names along an axis.
+  - Holds pieces of other parts: Words and the look: whether less of a measure is better, read from its name in three languages (lines 47-68).
+  - Worth knowing: The order as in the data (line 120) is asked by the ground's order rule and must go down. One watcher of sizes serves every chart.
+- `templates/views/lib/widgets/headdraw.js` (202 lines): Draws the head of every chart: its form button, Measure, By, filter, the three dots and their menu, the same in the app and in a downloaded page.
+  - Holds pieces of other parts: Hand on: a picture put on the clipboard (lines 114-121).
+  - Uses of a higher tier: Parts of the screen.
+  - Written twice: The small makers of an element and an icon stand in it twice.
+  - Worth knowing: Lines 176-199 are for checks, by their comment. One shared place says which list stays open while ticking.
+- `templates/notice.js` (175 lines): Finds a spike, a drop, a record or a broken trend in a chart's figures by fixed rules, and says it in one line under the chart's head.
+  - Holds pieces of other parts: Counting and data rules: what counts as a spike or a record, and which period is over (lines 32-117); Words and the look: the sentence, by language (lines 118-130).
+  - Uses of a higher tier: The shell.
+  - Written twice: Its calendar (days in a month, day of the week) stands beside that of filters.js.
+  - Worth knowing: The English sentences here are a second copy, used when the register is not there.
+- `templates/chartcards.js` (172 lines): The right panel's cards for a chart: its fields, the boxes they are dropped into, the part in hand, the sentence. It also finds which part of a drawn chart was pressed and lights it.
+  - Uses of a higher tier: Data source, Right panel, The shell.
+  - Written twice: Same job as templates/pivotcards.js for the pivot.
+  - Worth knowing: Takes the icons of kinds of field from the data source process. It finds parts by class names of the drawings: a renamed class breaks it silently.
+  - Why this place: The cards are the chart's own but written in the panel's language.
+- `templates/views/lib/widgets/axes.js` (169 lines): Works out the two scales of a chart that has two, the trend line, and the marks of a figure cut at a scale's end; and draws the Combined chart.
+  - Holds pieces of other parts: Chart: its forms: the Combined chart (lines 110-168).
+  - Written twice: Combined repeats much of what coldraw.js does for columns with a line.
+  - Worth knowing: Used by a downloaded file too. The second half is handed everything it needs.
+  - Why this place: The larger half is shared by several forms; only the last stretch is one form.
+- `templates/glass.js` (157 lines): A round lens moved over any chart, on a slide or a dashboard, that shows the same figures a year before.
+  - Uses of a higher tier: Filter, Parts of the screen, Dashboard.
+  - Worth knowing: The rules (24-73) are pure, the drawing is 75-153. It asks whether it stands on a slide or a dashboard only for the switch. It finds a chart's body by class names, so a change in how charts are drawn breaks it silently.
+  - Why this place: It works while reading as well as presenting, always over a chart, drawing that chart a second time.
+- `templates/views/lib/widgets/chead.js` (136 lines): Decides what stands in a chart's head and in its three dots, on a dashboard, on a slide and in a downloaded file, and in which order.
+  - Worth knowing: Pure rules. It still knows the places by name (dash, slide, file) in some words and in the starting switch, against the rule that a thing does not know where it stands.
+- `templates/views/lib/widgets/optrows.js` (126 lines): Turns the options of a chart into rows of the right panel, once for every place that shows them.
+  - Uses of a higher tier: Right panel, Parts of the screen, The shell.
+  - Worth knowing: It knows by a pattern of keys which options hold a person's own words; a new one of that kind must be added or it is translated.
+  - Why this place: It stands between the chart, which says its options as plain values, and the panel, which draws rows; it could as well be the panel's.
+- `templates/views/lib/widgets/goal.js` (125 lines): The one rule of a figure and its goal: how much of it is reached, green, amber or red, the words that say so, and the drawing with a bar, a ring or a line.
+  - Holds pieces of other parts: Counting and data rules: goal, borders, change, the same months a year before (lines 29-85); Chart: its forms: the figure with its goal, drawn (lines 86-122).
+  - Written twice: The breaks of a line at an empty month (line 104) are written again; coldraw.js has the same.
+  - Worth knowing: Used by a downloaded file as well.
+  - Why this place: Its own comment and the engine use the rule for several forms, not one.
+- `templates/callouts.js` (99 lines): Notes pinned to one point of a chart: where each note stands, its arrow, and hiding it while its point is filtered out.
+  - Holds pieces of other parts: Values and their cleaners: what is kept of a note, and which notes have their point now (lines 22-42).
+  - Worth knowing: It asks the slide's drawing part for the rule that names a chart's part: that rule belongs in the ground. It watches the chart and draws itself again whenever it changes.
+- `templates/stickers.js` (95 lines): Ready operations put on a chart by one drop and peeled off again: against last year, top 3, share of the total, running total.
+  - Worth knowing: Pure. It changes a chart only through the rule handed to it, so the chart's own checks stay in force.
+  - Why this place: Neither. A sticker is a named setting of a chart's own options; it draws nothing and works nothing out.
+- `templates/working.js` (91 lines): Hold a press, or the key W, and every figure on the page shows a card saying where it comes from: file, rows, sum, filters.
+  - Holds pieces of other parts: Words and the look: the working said in sentences (lines 17-35).
+  - Written twice: Writing a count with separators by language (line 21) is done apart from the one way figures are written.
+  - Worth knowing: It listens to the whole document for the key W and swallows the click that ends a hold.
+  - Why this place: It explains figures on slides and dashboards alike, so it is close to a tool; none in the blueprint fits better.
+- `templates/views/lib/widgets/noted.js` (88 lines): Gathers, period by period, the figures a chart is really drawn from, so that the line under its head speaks of those and never of a count of its own.
+  - Holds pieces of other parts: Counting and data rules: which period is over, whether a figure can only grow (lines 10-36).
+  - Worth knowing: A stretch of the one engine. It gets its lines by running a chart's drawing up to the point where it would count: the two must stay in step.
+- `templates/thennow.js` (68 lines): Draws one chart for two periods, one over the other, with a slider that wipes from then to now.
+  - Holds pieces of other parts: Counting and data rules: which years and months may be compared, and the two chosen (lines 18-39).
+  - Written twice: Its month names and month list are the same as in templates/timeplay.js.
+  - Worth knowing: templates/editor/thennow.js is another file of the same name. It draws a chart twice by waking the engine of the page its figures come from.
+- `templates/views/lib/widgets/times.js` (68 lines): Lets a chart run by day, week, month, quarter or year, and shows years beside each other.
+  - Holds pieces of other parts: Counting and data rules: the period of each line (lines 35-49).
+  - Worth knowing: A stretch of the one engine. It adds fields to the engine's table while reading, a hidden effect.
+  - Why this place: The periods themselves are counted elsewhere; this teaches the chart engine to use them and changes the engine's own tables of fields.
+- `templates/views/lib/widgets/small.js` (66 lines): Draws very small charts (bars, columns, one bar in parts) for a home tile, and lays a design theme on whatever holds charts.
+  - Holds pieces of other parts: Design theme and templates: the theme a dashboard wears, laid on its holder; a table heading's tint (lines 44-63).
+  - Uses of a higher tier: Design theme and templates, The shell.
+  - Worth knowing: The dressing with a theme has nothing to do with small charts; a data source's page asks it too.
+- `templates/editor/notes.js` (50 lines): The card Callouts: a note pinned to a point of a chart by a click, its words typed in the card.
+  - Uses of a higher tier: Right panel.
+- `templates/views/lib/widgets/beside.js` (49 lines): Shows two or three measures, or two years, beside each other in one chart, and lets a press on the legend put a colour away.
+  - Holds pieces of other parts: Counting and data rules: figures of several measures or years side by side (lines 19-27); Chart: its forms: bars beside each other (lines 28-36).
+  - Worth knowing: The measures' names are held in one shared place while a chart is drawn, so two charts must not be drawn at the same time.
+  - Why this place: It serves five forms and the legend of all of them; only the bars are drawn here.
+- `templates/views/lib/widgets/ways.js` (46 lines): Lets a chart show a value as an average, a count, how many different ones, the smallest or the largest instead of a sum.
+  - Written twice: The pivot has the same ways for its own values.
+  - Worth knowing: A stretch of the one engine. It adds measures to the engine's table while a chart is being read, which later code relies on. It lists the forms it works for (line 9): a new form must be added.
+  - Why this place: The sums are in the ground already; this makes the engine's measures out of them and says why a choice does not fit a form.
+- `templates/editor/thennow.js` (36 lines): The card Then and now of a chart: its switch and the two periods compared.
+  - Uses of a higher tier: Right panel, Dashboard.
+  - Written twice: editor/timeplay has the same card, switch and menu.
+- `templates/editor/timeplay.js` (32 lines): The card Play through time of a monthly chart: its switch and its speed.
+  - Uses of a higher tier: Right panel, Dashboard.
+  - Written twice: editor/thennow has the same card, switch and menu.
+  - Why this place: It is a value of a chart, drawn by the chart; no controller stands on the page.
+- `templates/views/lib/widgets/partcol.js` (29 lines): Gives one part of a chart, or a rise, a fall or the whole, a colour of its own, laid on once the chart is drawn.
+  - Worth knowing: It finds the marks by the class names of the forms and a member by what its hover card says: a new form is not coloured until its class is added here.
+- `templates/editor/chartpart.js` (28 lines): A press on a part of a chart (axis, column, legend) opens that part’s card in the panel and lights the part.
+  - Uses of a higher tier: Right panel.
+
+## Its pieces in other files
+
+- Add a chart, its values: in `templates/editor/drawing.js`, lines 197-562.
+- What the engine answers: in `templates/views/lib/widgets/reading.js`, lines 300-524.
+- One chart drawn: in `templates/views/lib/widgets/kpi.js`, lines 141-348.
+- Engine joined to rows: in `templates/views/lib/kpihost.js`, lines 122-302.
+- Forms it can take: in `templates/views/lib/widgets/heads.js`, lines 231-316.
+- The Chart card: in `templates/editor/pane.js`, lines 192-266.
+- Linked chart: in `templates/canvas/renderer.js`, lines 618-690.
+- Small sums shared by these forms, and a table's sheet for a download (lines 20-36): in `templates/views/lib/widgets/more.js`, lines 5-55.
+- Fills to a figure: in `templates/editor/shapes.js`, lines 117-165.
+- A chart linked to a table: in `templates/views/lib/widgets/tables.js`, lines 84-125.
+- Reading to a chart: in `templates/editor/phrase.js`, lines 16-54.
+- The smooth curve, a figure's small course, breaks at gaps: pure, used by many drawings: in `templates/views/lib/widgets/coldraw.js`, lines 204-235.
+- What a mark stands for and offers: in `templates/views/lib/widgets/markmenu.js`, lines 13-36.
+- Which months and lines a goal is counted from: in `templates/views/lib/widgets/goals.js`, lines 1-21.
+- The chart a column makes: in `templates/views/lib/widgets/inserts.js`, lines 65-80.
+- Which figure a group's label shows: in `templates/views/lib/widgets/figures.js`, lines 54-67.
+- Figures for a chart: in `templates/sketch.js`, lines 188-197.
+- The line itself: in `templates/stamp.js`, lines 14-18.

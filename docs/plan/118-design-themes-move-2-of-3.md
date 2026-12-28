@@ -1,0 +1,88 @@
+# 118. Design themes: move 2 of 3
+
+- State: Wish
+- When: Later
+- Stage: 6. The tools are cut and moved
+- Waits for: 117
+
+## What we agreed
+
+One small move for "Design theme and templates" (`packages/tool-themes`): 6 pieces cut out of other files. What a presentation or a dashboard wears. What each of them does is not changed.
+
+The move list:
+
+1. Take `old-studio/templates/present/pages.js`, lines 1-97 (about 97 lines): main page's drawing, cover, closing.
+   Put into `packages/tool-themes/src/pages-main-page-drawing.ts`.
+2. Take `old-studio/templates/present/shapes.js`, lines 118-146 (about 29 lines): a theme's colours on a page as a slide. Steps 92 and 108 took stretches out of this file before: the lines are those of the file as it was read.
+   Put into `packages/tool-themes/src/shapes-theme-colours-page.ts`.
+3. Take `old-studio/templates/register.for-tool-themes.json`: the six sections of a theme. Step 57 cut it out of `register.json` (lines 484-491 of that file as it was read).
+   Put into `packages/tool-themes/src/register-json-six-sections-theme.ts`.
+4. Take `old-studio/templates/shell/templates.js`, lines 210-361 (about 152 lines): templates, themes.
+   Put into `packages/tool-themes/src/templates-themes.ts`.
+5. Take `old-studio/templates/shell/templates.js`, lines 1034-1106 (about 73 lines): template files.
+   Put into `packages/tool-themes/src/templates-template-files.ts`.
+6. Take `old-studio/templates/views/lib/widgets/small.for-tool-themes.js`: the theme a dashboard wears, laid on its holder; a table heading's tint. Step 83 cut it out of `small.js` (lines 44-63 of that file as it was read).
+   Put into `packages/tool-themes/src/small-theme-dashboard-wears.ts`.
+
+A piece is first cut out inside the old folder and the checks are run. Then it is moved, made TypeScript, and the checks are run again. The file it came from reaches it through the bridge. The line numbers are from the reading. The new names are proposals: a clearer name is
+written on this step.
+
+## Why you want it
+
+So that everything about "Design theme and templates" has one home, can be understood alone, and can be changed without touching the rest.
+
+## Good looks like
+
+- Every row of the list stands at its new place.
+- Each new file is TypeScript, with its types.
+- The old folder no longer holds what moved.
+- None of the new files uses anything of a higher tier.
+- The part is used only through its front door.
+- You open the Studio and it behaves as before. Every check passes.
+- The list of every file's place shows these rows as moved.
+
+## Ifs and buts
+
+- A stretch cannot be cut out without changing what the app does: it stays where it is, and the reason is written on this step.
+- Something it needs has not moved yet: that stays in the old folder and is reached through the bridge.
+- A check that passed before fails after the move: the step is not accepted. The check is never changed by whoever builds.
+- A row of the list turns out to be wrong (the place, or the lines): nothing is moved on a guess. The question goes to the coordinator, the recommended answer first.
+
+## Not included
+
+Anything that is not a row of the list. Making one what is written twice (stage 8). Any new ability. Any change to what a person sees.
+
+---
+
+## How we got there
+
+(one short line for each point that mattered, "None." where there was none; nothing is built from this part)
+
+### You asked
+
+27 December 2026: "Finish, then convert". 27 December 2026: "Madav-Studio is home". 27 December 2026: "Yes, this way" (one part at a time, checked after each, the ground first). 27 December 2026: "Smaller cards" (each step carries its own exact list: what is taken from the copy,
+and where it is put).
+
+### Agent understood
+
+One small move: the rows of the list are taken from the copy and put at their new place as they are, not written again.
+
+### Options and advice
+
+None.
+
+### Turned down, and why
+
+None.
+
+### Still open
+
+None.
+
+## Reference
+
+`docs/blueprint.md`, chapter 3. The details: `docs/reference/`. Stage 6 of the plan: The tools are cut and moved. What the reading found for this part, file by file: `docs/materials/reading/tool-themes.md`. This is move 2 of 3 for this part.
+
+## Tried
+
+None.

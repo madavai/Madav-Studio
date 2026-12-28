@@ -1,0 +1,14 @@
+[
+{"name":"Enter keeps, cleaned and cut to 12 letters","given":{"name_now":"Old name","typed":"  A   new name that is long ","ended_by":"Enter","most_letters":12},"expect":{"kept":"A new name t","times_kept":1},"from":"tools/check-inplace.mjs"},
+{"name":"a press elsewhere keeps","given":{"name_now":"Old name","typed":"Kept","ended_by":"press elsewhere"},"expect":{"kept":"Kept"},"from":"tools/check-inplace.mjs"},
+{"name":"Escape gives the old name back","given":{"name_now":"Old name","typed":"Dropped","ended_by":"Escape"},"expect":{"name":"Old name","anything_else_shut":false},"from":"tools/check-inplace.mjs"},
+{"name":"only spaces are an empty name","given":{"name_now":"Old name","typed":"   ","ended_by":"Enter"},"expect":{"name":"Old name","said":"A name cannot be empty: “Old name” stays."},"from":"tools/check-inplace.mjs"},
+{"name":"an empty name where the thing has its own","given":{"name_now":"Old name","typed":"","ended_by":"Enter","own_name":"Its own"},"expect":{"name":"Old name","said":"A name cannot be empty. Type “Its own” to give its own name back."},"from":"tools/check-inplace.mjs"},
+{"name":"a thing with no name left with none","given":{"name_now":"","typed":"","ended_by":"Enter"},"expect":{"name":"","said":null},"from":"tools/check-inplace.mjs"},
+{"name":"the same name with other spaces changes nothing","given":{"name_now":"Old name","typed":" Old  name ","ended_by":"Enter"},"expect":{"name":"Old name","times_kept":0},"from":"tools/check-inplace.mjs"},
+{"name":"a name its place refuses","given":{"name_now":"Old name","typed":"Taken","ended_by":"Enter","place_refuses":true},"expect":{"name":"Old name"},"from":"tools/check-inplace.mjs"},
+{"name":"Tab keeps and goes on to the next name","given":{"name_now":"Old name","typed":" St ","ended_by":"Tab","tab_goes_on":true},"expect":{"kept":"St","next":"the next name"},"from":"tools/check-inplace.mjs"},
+{"name":"the page is drawn again while typing","given":{"name_now":"Old name","typed":"Drawn again","ended_by":"page redrawn"},"expect":{"kept":"Drawn again"},"from":"tools/check-inplace.mjs"},
+{"name":"a field that always stands, left empty","given":{"name_now":"Two","typed":"","ended_by":"press elsewhere"},"expect":{"name":"Two","said":"A name cannot be empty: “Two” stays."},"from":"tools/check-inplace.mjs"},
+{"name":"a field that always stands, left as it was","given":{"name_now":"Two","typed":"Two","ended_by":"press elsewhere"},"expect":{"times_kept":0},"from":"tools/check-inplace.mjs"}
+]

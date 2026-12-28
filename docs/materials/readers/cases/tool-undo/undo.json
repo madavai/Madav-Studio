@@ -1,0 +1,15 @@
+[
+{"name":"undo twice, redo once","given":{"states":["a","b","c","d"],"do":["undo","undo","redo"]},"expect":{"shown":["c","b","c"],"steps_left":2},"from":"tools/check-history.mjs"},
+{"name":"nothing done","given":{"states":["a"],"do":["undo"]},"expect":{"shown":["a"],"undo":"grey","redo":"grey"},"from":"tools/check-history.mjs"},
+{"name":"a new act after undo empties Redo","given":{"states":["a","b","c"],"do":["undo","change to e"]},"expect":{"redo":"grey"},"from":"tools/check-history.mjs"},
+{"name":"one setting changed at 0, 0.5 and 1.3 seconds","given":{"same_setting":true,"at_seconds":[0,0.5,1.3]},"expect":{"steps":1},"from":"tools/check-history.mjs"},
+{"name":"one setting changed at 0 and 1.0 seconds","given":{"same_setting":true,"at_seconds":[0,1.0]},"expect":{"steps":2},"from":"tools/check-history.mjs"},
+{"name":"two settings changed close together","given":{"settings":["fill","line"],"at_seconds":[0,0.1]},"expect":{"steps":2},"from":"tools/check-history.mjs"},
+{"name":"the same setting with another act between","given":{"acts":["fill at 0","move at 0.05","fill at 0.1"]},"expect":{"steps":3},"from":"tools/check-history.mjs"},
+{"name":"52 acts","given":{"acts":52},"expect":{"steps_kept":50},"from":"tools/check-history.mjs"},
+{"name":"undo ends a run of one setting","given":{"acts":["fill at 0","undo","fill at 0.1"]},"expect":{"steps":1,"second_fill":"a step of its own"},"from":"tools/check-history.mjs"},
+{"name":"a message's Undo half a second after the act","given":{"act_at":1.0,"asked_at":1.5},"expect":{"undo_in_message":true},"from":"tools/check-history.mjs"},
+{"name":"a message said 0.801 seconds after the act","given":{"act_at":1.0,"asked_at":1.801},"expect":{"undo_in_message":false},"from":"tools/check-history.mjs"},
+{"name":"a long text typed on a full line","given":{"line_length":3,"acts":["a","b","typing six words"]},"expect":{"oldest_step_still_there":"a"},"from":"tools/check-history.mjs"},
+{"name":"a colour tried and cancelled","given":{"acts":["try red","cancel"]},"expect":{"steps":0,"redo":"grey"},"from":"tools/check-history.mjs"}
+]

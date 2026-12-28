@@ -1,0 +1,23 @@
+[
+{"name":"3 months","given":{"rule":{"last":3,"of":"month"}},"expect":{"words":"Last 3 months"},"from":"tools/check-filters.mjs"},
+{"name":"year so far","given":{"rule":{"last":1,"of":"year"}},"expect":{"words":"This year so far"},"from":"tools/check-filters.mjs"},
+{"name":"last year","given":{"rule":{"last":1,"of":"year","before":1}},"expect":{"words":"Last year"},"from":"tools/check-filters.mjs"},
+{"name":"quarters","given":{"rule":{"last":2,"of":"quarter"}},"expect":{"words":"Last 2 quarters"},"from":"tools/check-filters.mjs"},
+{"name":"a time with a month of it","given":{"rule":{"last":1,"of":"year","names":["2026-02"]}},"expect":{"words":"This year so far, Feb 2026"},"from":"tools/check-filters.mjs"},
+{"name":"at least","given":{"rule":{"atLeast":1000}},"expect":{"words":"at least 1,000"},"from":"tools/check-filters.mjs"},
+{"name":"at most","given":{"rule":{"atMost":5}},"expect":{"words":"at most 5"},"from":"tools/check-filters.mjs"},
+{"name":"between","given":{"rule":{"atLeast":1000,"atMost":2000}},"expect":{"words":"1,000 to 2,000"},"from":"tools/check-filters.mjs"},
+{"name":"largest rows","given":{"rule":{"topRows":10}},"expect":{"words":"the 10 largest"},"from":"tools/check-filters.mjs"},
+{"name":"average","given":{"rule":{"aboveAverage":true}},"expect":{"words":"above average"},"from":"tools/check-filters.mjs"},
+{"name":"one name","given":{"rule":{"names":["Rome"]}},"expect":{"words":"Rome"},"from":"tools/check-filters.mjs"},
+{"name":"two names","given":{"rule":{"names":["Rome","Paris"]}},"expect":{"words":"Rome, Paris"},"from":"tools/check-filters.mjs"},
+{"name":"three names are counted","given":{"rule":{"names":["a","b","c"]}},"expect":{"words":"3 chosen"},"from":"tools/check-filters.mjs"},
+{"name":"the empty one has words","given":{"rule":{"names":["a",""],"allBut":true}},"expect":{"words":"all but a, Not given"},"from":"tools/check-filters.mjs"},
+{"name":"all but three","given":{"rule":{"names":["a","b","c"],"allBut":true}},"expect":{"words":"all but 3 chosen"},"from":"tools/check-filters.mjs"},
+{"name":"contains","given":{"rule":{"contains":"berg"}},"expect":{"words":"contains “berg”"},"from":"tools/check-filters.mjs"},
+{"name":"two conditions","given":{"rule":{"beginsWith":"B","doesNotContain":"x"}},"expect":{"words":"begins with “B”, does not contain “x”"},"from":"tools/check-filters.mjs"},
+{"name":"largest by a figure","given":{"rule":{"largest":3,"by":"Sales"}},"expect":{"words":"the 3 largest by Sales"},"from":"tools/check-filters.mjs"},
+{"name":"ties are said","given":{"rule":{"largest":3},"rankingKept":5},"expect":{"words":"the 3 largest, 5 with ties"},"from":"tools/check-filters.mjs"},
+{"name":"no ties, nothing said","given":{"rule":{"largest":3},"rankingKept":3},"expect":{"words":"the 3 largest"},"from":"tools/check-filters.mjs"},
+{"name":"ties of rows","given":{"rule":{"topRows":2},"rankingKept":4},"expect":{"words":"the 2 largest, 4 with ties"},"from":"tools/check-filters.mjs"}
+]

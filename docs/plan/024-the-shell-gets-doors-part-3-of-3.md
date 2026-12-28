@@ -1,0 +1,72 @@
+# 24. The shell gets doors: part 3 of 3
+
+- State: Wish
+- When: Next
+- Stage: 2. The knots are opened
+- Waits for: 3
+
+## What we agreed
+
+The shell is one script cut into 21 files. In it a dashboard and a data source lie in one list and one record, and all keeping passes through the file of a person's slides.
+
+The list for this step:
+
+1. `old-studio/templates/shell/languages.js` (3,607 lines): The one list of the app's sentences in English, French and Spanish, and the fixed frames round a name, a figure or a date.
+   This file changed after it was read.
+
+A door is a short list at the top of a file: what it offers to other files, and what it uses from them. Nothing is moved, and nothing a person sees changes. After this, a file of this script can be taken out alone.
+
+## Why you want it
+
+Two processes share one record, and all keeping passes through one process's file. Neither can move before they are parted.
+
+## Good looks like
+
+- Every file of the list says at its top what it offers and what it uses.
+- No file of the list reaches into another, except through what that one offers.
+- You open the Studio and it behaves as before. Every check passes.
+
+## Ifs and buts
+
+- Work kept in the old one record: it is read as before; nothing a person kept is lost.
+- Two tabs open during the change: neither takes the other's work.
+- A row of the list turns out to be wrong (the place, or the lines): nothing is moved on a guess. The question goes to the coordinator, the recommended answer first.
+
+## Not included
+
+Anything that is not a row of the list.
+
+---
+
+## How we got there
+
+(one short line for each point that mattered, "None." where there was none; nothing is built from this part)
+
+### You asked
+
+27 December 2026: "Finish, then convert". 27 December 2026: "Madav-Studio is home". 27 December 2026: "Yes, this way" (one part at a time, checked after each, the ground first). 27 December 2026: "Smaller cards" (each step carries its own exact list: what is taken from the copy,
+and where it is put).
+
+### Agent understood
+
+One step of moving the Studio that exists into the new structure.
+
+### Options and advice
+
+None.
+
+### Turned down, and why
+
+None.
+
+### Still open
+
+None.
+
+## Reference
+
+`docs/blueprint.md`, chapter 3. The details: `docs/reference/`. Stage 2 of the plan: The knots are opened. This is part 3 of 3 of "The shell gets doors".
+
+## Tried
+
+None.
