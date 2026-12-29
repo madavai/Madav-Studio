@@ -38,7 +38,12 @@ Model: `claude-fable-5-2`. The session has the Madav-Studio repository alone, an
 ## Running
 
 - Step 300, the program for the routine of a move: worker `session_01R7sWULg5VLdHGcfphjWhCA` (`claude-opus-5-6` at `high`, started 08:09 UTC), branch `claude/step-300-a-program-does-the-routine-part-of-a-move`,
-  brief `docs/briefs/300-a-program-does-the-routine-part-of-a-move.md`. No pull request yet. When it reports built: start its reviewer at once, `claude-opus-5-6` at `high`, as hard as the doors' check was reviewed.
+  brief `docs/briefs/300-a-program-does-the-routine-part-of-a-move.md`. Pull request 91, head `b0cd753`, reported built at 09:07 UTC; reviewer `session_01R7sWUJtZWht76BM3Famatz` (`claude-opus-5-6` at `high`, started 09:07).
+  Both were told "The locks are on". The command is `node tools/move.mjs <step>`. Decided by the coordinator on the worker's question: a piece cut out of a joined script answers under one new name on the bridge, beginning with `cut`,
+  and the old file keeps one thin line a function; five conditions, each held by a test (only functions, the order of loading proven, downloaded files, the names counted, the page says it).
+  The worker's doubts, given to the reviewer to judge: on the plan's lines the program cuts 16 of stage 3's 164 stretches, 60 wait for the worker to give the lines, 88 are refused (35 for values);
+  old checks that load one old script alone turn red when a piece leaves it (13 of 56 in the trial); each made script holds its own copy of its part, so a store two pieces share would be doubled.
+  When the reviewer has judged them: the owner is told at the merge, in plain words, how much of the routine the program really takes.
   All of stage 2's sessions are archived. "Figures and dates" waits for it: it is the program's first real use, and its brief is written when step 300 is merged.
 
 - A worker's session cannot stop with a commit that is not pushed: ask a worker to commit only when all is decided, so that it pushes once.
