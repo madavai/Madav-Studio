@@ -34,7 +34,7 @@ jobs:
           KINDS: ${{ inputs.kinds }}
           PART: ${{ matrix.part }}/${{ strategy.job-total }}
       - name: The result, for the sum
-        if: ${{ always() }}
+        if: ${{ always() && matrix.part != 8 }}
         uses: actions/upload-artifact@v4
         with:
           name: result-${{ inputs.kinds }}-${{ matrix.part }}
