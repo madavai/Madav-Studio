@@ -1,3 +1,16 @@
+    /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+    offers: layCan, layHook, layOpen, placeCan, placeGo
+    uses head.js: copy, coreHeld, cv, E, edit, P, partChanged, partClean, SL, T
+    uses screen.js: say
+    uses drawing.js: chartWin, isPlace, placePick
+    uses gestures.js: focusSel
+    uses typing.js: canType, cropEnd, nodeOf, typeEnd, typeStart
+    uses tables.js: tbRowsH, tbSized
+    uses steps.js: menuShut
+    uses motion.js: ownSlide
+    uses ends.js: headWords
+    uses panel.js: isHead
+    */
     // ---- the card of slide layouts on a slide that stands (step SL1, observation 494; PORTAL.layouts, templates/layouts.js): what the card
     // asks of this screen, and what a press on an empty place does. The rule of which thing takes which place is the layouts' own
     function layCan() { return !!P.layouts && ownSlide() && !!SL.get(E.sid); }      // a slide of one's own that stands

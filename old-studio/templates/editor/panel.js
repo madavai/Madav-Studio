@@ -1,3 +1,37 @@
+    /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+    offers: bevIc, boxSaid, colourEdit, colourRow, colourRowO, cornerIc, fback, fchg, fdef, fileChip, fillIc, fkNow, fkSet, followOf, fontList,
+      fontStack, fput, fv, fWas, fxIc, gput, gsCtx, gstops, hardGround, hardNow, hardRow, hexIn, house, htmlRead, htmlSec, insNow, isHead, isMain,
+      litIc, logoSec, logoSrc, logoTake, lookCtx, lookSections, matIc, mixHex, one1, paintHead, paintPanel, paneFrame, picTile, reflIc, row, rows,
+      scBase, shIc, sizeSec, sizeWords, slideLogoSec, smpGround, syncMain, tokName, tokOf, turnRow, typoChip, weight, wFollow, whoNow, wput
+    uses head.js: animNow, biWhere, BLENDS, bringIn, C, chosen, CMPD_IC, colon, colourDef, copy, coreOn, cv, darkGround, DASH_NAMES, E, edit, eff, el,
+      ffOf, files, flush, fromFile, glyph, GN (set), groundNow, HEADZW, IC, icon, isEnd, KIC, lockNow, logosOf, look, LOOKK, MAIN_PT, NS, O_DASH,
+      objOf, P, pal, partChanged, PAT_NAMES, prefsPut, pushUndo, r2, refresh, restore, ROT, sameAs, SL_IC, snap, T, TEX_NAMES, TFXD, TH, themePart,
+      titleOf, TOKN, upNow, wearName, WHERE, WK
+    uses screen.js: deckNow, layout, paintTop, say
+    uses hero.js: heroCtx, heroHard, heroLg, heroLogo, heroMake, heroMid
+    uses ground.js: bgCard, bgPresets
+    uses insert.js: formGal, iconPick, newF, ptsCan, ptsEnd, ptsStart, shapeName
+    uses drawing.js: bbox, chAbout, chInto, chIntoOk, chSig, in2, isPlace, lenRows, nameOf, tbLinked, un
+    uses gestures.js: layersSet, paintLayers
+    uses typing.js: brush, cropEnd, cropStart, grow, level, nodeOf, paraRange, picSlot, spicsOf, textModel, wordsGet, wordsOn
+    uses tables.js: tbNow, tbSel
+    uses tabletools.js: cellWords, tbBrush, tbSaidOf
+    uses steps.js: act, stepMk, stepNo, stepSig
+    uses foot.js: ftSec
+    uses chartpart.js: cpLit
+    uses motion.js: moFor, moSig
+    uses recipes.js: rcSig
+    uses looks.js: lkSig
+    uses blocks.js: bkSig
+    uses shapes.js: manySig
+    uses ends.js: artIc, moveKey
+    uses sections.js: apartSaid, basicsCtx, basicsSections, followSec, onOv, sectCtx, sectFollow, sectKind, sectName, sectOf, sectSections,
+      slidesApart, slidesOwn
+    uses dashpanel.js: dashPanel
+    uses dashtable.js: handCtx, tbHere
+    uses pane.js: pageCtx, paneKind, paneSecs, paneWear
+    uses files.js: fxOf, objCtx
+    */
     // the panel's frame, the same for a slide's thing and a dashboard's tile (plan step U3): its head (icon, name, where it stands, its
     // quick actions, the cross) and its body
     function paneFrame() {

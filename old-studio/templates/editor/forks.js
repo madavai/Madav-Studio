@@ -1,3 +1,12 @@
+    /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+    offers: fkSec, wfRows, wfSync
+    uses head.js: C, colon, coreOn, cv, E, el, IC, icon, P, T
+    uses screen.js: say
+    uses steps.js: MENU, menuAt, menuShut, stepAt, stepEdit, stepIds, stepMk, stripObj
+    uses steptime.js: stTMenu
+    uses motion.js: ctlPut, mcEdit, mcOne, moPeers
+    uses figin.js: figHere
+    */
     // ---- a story that forks, steps with a condition on the data, controllers wired by a formula (group SC-I: plan rows FX3, FX4, FX6;
     // the owner's observation 174, X2 "A step asks the room. The answer chooses the next steps, and a map shows the path taken", X3 "A step
     // has a condition. Over budget, the warning step is in the story; under budget, it is skipped", X6 "Price × volume = revenue. Move any

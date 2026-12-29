@@ -1,3 +1,16 @@
+    /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+    offers: handTool, skArm, skDrop, skMake, skMove, skOn, skPress, skUp
+    uses head.js: BLK, C, colon, copy, coreOn, cv, E, edit, NS, O_DASH, P, r2, T
+    uses screen.js: say, sayOwn
+    uses dash.js: dashPlace, dashSay
+    uses insert.js: dashAdd1, ffGhost, freeMake, newF, ptsEnd, seedThing, toolSet
+    uses drawing.js: chEng, chPages, objMax
+    uses gestures.js: focusSel, inSlide
+    uses tables.js: tbBlank
+    uses blocks.js: blkAdd, blkCan, blkSeed
+    uses dashpanel.js: dFresh
+    uses dashtable.js: dtDel, dtEnd
+    */
     // ---- sketch to slide (plan step F17; the owner's observation 163, second round: "Sketch to slide" (rough finger drawings become
     // real, filled blocks and charts; a limited set of simple shapes)). A tool beside Freeform and Scribble: strokes drawn with a finger
     // or the pointer stay on the slide as they are drawn; the line at the top says what they read as, by the fixed rules of

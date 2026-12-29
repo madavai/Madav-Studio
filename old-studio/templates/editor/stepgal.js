@@ -1,3 +1,17 @@
+    /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+    offers: sgWin
+    uses head.js: C, chosen, CK_NAMES, CK_SIZE, colon, coreOn, E, edit, el, files, look, MO, O_DASH, objOf, P, pal, r2, T
+    uses screen.js: say, sayOwn
+    uses dash.js: dashSay
+    uses insert.js: addAt, toolSet
+    uses gestures.js: choose, focusSel
+    uses steps.js: enterOf, enterPut, menuShut, SIDE_W, stepCtxSet, stepEdit, stepIds, stripObj
+    uses stepparts.js: ptLargest, ptMarks, ptPut, ptStep
+    uses motion.js: ctlAdd, ctls, moCan, moDrive, slideIn
+    uses phrase.js: phLang
+    uses panel.js: one1
+    uses dashpanel.js: dFresh, dStepIn
+    */
     // ---- the Steps window and the Controllers window (plan step SG1; the owner's observation 175: "When selected in Slides, I want the
     // option to be shown on possibilities/different options to use it like Living blocks with the preview, and then you select that";
     // chosen "One window per chip" and "Gallery only"; observation 214: today's Controller menu "Delete from the code"). The Steps chip

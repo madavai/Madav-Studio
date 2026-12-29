@@ -1,3 +1,22 @@
+    /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+    offers: animSecOf, artIc, artKind, endCtx, endIsOff, endMade, endOff, endSections, endTake, fileAs, filePicRow, headWords, moveKey, ownObjs,
+      paintEnd, paintUp, partBack, partOf, playEnd, slideActs, slideCtx, slideSections, stayRow, upMini, upView
+    uses head.js: animNow, asFile, biWhere, C, colon, copy, coreOn, cv, DIR_IC, E, edit, editable, el, facts, ffOf, fileOf, files, finish, flush,
+      fromFile, histStep, IC, icon, isEnd, keep, KIC, LAYS, lockNow, logosOf, look, objOf, P, pal, partChanged, placeName, PPT, pushUndo, PX, refresh,
+      scratchOf, SHEET_ACC, SL, SL_IC, snap, T, TH, themePart, themeParts, titleOf, upNow, wearGone, wearHit, wearName, wearSet, wordsWas
+    uses screen.js: deckNow, dkTitle, endDo, layout, paintStrip, paintTop, roleObj, roleWords, say, wordsOf
+    uses ground.js: bgCard
+    uses insert.js: galAt
+    uses drawing.js: drawAll, in2, nameOf, un
+    uses gestures.js: choose, focusSel, members
+    uses typing.js: cropEnd, picSlot, spicsOf, typeEnd
+    uses steps.js: MENU, menuAt, menuShut
+    uses foot.js: ftRow
+    uses looks.js: lkCtxGet, lkCtxSet, looksSec
+    uses layoutcard.js: layCan, layOpen
+    uses panel.js: followOf, isHead, one1, paintPanel, sizeWords, tokName
+    uses files.js: fileTake, sheetCan, sheetTake
+    */
     // ---- a cover and a closing page (step S7; the mock's Cover-scratch, Cover and Closing): the switch over the slide says which is in
     // force, designed here or the theme's own presentation file; a file chosen there, dropped on the slide or in the panel is read by the
     // same rules as before (its first slide kept whole, with its animations and its transition: templates/brand.js, `one`) and kept with

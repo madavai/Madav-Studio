@@ -1,3 +1,14 @@
+    /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+    offers: wnCan, wnGet, wnIntoSec, wnKey, wnPair, wnSec, wnSet, wnTile, wnTileGet, wnTileSet
+    uses head.js: C, chosen, coreOn, cv, E, edit, el, IC, icon, O_DASH, T
+    uses screen.js: say
+    uses dash.js: dashSay
+    uses insert.js: galAt, gb, isLine, shapeArt, shapeName
+    uses drawing.js: isPlace
+    uses typing.js: cropEnd, cropStart
+    uses panel.js: one1
+    uses dashpanel.js: dAbout, dFresh
+    */
     // ---- any shape as a window (plan step SH8; the owner's observation 172, idea 8: "Put a picture, a chart or a live object inside any
     // shape, a blob or a star as well as a circle, and move it behind the window to frame it"). The card Window of a picture, a chart, a
     // live object and a living block: its Shape (the gallery of every shape, None first: the window's form is the canvas's one rule,

@@ -1,3 +1,9 @@
+    /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+    offers: spGet, spOn, spOver, spPut, spSec, spSeedAll, spStep, spTile
+    uses head.js: C, colon, coreOn, cv, E, edit, el, look, P, T
+    uses screen.js: say
+    uses steps.js: stepAt, stepById, stepEdit, stepMk, stepNo, stripObj
+    */
     // ---- a spotlight step (plan step ST7; the owner's observation 174, "S9 spotlight": "A step lights a place on the slide, not a thing: a
     // circle of light glides from one spot to the next and the rest goes dark"). The strip's Outside the step says Spotlight (`out` "spot");
     // each step keeps its stop (`sl`: its middle and size in inches, its shape), taken once from where its things stand when the spotlight is

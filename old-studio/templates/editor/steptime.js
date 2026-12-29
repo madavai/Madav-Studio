@@ -1,3 +1,10 @@
+    /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+    offers: stTChartRow, stTMenu, stTMonths, stTPaceRows, stTSaid, stTWaitRows
+    uses head.js: C, colon, coreOn, E, el, IC, icon, O_DASH, objOf, P, T
+    uses screen.js: say
+    uses steps.js: MENU, menuAt, menuShut, stepAt, stepEdit, stepHold, stepIds, steppable, stepThings, stripObj, tileSteps
+    uses thennow.js: tnMonths
+    */
     // ---- a chart's months as steps, a step that waits for a guess, record my pace (group SC-H: plan rows ST5, ST9, ST8; the owner's
     // observation 174, round two: S7 "Each click adds one month. The chart is its own step strip: no strip to build", S11 "The step moves
     // on only when the room has answered: set your guess, then the slide reveals the answer and how close you were", S10 "Walk the steps

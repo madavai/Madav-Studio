@@ -1,3 +1,11 @@
+    /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+    offers: themeView
+    uses head.js: C, colon, docName, E, el, IC, icon, look, P, T, TH, titleOf, valuesOut
+    uses typing.js: cropEnd, typeEnd
+    uses steps.js: menuShut
+    uses ends.js: endIsOff, playEnd
+    uses sections.js: isTheme, ovDash, ovData, ovHero, pageIn, pageName, sectName, sectOf, themeOrder
+    */
     // ---- A design theme's Preview (observation 474; the owner: "The preview in themes should show a theme preview only", then "The whole
     // theme"; step TH-G): one view over the whole window with what the theme designs, in the one order of `themeOrder` (Hero, Dashboards,
     // Slides, Data), with sample content alone: never a slide, a dashboard or a figure of the person's own. It is read, not edited:

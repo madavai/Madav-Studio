@@ -1,3 +1,20 @@
+    /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+    offers: growLay, manyGet, manySecs, manySet, manySig, shapesWin, shCards, shGet, shKey, shrUsed, shSet
+    uses head.js: C, colon, coreOn, cv, E, edit, el, files, IC, icon, look, O_DASH, objOf, P, pal, r2, SL, T
+    uses screen.js: ctxNow, say
+    uses dash.js: dashSay
+    uses insert.js: arm, boxQ, dashThing, drawnArt, formGal, freeAt, freeTools, isLine, meets, newF, ptsOn, shapeGal, shapeName, shapePick, shOwnAll,
+      shOwnOf, toolSet
+    uses drawing.js: frameBox, objMax, wgRoot
+    uses gestures.js: choose, focusSel, inSlide
+    uses typing.js: grow
+    uses steps.js: menuShut
+    uses window.js: wnPair
+    uses sketch.js: handTool, skOn
+    uses panel.js: row, smpGround
+    uses dashpanel.js: dFresh
+    uses dashtable.js: dtEnd
+    */
     // ---- the Shapes window (plan step SH1; the owner's observations 172 and 173: "when the user clicks on a shape ... a very similar design
     // theme like Living Blocks, where the user can preview and see the options ... rather than just showing a shape form"; "Everything in
     // one scroll with search and family categorization options ... the option to make that screen bigger, maybe full screen"). It is the
