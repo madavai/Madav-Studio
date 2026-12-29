@@ -273,16 +273,18 @@ def listed():
 
 def known():
     """The names no file declares that are known old faults: {(file, name): the step that mends it}."""
-    return dict(((r["file"], r["name"]), r["why"]) for r in one.load().get("nobodyDeclares", ()))
+    return dict(((r["in"], r["name"]), r["why"]) for r in one.load().get("nobodyDeclares", ()))
 
 
-def list_door(f):
-    """Says in the one list that a file has a door."""
-    text = one.LIST.read_text(encoding="utf-8")
-    new, n = re.subn(r'("file":\s*"%s")' % re.escape(f), r'\1, "door": true', text)
-    if n != 1:
-        raise Unread("engine/scripts.json: %s has no row of its own to say that it has a door" % f)
-    write(one.LIST, new)
+def with_doors(files):
+    """The one list's text with every one of these files said to have a door. Nothing is written."""
+    text, have = one.LIST.read_text(encoding="utf-8"), listed()
+    for f in files:
+        if f not in have:
+            text, n = re.subn(r'("file":\s*"%s")' % re.escape(f), r'\1, "door": true', text)
+            if n != 1:
+                raise Unread("engine/scripts.json: %s stands in %d rows, and one is asked for to say that it has a door. Nothing is written" % (f, n))
+    return text
 
 
 def list_of(script):
@@ -403,7 +405,8 @@ def text_of(door, f, names, script, old=None, indent=""):
 
 
 def put(files):
-    """Writes the doors of these files as their scripts are today: [(the file, whether it changed)]. Each script is read once."""
+    """Writes the doors of these files as their scripts are today: [(the file, whether it changed)]. Each script is read once,
+    and all is worked out before the first file is written: a door is never left without its word in the one list."""
     sets, out = one.joined(), []
     for f in files:
         if not any(f in names for names in sets.values()):
@@ -418,12 +421,14 @@ def put(files):
             body, rest = cut(texts[f])
             indent = re.match(r"[^\S\n]*", rest).group(0)
             new = text_of(real[f], f, names, script, said(body, f)[0] if body is not None else None, indent) + rest
-            if new != texts[f]:
-                write(TEMPLATES / f, new)
-            if f not in listed():
-                list_door(f)
-            out.append((f, new != texts[f]))
-    return out
+            out.append((f, new if new != texts[f] else None))
+    text = with_doors(files)
+    for f, new in out:
+        if new:
+            write(TEMPLATES / f, new)
+    if text != one.LIST.read_text(encoding="utf-8"):
+        write(one.LIST, text)
+    return [(f, bool(new)) for f, new in out]
 
 
 def put_lists():

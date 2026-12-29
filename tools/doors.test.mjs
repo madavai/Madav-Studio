@@ -148,7 +148,7 @@ test('a name that no file declares is named, and the browser\'s own are not', ()
 test('a name nobody declares that is a known old fault is passed over, and its line is named once it is no longer true', () => {
   const knows = (c, file, name) => {
     const list = path.join(c.dir, 'engine/scripts.json');
-    fs.writeFileSync(list, JSON.stringify({ ...JSON.parse(fs.readFileSync(list, 'utf8')), nobodyDeclares: [{ file, name, why: 'step 293' }] }));
+    fs.writeFileSync(list, JSON.stringify({ ...JSON.parse(fs.readFileSync(list, 'utf8')), nobodyDeclares: [{ in: file, name, why: 'step 293' }] }));
     return c;
   };
   const third = swap(THIRD, 'function hidden() {}', 'function hidden() { return forgotten(1); }');
@@ -268,7 +268,8 @@ test('a field that no file puts on the state is named; a place that cannot be re
   assert.ok(c.said.includes('small.js keeps its state on S, and no file of it declares that name'), c.said);
 });
 
-test('the build of the old page stops at a door that is not true', () => {
+// The scripts and the page builder of the old Studio copied, and what else the builder reads, linked: it is only read.
+function oldCopy() {
   const dir = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'a-door-')));
   gone.push(dir);
   for (const name of fs.readdirSync(old)) {
@@ -277,6 +278,42 @@ test('the build of the old page stops at a door that is not true', () => {
     if (name === 'templates' || name === 'engine') fs.cpSync(from, path.join(dir, name), { recursive: true, filter: (f) => !f.includes('__pycache__') });
     else fs.symlinkSync(from, path.join(dir, name));
   }
+  return dir;
+}
+
+test('--write gives every file of the canvas its door, the one with a known old fault too, and the check is then true', () => {
+  const dir = oldCopy();
+  const at = (f) => path.join(dir, f);
+  const parts = JSON.parse(fs.readFileSync(at('engine/scripts.json'), 'utf8')).page.flatMap((s) => s.files).find((f) => f.file === 'canvas.js').parts.map((p) => p.file);
+  assert.ok(parts.includes('cells.js') && parts.includes('formula.js'));
+  let r = python(dir, '-m', 'engine.doors', '--write', 'cells.js');
+  assert.match(fs.readFileSync(at('templates/cells.js'), 'utf8'), /^\s*\/\* DOOR\b/, r.said);
+  assert.match(fs.readFileSync(at('engine/scripts.json'), 'utf8'), /"file": "cells\.js", "door": true/, r.said);
+  assert.ok(!r.said.includes('scripts.json'), r.said);
+  python(dir, '-m', 'engine.doors', '--write', ...parts);
+  for (const f of parts) {      // a reason is given by hand
+    const text = fs.readFileSync(at(`templates/${f}`), 'utf8');
+    fs.writeFileSync(at(`templates/${f}`), text.replace(/^(\s*set by \S+: \S+\. Why:)$/gm, '$1 a reason.'));
+  }
+  r = check(dir);
+  assert.equal(r.status, 0, r.said);
+  assert.match(r.said, /canvas\.js: 20 of 20 files have a door/);
+});
+
+test('a --write that cannot finish writes nothing', () => {
+  const c = small(FIRST, SECOND);
+  const list = path.join(c.dir, 'engine/scripts.json');
+  fs.writeFileSync(list, JSON.stringify({ ...JSON.parse(fs.readFileSync(list, 'utf8')), more: [{ file: 'small/third.js' }] }));
+  c.put('small/first.js', swap(FIRST, 'open, word', 'open'));
+  const was = ['small/first.js', 'small/third.js'].map(c.text).concat(fs.readFileSync(list, 'utf8'));
+  const r = python(c.dir, '-m', 'engine.doors', '--write', 'small/first.js', 'small/third.js');
+  assert.equal(r.status, 1);
+  assert.match(r.said, /small\/third\.js stands in 2 rows.*Nothing is written/);
+  assert.deepEqual(['small/first.js', 'small/third.js'].map(c.text).concat(fs.readFileSync(list, 'utf8')), was);
+});
+
+test('the build of the old page stops at a door that is not true', () => {
+  const dir = oldCopy();
   const at = path.join(dir, 'templates/editor/dash.js');
   fs.writeFileSync(at, `${fs.readFileSync(at, 'utf8')}    function planted() { return tbNow(); }\n`);
   const r = python(dir, '-c', 'from engine.build import portal; portal.compose()');

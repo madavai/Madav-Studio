@@ -7,7 +7,7 @@
     "What a downloaded dashboard file carries: viewer (a file written into viewer-src, by this place), handed (a script every file gets), asked (a script only some files get; by: what asks), never (refused, whatever is asked).",
     "Those four are places, in tens so that one fits between two: 25 stands between 20 and 30. why: the reason beside a place; it stands at the first of the files it holds for.",
     "beside: what is in none of the page's scripts and is named all the same, with its reason.",
-    "nobodyDeclares: a name a file of a joined script uses and no file of it declares, an old fault that is known, with the step that mends it (engine/doors.py). The line goes out with the mend.",
+    "nobodyDeclares: a name a file (`in`) of a joined script uses and no file of it declares, an old fault that is known, with the step that mends it (engine/doors.py). The line goes out with the mend.",
     "byHand: what is still named by hand elsewhere, with its reason."
   ],
   "byHand": [
@@ -17,7 +17,7 @@
     { "what": "engine/build/portal.py: RULED, the six files whose text marks the rules", "why": "It says which files hold the rules a kept source was worked out by, no order and no place. The step that moves one of the six decides on it." }
   ],
   "nobodyDeclares": [
-    { "file": "cells.js", "name": "apartBy3", "why": "step 293" }
+    { "in": "cells.js", "name": "apartBy3", "why": "step 293" }
   ],
   "page": [
     { "script": "shell-endless", "handed": 10, "why": "what moves without an end moves only while it is in view (observation 476, SP4), the app's and a file's one watcher", "files": [ { "file": "endless.js" } ] },
