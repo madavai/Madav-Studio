@@ -55,7 +55,7 @@ Decided by the reviewer of step 3, a session that did not build it, on 28 Decemb
 |---|---|---|
 | **Python 3**, its standard library | 3.13.18 | No page is built, and no unit check runs. |
 | **Node** | 22.24.0 | No check program runs. |
-| **Playwright** and its Chromium | 1.63.0, the version `old-studio/package.json` names | No walk, no points. 16 unit files are red, and others skip their part in the browser **without being red**. `node tools/old-red.mjs` names each skipped check and fails for it. |
+| **Playwright** and a browser | 1.63.0, the version `old-studio/package.json` names, with Chrome 159.0.8154.112 | No walk, no points. 16 unit files are red, and others skip their part in the browser **without being red**. `node tools/old-red.mjs` names each skipped check and fails for it. |
 | **LibreOffice** | 24.2.7 | `test_deckfile`, the empty start and eleven blocks of the walk do not open the downloaded file in it, and are **not red** for it. The two commands name them as skipped, and fail. |
 
 A session's machine has all of it when it starts. GitHub's machine gets it from `.github/actions/old-studio-machine/`, each at one exact version:
@@ -65,14 +65,16 @@ A session's machine has all of it when it starts. GitHub's machine gets it from 
 | **The machine itself** | Ubuntu 24.04, 4 processors | `runs-on` in each workflow |
 | **Python** | 3.13.18 | `action.yml` |
 | **Node** | 22.24.0 | `action.yml`, and the last job of the two workflows |
-| **Playwright** and its Chromium | 1.63.0, with Chromium 153.0.8010.12 | `action.yml` |
+| **Playwright** | 1.63.0 | `action.yml` |
+| **The browser** | Chrome for Testing 159.0.8154.112, from Google's own downloads | `action.yml`, with its sum |
 | **LibreOffice** | 24.2.7, as Ubuntu 24.04 packs it (`4:24.2.7-0ubuntu0.24.04.7`) | `action.yml` |
 | **The fonts** | Those of a session's machine, as Ubuntu 24.04 packs them | `install.sh` |
 
-- **The fonts are part of it.** The old checks hold the widths of words and marks of drawings. So `install.sh` starts the browser as a session does, with `--font-render-hinting=none`
+- **The browser is a session's, not the one that belongs to Playwright 1.63.0** (Chromium 153). The list of red checks was made on a session's machine, which has 159: in 153 the point F352 and the block at line 26560 are red, tried in a session too.
+  When the browser of the sessions becomes a newer one, this version is brought up to it: `chromium.launch()` and `version()` say which it is.
+- **How words are drawn is part of it.** The old checks hold the widths of words and marks of drawings. So `install.sh` starts the browser as a session does, with `--font-render-hinting=none`
   (words are measured as they are, not fitted to a screen's dots), `56-old-studio.conf` gives a page the same plain font (Inter), and the fonts only GitHub's machine has are taken away.
-  Without the first a chart cuts "Harbour shop" to "Harbour s…", and about fifteen good checks are red. Tried on 28 December 2026, on both machines.
-- A session's browser is a newer Chromium (159) than the one that belongs to Playwright 1.63.0 (153). With the same start option both measure the same.
+  Without the first a chart cuts "Harbour shop" to "Harbour s…", and good checks are red.
 - It is downloaded once and kept: the first job of a run, "the machine", does it, and the others take it from there in under a minute. What `main` keeps is there for every pull request. Not used for a week, GitHub throws it away, and the next run downloads it again.
 - When Ubuntu brings a newer LibreOffice, the same old one is taken from Ubuntu's archive as it stood on 28 December 2026. That can take a quarter of an hour, once.
 
