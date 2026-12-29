@@ -43,7 +43,11 @@ Model: `claude-fable-5-2`. The session has the Madav-Studio repository alone, an
   So stage 2 is closed (decision 80), with the program's step, "Figures and dates" and the mended block FX23 in the walk.
   Counting (96) is merged (19:03). Words (95) takes `main` in, lets the program make the lists anew and pushes once; its reviewer looks at that difference; then it is merged.
 - Step 302, the bridge's safety step (decision 81, the owner: "First"): brief `docs/briefs/302-the-bridge-s-scripts-are-strict-and-held-in-a-downloaded-file.md`, branch `claude/step-302-the-bridge-s-scripts-are-strict-and-held-in-a-downloaded-file`, `claude-opus-5-6` at `xhigh`.
-  Worker `session_01R7sWUMGf6gy6D9ar1jvvxn`, started 20:28 UTC; no pull request yet. It runs alone, and no move starts beside it. Its reviewer: the same model and effort, started the moment it reports built. The next parts wait for it; which they are stands under "What comes next".
+  Worker `session_01R7sWUMGf6gy6D9ar1jvvxn`, started 20:28 UTC; pull request 101, head `45d868b`, reported built 21:44 (told to push at 21:41). Reviewer `session_01R7sWUMooMNhs8VVKoFzSkE`, started 21:44. It runs alone.
+  What it did: every made script is strict (two answers of 361,430 changed, both back to the old lines' error); a new check `tools/bridge-held.mjs` inside `bridge.mjs --check`; `--write --with <the other side's names.json>` for two moves that met.
+  29 made scripts and 22 built files differ; the mark of the rules changes with `exact.js`.
+  Ready for after its merge, on this papers branch and not yet on `main`: the briefs `docs/briefs/034-words-move-3-of-6.md` (the last four moves of Words, 15 rows) and `docs/briefs/043-the-sheet-s-own-rules-are-drawn-out.md` (`cells.js`);
+  their steps are marked as being built in the same pull request as step 302's papers, then both workers start. The next parts wait for it; which they are stands under "What comes next".
 - Words (95) is merged (20:13 UTC), on top of Counting; its sessions are archived. No move runs.
   The rule for two moves side by side, kept:
   Their old files do not meet, but both change the same made lists (`names.json`, `scripts.json`, `where-every-file-goes.md`, the lock file). So: whichever is merged second merges `main` first, lets the program make the lists anew, pushes once,
