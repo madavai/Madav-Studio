@@ -1,6 +1,6 @@
 # 289. A red check only under load: the More arrow beside an empty Target (F348)
 
-- State: Ready
+- State: Done
 - When: Now
 - Agreed: 29 December 2026, "Yes"
 - Stage: 2. The knots are opened
@@ -64,4 +64,11 @@ The walkthrough of stage 1, on `main` at `fe26dc0`, 28 to 29 December 2026. Foll
 
 ## Tried
 
-None.
+29 December 2026, by a reviewer who did not build it. Pull request 76.
+
+The answer: F348 is red beside others because the check is behind. The program that presses the points stands still when another point starts, sends the button's lift late, and the arrow is truly held and counts on.
+The code was read (`holdStep`, `old-studio/templates/panel.js`): a step on the press alone, a timer of 400 ms and then every 80 ms, no double count by down and up or by two listeners.
+The point alone: right 4 of 4. The pressing program held still 0.5 seconds before each lift: red 3 of 3; 0.3 seconds: right 3 of 3. Beside other points: 4 of 9 red, every lift sent 0.46 to 2.7 seconds after the press.
+A true short click on a page slowed 1, 6 and 20 times, and beside 24 and 60 busy programs: counted once 57 of 57.
+Found beside it, a fault of the app, not mended: with the browser's own process stopped across a short click for more than about half a second, the figure goes on by 2 or more. It is step 292.
+It stands on `docs/reference/the-red-checks.md`, entry 39, and one line was added to `tools/old-red-known.json`, decided in the pull request. Nothing in `old-studio/` changed. Not tried: Windows or Mac, a finger on a screen, other arrows than the Target's.
