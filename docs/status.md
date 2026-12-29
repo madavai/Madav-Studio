@@ -51,9 +51,11 @@ The second, `session_01R7sWUJM9Pfy2V8BvR8bPLL`, has stopped: it starts, merges a
   It sets how a door is written and checked: the later steps of doors wait for it (written on them by the third coordinator), and their briefs are not written.
 - Step 289, the More arrow (F348), looked at early: the worker `session_01R7sWUKUBq48bWvEccrq5z3`, started 29 December 2026, 02:54 UTC, `claude-opus-5-6` at `high`,
   on the branch `claude/step-289-the-more-arrow-f348`. Its brief: `docs/briefs/289-a-red-check-only-under-load-the-more-arrow-f348.md`. It mends nothing of the app.
+  Built: pull request 76, head `3645a4d`: it is the check, not the app. Its reviewer: `session_01R7sWUNdfgJtmjDjyTFDNfU`, reports by 04:15 UTC and gives the "Check behind" line for `tools/old-red-known.json`.
 - Step 284, the old Studio's unit checks run on GitHub's machine: the worker `session_01R7sWUKqZxsRVuAviAcv8xV`, started 28 December 2026, 22:45 UTC, `claude-opus-5-6` at `high`,
   on the branch `claude/step-284-the-old-studio-s-checks-on-github`. It was told "The locks are on". Draft pull request 62.
-  At 23:38 UTC: both workflows run; first times about 15 minutes for the units (8 machines) and over 30 for the walk (20 machines), not balanced. GitHub drew words at other widths: it tests a session's font settings. Its brief: `docs/briefs/284-the-old-studio-s-unit-checks-run-on-github-s-machi.md`.
+  At 03:13 UTC of 29 December: the units 13.3 to 14.8 minutes (six runs, 208 of 208); the walk about 20 minutes, its last three rounds run; report about 04:15 UTC. New red by turns: FX23, PS1.
+  Its reviewer, started early on the code at `01dc138`: `session_01R7sWUN6n4Sypi9LbtXq7uQ`, reports by 05:00 UTC and gives the "Check behind" lines the guard asks for.
 
 ### When a reviewer says "passes"
 
@@ -64,7 +66,7 @@ The second, `session_01R7sWUJM9Pfy2V8BvR8bPLL`, has stopped: it starts, merges a
 
 ## What comes next
 
-- **Then stage 2 starts, with no further word of the owner (decision 53).** `node tools/plan.mjs --next` gives the order. Three workers at once (decision 69): one a joined script, never two in one script, the later doors only once step 10 is merged. He may raise it after 30 December.
+- **Then stage 2 starts, with no further word of the owner (decision 53).** `node tools/plan.mjs --next` gives the order. Three workers at once (decision 69), one a joined script; the later doors once step 10 is merged. The seven-day limit warns until 30 December.
   - The lock starts steps in the order of their numbers. So: write the brief of step 9 (the lists of files become one), start its worker, bring "Building" to `main`, and then start step 284 beside it. Its brief is written: the coordinator's session goes into it first.
     Step 284 puts the old Studio's unit checks on GitHub's machines for every pull request, and the full walk there for the end of a stage.
   - The doors, steps 10 to 28, wait for step 9 (written on them by the second coordinator): step 9 changes how the five scripts are joined, and the doors change those same scripts. Their briefs are not written.
@@ -94,7 +96,6 @@ The second, `session_01R7sWUJM9Pfy2V8BvR8bPLL`, has stopped: it starts, merges a
 - The repository is public since 28 December 2026 (decision 64). He set: pull requests by collaborators only (a session can still open one: tried), merged branches deleted by GitHub, squash merging alone.
   At about 22:15 UTC he switched on that GitHub deletes a merged branch, and at about 22:20 UTC he set a ruleset "Protect main". The older merged branches stay until he deletes them by hand.
   Advised and not known to be set: "Require approval for all external contributors" (Settings, Actions, General).
-- The plan's seven-day limit showed a warning in session records of 28 December 2026. If it is reached, sessions stop until it resets: fewer side by side then.
 - The rules were updated from the template at `26f858c` on the owner's word of 29 December 2026 (pull request 69): his page is larger, full width and has a download.
   His link declares the capability `downloads` since then. Not tried: the download icon as claude.ai shows it. The template is read from a clone in the scratch folder, never added.
 - The memory check says when to hand over (decision 48): one compaction is allowed; the handover is at 70% of the round after it, and at once after a second.
@@ -139,9 +140,8 @@ None.
 
 ## Questions waiting for their step
 
+- Two more, for steps 48 and 216 and for the step that takes the old page builder away, stand at the end of `docs/history/handover-the-move-2026-12-28-second.md`.
 - For the brief of the step that builds the shell: the guard of the tiers refuses a name put together as it runs in `apps/` too.
-- For the briefs of steps 48 and 216: in the copy, the left-behind stretch of `ingest.js` is lines 1039-1513 and 1594-1683. A step names lines as read on 27 December; `where-every-file-goes.md` has the copy's lines.
-- For the step that takes the old page builder away: `old-studio/themes/house.json` stays behind (decision 50), and `engine/theme.py` reads it until then.
 - For the project template, not for this build: `tools/old-checks.mjs` does not protect `tools/check-tiers.mjs` itself, and does not name a line that is only added to an older check.
 - For the owner, by hand on GitHub: the branch `claude/scratch-since-the-reading` (a patch for step 4, never merged) could not be deleted from a session.
 - Before step 65, the first of stage 4: may a thing use another thing (the chart's forms and its living blocks use the chart), a tool another tool, a layout another layout?

@@ -160,3 +160,8 @@ Moved here from the status file on 29 December 2026 by `session_01R7sWUKtjTrxHvv
 Moved here on 29 December 2026 by `session_01R7sWUKtjTrxHvv2aTGpWhh`, word for word, from "What comes next" (step 285 now names an added line in the old Studio's checks):
 
 - `node tools/old-checks.mjs` names an older line that is changed or removed, not one that is only added: a reviewer reads the added lines of a changed check.
+
+Moved here on 29 December 2026 by `session_01R7sWUKtjTrxHvv2aTGpWhh`, word for word, from "Questions waiting for their step". They still wait for their steps:
+
+- For the briefs of steps 48 and 216: in the copy, the left-behind stretch of `ingest.js` is lines 1039-1513 and 1594-1683. A step names lines as read on 27 December; `where-every-file-goes.md` has the copy's lines.
+- For the step that takes the old page builder away: `old-studio/themes/house.json` stays behind (decision 50), and `engine/theme.py` reads it until then.
