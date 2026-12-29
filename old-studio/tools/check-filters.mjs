@@ -5,7 +5,7 @@ import path from "path";
 import { fileURLToPath } from "url";
 const T = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "templates"), read = (f) => fs.readFileSync(path.join(T, f), "utf8");
 let bad = 0; const J = JSON.stringify, check = (ok, name, said) => { console.log((ok ? "  ok    " : "  FAIL  ") + name + (ok || said === undefined ? "" : "  (" + J(said) + ")")); if (!ok) bad++; };
-const G = {}; new Function("PORTAL", "window", read("exact.js"))(G, { PORTAL: G }); new Function("PORTAL", read("filters.js"))(G); const F = G.filters, is = (a, b, name) => check(J(a) === J(b), name, a);
+const G = {}; new Function("PORTAL", "window", read("exact.js") + read("exact.for-ground-counting.js"))(G, { PORTAL: G }); new Function("PORTAL", read("filters.js"))(G); const F = G.filters, is = (a, b, name) => check(J(a) === J(b), name, a);
 check(!/document|localStorage|Date|window|innerHTML|kpiHost/.test(read("filters.js").replace(/^\s*\/\/.*$/gm, "")), "it reads no page, no store and no clock");
 
 // ---- one cleaner

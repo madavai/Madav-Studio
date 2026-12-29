@@ -87,24 +87,6 @@ offers: AV, bendOf, BENDS, BEVELS, boxStyle, CELLS, colour, dash, DASHES, dashHa
   var G = typeof window !== "undefined" ? window : globalThis;
   G.PORTAL = G.PORTAL || {};
 
-  // ---- numbers as Python writes them ----------------------------------------------------------------------------------
-  // "%.3f" and round(x, n) round the exact value of the number, a tie to the even digit; toFixed gives the exact digits
-  function fixed(x, nd) {
-    if (!isFinite(x)) return String(x);
-    var neg = x < 0, s = Math.abs(x).toFixed(Math.min(100, nd + 60)), dot = s.indexOf("."), whole = s.slice(0, dot), frac = s.slice(dot + 1);
-    var keep = frac.slice(0, nd), rest = frac.slice(nd), up;
-    if (rest.charAt(0) > "5") up = true;
-    else if (rest.charAt(0) < "5") up = false;
-    else if (/[1-9]/.test(rest.slice(1))) up = true;
-    else { var last = nd ? keep.charAt(nd - 1) : whole.charAt(whole.length - 1); up = (+last) % 2 === 1; }
-    var digits = (whole + keep).split("").map(Number);
-    if (up) { var i = digits.length - 1; while (i >= 0) { if (digits[i] === 9) { digits[i] = 0; i--; } else { digits[i]++; break; } } if (i < 0) digits.unshift(1); }
-    var str = digits.join(""), w = str.slice(0, str.length - nd).replace(/^0+(?=\d)/, "") || "0", f = nd ? str.slice(str.length - nd) : "";
-    var out = w + (nd ? "." + f : "");
-    return neg && /[1-9]/.test(out) ? "-" + out : out;
-  }
-  function n(v) { var s = fixed(v, 3).replace(/0+$/, "").replace(/\.$/, ""); return s === "" || s === "-0" ? "0" : s; }
-  function int(v) { var k = parseInt(v, 10); if (isNaN(k)) throw new Error("not a number: " + v); return k; }
 
   // ---- the model --------------------------------------------------------------------------------------------------------
   // Where a kind may stand ("cover", "main", "closing": a theme's canvases; "slide": a slide of one's own), its least size in
@@ -590,3 +572,7 @@ offers: AV, bendOf, BENDS, BEVELS, boxStyle, CELLS, colour, dash, DASHES, dashHa
     });
   }
 
+  // canvas-model-rounding.js stands in a file of its own (step 30); what is asked of it here goes through the bridge
+  function fixed(x, nd) { return PORTAL.cutCanvasModelRounding.fixed.apply(this, arguments); }
+  function int(v) { return PORTAL.cutCanvasModelRounding.int.apply(this, arguments); }
+  function n(v) { return PORTAL.cutCanvasModelRounding.n.apply(this, arguments); }

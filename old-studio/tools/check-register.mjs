@@ -33,7 +33,7 @@ let bad = 0; const check = (ok, name, said) => { console.log((ok ? "  ok    " : 
 const read = (...p) => fs.readFileSync(path.join(ROOT, ...p), "utf8");
 const script = (name) => execFileSync(process.env.PYTHON || "python3", ["-m", "engine.parts", name], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 27 });
 const J = JSON.stringify;
-const W = {}; for (const f of ["core.js", "homeplan.js", "motion.js", "recipes.js", "looks.js", "blocks.js", "fileplay.js", "decksecs.js", "register.js", "phrase.js", "ideas.js", "spotlight.js", "stickers.js"]) new Function("window", "globalThis", read("templates", f))(W, W);
+const W = {}; for (const f of ["core.js", "homeplan-written-figure-read.js", "homeplan-number-written-same.js", "homeplan.js", "motion.js", "recipes.js", "looks.js", "blocks.js", "fileplay.js", "decksecs.js", "register.js", "phrase.js", "ideas.js", "spotlight.js", "stickers.js"]) new Function("window", "globalThis", read("templates", f))(W, W);
 const R = W.PORTAL.register, M = W.PORTAL.motion, RC = W.PORTAL.recipes;
 const SRC = read("templates", "register.js"), RAW = JSON.parse(read("templates", "register.json"));
 check(!/\b(document|localStorage|querySelector|addEventListener|getComputedStyle|Date|Math\.random)\b/.test(SRC.replace(/^\s*\/\/.*$/gm, "")), "the rules name no page, no screen, no store, no clock and no chance: values only");

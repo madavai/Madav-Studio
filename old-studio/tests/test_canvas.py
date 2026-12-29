@@ -453,13 +453,13 @@ class Canvas(unittest.TestCase):
         it names nothing of what is measured. The editing screen asks it for its rulers, its fields, its measure, its grid and its snap;
         the panel turns a figure through the description it is handed (`as`) and knows no unit; the new words speak French and Spanish."""
         canvas = parts.read("canvas.js")
-        i = canvas.index("var UNIT_OF = ")
-        j = canvas.index("G.PORTAL.canvas.UNITS = ", i)
-        self.assertNotIn("/*>app*/", canvas[canvas.rindex("/*app<*/", 0, i):j])      # the app's alone: a downloaded file says no length
-        self.assertLess(j, canvas.index("/*>app*/", j))
-        body = canvas[i:j]
+        self.assertNotIn("UNIT_OF", canvas)
+        row = '{ "script": "shell-canvas-units", "files": [ { "file": "canvas-guides-units.js" } ] }'      # the app's alone: a downloaded file says no length
+        self.assertIn(row, (ROOT / "engine" / "scripts.json").read_text(encoding="utf-8"))
+        self.assertNotIn("canvas-guides-units.js", (ROOT / "engine" / "build" / "slice.py").read_text(encoding="utf-8"))
+        body = (ROOT.parent / "packages" / "ground-figures" / "src" / "guides-units.ts").read_text(encoding="utf-8")
         code = "\n".join(re.sub(r"\s{2,}//.*$", "", line) for line in body.split("\n") if not line.strip().startswith("//"))
-        for name in ("function unitOf(name)", "function inUnit(v, name, typed)", "function ofUnit(f, name)"):
+        for name in ("export function unit(name", "export function inUnit(v", "export function ofUnit(f"):
             self.assertIn(name, code)
         self.assertNotRegex(code, r"\b(themes?|slides?|canvas|decks?|shapes?|logo|tables?|title|document|window|PORTAL|ruler)\b")
         editor = parts.read("editor.js")

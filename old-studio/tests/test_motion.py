@@ -35,7 +35,7 @@ class Motion(unittest.TestCase):
 
     def test_a_downloaded_file_carries_the_rules(self):
         # a part of its own before the canvas, outside the app's marks; the live drawing's part stands before the app's marks of the canvas
-        self.assertRegex(read("templates", "shell.html"), r'<script id="shell-motion" data-part>\s*/\*@include motion\.js\*/\s*</script>\s*<script id="shell-canvas" data-part>')
+        self.assertRegex(read("templates", "shell.html"), r'<script id="shell-motion" data-part>\s*/\*@include motion\.js\*/\s*</script>\s*(?:<script id="shell-cut\w+" data-part>\s*/\*@include [\w-]+\.js\*/\s*</script>\s*)*<script id="shell-canvas" data-part>')
         self.assertNotIn("/*app<*/", read("templates", "motion.js"))
         parts = [l.strip() for l in read("templates", "canvas", "parts.txt").splitlines() if l.strip() and not l.startswith("#")]
         self.assertLess(parts.index("moving.js"), parts.index("guides.js"))      # guides.js opens the app's marks at its end

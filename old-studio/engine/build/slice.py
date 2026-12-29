@@ -21,6 +21,7 @@ PARTS = (
     "menu.js",                         # the one menu (EN2): a tile's Measure, By and three dots, a controller's dropdown, the app's and a file's one
     "ticks.js",                        # the one list of values to tick (EN5): a pivot's own filters in a file (V22)
     "exact.js",                        # a figure added exactly, as whole ten-thousandths (PF9): the app's and a file's one rule
+    "exact.for-ground-counting.js",    # exact adding (cut out of exact.js, step 31)
     "howmade.js",                      # how a total is made, its word beside it (R-Total-2): the app's and a file's one rule and drawing
     "names.js",                        # what a name is (KN1): a file finds a kept name by the app's one rule
     "filters.js",                      # what a filter is (FL1): a file ranks its rows by the app's one rule
@@ -42,6 +43,7 @@ PARTS = (
     "views/lib/widgets/goal.js",       # a figure and its goal: how near, its colour, sign and words, its drawing (GF1)
     "views/lib/widgets/tablook.js",    # a table's Total row and its colours by value (GF1b)
     "stamp.js",                        # when its figures were last brought in (GF1)
+    "stamp.for-object-chart.js",       # the line itself (cut out of stamp.js, step 31)
     "filelook.js",                     # the band, the forms, the count of lines, a strip as values (U11)
     "stack.js",                        # a stacked chart's one rule (U15f)
     "views/lib/widgets/stock.js",      # a stock chart: its marks and its drawing, one rule for the app and a file (CP2a)
@@ -72,7 +74,10 @@ SCRIPTS = (
     ("shell-living", "living.js"),         # figures that count by themselves in words
     ("shell-chipf", "chipf.js"),           # a chip's filter rule, asked by the motion engine
     ("shell-recipes", "recipes.js"),       # recipes, "When … then" (L2), asked by the canvas's mover
+    ("shell-cutcanvasmodelrounding", "canvas-model-rounding.js"),
     ("shell-canvas", "canvas.js"),         # the canvas: the one drawer of a block and a strip, the mover, the step player, the thing player
+    ("shell-cuthomeplanwrittenfigureread", "homeplan-written-figure-read.js"),
+    ("shell-cuthomeplannumberwrittensame", "homeplan-number-written-same.js"),
     ("shell-homeplan", "homeplan.js"),     # how a figure is written, asked by the living figures
 )
 
