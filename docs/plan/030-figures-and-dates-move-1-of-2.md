@@ -4,7 +4,7 @@
 - When: Next
 - Agreed: 29 December 2026, "yes"
 - Stage: 3. The ground is drawn out
-- Waits for: 4, 5, 7, 9, 10, 13, 25, 26
+- Waits for: 4, 5, 7, 9, 10, 13, 25, 26, 300
 
 ## What we agreed
 
