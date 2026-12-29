@@ -88,6 +88,7 @@ The second, `session_01R7sWUJM9Pfy2V8BvR8bPLL`, has stopped: it starts, merges a
   then the files `index.html` (from `.artifacts/dtc-portal.html`), `example/brenvo.json.gz` (unpacked first: an artifact refuses gz bytes) and `example/brenvo.v`,
   with the abilities of `old-studio/portal.config.json` declared after it. What the two commands write in `old-studio/` is not committed. The old Studio's own link is another artifact and is never touched.
 - How the owner is spoken to (his words of 28 December 2026): only for a decision that is his, and when a step is merged. No other details. Plain words; he asks "why" often, and wants the honest answer with a recommendation.
+  29 December 2026: a point that needs his approval or his clarification is asked at once: "you can ping me".
   A prompt that waits (the tool for selectable prompts) blocks the coordinator until he answers: use it only while he is in the chat. Otherwise ask at the end of a message, and put the question under "Waiting for the owner".
 - `CLAUDE.md` and `AGENTS.md` change only on his yes, each time, for the exact lines shown to him first. Never a command that the gate runs anyway or that stands in `docs/reference/` (decision 54).
 - The repository is public since 28 December 2026 (decision 64). He set: pull requests by collaborators only (a session can still open one: tried), merged branches deleted by GitHub, squash merging alone.
@@ -141,7 +142,6 @@ None.
 - For the brief of the step that builds the shell: the guard of the tiers refuses a name put together as it runs in `apps/` too.
 - For the briefs of steps 48 and 216: in the copy, the left-behind stretch of `ingest.js` is lines 1039-1513 and 1594-1683. A step names lines as read on 27 December; `where-every-file-goes.md` has the copy's lines.
 - For the step that takes the old page builder away: `old-studio/themes/house.json` stays behind (decision 50), and `engine/theme.py` reads it until then.
-- For a step for Later: `tests/test_load.py` reads the link in `report.json` and needs another place for it before that file goes. Two possible older faults in `ingest.js` (lines 2606, 3669) stand in `what-the-reading-found.md`, not tried.
 - For the project template, not for this build: `tools/old-checks.mjs` does not protect `tools/check-tiers.mjs` itself, and does not name a line that is only added to an older check.
 - For the owner, by hand on GitHub: the branch `claude/scratch-since-the-reading` (a patch for step 4, never merged) could not be deleted from a session.
 - Before step 65, the first of stage 4: may a thing use another thing (the chart's forms and its living blocks use the chart), a tool another tool, a layout another layout?

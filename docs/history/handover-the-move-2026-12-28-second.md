@@ -152,3 +152,7 @@ None.
 - Before step 65, the first of stage 4: may a thing use another thing (the chart's forms and its living blocks use the chart), a tool another tool, a layout another layout?
   The table "The parts, by tier" in `docs/reference/the-project-it-moves-into.md` names none of these, so the guard of step 5 refuses them. Asked with the details of stage 4.
 - Before step 218, the first of stage 10: its details were written without a talk with the owner. They are asked before that stage begins.
+
+Moved here from the status file on 29 December 2026 by `session_01R7sWUKtjTrxHvv2aTGpWhh`, word for word, under "Questions waiting for their step":
+
+- For a step for Later: `tests/test_load.py` reads the link in `report.json` and needs another place for it before that file goes. Two possible older faults in `ingest.js` (lines 2606, 3669) stand in `what-the-reading-found.md`, not tried.
