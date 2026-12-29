@@ -1169,26 +1169,3 @@
     return again();
   }
   G.PORTAL.canvas.series = seriesOf; G.PORTAL.canvas.order = orderOf; G.PORTAL.canvas.nfCode = nfCode;
-
-  // ---- lengths in a unit (plan step S15b; the owner's item dd of observation 6: "change ruler sizes", chosen as units: inches,
-  // centimetres or points). What is kept stays in inches, to a hundredth; a screen may say a length in any of the three. One rule says
-  // each unit (how many of it to the inch, the decimals a figure of it is written to, the step of a field, the step things snap to,
-  // its grid, and its ruler's figure, middle mark and tick) and the figure a length is said as: the simplest one, to as few decimals as
-  // it takes, that is kept as the same length (1 in is 2.54 cm; 2.5 cm typed is kept as 0.98 in and said again as 2.5 cm). It keeps
-  // nothing and names nothing of what is measured, so any place that shows lengths can ask it.
-  //   unit(name) -> { name, k, dec, step, snap, grid, fig, mid, tick }: every length of it in the unit itself; another name is inches
-  //   inUnit(v, name, typed) -> the figure v inches are said as in that unit (`typed`: a figure typed in that unit, said again while
-  //     it is kept as v, so 3.64 cm typed stays 3.64 though 3.63 is as near);  ofUnit(f, name) -> the inches a figure of that unit is
-  var UNIT_OF = { "in": [1, 2, 0.1, 0.1, 0.5, 1, 0.5, 0.1], cm: [2.54, 2, 0.1, 0.2, 1, 1, 0.5, 0.1], pt: [72, 1, 1, 6, 36, 72, 36, 6] };
-  function unitOf(name) {
-    var u = Object.prototype.hasOwnProperty.call(UNIT_OF, name) ? name : "in", a = UNIT_OF[u];
-    return { name: u, k: a[0], dec: a[1], step: a[2], snap: a[3], grid: a[4], fig: a[5], mid: a[6], tick: a[7] };
-  }
-  function inUnit(v, name, typed) {
-    var U = unitOf(name), x = typeof v === "number" ? v : NaN; if (!isFinite(x)) return NaN;
-    var want = r2(x); if (typeof typed === "number" && isFinite(typed) && r2(typed / U.k) === want) return typed;
-    for (var d = 0; d <= U.dec; d++) { var p = Math.pow(10, d), s = Math.round(x * U.k * p) / p; if (r2(s / U.k) === want) return s; }
-    return Math.round(x * U.k * Math.pow(10, U.dec)) / Math.pow(10, U.dec);
-  }
-  function ofUnit(f, name) { var U = unitOf(name), x = typeof f === "number" ? f : NaN; return isFinite(x) ? x / U.k : NaN; }
-  G.PORTAL.canvas.UNITS = Object.keys(UNIT_OF); G.PORTAL.canvas.unit = unitOf; G.PORTAL.canvas.inUnit = inUnit; G.PORTAL.canvas.ofUnit = ofUnit;

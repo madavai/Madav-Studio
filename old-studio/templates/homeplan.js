@@ -88,12 +88,12 @@
     var kind = LOOK[t] || "own", chart = kind === "chart" || kind === "charts";
     return { kind: kind, title: !chart, controls: !chart, legend: !chart, caption: chart, opens: chart, counts: kind === "figure" || t === "own", turns: t === "tfig" || t === "tchart" || t === "slides" };
   }
-  function count(text) {
-    var m = /^(\D*?)(\d[\d,]*\.?\d*)([\s\S]*)$/.exec(String(text == null ? "" : text)); if (!m) return null;
-    var end = parseFloat(m[2].replace(/,/g, "")); if (!isFinite(end)) return null;
-    return { pre: m[1], end: end, dec: (m[2].split(".")[1] || "").length, sep: m[2].indexOf(",") >= 0, post: m[3], text: String(text) };
-  }
-  function ease(k) { k = Math.max(0, Math.min(1, +k || 0)); return 1 - Math.pow(1 - k, 2); }      // eased out evenly enough to be seen counting (U15f)
+  // homeplan-written-figure-read.js stands in a file of its own (step 30); what is asked of it here goes through the bridge
+  function count(text) { return window.PORTAL.cutHomeplanWrittenFigureRead.count.apply(this, arguments); }
+  // homeplan-number-written-same.js stands in a file of its own (step 30); what is asked of it here goes through the bridge
+  function at(c, k) { return window.PORTAL.cutHomeplanNumberWrittenSame.at.apply(this, arguments); }
+  function ease(k) { return window.PORTAL.cutHomeplanNumberWrittenSame.ease.apply(this, arguments); }
+  function write(c, v) { return window.PORTAL.cutHomeplanNumberWrittenSame.write.apply(this, arguments); }
   var HOLD = 350, RUN = 1600;
   function anim(b, calm) { var t = b && typeof b === "object" ? b.t : b, L = look(t), still = !!(b && b.anim === 0) || !!calm, on = L.counts && !still; return { counts: on, turns: L.turns && !still, hold: on ? HOLD : 0, ms: on ? RUN : 0 }; }
   // ---- the one rule of a turning block's beat and order (plan step U15b): the tile's own "Figures, turning" and the reader's own
@@ -144,16 +144,6 @@
   function sMove(b, i, to) { var c = sClean(b); if (!c) return null; var L = sList(c), l = c[L]; i = Math.floor(+i); if (!(i >= 0 && i < l.length)) return c; var j = Math.max(0, Math.min(l.length - 1, Math.round(+to || 0))), x = l.splice(i, 1)[0]; l.splice(j, 0, x); return c; }
   function sOrder(b, idx) { var c = sClean(b); if (!c) return null; var L = sList(c), l = c[L], seen = {}, out = (Array.isArray(idx) ? idx : []).map(function (k) { k = Math.floor(+k); if (seen[k] || !(k >= 0 && k < l.length)) return null; seen[k] = 1; return l[k]; }).filter(Boolean);
     l.forEach(function (x, k) { if (!seen[k]) out.push(x); }); c[L] = out; return c; }
-  function write(c, v) {
-    if (!c) return "";
-    var t = (+v || 0).toFixed(c.dec); if (c.sep) t = t.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-    return c.pre + t + c.post;
-  }
-  function at(c, k) {
-    if (!c) return "";
-    if (+k >= 1) return c.text;
-    return write(c, c.end * ease(k));
-  }
   function folders(list, docs, kind, src) {
     var out = {}, mine = {}, any = {}, all = kind === "all";
     docs.forEach(function (d) { if (!d.folder) return; any[d.folder] = 1; if (all ? d.kind !== "data" || src : d.kind === kind) mine[d.folder] = (mine[d.folder] || 0) + 1; });

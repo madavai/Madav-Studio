@@ -72,7 +72,10 @@ SCRIPTS = (
     ("shell-living", "living.js"),         # figures that count by themselves in words
     ("shell-chipf", "chipf.js"),           # a chip's filter rule, asked by the motion engine
     ("shell-recipes", "recipes.js"),       # recipes, "When … then" (L2), asked by the canvas's mover
+    ("shell-cutcanvasmodelrounding", "canvas-model-rounding.js"),
     ("shell-canvas", "canvas.js"),         # the canvas: the one drawer of a block and a strip, the mover, the step player, the thing player
+    ("shell-cuthomeplanwrittenfigureread", "homeplan-written-figure-read.js"),
+    ("shell-cuthomeplannumberwrittensame", "homeplan-number-written-same.js"),
     ("shell-homeplan", "homeplan.js"),     # how a figure is written, asked by the living figures
 )
 
