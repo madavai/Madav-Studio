@@ -48,7 +48,7 @@ const ANSWER = '16 4 13 2 | 9 | <a>3';
 const row = (file, part, cuts = 'none') => `| \`templates/${file}\` | What it does. | \`packages/${part}\` | ${cuts} | no |`;
 const PLAN = (rows) => `# 900. A move for the test\n\n## What we agreed\n\nThe move list:\n\n${rows.join('\n')}\n\nA piece is first cut out.\n\n## Why you want it\n\nNone.\n`;
 const take = (n, file, lines, to, what = 'a piece', more = '') => `${n}. Take \`old-studio/templates/${file}\`, ${lines} (about 9 lines): ${what}.\n   Put into \`packages/ground-small/src/${to}\`.${more}`;
-const ROWS = [take(1, 'sums/head.js', 'lines 4-6', 'head-twice.ts', 'twice and half'), take(2, 'sums/mid.js', 'lines 2-3', 'mid-area.ts', 'the area'), take(3, 'closed.js', 'lines 3', 'closed-word.ts', 'a word')];
+const ROWS = [take(1, 'sums/head.js', 'lines 4-6', 'head-twice.ts', 'twice and half'), take(2, 'sums/mid.js', 'lines 2', 'mid-area.ts', 'the area'), take(3, 'closed.js', 'lines 3', 'closed-word.ts', 'a word')];
 
 function project({ rows = ROWS, files = {}, extra = [], table = [] } = {}) {
   const dir = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'a-small-move-')));
@@ -87,7 +87,7 @@ ${['closed.js', ...extra, 'asks.js'].map(line).join(',\n')}
   put('docs/plan/900-a-move-for-the-test.md', PLAN(rows));
   put('docs/reference/where-every-file-goes.md', `# Where\n\n| What | How many |\n|---|---|\n| Rows, one a file of the folder | 1,005: the files |\n| Files that go to a part of the tiers | 5 |\n| Files that have moved | 0 |\n
 | File | What it does | Where it goes | Stretches that go elsewhere | Moved |\n|---|---|---|---|---|\n${[row('asks.js', 'tool-x'), row('closed.js', 'tool-x', '`ground-small`: a word (lines 3)'), ...table,
-    row('sums/head.js', 'tool-x', '`ground-other`: more (lines 7); `ground-small`: twice and half (lines 4-6)'), row('sums/mid.js', 'tool-x', '`ground-small`: the area (lines 2-3)')].join('\n')}\n`);
+    row('sums/head.js', 'tool-x', '`ground-other`: more (lines 7); `ground-small`: twice and half (lines 4-6)'), row('sums/mid.js', 'tool-x', '`ground-small`: the area (lines 2)')].join('\n')}\n`);
   const list = freshList(dir);
   put(LIST, listText(list));
   put(PAGE, pageText(list));
@@ -185,14 +185,15 @@ test('the whole routine: cut, carried, marked; the page answers as before; a sec
   assert.equal(page(c), ANSWER, 'after the move');
   assert.equal(page(c, 'PORTAL.cutSumsHeadTwice.twice.toString()'), '(x) => x * 2', 'and what answers is the part');
   assert.equal(c.text(`${CARRIED}/sums-head-twice.ts`), "// What the old script sums/head-twice.js offered, and where each name comes from now.\nimport { half, twice } from '@madav-studio/ground-small';\n\nexport const names = { cutSumsHeadTwice: { half, twice } };\n");
-  assert.match(c.text(`${CARRIED}/sums-mid-area.ts`), /names = \{ "sums\.area": area \};/);
+  assert.match(c.text(`${CARRIED}/sums-mid-area.ts`), /names = \{ cutSumsMidArea: \{ area \} \};/);
   assert.match(c.text(`${CARRIED}/closed-word.ts`), /names = \{ cutClosedWord: \{ word \} \};/);
-  assert.match(c.old('closed.js'), /\n {2}function word\(\) \{ return window\.PORTAL\.cutClosedWord\.word\.apply\(this, arguments\); \}\n {2}function pair/);
+  assert.match(c.old('closed.js'), /\n {2}function word\(x\) \{ return window\.PORTAL\.cutClosedWord\.word\.apply\(this, arguments\); \}\n {2}function pair/);
   for (const f of ['sums-head-twice.js', 'sums-mid-area.js', 'closed-word.js']) assert.match(c.old(f), /^\/\/ Made by tools\/bridge\.mjs from/);
-  // What hangs under a name of the joined script stands after it, the rest before it, and a downloaded file that carries the script carries them too.
+  assert.match(c.old('sums/mid.js'), /\n {2}P\.sums\.area = area;\n/, 'the line that hangs it stays where it was, at its old moment');
+  // Each stands before the script that asks it, and a downloaded file that carries the script carries them too.
   const rows = JSON.parse(c.text('old-studio/engine/scripts.json')).page;
-  assert.deepEqual(rows.map((s) => s.files.map((f) => f.file).join('+')), ['sums-head-twice.js', 'sums.js', 'sums-mid-area.js', 'closed-word.js+closed.js', 'asks.js']);
-  assert.deepEqual(rows.slice(0, 3).map((s) => s.handed), [9, 10, 11]);
+  assert.deepEqual(rows.map((s) => s.files.map((f) => f.file).join('+')), ['sums-head-twice.js', 'sums-mid-area.js', 'sums.js', 'closed-word.js+closed.js', 'asks.js']);
+  assert.deepEqual(rows.slice(0, 3).map((s) => s.handed), [9, 8, 10]);
   const python = (m) => spawnSync('python3', ['-B', '-m', m, ...(m === 'engine.scripts' ? ['--check'] : [])], { cwd: path.join(c.dir, 'old-studio'), encoding: 'utf8' });
   for (const m of ['engine.scripts', 'engine.doors']) assert.equal(python(m).status, 0, python(m).stdout);
   assert.deepEqual(await bridgeProblems(c.dir), []);
@@ -292,7 +293,7 @@ test('refused: what does not stay the same in a file of its own', async () => {
   const early = HEAD.replace('seen = twice(1)', 'seen = step(1)');
   const c = one('sums/head.js', '7-8', early);
   const answer = page(c);
-  await refused(c, {}, /is done while the script loads, so in a file of its own it would be done at another moment/);
+  await refused(c, {}, /something in the rest of its file is done while the script loads, and could find a value of the stretch missing/);
   assert.equal(page(c), answer);
 });
 
@@ -340,7 +341,7 @@ test('what a downloaded file carries, it carries with the piece: by the same way
   written(c);
   assert.deepEqual((await c.go()).refused, []);
   assert.match(c.old('shell.html'), /viewer-src">\n\/\*@include closed-word\.js\*\/\n\/\*@include closed\.js\*\/\n\/\*@include asks2\.js\*\//);
-  assert.match(c.text('old-studio/engine/build/slice.py'), /SCRIPTS = \(\n {4}\("shell-cutsumsheadtwice", "sums-head-twice\.js"\),\n {4}\("sums", "sums\.js"\)/);
+  assert.match(c.text('old-studio/engine/build/slice.py'), /SCRIPTS = \(\n {4}\("shell-cutsumsmidarea", "sums-mid-area\.js"\),\n {4}\("shell-cutsumsheadtwice", "sums-head-twice\.js"\),\n {4}\("sums", "sums\.js"\)/);
   const marked = CLOSED.replace('  function word', '  /*app<*/\n  function word').replace('  function pair', '  /*>app*/\n  function pair');
   await refused(one('closed.js', '4', marked), {}, /it stands between marks that leave it out of a downloaded file/);
 });
@@ -405,11 +406,154 @@ test('refused: the old script stays until the part offers its names, and a carri
   assert.equal(page(c), ANSWER);
 });
 
-test('refused: a name under a name of the script that a later file of it asks for', async () => {
-  const c = project({ files: { 'sums/foot.js': '  P.foot = P.sums.area;\n  P.report = report;\n})();\n' } });
-  await c.go({ rows: [2] });
+// The gaps the first review found, each as it was pressed: the answer of the page before, and the refusal (or the same answer) now.
+const inside = (piece, rest, head = '') => `(function () {\n${head}${piece}\n${rest}\n})();\n`;
+const at2 = (piece) => `2-${1 + piece.split('\n').length}`;      // the lines of a piece that is the first thing in its function
+
+test('a thin line is never taken for the function inside the piece: compared, kept, asked for by instanceof, or read as text', async () => {
+  const f = '  function f(a, b) { return a; }';
+  const look = (piece, rest, sentence) => refused(one('x.js', at2(piece), inside(piece, rest)), {}, sentence);
+  const both = /f is used as a value both in the stretch and outside it \(kept, compared or handed on\)/;
+  await look(`${f}\n  function kept() { return f; }`, '  window.PORTAL.x = function () { return kept() === f; };', both);
+  await look(`${f}\n  function on(e) { e.add("click", f); }`, '  window.PORTAL.x = function (e) { on(e); e.remove("click", f); };', both);
+  await look(`${f}\n  function mark() { var g = f; g.seen = 1; }`, '  window.PORTAL.x = function () { var g = f; mark(); return g.seen; };', both);
+  await look(`${f}\n  function make() { return new f(); }`, '  window.PORTAL.x = function () { return make() instanceof f; };', /f is asked for with `instanceof`/);
+  await look(f, '  window.PORTAL.x = function () { return String(f); };', /f is read as text/);
+  await look(f, '  window.PORTAL.x = function () { return f + ""; };', /f is read as text/);
+  await look(f, '  window.PORTAL.x = function () { return f.length; };', /f is asked for a field of its own/);
+  // How many it takes is the thin line's too, and one that is only handed on outside is the same function to all who get it.
+  const c = one('x.js', '2', inside(f, '  var g = f; window.PORTAL.x = function () { return [g.length, g === f, [7].map(f)[0], f.call(null, 5), f.apply(null, [6])].join(); };'));
+  assert.equal(page(c, 'PORTAL.x()'), '2,true,7,5,6');
+  assert.deepEqual((await c.go()).refused, []);
+  assert.match(c.old('x.js'), /function f\(a, b\) \{ return window\.PORTAL\.cutPiece\.f\.apply/);
+  assert.equal(page(c, 'PORTAL.x()'), '2,true,7,5,6');
+});
+
+test('a function another script reads as text through the shared name is refused, cut or carried whole', async () => {
+  const files = { 'x.js': inside('  function f() { return 1; }', '  window.PORTAL.words = f;'), 'asks.js': `${ASKS}window.PORTAL.sent = function () { return String(window.PORTAL.words); };\n` };
+  await refused(project({ files, extra: ['x.js'], rows: [take(1, 'x.js', 'lines 2', 'piece.ts')] }), {}, /words is read as text through the shared name/);
+  const c = project({ files, extra: ['x.js'], rows: ['1. Take `old-studio/templates/x.js`, the whole file (about 5 lines): one.\n   Put into `packages/ground-small/src/x.ts`.'], table: [row('x.js', 'ground-small')] });
+  written(c, { 'index.ts': "export { words } from './x.ts';\n", 'x.ts': 'export const words = (): number => 1;\n' });
+  await refused(c, {}, /^x\.js: words is read as text through the shared name/);
+});
+
+test('what a piece hangs or sets as it loads is refused, however it is written; without that line it goes the whole way', async () => {
+  // An earlier file asks for the name in a function, and a later one calls that while loading: behind the script it would come too late.
+  const files = { 'sums/head.js': HEAD.replace('  P.sums = {};', '  P.sums = {};\n  function askArea() { return P.sums.area(2); }'), 'sums/foot.js': '  P.early = askArea();\n  P.report = report;\n})();\n' };
+  const hangs = project({ files, rows: [take(2, 'sums/mid.js', 'lines 2-3', 'mid-area.ts')] });
+  assert.equal(page(hangs, 'PORTAL.early'), 4);
+  await refused(hangs, {}, /it sets or hangs something while the script loads \(`P\.sums\.area=area`\).*Leave that line in the old file: the rest of the stretch may go/);
+  const c = project({ files, rows: [take(2, 'sums/mid.js', 'lines 2', 'mid-area.ts')] });
   written(c);
-  await refused(c, { rows: [2] }, /after the script it would come too late: sums\/foot\.js asks for sums\.area/);
+  assert.deepEqual((await c.go()).refused, []);
+  assert.match(c.old('sums-mid-area.js'), /^\/\/ Made by/);
+  assert.equal(page(c, 'PORTAL.early'), 4);
+  // The next line reads it while loading.
+  for (const line of ['P.n += 1;', 'P["n"] = 2;', 'P.n++;', 'delete P.n;', 'P.sums.b = 1;', 'var q = P.n = 2;']) {
+    await refused(one('sums/mid.js', '1', `  ${line}\n  P.m = P.n;\n${MID}`), {}, /it sets or hangs something while the script loads/);
+  }
+  await refused(one('sums/mid.js', '1', `  function put() { P.late = 1; }\n${MID}`), {}, /it hangs something on the shared name while the page runs \(`P\.late`\)/);
+});
+
+test('what a piece reads as it loads is refused: the same line would read something else at another moment', async () => {
+  const reads = async (value, sentence) => {
+    const c = one('x.js', '4-5', inside(`  var a = ${value};\n  function f() { return a; }`, '  window.PORTAL.x = f;', '  var b = 5;\n  window.PORTAL.k = 5;\n'));
+    assert.equal(page(c, 'PORTAL.x()'), 5);
+    await refused(c, {}, sentence);
+  };
+  await reads('b', /it reads b while the script loads/);
+  await reads('window.PORTAL.k', /it reads window while the script loads/);
+  // In a joined script nothing else speaks against it: a piece may use a name of its neighbours, only not while it loads.
+  await refused(one('sums/mid.js', '1-2', `  var W = seen;\n  function wide(x) { return x + W; }\n${MID.replace('seen]', 'wide(1)]')}`), {}, /it reads seen while the script loads/);
+  // What it makes from itself and from the language is the same at every moment.
+  const own = one('x.js', '2-3', inside('  var A = { k: [1, 2] }, K = Object.keys(A);\n  function f() { return K[0]; }', '  window.PORTAL.x = f;'));
+  assert.deepEqual((await own.go()).refused, []);
+  assert.equal(page(own, 'PORTAL.x()'), 'k');
+});
+
+test('a value of a piece is not there before its script where something could have found it missing', async () => {
+  // head.js runs `twice(1)` as it loads; the piece of mid.js has a value of its own.
+  const c = project({ files: { 'sums/mid.js': `  var W = 1;\n  function area(w) { return w * w * W; }\n${MID.replace(/ {2}function area.*\n/, '')}` }, rows: [take(2, 'sums/mid.js', 'lines 1-2', 'mid-area.ts')] });
+  const out = await c.go();
+  assert.match(out.refused.join('\n'), /^sums\/mid-area\.js: its values would be there before the whole script/, 'it is said before the worker writes the piece');
+  assert.match(out.notes.join('\n'), /mid-area\.js: it can be cut, and not be carried by the program as it stands/);
+  assert.match(out.did.join('\n'), /^cut lines 1-2 of sums\/mid\.js/);
+  assert.equal(page(c), ANSWER);
+  written(c);
+  await refused(c, {}, /its values would be there before the whole script/);
+  // The same in a closed function: a line before the piece runs as the script loads, and finds the value missing.
+  const x = one('x.js', '3-4', '(function () {\n  var q = f();\n  var A = 1;\n  function f() { return A; }\n  window.PORTAL.x = function () { return [q, f()].join(); };\n})();\n');
+  assert.equal(page(x, 'PORTAL.x()'), ',1');
+  await refused(x, {}, /something before it in its file is done while the script loads, and could find a value of the stretch that was not there yet/);
+});
+
+test('refused: a part of a joined script that hangs names of its own, and a kind of function the reader does not follow', async () => {
+  const c = project({ rows: ['1. Take `old-studio/templates/sums/mid.js`, the whole file (about 4 lines): it all.\n   Put into `packages/ground-small/src/mid.ts`.'] });
+  await refused(c, {}, /it hangs sums\.all, sums\.area on the shared name, and it cannot be proved that nobody asks for that before a script of its own would hang it/);
+  await refused(one('x.js', '2', inside('  function* f() { return 1; }', '  window.PORTAL.x = function () { return f(); };')), {}, /`function\*`/);
+});
+
+test('a strict script stays strict in the piece, also for a nested function; what hides the shared name is refused; so is a name of the page', async () => {
+  const c = one('x.js', '4', '(function () {\n  "some other text"; "use strict";\n  function round() {\n    function f() { return this === undefined; }\n    return f();\n  }\n  window.PORTAL.x = round;\n})();\n');
+  assert.equal(page(c, 'PORTAL.x()'), true);
+  assert.deepEqual((await c.go()).refused, []);
+  assert.match(c.old('piece.js'), /\n {2}"use strict";\n/);
+  assert.equal(page(c, 'PORTAL.x()'), true);
+  await refused(one('x.js', '2', '(function (PORTAL) {\n  function f() { return 1; }\n  PORTAL.x = function () { return f(); };\n})(window.PORTAL.sums);\n'), {}, /the shared name cannot be reached from where it stands: PORTAL, a name of the function round it, hides it/);
+  await refused(one('x.js', '2', '(function () {\n  function f(window) { return 1; }\n  window.PORTAL.x = function () { return f(); };\n})();\n'), {}, /a parameter of f, hides it/);
+  await refused(one('x.js', '1-2', 'function a() { return b(); }\nfunction b() { return 1; }\nwindow.PORTAL.x = a;\n'), {}, /it stands in no function, so its names are the page's own, and any script may ask for them/);
+});
+
+test('a stretch that begins or ends inside a note or a text gets its sentence, and the other rows go on', async () => {
+  const noted = CLOSED.replace('  function word', '  /* a note\n     of two lines */\n  function word');
+  for (const lines of ['4-5', '3', '3-3']) await refused(one('closed.js', lines, noted), {}, /closed\.js, lines .*: the stretch begins or ends inside a note or a text/);
+  const c = project({ files: { 'closed.js': noted }, rows: [ROWS[0], ROWS[1], take(3, 'closed.js', 'lines 4-5', 'closed-word.ts')] });
+  const out = await c.go();
+  assert.equal(out.refused.length, 1);
+  assert.equal(out.did.filter((s) => s.startsWith('cut ')).length, 2);
+});
+
+test('a fault of the program itself is said with its piece, and the other rows go on', async () => {
+  const c = project();
+  written(c);
+  c.put('packages/ground-small/package.json', 'no package at all\n');
+  const out = await c.go({ rows: [1, 3] });
+  assert.equal(out.refused.length, 2);
+  for (const s of out.refused) assert.match(s, /^(sums\/head-twice|closed-word)\.js: the program stopped here by a fault of its own \(Unexpected token.*\)\. Tell the coordinator/);
+  assert.equal(out.did.filter((s) => s.startsWith('cut ')).length, 2);
+  assert.equal(page(c), ANSWER);
+});
+
+test('it says every file it changed, those of the built page too', async () => {
+  const c = project();
+  // A builder small enough for the copy: the page is its scripts, one after the other, under a name made from their text.
+  c.put('old-studio/engine/__main__.py', 'import hashlib, pathlib\nroot = pathlib.Path(__file__).parent.parent\ntext = "".join(p.read_text() for p in sorted((root / "templates").rglob("*.js")))\nsite = root / "site"\nsite.mkdir(exist_ok=True)\nfor p in site.glob("*.js"):\n    p.unlink()\n(site / (hashlib.sha256(text.encode()).hexdigest()[:8] + ".js")).write_text(text)\n(site / "index.html").write_text(str(len(text)))\n');
+  spawnSync('python3', ['-B', '-m', 'engine'], { cwd: path.join(c.dir, 'old-studio') });
+  c.keep();
+  for (const round of ['cut', 'carried']) {
+    if (round === 'carried') written(c);
+    const before = all(c.dir);
+    const dry = await c.go({ page: true, dry: true });
+    assert.match(told(dry, true), /the old page is built after it: which of its files change is known only then/);
+    const out = await c.go({ page: true });
+    assert.deepEqual(out.refused, []);
+    assert.deepEqual(out.changed, differ(before, all(c.dir)), round);
+    assert.equal(out.changed.filter((f) => f.startsWith('old-studio/site/')).length, 3, 'the page, its old script and its new one');
+  }
+  assert.deepEqual((await c.go({ page: true })).changed, []);
+});
+
+test('a file of the part that would stand in two made scripts is refused: what it remembers would be there twice', async () => {
+  const c = project();
+  await c.go();
+  written(c, { ...PIECES, 'store.ts': 'let n = 0;\nexport const count = (): number => (n += 1);\n', 'head-twice.ts': `import { count } from './store.ts';\n${PIECES['head-twice.ts'].replace('x * 2', '(count(), x * 2)')}`,
+    'mid-area.ts': "import { count } from './store.ts';\nexport const area = (w: number): number => (count(), w * w);\n" });
+  const out = await c.go();
+  assert.equal(out.refused.length, 1);
+  assert.match(out.refused[0], /^packages\/ground-small\/src\/store\.ts: it would stand in two made scripts, of apps\/bridge\/src\/carried\/sums-head-twice\.ts and of apps\/bridge\/src\/carried\/sums-mid-area\.ts/);
+  assert.match(out.notes.join('\n'), /the made script of sums-head-twice\.js holds of the part: packages\/ground-small\/src\/head-twice\.ts, packages\/ground-small\/src\/store\.ts/);
+  assert.doesNotMatch(c.old('sums/mid-area.js'), /^\/\/ Made by/);
+  assert.equal(page(c), ANSWER);
 });
 
 test('one refused piece leaves the others whole, and one part of the routine runs alone', async () => {

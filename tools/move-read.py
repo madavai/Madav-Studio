@@ -16,11 +16,30 @@ from engine.build import lean, shrink
 OPENS, SHUTS = ("(", "[", "{"), (")", "]", "}")
 # calls that answer the same whenever they are made, and touch nothing
 PURE = {"Object.keys", "Object.freeze", "Date.UTC", "String.fromCharCode"}
+# the language's own names a value may be made from as the script loads: they are the same at every moment
+LANGUAGE = {"Object", "Array", "String", "Number", "Boolean", "Math", "Date", "RegExp", "JSON", "NaN", "Infinity", "undefined"}
+NOTHING = {"problems": [], "offers": [], "uses": [], "gives": [], "given": [], "twice": [], "odd": [], "dynamic": [], "sets": [], "asks": [], "later": [], "shadow": []}
 # after one of these signs, or before one, a statement is not at its end
 ON = {",", ".", "?.", "?", ":", "=", "+", "-", "*", "/", "%", "&&", "||", "??", "&", "|", "^", "<", ">", "<=", ">=", "==", "===", "!=", "!==", "(", "[", "+=", "-="}
 
 
+def whole(files):
+    """Whether the places where the file is parted lie between its tokens: a stretch that begins or ends inside a note or a text is no stretch."""
+    def plain(text):
+        return [(t.k, t.v) for t in shrink.tokens(lean.js(text))[:-1]]
+    mine = [text for what, text in files if what != "other"]
+    all_ = plain("".join(mine))         # what the reader cannot follow at all is said as such
+    try:
+        return [t for text in mine for t in plain(text)] == all_
+    except shrink.Unknown:
+        return False
+
+
 def read(files):
+    out = dict((k, list(v)) for k, v in NOTHING.items())
+    if not whole(files):
+        out["problems"].append("begins or ends inside a note or a text")
+        return out
     toks, own = [], []
     for i, (what, text) in enumerate(files):
         some = doors._ended(shrink.tokens(lean.js(text))[:-1])
@@ -50,10 +69,11 @@ def read(files):
             ends[stack.pop()] = i
 
     # each name: the scope that declares it, and the files that do
-    homes, scopes, where = {}, [top], {}
+    homes, scopes, where, byid = {}, [top], {}, {}
     while scopes:
         s = scopes.pop()
         scopes += s.kids
+        byid[id(s)] = s
         for name, places in s.names.items():
             homes[(id(s), name)] = set(own[at[id(t)]] for t in places)
             for t in places:
@@ -65,7 +85,6 @@ def read(files):
         whose[at[id(t)]] = (id(s), t.v) if s is not None else None
 
     mine = [i for i in range(len(toks) - 1) if kind[own[i]] == "piece"]
-    out = {"problems": [], "offers": [], "uses": [], "gives": [], "given": [], "twice": [], "odd": [], "dynamic": [], "hangs": []}
     if not mine:
         out["problems"].append("holds no line of code")
         return out
@@ -86,6 +105,8 @@ def read(files):
             out["problems"].append("begins in the middle of a statement (at `%s`)" % first.v)
         elif not (last.k == "mark" or p(b - 1, ";", "}")) or after.k == "p" and after.v in ON or after.k == "id" and after.v in ("else", "catch", "finally", "in", "instanceof"):
             out["problems"].append("ends in the middle of a statement (at `%s`)" % last.v)
+    if any(toks[i].v == "function" and p(i + 1, "*") for i in mine):
+        out["problems"].append("holds a function of a kind the reader does not follow (`function*`)")
     if any(toks[i].k == "mark" for i in mine):
         out["problems"].append("holds a mark of what a downloaded file leaves out (%s or %s)" % lean.KEEP)
     if base and not p(base[-1], "{"):
@@ -97,8 +118,16 @@ def read(files):
     foot, head = rest[-1] + 1, rest[0]
     out["openAfter"], out["openBefore"] = opened[foot] == base, opened[head] == base
     out["markedHere"], out["markedAfter"], out["markedBefore"] = marked[mine[0]], marked[foot], marked[head]
-    wrap = base[-1] if base else None
-    out["strict"] = wrap is not None and toks[wrap + 1].v[1:-1] == "use strict" or bool(toks) and toks[0].v[1:-1] == "use strict"
+
+    def strict(i):
+        """Whether a function's text (or the script's) begins with "use strict", among whatever other texts of that kind."""
+        while toks[i].k == "str":
+            if toks[i].v[1:-1] == "use strict":
+                return True
+            i += 2 if p(i + 1, ";") else 1
+        return False
+    # strict is what any function round it says, not only the nearest
+    out["strict"] = strict(0) or any(p(i, "{") and strict(i + 1) for i in base)
     out["deep"] = len(base)
 
     def statements(lo, hi):
@@ -150,7 +179,7 @@ def read(files):
         for i, runs_ in loads(lo, hi):
             if runs_ or toks[i].k == "id" and toks[i].v in ("new", "delete", "throw", "this", "arguments") and not p(i - 1, ".", "?.") and not p(i + 1, ":"):
                 return False
-            if p(i, "++", "--"):
+            if p(i, "++", "--") or toks[i].k == "str" and toks[i].v[0] == "`" and (toks[i - 1].k == "id" and toks[i - 1].v not in shrink.WORDS or p(i - 1, ")", "]")):
                 return False
             if p(i, "(") and (toks[i - 1].k in ("id", "str") and toks[i - 1].v not in shrink.WORDS or p(i - 1, *SHUTS)):
                 name = "".join(t.v for t in toks[i - 3:i])
@@ -181,12 +210,39 @@ def read(files):
     for w in held:
         if any(kind[f] != "piece" for f in homes[w]):
             out["twice"].append({"name": w[1], "files": sorted(f for f in homes[w] if kind[f] != "piece")})
+
+    def called(i):
+        """Whether the name is only called here, straight or by `call` and `apply`: then nobody sees which function it is."""
+        return p(i + 1, "(") and not (toks[i - 1].k == "id" and toks[i - 1].v == "new") or p(i + 1, ".", "?.") and toks[i + 2].v in ("call", "apply") and p(i + 3, "(")
+    # as a value inside the piece: kept, compared, handed to somebody
+    inside = set(toks[i].v for i, w in whose.items() if i in piece and w in held and where.get(i) != w and not called(i))
     for name, places in sorted(offers.items()):
-        out["offers"].append({"name": name, "function": name in functions, "files": sorted(set(own[i] for i in places))})
+        first = next(i for i, w in where.items() if w in held and toks[i].v == name and i in piece)
+        params = [toks[k].v for k in range(first + 2, ends[first + 1]) if toks[k].k == "id"] if name in functions else []
+        out["offers"].append({"name": name, "function": name in functions, "params": params, "value": name in functions and any(not called(i) for i in places), "files": sorted(set(own[i] for i in places))})
         for i in places:
             before, after = toks[i - 1], toks[i + 1]
-            if before.k == "id" and before.v == "new" or name in functions and p(i + 1, ".", "?.", "[") and toks[i + 2].v not in ("call", "apply", "bind"):
-                out["odd"].append({"name": name, "how": "made with `new`" if before.v == "new" else "asked for a field of its own (`%s%s%s`)" % (name, after.v, toks[i + 2].v)})
+            how = None
+            if before.k == "id" and before.v == "new":
+                how = "made with `new`"
+            elif before.k == "id" and before.v == "instanceof":
+                how = "asked for with `instanceof`"
+            elif name in functions and p(i + 1, ".", "?.", "[") and toks[i + 2].v not in ("call", "apply", "bind"):
+                how = "asked for a field of its own (`%s%s%s`)" % (name, after.v, toks[i + 2].v)
+            elif name in functions and not called(i) and (p(i - 1, "+") or p(i + 1, "+") or p(i - 1, "(") and toks[i - 2].v == "String"):
+                how = "read as text"
+            elif name in functions and not called(i) and name in inside:
+                how = "used as a value both in the stretch and outside it (kept, compared or handed on)"
+            if how and {"name": name, "how": how} not in out["odd"]:
+                out["odd"].append({"name": name, "how": how})
+        if {"PORTAL", "window", "arguments"} & set(params):
+            out["shadow"].append("a parameter of %s" % name)
+    # a name of its own between the thin lines and the page's shared name
+    for at_ in set(w[0] for w in held):
+        s = byid[at_]
+        while s is not None:
+            out["shadow"] += ["%s, a name of the function round it" % n for n in ("PORTAL", "window") if n in s.names]
+            s = s.up
     out["uses"] = [{"name": n, "files": sorted(f)} for n, f in sorted(uses.items())]
     # what it hangs as it loads, and a name put together while the page runs
     second = {}
@@ -212,32 +268,45 @@ def read(files):
         if p(j + 1, "[") and not (toks[j + 2].k == "str" and p(j + 3, "]")):
             path = ([] if toks[i].v == "PORTAL" else second[whose[i]]) + [toks[k].v for k in range(i + 2, j + 1, 2)]
             out["dynamic"].append({"text": "".join(t.v for t in toks[i:min(j + 12, ends[j + 1] + 1)]), "under": ".".join(path), "given": p(ends[j + 1] + 1, "=")})
+        elif j > i and opened[i] != base and doors._gives(toks, i, j):
+            out["later"].append("".join(t.v for t in toks[i:j + 1]))
+    # What a piece may do as it loads: say its functions, and the values it is made of, each from nothing but itself. Whatever it sets, hangs or asks there
+    # has its moment, and a file of its own has another.
+    calm = True
     for lo, hi in parts:
-        for i, _ in loads(lo, hi):
-            if p(i - 1, ".") and toks[i].k == "id" and p(i + 1, "="):
-                out["hangs"].append(toks[i].v)
+        if toks[lo].k == "id" and toks[lo].v == "function":
+            continue
+        run = [i for i, _ in loads(lo, hi)]
+        sets = [i for i in run if p(i, *doors.GIVES) and not (p(i, "=") and toks[lo].v == "var" and where.get(i - 1) in held) or p(i, "++", "--") or toks[i].k == "id" and toks[i].v == "delete" and not p(i - 1, ".")]
+        if sets:
+            out["sets"].append("".join(t.v if t.v not in ("var", "delete") else t.v + " " for t in toks[lo:min(hi, lo + 14)]))
+        elif toks[lo].v != "var" or not still((lo, hi)):
+            calm = False
+        out["asks"] += [toks[i].v for i in run if i in whose and whose[i] not in held and not (whose[i] is None and toks[i].v in LANGUAGE)]
+    calm = calm and not out["sets"] and not out["asks"]
     # may it stand behind the rest of its file, or before it, and nothing notice?
-    after = [s for lo, hi in spans(kind, own, mine[0], len(toks) - 1, base, opened) for s in statements(lo, hi)]
-    before = [s for lo, hi in spans(kind, own, 0, mine[-1], base, opened) for s in statements(lo, hi)]
+    after = [s for lo, hi in spans(("rest",), kind, own, mine[0], len(toks) - 1, base, opened) for s in statements(lo, hi)]
+    before = [s for lo, hi in spans(("rest",), kind, own, 0, mine[-1], base, opened) for s in statements(lo, hi)]
+    ever = [s for lo, hi in spans(("rest", "other"), kind, own, 0, mine[-1], base, opened) for s in statements(lo, hi)]
     only = len(functions) == len(parts)
-    calm = all(still(s) for s in parts)
 
     def named(some):
-        return any(whose.get(i) in held and toks[i].v not in functions or p(i - 1, ".") and toks[i].v in out["hangs"] for i in names_at_load(some))
-    asks = any(whose.get(i) is not None and whose[i] not in held and any(kind[f] == "rest" for f in homes[whose[i]]) for i in names_at_load(parts))
-    out["calm"], out["only"] = calm, only
+        return any(whose.get(i) in held and toks[i].v not in functions for i in names_at_load(some))
+    out["calm"] = only or calm
     out["behind"] = only or calm and all(still(s) for s in after) and not named(after)
-    out["ahead"] = only or calm and all(still(s) for s in before) and not named(before) and not asks
+    out["ahead"] = only or calm and all(still(s) for s in before) and not named(before)
+    # a value of the piece that is there before the whole script: nothing that runs as the script loads may have found it missing
+    out["early"] = only or calm and all(still(s) for s in ever) and not named(ever)
     return out
 
 
-def spans(kind, own, lo, hi, base, opened):
-    """The runs of the rest of its file between two places, at the depth of the piece."""
+def spans(what, kind, own, lo, hi, base, opened):
+    """The runs of these files between two places, at the depth of the piece."""
     found, i = [], lo
     while i < hi:
-        if kind[own[i]] == "rest" and opened[i] == base:
+        if kind[own[i]] in what and opened[i] == base:
             j = i
-            while j < hi and kind[own[j]] == "rest" and opened[j][:len(base)] == base:
+            while j < hi and kind[own[j]] in what and opened[j][:len(base)] == base:
                 j += 1
             found.append((i, j))
             i = j
@@ -250,4 +319,4 @@ if __name__ == "__main__":
     try:
         print(json.dumps(read(json.load(sys.stdin)["files"])))
     except shrink.Unknown as e:
-        print(json.dumps({"problems": ["cannot be followed by the reader of the doors (%s)" % e]}))
+        print(json.dumps({**NOTHING, "problems": ["cannot be followed by the reader of the doors (%s)" % e]}))

@@ -115,37 +115,33 @@ function placeOf(data, name) {
   }
   return data.beside.some((f) => f.file === name) ? { script: null } : null;
 }
-// A place in the row of places of one kind, right before or right after another.
-function placeNear(data, kind, place, side, name) {
-  const rows = [...data.page, ...data.page.flatMap((s) => s.files.flatMap((f) => [f, ...(f.parts ?? [])])), ...data.beside];
-  const taken = rows.map((r) => r[kind]).filter((v) => v !== undefined);
-  const next = side === 'before' ? Math.max(-1, ...taken.filter((v) => v < place)) : Math.min(place + 20, ...taken.filter((v) => v > place));
-  const mine = side === 'before' ? place - 1 : place + 1;
-  if (mine === next) no(SCRIPTS, `has no room under ${kind} ${side} ${place} for ${name}`);
-  return mine;
+// A free place in the row of places of one kind, before another: the nearest one. What stands between does not matter, a made script asks nobody.
+function placeBefore(data, kind, place, name) {
+  const taken = new Set([...data.page, ...data.page.flatMap((s) => s.files.flatMap((f) => [f, ...(f.parts ?? [])])), ...data.beside].map((r) => r[kind]));
+  for (let p = place - 1; p > 0; p -= 1) if (!taken.has(p)) return p;
+  return no(SCRIPTS, `has no room under ${kind} before ${place} for ${name}`);
 }
-// A file that becomes a script by itself, right before or right after the script another file stands in. What a downloaded file carries of the one, it carries of the other.
-function ownScript(at, name, near, side) {
+// A file that becomes a script by itself, right before the script another file stands in. What a downloaded file carries of the one, it carries of the other.
+function ownScript(at, name, near) {
   const data = listOfScripts(at);
   const { script, file } = placeOf(data, near) ?? no(near, 'stands in no row of the one list of scripts');
   if (!script) no(near, 'is on no page yet (it stands under "beside" in the one list), so a piece of it has no place on the page');
   let text = read(at(SCRIPTS));
   const row = { file: name };
-  if (file.viewer !== undefined) row.viewer = placeNear(data, 'viewer', file.viewer, side, name);
-  if (file.never !== undefined && !name.startsWith(`${file.file.replace(/\.js$/, '')}/`)) row.never = placeNear(data, 'never', file.never, side, name);
+  if (file.viewer !== undefined) row.viewer = placeBefore(data, 'viewer', file.viewer, name);
+  if (file.never !== undefined && !name.startsWith(`${file.file.replace(/\.js$/, '')}/`)) row.never = placeBefore(data, 'never', file.never, name);
   const say = (o) => JSON.stringify(o).replace(/^\{/, '{ ').replace(/\}$/, ' }').replace(/":/g, '": ').replace(/,"/g, ', "');
   if (script.handed === undefined) {
-    text = beside(text, 'file', file.file, say(row), side);
+    text = beside(text, 'file', file.file, say(row), 'before');
   } else {
     const id = `shell-${homeName(name).toLowerCase()}`;
     if (data.page.some((s) => s.script === id)) no(SCRIPTS, `has a script ${id} already: choose another name for ${name}`);
-    const handed = placeNear(data, 'handed', script.handed, side, name);
-    text = beside(text, 'script', script.script, `{ "script": "${id}", "handed": ${handed}, "files": [ ${say(row)} ] }`, side);
+    const handed = placeBefore(data, 'handed', script.handed, name);
+    text = beside(text, 'script', script.script, `{ "script": "${id}", "handed": ${handed}, "files": [ ${say(row)} ] }`, 'before');
     const page = read(at(SHELL));
     const tag = new RegExp(`<script id="${script.script}"([^>]*)>[\\s\\S]*?</script>\\n`).exec(page) ?? no(SHELL, `has no script ${script.script} on lines of its own`);
     const mine = `<script id="${id}"${tag[1]}>\n/*@include ${name}*/\n</script>\n`;
-    const here = side === 'before' ? tag.index : tag.index + tag[0].length;
-    put(at(SHELL), page.slice(0, here) + mine + page.slice(here));
+    put(at(SHELL), page.slice(0, tag.index) + mine + page.slice(tag.index));
   }
   JSON.parse(text);
   put(at(SCRIPTS), text);
@@ -205,10 +201,26 @@ function reasons(got, list) {
   for (const n of new Set(got.gives)) out.push(`it gives ${n}, which is declared outside it, another value`);
   for (const g of new Set(got.given.filter((x) => x.outside).map((x) => x.name))) out.push(`${g} is given another value from outside it`);
   for (const o of got.odd) out.push(`${o.name} is ${o.how}, and a line that hands it on would not answer the same`);
-for (const o of got.offers) if (!o.function || got.given.some((g) => g.name === o.name)) out.push(`${o.name} is ${o.function ? 'a function that gets another value while the page runs' : 'no function (a value, a list or an object)'}, and only a function is handed on by a line`);
+  for (const o of got.offers) if (!o.function || got.given.some((g) => g.name === o.name)) out.push(`${o.name} is ${o.function ? 'a function that gets another value while the page runs' : 'no function (a value, a list or an object)'}, and only a function is handed on by a line`);
+  if (got.sets.length) out.push(`it sets or hangs something while the script loads (${some(got.sets.map((s) => `\`${s}\``))}), and in a file of its own that would be done at another moment. Leave that line in the old file: the rest of the stretch may go`);
+  for (const s of new Set(got.later)) out.push(`it hangs something on the shared name while the page runs (\`${s}\`), which a moved part never does`);
+  if (got.asks.length) out.push(`it reads ${some([...new Set(got.asks)])} while the script loads, and in a file of its own that would be read at another moment`);
+  if (!got.calm && !got.sets.length && !got.asks.length) out.push('something in it is done while the script loads, so in a file of its own it would be done at another moment');
+  if (got.shadow.length) out.push(`the shared name cannot be reached from where it stands: ${some([...new Set(got.shadow)])}, hides it`);
+  if (!got.deep) out.push('it stands in no function, so its names are the page\'s own, and any script may ask for them');
   if (got.markedHere) out.push('it stands between marks that leave it out of a downloaded file (/*app<*/ and /*>app*/), and as a script by itself it would be carried there');
   return out;
 }
+
+// The names of these that some script reads as text through the shared name: `String(PORTAL.words)`, which is run again somewhere else (a worker). A thin
+// line's text, or a made script's, says something other than the old function's.
+function readAsText(at, names) {
+  const said = new Set();
+  const walk = (dir) => { for (const e of fs.readdirSync(dir, { withFileTypes: true })) { const f = path.join(dir, e.name); if (e.isDirectory()) walk(f); else if (/\.(js|html)$/.test(e.name)) for (const m of read(f).matchAll(/\bString\(\s*(?:\w+\.)?PORTAL((?:\.\w+)+)\s*\)|\bPORTAL((?:\.\w+)+)\.toString\(\)/g)) said.add((m[1] ?? m[2]).slice(1)); } };
+  walk(at(OLD));
+  return names.filter((n) => said.has(n));
+}
+const textual = (names) => `${some(names)} is read as text through the shared name and run again elsewhere, and what answers after the move reads otherwise`;
 
 // How a script reaches the shared name: by the name alone, or only through the window (an old check hands some scripts a window of its own).
 function sharedIn(text) {
@@ -219,7 +231,7 @@ function sharedIn(text) {
 // The thin lines that stand where a cut piece stood: each of its functions, reached through the shared name. Each is there from the start of the script, as the function was.
 const reachLines = (offers, home, name, step, indent, shared) => [
   `// ${name} stands in a file of its own (step ${step}); what is asked of it here goes through the bridge`,
-  ...offers.map((o) => `function ${o.name}() { return ${shared}.${home}.${o.name}.apply(this, arguments); }`),
+  ...offers.map((o) => `function ${o.name}(${o.params.join(', ')}) { return ${shared}.${home}.${o.name}.apply(this, arguments); }`),
 ].map((l) => `${indent}${l}\n`).join('');
 
 // ---- the cut -----------------------------------------------------------------------------------------------------------
@@ -244,15 +256,18 @@ function cut(at, step, { from, lines, into, what }, say, late) {
   const shared = place.parts && !got.problems.length && (got.openAfter || got.openBefore);
   const bad = reasons(got, keptList(at('')));
   const home = homeName(into);
+  const valued = got.offers.filter((o) => o.value).flatMap((o) => o.files);
+  const text1 = readAsText(at, Object.entries(keptList(at('')).names).filter(([, e]) => e.offers.some((f) => valued.includes(f))).map(([k]) => k));
+  if (text1.length) bad.push(textual(text1));
   let side = null;
   if (!bad.length && shared) {
     if (got.openAfter && got.behind && !got.markedAfter) side = 'after';
     else if (got.openBefore && got.ahead && !got.markedBefore) side = 'before';
-    else bad.push('something in it, or in the rest of its file, is done while the script loads, so in a file of its own it would be done at another moment');
+    else bad.push('something in the rest of its file is done while the script loads, and could find a value of the stretch missing');
+    if (!bad.length && !got.early) say.note(`${into}: it can be cut, and not be carried by the program as it stands. Its values would be there before the whole script, and something before it in the script runs while that loads`);
   } else if (!bad.length) {
     if (got.uses.length) bad.push(`it uses ${some(got.uses.map((u) => u.name))} of the function it stands in, which nothing outside can reach`);
-    if (!got.ahead) bad.push('something in it is done while the script loads, so in a file of its own it would be done at another moment');
-    if (got.hangs.length) bad.push(`it hangs ${some(got.hangs)} while the script loads, and in a script of its own that would be done earlier`);
+    if (!got.ahead) bad.push('something before it in its file is done while the script loads, and could find a value of the stretch that was not there yet');
     if (!got.offers.length) bad.push('nothing outside it asks for a name of it');
     if (keptList(at('')).names[home]) bad.push(`the shared name already has a ${home}: choose another name for its new file`);
   }
@@ -273,7 +288,7 @@ function cut(at, step, { from, lines, into, what }, say, late) {
     const parts = segments.map(([mine, t], i) => (!mine ? t : i === 1 ? reachLines(got.offers, home, into, step, indent, sharedIn(text)) : '')).join('');
     put(at(`${OLD}/${from}`), parts);
     put(at(`${OLD}/${into}`), `${head.trimStart()}(function () {\n${got.strict ? '  "use strict";\n' : ''}  var SHARED_NAME = (typeof window !== "undefined" ? (window.PORTAL = window.PORTAL || {}) : (globalThis.PORTAL = globalThis.PORTAL || {}));\n${piece}  SHARED_NAME.${home} = { ${some(got.offers.map((o) => `${o.name}: ${o.name}`))} };\n})();\n`);
-    ownScript(at, into, from, 'before');
+    ownScript(at, into, from);
     proveOrder(at, into, from);
     if (place.parts) late.doors.add(from);
   }
@@ -323,6 +338,8 @@ async function carry(at, step, { file, to, n }, say, late) {
   const hung = Object.keys(list.names).filter((k) => list.names[k].offers.includes(file));
   for (const k of hung) if (list.names[k].offers.length > 1) no(file, `"${k}" is also hung by ${some(list.names[k].offers.filter((f) => f !== file))}, and the bridge hangs a name once.`);
   const source = CUT.exec(text)?.[1] ?? null;
+  const text1 = readAsText(at, hung);
+  if (text1.length) no(file, `${textual(text1)}.`);
   const home = homeName(free);
   let got = null;
   if (place.parts) {
@@ -330,6 +347,8 @@ async function carry(at, step, { file, to, n }, say, late) {
     const bad = reasons(got, list);
     if (got.offers.length && !source) bad.push(`other files of ${place.file.file} use ${some(got.offers.map((o) => o.name))} of it, and it was not cut out by the program, so no file is named that keeps the lines they reach it by`);
     if (got.offers.length && list.names[home]) bad.push(`the shared name already has a ${home}`);
+    if (hung.length) bad.push(`it hangs ${some(hung)} on the shared name, and it cannot be proved that nobody asks for that before a script of its own would hang it. The line that hangs it stays in the old script`);
+    if (!got.early) bad.push('its values would be there before the whole script, and something before it in the script runs while that loads');
     if (bad.length) no(file, `${bad.join('; ')}.`);
   }
   // The names: what its door offers under one new name, and what it hangs on the shared name under the names they have.
@@ -376,15 +395,6 @@ async function carry(at, step, { file, to, n }, say, late) {
   // A part of a joined script is cut free of it: a script of its own, and one line a name in the file it came from.
   let before = list;
   if (place.parts) {
-    const dotted = named.filter((k) => k.includes('.'));
-    const first = named.filter((k) => !k.includes('.'));
-    const behind = place.parts.slice(place.parts.indexOf(file) + 1);
-    const side = dotted.length ? 'after' : 'before';
-    if (dotted.length) {
-      if (inner.length || first.length) no(file, `hangs ${some(dotted)} under a name its own script makes, and offers ${some([...inner, ...first])} to that script: one part of it has to stand after the script and the other before it.`);
-      const late = dotted.flatMap((k) => byName(list, k).filter((f) => behind.includes(f)).map((f) => `${f} asks for ${k}`));
-      if (late.length) no(file, `after the script it would come too late: ${late.join(', ')}.`);
-    }
     if (inner.length) {
       const [door, rest] = body(read(at(`${OLD}/${source}`)));
       const indent = /^[^\S\n]*/.exec(text)[0];
@@ -394,12 +404,12 @@ async function carry(at, step, { file, to, n }, say, late) {
       before = { ...list, names: { ...list.names, [home]: { offers: [file], moved: [], asks: [] } } };      // the old script that offered it to its neighbours: this one
     }
     put(at(SCRIPTS), without(read(at(SCRIPTS)), file));
-    ownScript(at, free, place.parts.find((f) => f !== file), side);
-    if (inner.length) proveOrder(at, free, source);
-    if (first.length) say.note(`${free} now stands before ${place.file.file}, so ${some(first)} is there earlier than it was`);
+    ownScript(at, free, place.parts.find((f) => f !== file));
+    proveOrder(at, free, place.parts.find((f) => f !== file));
   }
   fs.rmSync(at(`${OLD}/${file}`));
-  await writeTheBridge(at, before);
+  const held = await writeTheBridge(at, before);
+  say.note(`the made script of ${free} holds of the part: ${some(held.get(carried) ?? [])}`);
   if (place.parts) {
     for (const f of [source, ...got.offers.flatMap((o) => o.files), ...got.uses.flatMap((u) => u.files)]) if (f) late.doors.add(f);
     late.asked.add(free).add(source ?? free);
@@ -417,9 +427,28 @@ async function writeTheBridge(at, before) {
   const problems = carryProblems(list, carried);
   if (problems.length) throw new Refused(problems.join('\n'));
   const made = await buildBridge(root, list, carried).catch((e) => { throw new Refused(e.errors?.map((x) => x.text).join('\n') ?? e.message); });
+  const held = await heldBy(at, carried);
   put(at(LIST), listText(list));
   put(at(PAGE), pageText(list));
   writeBridge(root, made);
+  return held;
+}
+// The files of the parts each made script holds, as the builder lists them: carried file → [file]. Each script has a copy of its own, so a file that two of
+// them hold is refused: what it remembers would be there twice, and the two would not know of each other.
+async function heldBy(at, carried) {
+  if (!carried.length) return new Map();
+  const { metafile } = await build({ absWorkingDir: at(''), entryPoints: carried.map((c) => c.file), outdir: 'held', outbase: '.', bundle: true, format: 'esm', platform: 'browser', target: 'es2023', write: false, metafile: true, logLevel: 'silent' });
+  const held = new Map();
+  const first = new Map();
+  for (const o of Object.values(metafile.outputs)) {
+    const mine = Object.entries(o.inputs).filter(([f, x]) => f !== o.entryPoint && x.bytesInOutput > 0).map(([f]) => f).sort();
+    held.set(o.entryPoint, mine);
+    for (const f of mine) {
+      if (first.has(f)) throw new Refused(`${f}: it would stand in two made scripts, of ${first.get(f)} and of ${o.entryPoint}, and what it remembers would be there twice. Cut the two pieces as one, or give each what it needs in a file of its own.`);
+      first.set(f, o.entryPoint);
+    }
+  }
+  return held;
 }
 
 // ---- the list of where every file goes -----------------------------------------------------------------------------------
@@ -535,7 +564,8 @@ export async function move(root, step, { rows: only = null, lines = {}, actions 
     const cuts = [];
     const moves = [];
     const whole = new Map();
-    const bad = (e) => { if (!(e instanceof Refused)) throw e; out.refused.push(e.message); };
+    // A fault of the program itself is said as well, with the piece it stopped at, and the other rows go on.
+    const bad = (e, what) => out.refused.push(e instanceof Refused ? e.message : `${what}: the program stopped here by a fault of its own (${String(e.message).replace(/\s+/g, ' ')}). Tell the coordinator; the piece is moved by hand.`);
     for (const r of rows) {
       try {
         const from = inOld(r.from);
@@ -555,13 +585,15 @@ export async function move(root, step, { rows: only = null, lines = {}, actions 
           whole.set(from, r.n);
           moves.push({ n: r.n, file: from, from, to: r.to, part, waits: r.first.map((c) => inOld(c.into)) });
         }
-      } catch (e) { bad(e); }
+      } catch (e) { bad(e, `row ${r.n}`); }
     }
     const fresh = () => ({ doors: new Set(), made: new Set(), asked: new Set(), linked: (pkg) => fs.existsSync(path.join(root, 'node_modules', pkg, 'package.json')) });
-    const step1 = async (f) => {      // one piece, on the copy: refused, it leaves the copy as it was
+    const step1 = async (what, f) => {      // one piece, on the copy: refused, it leaves the copy as it was, and nothing said of it
       const kept = files(copy);
+      const words = ['did', 'was', 'notes', 'left'].map((k) => [k, out[k].length]);
       try { return await f(); } catch (e) {
-        bad(e);
+        for (const [k, n] of words) out[k].length = n;
+        bad(e, what);
         const now = files(copy);
         for (const g of now.keys()) if (!kept.has(g)) fs.rmSync(at(g));
         for (const [g, bytes] of kept) if (!now.get(g)?.equals(bytes)) put(at(g), bytes);
@@ -573,7 +605,7 @@ export async function move(root, step, { rows: only = null, lines = {}, actions 
       // From the foot of each file upwards, so that the lines above keep their numbers. A file part of which is cut already has other numbers.
       const shifted = new Set(cuts.filter((c) => standing(c.into) && ours(c.into, c.from)).map((c) => c.from));
       for (const c of cuts.sort((a, b) => b.lines[0][0] - a.lines[0][0])) {
-        await step1(async () => {
+        await step1(`${c.from}, lines ${spanText(c.lines)}`, async () => {
           if (standing(c.into)) {
             if (!ours(c.into, c.from)) no(c.into, `is there already, and was not cut out of ${c.from} by this program.`);
             say.was(`${c.into} is cut out already`);
@@ -590,7 +622,7 @@ export async function move(root, step, { rows: only = null, lines = {}, actions 
     late = fresh();
     if (actions.includes('carry')) {
       for (const m of moves.filter((x) => x.to && !(x.cut && standing(x.file) && !ours(x.file, x.from)))) {
-        await step1(async () => {
+        await step1(m.file, async () => {
           if (!fs.existsSync(at(`${OLD}/${today(m.file)}`))) { if (!out.refused.length || !actions.includes('cut')) say.left(`cut ${m.file} out first (row ${m.n})`); return; }
           const first = (m.waits ?? []).filter((w) => !fs.existsSync(at(`${OLD}/${today(w)}`)));
           if (first.length) no(m.file, `${some(first)} is cut out of it first (row ${m.n}).`);
@@ -600,21 +632,28 @@ export async function move(root, step, { rows: only = null, lines = {}, actions 
       settle(at, late, say);
       if (late.asked.size) await writeTheBridge(at);
     }
-    if (actions.includes('bridge')) await step1(() => writeTheBridge(at));
-    if (actions.includes('mark')) await step1(async () => marks(at, step, moves.filter((m) => standing(m.file) && !(m.cut && !ours(m.file, m.from))).map((m) => ({ ...m, was: m.file, file: today(m.file) })), say));
+    if (actions.includes('bridge')) await step1(CARRIED, () => writeTheBridge(at));
+    if (actions.includes('mark')) await step1(ROWS, async () => marks(at, step, moves.filter((m) => standing(m.file) && !(m.cut && !ours(m.file, m.from))).map((m) => ({ ...m, was: m.file, file: today(m.file) })), say));
 
     // What is different now, and only that, goes into the project.
     const now = files(copy);
     out.changed = [...new Set([...was.keys(), ...now.keys()])].filter((f) => !(was.has(f) && now.has(f) && was.get(f).equals(now.get(f)))).sort();
-    if (dry) return out;
+    if (dry) {
+      if (page && actions.includes('build') && out.changed.length) say.note('the old page is built after it: which of its files change is known only then, and said');
+      return out;
+    }
     const back = () => { for (const f of out.changed) if (was.has(f)) put(path.join(root, f), was.get(f)); else fs.rmSync(path.join(root, f), { force: true }); };
     for (const f of out.changed) if (now.has(f)) put(path.join(root, f), now.get(f)); else fs.rmSync(path.join(root, f));
     const pageBuilt = () => python((f) => path.join(root, f), ['-m', 'engine', 'build']);
+    let built = [];      // what the build of the page changed
     const failed = async () => {
       const problems = actions.includes('bridge') ? await bridgeProblems(root).catch((e) => [e.errors?.map((x) => x.text).join('\n') ?? e.message]) : [];
       if (problems.length) return `the bridge does not hold: ${problems[0]}`;
       if (page && actions.includes('build') && (out.changed.length || actions.length === 1)) {
+        const stood = new Map(changedIn(root).map((f) => [f, mark(path.join(root, f))]));
         const r = pageBuilt();
+        const stands = new Map(changedIn(root).map((f) => [f, mark(path.join(root, f))]));
+        built = [...new Set([...stood.keys(), ...stands.keys()])].filter((f) => stood.get(f) !== stands.get(f));
         if (!r.ok) return `the old page cannot be built: ${r.said.split('\n').slice(-6).join('\n    ')}`;
         say.did('built the old page');
       }
@@ -628,6 +667,7 @@ export async function move(root, step, { rows: only = null, lines = {}, actions 
       out.refused.push(`Everything is put back as it was: ${why}`);
       return out;
     }
+    out.changed = [...new Set([...out.changed, ...built])].sort();
     const mine = changedIn(root).filter((f) => !worker(f) || out.changed.includes(f));
     put(record, JSON.stringify(Object.fromEntries(mine.map((f) => [f, mark(path.join(root, f))])), null, 1));
     return out;
