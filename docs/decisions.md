@@ -82,3 +82,4 @@ A big one, hard to undo or long discussed, has a page with its reasons in `docs/
     For each kind of check the coordinator takes the place that is faster and as sure, by the times step 284 measures, and writes it on `docs/reference/how-the-move-goes.md`. Building and reviewing stay with sessions.
 66. 28 December 2026: the ten steps of stage 1 (1 to 8, 245 and 265) are approved: "Approve all ten". Steps 285 and 286 are agreed: "Agree to both".
     Step 285 gives the guard of older checks the project's own list of files to hold, and the template is not changed by it: "This project's own list".
+67. 28 December 2026: step 244 is approved, "Madav Studio link looks good", and the Studio's link stands in `CLAUDE.md` as the link where the owner tries the app: "yes".

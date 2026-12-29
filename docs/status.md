@@ -32,8 +32,7 @@ The second, `session_01R7sWUJM9Pfy2V8BvR8bPLL`, has stopped: it starts, merges a
   - `tools/check-tiers.mjs` (the guard of the tiers), `tools/build-page.mjs` (`npm run build`, esbuild 0.28.2), `apps/bridge` with `tools/bridge.mjs` (the bridge to `window.PORTAL`, 512 names), `design/house-theme/` (the theme of 28 December 2026).
   - `docs/reference/how-the-move-goes.md`: how one part moves, which checks run when and where, and what a moving step has to know.
 
-- Step 244, a link where the owner sees the Studio: Done on the owner's word, "link works" (written to the second coordinator, passed on at 22:44 UTC). The link is at the top of this file.
-  Still his to say, on the exact line shown to him: whether "The link where the owner tries the app" in `CLAUDE.md` becomes this link.
+- Step 244, a link where the owner sees the Studio: approved by the owner, "Madav Studio link looks good". The link is at the top of this file and, on his yes, in `CLAUDE.md`.
 - Stage 1 closed on 28 December 2026 without waiting for a full walk (decision 62). The two marks compared: the old Studio's built page, `old-studio/site`, is tree `08c3473100d5` on `main` at `fe26dc0`, where every check ran on it in step 3, and the same on `main` after step 245;
   `old-studio/templates` (`d61207fdab6b`) and `old-studio/engine` (`2f33b36214a6`) are the same too. Since then only two checks changed (`old-studio/tests/points.json`, `old-studio/tools/check-served.js`), each proven by its own step.
 
