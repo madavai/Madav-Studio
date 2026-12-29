@@ -45,11 +45,14 @@ The second, `session_01R7sWUJM9Pfy2V8BvR8bPLL`, has stopped: it starts, merges a
 - Step 9, the lists of files become one: the worker `session_01R7sWUMEhnHPo4shF5z5S37`, started 28 December 2026, 22:44 UTC, `claude-opus-5-6` at `high`,
   on the branch `claude/step-9-the-lists-of-files-become-one`. It was told "The locks are on". Its brief: `docs/briefs/009-the-lists-of-files-become-one.md`.
   Built: pull request 63, head `bdf673b`, reported 23:18 UTC. The one list is `old-studio/templates/scripts.json`; `old-studio/engine/scripts.py` makes the other lists from it.
-  Its reviewer: `session_01R7sWUK42Xcf6vU8BMuWZsF`, started 23:18 UTC, `claude-opus-5-6` at `high`, runs all unit checks once and reports by 01:30 UTC.
+  Its reviewer: `session_01R7sWUK42Xcf6vU8BMuWZsF`, `claude-opus-5-6` at `high`, was told "The locks are on". At 00:08 UTC of 29 December it said "gaps", at `bdf673b`:
+  `tests.test_sendto` is red because the one list is a `.json` in `templates/` that names `shell/mine.js`; the list moves to `old-studio/engine/`. And "three stylesheets" are four.
+  The worker was told at 00:09 UTC and mends it in pull request 63; then the reviewer looks again. All else passed: the built page is the same, 206 of 208 unit files green, 15 check programs, 4 walk blocks.
   Decided for its brief: the five `parts.txt` stay as files, written by a program from the one list, because about fifty older checks open them by their path. The owner is told with the merge.
 
 - Step 284, the old Studio's unit checks run on GitHub's machine: the worker `session_01R7sWUKqZxsRVuAviAcv8xV`, started 28 December 2026, 22:45 UTC, `claude-opus-5-6` at `high`,
-  on the branch `claude/step-284-the-old-studio-s-checks-on-github`. It was told "The locks are on". No pull request yet. Its brief: `docs/briefs/284-the-old-studio-s-unit-checks-run-on-github-s-machi.md`.
+  on the branch `claude/step-284-the-old-studio-s-checks-on-github`. It was told "The locks are on". Draft pull request 62.
+  At 23:38 UTC: both workflows run; first times about 15 minutes for the units (8 machines) and over 30 for the walk (20 machines), not balanced. GitHub drew words at other widths: it tests a session's font settings. Its brief: `docs/briefs/284-the-old-studio-s-unit-checks-run-on-github-s-machi.md`.
 
 ### When a reviewer says "passes"
 
