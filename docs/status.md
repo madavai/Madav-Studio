@@ -57,7 +57,7 @@ The second, `session_01R7sWUJM9Pfy2V8BvR8bPLL`, has stopped: it starts, merges a
   - The shell, step 22, step 23 and step 24: `session_01R7sWUJmhGBjXPmibjJVsPh`, started 05:02 UTC, branch `claude/step-22-the-shell-gets-doors-part-1`.
   - The canvas, step 25 and step 26: `session_01R7sWUKoJ3Dn61oZxJbLMn3`, started 05:02 UTC, branch `claude/step-25-the-canvas-gets-doors-part-1`.
   - The show, step 27 and step 28: `session_01R7sWUJDcD2n5YL22A6KSKB`, started 05:02 UTC, branch `claude/step-27-the-show-gets-doors-part-1`.
-  The start guard takes a step that is Ready or Building, and wants every step before it Building on `main`. To look at: whether the job on `main` that keeps GitHub's installs between runs has started (the last worker of the GitHub checks was looking when it was archived).
+  The start guard takes a step that is Ready or Building, and wants every step before it Building on `main`. A squash merge takes the commits' words: give it a message of its own without "[skip ci]", or the job on `main` that keeps GitHub's installs is skipped (started by hand, 05:05 UTC).
 
 ### When a reviewer says "passes"
 
