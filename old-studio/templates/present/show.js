@@ -1,3 +1,55 @@
+  /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+  offers: armT, arrive, brandGround, built, calm, capBox, clock, closeDrawer, darkFace, DIRS, drawer, drawRows, endExtras, faceOf, filtPaint,
+    filtShut, flowKeep, gKeyOf, gLater, groundApply, groundCss, groundOf, GROUNDS, gWas, hex6, INFILE, ink, inkBar, inkMake, laser, leave, leaveEnd,
+    leaving, lock, lookOf, lookSet, lum, mixHex, moveLay, moveSet, namedAt, nameOf, nextId, noteKey, noteOf, notesBox, paintExtras, pen, playAt,
+    playFrom, playing, playT, plCorner, plSteps, pres, pzCard, pzShut, pzUp, SECS, show, showKeep, shown, slGone, slHost, slLooks, slPaint,
+    slPlayStop, start, stepNote, storyOnly, strokes, t0, themeWas, toggleFilt, toggleInk, toggleNotes, TR, TR_MAX, TR_MIN, trDef, trEach, trEnd, TRG,
+    trOf, TRS, trSecs, WALL_KEY, WALL_MS
+  uses deck.js: auto (set), cols, DE (set), dkOfRow, el, EN, endOf, F, fontSet, here, icon, keepSec, now, pageList, PAGES, panel, R, S, sec (set),
+    secList, SH, slides, solo (set), soloL (set), special, SW, tidySec, titleOf, upOf
+  uses mode.js: at (set), bar (set), build, ctl (set), dir, go, label (set), on (set), paint, parts, prog (set), pzSay, root, stage, step
+  uses pages.js: dashApp, drawSpecial, dressSpecial, fitOf, frame
+  uses paging.js: base, PG, pgAt, pgName
+  uses corner.js: nav (set), navLook, navOn
+  uses pview.js: dark, numGone, openPresenter, pwBlank, pwGone, pwPaint, pwSoon, tHeld (set)
+  uses time.js: tmButton, tmEnd
+  uses map.js: mpBusy, mpButton, mpEnd, mpStart
+  uses see.js: seeButtons, seeEnd
+  uses shapes.js: dropBack, kept (set), lastAt (set), mark, optsOpen, ownFull (set), play, playPaint, resize (set), stepsNow, stop, toggleFull,
+    transOpen
+  set by mode.js: playAt. Why: a move by hand starts the seconds of auto-play anew. To decide: auto-play stands in shapes.js and offers "begin the
+    count anew"; show.js only declares the name.
+  set by pages.js: shown. Why: as the cover or the closing comes or goes no page shows as a slide, so it is emptied. To decide: show.js only declares
+    the name; whoever keeps what shows now keeps this too.
+  set by pview.js: playAt. Why: a screen that goes dark or comes back starts the seconds of auto-play anew. To decide with the line of mode.js.
+  set by pview.js: pres. Why: the presenter's window: kept as it opens, emptied when it was shut or lost. To decide: it is pview.js's own, and show.js
+    only asks whether it stands.
+  set by pview.js: t0. Why: Go on after a pause moves the start of the clock by the pause, and the clock put back to zero starts now. To decide: the
+    clock, `t0` with `tHeld`, goes to one file.
+  set by shapes.js: armT. Why: the short wait before a slide's tiles are put away for its build steps. To decide: nothing but shapes.js uses it, so it
+    is declared there.
+  set by shapes.js: built. Why: the build steps of the slide that shows, made and let go in shapes.js; pview.js asks whether one is left. To decide:
+    it is declared in shapes.js, which offers the answer.
+  set by shapes.js: capBox. Why: the caption under the slide, made and taken away in shapes.js; show.js, corner.js and pview.js look where it stands.
+    To decide: it is declared in shapes.js, which offers it.
+  set by shapes.js: gLater. Why: the wait after which a slide's own ground is laid, once the slide is in. To decide: nothing but shapes.js uses it, so
+    it is declared there.
+  set by shapes.js: lock. Why: what keeps the screen awake while the slides play by themselves; it empties itself when the browser lets go. To decide:
+    nothing but shapes.js uses it, so it is declared there.
+  set by shapes.js: playAt. Why: the seconds of auto-play start anew as Play is pressed, a slide comes or their number is changed, and stand still
+    while something is open. To decide: auto-play stands in shapes.js, so it is declared there.
+  set by shapes.js: playFrom. Why: when Play was pressed: a wall screen loads the page afresh after an hour of it. To decide: nothing but shapes.js
+    uses it, so it is declared there.
+  set by shapes.js: playing. Why: `play` says whether the slides move on by themselves; show.js asks it for its button. To decide: it is declared in
+    shapes.js, which offers the answer.
+  set by shapes.js: playT. Why: the beat of auto-play, begun and ended by `play`. To decide: nothing but shapes.js uses it, so it is declared there.
+  set by shapes.js: shown. Why: `mark` keeps the page that now shows as a slide, to know which one leaves next, and `stop` empties it. To decide with
+    the line of pages.js.
+  set by shapes.js: storyOnly. Why: the options of the show pass the slides without a caption, a wall screen that loaded itself afresh takes it up
+    again, and the end of the show lets it go. To decide: deck.js asks it for the list of slides, so it goes with the running show.
+  set by shapes.js: strokes. Why: back from a page a slide led to, what was drawn on the slides is there again. To decide: show.js offers to take
+    drawings back, and to hand them over.
+  */
   // While presenting, the three lines in the control bar bring the list of slides in from the left, over the slide: pick
   // one to go straight to it, and the list glides back. Esc, the cross or a click beside it closes it too.
   var drawer = null, scrim = null;

@@ -1,3 +1,43 @@
+  /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+  offers: anPlay, at, bar, build, ctl, dir, fileDraw, go, goRel, goTo, heads, KP, label, landAt, on, paint, parts, place, prog, pzSay, root, saidN,
+    slideOf, stage, step
+  uses deck.js: cols, el, F, FONT, here, MARK, now, OWNF, PAGES, PX, R, S, SH, slides, special (set), SW, TFONT, titleOf, worn
+  uses pages.js: cvDeco, dashStep, drawSpecial, frame, shownNo
+  uses paging.js: PG, pgAt, pgGo, pgWalk
+  uses corner.js: navSoon
+  uses show.js: calm, filtPaint, groundApply, nameOf, paintExtras, playAt (set), slPaint
+  uses pview.js: pwBlank
+  uses time.js: tmSlide
+  uses map.js: mpArrive, mpLeave, mpPaint, mpStep
+  uses shapes.js: blockWaits, boxCss, brandOn, buildStep, byStep, fmtOf, HX, mark, planDrawn, showPaint, stepsNow, textCss
+  set by paging.js: at. Why: a dashboard cut into other pages finds the place of the page that shows again, and its steps, once told, go on from its
+    first page. To decide: a way to say where the show stands, without going there.
+  set by paging.js: landAt. Why: emptied once a page of a dashboard has come, its last step on where Back led to it. To decide: whoever lets a slide
+    come in is told that it was come back to, and nothing has to be emptied.
+  set by show.js: at. Why: a start puts it before the first slide, so the slide it then goes to comes in forward. To decide: `go` is told that it is
+    the first.
+  set by show.js: bar. Why: a start makes the rule by which the show's bar and its two keys come and go. To decide: the bar is made in show.js and
+    taken away in shapes.js, while mode.js only asks it; it belongs to the running show.
+  set by show.js: ctl. Why: a start builds the show's bar, all its buttons with it. To decide with `bar`.
+  set by show.js: label. Why: a start builds the count in the bar; mode.js writes in it at every slide. To decide with `bar`: it is a part of it.
+  set by show.js: on. Why: a start says that a show is running, once it has a slide to show. To decide: every file of the show asks this, so it needs
+    one keeper, with start and stop beside it.
+  set by show.js: prog. Why: a start builds the line of progress over the bar; mode.js gives it its width at every slide. To decide with `bar`.
+  set by shapes.js: bar. Why: `stop` ends the rule of the bar and empties it. To decide with the line of show.js: what a start makes, one end takes
+    away.
+  set by shapes.js: ctl. Why: `stop` takes the show's bar off the page and empties it. To decide with `bar`.
+  set by shapes.js: dir. Why: forward for as long as a transition is tried in its window, then as it was; and forward when build steps are switched
+    on, so a slide's tiles begin at the first. To decide: the direction is handed to `arrive` and `arm`.
+  set by shapes.js: landAt. Why: read and emptied as a slide comes in: come back to by Back, it stands with its last step on. To decide with the line
+    of paging.js.
+  set by shapes.js: on. Why: `stop` says that no show is running. To decide with the line of show.js.
+  set by shapes.js: saidN. Why: `stop` hushes what the show had said last, and forgets which one it was. To decide: mode.js offers the hushing as an
+    act of its own.
+  set by shapes.js: stage. Why: `stop` takes the frame of the slide off the page; the next start builds it anew (`build`). To decide: mode.js builds
+    it, so it offers the taking away too.
+  set by export.js: dir. Why: forward for as long as a theme's Preview plays its cover or closing, then as it was. To decide with the line of
+    shapes.js.
+  */
   // ---- a page as a slide: what goes in the title and subtitle areas, and how the content fits the main area
   // The title of a page (it has no subtitle), and the areas it leaves. `free` is the width, in inches, the title may use;
   // `slack` allows for a font in the presentation file being wider than the font the text was measured in.

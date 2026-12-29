@@ -1,3 +1,13 @@
+  /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+  offers: calmed, kindOf, raster, written, XC
+  uses deck.js: el, F, FONT, framedIds, here, HOSTED, PAGES, PX, R, S, SH, SW, titleOf, XE (set)
+  uses mode.js: heads, on, pzSay, root
+  uses pages.js: dashApp, dashOff, shownNo, specialBox
+  uses paging.js: PG, pgCut, pgGrid, pgName, pgShow, pgTab, pgTabs, plainOf
+  uses show.js: groundOf, nameOf, noteOf
+  uses shapes.js: brandOn, plTiles
+  uses export.js: xml, zip
+  */
   // ---- on paper and as pictures (step HD1; the owner's points B76, B80, P90, P91, P92): the slides and a dashboard's pages exactly as they
   // are presented, each once, light, finished and still, with no control and nothing of the app; words stay words. One maker, `sheets`, for
   // every way out of it: the PDF, the browser's own print, handouts and notes pages, a picture of a slide.
