@@ -53,11 +53,11 @@ The second, `session_01R7sWUJM9Pfy2V8BvR8bPLL`, has stopped: it starts, merges a
 
 - The doors of the five joined scripts, one worker a script, each brief for several steps, all `claude-opus-5-6` at `high`. One reviewer a script. Merged one after the other; each merges `main` after another's merge. Only the chart engine's worker changes `engine/doors.py`.
   - The editing screen, step 11, step 12, step 13, step 14 and step 15: `session_01R7sWUMfqsNQ6xvQrAbPvmg`, started 29 December, 04:57 UTC, branch `claude/step-11-the-editing-screen-gets-doors-part-2`.
-  - The chart engine, step 16, step 17, step 18, step 19, step 20 and step 21: brief `docs/briefs/016-`, branch `claude/step-16-the-chart-engine-gets-doors-part-1`. Started when this is on `main`.
-  - The shell, step 22, step 23 and step 24: brief `docs/briefs/022-`, branch `claude/step-22-the-shell-gets-doors-part-1`. Started when this is on `main`.
-  - The canvas, step 25 and step 26: brief `docs/briefs/025-`, branch `claude/step-25-the-canvas-gets-doors-part-1`. Started when this is on `main`.
-  - The show, step 27 and step 28: brief `docs/briefs/027-`, branch `claude/step-27-the-show-gets-doors-part-1`. Started when this is on `main`.
-  The start guard takes a step that is Ready or Building, and wants every step before it Building on `main`: so all are marked Building in one pull request, then started.
+  - The chart engine, step 16, step 17, step 18, step 19, step 20 and step 21: `session_01R7sWUL2Ge1WoadRfAE8zdp`, started 05:02 UTC, branch `claude/step-16-the-chart-engine-gets-doors-part-1`.
+  - The shell, step 22, step 23 and step 24: `session_01R7sWUJmhGBjXPmibjJVsPh`, started 05:02 UTC, branch `claude/step-22-the-shell-gets-doors-part-1`.
+  - The canvas, step 25 and step 26: `session_01R7sWUKoJ3Dn61oZxJbLMn3`, started 05:02 UTC, branch `claude/step-25-the-canvas-gets-doors-part-1`.
+  - The show, step 27 and step 28: `session_01R7sWUJDcD2n5YL22A6KSKB`, started 05:02 UTC, branch `claude/step-27-the-show-gets-doors-part-1`.
+  The start guard takes a step that is Ready or Building, and wants every step before it Building on `main`. To look at: whether the job on `main` that keeps GitHub's installs between runs has started (the last worker of the GitHub checks was looking when it was archived).
 
 ### When a reviewer says "passes"
 
