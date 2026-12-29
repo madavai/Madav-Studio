@@ -8,7 +8,7 @@ import re
 from html import escape
 
 from ..pages import with_block, write
-from .. import company, parts, scripts as onelist, theme
+from .. import company, doors, parts, scripts as onelist, theme
 from ..paths import DATA, SITE, TEMPLATES
 from . import split, shrink, slice as playing, sample, gallery, assist, icons, yours, roles, app, fonts, lean, frontpage, worldmap, borders
 
@@ -24,15 +24,17 @@ RULES_MARK, RULED = "/*@rules*/", ("exact.js", "ingest.js", "formula.js", "moref
 
 def rules():
     """PORTAL.RULES, what a kept source remembers of the rules its formulas were worked out by (step DW1, decision 10123): the first ten letters of what the files hold that say
-    what a formula answers. A mend of any of them is another mark, so nobody has to remember to say so, and a source kept under another one is worked out anew as it is opened."""
+    what a formula answers. A mend of any of them is another mark, so nobody has to remember to say so, and a source kept under another one is worked out anew as it is opened.
+    A file is read without its door (engine/doors.py): a door is no rule, and a new one works nothing out anew."""
     import hashlib
-    text = "\n".join((TEMPLATES / name).read_text(encoding="utf-8").replace("\r\n", "\n") for name in RULED if (TEMPLATES / name).exists())
+    text = "\n".join(doors.cut((TEMPLATES / name).read_text(encoding="utf-8").replace("\r\n", "\n"))[1] for name in RULED if (TEMPLATES / name).exists())
     return 'RULES: "%s", ' % hashlib.sha256(text.encode("utf-8")).hexdigest()[:10]
 
 
 def compose():
     """shell.html with every /*@include ...*/ marker replaced by that file's text."""
     onelist.hold()                     # the one list of scripts and every list made from it agree, or nothing is built (engine/scripts.py)
+    doors.hold()                       # every file of a joined script that has a door says there what it offers and uses (engine/doors.py)
     tokens = theme.css()               # the theme's values as tokens (engine/theme.py): no stylesheet writes a value of its own
 
     def include(m):

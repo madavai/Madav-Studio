@@ -1,3 +1,31 @@
+    /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+    offers: acts, addAt, adjPlace, arm, bendFit, bends, boxQ, boxS, chipDrag, dashAdd1, dashThing, dots, dotsOff, drawnArt, endsPlace, ffEnd, ffGhost,
+      ffPress, formGal, freeAt, freeMake, freeTools, galAt, gb, ghostLine, handSet, holders, iconPick, iconThemeCols, isLine, jBox, jDot, joined,
+      jSite, lineL, linePut, MARGIN, meets, mergeArt, mergeCan, mergeDo, mergeGal, newF, ownSize, paintTools, pick, ptsBox, ptsCan, ptsEnd, ptsKey,
+      ptsMenu, ptsOn, ptsPlace, ptsPut, ptsRuns, ptsStart, rejoinAll, resite, seedThing, shapeArt, shapeGal, shapeName, shapePick, shOwnAll, shOwnOf,
+      toolSet, trail, whyNot, zoomBy
+    uses head.js: barKind, BLK, bringIn, C, chipOf, chosen, colon, copy, coreOffSaid, coreRow, cv, E, edit, el, FROM_FILE, IC, icon, LATER, lockNow,
+      look, MAXK, MAXW, MERGE, NS, O_DASH, objOf, OWN, P, pal, QUICK, r2, refresh, SEED, SEED_LINK, SEEDS, SHEET_ACC, snap, T, TB_COL0, TIPS, TOKN,
+      TOOLS, ZOOMS
+    uses screen.js: layout, litMore, say
+    uses dash.js: dashArm, dashJoinArm, dashSaid, dashSay
+    uses hero.js: heroLine, heroMake, heroObj
+    uses drawing.js: chartWin, chSaysPress, drawOver, frameBox, objMax, placesOf, snapIn
+    uses gestures.js: focusSel, hull, inch, inSlide, redrawOne
+    uses typing.js: cropEnd, iconSet, picFile, typeEnd, typeStart
+    uses tables.js: tbBlank, tbHome, tbRow0
+    uses steps.js: MENU, menuAt, menuOpen, menuShut, nameStart
+    uses appear.js: apHid
+    uses motion.js: ctlCan
+    uses blocks.js: blkCan, blkWin
+    uses shapes.js: growLay, shapesWin, shrUsed
+    uses stepgal.js: sgWin
+    uses sketch.js: handTool, skArm, skDrop, skOn
+    uses ends.js: ownObjs
+    uses panel.js: one1, paintPanel, tokOf
+    uses dashtable.js: dDrawing, dtEnd
+    uses files.js: sheetCan, sheetPick, sheetTake
+    */
     // ---- the insert bar's tools (step S6): Text (its seeds), Shape (its quick gallery and every shape; on the main page a place for
     // content first), Picture and Icon (one gallery of two tabs), Logo; Table on a slide (step S13a: a table stands on slides, not on a
     // theme's pages, where its chip says so). Chart comes later (a chart stands on slides). The tool in use is lit (More too while it

@@ -1,0 +1,322 @@
+// The doors of the joined scripts (old-studio/engine/doors.py): every door says what its file really offers and uses, and a door that
+// is not true is named, by the check and by the build of the old page. What would change a file is tried on a copy, never on the real ones.
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { after, test } from 'node:test';
+import { fileURLToPath } from 'node:url';
+
+const old = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'old-studio');
+const gone = [];
+after(() => gone.forEach((d) => fs.rmSync(d, { recursive: true, force: true })));
+
+const python = (dir, ...args) => {
+  const r = spawnSync('python3', ['-B', ...args], { cwd: dir, encoding: 'utf8' });
+  return { status: r.status, said: r.stdout + r.stderr };
+};
+const check = (dir) => python(dir, '-m', 'engine.doors');
+
+const FIRST = `/* DOOR: what it offers and uses.
+offers: LAST, open, word
+uses second.js: draw
+set by second.js: LAST. Why: the second file remembers what was drawn.
+*/
+(function () {
+  var LAST = null, own = 1;
+  function word(s) { return s + own; }
+  function open() { draw("a"); return LAST;
+`;
+const SECOND = `    /* DOOR: what it offers and uses.
+    offers: draw
+    uses first.js: LAST (set), word
+    uses third.js: paint
+    */
+    // here "hidden" is only a word in a note
+    function draw(s) { var own = "hidden"; LAST = word(s) + own; paint({ word: 1 }.word); }
+`;
+const THIRD = `    function paint(x) { return x.draw; }
+    function hidden() {}
+  }
+  window.go = open;
+})();
+`;
+
+// A joined script of three files, small enough to see through; the third has no door yet.
+function small(first = FIRST, second = SECOND, third = THIRD) {
+  const dir = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'a-door-')));
+  gone.push(dir);
+  fs.cpSync(path.join(old, 'engine'), path.join(dir, 'engine'), { recursive: true, filter: (f) => !f.includes('__pycache__') });
+  const at = (f) => path.join(dir, 'templates', f);
+  fs.mkdirSync(at('small'), { recursive: true });
+  const put = (f, t) => fs.writeFileSync(at(f), t);
+  put('small/first.js', first);
+  put('small/second.js', second);
+  put('small/third.js', third);
+  put('shell.html', '<script id="shell-small">\n/*@include small.js*/\n</script>\n');
+  const parts = [[first, 'first'], [second, 'second'], [third, 'third']].map(([t, n]) => ({ file: `small/${n}.js`, ...(/^\s*\/\* DOOR/.test(t) && { door: true }) }));
+  fs.writeFileSync(path.join(dir, 'engine/scripts.json'), JSON.stringify({ page: [{ script: 'shell-small', files: [{ file: 'small.js', parts }] }], beside: [] }));
+  const r = python(dir, '-m', 'engine.scripts', '--write');
+  assert.equal(r.status, 0, r.said);
+  return { dir, put, text: (f) => fs.readFileSync(at(f), 'utf8'), rows: () => JSON.parse(fs.readFileSync(path.join(dir, 'engine/scripts.json'), 'utf8')).page[0].files[0].parts };
+}
+const swap = (text, from, to) => {
+  assert.ok(text.includes(from), `the text holds ${from}`);
+  return text.replace(from, to);
+};
+function red(c, ...sentences) {
+  const r = check(c.dir);
+  assert.equal(r.status, 1, r.said);
+  for (const s of sentences) assert.ok(r.said.includes(s), `"${s}" is said: ${r.said}`);
+  return r.said;
+}
+
+test('every door of the old Studio is true, and the files with none yet are counted', () => {
+  const r = check(old);
+  assert.equal(r.status, 0, r.said);
+  assert.match(r.said, /editor\.js: \d+ of 54 files have a door/);
+  for (const f of ['head', 'screen', 'dash', 'hero', 'ground', 'insert', 'drawing', 'gestures', 'typing', 'tables']) {
+    assert.match(fs.readFileSync(path.join(old, `templates/editor/${f}.js`), 'utf8'), /^\s*\/\* DOOR\b/, `${f}.js says at its top what it offers and uses`);
+  }
+});
+
+test('true doors pass: a word in a note, a property, a key and a name of the same letters inside a function are no use', () => {
+  const r = check(small().dir);
+  assert.equal(r.status, 0, r.said);
+  assert.match(r.said, /small\.js: 2 of 3 files have a door, no door yet: third\.js/);
+});
+
+test('a name of another file that the door does not list is named', () => {
+  red(small(FIRST, swap(SECOND, 'paint({', 'hidden(); paint({')), 'small/second.js uses hidden of small/third.js, and its door does not list it (uses third.js)');
+});
+
+test('a name the other door does not offer is named, also where the file that uses it has no door', () => {
+  red(small(swap(FIRST, ', word', '')), 'small/second.js uses word of small/first.js, and the door of small/first.js does not offer it');
+  red(small(FIRST, SECOND, swap(THIRD, 'return x.draw', 'return x.draw + own')), 'small/third.js uses own of small/first.js, and the door of small/first.js does not offer it');
+});
+
+test('a line for a name that is no longer used or offered is named', () => {
+  red(small(FIRST, swap(SECOND, 'paint({ word: 1 }.word); ', '')), 'the door of small/second.js lists paint of small/third.js, which it does not use from there');
+  red(small(swap(FIRST, 'offers: ', 'offers: own, ')), 'the door of small/first.js offers own, which no other file uses from it');
+  red(small(FIRST, swap(SECOND, 'third.js', 'fourth.js')), 'the door of small/second.js names fourth.js, which is no other file of small.js');
+});
+
+test('a name another file gives a value is said on both sides, with its reason', () => {
+  red(small(FIRST, swap(SECOND, 'LAST (set)', 'LAST')), 'small/second.js gives LAST of small/first.js another value, and its door does not say so: LAST (set)');
+  red(small(FIRST, swap(SECOND, 'word\n', 'word (set)\n')), 'small/second.js never gives word of small/first.js another value, and its door says so: word (set)');
+  red(small(swap(FIRST, ' Why: the second file remembers what was drawn.', '')), 'the door of small/first.js says that LAST is set by small/second.js, and not why');
+  red(small(swap(FIRST, /set by.*\n/.exec(FIRST)[0], '')), 'small/second.js gives LAST of small/first.js another value, and the door of small/first.js does not say so');
+  red(small(FIRST, swap(swap(SECOND, 'LAST = word(s) + own;', 'word(s + LAST);'), ' (set)', '')), 'the door of small/first.js says that LAST is set by small/second.js, which it is not');
+  for (const how of ['LAST += word(s);', 'word(s); LAST++;', 'word(s); --LAST;', 'for (LAST in word(s)) s += 1;']) {
+    const r = check(small(FIRST, swap(SECOND, 'LAST = word(s) + own;', how)).dir);
+    assert.equal(r.status, 0, `${how} gives LAST a value: ${r.said}`);
+  }
+});
+
+test('one name declared by two files is named', () => {
+  red(small(FIRST, SECOND, swap(THIRD, 'function hidden() {}', 'function draw() {}')), 'draw is declared by small/second.js and by small/third.js: one name, one file');
+});
+
+test('a door that cannot be read, or stands anywhere but at the top, is named', () => {
+  red(small(swap(FIRST, 'offers: ', 'gives: ')), 'small/first.js: its door has a line that is none of');
+  red(small(swap(FIRST, 'open, word', 'open word')), "small/first.js: its door has a name that cannot be read in the line offers: 'open word'");
+  red(small(swap(FIRST, 'open, word', 'open, open, word')), 'small/first.js: its door names open twice under offers');
+  red(small(FIRST, SECOND, `    var before = 1;\n${SECOND.split('*/')[0]}*/\n${THIRD}`), 'small/third.js has a door that does not stand at its very top');
+  red(small(FIRST, SECOND, swap(THIRD, 'function hidden() {}', 'let hidden = 1;')), 'the reader of the doors cannot follow it');
+});
+
+test('a function on the line after one with no semicolon is declared as any other', () => {
+  for (const line of ['x = LAST', 'x = 1', 'x = "a"', 'x = /a/', 'x = [1]', 'x++', 'return', 'x = LAST // a note', 'x = LAST /*app<*/']) {
+    const third = swap(THIRD, 'function paint(x) { return x.draw; }\n    function hidden() {}', `var x\n    function hidden() { ${line}\n    function inner() {} inner(); }\n    ${line === 'return' ? 'x = 1' : line}\n    function paint(y) { return y.draw; }`);
+    const r = check(small(FIRST, SECOND, third).dir);
+    assert.equal(r.status, 0, `${line}: ${r.said}`);
+  }
+  red(small(FIRST, swap(SECOND, 'third.js: paint', 'third.js: other'), swap(THIRD, 'function paint', 'var x = 1\n    function paint')), 'small/second.js uses paint of small/third.js, and its door does not list it');
+  const c = small(FIRST, SECOND, swap(THIRD, 'function hidden() {}', 'var value = typeof\n    function inside() {};\n    function hidden() { return inside; }'));
+  red(c, "small/third.js uses inside, which no file of small.js declares");
+});
+
+test('a name that no file declares is named, and the browser\'s own are not', () => {
+  red(small(FIRST, SECOND, swap(THIRD, 'function hidden() {}', 'function hidden() { return forgotten(1); }')), "small/third.js uses forgotten, which no file of small.js declares and which is not the browser's own");
+  red(small(FIRST, swap(SECOND, 'own = "hidden";', 'own = "hidden"; lost = 1;')), 'small/second.js uses lost, which no file of small.js declares');
+  red(small(FIRST, SECOND, swap(THIRD, 'function paint(x)', 'function painted(x)')), 'small/second.js uses paint, which no file of small.js declares', 'the door of small/second.js lists paint of small/third.js, which it does not use from there');
+  const r = check(small(FIRST, SECOND, swap(THIRD, 'function hidden() {}', 'function hidden() { return window.any || document.body || Math.PI || typeof PORTAL; }')).dir);
+  assert.equal(r.status, 0, r.said);
+});
+
+test('a name nobody declares that is a known old fault is passed over, and its line is named once it is no longer true', () => {
+  const knows = (c, file, name) => {
+    const list = path.join(c.dir, 'engine/scripts.json');
+    fs.writeFileSync(list, JSON.stringify({ ...JSON.parse(fs.readFileSync(list, 'utf8')), nobodyDeclares: [{ in: file, name, why: 'step 293' }] }));
+    return c;
+  };
+  const third = swap(THIRD, 'function hidden() {}', 'function hidden() { return forgotten(1); }');
+  const r = check(knows(small(FIRST, SECOND, third), 'small/third.js', 'forgotten').dir);
+  assert.equal(r.status, 0, r.said);
+  assert.match(r.said, /known: small\/third\.js uses forgotten, which nobody declares \(step 293\)/);
+  red(knows(small(FIRST, SECOND, swap(third, 'forgotten(1)', 'forgotten(lost)')), 'small/third.js', 'forgotten'), 'small/third.js uses lost, which no file of small.js declares');
+  red(knows(small(FIRST, SECOND, third), 'small/second.js', 'forgotten'), 'small/third.js uses forgotten, which no file of small.js declares');      // known in one file is not known in another
+  red(knows(small(), 'small/third.js', 'forgotten'), 'nobodyDeclares names forgotten of small/third.js, and that is so no longer: the line goes out');
+  const none = FIRST.slice(FIRST.indexOf('*/\n') + 3), bare = SECOND.slice(SECOND.indexOf('*/\n') + 3);
+  red(knows(small(none, bare, THIRD), 'small/third.js', 'forgotten'), 'that is so no longer');      // also in a script with no door yet
+  red(knows(small(), 'gone.js', 'forgotten'), 'nobodyDeclares names gone.js, which is no file of a joined script');
+  assert.match(check(old).said, /known: cells\.js uses apartBy3, which nobody declares \(step 293\)/);
+});
+
+test('a door that is taken away or mistyped is named, and is never taken for "no door yet"', () => {
+  for (const [what, second] of [['taken away', SECOND.slice(SECOND.indexOf('*/\n') + 3)], ['mistyped', swap(SECOND, '/* DOOR:', '/* DOR:')], ['mistyped', swap(SECOND, '/* DOOR:', '/*DOOR:')],
+    ['a line of notes', SECOND.replace('    /* DOOR', '    // DOOR').replace(/\n( +)(offers|uses|\*\/)/g, '\n$1// $2')]]) {
+    const c = small();
+    c.put('small/second.js', second);
+    const said = red(c, 'small/second.js has a door by the one list (engine/scripts.json, `door`), and none can be read at its top');
+    assert.ok(said, what);
+  }
+  const c = small();
+  c.put('small/first.js', FIRST.slice(FIRST.indexOf('*/\n') + 3));
+  c.put('small/second.js', SECOND.slice(SECOND.indexOf('*/\n') + 3));
+  red(c, 'small/first.js has a door by the one list', 'small/second.js has a door by the one list');      // also where no door is left in the script
+  const d = small();
+  d.put('small/third.js', `    /* DOOR: by hand.\n    offers: paint\n    uses first.js: open\n    */\n${THIRD}`);
+  red(d, 'small/third.js has a door, and its row in the one list (engine/scripts.json) does not say so');
+});
+
+test('a door is no rule: the mark of the rules in the page is the same with a door and without, and follows the rules below it', () => {
+  const dir = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'a-door-')));
+  gone.push(dir);
+  const r = python(old, '-c', `
+import pathlib, shutil
+from engine import doors
+from engine.build import portal
+real, copy, today = portal.TEMPLATES, pathlib.Path(${JSON.stringify(dir)}), portal.rules()
+assert today in (portal.SITE / "index.html").read_text(encoding="utf-8"), "the mark of today's page"
+names = [n for n in portal.RULED if (real / n).exists()]
+for n in names:
+    shutil.copy(real / n, copy / n)
+portal.TEMPLATES = copy
+assert portal.rules() == today
+for n in names:
+    was = (copy / n).read_text(encoding="utf-8")
+    door = "  " + doors.HEAD + "\\n  offers: nothing\\n  */\\n"
+    (copy / n).write_text(door + was, encoding="utf-8")
+    assert portal.rules() == today, n + ": a door is no rule"
+    (copy / n).write_bytes((door + was).replace("\\n", "\\r\\n").encode("utf-8"))
+    assert portal.rules() == today, n + ": other line ends"
+    (copy / n).write_text(door + was + "\\n// a mend", encoding="utf-8")
+    assert portal.rules() != today, n + ": a mend below the door"
+    (copy / n).write_text(was, encoding="utf-8")
+print(len(names), "files")`);
+  assert.equal(r.status, 0, r.said);
+  assert.match(r.said, /^6 files/);
+});
+
+test('--write writes a door as the script is, keeps its reasons, and changes nothing else of the file', () => {
+  const c = small(swap(FIRST, 'open, word', 'nobody'), SECOND);
+  let r = python(c.dir, '-m', 'engine.doors', '--write', 'small/first.js', 'small/second.js', 'small/third.js');
+  assert.equal(r.status, 0, r.said);
+  assert.match(r.said, /3 of 3 files have a door/);
+  assert.deepEqual(c.rows().map((p) => p.door), [true, true, true]);
+  const code = (t) => t.slice(t.indexOf('*/\n') + 3);
+  assert.equal(code(c.text('small/first.js')), code(FIRST));
+  assert.equal(code(c.text('small/second.js')), code(SECOND));
+  assert.equal(code(c.text('small/third.js')), THIRD);
+  assert.match(c.text('small/first.js'), /\noffers: LAST, open, word\nuses second\.js: draw\nset by second\.js: LAST\. Why: the second file remembers what was drawn\.\n\*\/\n/);
+  assert.match(c.text('small/second.js'), /\n {4}uses first\.js: LAST \(set\), word\n {4}uses third\.js: paint\n/);
+  assert.match(c.text('small/third.js'), /\n {4}offers: paint\n {4}uses first\.js: open\n/);
+  r = python(c.dir, '-m', 'engine.doors', '--write', 'small/fourth.js');
+  assert.equal(r.status, 1);
+  assert.match(r.said, /small\/fourth\.js is no file of a joined script/);
+});
+
+// The same small script, keeping its state on S: its list is made, and read again.
+function kept(first, second, third) {
+  const c = small(first, second, third);
+  const list = path.join(c.dir, 'engine/scripts.json');
+  const data = JSON.parse(fs.readFileSync(list, 'utf8'));
+  data.page[0].files[0].state = 'S';
+  fs.writeFileSync(list, JSON.stringify(data));
+  const r = python(c.dir, '-m', 'engine.doors', '--write');
+  return { ...c, ...r, list: () => fs.readFileSync(path.join(c.dir, 'engine/state-small.txt'), 'utf8') };
+}
+const PUTS = swap(FIRST, 'own = 1;', 'own = 1, S = { mode: own ? "a" : "b", "two": { deep: 1 } };').replace('offers: LAST, open, word', 'offers: LAST, open, S, word');
+const READS = swap(swap(SECOND, 'LAST (set), word', 'LAST (set), S, word'), 'LAST = word(s) + own;', `LAST = word(s) + own; S.n = 1; S.n += 2; S["two"].deep = 3; delete S.mode; if (S && S.mode) S.list = [];
+      /* a note
+         of two lines */ (function () { var S = { inner: 1 }; return S.other; })();`);
+
+test('what lies on the state of a script is made into a list: who puts a field there, and who reads it', () => {
+  const c = kept(PUTS, READS, swap(THIRD, 'function hidden() {}', 'function hidden() { S.list = S.n; }'));
+  assert.equal(c.status, 0, c.said);
+  assert.match(c.list(), /^# Made by `python3 -m engine\.doors --write`, never changed by hand\.\n/);
+  assert.deepEqual(c.list().split('\n').slice(2), ['# 4 fields, 4 of them touched by more than one file, 1 put by several.',
+    'list | put by several: second.js, third.js | read by nobody', 'mode | put by first.js | read by second.js',
+    'n | put by second.js | read by second.js, third.js', 'two | put by first.js | read by second.js', '']);
+  c.put('small/third.js', THIRD);
+  red(c, 'engine/state-small.txt is not what the script gives: python3 -m engine.doors --write');
+});
+
+test('a field that no file puts on the state is named; a place that cannot be read stands in the list, with its line', () => {
+  let c = kept(PUTS, READS, swap(THIRD, 'function hidden() {}', 'function hidden() { return S.nowhere; }'));
+  assert.equal(c.status, 1);
+  assert.ok(c.said.includes('small/third.js reads S.nowhere, which no file of small.js puts there'), c.said);
+  c = kept(PUTS, READS, swap(THIRD, 'function hidden() {}', '// a note\n\n    /* and\n one more */\n    function hidden(k) { S["a" + k] = 1;\n      open(S); return S.nowhere; }'));
+  assert.equal(c.status, 0, c.said);
+  const line = (what) => c.text('small/third.js').split('\n').findIndex((l) => l.includes(what)) + 1;
+  assert.ok(c.list().includes('nowhere | put by not seen | read by third.js\n'), c.list());
+  assert.ok(c.list().endsWith(`not seen: small/third.js, line ${line('S["a"')}: a field whose name is put together\nnot seen: small/third.js, line ${line('open(S)')}: S handed on or given whole\n`), c.list());
+  c = kept(FIRST, SECOND, THIRD);
+  assert.equal(c.status, 1);
+  assert.ok(c.said.includes('small.js keeps its state on S, and no file of it declares that name'), c.said);
+});
+
+// The scripts and the page builder of the old Studio copied, and what else the builder reads, linked: it is only read.
+function oldCopy() {
+  const dir = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'a-door-')));
+  gone.push(dir);
+  for (const name of fs.readdirSync(old)) {
+    if (name === 'node_modules' || name === 'site') continue;
+    const from = path.join(old, name);
+    if (name === 'templates' || name === 'engine') fs.cpSync(from, path.join(dir, name), { recursive: true, filter: (f) => !f.includes('__pycache__') });
+    else fs.symlinkSync(from, path.join(dir, name));
+  }
+  return dir;
+}
+
+test('--write gives every file of the canvas its door, the one with a known old fault too, and the check is then true', () => {
+  const dir = oldCopy();
+  const at = (f) => path.join(dir, f);
+  const parts = JSON.parse(fs.readFileSync(at('engine/scripts.json'), 'utf8')).page.flatMap((s) => s.files).find((f) => f.file === 'canvas.js').parts.map((p) => p.file);
+  assert.ok(parts.includes('cells.js') && parts.includes('formula.js'));
+  let r = python(dir, '-m', 'engine.doors', '--write', 'cells.js');
+  assert.match(fs.readFileSync(at('templates/cells.js'), 'utf8'), /^\s*\/\* DOOR\b/, r.said);
+  assert.match(fs.readFileSync(at('engine/scripts.json'), 'utf8'), /"file": "cells\.js", "door": true/, r.said);
+  assert.ok(!r.said.includes('scripts.json'), r.said);
+  python(dir, '-m', 'engine.doors', '--write', ...parts);
+  for (const f of parts) {      // a reason is given by hand
+    const text = fs.readFileSync(at(`templates/${f}`), 'utf8');
+    fs.writeFileSync(at(`templates/${f}`), text.replace(/^(\s*set by \S+: \S+\. Why:)$/gm, '$1 a reason.'));
+  }
+  r = check(dir);
+  assert.equal(r.status, 0, r.said);
+  assert.match(r.said, /canvas\.js: 20 of 20 files have a door/);
+});
+
+test('a --write that cannot finish writes nothing', () => {
+  const c = small(FIRST, SECOND);
+  const list = path.join(c.dir, 'engine/scripts.json');
+  fs.writeFileSync(list, JSON.stringify({ ...JSON.parse(fs.readFileSync(list, 'utf8')), more: [{ file: 'small/third.js' }] }));
+  c.put('small/first.js', swap(FIRST, 'open, word', 'open'));
+  const was = ['small/first.js', 'small/third.js'].map(c.text).concat(fs.readFileSync(list, 'utf8'));
+  const r = python(c.dir, '-m', 'engine.doors', '--write', 'small/first.js', 'small/third.js');
+  assert.equal(r.status, 1);
+  assert.match(r.said, /small\/third\.js stands in 2 rows.*Nothing is written/);
+  assert.deepEqual(['small/first.js', 'small/third.js'].map(c.text).concat(fs.readFileSync(list, 'utf8')), was);
+});
+
+test('the build of the old page stops at a door that is not true', () => {
+  const dir = oldCopy();
+  const at = path.join(dir, 'templates/editor/dash.js');
+  fs.writeFileSync(at, `${fs.readFileSync(at, 'utf8')}    function planted() { return tbNow(); }\n`);
+  const r = python(dir, '-c', 'from engine.build import portal; portal.compose()');
+  assert.equal(r.status, 1);
+  assert.ok(r.said.includes('editor/dash.js uses tbNow of editor/tables.js, and its door does not list it (uses tables.js)'), r.said);
+});

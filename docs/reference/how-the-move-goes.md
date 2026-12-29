@@ -72,6 +72,43 @@ It is the only one kept by hand. What each field means stands at its top. `old-s
   The build of the old page says the same and stops, so the gate holds it. `node --test tools/script-list.test.mjs` proves it on copies.
 - **Still named by hand elsewhere**: the list says what, each with its reason, under `byHand`. A moving step reads those four lines.
 
+### A door
+
+The files of a joined script share one function, so a name one file declares is seen by every other without a word. A door says it: a note at the very top of a file,
+with what the file offers to the other files of its script and what it uses from them. Nothing of the script changes, and the built page leaves notes out, so it stays the same byte for byte.
+
+```
+/* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+offers: dashCtx, dashTake
+uses head.js: E, HANDT (set), P
+uses screen.js: say
+*/
+```
+
+| Line | What it says |
+|---|---|
+| `offers:` | The names this file declares and another file of the script uses. "nothing" where there is none. |
+| `uses <file>:` | The names of that file this one uses, also where that file has no door yet. "(set)": this file also gives the name another value. |
+| `set by <file>:` | In the door of the file that declares the name: another file gives it another value. One name a line, and the reason by hand after "Why:". |
+
+- **It is held.** `python3 -m engine.doors` in `old-studio/` reads every file as a program does, by the functions a name stands in, and is red with a sentence that names the file and the name:
+  a name used and not listed; a name used that the other file's door does not offer, whoever uses it; a name listed and no longer used or offered; a name declared by two files; a name that no file declares and that is not the browser's own (`BROWSER` in `engine/doors.py`: a script that asks the browser for something new adds it there).
+  The build of the old page says the same and stops, so the gate holds it. `node --test tools/doors.test.mjs` proves it on copies.
+- **A file with no door yet** is counted by name and fails nothing. Which files have a door stands in their rows of the one list (`door`, written by `--write`): one that is taken away, or cannot be read, is red with the file's name, and never becomes "no door yet" again.
+- **What a step of doors does**: `python3 -m engine.doors --write editor/steps.js editor/panel.js` writes the doors of its files as the script is today.
+  It reads what it wrote, gives every "set by" its reason, and names those in its pull request. Who changes a file that has a door writes it anew the same way, and the difference shows what now reaches where.
+- **A name that is set by another file** cannot be handed over as it stands: whoever takes one of the two files out decides how it is kept. Nothing is rewritten to make a door neat.
+- **A door holds the names a file declares. What lies on `E` is held by a made list.** The editing screen keeps its state on one object, `E`, which `head.js` offers as one name: 313 fields, 176 of them touched by more than one file, 61 put there by more than one (29 December 2026).
+  `old-studio/engine/state-editor.txt` names each field, who puts it there and who reads it; "several" marks one with more than one owner, which is no fault. A file that is taken out is handed `E`, and reads there which fields it needs.
+  - The check is red where a file reads a field no file puts, and where the list is not what the script gives: `python3 -m engine.doors --write` makes it anew, never by hand.
+  - A field whose name is put together while the page runs, or `E` handed on whole, stands at the foot of the list as "not seen", with its file and line. There is none today. With one, a field nobody is seen to put is marked in the list and is no fault.
+  - Another script with such an object gets its list by the field `state` in its row of `engine/scripts.json`.
+- **One such name is known**: `cells.js`, a part of the canvas, uses `apartBy3`, which nobody there declares. It is an old fault, mended after the move (step 293). It stands under `nobodyDeclares` in the one list, with its step.
+  The check passes over what stands there, and is red for a line that is no longer true: the line goes out with the mend.
+- **A door is no rule.** The page carries a mark of six files that say what a formula answers (`RULED` in `engine/build/portal.py`; `formula.js` and `cells.js` are parts of the canvas), and a kept source is worked out anew when that mark changes.
+  `portal.py` reads the six without their door, so a door there changes neither the mark nor the page. A change below the door still does.
+- **A door adds lines at the top of its file.** The lines a plan's step or `where-every-file-goes.md` names are counted without the door.
+
 ### What a moving step has to know, beyond the bridge
 
 - **The mark of the rules.** The old page builder marks the rules by the text of six files (`old-studio/engine/build/portal.py`, `RULED`: `exact.js`, `ingest.js`, `formula.js`, `morefns.js`, `fillfns.js`, `cells.js`).

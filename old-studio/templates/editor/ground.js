@@ -1,3 +1,12 @@
+    /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+    offers: bgCard, bgCtx, bgDone, bgPresets
+    uses head.js: biWhere, C, copy, cv, E, edit, IC, P, pal, T, TOKN
+    uses screen.js: say
+    uses hero.js: heroGd, heroOf
+    uses typing.js: picSlot, spicsOf
+    uses panel.js: colourRow, fillIc, fv, hexIn, house, mixHex, one1, rows, tokName, tokOf
+    uses files.js: objCtx
+    */
     // ---- THE ONE CARD "BACKGROUND" (observations 469 and 471; the owner, 22 December 2026: "Call it as background, not appearance, in
     // all three pages"; "in the hero section background, the user should be able to upload a picture ... For the cover page, main page,
     // and closing page, also give gradient options like it is there in the hero section. Let's make that background consistent across

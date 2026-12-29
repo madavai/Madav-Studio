@@ -1,3 +1,16 @@
+    /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+    offers: heroCards, heroCtx, heroDark, heroDoc, heroGd, heroGrip, heroHard, heroJoined, heroKeep, heroLg, heroLine, heroLogo, heroMake, heroMid,
+      heroMidOff, heroObj, heroOf, heroPicIn, heroPicSize, heroRail, heroStage, heroWear
+    uses head.js: C, copy, cv, E, edit, el, finish, IC, keep, look, O_HERO, P, picOf, pushUndo, PX, r2, refresh, samePic, SL, slideCanvas, snap, T,
+      tabLay
+    uses screen.js: layout, paintTop, say
+    uses ground.js: bgCard, bgCtx
+    uses insert.js: addAt, toolSet
+    uses drawing.js: drawAll
+    uses gestures.js: choose
+    uses sections.js: followPics
+    uses panel.js: fontList, fontStack, gstops, hardGround, hardNow, hardRow, hexIn, logoSrc, one1, paintPanel
+    */
     // ---- THE HOME'S BAND ON THE SLIDE'S EDITING SCREEN (observation 458; the owner, 21 December 2026: "The right panel should give all
     // capabilities of text. It should use the same engine that is used by slides, and dashboards. I don't want a separate right sidebar
     // for each capability"; chosen "Band on the slide engine" and "Like slides"). The band's texts, pictures, icons and lines are the

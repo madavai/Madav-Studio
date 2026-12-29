@@ -1,3 +1,28 @@
+    /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+    offers: build, ctxNow, deckNow, dkTitle, drawDoc, endDo, firstFocus, flash, histSaid, keptSig, layout, litMore, miniLate, onCore, onHist,
+      onResize, onSelChange, paintStrip, paintTop, roleObj, roleWords, say, sayOwn, slideNew, stripItems, stripKey, unsay, wordsOf
+    uses head.js: barKind, bringIn, C, CANVASES, CARRY (set), chosen, colon, coreHeld, coreOn, cv, DIR_IC, DKE, docName, E, eff, el, ffOf, files,
+      finish, flush, fromFile, gridKey, gridOn, histStep, IC, icon, keepFirst, look, o, O_DASH, objOf, P, partChanged, partClean, placeName, PPT,
+      prefsPut, preview, PX, railAsk, railChip, railTools, redo, shutNow, SL, SL_IC, T, TB_IC, TH, titleOf, TOOLS, undo, upNow
+    uses dash.js: dashTake, handMade, paintDash
+    uses hero.js: heroGrip, heroMid, heroRail
+    uses insert.js: acts, chipDrag, paintTools, pick, toolSet, zoomBy
+    uses drawing.js: drawAll, drawOver, pageNow, paintCorner, rulers, rulersMenu, rulersSet
+    uses gestures.js: gestures, layBuild, layersSet, paintLayers
+    uses typing.js: brushTop, onKeysAt, selRead, typeEnd, wordsOn
+    uses tables.js: onClip
+    uses tabletools.js: cellWords
+    uses steps.js: away, MENU, menuAt, menuShut, onKey, outer
+    uses saynotes.js: ntOpen, ntPaint
+    uses timeline.js: tlPaint
+    uses figin.js: figBar
+    uses ends.js: endIsOff, endMade, endOff, endTake, paintEnd, playEnd, slideActs, upMini, upView
+    uses sections.js: isTheme, onOv, ovLay, pageMini, sectBuild, sectPaint
+    uses panel.js: paintHead, paintPanel
+    uses dashpanel.js: dashPanel, dFresh
+    uses dashtable.js: dtLay
+    uses pastein.js: outerClip
+    */
     // ---- the screen
     function build() {
       var p = E.pref;

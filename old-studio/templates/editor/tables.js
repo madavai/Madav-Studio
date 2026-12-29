@@ -1,3 +1,23 @@
+    /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+    offers: bindCell, cellPut, fbPut, onClip, tbAt, tbAutos, tbBlank, tbBox, tbClip, tbClipIn, tbCols, tbDo, tbDrag, tbDrop, tbEdit, tbFit, tbGeo,
+      tbHome, tbHover, tbKey, tbLay, tbMenu, tbNow, tbOf, tbOwner, tbPer, tbPick, tbRoles, tbRow0, tbRowsH, tbSaid, tbSel, tbSized, tbSort, tbSync,
+      tbTable, tbTidy, tbTyped, tbWhole, tbWhose
+    uses head.js: C, chosen, copy, coreOn, cv, E, edit, el, IC, icon, keep, lockNow, look, objOf, P, pushUndo, PX, r2, redo, refresh, sameAs, snap, T,
+      TB_COLS, TB_IC, TB_MERGED, TB_ROWS, undo
+    uses screen.js: say, unsay
+    uses insert.js: trail
+    uses drawing.js: drawOver, in2, rulers, tbLinked, un
+    uses gestures.js: focusSel, inch, least, moveNodes, redrawOne, tipAt
+    uses typing.js: bindType, caretAt, cropEnd, flat, lenOf, nodeOf, pointIn, rebase, retype, selNow, selRead, selSet, sortKeys, splice, typeEnd,
+      upTo, wordsFrom, wordsStep
+    uses tabletools.js: tbBrush, tbCards, tbChosen, tbFindOpen, tbFlClear, tbFlLay, tbFlOpen, tbFlRow, tbGet, tbGroupFlip, tbHost, tbInOne,
+      tbLinkTold, tbLinkWords, tbListOpen, tbRun, tbSet, tbSheet, tbTick, tbToolsLay, tbUnhide
+    uses steps.js: menuOpen, menuShut
+    uses ends.js: ownObjs
+    uses panel.js: paintHead, paintPanel
+    uses dashtable.js: tbHere
+    uses pastein.js: barHas, clipRead, sheetPaste
+    */
     // ---- a table on a slide (plan step S13a; the owner's observation 12): made by the Table chip (a drag gives rows by columns, a click
     // three by three with a header row), then typed, chosen, pasted, sized, merged and rearranged as in a spreadsheet program and a presentation program. What is
     // chosen in it is a box of whole cells (`E.tb`: the cell in use, `r` and `c`, and the cell across, `r2` and `c2`; a merged cell counts

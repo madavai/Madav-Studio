@@ -1,0 +1,316 @@
+# Made by `python3 -m engine.doors --write`, never changed by hand.
+# What lies on E, the object every file of templates/editor.js is handed: each field, who puts it there, who reads it or takes it away.
+# 313 fields, 176 of them touched by more than one file, 61 put by several.
+after | put by head.js | read by head.js, ground.js, insert.js, typing.js, ends.js, sections.js, panel.js
+apart | put by several: sections.js, panel.js | read by sections.js
+askB | put by screen.js | read by screen.js
+band | put by head.js | read by sections.js
+banner | put by screen.js | read by screen.js
+bar | put by screen.js | read by head.js, screen.js, hero.js, insert.js, shapes.js, figin.js
+barLay | put by screen.js | read by figin.js
+baseCv | put by head.js | read by head.js
+baseLine | put by head.js | read by head.js
+baseMove | put by head.js | read by head.js
+bgWant | put by ground.js | read by ground.js
+bkMem | put by blocks.js | read by blocks.js
+bkMemo | put by several: head.js, dash.js, blocks.js | read by blocks.js
+brush | put by typing.js | read by dash.js, drawing.js, gestures.js, typing.js, tables.js, steps.js, layoutcard.js, dashmany.js, dashtable.js
+built | put by head.js | read by head.js, panel.js
+byInfo | put by several: stepsby.js, steptime.js | read by stepsby.js, steptime.js
+canv | put by screen.js | read by screen.js, dash.js
+carry | put by head.js | read by screen.js
+changed | put by several: head.js, hero.js, ground.js, insert.js, drawing.js, gestures.js, typing.js, tables.js, tabletools.js, steps.js, appear.js, foot.js, stepsby.js, steptime.js, forks.js, timeline.js, stepparts.js, spotstep.js, camstep.js, motion.js, recipes.js, looks.js, blocks.js, shapes.js, window.js, stepgal.js, ideas.js, figin.js, notes.js, living.js, thennow.js, timeplay.js, matter.js, figart.js, sketch.js, ends.js, layoutcard.js, sections.js, panel.js, pastein.js, leads.js, files.js | read by head.js
+chartAt | put by several: insert.js, drawing.js | read by drawing.js
+chMemo | put by several: head.js, dash.js, drawing.js | read by drawing.js
+chT | put by drawing.js | read by head.js, drawing.js
+clip | put by several: head.js, dash.js, steps.js | read by head.js, dash.js, typing.js, steps.js, pastein.js
+clipAt | put by several: head.js, dash.js, steps.js | read by head.js, dash.js, pastein.js
+coArm | put by notes.js | read by notes.js
+coEat | put by notes.js | read by notes.js
+coH | put by notes.js | read by notes.js
+coK | put by notes.js | read by notes.js
+cover | put by screen.js | read by screen.js, insert.js, tables.js, window.js
+cpart | put by chartpart.js | read by chartpart.js, panel.js
+cpT | put by chartpart.js | read by chartpart.js
+crop | put by several: typing.js, dashtable.js | read by head.js, dash.js, hero.js, insert.js, drawing.js, gestures.js, typing.js, tables.js, steps.js, looks.js, shapes.js, window.js, ideas.js, ends.js, layoutcard.js, preview.js, panel.js, dashtable.js, pastein.js, files.js
+cSnap | put by panel.js | read by panel.js
+ctxK | put by several: screen.js, ends.js | read by screen.js
+curved | put by typing.js | read by typing.js
+dAb | put by dashpanel.js | read by dashpanel.js
+dash | put by head.js | read by head.js, screen.js, insert.js, drawing.js, gestures.js, typing.js, steps.js, appear.js, saynotes.js, stepsby.js, forks.js, stepparts.js, chartpart.js, motion.js, looks.js, blocks.js, phrase.js, shapes.js, stepgal.js, pagefilt.js, figin.js, notes.js, thennow.js, timeplay.js, matter.js, figart.js, sketch.js, panel.js, pastein.js, files.js
+dashGo | put by dash.js | read by dash.js
+dashN | put by screen.js | read by screen.js, dash.js, typing.js, dashmany.js, dashtable.js
+def | put by several: head.js, panel.js | read by head.js, panel.js
+dh | put by dash.js | read by dash.js
+dk | put by head.js | read by head.js, screen.js, insert.js, drawing.js, typing.js, steps.js, appear.js, saynotes.js, stepsby.js, motion.js, looks.js, ideas.js, pagefilt.js, ends.js, sections.js, panel.js, pane.js, leads.js, files.js
+dkT | put by head.js | read by head.js
+dkWas | put by head.js | read by head.js, screen.js
+dMn | put by several: dashpanel.js, dashmany.js | read by dashmany.js
+doc | put by several: head.js, hero.js | read by head.js, screen.js, hero.js, ground.js, insert.js, drawing.js, typing.js, foot.js, shapes.js, ends.js, sections.js, panel.js, files.js
+docName | put by screen.js | read by screen.js
+dPick | put by steps.js | read by steps.js, dashtable.js
+draw | put by screen.js | read by head.js, screen.js, hero.js, insert.js, drawing.js, gestures.js, typing.js, tables.js, pastein.js
+drawn | put by drawing.js | read by insert.js, drawing.js, gestures.js, tables.js, shapes.js
+drawnAll | put by drawing.js | read by drawing.js
+drawnPic | put by drawing.js | read by drawing.js
+dRw | put by dashpanel.js | read by dashpanel.js
+dSaid | put by several: screen.js, insert.js | read by screen.js
+dSt | put by several: steps.js, dashpanel.js | read by steps.js
+dStepIn | put by steps.js | read by steps.js, dashpanel.js, dashmany.js, dashtable.js
+dt | put by dashtable.js | read by head.js, screen.js, dash.js, insert.js, drawing.js, gestures.js, typing.js, tabletools.js, steps.js, chartpart.js, shapes.js, pagefilt.js, sketch.js, panel.js, dashpanel.js, dashtable.js, pane.js, pastein.js, leads.js, files.js
+dtDraw | put by several: insert.js, sketch.js, dashtable.js | read by insert.js, sketch.js, dashtable.js
+dtDrawWant | put by several: insert.js, dashtable.js | read by dashtable.js
+dvP | put by screen.js | read by screen.js, hero.js
+dvS | put by screen.js | read by screen.js
+dw | put by drawing.js | read by drawing.js
+endPick | put by screen.js | read by ends.js
+endSeg | put by screen.js | read by screen.js, ends.js
+endSw | put by screen.js | read by screen.js, ends.js
+far9 | put by head.js | read by head.js
+fb | put by tabletools.js | read by tables.js, tabletools.js
+fbAt | put by tables.js | read by tables.js
+fbC | put by tables.js | read by tables.js
+fbOf | put by several: tables.js, tabletools.js | read by tables.js
+fbS | put by tables.js | read by tables.js
+fc | put by tabletools.js | read by tables.js, tabletools.js
+fd | put by drawing.js | read by drawing.js, typing.js
+ff | put by head.js | read by head.js
+ffd | put by several: insert.js, sketch.js, dashtable.js | read by insert.js, gestures.js, steps.js
+figB | put by figin.js | read by figin.js
+figs | put by dash.js | read by dash.js
+figT | put by several: head.js, dash.js | read by head.js, dash.js
+filesDirty | put by several: head.js, ground.js, insert.js, typing.js, ends.js, sections.js, panel.js | read by head.js
+filesP | put by head.js | read by head.js
+findB | put by screen.js | read by screen.js
+fkWant | put by panel.js | read by panel.js
+folded | put by screen.js | read by screen.js
+follows | put by head.js | read by ground.js, panel.js
+frame | put by screen.js | read by screen.js, gestures.js
+fresh | put by head.js | read by screen.js
+ftc | put by figtable.js | read by figtable.js
+ftCa | put by figtable.js | read by figtable.js
+ftHo | put by figtable.js | read by figtable.js
+ftL | put by sections.js | read by sections.js
+ftP | put by figtable.js | read by figtable.js
+gIn | put by several: head.js, ground.js | read by head.js, ground.js, panel.js
+goOff | put by head.js | read by head.js
+gridB | put by screen.js | read by screen.js, sections.js
+grip | put by screen.js | read by head.js, dash.js
+gsel | put by panel.js | read by panel.js
+hand | put by insert.js | read by screen.js, insert.js, typing.js, tables.js, steps.js, layoutcard.js, dashmany.js, dashtable.js
+hards | put by panel.js | read by panel.js
+headActs | put by panel.js | read by panel.js, dashpanel.js, dashmany.js
+headFor | put by panel.js | read by panel.js
+headIc | put by panel.js | read by panel.js, dashpanel.js, dashmany.js
+headN | put by panel.js | read by panel.js, dashpanel.js, dashmany.js
+headW | put by panel.js | read by panel.js, dashpanel.js, dashmany.js
+held | put by head.js | read by head.js
+hero | put by head.js | read by head.js, screen.js, ground.js, insert.js, drawing.js, gestures.js, typing.js, steps.js, appear.js, saynotes.js, motion.js, looks.js, ideas.js, pagefilt.js, panel.js, pane.js, pastein.js, leads.js, files.js
+histOn | put by several: head.js, screen.js | read by head.js
+hMid | put by hero.js | read by screen.js, hero.js
+hMq | put by screen.js | read by head.js, screen.js
+hObs | put by hero.js | read by hero.js
+host | put by screen.js | read by screen.js, insert.js, drawing.js, typing.js, steps.js, stepsby.js, stepparts.js, looks.js, dashtable.js
+hPv | put by hero.js | read by hero.js
+hRaf | put by hero.js | read by hero.js
+ht | put by head.js | read by head.js, screen.js, hero.js, sections.js, panel.js
+ic | put by insert.js | read by insert.js
+id | put by head.js | read by head.js, screen.js, sections.js, panel.js
+idC | put by ideas.js | read by ideas.js
+idLib | put by several: head.js, ideas.js | read by head.js, ideas.js
+idPv | put by ideas.js | read by drawing.js, ideas.js
+inHand | put by gestures.js | read by head.js, dash.js, hero.js
+keepDue | put by head.js | read by head.js
+kept | put by head.js | read by nobody
+keptSig | put by head.js | read by head.js, screen.js
+key | put by head.js | read by head.js, screen.js, hero.js, steps.js, saynotes.js, stepsby.js, shapes.js, ideas.js, ends.js, files.js
+keysAt | put by typing.js | read by typing.js
+kick | put by screen.js | read by screen.js
+kickIn | put by screen.js | read by screen.js
+lastName | put by several: head.js, panel.js | read by panel.js
+lastPic | put by head.js | read by head.js
+lastPress | put by gestures.js | read by gestures.js
+lay | put by gestures.js | read by gestures.js, panel.js, dashpanel.js
+layAway | put by gestures.js | read by gestures.js
+layB | put by screen.js | read by screen.js, gestures.js, sections.js
+layer | put by screen.js | read by head.js, screen.js, dash.js, hero.js, insert.js, gestures.js, tables.js, tabletools.js, steps.js, sections.js, dashmany.js, dashtable.js
+layL | put by gestures.js | read by gestures.js
+layN | put by gestures.js | read by gestures.js
+layNaming | put by gestures.js | read by gestures.js
+layNote | put by gestures.js | read by gestures.js
+layOn | put by gestures.js | read by screen.js, gestures.js, steps.js, sections.js, panel.js, dashpanel.js, dashmany.js
+layShut | put by several: gestures.js, dashpanel.js | read by gestures.js, dashpanel.js
+laySig | put by several: dash.js, gestures.js | read by gestures.js
+layT | put by screen.js | read by screen.js
+lens | put by head.js | read by drawing.js, pagefilt.js
+line | put by head.js | read by head.js, screen.js, typing.js, saynotes.js, motion.js, ends.js, dashtable.js
+lineB | put by head.js | read by head.js, screen.js
+lineKey | put by head.js | read by head.js, steps.js
+lkLaid | put by looks.js | read by drawing.js, looks.js
+lkPos | put by looks.js | read by looks.js
+lkRaf | put by looks.js | read by looks.js
+lnTold | put by tabletools.js | read by tabletools.js
+logo0 | put by head.js | read by head.js
+miniDue | put by several: head.js, screen.js | read by screen.js
+mode | put by head.js | read by head.js, screen.js, ground.js, insert.js, drawing.js, gestures.js, typing.js, tables.js, steps.js, appear.js, saynotes.js, foot.js, stepsby.js, timeline.js, spotstep.js, camstep.js, motion.js, looks.js, shapes.js, ideas.js, pagefilt.js, ends.js, layoutcard.js, sections.js, panel.js, pane.js, pastein.js, leads.js, files.js
+moreB | put by screen.js | read by screen.js, insert.js
+name | put by several: head.js, screen.js, ends.js, panel.js | read by head.js, screen.js, drawing.js, tabletools.js, panel.js
+nameKept | put by head.js | read by head.js
+naming | put by steps.js | read by drawing.js, gestures.js, steps.js
+nat | put by several: insert.js, typing.js | read by insert.js, typing.js
+need | put by several: head.js, panel.js | read by head.js, panel.js
+nmRen | put by screen.js | read by screen.js
+nt | put by saynotes.js | read by screen.js, saynotes.js
+ntB | put by saynotes.js | read by saynotes.js
+ntF | put by saynotes.js | read by screen.js, saynotes.js
+ntH | put by saynotes.js | read by screen.js, saynotes.js
+ntUp | put by saynotes.js | read by saynotes.js
+ntWas | put by saynotes.js | read by saynotes.js
+ov | put by sections.js | read by sections.js
+over | put by screen.js | read by head.js, screen.js, insert.js, drawing.js, gestures.js, typing.js, tables.js, tabletools.js, steps.js, looks.js, ideas.js, sketch.js, layoutcard.js, preview.js, leads.js
+overFor | put by drawing.js | read by drawing.js
+ovW | put by sections.js | read by sections.js
+pace | put by steptime.js | read by steptime.js
+paintB | put by screen.js | read by screen.js, typing.js, sections.js
+panB | put by screen.js | read by screen.js, saynotes.js
+pane | put by screen.js | read by head.js, screen.js, hero.js, gestures.js, notes.js, panel.js, dashpanel.js, dashmany.js
+panel | put by several: gestures.js, panel.js, dashpanel.js, dashmany.js | read by head.js, screen.js, ground.js, drawing.js, gestures.js, typing.js, tables.js, tabletools.js, figtable.js, steps.js, appear.js, foot.js, stepsby.js, steptime.js, forks.js, timeline.js, chartpart.js, motion.js, recipes.js, looks.js, blocks.js, window.js, ideas.js, living.js, ends.js, sections.js, panel.js, dashpanel.js, dashmany.js, pastein.js, leads.js, files.js
+panelKind | put by several: head.js, screen.js, hero.js, drawing.js, gestures.js, motion.js, looks.js, figin.js, notes.js, living.js, thennow.js, timeplay.js, matter.js, figart.js, sketch.js, sections.js, panel.js, dashpanel.js, dashmany.js, dashtable.js, files.js | read by panel.js, dashpanel.js, dashmany.js
+paneLow | put by screen.js | read by screen.js
+panes | put by panel.js | read by panel.js
+pasteBare | put by several: typing.js, pastein.js | read by typing.js, pastein.js
+pasteDue | put by several: tables.js, pastein.js | read by tables.js, pastein.js
+pasteTm | put by pastein.js | read by pastein.js
+pfBox | put by pagefilt.js | read by pagefilt.js
+pfH | put by pagefilt.js | read by screen.js, pagefilt.js
+pfHost | put by pagefilt.js | read by pagefilt.js
+pfOut | put by pagefilt.js | read by head.js, pagefilt.js
+pfT | put by pagefilt.js | read by pagefilt.js
+pfx | put by pagefilt.js | read by drawing.js, pagefilt.js
+pgAt | put by drawing.js | read by screen.js
+phmB | put by screen.js | read by screen.js, preview.js
+phs | put by screen.js | read by screen.js
+picNow | put by head.js | read by drawing.js
+play | put by ends.js | read by ends.js
+playT | put by ends.js | read by ends.js
+ppi | put by several: head.js, screen.js, dashtable.js | read by screen.js, hero.js, insert.js, drawing.js, gestures.js, typing.js, tables.js, tabletools.js, steps.js, spotstep.js, camstep.js, shapes.js, sketch.js
+pref | put by head.js | read by head.js, screen.js, hero.js, drawing.js, saynotes.js, panel.js
+preset | put by several: hero.js, insert.js, sketch.js, dashtable.js | read by insert.js, gestures.js
+pts | put by several: insert.js, gestures.js | read by insert.js, gestures.js, steps.js, sketch.js, panel.js
+pw | put by screen.js | read by screen.js
+rail | put by sections.js | read by head.js, hero.js, sections.js
+railR | put by sections.js | read by hero.js, sections.js
+rc | put by screen.js | read by screen.js, drawing.js
+rcAt | put by recipes.js | read by recipes.js
+rcOf | put by recipes.js | read by recipes.js
+rcSig | put by drawing.js | read by drawing.js
+rec | put by several: head.js, ground.js, insert.js, typing.js, ends.js, sections.js, panel.js | read by head.js, ground.js, typing.js, ends.js, sections.js, preview.js, panel.js, files.js
+recBase | put by head.js | read by head.js
+redoB | put by screen.js | read by screen.js
+ro | put by screen.js | read by head.js, screen.js
+room | put by screen.js | read by screen.js, insert.js, gestures.js, saynotes.js, timeline.js, window.js, pagefilt.js, sections.js
+rulB | put by screen.js | read by screen.js, sections.js
+rx | put by screen.js | read by screen.js, drawing.js
+ry | put by screen.js | read by screen.js, drawing.js
+sampB | put by screen.js | read by screen.js
+sanchor | put by screen.js | read by screen.js
+sApart | put by sections.js | read by sections.js
+savedEl | put by screen.js | read by screen.js
+savedSig | put by screen.js | read by screen.js
+sayDo | put by screen.js | read by tables.js, tabletools.js
+sayN | put by screen.js | read by screen.js
+sback | put by screen.js | read by screen.js
+scB | put by panel.js | read by panel.js
+scrib | put by several: gestures.js, dashtable.js | read by insert.js, gestures.js
+scroll | put by screen.js | read by screen.js, gestures.js, steps.js, pagefilt.js
+secRen | put by screen.js | read by screen.js
+sect | put by several: head.js, sections.js | read by sections.js, panel.js
+seed | put by insert.js | read by insert.js
+sel | put by several: head.js, screen.js, hero.js, insert.js, drawing.js, gestures.js, typing.js, tabletools.js, steps.js, foot.js, looks.js, blocks.js, shapes.js, window.js, ideas.js, sketch.js, ends.js, layoutcard.js, panel.js, dashpanel.js, dashtable.js, pastein.js, files.js | read by head.js, insert.js, drawing.js, gestures.js, typing.js, tables.js, steps.js, foot.js, looks.js, shapes.js, ends.js, panel.js, dashpanel.js, dashtable.js, pastein.js, files.js
+sendFailed | put by head.js | read by head.js
+shBuilt | put by insert.js | read by insert.js
+sheet | put by screen.js | read by tables.js
+sheetAt | put by several: head.js, pastein.js | read by head.js, pastein.js
+sheetMark | put by several: head.js, pastein.js | read by head.js, pastein.js
+shut | put by head.js | read by head.js, screen.js, dash.js, hero.js, insert.js, drawing.js, tables.js, tabletools.js, steps.js, chartpart.js, motion.js, looks.js, blocks.js, shapes.js, pagefilt.js, ends.js, layoutcard.js, sections.js, preview.js, panel.js, dashmany.js, dashtable.js, pastein.js, files.js
+sid | put by head.js | read by head.js, screen.js, hero.js, drawing.js, motion.js, ends.js, layoutcard.js, panel.js, files.js
+sk | put by sketch.js | read by insert.js, steps.js, sketch.js
+space | put by screen.js | read by screen.js, gestures.js, dashtable.js
+ssel | put by screen.js | read by screen.js
+state | put by head.js | read by screen.js
+stepIn | put by several: drawing.js, gestures.js, steps.js | read by dash.js, drawing.js, gestures.js, steps.js, stepparts.js, spotstep.js, camstep.js, stepgal.js, layoutcard.js, panel.js
+stepWas | put by steps.js | read by steps.js
+stepWays | put by drawing.js | read by drawing.js
+strip | put by screen.js | read by screen.js, dash.js, sections.js
+stripC | put by screen.js | read by screen.js, dash.js
+stripF | put by screen.js | read by screen.js, dash.js
+stripH | put by screen.js | read by screen.js
+stripIn | put by screen.js | read by screen.js
+stripL | put by screen.js | read by screen.js, dash.js
+stripLate | put by screen.js | read by screen.js
+stripSig | put by several: head.js, screen.js, dash.js, motion.js, ends.js, dashpanel.js | read by screen.js
+swapped | put by screen.js | read by head.js
+t | put by several: head.js, screen.js, ends.js, files.js | read by head.js, screen.js, dash.js, typing.js, ends.js, dashtable.js, files.js
+t1 | put by head.js | read by head.js
+tailHeld | put by gestures.js | read by insert.js
+tb | put by several: insert.js, drawing.js, gestures.js, tables.js, tabletools.js, steps.js, dashtable.js, pastein.js | read by gestures.js, tables.js, tabletools.js, dashtable.js, files.js
+tbAsk | put by several: tables.js, tabletools.js | read by gestures.js, tables.js
+tbAskBox | put by several: gestures.js, tables.js, tabletools.js | read by gestures.js, tables.js
+tbClip | put by tables.js | read by tables.js
+tbFill | put by tables.js | read by tables.js
+tbG | put by tables.js | read by tables.js, tabletools.js
+tbGk | put by tabletools.js | read by tables.js, tabletools.js
+tbHo | put by tabletools.js | read by tabletools.js
+tbHot | put by tables.js | read by tables.js
+tbHotOf | put by tables.js | read by tables.js
+tbMk | put by several: tables.js, tabletools.js | read by tables.js
+tbMkIn | put by several: tables.js, tabletools.js | read by tables.js
+tbMv | put by tables.js | read by tables.js
+tbOn | put by tables.js | read by tables.js
+tbPane | put by panel.js | read by panel.js
+tbPaneOn | put by panel.js | read by panel.js
+tbPt | put by tables.js | read by tables.js
+tbSb | put by tables.js | read by tables.js
+tbSd | put by tables.js | read by tables.js
+tbSh | put by several: tables.js, tabletools.js | read by tabletools.js
+tbXk | put by tables.js | read by tables.js
+tc | put by tabletools.js | read by tables.js, tabletools.js
+td | put by tabletools.js | read by tabletools.js
+themes | put by head.js | read by head.js, ends.js, panel.js, files.js
+thWas | put by head.js | read by head.js
+ti | put by head.js | read by head.js
+tip | put by screen.js | read by screen.js, drawing.js, gestures.js, tables.js
+tipBox | put by gestures.js | read by gestures.js
+tl | put by timeline.js | read by screen.js, timeline.js
+tlH | put by timeline.js | read by screen.js, drawing.js, timeline.js
+tlOn | put by timeline.js | read by screen.js, drawing.js, timeline.js
+tnLast | put by screen.js | read by screen.js
+toOff | put by steps.js | read by steps.js
+tool | put by several: head.js, screen.js, insert.js | read by screen.js, insert.js, drawing.js, gestures.js, typing.js, tables.js, steps.js, shapes.js, stepgal.js, layoutcard.js, dashmany.js, dashtable.js, files.js
+toolO | put by several: hero.js, insert.js, stepgal.js, sketch.js, dashtable.js | read by insert.js
+tools | put by screen.js | read by head.js, screen.js, insert.js
+top | put by screen.js | read by screen.js, hero.js, preview.js
+tpl | put by head.js | read by screen.js
+tq | put by motion.js | read by motion.js
+trigIn | put by several: head.js, steps.js | read by head.js, dash.js, drawing.js, gestures.js, steps.js, layoutcard.js, panel.js, dashpanel.js, dashmany.js
+trigPend | put by several: head.js, steps.js | read by head.js, gestures.js, steps.js
+tv | put by preview.js | read by head.js, steps.js, preview.js
+typing | put by several: typing.js, tables.js | read by head.js, screen.js, dash.js, hero.js, insert.js, drawing.js, gestures.js, typing.js, tables.js, tabletools.js, steps.js, motion.js, looks.js, shapes.js, ideas.js, figin.js, ends.js, layoutcard.js, preview.js, panel.js, dashtable.js, pastein.js, leads.js, files.js
+undoB | put by screen.js | read by screen.js
+upFrame | put by ends.js | read by ends.js
+upKey | put by ends.js | read by ends.js
+upL | put by screen.js | read by screen.js, ends.js
+values | put by head.js | read by head.js, typing.js, sections.js, panel.js
+vr2 | put by screen.js | read by screen.js
+W | put by head.js | read by head.js, screen.js, hero.js, ground.js, insert.js, drawing.js, gestures.js, tables.js, foot.js, shapes.js, ends.js, layoutcard.js, pastein.js, files.js
+walk | put by steps.js | read by steps.js
+ways | put by steps.js | read by steps.js
+wearKey | put by head.js | read by head.js, shapes.js
+wearTo | put by several: head.js, ends.js | read by head.js, typing.js
+which | put by several: head.js, screen.js, drawing.js, ends.js | read by head.js, screen.js, hero.js, ground.js, insert.js, drawing.js, gestures.js, typing.js, steps.js, motion.js, recipes.js, blocks.js, shapes.js, stepgal.js, ideas.js, sketch.js, ends.js, panel.js, pane.js, pastein.js, files.js
+why | put by head.js | read by head.js, screen.js
+wide | put by head.js | read by drawing.js, looks.js
+words | put by head.js | read by typing.js
+wrap | put by screen.js | read by screen.js, hero.js, gestures.js, steps.js, dashtable.js
+zoom | put by several: head.js, screen.js, insert.js | read by screen.js
+zoomF | put by screen.js | read by screen.js
