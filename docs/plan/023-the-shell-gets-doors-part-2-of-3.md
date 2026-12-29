@@ -1,6 +1,6 @@
 # 23. The shell gets doors: part 2 of 3
 
-- State: Building
+- State: Done
 - When: Now
 - Agreed: 28 December 2026, "Agree, start when stage 1 closes"
 - Stage: 2. The knots are opened
@@ -81,4 +81,12 @@ None.
 
 ## Tried
 
-None.
+29 December 2026, by a reviewer who did not build it. Pull request 83, steps 22 to 24 together.
+
+The doors were written by the program. With its door taken off, each of the 20 files of the shell is `main`'s file, byte for byte; every row of both lists has its door.
+The Studio was built anew from the branch and from `main` and all its files compared: the same, byte for byte. So no block of the walk and no pressed point was run (decision 71).
+The program says 20 of 20 files of the shell have a door, all true. Written anew on a copy, not one changed.
+All 21 "set by" reasons were read against the code. One was half true (`farT`: who raises the count when something comes back) and was mended.
+An older check, `test_sendto`, was red because three doors name `shell/mine.js`, and it looks for the name of a deleted view, `views/mine.js`. Decided by the reviewer: the check is behind. It now reads scripts without their door.
+With the view put back, or its name put into code, into an ordinary note or into a page, it was red each time.
+GitHub ran the old Studio's unit checks: 208 of 208 files, none new red; two known ones were red beside others and right alone. Not tried: the walk and the pressed points.

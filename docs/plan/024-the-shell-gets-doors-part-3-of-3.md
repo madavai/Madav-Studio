@@ -1,6 +1,6 @@
 # 24. The shell gets doors: part 3 of 3
 
-- State: Building
+- State: Done
 - When: Now
 - Agreed: 28 December 2026, "Agree, start when stage 1 closes"
 - Stage: 2. The knots are opened
@@ -72,4 +72,10 @@ None.
 
 ## Tried
 
-None.
+29 December 2026, by a reviewer who did not build it. Pull request 83, steps 22 to 24 together.
+
+`languages.js` gets no door, and the finding is true: it is a script of its own, one function that declares nothing outside itself,
+takes only `PORTAL`, `RegExp` and `Boolean` from outside, and hands its lists over by one call, `PORTAL.shell.lang.give`. The page "A door" says so.
+"A door" also says what the shell's doors do not show: who fills a list, and what is asked through `PORTAL.shell`.
+The built Studio is `main`'s, byte for byte, so no block of the walk and no pressed point was run (decision 71).
+GitHub ran the old Studio's unit checks: 208 of 208 files, none new red; two known ones were red beside others and right alone. Not tried: the walk and the pressed points.
