@@ -10,8 +10,9 @@ It is for agents. The owner reads his own page, which takes "In one line" and "W
 
 ## In one line
 
-Stage 2 has its doors, but its full walk has not passed yet: its unsteady block is mended (the check was behind), and the full walk is running again. Nothing more is merged until it passes (decision 80).
-Stage 3, the ground is drawn out, is being built: the program for the routine of a move is merged (step 300), and so is the first real move, "Figures and dates" (step 30 and step 31). "Words" and "Counting" are next, side by side. GitHub tests every change by itself.
+Stage 2 is closed: its full walk has passed, after its one unsteady block was mended (the check was behind, the app is right).
+Stage 3, the ground is drawn out, is being built: the program for the routine of a move is merged (step 300), and so is the first real move, "Figures and dates" (step 30 and step 31). "Counting" (step 38) is merged too; "Words" is reviewed and takes the last merge in before it is merged.
+  GitHub tests every change by itself.
 
 ## Which build
 
@@ -37,24 +38,15 @@ Model: `claude-fable-5-2`. The session has the Madav-Studio repository alone, an
 
 ## Running
 
-- **Nothing is merged until the full walk has passed clean** (decision 80, 16:05 UTC). The owner corrected the close of stage 2: its two walks ended "did not pass" for FX23, and that is no passed walk.
-  The block FX23 is mended and merged (98, 18:35 UTC): the check was behind, the app is right; its two widths shared one browser's clipboard and now take turns.
-  The full walk runs on `main` at `03caa9d` (run 52587241642, started 18:35). Only if it says the run passed, with nothing red and new, has the walk passed. Then Words (95) and Counting (96) take `main` in, one after the other, each looked at by its reviewer.
-  If it is red: nothing is merged, and the owner is told which lines. A red walk is never explained away.
+- **The full walk has passed** (run 52587241642 on `main` at `03caa9d`, 29 December, 18:35 to 19:00 UTC): "Nothing new is red, and every check ran exactly once"; 28 red and known, 8 red beside others and right alone, none new.
+  So stage 2 is closed (decision 80), with the program's step, "Figures and dates" and the mended block FX23 in the walk.
+  Counting (96) is merged (19:03). Words (95) takes `main` in, lets the program make the lists anew and pushes once; its reviewer looks at that difference; then it is merged.
 - "Words", step 32 and step 33: brief `docs/briefs/032-words-move-1-of-6.md`, branch `claude/step-32-words-move-1-of-6`, part `packages/ground-words`, `claude-opus-5-6` at `xhigh`; worker `session_01R7sWUN6tWvLoji1CeDWmPK`, started 14:07 UTC; pull request 95, reported built 15:30;
   reviewer `session_01R7sWUMzBC31RtoCg9iL24X`, started 15:31; earlier
   (14:38: all rows cut and carried in its tree, the long checks running).
   Decided: row 3 of the first Words move (two tables of sentences in `cells.js`) stays, untouched, until `cells.js` moves: 27 older checks and the mark of the rules stay as they are. Of `brand.js` and `judge.js` a part stays. About 24 older checks wait for its reviewer.
-- "Counting", step 38: brief `docs/briefs/038-counting-move-1-of-5.md`, branch `claude/step-38-counting-move-1-of-5`, part `packages/ground-counting`, `claude-opus-5-6` at `xhigh`; worker `session_01R7sWUJE9Cwg5V8TNzPDq3R`, started 14:07 UTC; pull request 96, head `2f30438`, reported built 15:22;
-  reviewer `session_01R7sWULQoUCyofMhdGjKP7i`, started 15:23. All three were told "The locks are on".
-  Moved: row 7 whole, rows 1, 2 and 3 in part. Stay: the rest of those, and rows 4, 5, 6, 8, 9, 10; row 8 (`exact.for-ground-counting.js`) by the coordinator's decision, for the live switch `PORTAL.exact.on`; a line for each stands in the pull request, for the step.
-  Its three older checks are decided, written and changed (`check-blocks.mjs`, `check-dive.mjs`, `test_blocks.py`); the reviewer says "passes" on `2f30438` (16:23 UTC), and what it tried stands on the step already. It waits for the walk;
-  before its merge it takes `main` in and the reviewer looks at that difference.
-  The reviewer advises two small steps for the bridge, to be read back to the owner: "use strict" inside a made script, so that a wrong write fails loudly (`ledger.js` freezes its figures);
-  and a check in `tools/bridge.mjs` that a made script is handed to a downloaded file wherever the script that asks it is (today nothing quick notices if `handed` is lost).
   Their old files do not meet, but both change the same made lists (`names.json`, `scripts.json`, `where-every-file-goes.md`, the lock file). So: whichever is merged second merges `main` first, lets the program make the lists anew, pushes once,
   and its reviewer looks at that difference. Never merge a pull request whose head does not hold today's `main` when another move was merged since: GitHub does not test the two together by itself.
-  Counting's row `exact.for-ground-counting.js` reaches into `packages/ground-figures`: its worker asks the coordinator before it changes anything there.
   How a move's older checks go (37 on the first move): the worker names each with its line and changes none; the reviewer decides; the coordinator writes the "Check behind" lines in one comment, one line a file; then the worker changes exactly those and pushes once.
 
 - Words at 15:30: 19 of 20 rows moved (18 cut by hand and carried by the program), `brand.js` and `judge.js` in part. 48 old check programs are red, 49 files would need 67 lines, none changed: the reviewer decides, the coordinator writes the lines.
@@ -72,7 +64,7 @@ Model: `claude-fable-5-2`. The session has the Madav-Studio repository alone, an
 ## What comes next
 
 - **Read first:** `docs/reference/how-the-move-goes.md`, "The owner's rules for the move", and "Project rules" in `CLAUDE.md` (decisions 68 to 78). Stability comes first. Every brief names that table to its worker and its reviewer.
-- **Stage 2 is not closed** until a full walk has passed (decision 80). What the coordinator did on 29 December, the two red walks and the proof of the same bytes: `docs/history/the-move-2026-12-29-the-close-of-stage-2.md`. Never close a stage on a red walk.
+- **Stage 2 is closed** since the full walk passed on 29 December, 19:00 UTC (decision 80). What the coordinator did on 29 December, the two red walks and the proof of the same bytes: `docs/history/the-move-2026-12-29-the-close-of-stage-2.md`. Never close a stage on a red walk.
 - **Stage 3** (agreed, decision 73). Step 300 is merged (91): `node tools/move.mjs <step>`, on the page "A move with the program".
   It was first, alone: the program for the routine of a move (decision 74), reviewed as hard as the doors' check, tried on "Figures and dates" (steps 30 and 31) before any other part.
   Then one part a brief, never two (decision 75); a worker's notes in a file of its own, listed on the main page by the coordinator (decision 77); up to five workers, never two in one part (decision 72).
@@ -85,7 +77,7 @@ Model: `claude-fable-5-2`. The session has the Madav-Studio repository alone, an
   A prompt that waits blocks the coordinator: use it only while he is in the chat. He asked not to get the measured time of every step.
 - A papers branch is used once: after its squash it cannot be pushed again without force, which is refused. Take a new name each time (`claude/coordinator-4-papers-2`, `-3`).
 - Papers wait on a branch `claude/coordinator-<number>` and go to `main` with the next merged step; a brief whose worker starts now, or a handover, goes at once (decision 68). Every pull request waits about 14 minutes for the unit checks, papers too (decision 76).
-  Merges since decision 68: work 63, 74, 76, 72, 62, 81, 82, 84; papers 71, 73, 75, 77, 79, 80, 86, 87, 88, 89, 90, 92, 94, 97; work 85, 83, 91, 93, 98. Before it, the third coordinator merged ten of papers one by one, and was corrected.
+  Merges since decision 68: work 63, 74, 76, 72, 62, 81, 82, 84; papers 71, 73, 75, 77, 79, 80, 86, 87, 88, 89, 90, 92, 94, 97; work 85, 83, 91, 93, 98, 96. Before it, the third coordinator merged ten of papers one by one, and was corrected.
 - A worker's start: the guard takes a step that is Ready or Building and wants every step before it Building on `main`. So mark a batch Building in one pull request, then start its workers.
 - The Studio's link is renewed after each stage that has closed, the same artifact: `python3 -m engine build` and `python3 -m engine artifact` in `old-studio/`,
   then the files `index.html` (from `.artifacts/dtc-portal.html`), `example/brenvo.json.gz` (unpacked first: an artifact refuses gz bytes) and `example/brenvo.v`,

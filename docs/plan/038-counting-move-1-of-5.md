@@ -1,6 +1,6 @@
 # 38. Counting: move 1 of 5
 
-- State: Building
+- State: Done
 - When: Now
 - Agreed: 29 December 2026, "yes"
 - Stage: 3. The ground is drawn out
@@ -80,6 +80,16 @@ One small move: the rows of the list are taken from the copy and put at their ne
 
 None.
 
+### Rows that stay (29 December 2026: untouched, each until the step named; the full lines stand in pull request 96)
+
+- Row 1, in part: `leverOf`, `zoomOf`, `morphOf`, `storyOf`, `ticksOf`, `queueOf`, `relayOf`, `benchOf`, `spendOf`, `basketOf`, `reviewsOf`, `wpOf`, `NOTUP`: they write a member's figure through `PORTAL.exact.cell` and `PORTAL.motion`, or ask what the drawing asks. With step 88.
+- Row 2, in part: `frame`, `phrase`, `aim`, `hitOf`, `recordOf`, `fewOf`, `starsOf`, `oneIn`, `lapsOf`, and what is set while the script loads. With step 88.
+- Row 3, in part: `series`, `ahead`, `pairs`, `daysTo`, `poly`, `along`: the forecast writes a member's figure, the rest is the drawing's. With step 88.
+- Rows 4, 5 and 6 (series, sort, a table as figures), whole: they ask the table's rules in `cells.js`. With step 43, or right after it.
+- Row 8 (the exact adding), whole: `PORTAL.exact.on` is a live switch that `add` reads at every addition; a moved `add` would not hear it. With step 40 (`views/lib/widgets/lines.js`).
+- Row 9 (rows filtered, searched and ordered), whole: it asks `PORTAL.filters`, `names`, `ledger`, `sources` and `kpiHost`. Right after step 41; three small rules of days of `sources.js` move only with step 136.
+- Row 10 (which word a total needs), whole: it asks the reader's rule of a rate and the language in use. After steps 48 and 37.
+
 ### Turned down, and why
 
 None.
@@ -107,5 +117,4 @@ and `test_blocks`, which had stayed green and held less. 29 functions broken one
 Three gaps were found and mended in the same pull request: `test_blocks`; 13 edges the part's tests did not see; two reasons and one name in the papers.
 Six blocks of the walk, five pressed points (B60, F202, F333, F417, F721) and the budget of calls: right. The rows that stay are untouched and their reasons true. All 21 thin lines written as `G.PORTAL` by hand are right.
 GitHub ran the old Studio's unit checks on `2f30438`: 208 of 208 files, none new red; three known ones were red beside others and right alone.
-Known limits: two breaks of the part's tests can change an answer on input the app does not give (a month such as "2026-13" in `paceOf`; a chart with two groupings of its own asked with none used in order); the pieces answer both as before.
-Not tried: the full walk. The pull request waited for it (decision 80).
+Not tried: the full walk. Known limits: two breaks of the part's tests can change an answer on input the app never gives (a month such as "2026-13" in `paceOf`; a chart with two groupings of its own asked with none used in order); the pieces answer both as before.
