@@ -2,8 +2,8 @@
 
 - State: Wish
 - When: Next
-- Stage: 2. The knots are opened
-- Waits for: 28
+- Stage: 4. The things are cut and moved
+- Waits for: 91
 
 ## What we agreed
 
@@ -47,7 +47,8 @@ One step of moving the Studio that exists into the new structure.
 ### Options and advice
 
 29 December 2026, the exact list: `docs/reference/where-a-kind-is-named.md`. 168 places in 50 files name the kinds one by one, and 157 lines in the things ask "slide or dashboard?".
-It is the first step of stage 2 that changes what runs. Advice: not now, but one thing at a time right after each thing has moved (stage 4), because every place is opened again by a later step. The page for the owner: `docs/pages/step-29-when.md`.
+It is the first step of stage 2 that changes what runs.
+29 December 2026, the owner: "With each thing later" (decision 79). The advice was: not now, but one thing at a time right after each thing has moved (stage 4), because every place is opened again by a later step. The page for the owner: `docs/pages/step-29-when.md`.
 
 ### Turned down, and why
 
@@ -55,11 +56,13 @@ None.
 
 ### Still open
 
-When is it built? The list is written and read back to the owner (29 December 2026); his answer is waited for. The three ways stand on the page "Step 29: now, or when each thing moves".
+Its cut: one small step a thing (text, shape, media, table, chart, blocks, controller), each right after that thing has moved and never inside its move.
+The cut is written, with the numbers of the new steps, and read back to the owner with the details of stage 4, before step 65 (decision 44).
+What is not a thing's own (placing, gestures and keys, the panel, layouts, handing on, the chart engine) goes to the step that moves its file.
 
 ## Reference
 
-`docs/blueprint.md`, chapter 3. The details: `docs/reference/`. Stage 2 of the plan: The knots are opened.
+`docs/blueprint.md`, chapter 3. The details: `docs/reference/`. Stage 4 of the plan: The things are cut and moved. Until 29 December 2026 it was the last step of stage 2 (decision 79).
 
 ## Tried
 

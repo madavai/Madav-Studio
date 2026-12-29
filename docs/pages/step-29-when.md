@@ -6,6 +6,8 @@ Step 29 is the last step of stage 2. Its exact list is written now, as you asked
 
 ## The short answer
 
+Decided on 29 December 2026: "With each thing later" (decision 79).
+
 > The step is far bigger than its card says, and it is the first of this stage that changes what runs. The advice: build it later, one thing at a time, when that thing moves anyway.
 
 ## What the list shows

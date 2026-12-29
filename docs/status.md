@@ -10,7 +10,7 @@ It is for agents. The owner reads his own page, which takes "In one line" and "W
 
 ## In one line
 
-Stage 2, the knots are opened, is nearly through: the doors of all five scripts are merged. Its last step, step 29, has its exact list, and the owner is asked when it is built.
+Stage 2, the knots are opened, is nearly through: the doors of all five scripts are merged. Step 29 is built later, with each thing (decision 79). The full walk on GitHub closes the stage.
 GitHub now tests every change by itself. Stage 3 is agreed and starts when stage 2 has closed.
 
 ## Which build
@@ -54,8 +54,7 @@ None. No worker and no reviewer runs; all of stage 2's sessions are archived.
 - **Read first:** `docs/reference/how-the-move-goes.md`, "The owner's rules for the move", and "Project rules" in `CLAUDE.md` (decisions 68 to 78). Stability comes first. Every brief names that table to its worker and its reviewer.
 - **To close stage 2**, in this order:
   1. Done: the doors of all five scripts are merged (81, 82, 84, 85, 83).
-  2. Step 29, "a thing says its own kind": its exact list is written (`docs/reference/where-a-kind-is-named.md`) and was read back to the owner, who is asked when it is built ("Waiting for the owner").
-     Nothing of it is built, and the walk of point 3 is not started, before he has answered. On "when each thing moves": the step leaves stage 2 and is cut into one small step a thing, after steps 70, 72, 74, 78, 86, 89 and 91, each read back with its stage.
+  2. Done: step 29 left stage 2 on the owner's word, "With each thing later" (decision 79). It stands in stage 4, and its cut is read back with that stage's details.
   3. The full walk on GitHub, on `main`: Actions, "full walk", "Run workflow" (a session starts it with the workflow's dispatch; the button itself was never pressed). Nothing new red: stage 2 is closed. The next stage never starts while a walk runs.
      Red now and then, known and each a step for later: steps 287, 288, 290, 291 and 294 to 299. A walk red for one of those alone is run again.
   4. The Studio's link is renewed (decision 56), as written below, and the owner gets one list of what stage 2 completed, with the count of merges: papers and work (decision 68).
@@ -106,13 +105,7 @@ Handed over by `session_01R7sWUKtjTrxHvv2aTGpWhh`. What this page held before: `
 
 ## Waiting for the owner
 
-### When is step 29 built?
-
-Its list is written: 168 places and 157 lines, and it changes what runs. The page: "Step 29: now, or when each thing moves".
-
-- **When each thing moves** (recommended). For: nothing that runs is changed twice, and stage 2 ends with the Studio as it is today. Against: its goal holds at the end of stage 4, not now.
-- **A small trial now**. For: we learn early. Against: the first change of this stage to what runs, in every downloaded file, and opened again later.
-- **All of it now**. For: the card is kept. Against: the greatest risk to stability so far, the saved work among it, and all of it is touched twice.
+None.
 
 ## Questions waiting for their step
 
@@ -121,4 +114,5 @@ Its list is written: 168 places and 157 lines, and it changes what runs. The pag
 - For the project template, not for this build: `tools/old-checks.mjs` does not protect `tools/check-tiers.mjs` itself; two `env` lines would let the gate read a pull request's comments with a key; and the learnings of 29 December (GitHub's checks first, required on `main`).
 - For whoever takes files out (stages 3 to 8): what the doors do not say stands under "A door" on `how-the-move-goes.md`; the made lists of `E` and `LIVE` name only a field's first level.
 - Before step 65, the first of stage 4: may a thing use another thing, a tool another tool, a layout another layout? The table "The parts, by tier" in `docs/reference/the-project-it-moves-into.md` names none, so the guard refuses them.
+- Before step 65: step 29 is cut into one small step a thing, with new numbers, and read back with the details of stage 4 (decision 79; the list is `docs/reference/where-a-kind-is-named.md`).
 - Before each of stages 4 to 11 begins: its details are read back to the owner (decision 44), with how well the program of step 300 fits it. Before step 218, the first of stage 10: its details were written without a talk with him.
