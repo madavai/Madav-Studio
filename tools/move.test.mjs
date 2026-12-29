@@ -371,6 +371,11 @@ test('refused: a file it was not asked about, and a tree that is not clean', asy
   await refused(project({ rows: [take(1, 'closed.js', 'lines 3', 'closed.ts')] }), {}, /closed\.js: its stretch would go into a file of the same name/);
   const taken = project({ files: { 'closed-word.js': 'window.PORTAL.mine = 1;\n' }, extra: ['closed-word.js'] });
   await refused(taken, { rows: [3] }, /closed-word\.js: is there already, and was not cut out of closed\.js by this program/);
+  const rest = await taken.go({ actions: ['cut'], dry: true });
+  assert.deepEqual([rest.refused.length, rest.did.filter((s) => s.startsWith('cut ')).length], [1, 2], 'and the other rows go on');
+  written(taken);
+  const alone = await refused(taken, { rows: [3] }, /is there already/);
+  assert.equal(alone.refused.length, 1, 'and nobody tries to carry a file of another hand');
 });
 
 test('refused: lines that no longer hold, until the worker says where the stretch stands today', async () => {

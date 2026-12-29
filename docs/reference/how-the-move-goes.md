@@ -175,6 +175,7 @@ uses screen.js: say
 - **All is worked out on a copy.** A refused piece leaves everything as it was, and the other rows go on. Where the page cannot be built or the bridge does not hold, everything is put back.
 - **In other files of a joined script only the door changes**, where it names the file a function stands in. The program compares the rest and stops if a letter of it is different. It says every file it changed.
 - A second run changes nothing. The last line says whether anything is left for the worker.
+- **A piece mended after it was carried**: `node tools/move.mjs 30 --only bridge,build` makes its script and the page anew. What another program or a hand wrote is asked about first (`--also`).
 
 **What it refuses**, each with a sentence that names the file and the reason. That piece is moved by hand, and the sentence is written on its step:
 

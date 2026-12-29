@@ -528,6 +528,9 @@ export async function move(root, step, { rows: only = null, lines = {}, actions 
 
     const data = listOfScripts(at);
     const today = (f) => (fs.existsSync(at(`${OLD}/${f}`)) ? f : outside(data, f));      // where a file of the list stands today
+    const standing = (f) => fs.existsSync(at(`${OLD}/${today(f)}`));
+    // A file that stands where a stretch would go: cut out by this program, or made since by the bridge. Any other is left alone by every part of the routine.
+    const ours = (f, from) => { const there = read(at(`${OLD}/${today(f)}`)); return there.startsWith(MADE) || CUT.exec(there)?.[1] === from; };
     // What the rows ask: the stretches to cut, and the files to carry.
     const cuts = [];
     const moves = [];
@@ -568,16 +571,14 @@ export async function move(root, step, { rows: only = null, lines = {}, actions 
     let late = fresh();
     if (actions.includes('cut')) {
       // From the foot of each file upwards, so that the lines above keep their numbers. A file part of which is cut already has other numbers.
-      const done = (c) => {
-        if (!fs.existsSync(at(`${OLD}/${today(c.into)}`))) return false;
-        const there = read(at(`${OLD}/${today(c.into)}`));
-        if (!there.startsWith(MADE) && CUT.exec(there)?.[1] !== c.from) no(c.into, 'is there already, and was not cut out of ' + c.from + ' by this program.');
-        return true;
-      };
-      const shifted = new Set(cuts.filter(done).map((c) => c.from));
+      const shifted = new Set(cuts.filter((c) => standing(c.into) && ours(c.into, c.from)).map((c) => c.from));
       for (const c of cuts.sort((a, b) => b.lines[0][0] - a.lines[0][0])) {
         await step1(async () => {
-          if (done(c)) { say.was(`${c.into} is cut out already`); return; }
+          if (standing(c.into)) {
+            if (!ours(c.into, c.from)) no(c.into, `is there already, and was not cut out of ${c.from} by this program.`);
+            say.was(`${c.into} is cut out already`);
+            return;
+          }
           if (c.stale) no(`${c.from}, lines ${spanText(c.lines)}`, `the file changed after these lines were read. Find the stretch by what it does, and say where it stands: --lines ${c.n}:<from>-<to>`);
           if (shifted.has(c.from) && !lines[c.n]) no(`${c.from}, lines ${spanText(c.lines)}`, `another stretch was cut out of the file since, so the lines have moved. Say where it stands today: --lines ${c.n}:<from>-<to>`);
           cut(at, step, c, say, late);
@@ -588,7 +589,7 @@ export async function move(root, step, { rows: only = null, lines = {}, actions 
     }
     late = fresh();
     if (actions.includes('carry')) {
-      for (const m of moves.filter((x) => x.to)) {
+      for (const m of moves.filter((x) => x.to && !(x.cut && standing(x.file) && !ours(x.file, x.from)))) {
         await step1(async () => {
           if (!fs.existsSync(at(`${OLD}/${today(m.file)}`))) { if (!out.refused.length || !actions.includes('cut')) say.left(`cut ${m.file} out first (row ${m.n})`); return; }
           const first = (m.waits ?? []).filter((w) => !fs.existsSync(at(`${OLD}/${today(w)}`)));
@@ -600,7 +601,7 @@ export async function move(root, step, { rows: only = null, lines = {}, actions 
       if (late.asked.size) await writeTheBridge(at);
     }
     if (actions.includes('bridge')) await step1(() => writeTheBridge(at));
-    if (actions.includes('mark')) await step1(async () => marks(at, step, moves.map((m) => ({ ...m, was: m.file, file: today(m.file) })).filter((m) => fs.existsSync(at(`${OLD}/${m.file}`))), say));
+    if (actions.includes('mark')) await step1(async () => marks(at, step, moves.filter((m) => standing(m.file) && !(m.cut && !ours(m.file, m.from))).map((m) => ({ ...m, was: m.file, file: today(m.file) })), say));
 
     // What is different now, and only that, goes into the project.
     const now = files(copy);
