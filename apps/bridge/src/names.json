@@ -1,6 +1,6 @@
 {
   "what": "The names the old Studio's scripts hang on the shared name PORTAL. Made by node tools/bridge.mjs --write, never by hand.",
-  "count": {"names":523,"asked":523,"byName":494},
+  "count": {"names":527,"asked":527,"byName":498},
   "walks": ["workspace.js"],
   "unread": [],
   "names": {
@@ -67,7 +67,11 @@
     "core": {"offers":["core.js"],"moved":[],"asks":["brand.js","bringin.js","chapters.js","chipf.js","deckfind.js","dive.js","editor/head.js","editor/insert.js","editor/pane.js","editor/sections.js","glass.js","helpview.js","layouts.js","notice.js","present/map.js","present/shapes.js","present/show.js","present/time.js","register.js","shell/admin.js","shell/basket.js","shell/decks.js","shell/documents.js","shell/rail.js","shell/settings.js","shell/themes.js","shell/views.js","spotbox.js","views/data.js","views/lib/kpihost.js","views/lib/slide.js","views/lib/widgets/cards.js","views/lib/widgets/chead.js","views/lib/widgets/heads.js","views/lib/widgets/inserts.js","views/lib/widgets/model.js"]},
     "core.tab": {"offers":["core.js"],"moved":[],"asks":["chapters.js","shell/basket.js","shell/decks.js","shell/documents.js","views/lib/kpihost.js","views/lib/widgets/heads.js","views/lib/widgets/model.js"]},
     "currency": {"offers":["shell.html"],"moved":[],"asks":["canvas/renderer.js","editor/drawing.js","shell/views.js"]},
+    "cutBlocksBudgetBurnDown": {"offers":[],"moved":["blocks-budget-burn-down.js"],"asks":["blocks.js"]},
+    "cutBlocksForecastOutlier": {"offers":[],"moved":["blocks-forecast-outlier.js"],"asks":["blocks.js"]},
+    "cutBlocksRecordsPaceStock": {"offers":[],"moved":["blocks-records-pace-stock.js"],"asks":["blocks.js"]},
     "cutCanvasModelRounding": {"offers":[],"moved":["canvas/model-rounding.js"],"asks":["canvas/model.js"]},
+    "cutDiveGroupingComesNext": {"offers":[],"moved":["dive-grouping-comes-next.js"],"asks":["dive.js"]},
     "cutHomeplanNumberWrittenSame": {"offers":[],"moved":["homeplan-number-written-same.js"],"asks":["homeplan.js"]},
     "cutHomeplanWrittenFigureRead": {"offers":[],"moved":["homeplan-written-figure-read.js"],"asks":["homeplan.js"]},
     "dashfit": {"offers":["dashfit.js"],"moved":[],"asks":["present/export.js","present/pages.js","present/paging.js","present/paper.js","present/pview.js","viewer.js","views/lib/widgets/kpi.js"]},

@@ -11,10 +11,10 @@ import { fileURLToPath } from "url";
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 let bad = 0; const check = (ok, name, said) => { console.log((ok ? "  ok    " : "  FAIL  ") + name + (ok || !said ? "" : "  (" + said + ")")); if (!ok) bad++; };
 const read = (...p) => fs.readFileSync(path.join(ROOT, ...p), "utf8"), J = JSON.stringify;
-const W = {}; for (const f of ["homeplan-written-figure-read.js", "homeplan-number-written-same.js", "homeplan.js", "motion.js", "recipes.js", "looks.js", "fileplay.js", "blocks.js"]) new Function("window", "globalThis", read("templates", f))(W, W);
+const W = {}; for (const f of ["homeplan-written-figure-read.js", "homeplan-number-written-same.js", "homeplan.js", "motion.js", "recipes.js", "looks.js", "fileplay.js", "blocks-forecast-outlier.js", "blocks-records-pace-stock.js", "blocks-budget-burn-down.js", "blocks.js"]) new Function("window", "globalThis", read("templates", f))(W, W);
 const B = W.PORTAL.blocks, M = W.PORTAL.motion, RC = W.PORTAL.recipes, LK = W.PORTAL.looks;
 const r3x = (v) => Math.round(v * 1000) / 1000;
-const SRC = read("templates", "blocks.js").replace(/^\s*\/\/.*$/gm, "");
+const SRC = ["blocks-forecast-outlier.js", "blocks-records-pace-stock.js", "blocks-budget-burn-down.js", "blocks.js"].map((f) => read("templates", f)).join("\n").replace(/^\s*\/\/.*$/gm, "");
 check(!/\b(document|localStorage|querySelector|addEventListener|getComputedStyle|Date|performance|setTimeout|requestAnimationFrame|Math\.random)\b/.test(SRC), "the rules name no page, no screen, no store, no clock and no chance: values only");
 check(J(B.KINDS.slice(0, 12)) === J(["race", "flow", "count", "wipe", "line", "map", "wheel", "funnel", "tree", "icons", "rings", "thermo"]) && B.KINDS.every((k) => B.NAMES[k] && B.LINES[k] && B.SIZE[k].length === 2), "the six blocks of the mock and L5's six (process and cycle, tree, pictograms and progress), each with its name, its line and its first size");
 
@@ -885,7 +885,7 @@ check(/<script id="shell-blocks" data-part>\s*\/\*@include blocks\.js\*\/\s*<\/s
   check(wh.length > 1 && wh.every((m) => m.on === "brand") && B.marks(thing("ticker"), B.sample("ticker"), { k: 1 }).filter((m) => m.c === "ok").every((m) => m.on === "text"), "F121: a word on a mark says which it stands on, so it can be written to be read there", J(wh.map((m) => m.on)));
 }
 // ---- a figure a block works out beside figures its page writes by the one rule is written by that rule too (step R-Drawn-1, F469; decision 10218): the app has PORTAL.exact beside the blocks
-{ const X = {}; for (const f of ["exact.js", "exact.for-ground-counting.js", "homeplan-written-figure-read.js", "homeplan-number-written-same.js", "homeplan.js", "motion.js", "recipes.js", "looks.js", "fileplay.js", "blocks.js"]) new Function("window", "globalThis", "PORTAL", read("templates", f))(X, X, (X.PORTAL = X.PORTAL || {}));
+{ const X = {}; for (const f of ["exact.js", "exact.for-ground-counting.js", "homeplan-written-figure-read.js", "homeplan-number-written-same.js", "homeplan.js", "motion.js", "recipes.js", "looks.js", "fileplay.js", "blocks-forecast-outlier.js", "blocks-records-pace-stock.js", "blocks-budget-burn-down.js", "blocks.js"]) new Function("window", "globalThis", "PORTAL", read("templates", f))(X, X, (X.PORTAL = X.PORTAL || {}));
   const B2 = X.PORTAL.blocks, w = X.PORTAL.exact.plain, row = (n, v, f) => ({ n, v: [v], s: [f(v)], w: v, ws: f(v) }), fg = (l, f) => { const t = +l.reduce((a, b) => a + b, 0).toFixed(4); return { m: "Weight", months: ["2025-01"], names: ["Jan"], rows: l.map((v, i) => row("abcdefg"[i], v, f)), tot: { v: [t], s: [f(t)] }, all: { v: t, s: f(t) } }; };
   const rest = (l, f) => { const r = B2.shaped(B2.own({ bk: "funnel", tn: 2, ot: 1 }), B2.figs(fg(l, f))).rows; return r[r.length - 1].s[0]; }, aim = (l, f, tg) => by(B2.marks(blk("thermo", { tg }), B2.figs(fg(l, f)), { k: 1 }), "pc").v.split("/ ")[1];
   check(rest([20, 12, 2, 1.6], w) === "3.6" && rest([20, 12, 2.5, 1.5], w) === "4" && rest([2000, 1200, 700.5, 400.25], w) === "1,101", "what the rest hold together: 2 and 1.6 are 3.6, 2.5 and 1.5 are 4, 700.5 and 400.25 are 1,101", J([rest([20, 12, 2, 1.6], w), rest([20, 12, 2.5, 1.5], w), rest([2000, 1200, 700.5, 400.25], w)]));
