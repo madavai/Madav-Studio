@@ -72,6 +72,36 @@ It is the only one kept by hand. What each field means stands at its top. `old-s
   The build of the old page says the same and stops, so the gate holds it. `node --test tools/script-list.test.mjs` proves it on copies.
 - **Still named by hand elsewhere**: the list says what, each with its reason, under `byHand`. A moving step reads those four lines.
 
+### A door
+
+The files of a joined script share one function, so a name one file declares is seen by every other without a word. A door says it: a note at the very top of a file,
+with what the file offers to the other files of its script and what it uses from them. Nothing of the script changes, and the built page leaves notes out, so it stays the same byte for byte.
+
+```
+/* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+offers: dashCtx, dashTake
+uses head.js: E, HANDT (set), P
+uses screen.js: say
+*/
+```
+
+| Line | What it says |
+|---|---|
+| `offers:` | The names this file declares and another file of the script uses. "nothing" where there is none. |
+| `uses <file>:` | The names of that file this one uses, also where that file has no door yet. "(set)": this file also gives the name another value. |
+| `set by <file>:` | In the door of the file that declares the name: another file gives it another value. One name a line, and the reason by hand after "Why:". |
+
+- **It is held.** `python3 -m engine.doors` in `old-studio/` reads every file as a program does, by the functions a name stands in, and is red with a sentence that names the file and the name:
+  a name used and not listed; a name used that the other file's door does not offer, whoever uses it; a name listed and no longer used or offered; a name declared by two files.
+  The build of the old page says the same and stops, so the gate holds it. `node --test tools/doors.test.mjs` proves it on copies.
+- **A file with no door yet** is counted by name and fails nothing.
+- **What a step of doors does**: `python3 -m engine.doors --write editor/steps.js editor/panel.js` writes the doors of its files as the script is today.
+  It reads what it wrote, gives every "set by" its reason, and names those in its pull request. Who changes a file that has a door writes it anew the same way, and the difference shows what now reaches where.
+- **A name that is set by another file** cannot be handed over as it stands: whoever takes one of the two files out decides how it is kept. Nothing is rewritten to make a door neat.
+- **What a door does not say**: what lies on an object that is handed round. The editing screen keeps its state on one, `E`, which `head.js` offers as one name: 313 fields, 175 of them touched by more than one file and 61 written by more than one (29 December 2026).
+  A step that takes a file out looks for its `E.` itself.
+- **A door adds lines at the top of its file.** The lines a plan's step or `where-every-file-goes.md` names are counted without the door.
+
 ### What a moving step has to know, beyond the bridge
 
 - **The mark of the rules.** The old page builder marks the rules by the text of six files (`old-studio/engine/build/portal.py`, `RULED`: `exact.js`, `ingest.js`, `formula.js`, `morefns.js`, `fillfns.js`, `cells.js`).

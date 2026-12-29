@@ -1,3 +1,17 @@
+    /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+    offers: dashAct, dashArm, dashCtx, dashDrawn, dashDraws, dashGive, dashJoinArm, dashMates, dashMove, dashPlace, dashSaid, dashSay, dashTake,
+      dashWhere, handMade, paintDash
+    uses head.js: cv, E, finish, HANDT (set), O_DASH, P, save, T
+    uses screen.js: say
+    uses insert.js: dashAdd1, newF, seedThing
+    uses drawing.js: chartWin
+    uses typing.js: brushTile, typeStart
+    uses steps.js: MENU, menuShut
+    uses chartpart.js: cpPress
+    uses dashpanel.js: dFresh, dRows
+    uses dashmany.js: dmAct, dMany, dmFrameOn
+    uses pastein.js: clipOut
+    */
     // ---- a dashboard on the screen (plan step U1; the owner's observations 90 to 92: "Pencil opens the editing screen", "Its own tabs,
     // like a slide strip", "Home and the trail only"). The slide's screen opened on a whole dashboard (`mode: "dash"`), its slides' store
     // stood in for by the dashboard (`dashSL`; since plan step U3b it also holds a table tile's table typed in place, dashtable.js): since plan step DT1 (observation 233) no strip: the

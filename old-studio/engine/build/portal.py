@@ -8,7 +8,7 @@ import re
 from html import escape
 
 from ..pages import with_block, write
-from .. import company, parts, scripts as onelist, theme
+from .. import company, doors, parts, scripts as onelist, theme
 from ..paths import DATA, SITE, TEMPLATES
 from . import split, shrink, slice as playing, sample, gallery, assist, icons, yours, roles, app, fonts, lean, frontpage, worldmap, borders
 
@@ -33,6 +33,7 @@ def rules():
 def compose():
     """shell.html with every /*@include ...*/ marker replaced by that file's text."""
     onelist.hold()                     # the one list of scripts and every list made from it agree, or nothing is built (engine/scripts.py)
+    doors.hold()                       # every file of a joined script that has a door says there what it offers and uses (engine/doors.py)
     tokens = theme.css()               # the theme's values as tokens (engine/theme.py): no stylesheet writes a value of its own
 
     def include(m):

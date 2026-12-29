@@ -7,7 +7,7 @@ A file is moved by this list, never by a guess. Made in step 4, on 28 December 2
 
 | What | How many |
 |---|---|
-| Rows, one a file of `git ls-files old-studio` | 2,185: the 2,183 of the copy, and two that step 9 made |
+| Rows, one a file of `git ls-files old-studio` | 2,186: the 2,183 of the copy, two that step 9 made, and one that step 10 made |
 | Files that go to a part of the three tiers or to what runs | 333 |
 | Files whose place is asked and not yet answered | 0 |
 | Files that have moved | 5 |
@@ -1078,6 +1078,7 @@ No row says "asked" today. A place that turns out uncertain later is asked, and 
 | `engine/build/worldmap.py` | Puts the outline of the land into the page, for every map. | The page builder: written again in TypeScript, last | none | no |
 | `engine/build/yours.py` | Hands the page the icons and shapes of one's own that lie in two folders of the repository. | The page builder: written again in TypeScript, last | none | no |
 | `engine/company.py` | Reads the company's settings (names, colours, words, drives, sign-in, foot, switches), cleans each and hands them to the page. | `packages/ground-words` | `ground-figures`: currency signs (lines 184-208); `ground-values`: blocks, drives (lines 308-409); `ground-access`: groups (lines 412-458); `ground-values`: foot, switches (lines 461-522); `ground-keeping`: how long kept (lines 525-538); the page builder: hand-over (lines 541-660) | no |
+| `engine/doors.py` | Holds the doors: that each file of a joined script which has one says at its top what it offers to the others and what it uses from them. New in step 10. | The page builder: written again in TypeScript, last | none | no |
 | `engine/exact.py` | Adds figures exactly, so a total is the same in any order, and rounds to whole units as the page does. | `packages/ground-counting` | `ground-figures`: whole units (lines 44-48) | no |
 | `engine/geo.py` | Turns a place on the globe into a point on the flat map. | The page builder: written again in TypeScript, last | none | no |
 | `engine/host.py` | Makes a folder with everything one company's own web address needs, and the steps to set it up in plain words. | The page builder: written again in TypeScript, last | `apps/host`: names at the host, what looks like a secret (lines 42-159); `apps/host`: settings files and the steps (lines 166-270) | no |
