@@ -1,11 +1,12 @@
 # 293. The note after a sort is missing when two figures were typed over a running total
 
-- State: Ready
-- When: Now
-- Agreed: 29 December 2026, "293 now, 292 after the move"
-- Stage: 2. The knots are opened
+- State: Wish
+- When: Later
+- Stage: 11. After the move
 
 ## What we agreed
+
+(placed after the move by the owner on 29 December 2026: "Move it last, write the exception"; read back to him when its stage comes)
 
 In a sheet, a person types two figures over a running total and then sorts. The function that writes the note under the sheet after a sort stops with an error, because it calls a helper that only another function, further down, holds. With one typed figure it is right.
 
@@ -24,7 +25,7 @@ The note tells a person what the sort did to the figures typed by hand. Without 
 ## Ifs and buts
 
 - It is a mend of the app: a step of its own, never inside a step that moves something.
-- It comes before step 25, the first doors of the canvas: once a file of that script has a door, the check of the doors is red for this name.
+- Until it is mended, the check of the doors lists this one name as known, with this step named beside it; the mend takes that line out.
 - It was seen by running the sheet's rules, not by pressing it in a browser: the mend starts by seeing it in the app.
 
 ## Not included
@@ -39,7 +40,7 @@ Anything else of the sheet or the sort.
 
 ### You asked
 
-29 December 2026: "293 now, 292 after the move". Found by the worker of step 10, when the check of the doors learned to name a name that no file declares.
+29 December 2026: "293 now, 292 after the move", then, the same hour: "Move it last, write the exception". Found by the worker of step 10, when the check of the doors learned to name a name that no file declares.
 
 ### Agent understood
 
@@ -47,7 +48,7 @@ An old fault of the Studio, the only name of its kind in the five joined scripts
 
 ### Options and advice
 
-Advised: in stage 2, before step 25, because the doors of the canvas cannot be checked while it stands. It is small: one helper moved.
+First advised for stage 2, because the doors of the canvas could not be checked while it stands. The owner's rule (decision 70): the move comes first, and a rare fault goes last. So the check gets one written exception instead.
 
 ### Turned down, and why
 
@@ -55,7 +56,7 @@ None.
 
 ### Still open
 
-None.
+None until its stage comes.
 
 ## Reference
 

@@ -6,7 +6,7 @@
 
 ## What we agreed
 
-(placed after the move by the owner on 29 December 2026: "293 now, 292 after the move"; read back to him when its stage comes)
+(placed after the move by the owner on 29 December 2026: "293 now, 292 after the move" (decision 70); read back to him when its stage comes)
 
 A person clicks once, shortly, on the More or Less arrow beside a figure (a chart's Target, for one). When the browser itself hangs for more than about half a second at that moment, the figure goes on by 2 or 3 instead of 1.
 
