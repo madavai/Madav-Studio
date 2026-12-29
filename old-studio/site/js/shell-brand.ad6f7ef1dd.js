@@ -162,7 +162,7 @@ return out;
 var OPS = ["team", "projects", "chrs", "run"];
 function opsBlocks(given) {
 if (!Array.isArray(given)) return null;
-const out = [], used = {}, line = (s) => s.replace(/[<>{}]/g, " ").replace(/\s+/g, " ").trim();
+const out = [], used = {}, line2 = (s) => s.replace(/[<>{}]/g, " ").replace(/\s+/g, " ").trim();
 const slug = (s) => s.replace(/^-+|-+$/g, "");
 let own = 0;
 given.forEach((v) => {
@@ -175,7 +175,7 @@ out.push(k0);
 return;
 }
 if (!v || typeof v !== "object" || Array.isArray(v) || own >= 8) return;
-const g = v, name = typeof g.name === "string" ? line(g.name).slice(0, 40).trim() : "";
+const g = v, name = typeof g.name === "string" ? line2(g.name).slice(0, 40).trim() : "";
 if (!name) return;
 const raw = typeof g.id === "string" && g.id.trim() ? g.id : name, base = slug(slug(raw.toLowerCase().replace(/[^a-z0-9]+/g, "-")).slice(0, 24)) || "block";
 let k = base, n2 = 2;
@@ -188,7 +188,7 @@ own++;
 const b = { id: k, name };
 if (["workId", "personId"].indexOf(g.join) >= 0) {
 b.join = g.join;
-const col = typeof g.column === "string" ? line(g.column).slice(0, 60) : "";
+const col = typeof g.column === "string" ? line2(g.column).slice(0, 60) : "";
 if (col) b.column = col;
 }
 out.push(b);

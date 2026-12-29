@@ -11,4 +11,17 @@ export { dyeWords } from './dyes-sentences-three-languages.ts';
 export { HOW_ASKS, HOW_CARDS, HOW_GROUPS, HOW_KIND, HOW_KINDS, HOW_MEND, HOW_MORE, HOW_PARTS, HOW_TAKES, type Card, type Group } from './fhow-sentences-parts-remedies.ts';
 export { clock, CLOCK_PER, CLOCKS, type ClockFigure, type Moment } from './figs-dates-clock.ts';
 export { FILTER_OLD, FILTER_READY, FILTER_TIMES, filterGone, filterSays, period, type FilterRule, type FilterWays, type Ready, type Time } from './filters-filter-said-words.ts';
+export { FILTERWAY_FRAMES, FILTERWAY_WORDS } from './filterways-words-french-spanish.ts';
+export { FAR_WHY, FN_ABOUT, FN_EXAMPLE, FN_WHY, fnReasons, type Told } from './fpicks-functions-do-examples.ts';
+export { SHEET_FRAMES, SHEET_WORDS } from './gridsheet-french-spanish.ts';
+export { handleSays, type Handled } from './handle-sentence-if-plan.ts';
+export { JUDGE_WORDS, type JudgeWords } from './judge-rule-sentence-read.ts';
 export type { Frame, Lang, Said } from './languages.ts';
+export { MASTER_LANGS, MASTER_WORDS, masterFill, masterLang, masterSay, type MasterWays, type MasterWords, type OneMany } from './masters-sentences-three-languages.ts';
+export { NEWER_WORDS, newerLine, newerSay, type Finding, type NewerWays, type Piece, type Sentence } from './newer-sentences-three-languages.ts';
+export { NOTICE_FRAMES, noticeSay, type Notice, type NoticeWays } from './notice-sentence-language.ts';
+export {
+  pivotField, pivotNarrows, pivotNotes, pivotSays, pivotValue, type Pivot, type PivotField, type PivotNames, type PivotPiece, type PivotValue, type PivotWorked,
+} from './pivot-said-sentences.ts';
+// `say` and `line`: what is off in a table, and a column in one line.
+export { line, say, type ColumnFacts, type Off, type OffSaid, type ProfileWays } from './profile-findings-facts-said.ts';

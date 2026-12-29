@@ -53,13 +53,13 @@
     { "script": "shell-timeplay", "files": [ { "file": "timeplay.js", "viewer": 410, "why": "play through time and its one rule of the handle (FR-B), the app's and the file's (FL1)" } ] },
     { "script": "shell-timebar", "files": [ { "file": "timebar.js", "viewer": 420, "why": "the handle's one bar: the show's and the file's (FL1)" } ] },
     { "script": "shell-matter", "files": [ { "file": "matter.js", "viewer": 400, "why": "depth, light and material (FR-I): a file wears it flat, with shadows at rest (FL1)" } ] },
-    { "script": "shell-notice", "files": [ { "file": "notice.js", "viewer": 390, "why": "the notices read from a chart's figures (FR-N), the app's and the file's one rule (FL1)" } ] },
+    { "script": "shell-notice", "files": [ { "file": "notice-sentence-language.js", "viewer": 389 }, { "file": "notice.js", "viewer": 390, "why": "the notices read from a chart's figures (FR-N), the app's and the file's one rule (FL1)" } ] },
     { "script": "shell-glass", "files": [ { "file": "glass.js" } ] },
     { "script": "shell-dive", "files": [ { "file": "dive.js" } ] },
     { "script": "shell-figart", "asked": 40, "by": "mt", "files": [ { "file": "figart.js" } ] },
     { "script": "shell-anywhere", "files": [ { "file": "anywhere.js" } ] },
     { "script": "shell-chipf", "handed": 80, "why": "a chip's filter rule, asked by the motion engine", "files": [ { "file": "chipf.js" } ] },
-    { "script": "shell-handle", "files": [ { "file": "handle.js" } ] },
+    { "script": "shell-handle", "files": [ { "file": "handle-sentence-if-plan.js" }, { "file": "handle.js" } ] },
     { "script": "shell-stickers", "files": [ { "file": "stickers.js" } ] },
     { "script": "shell-board", "files": [ { "file": "board-foot-words-three.js" }, { "file": "board.js" } ] },
     { "script": "shell-pasteany", "files": [ { "file": "pasteany.js" } ] },
@@ -98,6 +98,7 @@
     { "script": "view-home", "files": [ { "file": "views/home.js" } ] },
     { "script": "shell-cutdatarulescheckresultsaid", "files": [ { "file": "datarules-check-result-said.js" } ] },
     { "script": "view-lib-kpi", "files": [
+      { "file": "profile-findings-facts-said.js" },
       { "file": "profile.js" },
       { "file": "datarules.js" },
       { "file": "grid.js" },
@@ -254,6 +255,7 @@
     { "script": "shell-livecode", "files": [ { "file": "livecode.js" } ] },
     { "script": "shell-eyelist", "files": [ { "file": "eyelist.js", "viewer": 220, "why": "Everything on this dashboard: the eye list's one window, the app's and a file's (HD1)" } ] },
     { "script": "shell-pivot", "asked": 10, "by": "pv", "why": "a pivot table: its rules and its one drawing, the app's and a file's (V22)", "files": [
+      { "file": "pivot-said-sentences.js" },
       { "file": "pivot.js" },
       { "file": "pivotdraw.js" }
     ] },
@@ -264,6 +266,7 @@
     ] },
     { "script": "shell-tcards", "files": [
       { "file": "finder.js" },
+      { "file": "fpicks-functions-do-examples.js" },
       { "file": "fpicks.js" },
       { "file": "fcard.js" },
       { "file": "fwords.js" },
@@ -278,6 +281,7 @@
       { "file": "sourceout.js" },
       { "file": "sourcepaper.js" },
       { "file": "sheetface.js", "never": 290 },
+      { "file": "gridsheet-french-spanish.js", "never": 299 },
       { "file": "gridsheet.js", "never": 300 },
       { "file": "tcards.js" },
       { "file": "quickbar.js" },
@@ -321,6 +325,7 @@
         { "file": "present/export.js", "door": true, "note": "export, the theme's Main in the file, a slide of one's own drawn" }
       ] } ] },
     { "script": "shell-panel", "files": [ { "file": "panel.js", "never": 20 } ] },
+    { "script": "shell-cutfilterwayswordsfrenchspanish", "files": [ { "file": "filterways-words-french-spanish.js" } ] },
     { "script": "shell-filterways", "files": [ { "file": "filterways.js" } ] },
     { "script": "shell-linkcard", "files": [ { "file": "linkcard.js" } ] },
     { "script": "shell-layouts", "files": [ { "file": "layouts.js" } ] },
@@ -387,8 +392,11 @@
       ] } ] }
   ],
   "beside": [
+    { "file": "judge-rule-sentence-read.js", "why": "not on the page yet: cut out of judge.js, and read before it" },
     { "file": "judge.js", "why": "not on the page yet: its rules are built, its screen is still to come; its own check reads it" },
+    { "file": "masters-sentences-three-languages.js", "why": "not on the page yet: cut out of masters.js, and read before it" },
     { "file": "masters.js", "why": "not on the page yet: its rules are built, its screen is still to come; its own check reads it" },
+    { "file": "newer-sentences-three-languages.js", "why": "not on the page yet: cut out of newer.js, and read before it" },
     { "file": "newer.js", "why": "not on the page yet: its rules are built, its screen is still to come; its own check reads it" },
     { "file": "help", "never": 170, "why": "the Help" },
     { "file": "assistant.json", "never": 380 }

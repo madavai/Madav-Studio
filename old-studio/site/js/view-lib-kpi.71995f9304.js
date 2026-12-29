@@ -1,6 +1,82 @@
 
-(function(){"use strict";var c=(window.PORTAL=window.PORTAL||{});var v=/^(|not given|.+ not given|unknown|n\/a|\(none\)|tbd)$/i;function d(a){return v.test(String(a==null?"":a).trim());}
-function D(name){return d(name)&&!/^$|(^|\s)not given$/i.test(String(name==null?"":name).trim());}
+(() => {
+var isHolder = (x) => (typeof x === "object" || typeof x === "function") && x !== null;
+function carry(shared, offered, list) {
+if (!isHolder(shared)) throw new Error(`The bridge (${list.from}): the old shared name is not there.`);
+for (const name of Object.keys(offered)) {
+if (!list.carried.includes(name) && !list.dropped.includes(name)) {
+throw new Error(`The bridge (${list.from}): "${name}" is not on the list of what existed. The bridge only carries what existed: nothing new is written against it.`);
+}
+}
+const order = [...list.carried].sort((a, b) => a.split(".").length - b.split(".").length || (a < b ? -1 : a > b ? 1 : 0));
+hang: for (const name of order) {
+if (!Object.prototype.hasOwnProperty.call(offered, name) || offered[name] === void 0) {
+throw new Error(`The bridge (${list.from}): "${name}" is still asked for by an old script, and the moved part does not offer it.`);
+}
+const steps = name.split(".");
+const last = steps.pop();
+let holder = shared;
+for (const [i, step] of steps.entries()) {
+const next = holder[step];
+if (!isHolder(next) && list.where.includes(name)) continue hang;
+if (!isHolder(next)) {
+throw new Error(`The bridge (${list.from}): "${name}" cannot be hung, because "${steps.slice(0, i + 1).join(".")}" is not there yet. What offers it must stand earlier in the page.`);
+}
+holder = next;
+}
+holder[last] = offered[name];
+}
+}
+function ways(o) {
+o = o || {};
+const str = (v) => String(v), row = Array.isArray(o.row) && o.row.length > 1 ? o.row : ["row", "rows"];
+return {
+count: typeof o.count === "function" ? o.count : str,
+share: typeof o.share === "function" ? o.share : (p) => Math.round(p) + "%",
+figure: typeof o.figure === "function" ? o.figure : (_, v) => String(v),
+month: typeof o.month === "function" ? o.month : str,
+low: typeof o.low === "function" ? o.low : str,
+one: row[0],
+many: row[1]
+};
+}
+function say(f, o) {
+const w = ways(o), g = w.count, W = w.many, R1 = (n3) => n3 === 1 ? w.one : W;
+if (!f) return null;
+const n2 = f.n, label = f.label;
+if (f.kind === "empty") return { t: f.t, text: g(n2) + " of " + g(f.of) + " " + W + " with no " + w.low(label), sub: w.share(n2 / f.of * 100) + " of all " + W, go: f.go };
+if (f.kind === "below") return { t: f.t, text: g(n2) + " " + R1(n2) + " with " + w.low(label) + " below zero", sub: "Together " + w.figure(f.key, f.sum) };
+if (f.kind === "zero") return { t: f.t, text: g(n2) + " " + R1(n2) + " with zero " + w.low(label), sub: w.share(n2 / f.of * 100) + " of all " + W };
+if (f.kind === "nomonth") return { t: f.t, text: g(n2) + " " + R1(n2) + " with no month", sub: "Counted in no month" };
+if (f.kind === "gap") {
+const ms = f.months;
+return { t: f.t, text: "No " + W + " in " + ms.slice(0, 4).map((x) => w.month(x)).join(", ") + (ms.length > 4 ? " and " + (ms.length - 4) + " more months" : ""), sub: "Between " + w.month(f.first) + " and " + w.month(f.last) };
+}
+if (f.kind === "thin") return { t: f.t, text: "The latest month, " + w.month(f.month) + ", has " + g(n2) + " " + W + " against " + g(Math.round(f.mean)) + " on average in the months before", sub: "It may not be complete yet" };
+if (f.kind === "twice") return { t: f.t, text: g(n2) + " " + (n2 === 1 ? w.one + " stands" : W + " stand") + " a second time, word for word", sub: "Counted each time" };
+return null;
+}
+function line(c, o) {
+if (!c) return "";
+const w = ways(o), g = w.count, fig = (v) => w.figure(c.key, v), out = [];
+if (c.n && c.empty === c.n) return "empty on every row";
+if (c.unique) return "unique on every row";
+if (c.kind === "dim") {
+if (c.empty) out.push(g(c.empty) + " empty");
+out.push(g(c.distinct) + (c.distinct === 1 ? " value" : " values"));
+} else if (c.kind === "month") {
+if (c.first) out.push(c.first === c.last ? w.month(c.first) : w.month(c.first) + " to " + w.month(c.last));
+} else {
+if (c.below) out.push(g(c.below) + " below 0");
+if (c.min !== null) out.push(c.min === c.max ? fig(c.min) : fig(c.min) + " to " + fig(c.max));
+}
+return out.join(" \xB7 ");
+}
+var names = { cutProfileFindingsFactsSaid: { line, say } };
+carry(typeof window !== "undefined" ? window.PORTAL = window.PORTAL || {} : globalThis.PORTAL = globalThis.PORTAL || {}, names, { "from": "apps/bridge/src/carried/profile-findings-facts-said.ts", "carried": ["cutProfileFindingsFactsSaid"], "dropped": [], "where": [] });
+})();
+(function(){"use strict";var c=(window.PORTAL=window.PORTAL||{});var u=/^(|not given|.+ not given|unknown|n\/a|\(none\)|tbd)$/i;function d(a){return u.test(String(a==null?"":a).trim());}
+function C(name){return d(name)&&!/^$|(^|\s)not given$/i.test(String(name==null?"":name).trim());}
 function b(b,a){return Object.prototype.hasOwnProperty.call(b,a);}
 function a(a){return Array.isArray(a)?a:[];}
 function g(a,b){return c.exact&&c.exact.add?c.exact.add(a,b):a+b;}
@@ -12,7 +88,7 @@ function k(k,c,u,v,w){var i=a(k.dims&&k.dims[c.key]),f=[],h=u.length,e,g,s=0,t=k
 var m=[],n={},o="",p=0;for(e=0;e<i.length;e++){if(!f[e])continue;var l=String(i[e]==null?"":i[e]);if(d(l)){c.blank.push({name:l,n:f[e],ix:e});c.empty+=f[e];continue;}
 m.push({name:l,n:f[e],share:0,ix:e});c.given+=f[e];var j=q(l.trim());n[j]=(n[j]||0)+f[e];if(n[j]>p){p=n[j];o=j;}}
 c.empty+=s;c.distinct=m.length;c.unique=h>0&&c.given===h&&m.length===h;var r=function(a,b){return b.n-a.n||a.ix-b.ix;};c.blank.sort(r);c.all=m.sort(r);c.top=c.all.slice(0,5);c.top.forEach(function(a){a.share=a.n/h;});c.pattern=c.given&&p>=0.8*c.given&&/[A0]/.test(o)?o:"";return c;}
-function r(j,c,m,n,o){var l=j.vals&&b(j.vals,c.key)?a(j.vals[c.key]):null,f=m.length,e,d,i=0,k=false,h=!o&&typeof Set==="function"?new Set():null;for(e=0;e<f;e++){d=l?l[e]:m[e][n];if(typeof d!=="number"||d!==d){if(u(j,c.key,e)){c.given++;k=true;}else c.empty++;continue;}
+function r(j,c,m,n,o){var l=j.vals&&b(j.vals,c.key)?a(j.vals[c.key]):null,f=m.length,e,d,i=0,k=false,h=!o&&typeof Set==="function"?new Set():null;for(e=0;e<f;e++){d=l?l[e]:m[e][n];if(typeof d!=="number"||d!==d){if(t(j,c.key,e)){c.given++;k=true;}else c.empty++;continue;}
 c.given++;i=g(i,d);if(h)h.add(d);if(c.min===null||d<c.min)c.min=d;if(c.max===null||d>c.max)c.max=d;if(d<0){c.below++;c.belowSum=g(c.belowSum,d);}else if(d===0)c.zero++;}
 c.sum=c.given&&!k?i:null;c.mean=c.given&&!k?i/c.given:null;c.distinct=h?h.size:0;c.unique=f>0&&c.given===f&&c.distinct===f;return c;}
 function n(h,b,i,j){var g=Array.isArray(h.months)?h.months:null,d={},f=i.length,e,a;for(e=0;e<f;e++){a=i[e][j];a=typeof a==="number"?(g&&g[a])||"":a||"";if(a)d[a]=(d[a]||0)+1;else b.empty++;}
@@ -21,31 +97,27 @@ function o(c,j){c=c&&typeof c==="object"?c:{};var e=a(c.rows),h=a(c.cols),d={n:e
 function p(c,d){c=c&&typeof c==="object"?c:{};var e=a(c.rows),l=a(c.cols).indexOf(d);if(l<0)return null;var j=f(c,d),h=i(c,d,j,e.length),g=c.at&&b(c.at,d)?c.at[d]:l;return j==="month"?n(c,h,e,g):j==="dim"?k(c,h,e,g,false):r(c,h,e,g,false);}
 function l(b){var e={},d=[],g=+b.first.slice(0,4),a=+b.first.slice(5,7),c;b.months.forEach(function(a){e[a[0]]=1;});if(!b.first)return d;for(var f=0;f<600;f++){c=g+"-"+(a<10?"0":"")+a;if(c>=b.last)break;if(!e[c])d.push(c);a++;if(a>12){a=1;g++;}}
 return d;}
-function z(f,c){c=c||{};var d=c.profile||o(f,{lean:true}),b=d.n,a=[];if(!b)return a;d.cols.forEach(function(c){if(c.kind!=="dim"||!c.blank.length)return;var d=0;c.blank.forEach(function(a){d+=a.n;});a.push({kind:"empty",t:d/b>0.2?"r":"a",key:c.key,label:c.label,n:d,of:b,go:[[c.key,c.blank[0].ix]]});});d.cols.forEach(function(c){if(c.kind!=="sum")return;if(c.below)a.push({kind:"below",t:"a",key:c.key,label:c.label,n:c.below,sum:c.belowSum});if(c.zero&&c.zero<b)a.push({kind:"zero",t:c.zero/b>0.2?"a":"i",key:c.key,label:c.label,n:c.zero,of:b});});d.cols.forEach(function(c){if(c.kind!=="month")return;var h=c.months,g={};h.forEach(function(a){g[a[0]]=a[1];});if(c.empty)a.push({kind:"nomonth",t:c.empty/b>0.2?"r":"a",n:c.empty,of:b});if(h.length>1){var f=c.last,i=l(c);if(i.length)a.push({kind:"gap",t:"r",months:i,first:c.first,last:f});var e=h.slice(-4,-1),d=0;e.forEach(function(a){d+=a[1];});d=e.length?d/e.length:0;if(e.length>=2&&g[f]<0.6*d)a.push({kind:"thin",t:"a",month:f,n:g[f],mean:d});}});if(c.twice)a.push({kind:"twice",t:"a",n:c.twice});var e={r:0,a:1,i:2};a.sort(function(a,b){return e[a.t]-e[b.t];});return a;}
-function s(a){a=a||{};var b=function(a){return String(a);},c=Array.isArray(a.row)&&a.row.length>1?a.row:["row","rows"];return{count:typeof a.count==="function"?a.count:b,share:typeof a.share==="function"?a.share:function(a){return Math.round(a)+"%";},figure:typeof a.figure==="function"?a.figure:function(b,a){return String(a);},month:typeof a.month==="function"?a.month:b,low:typeof a.low==="function"?a.low:b,one:c[0],many:c[1]};}
-function B(a,g){var b=s(g),c=b.count,e=b.many,f=function(a){return a===1?b.one:e;},d=null;if(!a)return null;if(a.kind==="empty")d={t:a.t,text:c(a.n)+" of "+c(a.of)+" "+e+" with no "+b.low(a.label),sub:b.share(a.n/a.of*100)+" of all "+e,go:a.go};else if(a.kind==="below")d={t:a.t,text:c(a.n)+" "+f(a.n)+" with "+b.low(a.label)+" below zero",sub:"Together "+b.figure(a.key,a.sum)};else if(a.kind==="zero")d={t:a.t,text:c(a.n)+" "+f(a.n)+" with zero "+b.low(a.label),sub:b.share(a.n/a.of*100)+" of all "+e};else if(a.kind==="nomonth")d={t:a.t,text:c(a.n)+" "+f(a.n)+" with no month",sub:"Counted in no month"};else if(a.kind==="gap")d={t:a.t,text:"No "+e+" in "+a.months.slice(0,4).map(function(a){return b.month(a);}).join(", ")+(a.months.length>4?" and "+(a.months.length-4)+" more months":""),sub:"Between "+b.month(a.first)+" and "+b.month(a.last)};else if(a.kind==="thin")d={t:a.t,text:"The latest month, "+b.month(a.month)+", has "+c(a.n)+" "+e+" against "+c(Math.round(a.mean))+" on average in the months before",sub:"It may not be complete yet"};else if(a.kind==="twice")d={t:a.t,text:c(a.n)+" "+(a.n===1?b.one+" stands":e+" stand")+" a second time, word for word",sub:"Counted each time"};return d;}
-function x(a,f){if(!a)return"";var c=s(f),e=c.count,d=function(b){return c.figure(a.key,b);},b=[];if(a.n&&a.empty===a.n)return"empty on every row";if(a.unique)return"unique on every row";if(a.kind==="dim"){if(a.empty)b.push(e(a.empty)+" empty");b.push(e(a.distinct)+(a.distinct===1?" value":" values"));}
-else if(a.kind==="month"){if(a.first)b.push(a.first===a.last?c.month(a.first):c.month(a.first)+" to "+c.month(a.last));}
-else{if(a.below)b.push(e(a.below)+" below 0");if(a.min!==null)b.push(a.min===a.max?d(a.min):d(a.min)+" to "+d(a.max));}
-return b.join(" \u00b7 ");}
-function C(d,c){var b={measures:0,month:0,grouping:0};c=c||{};a(d&&d.cols).forEach(function(a){if(!a.n||a.empty===a.n)return;if(a.kind==="month")b.month=1;else if(a.kind==="dim")b.grouping++;else b.measures++;});if(c.countries)b.countries=1;return b;}
-c.profile={of:o,one:p,quality:z,say:B,line:x,shape:C,empty:d,written:D,form:q};
+function y(f,c){c=c||{};var d=c.profile||o(f,{lean:true}),b=d.n,a=[];if(!b)return a;d.cols.forEach(function(c){if(c.kind!=="dim"||!c.blank.length)return;var d=0;c.blank.forEach(function(a){d+=a.n;});a.push({kind:"empty",t:d/b>0.2?"r":"a",key:c.key,label:c.label,n:d,of:b,go:[[c.key,c.blank[0].ix]]});});d.cols.forEach(function(c){if(c.kind!=="sum")return;if(c.below)a.push({kind:"below",t:"a",key:c.key,label:c.label,n:c.below,sum:c.belowSum});if(c.zero&&c.zero<b)a.push({kind:"zero",t:c.zero/b>0.2?"a":"i",key:c.key,label:c.label,n:c.zero,of:b});});d.cols.forEach(function(c){if(c.kind!=="month")return;var h=c.months,g={};h.forEach(function(a){g[a[0]]=a[1];});if(c.empty)a.push({kind:"nomonth",t:c.empty/b>0.2?"r":"a",n:c.empty,of:b});if(h.length>1){var f=c.last,i=l(c);if(i.length)a.push({kind:"gap",t:"r",months:i,first:c.first,last:f});var e=h.slice(-4,-1),d=0;e.forEach(function(a){d+=a[1];});d=e.length?d/e.length:0;if(e.length>=2&&g[f]<0.6*d)a.push({kind:"thin",t:"a",month:f,n:g[f],mean:d});}});if(c.twice)a.push({kind:"twice",t:"a",n:c.twice});var e={r:0,a:1,i:2};a.sort(function(a,b){return e[a.t]-e[b.t];});return a;}
+function w(a,b){return window.PORTAL.cutProfileFindingsFactsSaid.line.apply(this,arguments);}
+function A(a,b){return window.PORTAL.cutProfileFindingsFactsSaid.say.apply(this,arguments);}
+function B(d,c){var b={measures:0,month:0,grouping:0};c=c||{};a(d&&d.cols).forEach(function(a){if(!a.n||a.empty===a.n)return;if(a.kind==="month")b.month=1;else if(a.kind==="dim")b.grouping++;else b.measures++;});if(c.countries)b.countries=1;return b;}
+c.profile={of:o,one:p,quality:y,say:A,line:w,shape:B,empty:d,written:C,form:q};
 /*app<*/
-var e=12,w=/[+#%<>=*\u00b1\u2264\u2265]|\d[.,]\d|[-\u2212]$/g;function m(a){return!!a&&a.given>0&&a.distinct>1&&(!!a.unique||a.distinct*20>=a.given*19);}
+var e=12,v=/[+#%<>=*\u00b1\u2264\u2265]|\d[.,]\d|[-\u2212]$/g;function m(a){return!!a&&a.given>0&&a.distinct>1&&(!!a.unique||a.distinct*20>=a.given*19);}
 function j(c,d){var g=a(c.rows),e=c.vals&&b(c.vals,d)?a(c.vals[d]):null,f=c.at&&b(c.at,d)?c.at[d]:a(c.cols).indexOf(d);return e?function(a){return e[a];}:function(a){return g[a][f];};}
-function u(a,d,e){var c=a.mixed&&b(a.mixed,d)?a.mixed[d].w:null;return!!c&&c[e]!=null;}
-function t(c,d){return c.words&&b(c.words,d)?a(c.words[d]):null;}
-function h(e){var b=new Map(),a=new Map();e.forEach(function(d){if(d.name.toLowerCase()===d.name.toUpperCase())return;var e=c.sources.header(d.name)+"|"+(d.name.trim().match(w)||[]).join(" "),f=b.get(e);if(!f)b.set(e,d);else if(a.has(e))a.get(e).push(d);else a.set(e,[f,d]);});var d=function(a){return a.reduce(function(a,b){return a+b.n;},0);};return Array.from(a.values()).sort(function(a,b){return d(b)-d(a)||a[0].ix-b[0].ix;});}
-function y(f,w,A){f=f&&typeof f==="object"?f:{};var b=A||p(f,w);if(!b)return null;var a={kind:b.kind,n:b.n,id:b.kind==="dim"&&m(b),words:null},c,n;if(b.kind==="month"){a.gaps=l(b);a.run=b.months.map(function(a){return[a[0],a[1]];}).concat(a.gaps.map(function(a){return[a,0];})).sort(function(a,b){return a[0]<b[0]?-1:1;});return a;}
+function t(a,d,e){var c=a.mixed&&b(a.mixed,d)?a.mixed[d].w:null;return!!c&&c[e]!=null;}
+function s(c,d){return c.words&&b(c.words,d)?a(c.words[d]):null;}
+function h(e){var b=new Map(),a=new Map();e.forEach(function(d){if(d.name.toLowerCase()===d.name.toUpperCase())return;var e=c.sources.header(d.name)+"|"+(d.name.trim().match(v)||[]).join(" "),f=b.get(e);if(!f)b.set(e,d);else if(a.has(e))a.get(e).push(d);else a.set(e,[f,d]);});var d=function(a){return a.reduce(function(a,b){return a+b.n;},0);};return Array.from(a.values()).sort(function(a,b){return d(b)-d(a)||a[0].ix-b[0].ix;});}
+function x(f,w,A){f=f&&typeof f==="object"?f:{};var b=A||p(f,w);if(!b)return null;var a={kind:b.kind,n:b.n,id:b.kind==="dim"&&m(b),words:null},c,n;if(b.kind==="month"){a.gaps=l(b);a.run=b.months.map(function(a){return[a[0],a[1]];}).concat(a.gaps.map(function(a){return[a,0];})).sort(function(a,b){return a[0]<b[0]?-1:1;});return a;}
 if(b.kind==="dim"){a.twice={n:0,rows:0};a.shortest="";a.longest="";a.alike=h(b.all);b.all.forEach(function(b,c){if(b.n>1){a.twice.n++;a.twice.rows+=b.n;}
 if(!c||b.name.length<a.shortest.length)a.shortest=b.name;if(b.name.length>a.longest.length)a.longest=b.name;});return a;}
-var y=t(f,w);a.words=y?y.length:null;a.total=b.kind==="sum"?b.sum:null;a.mid=null;a.far=null;a.steps=[];if(!b.given)return a;var z=j(f,w),d=new Float64Array(b.given),i=0;for(c=0;c<b.n;c++){n=z(c);if(typeof n==="number"&&n===n)d[i++]=n;}
+var y=s(f,w);a.words=y?y.length:null;a.total=b.kind==="sum"?b.sum:null;a.mid=null;a.far=null;a.steps=[];if(!b.given)return a;var z=j(f,w),d=new Float64Array(b.given),i=0;for(c=0;c<b.n;c++){n=z(c);if(typeof n==="number"&&n===n)d[i++]=n;}
 d.sort();var u=function(c){var b=(i-1)*c,a=Math.floor(b);return a+1<i?d[a]+(d[a+1]-d[a])*(b-a):d[a];};var q=u(0.25),r=u(0.75),k=0,g=i;a.mid=+u(0.5).toPrecision(15);if(i>=8&&r>q){var x=q-3*(r-q),v=r+3*(r-q);while(d[k]<x)k++;while(d[g-1]>v)g--;a.far={n:k+i-g,low:x,high:v};}
-var s=d[k],o=(d[g-1]-s)/e;if(!(o>0)||o===Infinity)return a;for(c=0;c<e;c++)a.steps.push({from:s+o*c,to:c===e-1?d[g-1]:s+o*(c+1),n:0});for(c=k;c<g;c++)a.steps[Math.min(e-1,Math.floor((d[c]-s)/o))].n++;return a;}
-function A(c,g,k,m){c=c&&typeof c==="object"?c:{};var r=a(c.rows).length,n=[],e,b,l=a(c.cols).indexOf(g)<0?"":f(c,g),p=j(c,g);if(!l)return n;if(k==="words")return(t(c,g)||[]).slice();var h=l==="dim"?a(c.dims&&c.dims[g]):null,i=null,q=Array.isArray(c.months)?c.months:null;if(h&&k==="empty")i=h.map(function(a){return!d(a);});if(h&&k==="twice"){var o=[];for(e=0;e<r;e++){b=p(e);o[b]=(o[b]||0)+1;}i=h.map(function(b,a){return o[a]>1&&!d(b);});}
-for(e=0;e<r;e++){b=p(e);if(k==="empty"?h?!i[b]:l==="month"?!(typeof b==="number"?q&&q[b]:b):(typeof b!=="number"||b!==b)&&!u(c,g,e):k==="twice"?!!i&&i[b]:k==="far"&&!!(m&&m.far)&&typeof b==="number"&&(b<m.far.low||b>m.far.high))n.push(e);}
+var t=d[k],o=(d[g-1]-t)/e;if(!(o>0)||o===Infinity)return a;for(c=0;c<e;c++)a.steps.push({from:t+o*c,to:c===e-1?d[g-1]:t+o*(c+1),n:0});for(c=k;c<g;c++)a.steps[Math.min(e-1,Math.floor((d[c]-t)/o))].n++;return a;}
+function z(c,g,k,m){c=c&&typeof c==="object"?c:{};var r=a(c.rows).length,n=[],e,b,l=a(c.cols).indexOf(g)<0?"":f(c,g),p=j(c,g);if(!l)return n;if(k==="words")return(s(c,g)||[]).slice();var h=l==="dim"?a(c.dims&&c.dims[g]):null,i=null,q=Array.isArray(c.months)?c.months:null;if(h&&k==="empty")i=h.map(function(a){return!d(a);});if(h&&k==="twice"){var o=[];for(e=0;e<r;e++){b=p(e);o[b]=(o[b]||0)+1;}i=h.map(function(b,a){return o[a]>1&&!d(b);});}
+for(e=0;e<r;e++){b=p(e);if(k==="empty"?h?!i[b]:l==="month"?!(typeof b==="number"?q&&q[b]:b):(typeof b!=="number"||b!==b)&&!t(c,g,e):k==="twice"?!!i&&i[b]:k==="far"&&!!(m&&m.far)&&typeof b==="number"&&(b<m.far.low||b>m.far.high))n.push(e);}
 return n;}
-c.profile.id=m;c.profile.alike=h;c.profile.more=y;c.profile.rows=A;
+c.profile.id=m;c.profile.alike=h;c.profile.more=x;c.profile.rows=z;
 /*>app*/
 })();
 /*app<*/

@@ -57,6 +57,7 @@ PARTS = (
     "fullscale.js",                    # the scale of a page in full screen (U15e)
     "dashfit.js",                      # a dashboard presented laid like a slide, the app's and the file's one rule (DP2)
     "scrolly.js",                      # told by scrolling: the steps follow the reader's scroll (ST6, F10)
+    "notice-sentence-language.js",
     "notice.js",                       # the notices read from a chart's figures (FR-N), the app's and the file's one rule (FL1)
     "matter.js",                       # depth, light and material (FR-I): a file wears it flat, with shadows at rest (FL1)
     "timeplay.js",                     # play through time and its one rule of the handle (FR-B), the app's and the file's (FL1)
@@ -85,7 +86,7 @@ SCRIPTS = (
 
 # scripts of the page handed only to a file that holds what asks for them: (id on the page, the parts it holds, what asks)
 ASKED = (
-    ("shell-pivot", ("pivot.js", "pivotdraw.js"), "pv"),       # a pivot table: its rules and its one drawing, the app's and a file's (V22)
+    ("shell-pivot", ("pivot-said-sentences.js", "pivot.js", "pivotdraw.js"), "pv"),       # a pivot table: its rules and its one drawing, the app's and a file's (V22)
     ("shell-callouts", ("callouts.js",), "co"),       # notes on a chart's marks, a chart then and now, one drawn as art or as a town: only where the page holds one (step VF2, F687)
     ("shell-thennow", ("thennow.js",), "tn"),
     ("shell-figart", ("figart.js",), "mt"),
@@ -125,6 +126,7 @@ REFUSED = (
     "dbopen.js",
     "sources.js",
     "sheetface.js",
+    "gridsheet-french-spanish.js",
     "gridsheet.js",
     "sheettabs.js",
     "watch.js",

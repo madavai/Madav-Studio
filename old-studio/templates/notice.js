@@ -31,23 +31,10 @@
   G.PORTAL = G.PORTAL || {};
   var KINDS = ["spike", "dip", "high", "low", "breakUp", "breakDown"];
   var SD = 2.5, AWAY = 0.2, RUN = 3, REC = 5, BEFORE = 3, HALF = 0.5, USUAL = 2, SHARE = 10;
-  var F0 = {
-    ntSpike: "{t}: {m} jumped to {v}, {p} above the average of {b}.",
-    ntDip: "{t}: {m} dropped to {v}, {p} below the average of {b}.",
-    ntHigh: "{t}: {m} is a record, {v}, the highest of {c}.",
-    ntLow: "{t}: {m} is a record low, {v}, the lowest of {c}.",
-    ntBreakUp: "{t}: a rise of {c} broke in {m}, down to {v}.",
-    ntBreakDown: "{t}: a fall of {c} broke in {m}, up to {v}.",
-    // how many periods, before the last ({b}) and in all ({c}), by the period they run by
-    ntBd: "the {n} days before", ntBw: "the {n} weeks before", ntBm: "the {n} months before", ntBq: "the {n} quarters before", ntBy: "the {n} years before",
-    ntCd: "{n} days", ntCw: "{n} weeks", ntCm: "{n} months", ntCq: "{n} quarters", ntCy: "{n} years", ntQ: "Q", ntW: "W"      // (and how a quarter's and a week's short name begins: "Q4 26", "W51 26")
-  };
-  var FR = { spike: "ntSpike", dip: "ntDip", high: "ntHigh", low: "ntLow", breakUp: "ntBreakUp", breakDown: "ntBreakDown" };
+  var F0 = G.PORTAL.cutNoticeSentenceLanguage.NOTICE_FRAMES;      // the sentences stand in notice-sentence-language.js (step 33), reached through the bridge
   function isObj(v) { return !!v && typeof v === "object" && !Array.isArray(v); }
   function num(v) { return typeof v === "number" && isFinite(v) ? v : null; }
   function txt(v, n) { return String(v == null ? "" : v).replace(/[\u0000-\u001f<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, n || 120); }
-  function fill(fr, map) { return String(fr || "").replace(/\{(\w+)\}/g, function (m, k) { return map[k] != null ? String(map[k]) : ""; }); }
-  function pct(x, lang) { var n = Math.round(Math.abs(x) * 100); return lang === "fr" ? n + "\u00a0%" : n + "%"; }
 
   function series(F) {
     if (!isObj(F) || !isObj(F.tot) || !Array.isArray(F.tot.v) || !Array.isArray(F.months)) return null;
@@ -115,15 +102,7 @@
     ks = Object.keys(far).sort(); if (!ks.length) return null; l = ks.pop(); if (g === "d" || whole(far[l])) return l;
     n = ks.filter(function (k) { return asEarly(far[k], far[l]); }).length; return n >= USUAL && n * SHARE >= ks.length ? l : ks.length ? ks[ks.length - 1] : "";
   }
-  function say(x, t, o) {
-    if (!isObj(x)) return ""; var k = x.kind || x.k, key = FR[k]; if (!key) return "";
-    function frame(k) { return o && isObj(o.frames) && typeof o.frames[k] === "string" && o.frames[k] ? o.frames[k] : F0[k]; }
-    var fr = frame(key), g = /^[dwqy]$/.test(x.g) ? x.g : "m";
-    var mn = x.m; if (x.key && o && typeof o.month === "function") { try { mn = o.month(x.key) || mn; } catch (e) {} }
-    if (o && typeof o.t === "function") mn = o.t(mn);                 // the month as the reader's language writes it
-    if (x.g === "q" || x.g === "w") mn = String(mn).replace(x.g === "q" ? /^Q(?=[1-4]( |$))/ : /^W(?=\d)/, frame(x.g === "q" ? "ntQ" : "ntW"));
-    return fill(fr, { t: txt(t, 80), m: txt(mn, 40), v: x.v, p: x.p != null ? pct(x.p, o && o.lang) : "", n: x.n, b: fill(frame("ntB" + g), { n: x.n }), c: fill(frame("ntC" + g), { n: x.n }) });
-  }
+  function say(x, t, o) { return G.PORTAL.cutNoticeSentenceLanguage.noticeSay.apply(this, arguments); }
 
   // whether a description draws months along its axis: grouped by month, or a form over time
   function timed(def) { return isObj(def) && ((Array.isArray(def.dims) && def.dims[0] === "month") || /^(line|area)$/.test(String(def.form || "")) && !(Array.isArray(def.dims) && def.dims.length && def.dims[0] !== "month")); }

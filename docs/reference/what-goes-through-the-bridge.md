@@ -5,9 +5,9 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 
 ## The count
 
-- **532 names** hang on the shared name.
-- **532 are still asked for** by an old script: 503 by their own name, 29 because the name they hang under is. This is what shrinks as the parts move.
-- 508 are still offered by an old script, 18 have moved. Of those that moved, **18 go through the bridge today**.
+- **542 names** hang on the shared name.
+- **542 are still asked for** by an old script: 513 by their own name, 29 because the name they hang under is. This is what shrinks as the parts move.
+- 508 are still offered by an old script, 28 have moved. Of those that moved, **28 go through the bridge today**.
 - 6 are offered by no script: the old page builder or a check writes them.
 
 ## How to read it
@@ -97,8 +97,18 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 | `cutFhowSentencesPartsRemedies` | moved, was `fhow-sentences-parts-remedies.js` | 2: `fhow.js`, `workspace.js` |
 | `cutFigsDatesClock` | moved, was `figs-dates-clock.js` | 2: `figs.js`, `workspace.js` |
 | `cutFiltersFilterSaidWords` | moved, was `filters-filter-said-words.js` | 2: `filters.js`, `workspace.js` |
+| `cutFilterwaysWordsFrenchSpanish` | moved, was `filterways-words-french-spanish.js` | 2: `filterways.js`, `workspace.js` |
+| `cutFpicksFunctionsDoExamples` | moved, was `fpicks-functions-do-examples.js` | 2: `fpicks.js`, `workspace.js` |
+| `cutGridsheetFrenchSpanish` | moved, was `gridsheet-french-spanish.js` | 2: `gridsheet.js`, `workspace.js` |
+| `cutHandleSentenceIfPlan` | moved, was `handle-sentence-if-plan.js` | 2: `handle.js`, `workspace.js` |
 | `cutHomeplanNumberWrittenSame` | moved, was `homeplan-number-written-same.js` | 2: `homeplan.js`, `workspace.js` |
 | `cutHomeplanWrittenFigureRead` | moved, was `homeplan-written-figure-read.js` | 2: `homeplan.js`, `workspace.js` |
+| `cutJudgeRuleSentenceRead` | moved, was `judge-rule-sentence-read.js` | 2: `judge.js`, `workspace.js` |
+| `cutMastersSentencesThreeLanguages` | moved, was `masters-sentences-three-languages.js` | 2: `masters.js`, `workspace.js` |
+| `cutNewerSentencesThreeLanguages` | moved, was `newer-sentences-three-languages.js` | 2: `newer.js`, `workspace.js` |
+| `cutNoticeSentenceLanguage` | moved, was `notice-sentence-language.js` | 2: `notice.js`, `workspace.js` |
+| `cutPivotSaidSentences` | moved, was `pivot-said-sentences.js` | 2: `pivot.js`, `workspace.js` |
+| `cutProfileFindingsFactsSaid` | moved, was `profile-findings-facts-said.js` | 2: `profile.js`, `workspace.js` |
 | `dashfit` | `dashfit.js` | 8: `present/export.js`, `present/pages.js`, `present/paging.js` and 5 more |
 | `dataAgain` | `views/data.js` | 5: `shell/documents.js`, `shell/slides.js`, `shell/versions.js` and 2 more |
 | `dataAt` | `views/data.js` | 2: `shell/documents.js`, `workspace.js` |

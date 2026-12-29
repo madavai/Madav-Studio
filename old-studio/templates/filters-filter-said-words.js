@@ -38,13 +38,13 @@
   var withDays = () => DAYS.concat(FILTER_TIMES.slice(0, 4), [["q1", "Last quarter", { last: 1, of: "quarter", back: 1 }]], FILTER_TIMES.slice(4));
   var FILTER_READY = /* @__PURE__ */ withDays();
   var FILTER_OLD = { d0: "Newest day", d1: "The day before" };
-  function period(all, on, say) {
+  function period(all, on, say2) {
     let ms = all.filter((m) => on && on[m]);
     if (!ms.length) ms = all;
     if (!ms.length) return "";
     const a = all.indexOf(ms[0]), b = all.indexOf(ms[ms.length - 1]);
-    if (ms.length === b - a + 1) return say(ms[0]) + (b > a ? " to " + say(ms[ms.length - 1]) : "");
-    return ms.length <= 4 ? ms.map(say).join(", ") : ms.length + " months";
+    if (ms.length === b - a + 1) return say2(ms[0]) + (b > a ? " to " + say2(ms[ms.length - 1]) : "");
+    return ms.length <= 4 ? ms.map(say2).join(", ") : ms.length + " months";
   }
   function named(l, o) {
     const n2 = l.map((x) => x === "" ? "Not given" : o.name ? o.name(x) : x);
@@ -60,9 +60,9 @@
     if (Array.isArray(v)) return named(v, o);
     if (v.last) return timeOf(v, o.old) + (v.in ? ", " + named(v.in, { name: o.month }) : "");
     if (v.from || v.to) {
-      const say = (t) => MON.test(t) ? (o.month || String)(t) : (o.day || String)(t);
-      let a = v.from && say(v.from);
-      const z = v.to && say(v.to);
+      const say2 = (t) => MON.test(t) ? (o.month || String)(t) : (o.day || String)(t);
+      let a = v.from && say2(v.from);
+      const z = v.to && say2(v.to);
       a = !z ? "from " + a : !a ? "up to " + z : a === z ? a : a + " to " + z;
       return a + (v.in ? ", " + named(v.in, { name: o.month }) : "");
     }

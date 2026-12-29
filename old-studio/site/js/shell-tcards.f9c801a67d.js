@@ -9,95 +9,883 @@ c.forEach(function(c,f){var b=a.row(c);d.appendChild(PORTAL.menu.row({id:e+"-"+f
 if(f)f.addEventListener("click",function(){l(g.hidden);if(g.hidden)f.focus();});b.addEventListener("input",k);g.addEventListener("keydown",function(e){if(e.key==="Escape"){if(a.stands){if(!b.value)return;e.preventDefault();e.stopPropagation();b.value="";k();return;}e.preventDefault();e.stopPropagation();l(false);f.focus();return;}
 if(e.key==="Enter"){e.preventDefault();if(c[h])a.take(c[h]);return;}
 if(!d||(e.key!=="ArrowDown"&&e.key!=="ArrowUp"))return;var g=PORTAL.menu.step(c.length,h,e.key);e.preventDefault();if(g!=null&&c.length)m(g);});return{key:f,seek:g,inp:b,open:l,shown:function(){return!g.hidden;},look:k};};
-(function(){"use strict";var r=typeof window!=="undefined"?window:globalThis,c=r.PORTAL.formula.inner,e=c.host,H=c.limits,d=c.on,at=c.FNS,z=c.colAZ,F=c.farHome,n=c.farLow,aa=c.farName,aH=c.farPast,ab=c.farSay,aI=c.farSpoken,aN=c.fmKnown,o=c.fmLex,aP=c.fmShift,p=c.fmTree,t=c.numSay,f=c.refSay,aj=c.tnum;var L=[[">","is more than",">"],["<","is less than","<"],["=","is equal to","="],[">=","is at least","\u2265"],["<=","is at most","\u2264"],["<>","is not","\u2260"]];var X=[[" ","with a space","Space"],["","with nothing between","Nothing"],[", ","with a comma","Comma"],[" - ","with a dash","Hyphen"]];var Y=[["*","times","\u00d7"],["+","plus","+"],["-","minus","\u2212"],["/","divided by","\u00f7"]];var y={sum:"SUM",avg:"AVERAGE",count:"COUNT",min:"MIN",max:"MAX"},q=[{k:"cells",name:"The cells"}];var U=[["=","is","="],["<>","is not","\u2260"],[">","is more than",">"],[">=","is at least","\u2265"],["<","is less than","<"],["<=","is at most","\u2264"],["~","is between","\u2026"]];function ak(a,c,d){var b=c?[a]:undefined;return[{k:"col",name:"The heading",join:c?"and where":"where",of:d,on:b},{k:"pick",name:"Compared",list:U,on:b},{k:"val",name:"With",row:1,of:a,on:b},{k:"val",name:"And",join:"and",row:1,of:a,on:[a+1,"~"]}];}
-function w(c,name,d,a,b){return{k:c,g:"By headings",name:name,say:d,more:a?5:4,find:b,parts:(a?[{k:"col",name:a}]:[]).concat(ak(a?1:0,false,a?0:undefined),ak(a?5:4,true,0))};}
-var V={k:"pct",d:1};var x=[{k:"find",g:"By headings",name:"Look up",say:"Brings",find:"xlookup vlookup index match search price list chercher rechercher trouver buscar traer lista",parts:[{k:"col",name:"What to bring"},{k:"col",name:"Where to look",join:"from the rows where",of:0},{k:"mine",name:"What to look for",join:"is the same as",row:1},{k:"else",name:"Where nothing is found",join:"or shows",list:["Not found",""]}]},w("sumif","Add up where\u2026","Adds up","What to add up","sumif sumifs total condition somme si suma si"),w("countif","Count where\u2026","Counts the rows","","countif countifs how many condition nombre combien cuantos contar si"),w("avgif","Average where\u2026","Averages","What to average","averageif averageifs mean condition moyenne promedio"),w("maxif","Largest where\u2026","Shows the largest","What to look through","maxifs maximum highest biggest condition plus grand mayor maximo si"),w("minif","Smallest where\u2026","Shows the smallest","What to look through","minifs minimum lowest condition plus petit menor minimo si"),{k:"share",g:"By headings",name:"Share of the total",say:"Shows",nf:V,find:"percent percentage % part pourcentage porcentaje",parts:[{k:"mine",name:"The figure",row:1},{k:"col",name:"The total of",join:"as a share of the total of",from:0}]},{k:"grow",g:"By headings",name:"Growth against the row above",say:"Shows the growth of",end:"against the row above",nf:V,find:"percent change increase month before previous croissance evolution crecimiento variacion",parts:[{k:"mine",name:"The figure",row:1}]},{k:"run",g:"By headings",name:"Running total",say:"Adds up",end:"from the first row down to this one",find:"cumulative sum so far cumul acumulado",parts:[{k:"run",name:"What to add up"}]},{k:"rank",g:"By headings",name:"Rank",say:"Ranks",find:"rank order position place largest best rang classement puesto posicion",parts:[{k:"mine",name:"The figure",row:1},{k:"col",name:"Among",join:"among",from:0},{k:"pick",name:"In which order",list:[[0,"with the largest first","Largest"],[1,"with the smallest first","Smallest"]]}]},{k:"work",g:"By headings",name:"Working days between",say:"Counts the working days from",end:"(both counted)",find:"networkdays business weekdays dates jours ouvres laborables habiles",parts:[{k:"mine",name:"The first date",row:1},{k:"mine",name:"The last date",join:"until",row:1}]},{k:"math",g:"By headings",room:1,name:"Multiply, add, subtract or divide",say:"Works out",parts:[{k:"mine",name:"The first figure",row:1},{k:"pick",name:"What to do",list:Y},{k:"val",name:"The second figure",row:1}]},{k:"sum",g:"Figures",name:"Add up",say:"Adds up",parts:q},{k:"avg",g:"Figures",name:"Average",say:"Averages",parts:q},{k:"count",g:"Figures",name:"Count",say:"Counts the figures in",parts:q},{k:"min",g:"Figures",name:"Smallest",say:"Shows the smallest of",parts:q},{k:"max",g:"Figures",name:"Largest",say:"Shows the largest of",parts:q},{k:"round",g:"Figures",name:"Round a figure",say:"Rounds",parts:[{k:"cell",name:"The figure"},{k:"pick",name:"Decimals",list:[[0,"to a whole number","0"],[1,"to 1 decimal","1"],[2,"to 2 decimals","2"]]}]},{k:"if",g:"Choices",name:"If \u2026 then",say:"If",parts:[{k:"cell",name:"This cell",row:1},{k:"pick",name:"Compared",list:L},{k:"val",name:"With",row:1,of:0},{k:"val",name:"Then show",join:"then show",row:1},{k:"val",name:"Else show",join:"else show",row:1}]},{k:"join",g:"Words",name:"Join words",say:"Joins",parts:[{k:"cell",name:"The first words"},{k:"pick",name:"Between them",list:X},{k:"cell",name:"The second words",join:"and"}]},{k:"part",g:"Words",name:"A part of words",say:"Shows",parts:[{k:"pick",name:"Which part",list:[["LEFT","the first","Start"],["RIGHT","the last","End"]]},{k:"num",name:"How many letters"},{k:"cell",name:"The words",join:"letters of"}]},{k:"today",g:"Dates",name:"Today",say:"Shows today\u2019s date",parts:[]},{k:"days",g:"Dates",name:"Days between",say:"Counts the days from",parts:[{k:"cell",name:"The first date"},{k:"cell",name:"The second date",join:"until"}]},{k:"month",g:"Dates",name:"Month of",say:"Shows the month of",parts:[{k:"cell",name:"The date"}]},{k:"look",g:"Cells",name:"Look at another cell",say:"Shows what is in",parts:[{k:"cell",name:"The cell"}]}];function m(b){for(var a=0;a<x.length;a++)if(x[a].k===b)return x[a];return null;}
+(() => {
+var isHolder = (x) => (typeof x === "object" || typeof x === "function") && x !== null;
+function carry(shared, offered, list) {
+if (!isHolder(shared)) throw new Error(`The bridge (${list.from}): the old shared name is not there.`);
+for (const name of Object.keys(offered)) {
+if (!list.carried.includes(name) && !list.dropped.includes(name)) {
+throw new Error(`The bridge (${list.from}): "${name}" is not on the list of what existed. The bridge only carries what existed: nothing new is written against it.`);
+}
+}
+const order = [...list.carried].sort((a, b) => a.split(".").length - b.split(".").length || (a < b ? -1 : a > b ? 1 : 0));
+hang: for (const name of order) {
+if (!Object.prototype.hasOwnProperty.call(offered, name) || offered[name] === void 0) {
+throw new Error(`The bridge (${list.from}): "${name}" is still asked for by an old script, and the moved part does not offer it.`);
+}
+const steps = name.split(".");
+const last = steps.pop();
+let holder = shared;
+for (const [i, step] of steps.entries()) {
+const next = holder[step];
+if (!isHolder(next) && list.where.includes(name)) continue hang;
+if (!isHolder(next)) {
+throw new Error(`The bridge (${list.from}): "${name}" cannot be hung, because "${steps.slice(0, i + 1).join(".")}" is not there yet. What offers it must stand earlier in the page.`);
+}
+holder = next;
+}
+holder[last] = offered[name];
+}
+}
+var FN_WHY = {
+"#REF!": "It points to a cell that is not there.",
+"#DIV/0!": "It divides by nought.",
+"#NAME?": "It uses a name the sheet does not know.",
+"#VALUE!": "It needs a figure and found words.",
+"#N/A": "Nothing was found.",
+"#NUM!": "Its figure is too large, or cannot be worked out.",
+"#CYCLE!": "It points back at itself.",
+"#ERROR!": "It cannot be read: check its brackets and commas.",
+"#SPILL!": "Something is in the way of its answer.",
+"#CALC!": "Its answer holds nothing."
+};
+var FN_ABOUT = {
+SUM: "Adds figures up",
+AVERAGE: "The average of figures",
+MIN: "The smallest figure",
+MAX: "The largest figure",
+COUNT: "How many figures",
+COUNTA: "How many cells are not empty",
+IF: "One answer if a test holds, another if not",
+AND: "Yes when every test holds",
+OR: "Yes when one test holds",
+ROUND: "A figure rounded",
+ABS: "A figure without its sign",
+SUMIF: "Adds up the figures that pass a test",
+COUNTIF: "Counts the cells that pass a test",
+AVERAGEIF: "The average of the figures that pass a test",
+IFERROR: "Another answer where a formula fails",
+VLOOKUP: "Finds a value in a table\u2019s first column and gives its row\u2019s",
+XLOOKUP: "Finds a value in one line and gives the one beside it",
+INDEX: "The cell at a row and a column of a range",
+MATCH: "Where a value stands in a line",
+TEXT: "A figure or a date written a given way",
+CONCAT: "Words joined",
+LEFT: "The first letters",
+RIGHT: "The last letters",
+MID: "Letters from the middle",
+LEN: "How many letters",
+TODAY: "Today\u2019s date",
+DATE: "A date from a year, a month and a day",
+ROUNDUP: "A figure rounded up",
+ROUNDDOWN: "A figure rounded down",
+INT: "The whole number below a figure",
+MOD: "What is left after dividing",
+POWER: "A figure raised to a power",
+SQRT: "The square root",
+MEDIAN: "The middle figure",
+PRODUCT: "Figures multiplied",
+COUNTBLANK: "How many cells are empty",
+NOT: "Yes where a test does not hold",
+IFS: "The answer of the first test that holds",
+ISBLANK: "Whether a cell is empty",
+ISNUMBER: "Whether a cell holds a figure",
+ISTEXT: "Whether a cell holds words",
+TRIM: "Words without spare spaces",
+UPPER: "Words in capitals",
+LOWER: "Words in small letters",
+PROPER: "Words with a capital first letter each",
+SUBSTITUTE: "Words with some replaced",
+FIND: "Where words stand inside others",
+VALUE: "Words read as a figure",
+TEXTJOIN: "Words joined with something between",
+YEAR: "The year of a date",
+MONTH: "The month of a date",
+DAY: "The day of a date",
+WEEKDAY: "The day of the week as a number",
+DAYS: "The days between two dates",
+DATEDIF: "The days, months or years between two dates",
+EDATE: "A date so many months on",
+EOMONTH: "The last day of a month",
+SUMIFS: "Adds up the figures of the rows that pass every test",
+COUNTIFS: "Counts the rows that pass every test",
+AVERAGEIFS: "The average of the figures of the rows that pass every test",
+RANK: "The place of a figure among others",
+MAXIFS: "The largest figure of the rows that pass every test",
+MINIFS: "The smallest figure of the rows that pass every test",
+SUMPRODUCT: "Multiplies columns row by row and adds it all up",
+SUBTOTAL: "A sum (9), an average (1) or a count (2) of the rows that show",
+LARGE: "The second, third or further largest figure",
+SMALL: "The second, third or further smallest figure",
+PERCENTILE: "The figure under which a share of them lies, worked out between two where it falls between",
+QUARTILE: "The figure under which one, two or three quarters lie",
+MODE: "The figure met most often",
+STDEV: "How far figures spread round their average, of a sample",
+STDEVP: "How far figures spread round their average, of all there are",
+"STDEV.S": "The same as STDEV: of a sample",
+"STDEV.P": "The same as STDEVP: of all there are",
+VAR: "The spread of figures squared, of a sample",
+VARP: "The spread of figures squared, of all there are",
+"VAR.S": "The same as VAR: of a sample",
+"VAR.P": "The same as VARP: of all there are",
+GEOMEAN: "The average of growth rates: figures multiplied, then their root",
+IFNA: "Another answer where nothing was found",
+SWITCH: "The answer that goes with a value, from a list of pairs",
+CHOOSE: "The first, second or further answer, by a number",
+XOR: "Yes when an odd number of tests hold",
+ISERROR: "Whether a cell holds an error",
+ISNA: "Whether a formula found nothing",
+ISEVEN: "Whether a whole number is even",
+ISODD: "Whether a whole number is odd",
+NA: "Says that there is no value",
+HLOOKUP: "Finds a value in a table\u2019s first row and gives one under it",
+LOOKUP: "Finds the nearest value no larger, in a line in order",
+ROW: "The number of a row",
+COLUMN: "The number of a column",
+ROWS: "How many rows a range has",
+COLUMNS: "How many columns a range has",
+CEILING: "Up to the next multiple; below zero it goes toward zero, unless the multiple is below zero too",
+FLOOR: "Down to the multiple below; below zero it goes away from zero, unless the multiple is below zero too",
+MROUND: "To the nearest multiple, a half going up",
+TRUNC: "A figure cut off after its point, never rounded",
+SIGN: "1 above zero, -1 below, 0 for zero",
+EVEN: "The next even number, away from zero",
+ODD: "The next odd number, away from zero",
+EXP: "The number e raised to a power",
+LN: "The natural logarithm",
+LOG: "The logarithm to a base, 10 when none is given",
+LOG10: "The logarithm to base 10",
+PI: "The number pi",
+SEARCH: "Where words stand inside others, capitals or not; * and ? stand for any letters",
+REPLACE: "Letters at a place exchanged for others",
+EXACT: "Whether words are the very same, capitals too",
+REPT: "Words repeated so many times",
+CHAR: "The letter of a code from 1 to 255",
+CODE: "The code of the first letter",
+CLEAN: "Words without signs that cannot be seen",
+TEXTBEFORE: "The words before a sign",
+TEXTAFTER: "The words after a sign",
+NUMBERVALUE: "Words read as a figure, with the decimal sign you say",
+NOW: "Today\u2019s date and the time now",
+TIME: "A time from hours, minutes and seconds: a part of a day, 0.5 at noon, until the cell is written as a time",
+HOUR: "The hour of a time",
+MINUTE: "The minutes of a time",
+SECOND: "The seconds of a time",
+WEEKNUM: "The week of the year; weeks begin on Sunday, with 2 on Monday",
+ISOWEEKNUM: "The week of the year as Europe counts it: from Monday, week 1 holds the first Thursday",
+WORKDAY: "The date so many working days on, holidays left out",
+NETWORKDAYS: "How many working days from one date to another, both counted",
+PMT: "What a loan costs each period; money you pay is below zero",
+PV: "What payments to come are worth today",
+FV: "What savings grow to",
+NPER: "How many payments until a loan is paid",
+RATE: "The interest rate of a loan, for one period",
+NPV: "What a row of amounts is worth today, the first one a period from now",
+IRR: "The return for each period of an investment, from what is paid and what comes back",
+XMATCH: "Where a value stands in a line, from its first cell or from its last",
+OFFSET: "The cells so many rows down and columns across from a cell; below zero goes up or to the left",
+INDIRECT: "The cell whose address is written in words, here or on another tab of this data source",
+ADDRESS: "The address of a cell in words, from its row and column numbers",
+AREAS: "How many separate blocks of cells are named",
+FORMULATEXT: "The formula of a cell, in words",
+HYPERLINK: "Words that open a web page or an email when pressed",
+AVERAGEA: "The average where words count as 0 and yes as 1; a whole column's heading counts as 0 too",
+MAXA: "The largest figure where words count as 0 and yes as 1; a whole column's heading counts as 0 too",
+MINA: "The smallest figure where words count as 0 and yes as 1; a whole column's heading counts as 0 too",
+STDEVA: "How far figures spread round their average, words as 0 and yes as 1, of a sample; a whole column's heading counts as 0 too",
+VARA: "The spread of figures squared, words as 0 and yes as 1, of a sample; a whole column's heading counts as 0 too",
+"MODE.SNGL": "The same as MODE, under its later name",
+"RANK.EQ": "The same as RANK, under its later name",
+"RANK.AVG": "The place of a figure among others; equal ones share the middle of their places",
+"PERCENTILE.INC": "The same as PERCENTILE, under its later name",
+"PERCENTILE.EXC": "The figure under which a share of them lies, the smallest and the largest never reached",
+"QUARTILE.INC": "The same as QUARTILE, under its later name",
+"QUARTILE.EXC": "The figure under which one, two or three quarters lie, the ends never reached",
+PERCENTRANK: "Which share of the figures lies under one, from 0 to 1",
+"PERCENTRANK.INC": "The same as PERCENTRANK, under its later name",
+"PERCENTRANK.EXC": "Which share of the figures lies under one, never quite 0 nor 1",
+CORREL: "How closely two columns move together: 1 fully, 0 not at all, -1 the other way",
+PEARSON: "The same as CORREL, under its older name",
+RSQ: "How much of one column the other explains, from 0 to 1",
+SLOPE: "How much one column rises when the other rises by 1",
+INTERCEPT: "What one column would be where the other is 0, on the line nearest to both",
+STEYX: "How far the figures lie from the line nearest to them",
+FORECAST: "What to expect at a new figure, by the straight line through what is known",
+"FORECAST.LINEAR": "The same as FORECAST, under its later name",
+"COVARIANCE.P": "How two columns vary together, of all there are",
+"COVARIANCE.S": "How two columns vary together, of a sample",
+COVAR: "The same as COVARIANCE.P, under its older name",
+TRIMMEAN: "The average without the largest and the smallest figures",
+HARMEAN: "The average of speeds and prices per unit: the count over the sum of 1 over each",
+AVEDEV: "How far figures lie from their average, on average",
+DEVSQ: "The distances from the average squared and added up",
+SKEW: "Whether figures reach further above their average (over 0) or below it (under 0)",
+KURT: "Whether figures have more far ones than the bell curve (over 0) or fewer (under 0)",
+STANDARDIZE: "How many spreads a figure lies from the average",
+"NORM.DIST": "The chance of a figure or less, on the bell curve",
+NORMDIST: "The same as NORM.DIST, under its older name",
+"NORM.INV": "The figure that so large a share stays under, on the bell curve",
+NORMINV: "The same as NORM.INV, under its older name",
+"NORM.S.DIST": "The bell curve round 0 with a spread of 1: the chance of a figure or less",
+NORMSDIST: "The same as NORM.S.DIST with TRUE, under its older name",
+"NORM.S.INV": "The bell curve round 0 with a spread of 1: the figure that so large a share stays under",
+NORMSINV: "The same as NORM.S.INV, under its older name",
+"CONFIDENCE.NORM": "How far the true average may lie from a sample\u2019s, on either side",
+CONFIDENCE: "The same as CONFIDENCE.NORM, under its older name",
+"BINOM.DIST": "The chance of so many hits in a number of tries",
+BINOMDIST: "The same as BINOM.DIST, under its older name",
+"POISSON.DIST": "The chance of so many events in a time that usually sees a given number",
+POISSON: "The same as POISSON.DIST, under its older name",
+DATEVALUE: "Words read as a date",
+TIMEVALUE: "Words read as a time: a part of a day, 0.5 at noon",
+DAYS360: "The days between two dates in a year of twelve months of thirty days",
+YEARFRAC: "The years between two dates, with the part of one left over",
+"NETWORKDAYS.INTL": "How many working days from one date to another, with the free days of the week you say",
+"WORKDAY.INTL": "The date so many working days on, with the free days of the week you say",
+IPMT: "The interest in one payment of a loan",
+PPMT: "The part of one payment that pays a loan back",
+CUMIPMT: "The interest of several payments together",
+CUMPRINC: "What several payments pay back of a loan together",
+SLN: "What a thing loses in worth each year, the same every year",
+SYD: "What a thing loses in worth in a year, more in the first years",
+DB: "What a thing loses in worth in a year, a fixed share of what is left",
+DDB: "What a thing loses in worth in a year, at twice the even pace",
+VDB: "What a thing loses in worth between two moments, at twice the even pace until that is less",
+EFFECT: "What a yearly rate really comes to when interest is added several times a year",
+NOMINAL: "The yearly rate named, from what it really comes to",
+XNPV: "What amounts on given dates are worth on the first of them",
+XIRR: "The yearly return of amounts paid and received on given dates",
+MIRR: "The return for each period, with one rate for what is borrowed and one for what is put back to work",
+RRI: "The growth for each period that leads from one amount to another",
+PDURATION: "How many periods until an amount has grown to another",
+FVSCHEDULE: "What an amount grows to at a rate that changes",
+DOLLARDE: "A price in parts, such as 1.02 for 1 and 2/16, as a plain figure",
+DOLLARFR: "A plain figure as a price in parts, such as 1.02 for 1 and 2/16",
+RAND: "A figure by chance from 0 to 1; a new one each time a cell of the sheet changes",
+RANDBETWEEN: "A whole number by chance between two; a new one each time a cell of the sheet changes",
+SUMSQ: "Figures squared and added up",
+SUMXMY2: "The differences of two columns, squared and added up",
+SUMX2MY2: "The squares of one column less those of another, added up",
+SUMX2PY2: "The squares of two columns, added up",
+SERIESSUM: "A row of powers of one figure, each with its own factor, added up",
+QUOTIENT: "How many whole times one figure goes into another",
+GCD: "The largest whole number that divides them all",
+LCM: "The smallest whole number they all divide",
+FACT: "1 times 2 times 3 and so on up to a number",
+COMBIN: "In how many ways a few can be chosen from many",
+COMBINA: "In how many ways a few can be chosen when one may come again",
+PERMUT: "In how many orders a few can be chosen from many",
+AGGREGATE: "A sum, an average or a rank that passes errors and hidden rows by",
+"CEILING.MATH": "Up to the next multiple; below zero toward zero",
+"FLOOR.MATH": "Down to the multiple below; below zero away from zero",
+ROMAN: "A number in Roman numerals",
+ARABIC: "Roman numerals as a number",
+BASE: "A number written with other digits, such as 2 or 16 of them",
+DECIMAL: "A number written with other digits read as a plain one",
+CONVERT: "A figure in another unit: miles to kilometres, pounds to kilograms",
+SIN: "The sine of an angle",
+COS: "The cosine of an angle",
+TAN: "The tangent of an angle",
+ASIN: "The angle whose sine this is",
+ACOS: "The angle whose cosine this is",
+ATAN: "The angle whose tangent this is",
+ATAN2: "The angle from the start to a point so far across and so far up",
+SINH: "The hyperbolic sine",
+COSH: "The hyperbolic cosine",
+TANH: "The hyperbolic tangent",
+RADIANS: "Degrees as radians, which SIN, COS and TAN take",
+DEGREES: "Radians as degrees",
+SQRTPI: "The square root of a figure times pi",
+CONCATENATE: "Words joined, one after the other",
+FIXED: "A figure rounded and written as words",
+DOLLAR: "A figure written as dollars, in words",
+T: "The words of a cell; nothing where it holds a figure",
+N: "The figure of a cell; 0 where it holds words, 1 for yes",
+UNICHAR: "The letter or sign of any number, such as 9733 for a star",
+UNICODE: "The number of the first letter or sign, of any script",
+VALUETOTEXT: "What a cell shows, as words, an error too",
+ARRAYTOTEXT: "What several cells show, in one line of words",
+REGEXTEST: "Whether words hold a pattern, such as three digits",
+REGEXEXTRACT: "The part of words that fits a pattern",
+REGEXREPLACE: "Words with what fits a pattern exchanged for others",
+ENCODEURL: "Words made fit for a web address",
+TRUE: "Says yes",
+FALSE: "Says no",
+ISERR: "Whether a cell holds an error other than not found",
+ISLOGICAL: "Whether a cell holds yes or no",
+ISNONTEXT: "Whether a cell holds anything but words",
+ISFORMULA: "Whether a cell holds a formula",
+ISREF: "Whether this names a cell",
+TYPE: "What a cell holds, as a number: 1 a figure, 2 words, 4 yes or no, 16 an error",
+"ERROR.TYPE": "Which error it is, as a number: 2 divided by zero, 7 not found",
+SHEET: "The number of a tab among the tabs of this data source",
+SHEETS: "How many tabs this data source has",
+CELL: "Something about a cell: its address, its row, its column, what it holds",
+DSUM: "Adds up a column for the rows that fit a small table of conditions",
+DCOUNT: "Counts the figures of the rows that fit a small table of conditions",
+DCOUNTA: "Counts the filled cells of the rows that fit a small table of conditions",
+DAVERAGE: "The average of a column for the rows that fit a small table of conditions",
+DMAX: "The largest figure of the rows that fit a small table of conditions",
+DMIN: "The smallest figure of the rows that fit a small table of conditions",
+DGET: "The one value of the row that fits a small table of conditions",
+FILTER: "The rows of a list that pass a test",
+SORT: "A list put in order",
+SORTBY: "A list put in order by other columns",
+UNIQUE: "Each value of a list once",
+SEQUENCE: "Numbers in a row: 1, 2, 3 and on",
+TRANSPOSE: "A list turned: its rows as columns",
+TAKE: "The first or the last rows of a list",
+DROP: "A list without its first or last rows",
+CHOOSECOLS: "Some columns of a list, in the order you say",
+CHOOSEROWS: "Some rows of a list, in the order you say",
+VSTACK: "Lists put one under the other",
+HSTACK: "Lists put side by side",
+TOCOL: "All cells of a range in one column",
+TOROW: "All cells of a range in one row",
+WRAPROWS: "A long line folded into rows of so many",
+WRAPCOLS: "A long line folded into columns of so many",
+EXPAND: "A list made larger, its new cells filled",
+TEXTSPLIT: "Words cut at a sign, each piece in its own cell",
+RANDARRAY: "Figures by chance, as many cells as you say",
+FREQUENCY: "How many figures fall in each range",
+"MODE.MULT": "Every figure that is met most often",
+MMULT: "Two tables of figures multiplied as matrices",
+TREND: "What to expect, by the straight line through what is known",
+GROWTH: "What to expect, by the curve of steady growth",
+LINEST: "The slope and the start of the straight line through figures",
+LET: "A formula with names of its own for its parts",
+LAMBDA: "A function of your own, made in the formula",
+MAP: "One answer for each cell, by a function of your own",
+REDUCE: "All cells brought down to one answer, step by step",
+SCAN: "A running answer: one after each cell",
+BYROW: "One answer for each row of a list",
+BYCOL: "One answer for each column of a list",
+MAKEARRAY: "A table worked out from the numbers of its rows and columns",
+ISOMITTED: "Whether a part of your own function was left out",
+GROUPBY: "A list grouped and added up, with its totals",
+PIVOTBY: "A list grouped down and across, with its totals",
+PERCENTOF: "Which share some figures are of all"
+};
+var FN_EXAMPLE = {
+SUM: "=SUM(B2:B9)",
+AVERAGE: "=AVERAGE(B2:B9)",
+MIN: "=MIN(B2:B9)",
+MAX: "=MAX(B2:B9)",
+COUNT: "=COUNT(B2:B9)",
+COUNTA: "=COUNTA(A2:A9)",
+IF: '=IF(B2>10,"High","Low")',
+AND: "=AND(B2>1,C2>1)",
+OR: "=OR(B2>1,C2>1)",
+ROUND: "=ROUND(B2,1)",
+ABS: "=ABS(B2)",
+SUMIF: '=SUMIF(A2:A9,"North",B2:B9)',
+COUNTIF: '=COUNTIF(A2:A9,"North")',
+AVERAGEIF: '=AVERAGEIF(A2:A9,"North",B2:B9)',
+IFERROR: '=IFERROR(B2/C2,"")',
+VLOOKUP: "=VLOOKUP(A2,F2:H9,3,FALSE)",
+XLOOKUP: "=XLOOKUP(A2,F2:F9,G2:G9)",
+INDEX: "=INDEX(A2:C9,2,3)",
+MATCH: "=MATCH(A2,F2:F9,0)",
+TEXT: '=TEXT(B2,"#,##0.0")',
+CONCAT: '=CONCAT(A2," ",B2)',
+LEFT: "=LEFT(A2,3)",
+RIGHT: "=RIGHT(A2,3)",
+MID: "=MID(A2,2,3)",
+LEN: "=LEN(A2)",
+TODAY: "=TODAY()",
+DATE: "=DATE(2026,12,31)",
+ROUNDUP: "=ROUNDUP(B2,0)",
+ROUNDDOWN: "=ROUNDDOWN(B2,0)",
+INT: "=INT(B2)",
+MOD: "=MOD(B2,2)",
+POWER: "=POWER(B2,2)",
+SQRT: "=SQRT(B2)",
+MEDIAN: "=MEDIAN(B2:B9)",
+PRODUCT: "=PRODUCT(B2:D2)",
+COUNTBLANK: "=COUNTBLANK(B2:B9)",
+NOT: "=NOT(B2>10)",
+IFS: '=IFS(B2>20,"High",B2>10,"Medium",TRUE,"Low")',
+ISBLANK: "=ISBLANK(B2)",
+ISNUMBER: "=ISNUMBER(B2)",
+ISTEXT: "=ISTEXT(B2)",
+TRIM: "=TRIM(A2)",
+UPPER: "=UPPER(A2)",
+LOWER: "=LOWER(A2)",
+PROPER: "=PROPER(A2)",
+SUBSTITUTE: '=SUBSTITUTE(A2,"-"," ")',
+FIND: '=FIND("-",A2)',
+VALUE: "=VALUE(A2)",
+TEXTJOIN: '=TEXTJOIN(", ",TRUE,A2:A9)',
+YEAR: "=YEAR(D2)",
+MONTH: "=MONTH(D2)",
+DAY: "=DAY(D2)",
+WEEKDAY: "=WEEKDAY(D2,2)",
+DAYS: "=DAYS(E2,D2)",
+DATEDIF: '=DATEDIF(D2,E2,"M")',
+EDATE: "=EDATE(D2,3)",
+EOMONTH: "=EOMONTH(D2,0)",
+SUMIFS: '=SUMIFS(C2:C9,A2:A9,"North",B2:B9,">10")',
+COUNTIFS: '=COUNTIFS(A2:A9,"North",B2:B9,">10")',
+AVERAGEIFS: '=AVERAGEIFS(C2:C9,A2:A9,"North",B2:B9,">10")',
+RANK: "=RANK(B2,$B$2:$B$9)",
+MAXIFS: '=MAXIFS(B2:B9,A2:A9,"North")',
+MINIFS: '=MINIFS(B2:B9,A2:A9,"North")',
+SUMPRODUCT: "=SUMPRODUCT(B2:B9,C2:C9)",
+SUBTOTAL: "=SUBTOTAL(9,B2:B9)",
+LARGE: "=LARGE(B2:B9,2)",
+SMALL: "=SMALL(B2:B9,2)",
+PERCENTILE: "=PERCENTILE(B2:B9,90%)",
+QUARTILE: "=QUARTILE(B2:B9,1)",
+MODE: "=MODE(B2:B9)",
+STDEV: "=STDEV(B2:B9)",
+STDEVP: "=STDEVP(B2:B9)",
+"STDEV.S": "=STDEV.S(B2:B9)",
+"STDEV.P": "=STDEV.P(B2:B9)",
+VAR: "=VAR(B2:B9)",
+VARP: "=VARP(B2:B9)",
+"VAR.S": "=VAR.S(B2:B9)",
+"VAR.P": "=VAR.P(B2:B9)",
+GEOMEAN: "=GEOMEAN(B2:B9)-1",
+IFNA: '=IFNA(XLOOKUP(A2,F2:F9,G2:G9),"Not found")',
+SWITCH: '=SWITCH(A2,"N","North","S","South","Other")',
+CHOOSE: '=CHOOSE(B2,"Low","Medium","High")',
+XOR: "=XOR(B2>1,C2>1)",
+ISERROR: "=ISERROR(B2)",
+ISNA: "=ISNA(B2)",
+ISEVEN: "=ISEVEN(B2)",
+ISODD: "=ISODD(B2)",
+NA: "=NA()",
+HLOOKUP: '=HLOOKUP("March",A1:M9,3,FALSE)',
+LOOKUP: "=LOOKUP(B2,F2:F9,G2:G9)",
+ROW: "=ROW()",
+COLUMN: "=COLUMN()",
+ROWS: "=ROWS(A2:A9)",
+COLUMNS: "=COLUMNS(A1:D1)",
+CEILING: "=CEILING(B2,5)",
+FLOOR: "=FLOOR(B2,5)",
+MROUND: "=MROUND(B2,5)",
+TRUNC: "=TRUNC(B2,1)",
+SIGN: "=SIGN(B2)",
+EVEN: "=EVEN(B2)",
+ODD: "=ODD(B2)",
+EXP: "=EXP(B2)",
+LN: "=LN(B2)",
+LOG: "=LOG(B2,2)",
+LOG10: "=LOG10(B2)",
+PI: "=PI()*B2^2",
+SEARCH: '=SEARCH("north",A2)',
+REPLACE: '=REPLACE(A2,1,2,"AB")',
+EXACT: "=EXACT(A2,B2)",
+REPT: '=REPT("*",B2)',
+CHAR: "=CHAR(65)",
+CODE: "=CODE(A2)",
+CLEAN: "=CLEAN(A2)",
+TEXTBEFORE: '=TEXTBEFORE(A2,"-")',
+TEXTAFTER: '=TEXTAFTER(A2,"-")',
+NUMBERVALUE: '=NUMBERVALUE(A2,",",".")',
+NOW: "=NOW()",
+TIME: "=TIME(14,30,0)",
+HOUR: "=HOUR(D2)",
+MINUTE: "=MINUTE(D2)",
+SECOND: "=SECOND(D2)",
+WEEKNUM: "=WEEKNUM(D2,2)",
+ISOWEEKNUM: "=ISOWEEKNUM(D2)",
+WORKDAY: "=WORKDAY(D2,10,H2:H9)",
+NETWORKDAYS: "=NETWORKDAYS(D2,E2,H2:H9)",
+PMT: "=PMT(5%/12,36,10000)",
+PV: "=PV(5%,10,-1000)",
+FV: "=FV(5%/12,120,-200)",
+NPER: "=NPER(5%/12,-300,10000)",
+RATE: "=RATE(36,-300,10000)*12",
+NPV: "=NPV(8%,B3:B9)+B2",
+IRR: "=IRR(B2:B9)",
+XMATCH: "=XMATCH(A2,F2:F9)",
+OFFSET: "=SUM(OFFSET(B1,1,0,3,1))",
+INDIRECT: '=INDIRECT("B"&A2)',
+ADDRESS: "=ADDRESS(2,3)",
+AREAS: "=AREAS((A2:A9,C2:C9))",
+FORMULATEXT: "=FORMULATEXT(B2)",
+HYPERLINK: '=HYPERLINK("https://example.org","Read more")',
+AVERAGEA: "=AVERAGEA(B2:B9)",
+MAXA: "=MAXA(B2:B9)",
+MINA: "=MINA(B2:B9)",
+STDEVA: "=STDEVA(B2:B9)",
+VARA: "=VARA(B2:B9)",
+"MODE.SNGL": "=MODE.SNGL(B2:B9)",
+"RANK.EQ": "=RANK.EQ(B2,$B$2:$B$9)",
+"RANK.AVG": "=RANK.AVG(B2,$B$2:$B$9)",
+"PERCENTILE.INC": "=PERCENTILE.INC(B2:B9,90%)",
+"PERCENTILE.EXC": "=PERCENTILE.EXC(B2:B9,75%)",
+"QUARTILE.INC": "=QUARTILE.INC(B2:B9,1)",
+"QUARTILE.EXC": "=QUARTILE.EXC(B2:B9,1)",
+PERCENTRANK: "=PERCENTRANK(B2:B9,B2)",
+"PERCENTRANK.INC": "=PERCENTRANK.INC(B2:B9,B2)",
+"PERCENTRANK.EXC": "=PERCENTRANK.EXC(B2:B9,B2)",
+CORREL: "=CORREL(B2:B9,C2:C9)",
+PEARSON: "=PEARSON(B2:B9,C2:C9)",
+RSQ: "=RSQ(B2:B9,C2:C9)",
+SLOPE: "=SLOPE(B2:B9,C2:C9)",
+INTERCEPT: "=INTERCEPT(B2:B9,C2:C9)",
+STEYX: "=STEYX(B2:B9,C2:C9)",
+FORECAST: "=FORECAST(B9,C2:C8,B2:B8)",
+"FORECAST.LINEAR": "=FORECAST.LINEAR(B9,C2:C8,B2:B8)",
+"COVARIANCE.P": "=COVARIANCE.P(B2:B9,C2:C9)",
+"COVARIANCE.S": "=COVARIANCE.S(B2:B9,C2:C9)",
+COVAR: "=COVAR(B2:B9,C2:C9)",
+TRIMMEAN: "=TRIMMEAN(B2:B9,20%)",
+HARMEAN: "=HARMEAN(B2:B9)",
+AVEDEV: "=AVEDEV(B2:B9)",
+DEVSQ: "=DEVSQ(B2:B9)",
+SKEW: "=SKEW(B2:B9)",
+KURT: "=KURT(B2:B9)",
+STANDARDIZE: "=STANDARDIZE(B2,AVERAGE($B$2:$B$9),STDEV($B$2:$B$9))",
+"NORM.DIST": "=NORM.DIST(B2,40,1.5,TRUE)",
+NORMDIST: "=NORMDIST(B2,40,1.5,TRUE)",
+"NORM.INV": "=NORM.INV(90%,40,1.5)",
+NORMINV: "=NORMINV(90%,40,1.5)",
+"NORM.S.DIST": "=NORM.S.DIST(1.96,TRUE)",
+NORMSDIST: "=NORMSDIST(1.96)",
+"NORM.S.INV": "=NORM.S.INV(97.5%)",
+NORMSINV: "=NORMSINV(97.5%)",
+"CONFIDENCE.NORM": "=CONFIDENCE.NORM(5%,2.5,50)",
+CONFIDENCE: "=CONFIDENCE(5%,2.5,50)",
+"BINOM.DIST": "=BINOM.DIST(6,10,50%,FALSE)",
+BINOMDIST: "=BINOMDIST(6,10,50%,FALSE)",
+"POISSON.DIST": "=POISSON.DIST(2,5,FALSE)",
+POISSON: "=POISSON(2,5,FALSE)",
+DATEVALUE: '=DATEVALUE("22 May 2026")',
+TIMEVALUE: '=TIMEVALUE("14:30")',
+DAYS360: "=DAYS360(D2,E2)",
+YEARFRAC: "=YEARFRAC(D2,E2,1)",
+"NETWORKDAYS.INTL": "=NETWORKDAYS.INTL(D2,E2,7,H2:H9)",
+"WORKDAY.INTL": "=WORKDAY.INTL(D2,10,7,H2:H9)",
+IPMT: "=IPMT(5%/12,1,36,10000)",
+PPMT: "=PPMT(5%/12,1,36,10000)",
+CUMIPMT: "=CUMIPMT(5%/12,36,10000,1,12,0)",
+CUMPRINC: "=CUMPRINC(5%/12,36,10000,1,12,0)",
+SLN: "=SLN(30000,7500,10)",
+SYD: "=SYD(30000,7500,10,1)",
+DB: "=DB(30000,7500,10,1)",
+DDB: "=DDB(30000,7500,10,1)",
+VDB: "=VDB(30000,7500,10,0,2)",
+EFFECT: "=EFFECT(5.25%,4)",
+NOMINAL: "=NOMINAL(5.35%,4)",
+XNPV: "=XNPV(9%,B2:B9,D2:D9)",
+XIRR: "=XIRR(B2:B9,D2:D9)",
+MIRR: "=MIRR(B2:B9,10%,12%)",
+RRI: "=RRI(8,10000,11000)",
+PDURATION: "=PDURATION(2.5%,2000,2200)",
+FVSCHEDULE: "=FVSCHEDULE(1000,C2:C9)",
+DOLLARDE: "=DOLLARDE(1.02,16)",
+DOLLARFR: "=DOLLARFR(1.125,16)",
+RAND: "=RAND()",
+RANDBETWEEN: "=RANDBETWEEN(1,100)",
+SUMSQ: "=SUMSQ(B2:B9)",
+SUMXMY2: "=SUMXMY2(B2:B9,C2:C9)",
+SUMX2MY2: "=SUMX2MY2(B2:B9,C2:C9)",
+SUMX2PY2: "=SUMX2PY2(B2:B9,C2:C9)",
+SERIESSUM: "=SERIESSUM(B2,0,2,C2:C9)",
+QUOTIENT: "=QUOTIENT(B2,C2)",
+GCD: "=GCD(B2,C2)",
+LCM: "=LCM(B2,C2)",
+FACT: "=FACT(5)",
+COMBIN: "=COMBIN(8,2)",
+COMBINA: "=COMBINA(8,2)",
+PERMUT: "=PERMUT(8,2)",
+AGGREGATE: "=AGGREGATE(9,6,B2:B9)",
+"CEILING.MATH": "=CEILING.MATH(B2,5)",
+"FLOOR.MATH": "=FLOOR.MATH(B2,5)",
+ROMAN: "=ROMAN(2026)",
+ARABIC: '=ARABIC("MMXXVI")',
+BASE: "=BASE(B2,2)",
+DECIMAL: '=DECIMAL("FF",16)',
+CONVERT: '=CONVERT(B2,"mi","km")',
+SIN: "=SIN(RADIANS(30))",
+COS: "=COS(RADIANS(60))",
+TAN: "=TAN(RADIANS(45))",
+ASIN: "=DEGREES(ASIN(0.5))",
+ACOS: "=DEGREES(ACOS(0.5))",
+ATAN: "=DEGREES(ATAN(1))",
+ATAN2: "=DEGREES(ATAN2(1,1))",
+SINH: "=SINH(1)",
+COSH: "=COSH(1)",
+TANH: "=TANH(1)",
+RADIANS: "=RADIANS(180)",
+DEGREES: "=DEGREES(PI())",
+SQRTPI: "=SQRTPI(B2)",
+CONCATENATE: '=CONCATENATE(A2," ",B2)',
+FIXED: "=FIXED(B2,1)",
+DOLLAR: "=DOLLAR(B2)",
+T: "=T(A2)",
+N: "=N(B2)",
+UNICHAR: "=UNICHAR(9733)",
+UNICODE: "=UNICODE(A2)",
+VALUETOTEXT: "=VALUETOTEXT(B2)",
+ARRAYTOTEXT: "=ARRAYTOTEXT(A2:A9)",
+REGEXTEST: '=REGEXTEST(A2,"[0-9]{3}")',
+REGEXEXTRACT: '=REGEXEXTRACT(A2,"[0-9]+")',
+REGEXREPLACE: '=REGEXREPLACE(A2,"[0-9]+","#")',
+ENCODEURL: "=ENCODEURL(A2)",
+TRUE: "=TRUE()",
+FALSE: "=FALSE()",
+ISERR: "=ISERR(B2)",
+ISLOGICAL: "=ISLOGICAL(B2)",
+ISNONTEXT: "=ISNONTEXT(B2)",
+ISFORMULA: "=ISFORMULA(B2)",
+ISREF: "=ISREF(INDIRECT(A2))",
+TYPE: "=TYPE(B2)",
+"ERROR.TYPE": "=ERROR.TYPE(B2)",
+SHEET: "=SHEET()",
+SHEETS: "=SHEETS()",
+CELL: '=CELL("address",B2)',
+DSUM: '=DSUM(A1:C9,"Amount",F1:F2)',
+DCOUNT: '=DCOUNT(A1:C9,"Amount",F1:F2)',
+DCOUNTA: '=DCOUNTA(A1:C9,"Name",F1:F2)',
+DAVERAGE: '=DAVERAGE(A1:C9,"Amount",F1:F2)',
+DMAX: '=DMAX(A1:C9,"Amount",F1:F2)',
+DMIN: '=DMIN(A1:C9,"Amount",F1:F2)',
+DGET: '=DGET(A1:C9,"Amount",F1:F2)',
+FILTER: '=FILTER(A2:B9,A2:A9="North")',
+SORT: "=SORT(A2:B9,2,-1)",
+SORTBY: "=SORTBY(A2:A9,B2:B9,-1)",
+UNIQUE: "=UNIQUE(A2:A9)",
+SEQUENCE: "=SEQUENCE(5)",
+TRANSPOSE: "=TRANSPOSE(A2:B9)",
+TAKE: "=TAKE(A2:B9,3)",
+DROP: "=DROP(A2:B9,1)",
+CHOOSECOLS: "=CHOOSECOLS(A2:C9,3,1)",
+CHOOSEROWS: "=CHOOSEROWS(A2:C9,1,3)",
+VSTACK: "=VSTACK(A2:B4,A6:B9)",
+HSTACK: "=HSTACK(A2:A9,C2:C9)",
+TOCOL: "=TOCOL(A2:B9,1)",
+TOROW: "=TOROW(A2:B4)",
+WRAPROWS: '=WRAPROWS(A2:A9,3,"")',
+WRAPCOLS: '=WRAPCOLS(A2:A9,3,"")',
+EXPAND: '=EXPAND(A2:B3,4,2,"")',
+TEXTSPLIT: '=TEXTSPLIT("a-b-c","-")',
+RANDARRAY: "=RANDARRAY(3,2)",
+FREQUENCY: "=FREQUENCY(B2:B9,D2:D4)",
+"MODE.MULT": "=MODE.MULT(B2:B9,B2:B9)",
+MMULT: "=MMULT(B2:C3,B2:C3)",
+TREND: "=TREND(B2:B9)",
+GROWTH: "=GROWTH(B2:B4)",
+LINEST: "=LINEST(B2:B9)",
+LET: "=LET(total,SUM(B2:B9),total*1.2)",
+LAMBDA: "=LAMBDA(x,x*2)(5)",
+MAP: "=MAP(B2:B9,LAMBDA(x,x*2))",
+REDUCE: "=REDUCE(0,B2:B9,LAMBDA(sum,x,sum+x))",
+SCAN: "=SCAN(0,B2:B9,LAMBDA(sum,x,sum+x))",
+BYROW: "=BYROW(B2:C9,SUM)",
+BYCOL: "=BYCOL(B2:C9,SUM)",
+MAKEARRAY: "=MAKEARRAY(3,3,LAMBDA(row,col,row*col))",
+ISOMITTED: "=LAMBDA(x,[y],IF(ISOMITTED(y),x,x+y))(5)",
+GROUPBY: "=GROUPBY(A2:A9,B2:B9,SUM)",
+PIVOTBY: "=PIVOTBY(A2:A9,D2:D9,B2:B9,SUM)",
+PERCENTOF: "=PERCENTOF(B2:B4,B2:B9)"
+};
+var FAR_WHY = {
+gone: "The data source it reads is gone. It keeps its last figures until you change it.",
+nocol: "The column it reads is gone. It keeps its last figures until you change it.",
+lost: "The rows it reads could not be read in this browser. It keeps its last figures.",
+reading: "Reading the figures\u2026",
+rules: "It is being worked out\u2026",
+norules: "Some formulas could not be read, so nothing is worked out with them. Open the app again.",
+tabgone: "The sheet it reads was taken out. Put the sheet back, or change the formula.",
+moved: "The sheet it reads has other rows and columns than when this formula was written. Write the formula again, or bring the version that fits back under Earlier versions.",
+order: "On the page of the sheet it reads these columns do not stand side by side in this order, or one is a column of your own. Write the letters its page shows now, column by column, or name the column by its heading."
+};
+var rowsSaid = (n2) => n2 === 1 ? "1 row" : n2 + " rows";
+var colsSaid = (n2) => n2 === 1 ? "1 column" : n2 + " columns";
+function fnReasons(at2) {
+return {
+few: (q) => {
+return q[1] + (q[2] === 1 ? " needs at least 1 part." : " needs at least " + q[2] + " parts.");
+},
+many: (q) => {
+return q[1] + (q[2] === 0 ? " takes no parts." : q[2] === 1 ? " takes 1 part, not more." : " takes " + q[2] + " parts at the most.");
+},
+row: (q) => {
+return q[1] < 1 ? "" : "It asks for row " + q[1] + " of cells that have " + (q[2] === 1 ? "1 row." : q[2] + " rows.");
+},
+col: (q) => {
+return q[1] < 1 ? "" : "It asks for column " + q[1] + " of cells that have " + (q[2] === 1 ? "1 column." : q[2] + " columns.");
+},
+cells: () => {
+return "It names several cells where one belongs.";
+},
+wild: () => {
+return "Nothing was found: here * and ? stand for themselves. With 2 as its fifth part they stand for any letters.";
+},
+wild3: () => {
+return "Nothing was found: here * and ? stand for themselves. With 2 as its third part they stand for any letters.";
+},
+pat: () => {
+return "The pattern looks ahead, behind or back at what it found. That could run without an end, so it is not worked out.";
+},
+patread: () => {
+return "The pattern cannot be read.";
+},
+patlong: () => {
+return "The pattern is too long.";
+},
+cell: (q) => {
+const a = at2(q[1], q[2]), t = String(q[3] == null ? "" : q[3]);
+return t && !/\S/.test(t) ? "There is something in the way: " + a + " holds only a space." : "There is something in the way: " + a + " holds \u201C" + t.replace(/\s+/g, " ").slice(0, 40).replace(/\. /g, ".\xA0") + (t.length > 40 ? "\u2026" : "") + "\u201D.";
+},
+merge: (q) => {
+return "There is something in the way: " + at2(q[1], q[2]) + " is a merged cell.";
+},
+lies: (q) => {
+return "There is something in the way: " + at2(q[1], q[2]) + " belongs to the answer of " + at2(q[3], q[4]) + ".";
+},
+foot: (q) => {
+return "The Total row is in the way: the answer needs " + rowsSaid(q[1]) + " more.";
+},
+room: (q) => {
+return "It needs " + (q[1] && q[2] ? rowsSaid(q[1]) + " and " + colsSaid(q[2]) : q[1] ? rowsSaid(q[1]) : colsSaid(q[2])) + " more than the table has.";
+},
+none: () => {
+return "Its answer holds nothing.";
+},
+norow: () => {
+return 'No row passes the test. Give a third part for what to show then, such as "None".';
+},
+hash: (q) => {
+return at2(q[1], q[2]) + " holds no formula that fills cells.";
+},
+mine: () => {
+return "The cells after @ have none in this formula\u2019s own row or column.";
+},
+sides: (q) => {
+return "The test has " + rowsSaid(q[2]) + ", the list " + rowsSaid(q[1]) + ": both have to be as long.";
+},
+before: () => {
+return "This formula stands as it was written. Open its cell and press Enter, and it works out all its cells.";
+},
+name: (q) => {
+return "\u201C" + q[1] + "\u201D is no name here: a name is a word, never the address of a cell.";
+},
+last: () => {
+return "What is to be worked out is missing: it is the last part, after the names.";
+},
+lambda: () => {
+return "This is a function, not a value. Give it its parts in brackets: LAMBDA(x,x*2)(5).";
+},
+called: (q) => {
+return "This function takes " + (q[1] === 1 ? "1 part" : q[1] + " parts") + ", and " + q[2] + (q[2] === 1 ? " was given." : " were given.");
+},
+nofn: () => {
+return "Its last part has to be a function: LAMBDA(x,x*2), or a name such as SUM.";
+},
+nested: () => {
+return "Its function answers several cells where one belongs.";
+},
+turns: () => {
+return "The function calls itself more than 250 times: give it an end.";
+},
+depth: (q) => {
+return "Totals in between need more than one column to group by: here there is " + (q[1] === 1 ? "1." : q[1] + ".");
+},
+order: (q) => {
+return "It can be put in order by columns 1 to " + q[1] + ", below zero the other way round.";
+},
+longs: () => {
+return "The lists have to be as long as each other.";
+},
+beside: () => {
+return "Put the functions side by side: HSTACK(SUM,COUNT).";
+}
+};
+}
+var names = { cutFpicksFunctionsDoExamples: { FN_WHY, FN_ABOUT, FN_EXAMPLE, FAR_WHY, fnReasons } };
+carry(typeof window !== "undefined" ? window.PORTAL = window.PORTAL || {} : globalThis.PORTAL = globalThis.PORTAL || {}, names, { "from": "apps/bridge/src/carried/fpicks-functions-do-examples.ts", "carried": ["cutFpicksFunctionsDoExamples"], "dropped": [], "where": [] });
+})();
+(function(){"use strict";var l=typeof window!=="undefined"?window:globalThis,c=l.PORTAL.formula.inner,e=c.host,G=c.limits,d=c.on,ar=c.FNS,y=c.colAZ,E=c.farHome,o=c.farLow,$=c.farName,aF=c.farPast,_=c.farSay,aG=c.farSpoken,aL=c.fmKnown,p=c.fmLex,aN=c.fmShift,q=c.fmTree,t=c.numSay,f=c.refSay,ah=c.tnum;var K=[[">","is more than",">"],["<","is less than","<"],["=","is equal to","="],[">=","is at least","\u2265"],["<=","is at most","\u2264"],["<>","is not","\u2260"]];var W=[[" ","with a space","Space"],["","with nothing between","Nothing"],[", ","with a comma","Comma"],[" - ","with a dash","Hyphen"]];var X=[["*","times","\u00d7"],["+","plus","+"],["-","minus","\u2212"],["/","divided by","\u00f7"]];var x={sum:"SUM",avg:"AVERAGE",count:"COUNT",min:"MIN",max:"MAX"},r=[{k:"cells",name:"The cells"}];var T=[["=","is","="],["<>","is not","\u2260"],[">","is more than",">"],[">=","is at least","\u2265"],["<","is less than","<"],["<=","is at most","\u2264"],["~","is between","\u2026"]];function ai(a,c,d){var b=c?[a]:undefined;return[{k:"col",name:"The heading",join:c?"and where":"where",of:d,on:b},{k:"pick",name:"Compared",list:T,on:b},{k:"val",name:"With",row:1,of:a,on:b},{k:"val",name:"And",join:"and",row:1,of:a,on:[a+1,"~"]}];}
+function v(c,name,d,a,b){return{k:c,g:"By headings",name:name,say:d,more:a?5:4,find:b,parts:(a?[{k:"col",name:a}]:[]).concat(ai(a?1:0,false,a?0:undefined),ai(a?5:4,true,0))};}
+var U={k:"pct",d:1};var w=[{k:"find",g:"By headings",name:"Look up",say:"Brings",find:"xlookup vlookup index match search price list chercher rechercher trouver buscar traer lista",parts:[{k:"col",name:"What to bring"},{k:"col",name:"Where to look",join:"from the rows where",of:0},{k:"mine",name:"What to look for",join:"is the same as",row:1},{k:"else",name:"Where nothing is found",join:"or shows",list:["Not found",""]}]},v("sumif","Add up where\u2026","Adds up","What to add up","sumif sumifs total condition somme si suma si"),v("countif","Count where\u2026","Counts the rows","","countif countifs how many condition nombre combien cuantos contar si"),v("avgif","Average where\u2026","Averages","What to average","averageif averageifs mean condition moyenne promedio"),v("maxif","Largest where\u2026","Shows the largest","What to look through","maxifs maximum highest biggest condition plus grand mayor maximo si"),v("minif","Smallest where\u2026","Shows the smallest","What to look through","minifs minimum lowest condition plus petit menor minimo si"),{k:"share",g:"By headings",name:"Share of the total",say:"Shows",nf:U,find:"percent percentage % part pourcentage porcentaje",parts:[{k:"mine",name:"The figure",row:1},{k:"col",name:"The total of",join:"as a share of the total of",from:0}]},{k:"grow",g:"By headings",name:"Growth against the row above",say:"Shows the growth of",end:"against the row above",nf:U,find:"percent change increase month before previous croissance evolution crecimiento variacion",parts:[{k:"mine",name:"The figure",row:1}]},{k:"run",g:"By headings",name:"Running total",say:"Adds up",end:"from the first row down to this one",find:"cumulative sum so far cumul acumulado",parts:[{k:"run",name:"What to add up"}]},{k:"rank",g:"By headings",name:"Rank",say:"Ranks",find:"rank order position place largest best rang classement puesto posicion",parts:[{k:"mine",name:"The figure",row:1},{k:"col",name:"Among",join:"among",from:0},{k:"pick",name:"In which order",list:[[0,"with the largest first","Largest"],[1,"with the smallest first","Smallest"]]}]},{k:"work",g:"By headings",name:"Working days between",say:"Counts the working days from",end:"(both counted)",find:"networkdays business weekdays dates jours ouvres laborables habiles",parts:[{k:"mine",name:"The first date",row:1},{k:"mine",name:"The last date",join:"until",row:1}]},{k:"math",g:"By headings",room:1,name:"Multiply, add, subtract or divide",say:"Works out",parts:[{k:"mine",name:"The first figure",row:1},{k:"pick",name:"What to do",list:X},{k:"val",name:"The second figure",row:1}]},{k:"sum",g:"Figures",name:"Add up",say:"Adds up",parts:r},{k:"avg",g:"Figures",name:"Average",say:"Averages",parts:r},{k:"count",g:"Figures",name:"Count",say:"Counts the figures in",parts:r},{k:"min",g:"Figures",name:"Smallest",say:"Shows the smallest of",parts:r},{k:"max",g:"Figures",name:"Largest",say:"Shows the largest of",parts:r},{k:"round",g:"Figures",name:"Round a figure",say:"Rounds",parts:[{k:"cell",name:"The figure"},{k:"pick",name:"Decimals",list:[[0,"to a whole number","0"],[1,"to 1 decimal","1"],[2,"to 2 decimals","2"]]}]},{k:"if",g:"Choices",name:"If \u2026 then",say:"If",parts:[{k:"cell",name:"This cell",row:1},{k:"pick",name:"Compared",list:K},{k:"val",name:"With",row:1,of:0},{k:"val",name:"Then show",join:"then show",row:1},{k:"val",name:"Else show",join:"else show",row:1}]},{k:"join",g:"Words",name:"Join words",say:"Joins",parts:[{k:"cell",name:"The first words"},{k:"pick",name:"Between them",list:W},{k:"cell",name:"The second words",join:"and"}]},{k:"part",g:"Words",name:"A part of words",say:"Shows",parts:[{k:"pick",name:"Which part",list:[["LEFT","the first","Start"],["RIGHT","the last","End"]]},{k:"num",name:"How many letters"},{k:"cell",name:"The words",join:"letters of"}]},{k:"today",g:"Dates",name:"Today",say:"Shows today\u2019s date",parts:[]},{k:"days",g:"Dates",name:"Days between",say:"Counts the days from",parts:[{k:"cell",name:"The first date"},{k:"cell",name:"The second date",join:"until"}]},{k:"month",g:"Dates",name:"Month of",say:"Shows the month of",parts:[{k:"cell",name:"The date"}]},{k:"look",g:"Cells",name:"Look at another cell",say:"Shows what is in",parts:[{k:"cell",name:"The cell"}]}];function n(b){for(var a=0;a<w.length;a++)if(w[a].k===b)return w[a];return null;}
 function i(a){return'"'+String(a).replace(/"/g,'""')+'"';}
-function b(a){if(!a)return null;if(a.k==="ref")return f(a);if(a.k==="far")return ab(a);if(a.k==="rng")return f(a.a)+":"+f(a.b);if(a.k==="n")return t(a.v);if(a.k==="neg"&&a.a.k==="n")return"-"+t(a.a.v);if(a.k==="s")return i(a.v);return null;}
-function aZ(c){var a=String(c==null?"":c).trim(),b;if(!a)return"";if(/^\$?[A-Za-z]{1,3}\$?[1-9][0-9]{0,6}(:\$?[A-Za-z]{1,3}\$?[1-9][0-9]{0,6})?$/.test(a)||G(a))return a.toUpperCase();if(/^'.+\]$/.test(a)){b=F("="+a).slice(1);if(h(b))return b;}
-b=aj(a);return b&&!b.pct?t(b.v):i(a.slice(0,H().cell));}
-function G(a){return typeof a==="string"&&/^(\$?[A-Za-z]{1,3}:\$?[A-Za-z]{1,3}|\$?[1-9][0-9]{0,6}:\$?[1-9][0-9]{0,6})$/.test(a);}
+function b(a){if(!a)return null;if(a.k==="ref")return f(a);if(a.k==="far")return _(a);if(a.k==="rng")return f(a.a)+":"+f(a.b);if(a.k==="n")return t(a.v);if(a.k==="neg"&&a.a.k==="n")return"-"+t(a.a.v);if(a.k==="s")return i(a.v);return null;}
+function aX(c){var a=String(c==null?"":c).trim(),b;if(!a)return"";if(/^\$?[A-Za-z]{1,3}\$?[1-9][0-9]{0,6}(:\$?[A-Za-z]{1,3}\$?[1-9][0-9]{0,6})?$/.test(a)||F(a))return a.toUpperCase();if(/^'.+\]$/.test(a)){b=E("="+a).slice(1);if(h(b))return b;}
+b=ah(a);return b&&!b.pct?t(b.v):i(a.slice(0,G().cell));}
+function F(a){return typeof a==="string"&&/^(\$?[A-Za-z]{1,3}:\$?[A-Za-z]{1,3}|\$?[1-9][0-9]{0,6}:\$?[1-9][0-9]{0,6})$/.test(a);}
 function h(a){return typeof a==="string"&&/^'#[a-z0-9]{4,12}'\[[a-z0-9_]{1,40}\]$/.test(a);}
 function g(a){return!!a&&(a.k==="rng"||a.k==="far");}
-function K(a){a=String(a==null?"":a);return/^".*"$/.test(a)?a.slice(1,-1).replace(/""/g,'"'):h(a)?aI("="+a).slice(1):a;}
+function J(a){a=String(a==null?"":a);return/^".*"$/.test(a)?a.slice(1,-1).replace(/""/g,'"'):h(a)?aG("="+a).slice(1):a;}
 function k(a,b){return a.some(function(a){return a[0]===b;});}
-function ac(b){var a=aj(b);return a&&!a.pct?t(a.v):i(b);}
-function aD(a){if(a.k==="op"&&a.o==="&"&&a.a.k==="s"&&a.b.k==="ref"&&k(U,a.a.v))return[a.a.v,f(a.b)];if(a.k!=="s")return g(a)||b(a)===null?null:["=",b(a)];var e=/^(<=|>=|<>|<|>|=)?([\s\S]*)$/.exec(a.v),d=e[1]||"=",c=e[2];if(d==="="||d==="<>"){if(/[*?]/.test(c.replace(/~[*?]/g,"")))return null;c=c.replace(/~([*?])/g,"$1");}
-return[d,ac(c)];}
-function E(a,b){var d=/^"/.test(b),f=!d&&/^\$?[A-Z]/.test(b),c=K(b),e=d&&(a==="="||a==="<>")?c.replace(/[*?]/g,"~$&"):c;if(f)return a==="="?b:i(a)+"&"+b;if(a!=="=")return i(a+e);return!d?b:i((/^[<>=]/.test(c)?"=":"")+e);}
-function _(c,a){var f=[],d,e,h=[];if((c.length-a)%2||c.length<=a)return null;for(;a<c.length;a+=2){d=g(c[a])?aD(c[a+1]):null;if(!d)return null;e=f[f.length-1];if(e&&e[0]===b(c[a])&&e[1]===">="&&d[0]==="<="){e[1]="~";e[3]=d[1];}else f.push([b(c[a]),d[0],d[1],null]);}
+function aa(b){var a=ah(b);return a&&!a.pct?t(a.v):i(b);}
+function aB(a){if(a.k==="op"&&a.o==="&"&&a.a.k==="s"&&a.b.k==="ref"&&k(T,a.a.v))return[a.a.v,f(a.b)];if(a.k!=="s")return g(a)||b(a)===null?null:["=",b(a)];var e=/^(<=|>=|<>|<|>|=)?([\s\S]*)$/.exec(a.v),d=e[1]||"=",c=e[2];if(d==="="||d==="<>"){if(/[*?]/.test(c.replace(/~[*?]/g,"")))return null;c=c.replace(/~([*?])/g,"$1");}
+return[d,aa(c)];}
+function D(a,b){var d=/^"/.test(b),f=!d&&/^\$?[A-Z]/.test(b),c=J(b),e=d&&(a==="="||a==="<>")?c.replace(/[*?]/g,"~$&"):c;if(f)return a==="="?b:i(a)+"&"+b;if(a!=="=")return i(a+e);return!d?b:i((/^[<>=]/.test(c)?"=":"")+e);}
+function Z(c,a){var f=[],d,e,h=[];if((c.length-a)%2||c.length<=a)return null;for(;a<c.length;a+=2){d=g(c[a])?aB(c[a+1]):null;if(!d)return null;e=f[f.length-1];if(e&&e[0]===b(c[a])&&e[1]===">="&&d[0]==="<="){e[1]="~";e[3]=d[1];}else f.push([b(c[a]),d[0],d[1],null]);}
 if(f.length>2)return null;f.forEach(function(a){h=h.concat(a);});while(h.length<8)h.push(null);return h;}
-function aC(a,c){var b=[];[c,c+4].forEach(function(c){if(a[c]==null)return;if(a[c+1]==="~")b.push(a[c],E(">=",a[c+2]),a[c],E("<=",a[c+3]));else b.push(a[c],E(a[c+1],a[c+2]));});return b;}
-var av={SUMIF:"sumif",AVERAGEIF:"avgif",COUNTIF:"countif",SUMIFS:"sumif",AVERAGEIFS:"avgif",COUNTIFS:"countif",MAXIFS:"maxif",MINIFS:"minif"};function aB(e,c,h){var i=function(a,b){return!!c[a]&&(c[a].k===b||(b==="rng"&&c[a].k==="far"));},j=e.k==="fn"?av[e.n]:null,d,a,l,n=function(a,b){return f({all:a.a.all,r:a.a.r,c:b,ar:a.a.ar,ac:a.a.ac})+":"+f({all:a.b.all,r:a.b.r,c:b,ar:a.b.ar,ac:a.b.ac});};if(e.k==="op"&&e.o==="/"&&e.a.k==="ref"&&e.b.k==="fn"&&e.b.n==="SUM"&&e.b.args.length===1&&g(e.b.args[0]))return{k:"share",vals:[b(e.a),b(e.b.args[0])]};if(e.k!=="fn")return null;if(e.n==="XLOOKUP"&&(c.length===3||(c.length===4&&h[3]&&!i(3,"rng")))&&h[0]&&!i(0,"rng")&&i(1,"rng")&&i(2,"rng"))return{k:"find",vals:[h[2],h[1],h[0],c.length>3?h[3]:null]};a=e.n==="IFERROR"&&c.length===2&&h[1]&&!i(1,"rng")?e.args[0]:e;if(a.k==="fn"&&a.n==="VLOOKUP"&&a.args.length===4&&b(a.args[0])&&a.args[0].k!=="rng"&&a.args[1].k==="rng"&&a.args[2].k==="n"&&((a.args[3].k==="b"||a.args[3].k==="n")&&!a.args[3].v)){d=a.args[1];if(d.a.all==="row")return null;l=Math.min(d.a.c,d.b.c)+a.args[2].v-1;if(a.args[2].v>=1&&l<=Math.max(d.a.c,d.b.c))return{k:"find",vals:[n(d,l),n(d,Math.min(d.a.c,d.b.c)),b(a.args[0]),a===e?null:h[1]]};}
-if(a.k==="fn"&&a.n==="INDEX"&&a.args.length===2&&g(a.args[0])&&a.args[1].k==="fn"&&a.args[1].n==="MATCH"&&(d=a.args[1].args).length===3&&g(d[1])&&d[2].k==="n"&&!d[2].v&&b(d[0])&&!g(d[0]))return{k:"find",vals:[b(a.args[0]),b(d[1]),b(d[0]),a===e?null:h[1]]};if(j&&/S$/.test(e.n)){d=_(c,j==="countif"?0:1);return!d||(j!=="countif"&&!i(0,"rng"))?null:{k:j,vals:j==="countif"?d:[h[0]].concat(d)};}
-if(j){d=i(0,"rng")&&c.length===(j==="countif"?2:3)&&(j==="countif"||i(2,"rng"))?_(c.slice(0,2),0):null;return d?{k:j,vals:j==="countif"?d:[h[2]].concat(d)}:null;}
-if(e.n==="IFERROR"&&c.length===2&&i(1,"s")&&!c[1].v&&i(0,"op")&&c[0].o==="-"&&c[0].b.k==="n"&&c[0].b.v===1){a=c[0].a;if(a.k==="op"&&a.o==="/"&&a.a.k==="ref"&&a.b.k==="ref"&&Z(b(a.a))===b(a.b))return{k:"grow",vals:[b(a.a)]};}
-if(e.n==="SUM"&&c.length===1&&c[0].k==="rng"&&!c[0].a.all&&c[0].a.ar&&!c[0].b.ar&&c[0].a.c===c[0].b.c)return{k:"run",vals:[h[0]]};if(e.n==="NETWORKDAYS"&&c.length===2&&i(0,"ref")&&h[1]&&!i(1,"rng"))return{k:"work",vals:[h[0],h[1]]};if(e.n==="RANK"&&(c.length===2||(c.length===3&&i(2,"n")&&k(m("rank").parts[2].list,c[2].v)))&&i(0,"ref")&&i(1,"rng"))return{k:"rank",vals:[h[0],h[1],c.length>2?c[2].v:0]};return null;}
-function Z(a){return aP("="+a,-1,0).slice(1);}
-function I(a,b){return!a.on||(a.on.length>1?b[a.on[0]]===a.on[1]:b[a.on[0]]!=null);}
-function u(c){var a=o("="+c),b=a?a.length:0;return b===1&&a[0].k==="ref"?[a[0],a[0],false]:b===3&&a[0].k==="ref"&&a[2].k==="ref"?[a[0],a[2],true]:null;}
-function ae(g,i,f){var c=u(g),b=null;if(h(g)){(i||[]).forEach(function(a,d){var c=a.far&&g.indexOf("'#"+a.far+"'[")===0?a.keys.indexOf(a.key(g.slice(a.far.length+4,-1))):-1;if(c>=0)b={tab:d,c:a.c0+c};});return b;}
+function aA(a,c){var b=[];[c,c+4].forEach(function(c){if(a[c]==null)return;if(a[c+1]==="~")b.push(a[c],D(">=",a[c+2]),a[c],D("<=",a[c+3]));else b.push(a[c],D(a[c+1],a[c+2]));});return b;}
+var at={SUMIF:"sumif",AVERAGEIF:"avgif",COUNTIF:"countif",SUMIFS:"sumif",AVERAGEIFS:"avgif",COUNTIFS:"countif",MAXIFS:"maxif",MINIFS:"minif"};function az(e,c,h){var i=function(a,b){return!!c[a]&&(c[a].k===b||(b==="rng"&&c[a].k==="far"));},j=e.k==="fn"?at[e.n]:null,d,a,l,m=function(a,b){return f({all:a.a.all,r:a.a.r,c:b,ar:a.a.ar,ac:a.a.ac})+":"+f({all:a.b.all,r:a.b.r,c:b,ar:a.b.ar,ac:a.b.ac});};if(e.k==="op"&&e.o==="/"&&e.a.k==="ref"&&e.b.k==="fn"&&e.b.n==="SUM"&&e.b.args.length===1&&g(e.b.args[0]))return{k:"share",vals:[b(e.a),b(e.b.args[0])]};if(e.k!=="fn")return null;if(e.n==="XLOOKUP"&&(c.length===3||(c.length===4&&h[3]&&!i(3,"rng")))&&h[0]&&!i(0,"rng")&&i(1,"rng")&&i(2,"rng"))return{k:"find",vals:[h[2],h[1],h[0],c.length>3?h[3]:null]};a=e.n==="IFERROR"&&c.length===2&&h[1]&&!i(1,"rng")?e.args[0]:e;if(a.k==="fn"&&a.n==="VLOOKUP"&&a.args.length===4&&b(a.args[0])&&a.args[0].k!=="rng"&&a.args[1].k==="rng"&&a.args[2].k==="n"&&((a.args[3].k==="b"||a.args[3].k==="n")&&!a.args[3].v)){d=a.args[1];if(d.a.all==="row")return null;l=Math.min(d.a.c,d.b.c)+a.args[2].v-1;if(a.args[2].v>=1&&l<=Math.max(d.a.c,d.b.c))return{k:"find",vals:[m(d,l),m(d,Math.min(d.a.c,d.b.c)),b(a.args[0]),a===e?null:h[1]]};}
+if(a.k==="fn"&&a.n==="INDEX"&&a.args.length===2&&g(a.args[0])&&a.args[1].k==="fn"&&a.args[1].n==="MATCH"&&(d=a.args[1].args).length===3&&g(d[1])&&d[2].k==="n"&&!d[2].v&&b(d[0])&&!g(d[0]))return{k:"find",vals:[b(a.args[0]),b(d[1]),b(d[0]),a===e?null:h[1]]};if(j&&/S$/.test(e.n)){d=Z(c,j==="countif"?0:1);return!d||(j!=="countif"&&!i(0,"rng"))?null:{k:j,vals:j==="countif"?d:[h[0]].concat(d)};}
+if(j){d=i(0,"rng")&&c.length===(j==="countif"?2:3)&&(j==="countif"||i(2,"rng"))?Z(c.slice(0,2),0):null;return d?{k:j,vals:j==="countif"?d:[h[2]].concat(d)}:null;}
+if(e.n==="IFERROR"&&c.length===2&&i(1,"s")&&!c[1].v&&i(0,"op")&&c[0].o==="-"&&c[0].b.k==="n"&&c[0].b.v===1){a=c[0].a;if(a.k==="op"&&a.o==="/"&&a.a.k==="ref"&&a.b.k==="ref"&&Y(b(a.a))===b(a.b))return{k:"grow",vals:[b(a.a)]};}
+if(e.n==="SUM"&&c.length===1&&c[0].k==="rng"&&!c[0].a.all&&c[0].a.ar&&!c[0].b.ar&&c[0].a.c===c[0].b.c)return{k:"run",vals:[h[0]]};if(e.n==="NETWORKDAYS"&&c.length===2&&i(0,"ref")&&h[1]&&!i(1,"rng"))return{k:"work",vals:[h[0],h[1]]};if(e.n==="RANK"&&(c.length===2||(c.length===3&&i(2,"n")&&k(n("rank").parts[2].list,c[2].v)))&&i(0,"ref")&&i(1,"rng"))return{k:"rank",vals:[h[0],h[1],c.length>2?c[2].v:0]};return null;}
+function Y(a){return aN("="+a,-1,0).slice(1);}
+function H(a,b){return!a.on||(a.on.length>1?b[a.on[0]]===a.on[1]:b[a.on[0]]!=null);}
+function u(c){var a=p("="+c),b=a?a.length:0;return b===1&&a[0].k==="ref"?[a[0],a[0],false]:b===3&&a[0].k==="ref"&&a[2].k==="ref"?[a[0],a[2],true]:null;}
+function ac(g,i,f){var c=u(g),b=null;if(h(g)){(i||[]).forEach(function(a,d){var c=a.far&&g.indexOf("'#"+a.far+"'[")===0?a.keys.indexOf(a.key(g.slice(a.far.length+4,-1))):-1;if(c>=0)b={tab:d,c:a.c0+c};});return b;}
 if(!c||c[0].c!==c[1].c)return null;var a=c[0],d=c[1],e=a.c;(i||[]).forEach(function(g,h){if(b||g.far||e<g.c0||e>g.c1)return;if(!c[2]){if(a.r===f&&!a.ar&&f>=g.a&&f<=g.b)b={tab:h,c:e,mine:true};return;}
 if(a.all){b={tab:h,c:e,all:true};return;}if(a.r<g.a||d.r>g.b)return;b={tab:h,c:e};if(a.ar&&!d.ar&&a.r===g.a&&d.r===f)b.run=true;else if(a.r!==g.a||d.r!==g.b)b.part=[a.r+1,d.r+1];});return b;}
-function aV(a,e,b,c,d){if(a==="col"||a==="cells")return undefined;return e!=="col"?null:a==="run"?ad({a:d,b:0},b,"run",c):z(b)+(c+1);}
-function ad(a,c,d,e){var b=z(c);if(a.far)return ab({s:a.far,c:a.keys[c-a.c0]});return d==="col"?"$"+b+"$"+(a.a+1)+":$"+b+"$"+(a.b+1):d==="run"?b+"$"+(a.a+1)+":"+b+(e+1):b+(e+1);}
-function aR(c){var a=u(c);if(!a)return c;var b=function(a){return f({all:a.all,r:a.r,c:a.c,ar:true,ac:true});};return a[2]?b(a[0])+":"+b(a[1]):b(a[0]);}
-function af(i){if(typeof i!=="string"||!/^=./.test(i))return null;var c=p(F(i)),a=c.args||[],e=a.map(b),d=function(b,c){return!!a[b]&&(a[b].k===c||(c==="rng"&&a[b].k==="far"));},f=function(a,b){return{k:a,vals:b};},h;if(c.k==="ref")return f("look",[b(c)]);if((h=aB(c,a,e)))return h;if(c.k==="op"&&k(Y,c.o)&&c.a.k==="ref"&&b(c.b)&&c.b.k!=="s"&&!g(c.b))return f("math",[b(c.a),c.o,b(c.b)]);if(c.k!=="fn")return null;for(h in y)if(y[h]===c.n&&a.length===1&&(d(0,"rng")||d(0,"ref")))return f(h,[e[0]]);if(c.n==="ROUND"&&a.length===2&&d(0,"ref")&&d(1,"n")&&k(m("round").parts[1].list,a[1].v))return f("round",[e[0],a[1].v]);if(c.n==="IF"&&a.length===3&&d(0,"op")&&k(L,a[0].o)&&a[0].a.k==="ref"&&b(a[0].b)&&!g(a[0].b)&&e[1]&&e[2]&&!d(1,"rng")&&!d(2,"rng"))return f("if",[b(a[0].a),a[0].o,b(a[0].b),e[1],e[2]]);if(c.n==="CONCAT"&&a.length===3&&d(0,"ref")&&d(1,"s")&&k(X,a[1].v)&&d(2,"ref"))return f("join",[e[0],a[1].v,e[2]]);if(c.n==="CONCAT"&&a.length===2&&d(0,"ref")&&d(1,"ref"))return f("join",[e[0],"",e[1]]);if((c.n==="LEFT"||c.n==="RIGHT")&&a.length===2&&d(0,"ref")&&d(1,"n")&&a[1].v>=1&&a[1].v===Math.floor(a[1].v))return f("part",[c.n,a[1].v,e[0]]);if(c.n==="TODAY"&&!a.length)return f("today",[]);if(c.n==="DAYS"&&a.length===2&&d(0,"ref")&&d(1,"ref"))return f("days",[e[1],e[0]]);if(c.n==="MONTH"&&a.length===1&&d(0,"ref"))return f("month",[e[0]]);return null;}
-function J(b){var c=b&&m(b.k),a=b&&Array.isArray(b.vals)?b.vals:[];return!!c&&c.parts.every(function(c,b){return!I(c,a)||(c.k==="else"&&a[b]===null)||(/^(col|run|mine)$/.test(c.k)&&!(c.k==="mine"&&c.join)?(c.k==="col"&&h(a[b]))||typeof a[b]==="string"&&!!u(a[b])&&u(a[b])[2]===(c.k!=="mine"):c.k==="pick"?k(c.list,a[b]):c.k==="num"?typeof a[b]==="number"&&a[b]>=1&&a[b]<=999&&a[b]===Math.floor(a[b]):typeof a[b]==="string"&&a[b]!==""&&(c.k!=="cell"||!/[:"]/.test(a[b]))&&(c.k!=="mine"||!/^[^"]*:/.test(a[b])));});}
-function a$(e){if(!J(e))return"";var a=e.vals,b=e.k;var c=/^(sum|avg|count|max|min)if$/.test(b)?aC(a,b==="countif"?0:1):null,d={sumif:"SUMIF",avgif:"AVERAGEIF",maxif:"MAXIF",minif:"MINIF"}[b]||"COUNTIF";var f=b==="find"?"XLOOKUP("+[a[2],a[1],a[0]].concat(a[3]==null?[]:a[3]).join(",")+")":c?(c.length===2&&!/^m/.test(b)?d+"("+c.concat(b==="countif"?[]:a[0]):d+"S("+(b==="countif"?[]:[a[0]]).concat(c))+")":b==="share"?a[0]+"/SUM("+a[1]+")":b==="grow"?"IFERROR("+a[0]+"/"+Z(a[0])+"-1,\"\")":b==="run"?"SUM("+a[0]+")":b==="work"?"NETWORKDAYS("+a[0]+","+a[1]+")":b==="rank"?"RANK("+a.slice(0,3)+")":y[b]?y[b]+"("+a[0]+")":b==="round"?"ROUND("+a[0]+","+a[1]+")":b==="if"?"IF("+a[0]+a[1]+a[2]+","+a[3]+","+a[4]+")":b==="join"?(a[1]?"CONCAT("+a[0]+","+i(a[1])+","+a[2]+")":"CONCAT("+a[0]+","+a[2]+")"):b==="part"?a[0]+"("+a[2]+","+a[1]+")":b==="math"?a[0]+a[1]+a[2]:b==="today"?"TODAY()":b==="days"?"DAYS("+a[1]+","+a[0]+")":b==="month"?"MONTH("+a[0]+")":a[0];return("="+f).slice(0,H().fm);}
-var P={SUM:0,AVERAGE:0,MIN:0,MAX:0,MEDIAN:0,LARGE:0,SMALL:0,SUBTOTAL:1,ROUND:0,ROUNDUP:0,ROUNDDOWN:0,INT:0,ABS:0,IFERROR:0,IFNA:0,SUMIFS:0,AVERAGEIFS:0,MAXIFS:0,MINIFS:0,SUMIF:2,AVERAGEIF:2,XLOOKUP:2,INDEX:0,IF:1,AGGREGATE:2,MINA:0,MAXA:0,AVERAGEA:0,TRIMMEAN:0,OFFSET:0,"CEILING.MATH":0,"FLOOR.MATH":0};function aS(b,c){var a=function(b){if(!b)return null;var d,e,f;if(b.k==="ref"||b.k==="rng"){d=b.k==="ref"?b:b.a;e=c(d.all==="col"?1:d.r,d.c);return e&&/^(cur|acc)$/.test(e.k)?e:null;}if(b.k==="neg")return a(b.a);if(b.k==="op"){d=a(b.a);e=a(b.b);return b.o==="/"?(e?null:d):/^[*+-]$/.test(b.o)?d||e:null;}
-if(b.k!=="fn"||!Object.prototype.hasOwnProperty.call(P,b.n))return null;f=P[b.n];return a(b.args[f]||(/^(SUMIF|AVERAGEIF)$/.test(b.n)?b.args[0]:null));};return typeof b==="string"&&/^=./.test(b)?a(p(F(b))):null;}
-function ai(f,b,e,c,name){if(b==='""')return[["an empty cell"]];if(!c&&h(b)){var d=a.farPast(b);return d?[[d.head+" \u00b7 "+d.name,true]]:[["a column that is gone"]];}
+function aT(a,e,b,c,d){if(a==="col"||a==="cells")return undefined;return e!=="col"?null:a==="run"?ab({a:d,b:0},b,"run",c):y(b)+(c+1);}
+function ab(a,c,d,e){var b=y(c);if(a.far)return _({s:a.far,c:a.keys[c-a.c0]});return d==="col"?"$"+b+"$"+(a.a+1)+":$"+b+"$"+(a.b+1):d==="run"?b+"$"+(a.a+1)+":"+b+(e+1):b+(e+1);}
+function aP(c){var a=u(c);if(!a)return c;var b=function(a){return f({all:a.all,r:a.r,c:a.c,ar:true,ac:true});};return a[2]?b(a[0])+":"+b(a[1]):b(a[0]);}
+function ad(i){if(typeof i!=="string"||!/^=./.test(i))return null;var c=q(E(i)),a=c.args||[],e=a.map(b),d=function(b,c){return!!a[b]&&(a[b].k===c||(c==="rng"&&a[b].k==="far"));},f=function(a,b){return{k:a,vals:b};},h;if(c.k==="ref")return f("look",[b(c)]);if((h=az(c,a,e)))return h;if(c.k==="op"&&k(X,c.o)&&c.a.k==="ref"&&b(c.b)&&c.b.k!=="s"&&!g(c.b))return f("math",[b(c.a),c.o,b(c.b)]);if(c.k!=="fn")return null;for(h in x)if(x[h]===c.n&&a.length===1&&(d(0,"rng")||d(0,"ref")))return f(h,[e[0]]);if(c.n==="ROUND"&&a.length===2&&d(0,"ref")&&d(1,"n")&&k(n("round").parts[1].list,a[1].v))return f("round",[e[0],a[1].v]);if(c.n==="IF"&&a.length===3&&d(0,"op")&&k(K,a[0].o)&&a[0].a.k==="ref"&&b(a[0].b)&&!g(a[0].b)&&e[1]&&e[2]&&!d(1,"rng")&&!d(2,"rng"))return f("if",[b(a[0].a),a[0].o,b(a[0].b),e[1],e[2]]);if(c.n==="CONCAT"&&a.length===3&&d(0,"ref")&&d(1,"s")&&k(W,a[1].v)&&d(2,"ref"))return f("join",[e[0],a[1].v,e[2]]);if(c.n==="CONCAT"&&a.length===2&&d(0,"ref")&&d(1,"ref"))return f("join",[e[0],"",e[1]]);if((c.n==="LEFT"||c.n==="RIGHT")&&a.length===2&&d(0,"ref")&&d(1,"n")&&a[1].v>=1&&a[1].v===Math.floor(a[1].v))return f("part",[c.n,a[1].v,e[0]]);if(c.n==="TODAY"&&!a.length)return f("today",[]);if(c.n==="DAYS"&&a.length===2&&d(0,"ref")&&d(1,"ref"))return f("days",[e[1],e[0]]);if(c.n==="MONTH"&&a.length===1&&d(0,"ref"))return f("month",[e[0]]);return null;}
+function I(b){var c=b&&n(b.k),a=b&&Array.isArray(b.vals)?b.vals:[];return!!c&&c.parts.every(function(c,b){return!H(c,a)||(c.k==="else"&&a[b]===null)||(/^(col|run|mine)$/.test(c.k)&&!(c.k==="mine"&&c.join)?(c.k==="col"&&h(a[b]))||typeof a[b]==="string"&&!!u(a[b])&&u(a[b])[2]===(c.k!=="mine"):c.k==="pick"?k(c.list,a[b]):c.k==="num"?typeof a[b]==="number"&&a[b]>=1&&a[b]<=999&&a[b]===Math.floor(a[b]):typeof a[b]==="string"&&a[b]!==""&&(c.k!=="cell"||!/[:"]/.test(a[b]))&&(c.k!=="mine"||!/^[^"]*:/.test(a[b])));});}
+function aY(e){if(!I(e))return"";var a=e.vals,b=e.k;var c=/^(sum|avg|count|max|min)if$/.test(b)?aA(a,b==="countif"?0:1):null,d={sumif:"SUMIF",avgif:"AVERAGEIF",maxif:"MAXIF",minif:"MINIF"}[b]||"COUNTIF";var f=b==="find"?"XLOOKUP("+[a[2],a[1],a[0]].concat(a[3]==null?[]:a[3]).join(",")+")":c?(c.length===2&&!/^m/.test(b)?d+"("+c.concat(b==="countif"?[]:a[0]):d+"S("+(b==="countif"?[]:[a[0]]).concat(c))+")":b==="share"?a[0]+"/SUM("+a[1]+")":b==="grow"?"IFERROR("+a[0]+"/"+Y(a[0])+"-1,\"\")":b==="run"?"SUM("+a[0]+")":b==="work"?"NETWORKDAYS("+a[0]+","+a[1]+")":b==="rank"?"RANK("+a.slice(0,3)+")":x[b]?x[b]+"("+a[0]+")":b==="round"?"ROUND("+a[0]+","+a[1]+")":b==="if"?"IF("+a[0]+a[1]+a[2]+","+a[3]+","+a[4]+")":b==="join"?(a[1]?"CONCAT("+a[0]+","+i(a[1])+","+a[2]+")":"CONCAT("+a[0]+","+a[2]+")"):b==="part"?a[0]+"("+a[2]+","+a[1]+")":b==="math"?a[0]+a[1]+a[2]:b==="today"?"TODAY()":b==="days"?"DAYS("+a[1]+","+a[0]+")":b==="month"?"MONTH("+a[0]+")":a[0];return("="+f).slice(0,G().fm);}
+var O={SUM:0,AVERAGE:0,MIN:0,MAX:0,MEDIAN:0,LARGE:0,SMALL:0,SUBTOTAL:1,ROUND:0,ROUNDUP:0,ROUNDDOWN:0,INT:0,ABS:0,IFERROR:0,IFNA:0,SUMIFS:0,AVERAGEIFS:0,MAXIFS:0,MINIFS:0,SUMIF:2,AVERAGEIF:2,XLOOKUP:2,INDEX:0,IF:1,AGGREGATE:2,MINA:0,MAXA:0,AVERAGEA:0,TRIMMEAN:0,OFFSET:0,"CEILING.MATH":0,"FLOOR.MATH":0};function aQ(b,c){var a=function(b){if(!b)return null;var d,e,f;if(b.k==="ref"||b.k==="rng"){d=b.k==="ref"?b:b.a;e=c(d.all==="col"?1:d.r,d.c);return e&&/^(cur|acc)$/.test(e.k)?e:null;}if(b.k==="neg")return a(b.a);if(b.k==="op"){d=a(b.a);e=a(b.b);return b.o==="/"?(e?null:d):/^[*+-]$/.test(b.o)?d||e:null;}
+if(b.k!=="fn"||!Object.prototype.hasOwnProperty.call(O,b.n))return null;f=O[b.n];return a(b.args[f]||(/^(SUMIF|AVERAGEIF)$/.test(b.n)?b.args[0]:null));};return typeof b==="string"&&/^=./.test(b)?a(q(E(b))):null;}
+function ag(f,b,e,c,name){if(b==='""')return[["an empty cell"]];if(!c&&h(b)){var d=a.farPast(b);return d?[[d.head+" \u00b7 "+d.name,true]]:[["a column that is gone"]];}
 if(c&&(c.mine||f.k!=="cell"))return(c.mine?[["this row\u2019s"]]:c.all?[["all of"]]:[]).concat([[name,true]]);return!e.v?null:[[f.k==="cells"?b.replace(/\$/g,""):/^[$A-Z]+\d*[$:]/.test(b)?e.v.replace(/\$/g,""):e.v,true]];}
-function ag(c){var b=m(c.k),a=function(a){return a&&a.i!=null&&b.parts[a.i].k==="cells";};return ah(c).filter(function(d,b,c){return!((a(c[b-1])&&d.t)||(a(d)&&a(c[b-2])));});}
-function aY(f,d,e,name){var a=af(f),c=a&&m(a.k),b=[];if(!a||!J(a))return null;ag(a).forEach(function(f){if(f.i==null||f.t){b.push([f.t]);return;}var h=a.vals[f.i],g=typeof h==="string"?ae(h,d,e):null;b=b.concat(ai(c.parts[f.i],h,f,g,g&&name(d[g.tab],g.c))||[]);});return b;}
-function ah(c){var b=c&&m(c.k),d=c&&Array.isArray(c.vals)?c.vals:[],a=[];if(!b)return a;a.push({t:b.say});b.parts.forEach(function(c,e){var b=d[e];if(!I(c,d)||(c.k==="else"&&b===null))return;if(c.join)a.push({t:c.join});if(b==null||b===""){a.push({v:"\u2026",i:e});return;}
+function ae(c){var b=n(c.k),a=function(a){return a&&a.i!=null&&b.parts[a.i].k==="cells";};return af(c).filter(function(d,b,c){return!((a(c[b-1])&&d.t)||(a(d)&&a(c[b-2])));});}
+function aW(f,d,e,name){var a=ad(f),c=a&&n(a.k),b=[];if(!a||!I(a))return null;ae(a).forEach(function(f){if(f.i==null||f.t){b.push([f.t]);return;}var h=a.vals[f.i],g=typeof h==="string"?ac(h,d,e):null;b=b.concat(ag(c.parts[f.i],h,f,g,g&&name(d[g.tab],g.c))||[]);});return b;}
+function af(c){var b=c&&n(c.k),d=c&&Array.isArray(c.vals)?c.vals:[],a=[];if(!b)return a;a.push({t:b.say});b.parts.forEach(function(c,e){var b=d[e];if(!H(c,d)||(c.k==="else"&&b===null))return;if(c.join)a.push({t:c.join});if(b==null||b===""){a.push({v:"\u2026",i:e});return;}
 if(c.k==="pick"){var g=c.list.filter(function(a){return a[0]===b;})[0];a.push({t:g?g[1]:"\u2026",i:e});return;}
-var f=c.k==="cells"&&!G(b)?/^([^:]+):([^:]+)$/.exec(b):null;if(f){a.push({v:f[1],i:e});a.push({t:"to"});a.push({v:f[2],i:e});}else a.push({v:c.k==="num"?String(b):K(b),i:e});});if(b.end)a.push({t:b.end});return a;}
-var S=0xe000;function aX(w,u,D,y,r,d){var t=function(a){return a.split("#REF!").length;},b,c,g,j,f,q,p,i,h,s,m,e,k,n,z=function(a){return String(a).replace(/^\s*(TRUE|FALSE)\s*$/i.test(a)?/[a-z]/gi:/\d/g,function(a){return String.fromCharCode(S+a.charCodeAt(0));});};var B=function(a){return typeof a==="string"?a.replace(/[\ue000-\ue07f]/g,function(a){return String.fromCharCode(a.charCodeAt(0)-S);}):a;},l=function(a){return!!(a&&a.e);};var A=function(e){var f=d.words(b,e),a,c;for(a=r;a<=y&&a<r+200;a++){c=d.words(a,e);if(c!==f&&String(c).trim())return c;}return null;};var x=function(a){return[function(){return"";},function(a){return d.words(b,a[1])==="1"?"3":"1";},function(a){return A(a[1]);}].some(function(g){var c=0,e=a.map(function(a){var e=g(a);if(e===null||e===d.words(b,a[1]))return a;c++;return[a[0],a[1],e];});return c>0&&!l(d.ask(f,b,e).v);});};var v=function(c){var a=d.ask(f,b,c.map(function(a){return[a[0],a[1],z(a[2])];})).v;return l(a)?l(m)&&a.e===m.e:B(a)===m;};for(b=D;b>=0&&b<=y;b=d.next?d.next(b+1):b+1){f=a.shift(w,b-u,0);if(t(f)>t(w))return{r:b,at:null};q=C(f);p=C(a.shift(w,b-u+1,0));h=[];s={};for(c=0;c<q.length;c++){i=q[c].box;if(!p[c]||i.r0>=r||i.r0===p[c].box.r0)continue;for(g=i.r0;g<=Math.min(i.r1,r-1);g++)for(j=i.c0;j<=Math.min(i.c1,i.c0+99);j++)if(!s[g+","+j]){s[g+","+j]=1;h.push([g,j,String(d.words(g,j))]);}}
+var f=c.k==="cells"&&!F(b)?/^([^:]+):([^:]+)$/.exec(b):null;if(f){a.push({v:f[1],i:e});a.push({t:"to"});a.push({v:f[2],i:e});}else a.push({v:c.k==="num"?String(b):J(b),i:e});});if(b.end)a.push({t:b.end});return a;}
+var R=0xe000;function aV(w,u,D,y,r,d){var t=function(a){return a.split("#REF!").length;},b,c,g,j,f,q,o,i,h,s,m,e,k,n,z=function(a){return String(a).replace(/^\s*(TRUE|FALSE)\s*$/i.test(a)?/[a-z]/gi:/\d/g,function(a){return String.fromCharCode(R+a.charCodeAt(0));});};var C=function(a){return typeof a==="string"?a.replace(/[\ue000-\ue07f]/g,function(a){return String.fromCharCode(a.charCodeAt(0)-R);}):a;},l=function(a){return!!(a&&a.e);};var A=function(e){var f=d.words(b,e),a,c;for(a=r;a<=y&&a<r+200;a++){c=d.words(a,e);if(c!==f&&String(c).trim())return c;}return null;};var x=function(a){return[function(){return"";},function(a){return d.words(b,a[1])==="1"?"3":"1";},function(a){return A(a[1]);}].some(function(g){var c=0,e=a.map(function(a){var e=g(a);if(e===null||e===d.words(b,a[1]))return a;c++;return[a[0],a[1],e];});return c>0&&!l(d.ask(f,b,e).v);});};var v=function(c){var a=d.ask(f,b,c.map(function(a){return[a[0],a[1],z(a[2])];})).v;return l(a)?l(m)&&a.e===m.e:C(a)===m;};for(b=D;b>=0&&b<=y;b=d.next?d.next(b+1):b+1){f=a.shift(w,b-u,0);if(t(f)>t(w))return{r:b,at:null};q=B(f);o=B(a.shift(w,b-u+1,0));h=[];s={};for(c=0;c<q.length;c++){i=q[c].box;if(!o[c]||i.r0>=r||i.r0===o[c].box.r0)continue;for(g=i.r0;g<=Math.min(i.r1,r-1);g++)for(j=i.c0;j<=Math.min(i.c1,i.c0+99);j++)if(!s[g+","+j]){s[g+","+j]=1;h.push([g,j,String(d.words(g,j))]);}}
 if(h.length){m=d.ask(f,b,h).v;k=null;if(l(m)){if(x(h))k=h.filter(function(a){return x([a]);})[0]||h[0];}
 else{n=h.filter(function(a){return a[2].trim()&&d.figure(a[2]);});if(n.length&&!v(n))k=n.filter(function(a){return!v([a]);})[0]||n[0];}
 if(k)return{r:b,at:[k[0],k[1]]};}
-if(b===D&&b<u){e=o(f)||[];for(c=0;c<e.length;c++)if(e[c].k==="far"&&e[c].p&&!e[c].p.a.all&&!e[c].p.a.ar&&e[c].p.a.r===0&&l(d.ask(f,b).v)){g=f.slice(e[c].a,e[c].b);if(["1",'""',a.shift("="+g,1,0).slice(1)].some(function(a){return!l(d.ask(f.slice(0,e[c].a)+a+f.slice(e[c].b),b).v);}))return{r:b,at:null,far:a.spoken("="+g,d.own).slice(1)};}}
+if(b===D&&b<u){e=p(f)||[];for(c=0;c<e.length;c++)if(e[c].k==="far"&&e[c].p&&!e[c].p.a.all&&!e[c].p.a.ar&&e[c].p.a.r===0&&l(d.ask(f,b).v)){g=f.slice(e[c].a,e[c].b);if(["1",'""',a.shift("="+g,1,0).slice(1)].some(function(a){return!l(d.ask(f.slice(0,e[c].a)+a+f.slice(e[c].b),b).v);}))return{r:b,at:null,far:a.spoken("="+g,d.own).slice(1)};}}
 if(!h.length)return null;}
 return null;}
-function C(j,l,m){var b=typeof j==="string"&&/^=/.test(j)?o(j):null,g=[],h={},k=0,a=0;if(!b)return g;while(a<b.length){var d=b[a];if(d.k!=="ref"||(a>0&&b[a-1].k==="op"&&b[a-1].v==="!")){a++;continue;}
+function B(j,l,m){var b=typeof j==="string"&&/^=/.test(j)?p(j):null,g=[],h={},k=0,a=0;if(!b)return g;while(a<b.length){var d=b[a];if(d.k!=="ref"||(a>0&&b[a-1].k==="op"&&b[a-1].v==="!")){a++;continue;}
 var i=b[a+1]&&b[a+1].k==="op"&&b[a+1].v===":"&&b[a+2]&&b[a+2].k==="ref",e=i?b[a+2]:d;var c={r0:Math.min(d.r,e.r),r1:Math.max(d.r,e.r),c0:Math.min(d.c,e.c),c1:Math.max(d.c,e.c)};if(d.all&&l>0){c.r1=Math.min(c.r1,l-1);c.c1=Math.min(c.c1,m-1);}var f=[c.r0,c.r1,c.c0,c.c1].join();if(h[f]==null)h[f]=k++%4;g.push({a:d.a,b:e.b,box:c,n:h[f]});a+=i?3:1;}
 return g;}
-var az={"#REF!":"It points to a cell that is not there.","#DIV/0!":"It divides by nought.","#NAME?":"It uses a name the sheet does not know.","#VALUE!":"It needs a figure and found words.","#N/A":"Nothing was found.","#NUM!":"Its figure is too large, or cannot be worked out.","#CYCLE!":"It points back at itself.","#ERROR!":"It cannot be read: check its brackets and commas.","#SPILL!":"Something is in the way of its answer.","#CALC!":"Its answer holds nothing."};var al={SUM:"Adds figures up",AVERAGE:"The average of figures",MIN:"The smallest figure",MAX:"The largest figure",COUNT:"How many figures",COUNTA:"How many cells are not empty",IF:"One answer if a test holds, another if not",AND:"Yes when every test holds",OR:"Yes when one test holds",ROUND:"A figure rounded",ABS:"A figure without its sign",SUMIF:"Adds up the figures that pass a test",COUNTIF:"Counts the cells that pass a test",AVERAGEIF:"The average of the figures that pass a test",IFERROR:"Another answer where a formula fails",VLOOKUP:"Finds a value in a table\u2019s first column and gives its row\u2019s",XLOOKUP:"Finds a value in one line and gives the one beside it",INDEX:"The cell at a row and a column of a range",MATCH:"Where a value stands in a line",TEXT:"A figure or a date written a given way",CONCAT:"Words joined",LEFT:"The first letters",RIGHT:"The last letters",MID:"Letters from the middle",LEN:"How many letters",TODAY:"Today\u2019s date",DATE:"A date from a year, a month and a day",ROUNDUP:"A figure rounded up",ROUNDDOWN:"A figure rounded down",INT:"The whole number below a figure",MOD:"What is left after dividing",POWER:"A figure raised to a power",SQRT:"The square root",MEDIAN:"The middle figure",PRODUCT:"Figures multiplied",COUNTBLANK:"How many cells are empty",NOT:"Yes where a test does not hold",IFS:"The answer of the first test that holds",ISBLANK:"Whether a cell is empty",ISNUMBER:"Whether a cell holds a figure",ISTEXT:"Whether a cell holds words",TRIM:"Words without spare spaces",UPPER:"Words in capitals",LOWER:"Words in small letters",PROPER:"Words with a capital first letter each",SUBSTITUTE:"Words with some replaced",FIND:"Where words stand inside others",VALUE:"Words read as a figure",TEXTJOIN:"Words joined with something between",YEAR:"The year of a date",MONTH:"The month of a date",DAY:"The day of a date",WEEKDAY:"The day of the week as a number",DAYS:"The days between two dates",DATEDIF:"The days, months or years between two dates",EDATE:"A date so many months on",EOMONTH:"The last day of a month",SUMIFS:"Adds up the figures of the rows that pass every test",COUNTIFS:"Counts the rows that pass every test",AVERAGEIFS:"The average of the figures of the rows that pass every test",RANK:"The place of a figure among others",MAXIFS:"The largest figure of the rows that pass every test",MINIFS:"The smallest figure of the rows that pass every test",SUMPRODUCT:"Multiplies columns row by row and adds it all up",SUBTOTAL:"A sum (9), an average (1) or a count (2) of the rows that show",LARGE:"The second, third or further largest figure",SMALL:"The second, third or further smallest figure",PERCENTILE:"The figure under which a share of them lies, worked out between two where it falls between",QUARTILE:"The figure under which one, two or three quarters lie",MODE:"The figure met most often",STDEV:"How far figures spread round their average, of a sample",STDEVP:"How far figures spread round their average, of all there are","STDEV.S":"The same as STDEV: of a sample","STDEV.P":"The same as STDEVP: of all there are",VAR:"The spread of figures squared, of a sample",VARP:"The spread of figures squared, of all there are","VAR.S":"The same as VAR: of a sample","VAR.P":"The same as VARP: of all there are",GEOMEAN:"The average of growth rates: figures multiplied, then their root",IFNA:"Another answer where nothing was found",SWITCH:"The answer that goes with a value, from a list of pairs",CHOOSE:"The first, second or further answer, by a number",XOR:"Yes when an odd number of tests hold",ISERROR:"Whether a cell holds an error",ISNA:"Whether a formula found nothing",ISEVEN:"Whether a whole number is even",ISODD:"Whether a whole number is odd",NA:"Says that there is no value",HLOOKUP:"Finds a value in a table\u2019s first row and gives one under it",LOOKUP:"Finds the nearest value no larger, in a line in order",ROW:"The number of a row",COLUMN:"The number of a column",ROWS:"How many rows a range has",COLUMNS:"How many columns a range has",CEILING:"Up to the next multiple; below zero it goes toward zero, unless the multiple is below zero too",FLOOR:"Down to the multiple below; below zero it goes away from zero, unless the multiple is below zero too",MROUND:"To the nearest multiple, a half going up",TRUNC:"A figure cut off after its point, never rounded",SIGN:"1 above zero, -1 below, 0 for zero",EVEN:"The next even number, away from zero",ODD:"The next odd number, away from zero",EXP:"The number e raised to a power",LN:"The natural logarithm",LOG:"The logarithm to a base, 10 when none is given",LOG10:"The logarithm to base 10",PI:"The number pi",SEARCH:"Where words stand inside others, capitals or not; * and ? stand for any letters",REPLACE:"Letters at a place exchanged for others",EXACT:"Whether words are the very same, capitals too",REPT:"Words repeated so many times",CHAR:"The letter of a code from 1 to 255",CODE:"The code of the first letter",CLEAN:"Words without signs that cannot be seen",TEXTBEFORE:"The words before a sign",TEXTAFTER:"The words after a sign",NUMBERVALUE:"Words read as a figure, with the decimal sign you say",NOW:"Today\u2019s date and the time now",TIME:"A time from hours, minutes and seconds: a part of a day, 0.5 at noon, until the cell is written as a time",HOUR:"The hour of a time",MINUTE:"The minutes of a time",SECOND:"The seconds of a time",WEEKNUM:"The week of the year; weeks begin on Sunday, with 2 on Monday",ISOWEEKNUM:"The week of the year as Europe counts it: from Monday, week 1 holds the first Thursday",WORKDAY:"The date so many working days on, holidays left out",NETWORKDAYS:"How many working days from one date to another, both counted",PMT:"What a loan costs each period; money you pay is below zero",PV:"What payments to come are worth today",FV:"What savings grow to",NPER:"How many payments until a loan is paid",RATE:"The interest rate of a loan, for one period",NPV:"What a row of amounts is worth today, the first one a period from now",IRR:"The return for each period of an investment, from what is paid and what comes back",XMATCH:"Where a value stands in a line, from its first cell or from its last",OFFSET:"The cells so many rows down and columns across from a cell; below zero goes up or to the left",INDIRECT:"The cell whose address is written in words, here or on another tab of this data source",ADDRESS:"The address of a cell in words, from its row and column numbers",AREAS:"How many separate blocks of cells are named",FORMULATEXT:"The formula of a cell, in words",HYPERLINK:"Words that open a web page or an email when pressed",AVERAGEA:"The average where words count as 0 and yes as 1; a whole column's heading counts as 0 too",MAXA:"The largest figure where words count as 0 and yes as 1; a whole column's heading counts as 0 too",MINA:"The smallest figure where words count as 0 and yes as 1; a whole column's heading counts as 0 too",STDEVA:"How far figures spread round their average, words as 0 and yes as 1, of a sample; a whole column's heading counts as 0 too",VARA:"The spread of figures squared, words as 0 and yes as 1, of a sample; a whole column's heading counts as 0 too","MODE.SNGL":"The same as MODE, under its later name","RANK.EQ":"The same as RANK, under its later name","RANK.AVG":"The place of a figure among others; equal ones share the middle of their places","PERCENTILE.INC":"The same as PERCENTILE, under its later name","PERCENTILE.EXC":"The figure under which a share of them lies, the smallest and the largest never reached","QUARTILE.INC":"The same as QUARTILE, under its later name","QUARTILE.EXC":"The figure under which one, two or three quarters lie, the ends never reached",PERCENTRANK:"Which share of the figures lies under one, from 0 to 1","PERCENTRANK.INC":"The same as PERCENTRANK, under its later name","PERCENTRANK.EXC":"Which share of the figures lies under one, never quite 0 nor 1",CORREL:"How closely two columns move together: 1 fully, 0 not at all, -1 the other way",PEARSON:"The same as CORREL, under its older name",RSQ:"How much of one column the other explains, from 0 to 1",SLOPE:"How much one column rises when the other rises by 1",INTERCEPT:"What one column would be where the other is 0, on the line nearest to both",STEYX:"How far the figures lie from the line nearest to them",FORECAST:"What to expect at a new figure, by the straight line through what is known","FORECAST.LINEAR":"The same as FORECAST, under its later name","COVARIANCE.P":"How two columns vary together, of all there are","COVARIANCE.S":"How two columns vary together, of a sample",COVAR:"The same as COVARIANCE.P, under its older name",TRIMMEAN:"The average without the largest and the smallest figures",HARMEAN:"The average of speeds and prices per unit: the count over the sum of 1 over each",AVEDEV:"How far figures lie from their average, on average",DEVSQ:"The distances from the average squared and added up",SKEW:"Whether figures reach further above their average (over 0) or below it (under 0)",KURT:"Whether figures have more far ones than the bell curve (over 0) or fewer (under 0)",STANDARDIZE:"How many spreads a figure lies from the average","NORM.DIST":"The chance of a figure or less, on the bell curve",NORMDIST:"The same as NORM.DIST, under its older name","NORM.INV":"The figure that so large a share stays under, on the bell curve",NORMINV:"The same as NORM.INV, under its older name","NORM.S.DIST":"The bell curve round 0 with a spread of 1: the chance of a figure or less",NORMSDIST:"The same as NORM.S.DIST with TRUE, under its older name","NORM.S.INV":"The bell curve round 0 with a spread of 1: the figure that so large a share stays under",NORMSINV:"The same as NORM.S.INV, under its older name","CONFIDENCE.NORM":"How far the true average may lie from a sample\u2019s, on either side",CONFIDENCE:"The same as CONFIDENCE.NORM, under its older name","BINOM.DIST":"The chance of so many hits in a number of tries",BINOMDIST:"The same as BINOM.DIST, under its older name","POISSON.DIST":"The chance of so many events in a time that usually sees a given number",POISSON:"The same as POISSON.DIST, under its older name",DATEVALUE:"Words read as a date",TIMEVALUE:"Words read as a time: a part of a day, 0.5 at noon",DAYS360:"The days between two dates in a year of twelve months of thirty days",YEARFRAC:"The years between two dates, with the part of one left over","NETWORKDAYS.INTL":"How many working days from one date to another, with the free days of the week you say","WORKDAY.INTL":"The date so many working days on, with the free days of the week you say",IPMT:"The interest in one payment of a loan",PPMT:"The part of one payment that pays a loan back",CUMIPMT:"The interest of several payments together",CUMPRINC:"What several payments pay back of a loan together",SLN:"What a thing loses in worth each year, the same every year",SYD:"What a thing loses in worth in a year, more in the first years",DB:"What a thing loses in worth in a year, a fixed share of what is left",DDB:"What a thing loses in worth in a year, at twice the even pace",VDB:"What a thing loses in worth between two moments, at twice the even pace until that is less",EFFECT:"What a yearly rate really comes to when interest is added several times a year",NOMINAL:"The yearly rate named, from what it really comes to",XNPV:"What amounts on given dates are worth on the first of them",XIRR:"The yearly return of amounts paid and received on given dates",MIRR:"The return for each period, with one rate for what is borrowed and one for what is put back to work",RRI:"The growth for each period that leads from one amount to another",PDURATION:"How many periods until an amount has grown to another",FVSCHEDULE:"What an amount grows to at a rate that changes",DOLLARDE:"A price in parts, such as 1.02 for 1 and 2/16, as a plain figure",DOLLARFR:"A plain figure as a price in parts, such as 1.02 for 1 and 2/16",RAND:"A figure by chance from 0 to 1; a new one each time a cell of the sheet changes",RANDBETWEEN:"A whole number by chance between two; a new one each time a cell of the sheet changes",SUMSQ:"Figures squared and added up",SUMXMY2:"The differences of two columns, squared and added up",SUMX2MY2:"The squares of one column less those of another, added up",SUMX2PY2:"The squares of two columns, added up",SERIESSUM:"A row of powers of one figure, each with its own factor, added up",QUOTIENT:"How many whole times one figure goes into another",GCD:"The largest whole number that divides them all",LCM:"The smallest whole number they all divide",FACT:"1 times 2 times 3 and so on up to a number",COMBIN:"In how many ways a few can be chosen from many",COMBINA:"In how many ways a few can be chosen when one may come again",PERMUT:"In how many orders a few can be chosen from many",AGGREGATE:"A sum, an average or a rank that passes errors and hidden rows by","CEILING.MATH":"Up to the next multiple; below zero toward zero","FLOOR.MATH":"Down to the multiple below; below zero away from zero",ROMAN:"A number in Roman numerals",ARABIC:"Roman numerals as a number",BASE:"A number written with other digits, such as 2 or 16 of them",DECIMAL:"A number written with other digits read as a plain one",CONVERT:"A figure in another unit: miles to kilometres, pounds to kilograms",SIN:"The sine of an angle",COS:"The cosine of an angle",TAN:"The tangent of an angle",ASIN:"The angle whose sine this is",ACOS:"The angle whose cosine this is",ATAN:"The angle whose tangent this is",ATAN2:"The angle from the start to a point so far across and so far up",SINH:"The hyperbolic sine",COSH:"The hyperbolic cosine",TANH:"The hyperbolic tangent",RADIANS:"Degrees as radians, which SIN, COS and TAN take",DEGREES:"Radians as degrees",SQRTPI:"The square root of a figure times pi",CONCATENATE:"Words joined, one after the other",FIXED:"A figure rounded and written as words",DOLLAR:"A figure written as dollars, in words",T:"The words of a cell; nothing where it holds a figure",N:"The figure of a cell; 0 where it holds words, 1 for yes",UNICHAR:"The letter or sign of any number, such as 9733 for a star",UNICODE:"The number of the first letter or sign, of any script",VALUETOTEXT:"What a cell shows, as words, an error too",ARRAYTOTEXT:"What several cells show, in one line of words",REGEXTEST:"Whether words hold a pattern, such as three digits",REGEXEXTRACT:"The part of words that fits a pattern",REGEXREPLACE:"Words with what fits a pattern exchanged for others",ENCODEURL:"Words made fit for a web address",TRUE:"Says yes",FALSE:"Says no",ISERR:"Whether a cell holds an error other than not found",ISLOGICAL:"Whether a cell holds yes or no",ISNONTEXT:"Whether a cell holds anything but words",ISFORMULA:"Whether a cell holds a formula",ISREF:"Whether this names a cell",TYPE:"What a cell holds, as a number: 1 a figure, 2 words, 4 yes or no, 16 an error","ERROR.TYPE":"Which error it is, as a number: 2 divided by zero, 7 not found",SHEET:"The number of a tab among the tabs of this data source",SHEETS:"How many tabs this data source has",CELL:"Something about a cell: its address, its row, its column, what it holds",DSUM:"Adds up a column for the rows that fit a small table of conditions",DCOUNT:"Counts the figures of the rows that fit a small table of conditions",DCOUNTA:"Counts the filled cells of the rows that fit a small table of conditions",DAVERAGE:"The average of a column for the rows that fit a small table of conditions",DMAX:"The largest figure of the rows that fit a small table of conditions",DMIN:"The smallest figure of the rows that fit a small table of conditions",DGET:"The one value of the row that fits a small table of conditions",FILTER:"The rows of a list that pass a test",SORT:"A list put in order",SORTBY:"A list put in order by other columns",UNIQUE:"Each value of a list once",SEQUENCE:"Numbers in a row: 1, 2, 3 and on",TRANSPOSE:"A list turned: its rows as columns",TAKE:"The first or the last rows of a list",DROP:"A list without its first or last rows",CHOOSECOLS:"Some columns of a list, in the order you say",CHOOSEROWS:"Some rows of a list, in the order you say",VSTACK:"Lists put one under the other",HSTACK:"Lists put side by side",TOCOL:"All cells of a range in one column",TOROW:"All cells of a range in one row",WRAPROWS:"A long line folded into rows of so many",WRAPCOLS:"A long line folded into columns of so many",EXPAND:"A list made larger, its new cells filled",TEXTSPLIT:"Words cut at a sign, each piece in its own cell",RANDARRAY:"Figures by chance, as many cells as you say",FREQUENCY:"How many figures fall in each range","MODE.MULT":"Every figure that is met most often",MMULT:"Two tables of figures multiplied as matrices",TREND:"What to expect, by the straight line through what is known",GROWTH:"What to expect, by the curve of steady growth",LINEST:"The slope and the start of the straight line through figures",LET:"A formula with names of its own for its parts",LAMBDA:"A function of your own, made in the formula",MAP:"One answer for each cell, by a function of your own",REDUCE:"All cells brought down to one answer, step by step",SCAN:"A running answer: one after each cell",BYROW:"One answer for each row of a list",BYCOL:"One answer for each column of a list",MAKEARRAY:"A table worked out from the numbers of its rows and columns",ISOMITTED:"Whether a part of your own function was left out",GROUPBY:"A list grouped and added up, with its totals",PIVOTBY:"A list grouped down and across, with its totals",PERCENTOF:"Which share some figures are of all"};var aq={SUM:"=SUM(B2:B9)",AVERAGE:"=AVERAGE(B2:B9)",MIN:"=MIN(B2:B9)",MAX:"=MAX(B2:B9)",COUNT:"=COUNT(B2:B9)",COUNTA:"=COUNTA(A2:A9)",IF:"=IF(B2>10,\"High\",\"Low\")",AND:"=AND(B2>1,C2>1)",OR:"=OR(B2>1,C2>1)",ROUND:"=ROUND(B2,1)",ABS:"=ABS(B2)",SUMIF:"=SUMIF(A2:A9,\"North\",B2:B9)",COUNTIF:"=COUNTIF(A2:A9,\"North\")",AVERAGEIF:"=AVERAGEIF(A2:A9,\"North\",B2:B9)",IFERROR:"=IFERROR(B2/C2,\"\")",VLOOKUP:"=VLOOKUP(A2,F2:H9,3,FALSE)",XLOOKUP:"=XLOOKUP(A2,F2:F9,G2:G9)",INDEX:"=INDEX(A2:C9,2,3)",MATCH:"=MATCH(A2,F2:F9,0)",TEXT:"=TEXT(B2,\"#,##0.0\")",CONCAT:"=CONCAT(A2,\" \",B2)",LEFT:"=LEFT(A2,3)",RIGHT:"=RIGHT(A2,3)",MID:"=MID(A2,2,3)",LEN:"=LEN(A2)",TODAY:"=TODAY()",DATE:"=DATE(2026,12,31)",ROUNDUP:"=ROUNDUP(B2,0)",ROUNDDOWN:"=ROUNDDOWN(B2,0)",INT:"=INT(B2)",MOD:"=MOD(B2,2)",POWER:"=POWER(B2,2)",SQRT:"=SQRT(B2)",MEDIAN:"=MEDIAN(B2:B9)",PRODUCT:"=PRODUCT(B2:D2)",COUNTBLANK:"=COUNTBLANK(B2:B9)",NOT:"=NOT(B2>10)",IFS:"=IFS(B2>20,\"High\",B2>10,\"Medium\",TRUE,\"Low\")",ISBLANK:"=ISBLANK(B2)",ISNUMBER:"=ISNUMBER(B2)",ISTEXT:"=ISTEXT(B2)",TRIM:"=TRIM(A2)",UPPER:"=UPPER(A2)",LOWER:"=LOWER(A2)",PROPER:"=PROPER(A2)",SUBSTITUTE:"=SUBSTITUTE(A2,\"-\",\" \")",FIND:"=FIND(\"-\",A2)",VALUE:"=VALUE(A2)",TEXTJOIN:"=TEXTJOIN(\", \",TRUE,A2:A9)",YEAR:"=YEAR(D2)",MONTH:"=MONTH(D2)",DAY:"=DAY(D2)",WEEKDAY:"=WEEKDAY(D2,2)",DAYS:"=DAYS(E2,D2)",DATEDIF:"=DATEDIF(D2,E2,\"M\")",EDATE:"=EDATE(D2,3)",EOMONTH:"=EOMONTH(D2,0)",SUMIFS:"=SUMIFS(C2:C9,A2:A9,\"North\",B2:B9,\">10\")",COUNTIFS:"=COUNTIFS(A2:A9,\"North\",B2:B9,\">10\")",AVERAGEIFS:"=AVERAGEIFS(C2:C9,A2:A9,\"North\",B2:B9,\">10\")",RANK:"=RANK(B2,$B$2:$B$9)",MAXIFS:"=MAXIFS(B2:B9,A2:A9,\"North\")",MINIFS:"=MINIFS(B2:B9,A2:A9,\"North\")",SUMPRODUCT:"=SUMPRODUCT(B2:B9,C2:C9)",SUBTOTAL:"=SUBTOTAL(9,B2:B9)",LARGE:"=LARGE(B2:B9,2)",SMALL:"=SMALL(B2:B9,2)",PERCENTILE:"=PERCENTILE(B2:B9,90%)",QUARTILE:"=QUARTILE(B2:B9,1)",MODE:"=MODE(B2:B9)",STDEV:"=STDEV(B2:B9)",STDEVP:"=STDEVP(B2:B9)","STDEV.S":"=STDEV.S(B2:B9)","STDEV.P":"=STDEV.P(B2:B9)",VAR:"=VAR(B2:B9)",VARP:"=VARP(B2:B9)","VAR.S":"=VAR.S(B2:B9)","VAR.P":"=VAR.P(B2:B9)",GEOMEAN:"=GEOMEAN(B2:B9)-1",IFNA:"=IFNA(XLOOKUP(A2,F2:F9,G2:G9),\"Not found\")",SWITCH:"=SWITCH(A2,\"N\",\"North\",\"S\",\"South\",\"Other\")",CHOOSE:"=CHOOSE(B2,\"Low\",\"Medium\",\"High\")",XOR:"=XOR(B2>1,C2>1)",ISERROR:"=ISERROR(B2)",ISNA:"=ISNA(B2)",ISEVEN:"=ISEVEN(B2)",ISODD:"=ISODD(B2)",NA:"=NA()",HLOOKUP:"=HLOOKUP(\"March\",A1:M9,3,FALSE)",LOOKUP:"=LOOKUP(B2,F2:F9,G2:G9)",ROW:"=ROW()",COLUMN:"=COLUMN()",ROWS:"=ROWS(A2:A9)",COLUMNS:"=COLUMNS(A1:D1)",CEILING:"=CEILING(B2,5)",FLOOR:"=FLOOR(B2,5)",MROUND:"=MROUND(B2,5)",TRUNC:"=TRUNC(B2,1)",SIGN:"=SIGN(B2)",EVEN:"=EVEN(B2)",ODD:"=ODD(B2)",EXP:"=EXP(B2)",LN:"=LN(B2)",LOG:"=LOG(B2,2)",LOG10:"=LOG10(B2)",PI:"=PI()*B2^2",SEARCH:"=SEARCH(\"north\",A2)",REPLACE:"=REPLACE(A2,1,2,\"AB\")",EXACT:"=EXACT(A2,B2)",REPT:"=REPT(\"*\",B2)",CHAR:"=CHAR(65)",CODE:"=CODE(A2)",CLEAN:"=CLEAN(A2)",TEXTBEFORE:"=TEXTBEFORE(A2,\"-\")",TEXTAFTER:"=TEXTAFTER(A2,\"-\")",NUMBERVALUE:"=NUMBERVALUE(A2,\",\",\".\")",NOW:"=NOW()",TIME:"=TIME(14,30,0)",HOUR:"=HOUR(D2)",MINUTE:"=MINUTE(D2)",SECOND:"=SECOND(D2)",WEEKNUM:"=WEEKNUM(D2,2)",ISOWEEKNUM:"=ISOWEEKNUM(D2)",WORKDAY:"=WORKDAY(D2,10,H2:H9)",NETWORKDAYS:"=NETWORKDAYS(D2,E2,H2:H9)",PMT:"=PMT(5%/12,36,10000)",PV:"=PV(5%,10,-1000)",FV:"=FV(5%/12,120,-200)",NPER:"=NPER(5%/12,-300,10000)",RATE:"=RATE(36,-300,10000)*12",NPV:"=NPV(8%,B3:B9)+B2",IRR:"=IRR(B2:B9)",XMATCH:"=XMATCH(A2,F2:F9)",OFFSET:"=SUM(OFFSET(B1,1,0,3,1))",INDIRECT:"=INDIRECT(\"B\"&A2)",ADDRESS:"=ADDRESS(2,3)",AREAS:"=AREAS((A2:A9,C2:C9))",FORMULATEXT:"=FORMULATEXT(B2)",HYPERLINK:"=HYPERLINK(\"https://example.org\",\"Read more\")",AVERAGEA:"=AVERAGEA(B2:B9)",MAXA:"=MAXA(B2:B9)",MINA:"=MINA(B2:B9)",STDEVA:"=STDEVA(B2:B9)",VARA:"=VARA(B2:B9)","MODE.SNGL":"=MODE.SNGL(B2:B9)","RANK.EQ":"=RANK.EQ(B2,$B$2:$B$9)","RANK.AVG":"=RANK.AVG(B2,$B$2:$B$9)","PERCENTILE.INC":"=PERCENTILE.INC(B2:B9,90%)","PERCENTILE.EXC":"=PERCENTILE.EXC(B2:B9,75%)","QUARTILE.INC":"=QUARTILE.INC(B2:B9,1)","QUARTILE.EXC":"=QUARTILE.EXC(B2:B9,1)",PERCENTRANK:"=PERCENTRANK(B2:B9,B2)","PERCENTRANK.INC":"=PERCENTRANK.INC(B2:B9,B2)","PERCENTRANK.EXC":"=PERCENTRANK.EXC(B2:B9,B2)",CORREL:"=CORREL(B2:B9,C2:C9)",PEARSON:"=PEARSON(B2:B9,C2:C9)",RSQ:"=RSQ(B2:B9,C2:C9)",SLOPE:"=SLOPE(B2:B9,C2:C9)",INTERCEPT:"=INTERCEPT(B2:B9,C2:C9)",STEYX:"=STEYX(B2:B9,C2:C9)",FORECAST:"=FORECAST(B9,C2:C8,B2:B8)","FORECAST.LINEAR":"=FORECAST.LINEAR(B9,C2:C8,B2:B8)","COVARIANCE.P":"=COVARIANCE.P(B2:B9,C2:C9)","COVARIANCE.S":"=COVARIANCE.S(B2:B9,C2:C9)",COVAR:"=COVAR(B2:B9,C2:C9)",TRIMMEAN:"=TRIMMEAN(B2:B9,20%)",HARMEAN:"=HARMEAN(B2:B9)",AVEDEV:"=AVEDEV(B2:B9)",DEVSQ:"=DEVSQ(B2:B9)",SKEW:"=SKEW(B2:B9)",KURT:"=KURT(B2:B9)",STANDARDIZE:"=STANDARDIZE(B2,AVERAGE($B$2:$B$9),STDEV($B$2:$B$9))","NORM.DIST":"=NORM.DIST(B2,40,1.5,TRUE)",NORMDIST:"=NORMDIST(B2,40,1.5,TRUE)","NORM.INV":"=NORM.INV(90%,40,1.5)",NORMINV:"=NORMINV(90%,40,1.5)","NORM.S.DIST":"=NORM.S.DIST(1.96,TRUE)",NORMSDIST:"=NORMSDIST(1.96)","NORM.S.INV":"=NORM.S.INV(97.5%)",NORMSINV:"=NORMSINV(97.5%)","CONFIDENCE.NORM":"=CONFIDENCE.NORM(5%,2.5,50)",CONFIDENCE:"=CONFIDENCE(5%,2.5,50)","BINOM.DIST":"=BINOM.DIST(6,10,50%,FALSE)",BINOMDIST:"=BINOMDIST(6,10,50%,FALSE)","POISSON.DIST":"=POISSON.DIST(2,5,FALSE)",POISSON:"=POISSON(2,5,FALSE)",DATEVALUE:"=DATEVALUE(\"22 May 2026\")",TIMEVALUE:"=TIMEVALUE(\"14:30\")",DAYS360:"=DAYS360(D2,E2)",YEARFRAC:"=YEARFRAC(D2,E2,1)","NETWORKDAYS.INTL":"=NETWORKDAYS.INTL(D2,E2,7,H2:H9)","WORKDAY.INTL":"=WORKDAY.INTL(D2,10,7,H2:H9)",IPMT:"=IPMT(5%/12,1,36,10000)",PPMT:"=PPMT(5%/12,1,36,10000)",CUMIPMT:"=CUMIPMT(5%/12,36,10000,1,12,0)",CUMPRINC:"=CUMPRINC(5%/12,36,10000,1,12,0)",SLN:"=SLN(30000,7500,10)",SYD:"=SYD(30000,7500,10,1)",DB:"=DB(30000,7500,10,1)",DDB:"=DDB(30000,7500,10,1)",VDB:"=VDB(30000,7500,10,0,2)",EFFECT:"=EFFECT(5.25%,4)",NOMINAL:"=NOMINAL(5.35%,4)",XNPV:"=XNPV(9%,B2:B9,D2:D9)",XIRR:"=XIRR(B2:B9,D2:D9)",MIRR:"=MIRR(B2:B9,10%,12%)",RRI:"=RRI(8,10000,11000)",PDURATION:"=PDURATION(2.5%,2000,2200)",FVSCHEDULE:"=FVSCHEDULE(1000,C2:C9)",DOLLARDE:"=DOLLARDE(1.02,16)",DOLLARFR:"=DOLLARFR(1.125,16)",RAND:"=RAND()",RANDBETWEEN:"=RANDBETWEEN(1,100)",SUMSQ:"=SUMSQ(B2:B9)",SUMXMY2:"=SUMXMY2(B2:B9,C2:C9)",SUMX2MY2:"=SUMX2MY2(B2:B9,C2:C9)",SUMX2PY2:"=SUMX2PY2(B2:B9,C2:C9)",SERIESSUM:"=SERIESSUM(B2,0,2,C2:C9)",QUOTIENT:"=QUOTIENT(B2,C2)",GCD:"=GCD(B2,C2)",LCM:"=LCM(B2,C2)",FACT:"=FACT(5)",COMBIN:"=COMBIN(8,2)",COMBINA:"=COMBINA(8,2)",PERMUT:"=PERMUT(8,2)",AGGREGATE:"=AGGREGATE(9,6,B2:B9)","CEILING.MATH":"=CEILING.MATH(B2,5)","FLOOR.MATH":"=FLOOR.MATH(B2,5)",ROMAN:"=ROMAN(2026)",ARABIC:"=ARABIC(\"MMXXVI\")",BASE:"=BASE(B2,2)",DECIMAL:"=DECIMAL(\"FF\",16)",CONVERT:"=CONVERT(B2,\"mi\",\"km\")",SIN:"=SIN(RADIANS(30))",COS:"=COS(RADIANS(60))",TAN:"=TAN(RADIANS(45))",ASIN:"=DEGREES(ASIN(0.5))",ACOS:"=DEGREES(ACOS(0.5))",ATAN:"=DEGREES(ATAN(1))",ATAN2:"=DEGREES(ATAN2(1,1))",SINH:"=SINH(1)",COSH:"=COSH(1)",TANH:"=TANH(1)",RADIANS:"=RADIANS(180)",DEGREES:"=DEGREES(PI())",SQRTPI:"=SQRTPI(B2)",CONCATENATE:"=CONCATENATE(A2,\" \",B2)",FIXED:"=FIXED(B2,1)",DOLLAR:"=DOLLAR(B2)",T:"=T(A2)",N:"=N(B2)",UNICHAR:"=UNICHAR(9733)",UNICODE:"=UNICODE(A2)",VALUETOTEXT:"=VALUETOTEXT(B2)",ARRAYTOTEXT:"=ARRAYTOTEXT(A2:A9)",REGEXTEST:"=REGEXTEST(A2,\"[0-9]{3}\")",REGEXEXTRACT:"=REGEXEXTRACT(A2,\"[0-9]+\")",REGEXREPLACE:"=REGEXREPLACE(A2,\"[0-9]+\",\"#\")",ENCODEURL:"=ENCODEURL(A2)",TRUE:"=TRUE()",FALSE:"=FALSE()",ISERR:"=ISERR(B2)",ISLOGICAL:"=ISLOGICAL(B2)",ISNONTEXT:"=ISNONTEXT(B2)",ISFORMULA:"=ISFORMULA(B2)",ISREF:"=ISREF(INDIRECT(A2))",TYPE:"=TYPE(B2)","ERROR.TYPE":"=ERROR.TYPE(B2)",SHEET:"=SHEET()",SHEETS:"=SHEETS()",CELL:"=CELL(\"address\",B2)",DSUM:"=DSUM(A1:C9,\"Amount\",F1:F2)",DCOUNT:"=DCOUNT(A1:C9,\"Amount\",F1:F2)",DCOUNTA:"=DCOUNTA(A1:C9,\"Name\",F1:F2)",DAVERAGE:"=DAVERAGE(A1:C9,\"Amount\",F1:F2)",DMAX:"=DMAX(A1:C9,\"Amount\",F1:F2)",DMIN:"=DMIN(A1:C9,\"Amount\",F1:F2)",DGET:"=DGET(A1:C9,\"Amount\",F1:F2)",FILTER:"=FILTER(A2:B9,A2:A9=\"North\")",SORT:"=SORT(A2:B9,2,-1)",SORTBY:"=SORTBY(A2:A9,B2:B9,-1)",UNIQUE:"=UNIQUE(A2:A9)",SEQUENCE:"=SEQUENCE(5)",TRANSPOSE:"=TRANSPOSE(A2:B9)",TAKE:"=TAKE(A2:B9,3)",DROP:"=DROP(A2:B9,1)",CHOOSECOLS:"=CHOOSECOLS(A2:C9,3,1)",CHOOSEROWS:"=CHOOSEROWS(A2:C9,1,3)",VSTACK:"=VSTACK(A2:B4,A6:B9)",HSTACK:"=HSTACK(A2:A9,C2:C9)",TOCOL:"=TOCOL(A2:B9,1)",TOROW:"=TOROW(A2:B4)",WRAPROWS:"=WRAPROWS(A2:A9,3,\"\")",WRAPCOLS:"=WRAPCOLS(A2:A9,3,\"\")",EXPAND:"=EXPAND(A2:B3,4,2,\"\")",TEXTSPLIT:"=TEXTSPLIT(\"a-b-c\",\"-\")",RANDARRAY:"=RANDARRAY(3,2)",FREQUENCY:"=FREQUENCY(B2:B9,D2:D4)","MODE.MULT":"=MODE.MULT(B2:B9,B2:B9)",MMULT:"=MMULT(B2:C3,B2:C3)",TREND:"=TREND(B2:B9)",GROWTH:"=GROWTH(B2:B4)",LINEST:"=LINEST(B2:B9)",LET:"=LET(total,SUM(B2:B9),total*1.2)",LAMBDA:"=LAMBDA(x,x*2)(5)",MAP:"=MAP(B2:B9,LAMBDA(x,x*2))",REDUCE:"=REDUCE(0,B2:B9,LAMBDA(sum,x,sum+x))",SCAN:"=SCAN(0,B2:B9,LAMBDA(sum,x,sum+x))",BYROW:"=BYROW(B2:C9,SUM)",BYCOL:"=BYCOL(B2:C9,SUM)",MAKEARRAY:"=MAKEARRAY(3,3,LAMBDA(row,col,row*col))",ISOMITTED:"=LAMBDA(x,[y],IF(ISOMITTED(y),x,x+y))(5)",GROUPBY:"=GROUPBY(A2:A9,B2:B9,SUM)",PIVOTBY:"=PIVOTBY(A2:A9,D2:D9,B2:B9,SUM)",PERCENTOF:"=PERCENTOF(B2:B4,B2:B9)"};var am={"=":1,"+":1,"-":1,"*":1,"/":1,"^":1,"&":1,"(":1,",":1,";":1,":":1,"<":1,">":1,"<=":1,">=":1,"<>":1};var T=/^(\$?[A-Za-z]{1,3}\$?[0-9]{1,7}(:\$?[A-Za-z]{1,3}\$?[0-9]{1,7})?|\$?[A-Za-z]{1,3}:\$?[A-Za-z]{1,3}|\$?[0-9]{1,7}:\$?[0-9]{1,7})$/;function aW(a){var b,c;if(a.all){b=a.all==="col"?z(a.c0):String(a.r0+1);c=a.all==="col"?z(a.c1):String(a.r1+1);return b+":"+c;}b=f({r:a.r0,c:a.c0});c=f({r:a.r1,c:a.c1});return b===c?b:b+":"+c;}
-function aU(a,b,name,c){a=typeof a==="string"?a:"";b=Math.floor(+b);name=String(name||"");if(!/^=/.test(a)||!(b>=1&&b<=a.length)||!T.test(name)||name!==name.toUpperCase())return null;var d=b,h=b,e;if(c&&c.b===b&&c.a>=1&&c.a<c.b&&T.test(a.slice(c.a,c.b)))d=c.a;else{if(/^[A-Za-z0-9_.$"]/.test(a.slice(b)))return null;e=o(a.slice(0,b));if(!e)return null;var f=e[e.length-1];if(f&&!(f.k==="op"&&am[f.v]))return null;}
-var g=a.slice(0,d)+name+a.slice(h);if(g.length>H().fm)return null;return{text:g,caret:d+name.length,span:{a:d,b:d+name.length}};}
-function aT(g,j){var d=/^=/.test(g)?o(g):null,c,b,e,f;if(!d)return null;for(c=0;c<d.length;c++){b=d[c];if(b.k!=="ref")continue;e=d[c+1]&&d[c+1].k==="op"&&d[c+1].v===":"&&d[c+2]&&d[c+2].k==="ref"?d[c+2]:b;if(j<b.a||j>e.b){if(e!==b)c+=2;continue;}
+var s=l.PORTAL.cutFpicksFunctionsDoExamples,ax=s.FN_WHY,aj=s.FN_ABOUT,ao=s.FN_EXAMPLE,ay=s.FAR_WHY;var ak={"=":1,"+":1,"-":1,"*":1,"/":1,"^":1,"&":1,"(":1,",":1,";":1,":":1,"<":1,">":1,"<=":1,">=":1,"<>":1};var S=/^(\$?[A-Za-z]{1,3}\$?[0-9]{1,7}(:\$?[A-Za-z]{1,3}\$?[0-9]{1,7})?|\$?[A-Za-z]{1,3}:\$?[A-Za-z]{1,3}|\$?[0-9]{1,7}:\$?[0-9]{1,7})$/;function aU(a){var b,c;if(a.all){b=a.all==="col"?y(a.c0):String(a.r0+1);c=a.all==="col"?y(a.c1):String(a.r1+1);return b+":"+c;}b=f({r:a.r0,c:a.c0});c=f({r:a.r1,c:a.c1});return b===c?b:b+":"+c;}
+function aS(a,b,name,c){a=typeof a==="string"?a:"";b=Math.floor(+b);name=String(name||"");if(!/^=/.test(a)||!(b>=1&&b<=a.length)||!S.test(name)||name!==name.toUpperCase())return null;var d=b,h=b,e;if(c&&c.b===b&&c.a>=1&&c.a<c.b&&S.test(a.slice(c.a,c.b)))d=c.a;else{if(/^[A-Za-z0-9_.$"]/.test(a.slice(b)))return null;e=p(a.slice(0,b));if(!e)return null;var f=e[e.length-1];if(f&&!(f.k==="op"&&ak[f.v]))return null;}
+var g=a.slice(0,d)+name+a.slice(h);if(g.length>G().fm)return null;return{text:g,caret:d+name.length,span:{a:d,b:d+name.length}};}
+function aR(g,j){var d=/^=/.test(g)?p(g):null,c,b,e,f;if(!d)return null;for(c=0;c<d.length;c++){b=d[c];if(b.k!=="ref")continue;e=d[c+1]&&d[c+1].k==="op"&&d[c+1].v===":"&&d[c+2]&&d[c+2].k==="ref"?d[c+2]:b;if(j<b.a||j>e.b){if(e!==b)c+=2;continue;}
 var h=!b.ar&&!b.ac?[true,true]:b.ar&&b.ac?[true,false]:b.ar?[false,true]:[false,false],i=function(b){return a.ref({all:b.all,r:b.r,c:b.c,ar:h[0],ac:h[1]});};if(b.all)h=[b.all==="row"?!b.ar:true,b.all==="col"?!b.ac:true];f=i(b)+(e===b?"":":"+i(e));return{text:g.slice(0,b.a)+f+g.slice(e.b),caret:b.a+f.length};}
 return null;}
-var N=16384,O=1048576,as=8192,ar={"#CYCLE!":1,"#ERROR!":1};function aK(f,a){var c={},d=[],e=!!a.total||!!a.cells,b=function(c,f){if(!c||typeof c!=="object")return;if(c.k==="fn"){c.args.forEach(function(a){b(a,c);});return;}if(c.k!=="rng"){b(c.a,f);b(c.b,f);return;}if(c.a.all!=="col")return;var h=false,g,i=f&&(/^(COUNTBLANK|SUMPRODUCT)$/.test(f.n)||(/^COUNTIFS?$/.test(f.n)&&f.args.some(function(a){return a.k==="s"&&(/^(=|<>)|[*?]/.test(a.v)||!a.v);})));for(g=Math.min(c.a.c,c.b.c);g<=Math.max(c.a.c,c.b.c);g++)h=h||a.fig(g);if(i||(h&&!c.top))e=true;d.push(c);};b(p(f),null);d.forEach(function(d){var b=d.top===2?[0,a.n]:e&&[d.top?0:a.a,a.z];if(b&&b[1]>b[0]){c[d.a.a]=b[0];c[d.b.a]=b[1]-1;}});return c;}
-var ap=/^(MIN|MAX|AVERAGE|MEDIAN|MODE|LARGE|SMALL|RANK|COUNT|COUNTA|COUNTBLANK|COUNTIFS?|MAXIFS|MINIFS|AVERAGEIFS?|SUMIFS?|XLOOKUP|VLOOKUP|LOOKUP|INDEX|MATCH|ROWS?|COLUMNS?|IF|IFS|IFERROR|IFNA|AND|OR|NOT|DAY|MONTH|YEAR|WEEKDAY|WEEKNUM|ISOWEEKNUM|EDATE|EOMONTH|DATEDIF|DAYS|NETWORKDAYS|WORKDAY|XMATCH|OFFSET|AREAS|ISREF|ISFORMULA|RANK\.EQ|RANK\.AVG|MODE\.SNGL|DAYS360|YEARFRAC|NETWORKDAYS\.INTL|WORKDAY\.INTL|XNPV|XIRR|SORT|SORTBY|FILTER|UNIQUE|TAKE|DROP|CHOOSECOLS|CHOOSEROWS|VSTACK|HSTACK|TOCOL|TOROW|WRAPROWS|WRAPCOLS|EXPAND|TRANSPOSE|ISNUMBER|ISTEXT|ISNONTEXT|TYPE|T)$/;var R=/^(INDEX|OFFSET|SORT|SORTBY|FILTER|UNIQUE|TAKE|DROP|CHOOSECOLS|CHOOSEROWS|TOCOL|TOROW|WRAPROWS|WRAPCOLS|EXPAND|TRANSPOSE)$/,Q=/^(IF|IFS|IFERROR|IFNA|SWITCH|CHOOSE|XLOOKUP|VLOOKUP|HLOOKUP|LOOKUP|VSTACK|HSTACK)$/;var M={"=":1,"<>":1,"<":1,">":1,"<=":1,">=":1},ay={MATCH:1,XMATCH:1,XLOOKUP:1,VLOOKUP:1,HLOOKUP:1,LOOKUP:1},D=/^(COUNT|SUM|AVERAGE|MAX|MIN)IFS?$/,ax=/^(COUNTA|COUNTBLANK|ROWS?|COLUMNS?|INDEX|OFFSET|IF|IFS|IFERROR|IFNA|CHOOSE|LEN|LEFT|RIGHT|MID|UPPER|LOWER|PROPER|TRIM|CLEAN|CONCAT|CONCATENATE|TEXTJOIN|SUBSTITUTE|REPLACE|FIND|SEARCH|EXACT|ISNUMBER|ISTEXT|ISNONTEXT|TYPE|T|ISBLANK|ISERROR|ISERR|ISNA|SUM|SORTBY|FILTER|TAKE|DROP|CHOOSECOLS|CHOOSEROWS|TOCOL|TOROW|TRANSPOSE|VSTACK|HSTACK)$/;function j(a,f){var c,e,d,b=0;if(!a)return 0;if(a.k==="one")return j(a.a,f);if(a.k==="fn"){(R.test(a.n)?a.args.slice(0,1):Q.test(a.n)?a.args:[]).forEach(function(a){b=b||j(a,f);});return b;}
+var M=16384,N=1048576,aq=8192,ap={"#CYCLE!":1,"#ERROR!":1};function aI(f,a){var c={},d=[],e=!!a.total||!!a.cells,b=function(c,f){if(!c||typeof c!=="object")return;if(c.k==="fn"){c.args.forEach(function(a){b(a,c);});return;}if(c.k!=="rng"){b(c.a,f);b(c.b,f);return;}if(c.a.all!=="col")return;var h=false,g,i=f&&(/^(COUNTBLANK|SUMPRODUCT)$/.test(f.n)||(/^COUNTIFS?$/.test(f.n)&&f.args.some(function(a){return a.k==="s"&&(/^(=|<>)|[*?]/.test(a.v)||!a.v);})));for(g=Math.min(c.a.c,c.b.c);g<=Math.max(c.a.c,c.b.c);g++)h=h||a.fig(g);if(i||(h&&!c.top))e=true;d.push(c);};b(q(f),null);d.forEach(function(d){var b=d.top===2?[0,a.n]:e&&[d.top?0:a.a,a.z];if(b&&b[1]>b[0]){c[d.a.a]=b[0];c[d.b.a]=b[1]-1;}});return c;}
+var an=/^(MIN|MAX|AVERAGE|MEDIAN|MODE|LARGE|SMALL|RANK|COUNT|COUNTA|COUNTBLANK|COUNTIFS?|MAXIFS|MINIFS|AVERAGEIFS?|SUMIFS?|XLOOKUP|VLOOKUP|LOOKUP|INDEX|MATCH|ROWS?|COLUMNS?|IF|IFS|IFERROR|IFNA|AND|OR|NOT|DAY|MONTH|YEAR|WEEKDAY|WEEKNUM|ISOWEEKNUM|EDATE|EOMONTH|DATEDIF|DAYS|NETWORKDAYS|WORKDAY|XMATCH|OFFSET|AREAS|ISREF|ISFORMULA|RANK\.EQ|RANK\.AVG|MODE\.SNGL|DAYS360|YEARFRAC|NETWORKDAYS\.INTL|WORKDAY\.INTL|XNPV|XIRR|SORT|SORTBY|FILTER|UNIQUE|TAKE|DROP|CHOOSECOLS|CHOOSEROWS|VSTACK|HSTACK|TOCOL|TOROW|WRAPROWS|WRAPCOLS|EXPAND|TRANSPOSE|ISNUMBER|ISTEXT|ISNONTEXT|TYPE|T)$/;var Q=/^(INDEX|OFFSET|SORT|SORTBY|FILTER|UNIQUE|TAKE|DROP|CHOOSECOLS|CHOOSEROWS|TOCOL|TOROW|WRAPROWS|WRAPCOLS|EXPAND|TRANSPOSE)$/,P=/^(IF|IFS|IFERROR|IFNA|SWITCH|CHOOSE|XLOOKUP|VLOOKUP|HLOOKUP|LOOKUP|VSTACK|HSTACK)$/;var L={"=":1,"<>":1,"<":1,">":1,"<=":1,">=":1},aw={MATCH:1,XMATCH:1,XLOOKUP:1,VLOOKUP:1,HLOOKUP:1,LOOKUP:1},C=/^(COUNT|SUM|AVERAGE|MAX|MIN)IFS?$/,av=/^(COUNTA|COUNTBLANK|ROWS?|COLUMNS?|INDEX|OFFSET|IF|IFS|IFERROR|IFNA|CHOOSE|LEN|LEFT|RIGHT|MID|UPPER|LOWER|PROPER|TRIM|CLEAN|CONCAT|CONCATENATE|TEXTJOIN|SUBSTITUTE|REPLACE|FIND|SEARCH|EXACT|ISNUMBER|ISTEXT|ISNONTEXT|TYPE|T|ISBLANK|ISERROR|ISERR|ISNA|SUM|SORTBY|FILTER|TAKE|DROP|CHOOSECOLS|CHOOSEROWS|TOCOL|TOROW|TRANSPOSE|VSTACK|HSTACK)$/;function j(a,f){var c,e,d,b=0;if(!a)return 0;if(a.k==="one")return j(a.a,f);if(a.k==="fn"){(Q.test(a.n)?a.args.slice(0,1):P.test(a.n)?a.args:[]).forEach(function(a){b=b||j(a,f);});return b;}
 c=a.k==="ref"?a:a.k==="rng"?a.a:null;e=a.k==="rng"?a.b:a;if(c)for(d=Math.min(c.c,e.c);!b&&d<=Math.max(c.c,e.c)&&(c.all!=="row"||d<200);d++)b=f(d)||0;return b;}
-var aw=/^(ISNUMBER|ISTEXT|ISNONTEXT|TYPE|T)$/;var an=/^\s*(?:[<>=]{1,2})?\s*\d{1,2}([-\/.])\d{1,2}\1\d{2,4}\s*$/;function A(a){return!!a&&a.k==="s"&&!!r.PORTAL.formula.dayOf(a.v);}
-function aL(a){return a&&a.k==="rng"&&!a.a.all?{k:"rng",a:a.a,b:{c:a.a.c}}:a;}
-var au=/^(COUNTA|COUNTBLANK|ROWS?|COLUMNS?|INDEX|OFFSET|IF|IFS|IFERROR|IFNA|CHOOSE|LEN|LEFT|RIGHT|MID|UPPER|LOWER|PROPER|TRIM|CLEAN|CONCAT|CONCATENATE|TEXTJOIN|SUBSTITUTE|REPLACE|FIND|SEARCH|EXACT|ISBLANK|ISERROR|ISERR|ISNA|HOUR|MINUTE|SECOND|TEXT|VALUE|TIMEVALUE)$/;function aM(t,s,l,q,n,m,k,i){var d=function(a){return!!k&&!!j(a,k);},h=function(a){return!i||!!j(a,i);};var c=function(a){return!!l&&!!j(a,l);},a=function(a){return!!n&&!!j(a,n);},g=function(b){return b.k==="s"?!A(b)||!!r.PORTAL.formula.dayOf(b.v).q:!!a(b);};var b=function(a){if(!a)return false;if(a.k==="one")return b(a.a);if(a.k==="fn")return R.test(a.n)?b(a.args[0])||(a.n==="FILTER"&&b(a.args[2])):Q.test(a.n)&&a.args.some(b);return!!j(a,s);};var f=function(b){var a=[];if(m)b.forEach(function(b){j(b,function(b){a.push(b);return 0;});});return a.length>0&&m(a);};var o=function(e){var i=e.args,j;if(e.k==="op"){if(M[e.o]===1&&(d(e.a)||d(e.b)))return false;if(M[e.o]!==1)return e.o==="&"||!(a(e.a)||a(e.b));if(c(e.a)||c(e.b)||((e.o==="="||e.o==="<>")&&f([e.a,e.b])))return false;if(a(e.a)||a(e.b))return(e.o==="="||e.o==="<>")&&g(e.a)&&g(e.b);return!(A(e.a)&&/^(fn|op|n|neg|pct|call)$/.test(e.b.k))&&!(A(e.b)&&/^(fn|op|n|neg|pct|call)$/.test(e.a.k));}
-if(e.k==="neg"||e.k==="pct")return!a(e.a);if(e.k!=="fn")return true;if(q&&i.some(c))return false;if(e.n==="SWITCH")return!i.some(function(d,b){return(!b||b%2===1)&&(c(d)||a(d));})&&!f(i.filter(function(b,a){return!a||a%2===1;}));if(ay[e.n]){j=/^[VH]/.test(e.n)?aL(i[1]):i[1];if(d(i[0])||d(j))return false;if(c(i[0])||c(j)||(A(i[0])&&b(j))||f([i[0],j]))return false;if(!a(i[0])&&!a(j))return true;j=e.n==="XLOOKUP"?i[4]:e.n==="LOOKUP"?{v:1}:i[e.n==="MATCH"||e.n==="XMATCH"?2:3];return g(i[0])&&(e.n==="XLOOKUP"||e.n==="XMATCH"?!j||j.k==="nil"||j.v===0:!!j&&(j.v===0||j.v===false));}
-if(!au.test(e.n)&&i.some(d))return false;if(aw.test(e.n)&&i.some(function(a){return c(a);}))return false;if(D.test(e.n))for(j=/IFS$/.test(e.n)&&e.n!=="COUNTIFS"?1:0;j+1<i.length;j+=2){var k=i[j+1],l=k.k==="op"&&k.o==="&"&&k.a.k==="s";if((k.k==="ref"||(l&&!/^\s*[<>](?!>)/.test(k.a.v)))&&h(i[j])&&f([i[j],l?k.b:k]))return false;}
-if(D.test(e.n)&&i.some(function(a){return a.k==="s"&&an.test(a.v);})&&i.some(b))return false;if(!i.some(a))return true;if(D.test(e.n)){j=/IFS$/.test(e.n)?(e.n==="COUNTIFS"?0:1):0;return i.every(function(f,c){var d=a(f),b=i[c+1];if(!d)return true;if(c<j||(j===0&&!/IFS$/.test(e.n)&&c===2))return!/^(AVERAGE|MAX|MIN)/.test(e.n);if((c-j)%2)return true;return!!b&&(b.k==="s"?!/^\s*[<>](?!>)/.test(b.v):!!a(b));});}
-return ax.test(e.n);};var e=function(a){if(!a||typeof a!=="object")return true;if(!o(a))return false;if(a.k==="fn")return a.args.every(function(d,c){return e(d)&&(!b(d)||(ap.test(a.n)&&!(a.n==="SUMIF"&&(c===2||a.args.length<3))&&!(a.n==="SUMIFS"&&!c)));})&&!(/^COUNTIFS?$/.test(a.n)&&a.args.some(b)&&a.args.some(function(a){return a.k==="s"&&/[*?]/.test(a.v);}));if(a.k==="op")return e(a.a)&&e(a.b)&&!((b(a.a)||b(a.b))&&(a.o==="&"||a.a.k==="s"||a.b.k==="s"));return a.k==="rng"||a.k==="ref"||e(a.a);};return e(p(t));}
-var ao=/^(SUBTOTAL|AGGREGATE|COUNTBLANK|RANK(\.EQ|\.AVG)?|(COUNT|SUM|AVERAGE|MAX|MIN)IFS?|D(SUM|COUNTA?|AVERAGE|MAX|MIN|GET|PRODUCT|STDEVP?|VARP?))$/;function aO(f,l){if(typeof f!=="string"||f.length>as+1||!aN(f))return null;if(/HSTACK/i.test(f)&&c.fmSome(p(f),function(a){return a.k==="fn"&&ao.test(a.n)&&a.args.some(function(a){return a.k==="fn"&&a.n==="HSTACK";});}))return null;var b=o(f),e="",d,a,q,g,k,h={},j={},m=0,n;if(!b||!b.length)return null;k=l&&/:/.test(f)?aK(f,l):{};if(l&&l.cells&&b.some(function(a){return a.k==="ref"&&a.all==="row";}))return null;c.fmSome(p(f),function(a){if(a.k==="fn"&&(a.n==="LET"||a.n==="LAMBDA"))a.args.forEach(function(a){if(a.k==="nm"&&a.n)h[a.n]=a.opt?2:h[a.n]||1;});return false;});var r=function(a){var c=b[a],d=0;if(c&&c.k==="id")a++;else if(c&&c.k==="ref")return b[a+1]&&b[a+1].k==="op"&&b[a+1].v===":"?a+2:a;for(;a<b.length;a++){if(b[a].k!=="op")continue;if(b[a].v==="(")d++;else if(b[a].v===")"&&--d<=0)return a;}return b.length-1;};for(d=0;d<b.length;d++){a=b[d];if(a.k==="s")e+=i(a.v);else if(a.k==="n")e+=f.slice(a.a,a.b);else if(a.k==="err"){if(ar[a.v])return null;e+=a.v;}
-else if(a.k==="ref"){if(a.all?(a.all==="col"?a.c>=N:a.r>=O):a.c>=N||a.r>=O)return null;g=f.slice(a.a,a.b).toUpperCase()+(k[a.a]===undefined?"":"$"+(k[a.a]+1));if(b[d+1]&&b[d+1].k==="op"&&b[d+1].v==="#"){e+="_xlfn.ANCHORARRAY("+g+")";d++;}else e+=g;}
-else if(a.k==="id"){if(h[a.v])e+=(h[a.v]===2?"_xlop.":"_xlpm.")+f.slice(a.a,a.b);else if(b[d+1]&&b[d+1].k==="op"&&b[d+1].v==="("){q=at[a.v];g=q[4];if(g===false)return null;e+=typeof g==="string"?g:a.v;}
+var au=/^(ISNUMBER|ISTEXT|ISNONTEXT|TYPE|T)$/;var al=/^\s*(?:[<>=]{1,2})?\s*\d{1,2}([-\/.])\d{1,2}\1\d{2,4}\s*$/;function z(a){return!!a&&a.k==="s"&&!!l.PORTAL.formula.dayOf(a.v);}
+function aJ(a){return a&&a.k==="rng"&&!a.a.all?{k:"rng",a:a.a,b:{c:a.a.c}}:a;}
+var as=/^(COUNTA|COUNTBLANK|ROWS?|COLUMNS?|INDEX|OFFSET|IF|IFS|IFERROR|IFNA|CHOOSE|LEN|LEFT|RIGHT|MID|UPPER|LOWER|PROPER|TRIM|CLEAN|CONCAT|CONCATENATE|TEXTJOIN|SUBSTITUTE|REPLACE|FIND|SEARCH|EXACT|ISBLANK|ISERROR|ISERR|ISNA|HOUR|MINUTE|SECOND|TEXT|VALUE|TIMEVALUE)$/;function aK(t,s,m,r,o,n,k,i){var d=function(a){return!!k&&!!j(a,k);},h=function(a){return!i||!!j(a,i);};var c=function(a){return!!m&&!!j(a,m);},a=function(a){return!!o&&!!j(a,o);},g=function(b){return b.k==="s"?!z(b)||!!l.PORTAL.formula.dayOf(b.v).q:!!a(b);};var b=function(a){if(!a)return false;if(a.k==="one")return b(a.a);if(a.k==="fn")return Q.test(a.n)?b(a.args[0])||(a.n==="FILTER"&&b(a.args[2])):P.test(a.n)&&a.args.some(b);return!!j(a,s);};var f=function(b){var a=[];if(n)b.forEach(function(b){j(b,function(b){a.push(b);return 0;});});return a.length>0&&n(a);};var p=function(e){var i=e.args,j;if(e.k==="op"){if(L[e.o]===1&&(d(e.a)||d(e.b)))return false;if(L[e.o]!==1)return e.o==="&"||!(a(e.a)||a(e.b));if(c(e.a)||c(e.b)||((e.o==="="||e.o==="<>")&&f([e.a,e.b])))return false;if(a(e.a)||a(e.b))return(e.o==="="||e.o==="<>")&&g(e.a)&&g(e.b);return!(z(e.a)&&/^(fn|op|n|neg|pct|call)$/.test(e.b.k))&&!(z(e.b)&&/^(fn|op|n|neg|pct|call)$/.test(e.a.k));}
+if(e.k==="neg"||e.k==="pct")return!a(e.a);if(e.k!=="fn")return true;if(r&&i.some(c))return false;if(e.n==="SWITCH")return!i.some(function(d,b){return(!b||b%2===1)&&(c(d)||a(d));})&&!f(i.filter(function(b,a){return!a||a%2===1;}));if(aw[e.n]){j=/^[VH]/.test(e.n)?aJ(i[1]):i[1];if(d(i[0])||d(j))return false;if(c(i[0])||c(j)||(z(i[0])&&b(j))||f([i[0],j]))return false;if(!a(i[0])&&!a(j))return true;j=e.n==="XLOOKUP"?i[4]:e.n==="LOOKUP"?{v:1}:i[e.n==="MATCH"||e.n==="XMATCH"?2:3];return g(i[0])&&(e.n==="XLOOKUP"||e.n==="XMATCH"?!j||j.k==="nil"||j.v===0:!!j&&(j.v===0||j.v===false));}
+if(!as.test(e.n)&&i.some(d))return false;if(au.test(e.n)&&i.some(function(a){return c(a);}))return false;if(C.test(e.n))for(j=/IFS$/.test(e.n)&&e.n!=="COUNTIFS"?1:0;j+1<i.length;j+=2){var k=i[j+1],l=k.k==="op"&&k.o==="&"&&k.a.k==="s";if((k.k==="ref"||(l&&!/^\s*[<>](?!>)/.test(k.a.v)))&&h(i[j])&&f([i[j],l?k.b:k]))return false;}
+if(C.test(e.n)&&i.some(function(a){return a.k==="s"&&al.test(a.v);})&&i.some(b))return false;if(!i.some(a))return true;if(C.test(e.n)){j=/IFS$/.test(e.n)?(e.n==="COUNTIFS"?0:1):0;return i.every(function(f,c){var d=a(f),b=i[c+1];if(!d)return true;if(c<j||(j===0&&!/IFS$/.test(e.n)&&c===2))return!/^(AVERAGE|MAX|MIN)/.test(e.n);if((c-j)%2)return true;return!!b&&(b.k==="s"?!/^\s*[<>](?!>)/.test(b.v):!!a(b));});}
+return av.test(e.n);};var e=function(a){if(!a||typeof a!=="object")return true;if(!p(a))return false;if(a.k==="fn")return a.args.every(function(d,c){return e(d)&&(!b(d)||(an.test(a.n)&&!(a.n==="SUMIF"&&(c===2||a.args.length<3))&&!(a.n==="SUMIFS"&&!c)));})&&!(/^COUNTIFS?$/.test(a.n)&&a.args.some(b)&&a.args.some(function(a){return a.k==="s"&&/[*?]/.test(a.v);}));if(a.k==="op")return e(a.a)&&e(a.b)&&!((b(a.a)||b(a.b))&&(a.o==="&"||a.a.k==="s"||a.b.k==="s"));return a.k==="rng"||a.k==="ref"||e(a.a);};return e(q(t));}
+var am=/^(SUBTOTAL|AGGREGATE|COUNTBLANK|RANK(\.EQ|\.AVG)?|(COUNT|SUM|AVERAGE|MAX|MIN)IFS?|D(SUM|COUNTA?|AVERAGE|MAX|MIN|GET|PRODUCT|STDEVP?|VARP?))$/;function aM(f,l){if(typeof f!=="string"||f.length>aq+1||!aL(f))return null;if(/HSTACK/i.test(f)&&c.fmSome(q(f),function(a){return a.k==="fn"&&am.test(a.n)&&a.args.some(function(a){return a.k==="fn"&&a.n==="HSTACK";});}))return null;var b=p(f),e="",d,a,o,g,k,h={},j={},m=0,n;if(!b||!b.length)return null;k=l&&/:/.test(f)?aI(f,l):{};if(l&&l.cells&&b.some(function(a){return a.k==="ref"&&a.all==="row";}))return null;c.fmSome(q(f),function(a){if(a.k==="fn"&&(a.n==="LET"||a.n==="LAMBDA"))a.args.forEach(function(a){if(a.k==="nm"&&a.n)h[a.n]=a.opt?2:h[a.n]||1;});return false;});var r=function(a){var c=b[a],d=0;if(c&&c.k==="id")a++;else if(c&&c.k==="ref")return b[a+1]&&b[a+1].k==="op"&&b[a+1].v===":"?a+2:a;for(;a<b.length;a++){if(b[a].k!=="op")continue;if(b[a].v==="(")d++;else if(b[a].v===")"&&--d<=0)return a;}return b.length-1;};for(d=0;d<b.length;d++){a=b[d];if(a.k==="s")e+=i(a.v);else if(a.k==="n")e+=f.slice(a.a,a.b);else if(a.k==="err"){if(ap[a.v])return null;e+=a.v;}
+else if(a.k==="ref"){if(a.all?(a.all==="col"?a.c>=M:a.r>=N):a.c>=M||a.r>=N)return null;g=f.slice(a.a,a.b).toUpperCase()+(k[a.a]===undefined?"":"$"+(k[a.a]+1));if(b[d+1]&&b[d+1].k==="op"&&b[d+1].v==="#"){e+="_xlfn.ANCHORARRAY("+g+")";d++;}else e+=g;}
+else if(a.k==="id"){if(h[a.v])e+=(h[a.v]===2?"_xlop.":"_xlpm.")+f.slice(a.a,a.b);else if(b[d+1]&&b[d+1].k==="op"&&b[d+1].v==="("){o=ar[a.v];g=o[4];if(g===false)return null;e+=typeof g==="string"?g:a.v;}
 else e+=a.v==="TRUE"||a.v==="FALSE"?a.v:"_xleta."+a.v;}
 else if(a.k==="op"){if(a.v==="@"){n=r(d+1);j[n]=(j[n]||0)+1;e+="_xlfn.SINGLE(";continue;}if(a.v==="{")m++;else if(a.v==="}")m--;if(a.v==="["||a.v==="]")continue;e+=a.v===";"&&!m?",":a.v;}
 else return null;while(j[d]){e+=")";j[d]--;}}
 return e;}
-function aJ(a){var b='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';a["xl/metadata.xml"]=b+'<metadata xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:xda="http://schemas.microsoft.com/office/spreadsheetml/2017/dynamicarray"><metadataTypes count="1"><metadataType name="XLDAPR" minSupportedVersion="120000" copy="1" pasteAll="1" pasteValues="1" merge="1" splitFirst="1" rowColShift="1" clearFormats="1" clearComments="1" assign="1" coerce="1" cellMeta="1"/></metadataTypes><futureMetadata name="XLDAPR" count="1"><bk><extLst><ext uri="{bdbb8cdc-fa1e-496e-a857-3c3f30c029c3}"><xda:dynamicArrayProperties fDynamic="1" fCollapsed="0"/></ext></extLst></bk></futureMetadata><cellMetadata count="1"><bk><rc t="1" v="0"/></bk></cellMetadata></metadata>';a["[Content_Types].xml"]=a["[Content_Types].xml"].replace("</Types>",'<Override PartName="/xl/metadata.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheetMetadata+xml"/></Types>');a["xl/_rels/workbook.xml.rels"]=a["xl/_rels/workbook.xml.rels"].replace("</Relationships>",'<Relationship Id="rIdM" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/sheetMetadata" Target="metadata.xml"/></Relationships>');return a;}
-function aG(i,h){if(!e()||!/^=/.test(i))return null;var d=i.slice(0,h),a=/'((?:[^']|'')+)'\[((?:[^\]]|\]\])*)$/.exec(d),b=a?null:/(^|[^'\]])'(?!\[)((?:[^'"]|'')*)$/.exec(d),f=e().list(),g,c;if((!a&&!b)||(d.replace(/'[^']*'/g,"").split('"').length%2===0))return null;if(a){g=a.index;c=f.filter(function(b){return n(b.name)===n(a[1].replace(/''/g,"'"));})[0];return c?{a:g,b:h,list:c.cols.filter(function(b){return n(b.label).indexOf(n(a[2].replace(/\]\]/g,"]")))>=0;}).map(function(a){return{t:a.label,put:aa(c.name,a.label)};})}:null;}
-return{a:b.index+b[1].length,b:h,list:f.filter(function(a){return a.cols.length&&n(a.name).indexOf(n(b[2]))>=0;}).map(function(a){return{t:a.name,put:aa(a.name,"").slice(0,-1),more:1};})};}
-var l=null;function aQ(a,f){var d=r.PORTAL.sources,c=e()?e().list():null,g=JSON.stringify([a||"",f||0]);if(l&&l.l===c&&l.k===g)return l.v;var b=e()?e().list().filter(function(b){return b.id!==a&&b.cols.length;}):[],h={};if(d&&f)d.linkable({id:a||"",cols:f.map(function(b,a){return{key:String(a),label:b,kind:"dim"};})},b.map(function(a){return{id:a.id,title:a.name,cols:a.cols};})).offers.forEach(function(a){h[a.id]=1;});l={l:c,k:g};return l.v=b.map(function(b){return{far:b.id,name:b.name,r:-1,a:0,b:0,c0:0,c1:b.cols.length-1,heads:b.cols.map(function(a){return a.label;}),keys:b.cols.map(function(a){return a.key;}),figs:b.cols.map(function(a){return a.kind==="sum";}),key:function(a){return e().key?e().key(b.id,a):a;},near:!!h[b.id],loop:!!a&&!!e().loops&&e().loops(a,b.id)};});}
-function aE(c){var a=h(c)?/^'#([a-z0-9]+)'\[(.+)\]$/.exec(c):null,b=a&&e()?e().column(a[1],a[2]):null;return a?(b?b.why||b:"gone"):null;}
-function aF(d,f){var c=e()&&e().column(d,f),a=new Map(),b=[];if(!c||c.why)return b;c.vals.forEach(function(b){var c=b===null?"":typeof b==="number"?t(b):b;a.set(c,(a.get(c)||0)+1);});a.forEach(function(a,c){b.push([c,a]);});return b.sort(function(a,b){return b[1]-a[1];});}
-var aA={gone:"The data source it reads is gone. It keeps its last figures until you change it.",nocol:"The column it reads is gone. It keeps its last figures until you change it.",lost:"The rows it reads could not be read in this browser. It keeps its last figures.",reading:"Reading the figures\u2026",rules:"It is being worked out\u2026",norules:"Some formulas could not be read, so nothing is worked out with them. Open the app again.",tabgone:"The sheet it reads was taken out. Put the sheet back, or change the formula.",moved:"The sheet it reads has other rows and columns than when this formula was written. Write the formula again, or bring the version that fits back under Earlier versions.",order:"On the page of the sheet it reads these columns do not stand side by side in this order, or one is a column of your own. Write the letters its page shows now, column by column, or name the column by its heading."};var B=function(b,a){return Object.prototype.hasOwnProperty.call(b,a)?b[a]:"";},a=r.PORTAL.formula;a.cards=x;a.parts=d(af);a.write=d(a$);a.told=d(ah);a.short=d(ag);a.words=ai;a.sentence=d(aY);a.form=d(aS);a.farFig=function(b,d){var a=e()&&e().list().filter(function(a){return a.id===b;})[0],c=a&&e().key?e().key(b,d):d;return!!a&&a.cols.some(function(a){return a.key===c&&(a.kind==="sum"||a.kind==="avg");});};a.term=d(aZ);a.shown=K;a.refs=d(C);a.rise=d(aX);a.insert=d(aU);a.nameOf=aW;a.isAll=G;a.hold=d(aT);a.out=d(aO);a.fileMeta=aJ;a.dayed=d(aM);a.asked=I;a.heading=d(ae);a.column=d(ad);a.letter=d(aV);a.fixed=d(aR);a.full=d(J);a.isFar=h;a.others=aQ;a.namesAt=d(aG);a.farAt=aE;a.farPast=function(b){var a=h(b)?/^'#([a-z0-9]+)'\[(.+)\]$/.exec(b):null;return a&&aH({s:a[1],c:a[2]});};a.farListed=d(aF);a.whyAway=function(b){b=String(b);if(b==="rules"&&a.lost())b="norules";return B(aA,b)||(/\. /.test(b)?b:"");};a.lit=d(ac);a.box=d(function(b,d,c){var a=u(b);if(a&&a[0].all)return C("="+b,d,c)[0].box;return a&&{r0:Math.min(a[0].r,a[1].r),r1:Math.max(a[0].r,a[1].r),c0:Math.min(a[0].c,a[1].c),c1:Math.max(a[0].c,a[1].c)};});function a_(name){try{return!!(e()&&c.farFind&&c.farFind(name));}catch(a){return false;}}
-a.whyKept=function(i,c,h,f,g){var d=g||[],b=a.kept?a.kept(i):{},e=/^part:/.test(c||"")?c.slice(5):b.part;return"From the file: "+(b.fn?"the app does not know "+b.fn+" yet.":b.name?"the app does not know the name "+b.name+" yet.":c==="circle"?"the sheets read each other in a circle.":c==="array1"?"it is an array formula.":c==="array"?"it is one formula over several cells.":typeof b.sheet==="string"&&!a_(b.sheet)?"it reads the sheet "+b.sheet+", which is no tab here.":typeof b.sheet==="string"?"the app does not work this formula out.":b.sheet?"it reads another sheet.":b.file?"it reads another file.":e?"the app does not take "+e+" as it is written there.":c==="cell"?"it reads a cell outside this table.":c==="order"?"the columns it reads stand in another order here.":c==="column"||b.column?"it reads a whole column.":c==="array"?"it is one formula over several cells.":c==="day"?"it reads a day, and days show as months here.":c==="big"?"its answer is over 1,000,000,000,000,000, more than a cell here can hold to its last digit.":c==="tongue"?"it names a month or a day in a language the app does not know.":c==="other"?"its months and days are in another language than this sheet's.":"the app does not work this formula out.")+(!f&&(b.sheet||/^(cell|order|column|array)$/.test(c||""))?" Its letters are the file's.":"")+(d.length?" It reads the "+(d.length===1?"column ":"columns ")+d.slice(0,5).map(function(a){return"\u201c"+a+"\u201d";}).join(", ")+(d.length>5?" and "+(d.length-5)+" more":"")+".":"")+" This is the file's last figure."+(h?" It does not follow what you change here.":"");};var W={few:function(a){return a[1]+(a[2]===1?" needs at least 1 part.":" needs at least "+a[2]+" parts.");},many:function(a){return a[1]+(a[2]===0?" takes no parts.":a[2]===1?" takes 1 part, not more.":" takes "+a[2]+" parts at the most.");},row:function(a){return a[1]<1?"":"It asks for row "+a[1]+" of cells that have "+(a[2]===1?"1 row.":a[2]+" rows.");},col:function(a){return a[1]<1?"":"It asks for column "+a[1]+" of cells that have "+(a[2]===1?"1 column.":a[2]+" columns.");},cells:function(){return"It names several cells where one belongs.";},wild:function(){return"Nothing was found: here * and ? stand for themselves. With 2 as its fifth part they stand for any letters.";},wild3:function(){return"Nothing was found: here * and ? stand for themselves. With 2 as its third part they stand for any letters.";},pat:function(){return"The pattern looks ahead, behind or back at what it found. That could run without an end, so it is not worked out.";},patread:function(){return"The pattern cannot be read.";},patlong:function(){return"The pattern is too long.";},cell:function(b){var c=s(b[1],b[2]),a=String(b[3]==null?"":b[3]);return a&&!/\S/.test(a)?"There is something in the way: "+c+" holds only a space.":"There is something in the way: "+c+" holds \u201c"+a.replace(/\s+/g," ").slice(0,40).replace(/\. /g,".\u00a0")+(a.length>40?"\u2026":"")+"\u201d.";},merge:function(a){return"There is something in the way: "+s(a[1],a[2])+" is a merged cell.";},lies:function(a){return"There is something in the way: "+s(a[1],a[2])+" belongs to the answer of "+s(a[3],a[4])+".";},foot:function(a){return"The Total row is in the way: the answer needs "+v(a[1])+" more.";},room:function(a){return"It needs "+(a[1]&&a[2]?v(a[1])+" and "+$(a[2]):a[1]?v(a[1]):$(a[2]))+" more than the table has.";},none:function(){return"Its answer holds nothing.";},norow:function(){return"No row passes the test. Give a third part for what to show then, such as \"None\".";},hash:function(a){return s(a[1],a[2])+" holds no formula that fills cells.";},mine:function(){return"The cells after @ have none in this formula\u2019s own row or column.";},sides:function(a){return"The test has "+v(a[2])+", the list "+v(a[1])+": both have to be as long.";},before:function(){return"This formula stands as it was written. Open its cell and press Enter, and it works out all its cells.";},name:function(a){return"\u201c"+a[1]+"\u201d is no name here: a name is a word, never the address of a cell.";},last:function(){return"What is to be worked out is missing: it is the last part, after the names.";},lambda:function(){return"This is a function, not a value. Give it its parts in brackets: LAMBDA(x,x*2)(5).";},called:function(a){return"This function takes "+(a[1]===1?"1 part":a[1]+" parts")+", and "+a[2]+(a[2]===1?" was given.":" were given.");},nofn:function(){return"Its last part has to be a function: LAMBDA(x,x*2), or a name such as SUM.";},nested:function(){return"Its function answers several cells where one belongs.";},turns:function(){return"The function calls itself more than 250 times: give it an end.";},depth:function(a){return"Totals in between need more than one column to group by: here there is "+(a[1]===1?"1.":a[1]+".");},order:function(a){return"It can be put in order by columns 1 to "+a[1]+", below zero the other way round.";},longs:function(){return"The lists have to be as long as each other.";},beside:function(){return"Put the functions side by side: HSTACK(SUM,COUNT).";}};function s(c,b){return a.addr(c,b);}
-function v(a){return a===1?"1 row":a+" rows";}
-function $(a){return a===1?"1 column":a+" columns";}
-a.why=function(a){var b=a&&a.q&&W[a.q[0]]&&W[a.q[0]](a.q);if(b)return b;return a&&a.form?"TEXT does not know \u201c"+String(a.form).slice(0,20)+"\u201d in its pattern.":B(az,String(a&&a.e||a));};a.about=function(a){return B(al,String(a).toUpperCase());};a.example=function(a){return B(aq,String(a).toUpperCase());};})();
+function aH(a){var b='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';a["xl/metadata.xml"]=b+'<metadata xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:xda="http://schemas.microsoft.com/office/spreadsheetml/2017/dynamicarray"><metadataTypes count="1"><metadataType name="XLDAPR" minSupportedVersion="120000" copy="1" pasteAll="1" pasteValues="1" merge="1" splitFirst="1" rowColShift="1" clearFormats="1" clearComments="1" assign="1" coerce="1" cellMeta="1"/></metadataTypes><futureMetadata name="XLDAPR" count="1"><bk><extLst><ext uri="{bdbb8cdc-fa1e-496e-a857-3c3f30c029c3}"><xda:dynamicArrayProperties fDynamic="1" fCollapsed="0"/></ext></extLst></bk></futureMetadata><cellMetadata count="1"><bk><rc t="1" v="0"/></bk></cellMetadata></metadata>';a["[Content_Types].xml"]=a["[Content_Types].xml"].replace("</Types>",'<Override PartName="/xl/metadata.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheetMetadata+xml"/></Types>');a["xl/_rels/workbook.xml.rels"]=a["xl/_rels/workbook.xml.rels"].replace("</Relationships>",'<Relationship Id="rIdM" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/sheetMetadata" Target="metadata.xml"/></Relationships>');return a;}
+function aE(i,h){if(!e()||!/^=/.test(i))return null;var d=i.slice(0,h),a=/'((?:[^']|'')+)'\[((?:[^\]]|\]\])*)$/.exec(d),b=a?null:/(^|[^'\]])'(?!\[)((?:[^'"]|'')*)$/.exec(d),f=e().list(),g,c;if((!a&&!b)||(d.replace(/'[^']*'/g,"").split('"').length%2===0))return null;if(a){g=a.index;c=f.filter(function(b){return o(b.name)===o(a[1].replace(/''/g,"'"));})[0];return c?{a:g,b:h,list:c.cols.filter(function(b){return o(b.label).indexOf(o(a[2].replace(/\]\]/g,"]")))>=0;}).map(function(a){return{t:a.label,put:$(c.name,a.label)};})}:null;}
+return{a:b.index+b[1].length,b:h,list:f.filter(function(a){return a.cols.length&&o(a.name).indexOf(o(b[2]))>=0;}).map(function(a){return{t:a.name,put:$(a.name,"").slice(0,-1),more:1};})};}
+var m=null;function aO(a,f){var d=l.PORTAL.sources,c=e()?e().list():null,g=JSON.stringify([a||"",f||0]);if(m&&m.l===c&&m.k===g)return m.v;var b=e()?e().list().filter(function(b){return b.id!==a&&b.cols.length;}):[],h={};if(d&&f)d.linkable({id:a||"",cols:f.map(function(b,a){return{key:String(a),label:b,kind:"dim"};})},b.map(function(a){return{id:a.id,title:a.name,cols:a.cols};})).offers.forEach(function(a){h[a.id]=1;});m={l:c,k:g};return m.v=b.map(function(b){return{far:b.id,name:b.name,r:-1,a:0,b:0,c0:0,c1:b.cols.length-1,heads:b.cols.map(function(a){return a.label;}),keys:b.cols.map(function(a){return a.key;}),figs:b.cols.map(function(a){return a.kind==="sum";}),key:function(a){return e().key?e().key(b.id,a):a;},near:!!h[b.id],loop:!!a&&!!e().loops&&e().loops(a,b.id)};});}
+function aC(c){var a=h(c)?/^'#([a-z0-9]+)'\[(.+)\]$/.exec(c):null,b=a&&e()?e().column(a[1],a[2]):null;return a?(b?b.why||b:"gone"):null;}
+function aD(d,f){var c=e()&&e().column(d,f),a=new Map(),b=[];if(!c||c.why)return b;c.vals.forEach(function(b){var c=b===null?"":typeof b==="number"?t(b):b;a.set(c,(a.get(c)||0)+1);});a.forEach(function(a,c){b.push([c,a]);});return b.sort(function(a,b){return b[1]-a[1];});}
+var A=function(b,a){return Object.prototype.hasOwnProperty.call(b,a)?b[a]:"";},a=l.PORTAL.formula;a.cards=w;a.parts=d(ad);a.write=d(aY);a.told=d(af);a.short=d(ae);a.words=ag;a.sentence=d(aW);a.form=d(aQ);a.farFig=function(b,d){var a=e()&&e().list().filter(function(a){return a.id===b;})[0],c=a&&e().key?e().key(b,d):d;return!!a&&a.cols.some(function(a){return a.key===c&&(a.kind==="sum"||a.kind==="avg");});};a.term=d(aX);a.shown=J;a.refs=d(B);a.rise=d(aV);a.insert=d(aS);a.nameOf=aU;a.isAll=F;a.hold=d(aR);a.out=d(aM);a.fileMeta=aH;a.dayed=d(aK);a.asked=H;a.heading=d(ac);a.column=d(ab);a.letter=d(aT);a.fixed=d(aP);a.full=d(I);a.isFar=h;a.others=aO;a.namesAt=d(aE);a.farAt=aC;a.farPast=function(b){var a=h(b)?/^'#([a-z0-9]+)'\[(.+)\]$/.exec(b):null;return a&&aF({s:a[1],c:a[2]});};a.farListed=d(aD);a.whyAway=function(b){b=String(b);if(b==="rules"&&a.lost())b="norules";return A(ay,b)||(/\. /.test(b)?b:"");};a.lit=d(aa);a.box=d(function(b,d,c){var a=u(b);if(a&&a[0].all)return B("="+b,d,c)[0].box;return a&&{r0:Math.min(a[0].r,a[1].r),r1:Math.max(a[0].r,a[1].r),c0:Math.min(a[0].c,a[1].c),c1:Math.max(a[0].c,a[1].c)};});function aZ(name){try{return!!(e()&&c.farFind&&c.farFind(name));}catch(a){return false;}}
+a.whyKept=function(i,c,h,f,g){var d=g||[],b=a.kept?a.kept(i):{},e=/^part:/.test(c||"")?c.slice(5):b.part;return"From the file: "+(b.fn?"the app does not know "+b.fn+" yet.":b.name?"the app does not know the name "+b.name+" yet.":c==="circle"?"the sheets read each other in a circle.":c==="array1"?"it is an array formula.":c==="array"?"it is one formula over several cells.":typeof b.sheet==="string"&&!aZ(b.sheet)?"it reads the sheet "+b.sheet+", which is no tab here.":typeof b.sheet==="string"?"the app does not work this formula out.":b.sheet?"it reads another sheet.":b.file?"it reads another file.":e?"the app does not take "+e+" as it is written there.":c==="cell"?"it reads a cell outside this table.":c==="order"?"the columns it reads stand in another order here.":c==="column"||b.column?"it reads a whole column.":c==="array"?"it is one formula over several cells.":c==="day"?"it reads a day, and days show as months here.":c==="big"?"its answer is over 1,000,000,000,000,000, more than a cell here can hold to its last digit.":c==="tongue"?"it names a month or a day in a language the app does not know.":c==="other"?"its months and days are in another language than this sheet's.":"the app does not work this formula out.")+(!f&&(b.sheet||/^(cell|order|column|array)$/.test(c||""))?" Its letters are the file's.":"")+(d.length?" It reads the "+(d.length===1?"column ":"columns ")+d.slice(0,5).map(function(a){return"\u201c"+a+"\u201d";}).join(", ")+(d.length>5?" and "+(d.length-5)+" more":"")+".":"")+" This is the file's last figure."+(h?" It does not follow what you change here.":"");};var V=s.fnReasons(function(c,b){return a.addr(c,b);});a.why=function(a){var b=a&&a.q&&V[a.q[0]]&&V[a.q[0]](a.q);if(b)return b;return a&&a.form?"TEXT does not know \u201c"+String(a.form).slice(0,20)+"\u201d in its pattern.":A(ax,String(a&&a.e||a));};a.about=function(a){return A(aj,String(a).toUpperCase());};a.example=function(a){return A(ao,String(a).toUpperCase());};})();
 PORTAL.fcard=function(b){"use strict";var ab={find:["Look up\u2060",["M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13z","M15.5 15.5L20 20"]],sumif:["Add up where",["M17 5H7l6 7-6 7h10"]],countif:["Count where",["M9 4L7 20","M17 4l-2 16","M4 9h16","M4 15h16"]],avgif:["Average where",["M4 12h16","M8 6v3","M16 15v3"]],maxif:["Largest where",["M12 20V7","M7 12l5-5 5 5","M5 4h14"]],minif:["Smallest where",["M12 4v13","M7 12l5 5 5-5","M5 20h14"]],share:["Share",["M12 4a8 8 0 1 0 8 8h-8z","M15 4.6A8 8 0 0 1 19.4 9H15z"]],grow:["Growth",["M4 17l5-5 4 3 7-8","M15 7h5v5"]],run:["Running total",["M5 20v-4","M10 20v-7","M15 20V9","M20 20V5"]],rank:["Rank",["M4 20v-6h5v6","M9 20V8h6v12","M15 20v-4h5v4"]],sum:["Add up",["M17 5H7l6 7-6 7h10"]],avg:["Average",["M4 12h16","M8 6v3","M16 15v3"]],count:["Count",["M9 4L7 20","M17 4l-2 16","M4 9h16","M4 15h16"]],min:["Smallest",["M12 4v13","M7 12l5 5 5-5","M5 20h14"]],max:["Largest",["M12 20V7","M7 12l5-5 5 5","M5 4h14"]],round:["Round","1.0"],if:["If \u2026 then",["M6 4v6a4 4 0 0 0 4 4h8","M14 10l4 4-4 4","M6 14v6"]],join:["Join words",["M4 8h6v8H4z","M14 8h6v8h-6z","M10 12h4"]],part:["A part",["M4 7h16v10H4z","M10 7v10"]],today:["Today",["M5 6h14v14H5z","M5 10h14","M9 3v4","M15 3v4","M12 14.5h.01"]],days:["Days between",["M4 6v12","M20 6v12","M8 12h8","M10 10l-2 2 2 2","M14 10l2 2-2 2"]],work:["Working days",["M5 6h14v14H5z","M5 10h14","M9 3v4","M15 3v4","M9 15l2 2 4-4"]],month:["Month of",["M5 6h14v14H5z","M5 10h14","M9 3v4","M15 3v4"]],math:["Multiply",["M7 7l10 10","M17 7L7 17"]],look:["Another cell",["M4 5h16v14H4z","M4 12h16","M12 5v14"]]},F=["M9 20c2 0 2.5-1.5 3-4l1.5-8c.5-2.5 1-4 3-4","M8 11h7"];var ay={">":["More than",">"],"<":["Less than","<"],"=":["Equal to","="],">=":["At least","\u2265"],"<=":["At most","\u2264"],"<>":["Is not","\u2260"]," ":["Space","\u2423"],"":["Nothing","AB"],", ":["Comma",","]," - ":["Hyphen","\u2013"],"0":["No decimal","0"],"1":["1 decimal","0.0"],"2":["2 decimals","0.00"],LEFT:["Start",["M4 5v14","M8 12h12","M12 8l-4 4 4 4"]],RIGHT:["End",["M20 5v14","M4 12h12","M12 8l4 4-4 4"]]};function aa(a){return typeof a==="string"?function(){return c("span",{cls:"pn-gl",translate:"no",text:a});}:a;}
 var a={card:"",vals:[],wait:-1,from:false,own:false,list:false,key:null,menu:null,q:"",prev:null,job:null,every:false,row:0,know:null},d=b.id,g=b.key+".",i=null,s=PORTAL.formula.cards.filter(function(a){return!a.room||b.room;});var P=b.on==="table"?{cells:"Click or drag in the table\u2026",cell:"Click a cell in the table\u2026",own:"This cell holds a formula typed by hand. Change it in the card Formula, or pick what the cell should show instead."}:{cells:"Click or drag in the sheet\u2026",cell:"Click a cell in the sheet\u2026",own:"This cell holds a formula typed by hand. Change it in the bar over the sheet, or pick what the cell should show instead."};function c(e,c,d){var b=document.createElement(e),a;for(a in c||{}){if(c[a]==null)continue;if(a==="text")b.textContent=c[a];else if(a==="cls")b.className=c[a];else b.setAttribute(a,c[a]);}
 (d||[]).forEach(function(a){if(a)b.appendChild(a);});return b;}
@@ -1410,6 +2198,71 @@ return{row:e,col:c,more:h(e+1)<f};}
 function j(b){var c=a.cells,f=d(b),g=c.last(b),e=function(e,a,d){if(a<=d)b=c.act(b,{k:"delete",what:e,from:a,to:d});};if(f.row<0)return b;e("row",g[0]+1,c.rows(b)-1);e("col",g[1]+1,c.cols(b)-1);e("row",0,f.row-1);e("col",0,f.col-1);return b;}
 function l(g,h){var f=a.cells,b=d(g),e=[],c;if(b.row<0)return e;e.push({k:"insert",what:"row",at:b.row,n:1});for(c=b.col;c<=f.last(g)[1];c++)e.push({k:"put",at:[b.row,c],t:(h||"Column")+" "+a.formula.colAZ(c-b.col)});return e;}
 return{of:k,lines:h,works:m,begins:d,cut:j,unnamed:l};})();
+(() => {
+var isHolder = (x) => (typeof x === "object" || typeof x === "function") && x !== null;
+function carry(shared, offered, list) {
+if (!isHolder(shared)) throw new Error(`The bridge (${list.from}): the old shared name is not there.`);
+for (const name of Object.keys(offered)) {
+if (!list.carried.includes(name) && !list.dropped.includes(name)) {
+throw new Error(`The bridge (${list.from}): "${name}" is not on the list of what existed. The bridge only carries what existed: nothing new is written against it.`);
+}
+}
+const order = [...list.carried].sort((a, b) => a.split(".").length - b.split(".").length || (a < b ? -1 : a > b ? 1 : 0));
+hang: for (const name of order) {
+if (!Object.prototype.hasOwnProperty.call(offered, name) || offered[name] === void 0) {
+throw new Error(`The bridge (${list.from}): "${name}" is still asked for by an old script, and the moved part does not offer it.`);
+}
+const steps = name.split(".");
+const last = steps.pop();
+let holder = shared;
+for (const [i, step] of steps.entries()) {
+const next = holder[step];
+if (!isHolder(next) && list.where.includes(name)) continue hang;
+if (!isHolder(next)) {
+throw new Error(`The bridge (${list.from}): "${name}" cannot be hung, because "${steps.slice(0, i + 1).join(".")}" is not there yet. What offers it must stand earlier in the page.`);
+}
+holder = next;
+}
+holder[last] = offered[name];
+}
+}
+var SHEET_WORDS = [
+["Make it the Total row", "En faire la ligne Total", "Convertirlo en la fila Total"],
+["Leave it out", "Ne pas la compter", "No contarla"],
+["Leave it as it is", "Laisser tel quel", "Dejarlo como est\xE1"],
+["The total stands in the Total row now.", "Le total se trouve maintenant dans la ligne Total.", "El total est\xE1 ahora en la fila Total."],
+["A row that holds a total is not counted any more.", "Une ligne qui contient un total n\u2019est plus compt\xE9e.", "Una fila que contiene un total ya no se cuenta."],
+["Merged cells stand in the way. Press again to take them apart, each row with its word, and sort.", "Des cellules fusionn\xE9es g\xEAnent. Appuyez encore pour les s\xE9parer, chaque ligne avec son mot, et trier.", "Hay celdas combinadas en medio. Pulse otra vez para separarlas, cada fila con su palabra, y ordenar."],
+["Newest day", "Dernier jour", "\xDAltimo d\xEDa"],
+["The day before", "La veille", "El d\xEDa anterior"],
+["This week", "Cette semaine", "Esta semana"],
+["Last week", "La semaine derni\xE8re", "La semana pasada"],
+["Last 7 days", "7 derniers jours", "\xDAltimos 7 d\xEDas"],
+["Last quarter", "Le trimestre dernier", "El trimestre pasado"],
+["Today", "Aujourd\u2019hui", "Hoy"],
+["Yesterday", "Hier", "Ayer"],
+["Put in", "Ins\xE9rer", "Insertar"],
+["Take out", "Supprimer", "Quitar"],
+["Filters are off. Ctrl+Shift+L brings them back.", "Les filtres sont retir\xE9s. Ctrl+Maj+L les remet.", "Los filtros est\xE1n quitados. Ctrl+May\xFAs+L los devuelve."],
+["Filters are on.", "Les filtres sont en place.", "Los filtros est\xE1n puestos."],
+["Copied in between.", "Copi\xE9 entre les autres.", "Copiado entre las dem\xE1s."],
+["Moved in between.", "D\xE9plac\xE9 entre les autres.", "Movido entre las dem\xE1s."],
+["Moved. The formulas that read these cells follow them.", "D\xE9plac\xE9. Les formules qui lisent ces cellules les suivent.", "Movido. Las f\xF3rmulas que leen estas celdas las siguen."],
+["Copy cells of this sheet first: their look goes with them.", "Copiez d\u2019abord des cellules de cette feuille : leur aspect les suit.", "Copie antes celdas de esta hoja: su aspecto va con ellas."],
+["Copy cells first.", "Copiez d\u2019abord des cellules.", "Copie antes unas celdas."],
+["The values are pasted.", "Les valeurs sont coll\xE9es.", "Los valores est\xE1n pegados."],
+["The look is pasted.", "L\u2019aspect est coll\xE9.", "El aspecto est\xE1 pegado."],
+["Pasted turned.", "Coll\xE9 en tournant.", "Pegado girado."],
+["What this line says", "Ce que dit cette ligne", "Lo que dice esta l\xEDnea"],
+["Drop them clear of where they stand, or above or below in the same columns.", "D\xE9posez-les hors de leur place, ou plus haut ou plus bas dans les m\xEAmes colonnes.", "Su\xE9ltelas fuera de su sitio, o m\xE1s arriba o m\xE1s abajo en las mismas columnas."]
+];
+var SHEET_FRAMES = [
+[/^Row ([\d,]+) holds a total of the rows over it and is counted as a row itself\.$/, ["La ligne $1 contient un total des lignes au-dessus et est elle-m\xEAme compt\xE9e comme une ligne.", "La fila $1 contiene un total de las filas de arriba y se cuenta tambi\xE9n como una fila."]],
+[/^([\d,]+) rows hold a total of the rows over them and are counted as rows themselves: ([\d, \u2026]+)\.$/, ["$1 lignes contiennent un total des lignes au-dessus et sont elles-m\xEAmes compt\xE9es comme des lignes : $2.", "$1 filas contienen un total de las filas de arriba y se cuentan tambi\xE9n como filas: $2."]]
+];
+var names = { cutGridsheetFrenchSpanish: { SHEET_WORDS, SHEET_FRAMES } };
+carry(typeof window !== "undefined" ? window.PORTAL = window.PORTAL || {} : globalThis.PORTAL = globalThis.PORTAL || {}, names, { "from": "apps/bridge/src/carried/gridsheet-french-spanish.ts", "carried": ["cutGridsheetFrenchSpanish"], "dropped": [], "where": [] });
+})();
 (function(){"use strict";var a=window.PORTAL,c=a.grid.kit,B=c.list,b=c.h,z=c.rowsOf,w=c.edgeDrag,v=c.dropOff,u=c.dropMark,x=c.headCell,y=c.headSet,p=c.filterList,e=c.low,o=c.field,t=c.TALL,s=c.PLUS;var h=["M6 9l6 6 6-6"],d=96,q=96,f={compact:28,normal:34,tall:44},n=46,l=4,i=1000,m=20000;var k={colour:1,look:1,size:1,border:1,cv:1,dv:1,hide:1,show:1,filter:1,set:1};var r="Here a look goes on the whole column: a newer file keeps it by its column, and could not keep that of one cell.";var j=false;document.addEventListener("keydown",function(){j=true;},true);document.addEventListener("pointerdown",function(){j=false;},true);var g=0;function A(e3,E){if(g&&E.mode!=="read"){a.said.hush(g);g=0;}
 var A=a.cells,aa=a.formula,au=E.id,I=E.said||{},M=E.mode==="read",W=A.sheet(E.sheet),B=W,Z=!M&&!!A.looks(W),ab=M||Z,bx=false,bz=!!E.plain,$=a.history.make({change:function(){if(I.line)I.line();},back:function(){P();bB($.undo(br));}});var D=A.select(B,null,{cell:[A.rows(B)>1?1:0,0]}),C=D.a.slice(),K=false,bL=null,bC=false,b0=false,bM=null,_=null,ad=[0,0],F=null,bD=null,c0=0,b_=0,af=null,az=null,dT=[],S=null,bc=[],ak=typeof WeakMap==="function"?new WeakMap():null;var O=b("small",{cls:"gd-note",role:"status",text:E.note}),top=b("thead"),a5=b("tbody"),bF=b("tfoot"),aj=b("table",{cls:"gd-et","aria-label":E.label},[top,a5,bF]);var J={q:"",key:-1,dir:1,filters:{},only:null},R=null,Y=null,aW=null,eC={},ap=M,c6=E.hold|0,cy=f[E.rows]||f.normal,aV=cy,aU=null,c4=0,bv=false;var aH=function(a,c){return b("div",{cls:a,"aria-hidden":c?null:"true"});},a0={body:[aH("gd-lm gd-et",1),aH("gd-la"),aH("gd-lb")],head:[aH("gd-lh gd-lhm gd-et",1),aH("gd-lh"),aH("gd-lh gd-lhb")],bodyL:[aH("gd-lc gd-lcm gd-et",1),aH("gd-lc"),aH("gd-lc gd-lcb")],headL:[aH("gd-lh gd-ld gd-ldm gd-et",1),aH("gd-lh gd-ld"),aH("gd-lh gd-ld gd-ldb")]},cw=a0.body[1],c8=a0.body[2],ar={};var aq=n,a3=null,bl=window.matchMedia&&window.matchMedia("(pointer:coarse)").matches?30:18;var H=null,bd=false,cc=[],dc=-1,bk={},ag={},U=[],ac=-1,aL=new Map(),a1={},b6=null,cd=0,cv=0,bb=[],ce=0,db=20000;var bj=b("div",{cls:"gd-tot",id:au+"-tot"}),bV=b("span",{cls:"gd-hear",role:"status"});var bA=new WeakMap(),al={key:"",t:0},b9=33;var cb=false,a$=null,at=false,bn=0,X=null,be={t:0,n:0,key:""},dI=0,ai=new WeakMap(),b8=null,c5=null,a2=null,ah=null,aT=new Map(),c9=typeof navigator!=="undefined"&&/Mac|iP(hone|ad|od)/.test(navigator.platform||"");var G=b("div",{cls:"gd-esc"},[cw].concat(a0.head,a0.bodyL,a0.headL,aj,a0.body[0],c8));function de(d,a){var c=b("button",{type:"button",cls:"btn gd-add",id:au+"-"+a},[E.icon(s),b("span",{text:d})]);if(Z&&a==="row"){c.setAttribute("aria-disabled","true");c.title=A.looks(W);}else if(Z)c.title="Add a column worked out by a formula";c.addEventListener("click",function(){var b=a==="col"?A.cols(B):A.rows(B),c=a==="col"?-1:A.footRow(B);if(Z&&a==="row")ao();else if(Q({k:"insert",what:a,at:b})){if(c>0)b=c;V(a==="col"?(Z?1:0):b,a==="col"?b:0);T();}});return c;}
 var eI=de("Row","row"),eH=de("Column","col"),aB=b("div",{cls:"gd-flt",id:au+"-flt",hidden:""}),cr=b("p",{cls:"muted gd-nil",hidden:""}),L=b("div",{cls:"gd-ed gd-sh"+(Z?" gd-lk":"")+(M?" gd-kept":""),id:au},[aB,b("div",{cls:"gd-box"},[G,cr,bj]),b("div",{cls:"gd-efoot"},M?[O]:[eI,eH,O]),bV]);if(M)L.classList.add("gd-seen");L.classList.toggle("gd-low",aV<34);function as(){return G.scrollTop*a4.k();}
@@ -1809,7 +2662,7 @@ return{el:b("table",{},[b("thead",{},[b("tr",{},U.map(function(a){return f("th",
 function eM(){var c=[0],a,b;for(a=0;a<H.n;a++){b=H.row(a);if(typeof b==="number"&&b>0)c.push(b);}return{rows:c,cols:U.slice()};}
 return{el:L,paper:ff,showing:eM,made:function(b){for(var a=0;a<A.cols(B);a++)if(A.colId(B,a)===b)return dU(a);return"";},place:d8,put:ea,set:fm,state:J,work:aS,order:function(){return R;},search:function(a){J.q=String(a==null?"":a).trim();aS();},only:function(a,c,b){J.only=Array.isArray(a)?{rows:a,text:String(c||""),id:b}:null;aS();},heads:function(){Array.prototype.forEach.call(G.querySelectorAll(".gd-he"),function(a){var b=a.querySelector(".gd-b");a.replaceChild(dk(aR(a.querySelector("[data-r]"))[1]),b);});aE();},foot:co,inHand:function(){return!!bf();},cells:function(){return A.said(B);},sheet:function(){return B;},doc:aN,chosen:function(){return{sel:D,box:A.box(B,D),last:av(),cur:C.slice()};},ask:function(a){af=typeof a==="function"?a:null;az=null;L.classList.toggle("gd-asking",!!af);N();},lit:function(c){var b=A.rows(B)-1,a=A.cols(B)-1;dT=(Array.isArray(c)?c:[]).map(function(c){return c.box.r1<=b&&c.box.c1<=a?c:Object.assign({},c,{box:Object.assign({},c.box,{r1:Math.min(c.box.r1,Math.max(b,c.box.r0)),c1:Math.min(c.box.c1,Math.max(a,c.box.c0))})});});N();},aim:function(a){var b=a?JSON.stringify([a.use,a.fills,a.give,a.skip&&[a.skip.r0,a.skip.r1,a.skip.text(a.skip.r0)]]):"";if(!a&&!ah)return;if(!a||aT.k!==b||aT.s!==B){aT=new Map();aT.k=b;aT.s=B;}ah=a;N();},shows:function(b,a){P();return ay(b,a);},act:function(a,b){P();return aF(Q(a,b));},fit:function(a,b){P();du([[a,b]]);aF();},pick:aw,near:function(){b2(0,C[1]);},move:function(d,b,c,a){return aF(dY(d,b,c,a));},choose:cB,became:dl,again:function(){cX();},marks:function(b,a){b8=b||null;c5=a||null;N();},notes:function(a){a2=a||null;aX();},noteGo:fb,stand:function(a){V(C[0],C[1],{keep:true,still:a===true});},typed:function(e){var c=aA(C[0],C[1]);if(!c)return;aO(c);if(e==null){if(am()){am();N();}return;}var a=bG(c),d=a._v;if(e.indexOf("\n")<0){c.value=e;a.classList.add("gd-raw");return;}
 if(!d){d=a._v=b("span",{cls:"gd-v","aria-hidden":"true"},[b("span",{cls:"gd-vi"})]);a._w=1;(a._hd?c.parentNode:a).insertBefore(d,(a._hd?c.parentNode:a).firstChild);}d.firstChild.textContent=e;d.firstChild.classList.add("gd-wr");a.classList.add("gd-tl");a.classList.remove("gd-raw");if(am()){am();N();}},filters:function(a){if(a){P();dt();}return!L.classList.contains("gd-nofl");},filter:function(a){P();cm(a);},keys:function(a){aF(null,a);},undo:function(){P();return aF(ek());},redo:function(){P();return aF(el());},can:function(){return $.can();},worded:function(){return ci.slice(0,$.size()).some(Boolean);},sort:function(a,b){P();cY(a,b);aF();},sorted:function(d){var c=A.colId(B,d),a=bq(),b=a.map(function(a){return a[0];}).indexOf(c);return b<0?"":a.length>1?"Level "+(b+1)+" of "+a.length:cZ([a[b]]);},filterTo:function(a,b){P();if(M){var c=A.colId(B,a);if(b)J.filters[c]=b;else delete J.filters[c];aS(true);}else Q({k:"filter",c:a,head:1,f:A.filterOf(a,b)},{list:1});aF();},levels:function(){return bq().map(function(a){return a.slice();});},sortBy:function(b){P();var a=cs(b);aE();return a;},why:function(){return O.textContent;},colours:bS,inches:function(b,a){return(b==="col"?bR(a):aZ(a))/d;},copy:function(b){var a=c_(b===true);aF();return a!=null&&navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(a):Promise.reject(new Error("no clipboard"));},held:function(){return!!X&&X.ver===ai.get(B);},pasteAs:function(b){var a=function(a){aF(d6(b,a));};return navigator.clipboard&&navigator.clipboard.readText?navigator.clipboard.readText().then(a,function(){a(null);}):Promise.resolve(a(null));},paste:function(){return navigator.clipboard&&navigator.clipboard.readText?navigator.clipboard.readText().then(function(a){return a||!navigator.clipboard.read?[]:navigator.clipboard.read().then(function(a){return[].concat.apply([],[].map.call(a,function(a){return a.types;}));},function(){return[];}).then(function(a){return a.filter(function(a){return!/^text\//.test(a);});});}).then(function(a){return navigator.clipboard.readText().then(function(b){aF(cU(b,false,a));});}):Promise.reject(new Error("no clipboard"));}};}
-a.grid.sheet=A;a.grid.guesses=function(a){try{if(a===false)localStorage.setItem("portal.offers","0");else if(a)localStorage.removeItem("portal.offers");return localStorage.getItem("portal.offers")!=="0";}catch(b){return a!==false;}};a.shell.lang.more([["Make it the Total row","En faire la ligne Total","Convertirlo en la fila Total"],["Leave it out","Ne pas la compter","No contarla"],["Leave it as it is","Laisser tel quel","Dejarlo como está"],["The total stands in the Total row now.","Le total se trouve maintenant dans la ligne Total.","El total está ahora en la fila Total."],["A row that holds a total is not counted any more.","Une ligne qui contient un total n’est plus comptée.","Una fila que contiene un total ya no se cuenta."],["Merged cells stand in the way. Press again to take them apart, each row with its word, and sort.","Des cellules fusionnées gênent. Appuyez encore pour les séparer, chaque ligne avec son mot, et trier.","Hay celdas combinadas en medio. Pulse otra vez para separarlas, cada fila con su palabra, y ordenar."],["Newest day","Dernier jour","Último día"],["The day before","La veille","El día anterior"],["This week","Cette semaine","Esta semana"],["Last week","La semaine dernière","La semana pasada"],["Last 7 days","7 derniers jours","Últimos 7 días"],["Last quarter","Le trimestre dernier","El trimestre pasado"],["Today","Aujourd’hui","Hoy"],["Yesterday","Hier","Ayer"],["Put in","Insérer","Insertar"],["Take out","Supprimer","Quitar"],["Filters are off. Ctrl+Shift+L brings them back.","Les filtres sont retirés. Ctrl+Maj+L les remet.","Los filtros están quitados. Ctrl+Mayús+L los devuelve."],["Filters are on.","Les filtres sont en place.","Los filtros están puestos."],["Copied in between.","Copié entre les autres.","Copiado entre las demás."],["Moved in between.","Déplacé entre les autres.","Movido entre las demás."],["Moved. The formulas that read these cells follow them.","Déplacé. Les formules qui lisent ces cellules les suivent.","Movido. Las fórmulas que leen estas celdas las siguen."],["Copy cells of this sheet first: their look goes with them.","Copiez d’abord des cellules de cette feuille : leur aspect les suit.","Copie antes celdas de esta hoja: su aspecto va con ellas."],["Copy cells first.","Copiez d’abord des cellules.","Copie antes unas celdas."],["The values are pasted.","Les valeurs sont collées.","Los valores están pegados."],["The look is pasted.","L’aspect est collé.","El aspecto está pegado."],["Pasted turned.","Collé en tournant.","Pegado girado."],["What this line says","Ce que dit cette ligne","Lo que dice esta línea"],["Drop them clear of where they stand, or above or below in the same columns.","Déposez-les hors de leur place, ou plus haut ou plus bas dans les mêmes colonnes.","Suéltelas fuera de su sitio, o más arriba o más abajo en las mismas columnas."]],[[/^Row ([\d,]+) holds a total of the rows over it and is counted as a row itself\.$/,["La ligne $1 contient un total des lignes au-dessus et est elle-même comptée comme une ligne.","La fila $1 contiene un total de las filas de arriba y se cuenta también como una fila."]],[/^([\d,]+) rows hold a total of the rows over them and are counted as rows themselves: ([\d, \u2026]+)\.$/,["$1 lignes contiennent un total des lignes au-dessus et sont elles-mêmes comptées comme des lignes : $2.","$1 filas contienen un total de las filas de arriba y se cuentan también como filas: $2."]]]);})();
+a.grid.sheet=A;a.grid.guesses=function(a){try{if(a===false)localStorage.setItem("portal.offers","0");else if(a)localStorage.removeItem("portal.offers");return localStorage.getItem("portal.offers")!=="0";}catch(b){return a!==false;}};a.shell.lang.more(a.cutGridsheetFrenchSpanish.SHEET_WORDS,a.cutGridsheetFrenchSpanish.SHEET_FRAMES);})();
 PORTAL.tcards=(function(){"use strict";var g=20000,r=2000,u="http://www.w3.org/2000/svg";var d={held:"Copy cells of this sheet first: their look goes with them.",first:"It stands first already.",last:"It stands last already.",two:"Choose two cells or more to merge them.",flat:"A file\u2019s rows hold a value in every cell: only a sheet made by hand merges cells.",one:"No merged cell is chosen.",kind:"This column has a filter of another kind: take it off first.",lone:"It is the only value of this column.",shown:"Nothing is hidden.",cols:"Choose two columns or more.",rows:"Choose two rows or more.",all:"All of it is chosen: choose the rows or the columns to take out."};var a={pasteas:["M9 4h6v3H9z","M15 5h3v15H6V5h3","M9.5 12h5","M9.5 16h5"],pturn:["M4 4h6v6H4z","M14 7h3a3 3 0 0 1 3 3v3","M17.5 11l2.5 2.5 2.5-2.5","M4 14h6v6H4z"],b:["M7 5h6a3.5 3.5 0 0 1 0 7H7z","M7 12h7a3.5 3.5 0 0 1 0 7H7z"],i:["M10 5h7","M7 19h7","M14 5l-4 14"],u:["M7 4v7a5 5 0 0 0 10 0V4","M5 20h14"],s:["M4 12h16","M16.5 7.5C16 5.8 14.3 5 12 5c-2.6 0-4.5 1.2-4.5 3.2 0 1.3.8 2.2 2.2 2.8","M7 16c.6 1.9 2.5 3 5 3 2.7 0 4.7-1.3 4.7-3.3 0-.6-.2-1.2-.5-1.7"],left:["M4 6h16","M4 12h10","M4 18h13"],center:["M4 6h16","M7 12h10","M5.5 18h13"],right:["M4 6h16","M10 12h10","M7 18h13"],t:["M4 4h16","M12 20V9","M8.5 12.5L12 9l3.5 3.5"],m:["M4 12h16","M12 3v5.5","M9.5 6L12 8.5 14.5 6","M12 21v-5.5","M9.5 18l2.5-2.5 2.5 2.5"],bo:["M4 20h16","M12 4v11","M8.5 11.5L12 15l3.5-3.5"],wrap:["M4 6h16","M4 12h12.5a3 3 0 0 1 0 6H12","M14 15.8L11.8 18l2.2 2.2","M4 18h4"],ball:["M4 4h16v16H4z","M12 4v16","M4 12h16"],bout:["M4 4h16v16H4z","M12 8.5h.01","M12 15.5h.01","M8.5 12h.01","M15.5 12h.01","M12 12h.01"],bin:["M12 4v16","M4 12h16","M4 4h.01","M20 4h.01","M4 20h.01","M20 20h.01"],bnone:["M4 4h.01","M12 4h.01","M20 4h.01","M4 12h.01","M12 12h.01","M20 12h.01","M4 20h.01","M12 20h.01","M20 20h.01"],bt:["M4 4h16","M4 12h.01","M12 12h.01","M20 12h.01","M4 20h.01","M12 20h.01","M20 20h.01"],bb:["M4 20h16","M4 12h.01","M12 12h.01","M20 12h.01","M4 4h.01","M12 4h.01","M20 4h.01"],bl:["M4 4v16","M12 4h.01","M12 12h.01","M12 20h.01","M20 4h.01","M20 12h.01","M20 20h.01"],br:["M20 4v16","M12 4h.01","M12 12h.01","M12 20h.01","M4 4h.01","M4 12h.01","M4 20h.01"],solid:["M4 12h16"],dash:["M4 12h4","M10 12h4","M16 12h4"],dot:["M5 12h.01","M9.7 12h.01","M14.3 12h.01","M19 12h.01"],brush:["M5 4h12v5H5z","M17 6.5h3v5h-8V14","M10.5 14h3v6h-3z"],wipe:["M5 19h14","M7 15l8-8 3 3-8 8H7z"],more:["M4 7h9","M17 7h3","M15 5v4","M4 17h3","M11 17h9","M9 15v4"],irow:["M4 13h16v7H4z","M12 4v6","M9 7h6"],irowb:["M4 4h16v7H4z","M12 14v6","M9 17h6"],icol:["M13 4h7v16h-7z","M4 12h6","M7 9v6"],icolr:["M4 4h7v16H4z","M14 12h6","M17 9v6"],del:["M4 7h16","M10 11v6","M14 11v6","M6 7l1 13h10l1-13","M9 7V4h6v3"],move:["M12 3v18","M3 12h18","M9.5 5.5L12 3l2.5 2.5","M9.5 18.5L12 21l2.5-2.5","M5.5 9.5L3 12l2.5 2.5","M18.5 9.5L21 12l-2.5 2.5"],hide:["M3 3l18 18","M10.6 6.2A9.6 9.6 0 0 1 12 6c5 0 9 6 9 6a15 15 0 0 1-3 3.4","M6.3 7.7A15 15 0 0 0 3 12s4 6 9 6c1.2 0 2.3-.3 3.3-.8"],show:["M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z","M12 9.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5z"],fitw:["M4 5v14","M20 5v14","M8 12h8","M10.5 9.5L8 12l2.5 2.5","M13.5 9.5L16 12l-2.5 2.5"],fith:["M5 4h14","M5 20h14","M12 8v8","M9.5 10.5L12 8l2.5 2.5","M9.5 13.5L12 16l2.5-2.5"],evenc:["M4 5h16v14H4z","M9.33 5v14","M14.67 5v14"],evenr:["M4 5h16v14H4z","M4 9.67h16","M4 14.33h16"],fzr:["M4 4h16v16H4z","M4 9h16","M4 9.6h16"],fzc:["M4 4h16v16H4z","M9 4v16","M9.6 4v16"],group:["M4 5h16","M8 10h12","M8 14h12","M4 19h16","M4 9v6"],tie:["M10 6h10","M10 12h10","M10 18h10","M6 6H4v12h2"],untie:["M10 6h10","M10 12h10","M10 18h10","M4 9.5l3 5","M7 9.5l-3 5"],open:["M6 9l6 6 6-6"],shut:["M9 6l6 6-6 6"],copy:["M9 9h11v11H9z","M5 15V4h11"],cut:["M6 6.5m-2.5 0a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0","M6 17.5m-2.5 0a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0","M8 8l12 9","M8 16l12-9"],paste:["M8 5h8v3H8z","M6 6H5v15h14V6h-1"],find:["M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13z","M15.5 15.5L20 20"],mass:["M4 7h16","M4 12h16","M4 17h9"],merge:["M4 6h16v12H4z","M7 12h3.5","M8.75 10.25L10.5 12l-1.75 1.75","M17 12h-3.5","M15.25 10.25L13.5 12l1.75 1.75"],split:["M4 6h16v12H4z","M12 6v2.4","M12 10.8v2.4","M12 15.6V18"],up:["M6 5v14","M3 16l3 3 3-3","M13 7h3","M13 12h5","M13 17h8"],down:["M6 5v14","M3 16l3 3 3-3","M13 7h8","M13 12h5","M13 17h3"],only:["M4 5h16l-6 7.5V19l-4-2v-4.5z"],not:["M4 5h16l-6 7.5V19l-4-2v-4.5z","M3 21L21 3"],list:["M4 6h16v12H4z","M14 10.5l2 2 2-2"],tick:["M4 4h16v16H4z","M8 12.5l3 3 5-6"],head:["M4 5h16v14H4z","M4 10h16","M4 7.5h16"],total:["M4 5h16v14H4z","M4 14h16","M4 16.5h16"],band:["M4 5h16v14H4z","M4 9.7h16","M4 14.3h16","M4 12h16"],bcol:["M4 5h16v14H4z","M9.3 5v14","M14.7 5v14","M12 5v14"],fcol:["M4 5h16v14H4z","M10 5v14","M7 5v14"],lcol:["M4 5h16v14H4z","M14 5v14","M17 5v14"],drop:["M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"],num:["M9 4L7 20","M17 4l-2 16","M4 9h16","M4 15h16"],h:["M4 12h15","M15 8l4 4-4 4"],v90:["M12 4v15","M8 15l4 4 4-4"],v270:["M12 20V5","M8 9l4-4 4 4"],u45:["M5 19L18 6","M11 6h7v7"],d45:["M5 5l13 13","M18 11v7h-7"],none:["M5 12h14"],bullet:["M5 7h.01","M5 12h.01","M5 17h.01","M9 7h11","M9 12h11","M9 17h11"],number:["M4.5 6L6 5v4","M4.5 15H7l-2.5 4H7","M11 7h9","M11 17h9"],plain:["M5 5h14v14H5z"],look:["M6 17l6-12 6 12","M8.3 12.5h7.4","M4 21h16"],cst:["M4 5h16v6H4z","M4 15h7","M15 13.5l1.2 2.4 2.6.4-1.9 1.9.4 2.6-2.3-1.2-2.3 1.2.4-2.6-1.9-1.9 2.6-.4z"],grid:["M4 5h16v14H4z","M4 12h16","M12 5v14"],lin:["M5 5h14v14H5z","M5 9h14","M5 12h14","M5 14.5h14","M5 16.5h14"],back:["M4 12a8 8 0 1 0 2.4-5.7","M4 4v4h4"]};var c={irow:["Row above",a.irow],irowb:["Row below",a.irowb],icol:["Column left",a.icol],icolr:["Column right",a.icolr],del:["Delete",a.del],move:["Move",a.move],hide:["Hide",a.hide],show:["Show all",a.show],fitw:["Fit width",a.fitw],fith:["Fit height",a.fith],evenc:["Even columns",a.evenc],evenr:["Even rows",a.evenr],copy:["Copy",a.copy],cut:["Cut",a.cut],paste:["Paste",a.paste],pasteas:["Paste only",a.pasteas],pwords:["The values",a.pasteas],plook:["The look",a.brush],pturn:["Turned",a.pturn],clear:["Clear",a.wipe],find:["Find",a.find],mass:["Set all",a.mass],sum:["Sum",["M17 6V5H6l6 7-6 7h11v-1"]],avg:["Average"],count:["Count"],max:["Largest"],min:["Smallest"],merge:["Merge",a.merge],split:["Split",a.split],tie:["Group",a.tie],untie:["Ungroup",a.untie],trow:["Group the rows",a.tie],tcol:["Group the columns",a.tie],urow:["Ungroup the rows",a.untie],ucol:["Ungroup the columns",a.untie],up:["Sort A to Z",a.up],down:["Sort Z to A",a.down],drow:["Delete the row",a.del],dcol:["Delete the column",a.del],hrow:["Hide the row",a.hide],hcol:["Hide the column",a.hide],ml:["To the left"],mr:["To the right"],mu:["Further up"],md:["Further down"]};c.mergec=["Merge and centre",a.merge];var E={up:"A to Z",down:"Z to A"};c.levels=["By several",["M6 5v14","M3 16l3 3 3-3","M12 6h9","M12 12h6","M12 18h3"]];var h={"f.case":"typed","f.list":"none","f.grad":"none","nf.ng":"m","cv.k":"none"};var w={sum:1,avg:1,count:1,max:1,min:1};var i={irow:" rows above",irowb:" rows below",icol:" columns left",icolr:" columns right"};var s={drow:"Delete the rows",dcol:"Delete the columns",hrow:"Hide the rows",hcol:"Hide the columns"};var m=[["typed","As typed"],["num","Number"],["cur","Money"],["acc","Accounting"],["pct","Per cent"],["short","Short"],["date","Date"],["text","Text"],["sci","Scientific"],["frac","Fraction"],["dur","Duration"],["own","Your own"]],A=[["d","Day"],["w","Weekday"],["l","Full month"],["n","Figures"],["m","Month"],["q","Quarter"],["t","Time"],["s","Seconds"],["dt","Day and time"]];var D=[["2","Halves"],["4","Quarters"],["8","Eighths"],["10","Tenths"],["99","Two digits","Up to two digits"]],C=[["m","Minutes"],["s","Seconds"]];var e=[["title","Title",{b:1,pt:16,c:"strong"}],["total","Total",{b:1},{what:"t",c:"strong",w:1.5},{k:"num"}],["good","Good",{fill:["ok",0,.13],c:["ok",1,.62]}],["bad","Bad",{fill:["bad",0,.13],c:["bad",1,.72]}],["note","Note",{i:1,c:"tx2"}],["input","Input",{fill:["warn",0,.13]},{what:"all",c:"grey",w:.75}]],v=["b","i","pt","c","fill","fill2"];var p=[["#,##0","No decimal"],["#,##0.00","2 decimals"],["#,##0.00;[Red](#,##0.00)","Red brackets"],["0.0%","Per cent"],["dd/mm/yyyy","Date"],["[h]:mm","Duration"]];var t={irow:{k:"insert",what:"row",at:1},irowb:{k:"insert",what:"row",at:1},icol:{k:"insert",what:"col",at:1},icolr:{k:"insert",what:"col",at:1},del:{k:"delete",what:"row"},drow:{k:"delete",what:"row"},dcol:{k:"delete",what:"col"},mu:{k:"move",what:"row",from:1,to:1,at:1},md:{k:"move",what:"row",from:1,to:1,at:1},cut:{k:"edit"},paste:{k:"paste",at:[1,0]},clear:{k:"edit"},mass:{k:"edit"},pwords:{k:"paste",at:[1,0]},pturn:{k:"paste",at:[1,0]},merge:{k:"merge"},split:{k:"split"},group:{k:"group",by:0},sum:{k:"edit"},avg:{k:"edit"},count:{k:"edit"},max:{k:"edit"},min:{k:"edit"}};var n={num:{k:"num",d:2},cur:{k:"cur",d:2},pct:{k:"pct",d:0},date:{k:"date",p:"d"},sci:{k:"sci",d:2}};var x=[["none","None"],["scale","Colour scale"],["bars","Data bars"],["icons","Arrows"],["hi","A rule"],["top","Top, bottom"],["dup","Duplicates"],["spark","Small chart"],["goal","By goal"]];var k=[["head","Header",a.head],["total","Total",a.total],["band","Banded rows",a.band],["bcol","Banded columns",a.bcol],["fcol","First column",a.fcol],["lcol","Last column",a.lcol]];var j=[["strong","Titles and figures"],["brand","Brand"],["ink","Small coloured text"],["deep","Dark background"],["dark","The house's text"],["grey","Quiet text"],["white","White"]];function f(e,c,d){var b=document.createElement(e),a;for(a in c||{}){if(c[a]==null)continue;if(a==="text")b.textContent=c[a];else if(a==="cls")b.className=c[a];else b.setAttribute(a,c[a]);}
 (d||[]).forEach(function(a){if(a)b.appendChild(a);});return b;}
 function y(d,b,c){var a=document.createElementNS(u,"svg");a.setAttribute("viewBox","0 0 "+d+" "+b);a.setAttribute("aria-hidden","true");c.forEach(function(d){var c=document.createElementNS(u,d[0]),b;if(!d[1].stroke)c.style.stroke="none";for(b in d[1])if(b==="fill"||b==="stroke")c.style[b]=d[1][b];else c.setAttribute(b,d[1][b]);a.appendChild(c);});return a;}
