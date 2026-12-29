@@ -196,7 +196,7 @@ for n in names:
 portal.TEMPLATES = copy
 assert portal.rules() == today
 for n in names:
-    was = (copy / n).read_text(encoding="utf-8")
+    was = doors.cut((copy / n).read_text(encoding="utf-8"))[1]
     door = "  " + doors.HEAD + "\\n  offers: nothing\\n  */\\n"
     (copy / n).write_text(door + was, encoding="utf-8")
     assert portal.rules() == today, n + ": a door is no rule"
