@@ -75,6 +75,7 @@ The second, `session_01R7sWUJM9Pfy2V8BvR8bPLL`, has stopped: it starts, merges a
   - Step 29 waits for step 28: its exact list is written then and read back to the owner before it is built.
   - A step of stage 2 is accepted when nothing green turns red (decision 51). Nothing of stage 2 is put on a link by itself (decision 52); the Studio's link is renewed when the stage has closed (decision 56).
 - The comparison before and with GitHub is given to the owner: `docs/pages/checks-on-github.md`. The measured time of the first door steps was given too (steps 11 to 15: 23 minutes); he does not want it for every step: "It's clear for me."
+- **For every brief from stage 3 on (decisions 75 to 77):** one part a brief, never two; the worker's notes go into a file of its own for that part, and the coordinator lists it on the main page; a reviewer on the same strength as its step.
 - **For every brief from step 11 on (decision 71):** the same built page as `main`: no walk, no points. The unit checks: GitHub's, on the pull request, not a session's. One reviewer may take the door steps of one script together.
 - **The owner's rules for speed and for the checks** (decisions 61 to 65), in force on `docs/reference/how-the-move-goes.md`, "Which checks, and when" and "Where each check runs":
   - Each kind of check runs where it is faster and as sure, GitHub's machines or a session. Not everything goes to GitHub.
