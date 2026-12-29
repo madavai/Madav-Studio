@@ -10,7 +10,7 @@ It is for agents. The owner reads his own page, which takes "In one line" and "W
 
 ## In one line
 
-Stage 2 has its doors, but its full walk has not passed yet: one unsteady block, step 294, is being mended first, and nothing more is merged until the walk passes (decision 80).
+Stage 2 has its doors, but its full walk has not passed yet: its unsteady block is mended (the check was behind), and the full walk is running again. Nothing more is merged until it passes (decision 80).
 Stage 3, the ground is drawn out, is being built: the program for the routine of a move is merged (step 300), and so is the first real move, "Figures and dates" (step 30 and step 31). "Words" and "Counting" are next, side by side. GitHub tests every change by itself.
 
 ## Which build
@@ -38,14 +38,9 @@ Model: `claude-fable-5-2`. The session has the Madav-Studio repository alone, an
 ## Running
 
 - **Nothing is merged until the full walk has passed clean** (decision 80, 16:05 UTC). The owner corrected the close of stage 2: its two walks ended "did not pass" for FX23, and that is no passed walk.
-  First step 294, the block FX23, is built: brief `docs/briefs/294-a-red-check-now-and-then-the-block-fx23.md`, branch `claude/step-294-a-red-check-now-and-then-the-block-fx23`, `claude-opus-5-6` at `xhigh`; worker `session_01R7sWUJcPRbdvSXVqFiqKtu`, started 16:20 UTC;
-  reviewer `session_01R7sWULpsZUusS3ptBsTSMS`, started 16:30.
-  The worker's finding (16:30): the check is behind and the app is right. The block's two pages share one browser's clipboard; when their copies meet within 250 ms, one page pastes nothing, as the app's rule wants. No tile stood in a wrong place: one was missing.
-  The mend it advises: three lines of `old-studio/tools/check-served.js` (41195, 41196, 41215), so that the two widths copy and paste in turn; no built file changes. The reviewer decides; the coordinator writes the "Check behind" line; then one push.
-  Words (95): passes at `c18b6a1` (16:49); its 49 older checks are decided, written and changed; what the reviewer tried stands on its steps already. It waits for the walk. It and 96 change 11 of the same files: the second takes `main` in.
-  After `move.mjs --only mark` the rows of `brand.js` and `judge.js` in `where-every-file-goes.md` are put right by hand again ("in part").
-  Step 294 (98): the reviewer decided "check behind" (16:47), the line is written, the worker makes the three-line change and pushes once.
-  It finds out first whether the check or the app is wrong and tells the coordinator before it mends anything. Then the full walk on GitHub, again until one passes with nothing red and new. Only then pull requests 95 and 96 are merged, each on today's `main`.
+  The block FX23 is mended and merged (98, 18:35 UTC): the check was behind, the app is right; its two widths shared one browser's clipboard and now take turns.
+  The full walk runs on `main` at `03caa9d` (run 52587241642, started 18:35). Only if it says the run passed, with nothing red and new, has the walk passed. Then Words (95) and Counting (96) take `main` in, one after the other, each looked at by its reviewer.
+  If it is red: nothing is merged, and the owner is told which lines. A red walk is never explained away.
 - "Words", step 32 and step 33: brief `docs/briefs/032-words-move-1-of-6.md`, branch `claude/step-32-words-move-1-of-6`, part `packages/ground-words`, `claude-opus-5-6` at `xhigh`; worker `session_01R7sWUN6tWvLoji1CeDWmPK`, started 14:07 UTC; pull request 95, reported built 15:30;
   reviewer `session_01R7sWUMzBC31RtoCg9iL24X`, started 15:31; earlier
   (14:38: all rows cut and carried in its tree, the long checks running).
@@ -90,7 +85,7 @@ Model: `claude-fable-5-2`. The session has the Madav-Studio repository alone, an
   A prompt that waits blocks the coordinator: use it only while he is in the chat. He asked not to get the measured time of every step.
 - A papers branch is used once: after its squash it cannot be pushed again without force, which is refused. Take a new name each time (`claude/coordinator-4-papers-2`, `-3`).
 - Papers wait on a branch `claude/coordinator-<number>` and go to `main` with the next merged step; a brief whose worker starts now, or a handover, goes at once (decision 68). Every pull request waits about 14 minutes for the unit checks, papers too (decision 76).
-  Merges since decision 68: work 63, 74, 76, 72, 62, 81, 82, 84; papers 71, 73, 75, 77, 79, 80, 86, 87, 88, 89, 90, 92, 94, 97; work 85, 83, 91, 93. Before it, the third coordinator merged ten of papers one by one, and was corrected.
+  Merges since decision 68: work 63, 74, 76, 72, 62, 81, 82, 84; papers 71, 73, 75, 77, 79, 80, 86, 87, 88, 89, 90, 92, 94, 97; work 85, 83, 91, 93, 98. Before it, the third coordinator merged ten of papers one by one, and was corrected.
 - A worker's start: the guard takes a step that is Ready or Building and wants every step before it Building on `main`. So mark a batch Building in one pull request, then start its workers.
 - The Studio's link is renewed after each stage that has closed, the same artifact: `python3 -m engine build` and `python3 -m engine artifact` in `old-studio/`,
   then the files `index.html` (from `.artifacts/dtc-portal.html`), `example/brenvo.json.gz` (unpacked first: an artifact refuses gz bytes) and `example/brenvo.v`,
