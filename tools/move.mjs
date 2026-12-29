@@ -25,7 +25,7 @@ const SHELL = `${OLD}/shell.html`;
 const READER = path.join(path.dirname(fileURLToPath(import.meta.url)), 'move-read.py');
 const DOOR = /^\s*\/\* DOOR\b[^\n]*\n[\s\S]*?\*\/[^\S\n]*\n?/;
 const CUT = /^[^\S\n]*\/\/ Cut out of ([\w./-]+) \(step (\d+), tools\/move\.mjs\)/m;
-const RULED = new Set(['exact.js', 'exact.for-ground-counting.js', 'ingest.js', 'formula.js', 'morefns.js', 'fillfns.js', 'cells.js']);      // old-studio/engine/build/portal.py
+const RULED = new Set(['exact.js', 'exact.for-ground-counting.js', 'ingest.js', 'formula.js', 'morefns.js', 'fillfns.js', 'cells.js', 'cells-table-rules.js']);      // old-studio/engine/build/portal.py
 export const ACTIONS = ['cut', 'carry', 'bridge', 'build', 'mark'];
 
 // What cannot be done cleanly. The sentence is what the worker writes on the piece's step.
@@ -294,7 +294,7 @@ function cut(at, step, { from, lines, into, what }, say, late) {
   }
   late.asked.add(from).add(into);
   say.did(`cut lines ${spanText(lines)} of ${from} into ${into}; it offers ${offers}`);
-  if (RULED.has(from)) say.left(`${from} is one of the seven files whose text marks the rules (RULED in engine/build/portal.py): a kept source is worked out anew. This step decides on it`);
+  if (RULED.has(from)) say.left(`${from} is one of the eight files whose text marks the rules (RULED in engine/build/portal.py): a kept source is worked out anew. This step decides on it`);
 }
 
 // What the old Studio's own programs do for all the pieces of a run at once: the lists made from the one list, and the doors.
@@ -416,7 +416,7 @@ async function carry(at, step, { file, to, n }, say, late) {
   }
   if (inner.length || own) say.note(`"${home}" stands on the bridge's list as a name made for a cut file. It goes with the bridge`);
   say.did(`took the old ${file} away${free === file ? '' : ` (what answers now stands beside the folder, as ${free})`}: ${pkg} answers now for ${some(keys)}${inner.length || own ? ` (${some(own ?? inner)})` : ''}, through ${carried}`);
-  if (RULED.has(file)) say.left(`${file} is one of the seven files whose text marks the rules (RULED in engine/build/portal.py): a kept source is worked out anew. This step decides on it`);
+  if (RULED.has(file)) say.left(`${file} is one of the eight files whose text marks the rules (RULED in engine/build/portal.py): a kept source is worked out anew. This step decides on it`);
   return true;
 }
 

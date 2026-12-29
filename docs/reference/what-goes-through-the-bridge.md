@@ -5,9 +5,9 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 
 ## The count
 
-- **546 names** hang on the shared name.
-- **546 are still asked for** by an old script: 517 by their own name, 29 because the name they hang under is. This is what shrinks as the parts move.
-- 508 are still offered by an old script, 32 have moved. Of those that moved, **32 go through the bridge today**.
+- **547 names** hang on the shared name.
+- **547 are still asked for** by an old script: 534 by their own name, 13 because the name they hang under is. This is what shrinks as the parts move.
+- 508 are still offered by an old script, 33 have moved. Of those that moved, **33 go through the bridge today**.
 - 6 are offered by no script: the old page builder or a check writes them.
 
 ## How to read it
@@ -93,6 +93,7 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 | `cutBoardFootWordsThree` | moved, was `board-foot-words-three.js` | 2: `board.js`, `workspace.js` |
 | `cutBrandNamesWordsColours` | moved, was `brand-names-words-colours.js` | 2: `brand.js`, `workspace.js` |
 | `cutCanvasModelRounding` | moved, was `canvas/model-rounding.js` | 2: `canvas/model.js`, `workspace.js` |
+| `cutCellsTableRules` | moved, was `cells-table-rules.js` | 2: `cells.js`, `workspace.js` |
 | `cutDatarulesCheckResultSaid` | moved, was `datarules-check-result-said.js` | 2: `datarules.js`, `workspace.js` |
 | `cutDeckreadSentencesLeftOut` | moved, was `deckread-sentences-left-out.js` | 2: `deckread.js`, `workspace.js` |
 | `cutDiveGroupingComesNext` | moved, was `dive-grouping-comes-next.js` | 2: `dive.js`, `workspace.js` |
@@ -275,53 +276,53 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 | `judge` | `judge.js` | 1: `workspace.js` |
 | `keptAnswers` | `shell/views.js` | 6: `views/lib/kpihost.js`, `views/lib/widgets/kpi.js`, `views/lib/widgets/lines.js` and 3 more |
 | `kpiHost` | `views/lib/kpihost.js` | 18: `cells.js`, `editor/pagefilt.js`, `eyelist.js` and 15 more |
-| `kpiHost.alsoIn` | `views/lib/kpihost.js` | through its home: 18 |
-| `kpiHost.api` | `views/lib/kpihost.js` | 4: `linkcard.js`, `shell/settings.js`, `shell/views.js` and 1 more |
-| `kpiHost.auto` | `views/lib/kpihost.js` | 1: `shell/documents.js` |
-| `kpiHost.block` | `views/lib/kpihost.js` | through its home: 18 |
-| `kpiHost.byOwn` | `views/lib/kpihost.js` | 1: `views/lib/widgets/reading.js` |
-| `kpiHost.card` | `views/lib/kpihost.js` | 1: `views/home.js` |
-| `kpiHost.carried` | `views/lib/kpihost.js` | through its home: 18 |
-| `kpiHost.chips` | `views/lib/kpihost.js` | 2: `grid.js`, `gridsheet.js` |
-| `kpiHost.choose` | `views/lib/kpihost.js` | through its home: 18 |
-| `kpiHost.dayIn` | `views/lib/kpihost.js` | 1: `views/lib/widgets/lines.js` |
-| `kpiHost.described` | `views/lib/kpihost.js` | 2: `shell/documents.js`, `views/sheet.js` |
-| `kpiHost.fill` | `views/lib/kpihost.js` | 1: `shell/documents.js` |
-| `kpiHost.filtOn` | `views/lib/kpihost.js` | 2: `views/lib/slide.js`, `views/lib/widgets/window.js` |
-| `kpiHost.filters` | `views/lib/kpihost.js` | through its home: 18 |
-| `kpiHost.head` | `views/lib/kpihost.js` | through its home: 18 |
-| `kpiHost.hundred` | `views/lib/kpihost.js` | 2: `shell/views.js`, `views/sheet.js` |
-| `kpiHost.iso` | `views/lib/kpihost.js` | through its home: 18 |
-| `kpiHost.layouts` | `views/lib/kpihost.js` | 1: `shell/views.js` |
-| `kpiHost.lostSaid` | `views/lib/kpihost.js` | through its home: 18 |
-| `kpiHost.missSaid` | `views/lib/kpihost.js` | through its home: 18 |
-| `kpiHost.monYear` | `views/lib/kpihost.js` | 1: `views/home.js` |
-| `kpiHost.newest` | `views/lib/kpihost.js` | 1: `views/lib/widgets/lines.js` |
-| `kpiHost.overs` | `views/lib/kpihost.js` | 2: `views/lib/widgets/heads.js`, `views/lib/widgets/reading.js` |
-| `kpiHost.own` | `views/lib/kpihost.js` | 1: `views/lib/widgets/reading.js` |
-| `kpiHost.ownData` | `views/lib/kpihost.js` | 2: `verslist.js`, `views/data.js` |
-| `kpiHost.ownTitle` | `views/lib/kpihost.js` | 2: `views/lib/widgets/kpi.js`, `views/lib/widgets/model.js` |
-| `kpiHost.page` | `views/lib/kpihost.js` | 1: `views/sheet.js` |
-| `kpiHost.percent` | `views/lib/kpihost.js` | 2: `shell/views.js`, `views/sheet.js` |
-| `kpiHost.period` | `views/lib/kpihost.js` | 1: `views/lib/widgets/lines.js` |
-| `kpiHost.phone` | `views/lib/kpihost.js` | 2: `views/lib/widgets/forms.js`, `views/lib/widgets/reading.js` |
-| `kpiHost.picked` | `views/lib/kpihost.js` | 1: `shell/documents.js` |
-| `kpiHost.pinned` | `views/lib/kpihost.js` | through its home: 18 |
-| `kpiHost.pop` | `views/lib/kpihost.js` | 1: `grid.js` |
-| `kpiHost.present` | `views/lib/kpihost.js` | 3: `glass.js`, `views/lib/widgets/goals.js`, `views/lib/widgets/lines.js` |
-| `kpiHost.renew` | `views/lib/kpihost.js` | 2: `shell/documents.js`, `views/sheet.js` |
-| `kpiHost.saysOf` | `views/lib/kpihost.js` | through its home: 18 |
-| `kpiHost.seek` | `views/lib/kpihost.js` | through its home: 18 |
-| `kpiHost.shownOf` | `views/lib/kpihost.js` | through its home: 18 |
-| `kpiHost.slideFilt` | `views/lib/kpihost.js` | 3: `editor/pagefilt.js`, `shell/slides.js`, `views/lib/slide.js` |
-| `kpiHost.state` | `views/lib/kpihost.js` | 1: `views/lib/widgets/reading.js` |
-| `kpiHost.tapCard` | `views/lib/kpihost.js` | through its home: 18 |
-| `kpiHost.tapOn` | `views/lib/kpihost.js` | through its home: 18 |
-| `kpiHost.things` | `views/lib/kpihost.js` | 3: `shell/documents.js`, `shell/views.js`, `views/sheet.js` |
-| `kpiHost.timeLend` | `views/lib/kpihost.js` | through its home: 18 |
+| `kpiHost.alsoIn` | `views/lib/kpihost.js` | 1: `cells.js` |
+| `kpiHost.api` | `views/lib/kpihost.js` | 5: `cells.js`, `linkcard.js`, `shell/settings.js` and 2 more |
+| `kpiHost.auto` | `views/lib/kpihost.js` | 2: `cells.js`, `shell/documents.js` |
+| `kpiHost.block` | `views/lib/kpihost.js` | 1: `cells.js` |
+| `kpiHost.byOwn` | `views/lib/kpihost.js` | 2: `cells.js`, `views/lib/widgets/reading.js` |
+| `kpiHost.card` | `views/lib/kpihost.js` | 2: `cells.js`, `views/home.js` |
+| `kpiHost.carried` | `views/lib/kpihost.js` | 1: `cells.js` |
+| `kpiHost.chips` | `views/lib/kpihost.js` | 3: `cells.js`, `grid.js`, `gridsheet.js` |
+| `kpiHost.choose` | `views/lib/kpihost.js` | 1: `cells.js` |
+| `kpiHost.dayIn` | `views/lib/kpihost.js` | 2: `cells.js`, `views/lib/widgets/lines.js` |
+| `kpiHost.described` | `views/lib/kpihost.js` | 3: `cells.js`, `shell/documents.js`, `views/sheet.js` |
+| `kpiHost.fill` | `views/lib/kpihost.js` | 2: `cells.js`, `shell/documents.js` |
+| `kpiHost.filtOn` | `views/lib/kpihost.js` | 3: `cells.js`, `views/lib/slide.js`, `views/lib/widgets/window.js` |
+| `kpiHost.filters` | `views/lib/kpihost.js` | 1: `cells.js` |
+| `kpiHost.head` | `views/lib/kpihost.js` | 1: `cells.js` |
+| `kpiHost.hundred` | `views/lib/kpihost.js` | 3: `cells.js`, `shell/views.js`, `views/sheet.js` |
+| `kpiHost.iso` | `views/lib/kpihost.js` | 1: `cells.js` |
+| `kpiHost.layouts` | `views/lib/kpihost.js` | 2: `cells.js`, `shell/views.js` |
+| `kpiHost.lostSaid` | `views/lib/kpihost.js` | 1: `cells.js` |
+| `kpiHost.missSaid` | `views/lib/kpihost.js` | 1: `cells.js` |
+| `kpiHost.monYear` | `views/lib/kpihost.js` | 2: `cells.js`, `views/home.js` |
+| `kpiHost.newest` | `views/lib/kpihost.js` | 2: `cells.js`, `views/lib/widgets/lines.js` |
+| `kpiHost.overs` | `views/lib/kpihost.js` | 3: `cells.js`, `views/lib/widgets/heads.js`, `views/lib/widgets/reading.js` |
+| `kpiHost.own` | `views/lib/kpihost.js` | 2: `cells.js`, `views/lib/widgets/reading.js` |
+| `kpiHost.ownData` | `views/lib/kpihost.js` | 3: `cells.js`, `verslist.js`, `views/data.js` |
+| `kpiHost.ownTitle` | `views/lib/kpihost.js` | 3: `cells.js`, `views/lib/widgets/kpi.js`, `views/lib/widgets/model.js` |
+| `kpiHost.page` | `views/lib/kpihost.js` | 2: `cells.js`, `views/sheet.js` |
+| `kpiHost.percent` | `views/lib/kpihost.js` | 3: `cells.js`, `shell/views.js`, `views/sheet.js` |
+| `kpiHost.period` | `views/lib/kpihost.js` | 2: `cells.js`, `views/lib/widgets/lines.js` |
+| `kpiHost.phone` | `views/lib/kpihost.js` | 3: `cells.js`, `views/lib/widgets/forms.js`, `views/lib/widgets/reading.js` |
+| `kpiHost.picked` | `views/lib/kpihost.js` | 2: `cells.js`, `shell/documents.js` |
+| `kpiHost.pinned` | `views/lib/kpihost.js` | 1: `cells.js` |
+| `kpiHost.pop` | `views/lib/kpihost.js` | 2: `cells.js`, `grid.js` |
+| `kpiHost.present` | `views/lib/kpihost.js` | 4: `cells.js`, `glass.js`, `views/lib/widgets/goals.js` and 1 more |
+| `kpiHost.renew` | `views/lib/kpihost.js` | 3: `cells.js`, `shell/documents.js`, `views/sheet.js` |
+| `kpiHost.saysOf` | `views/lib/kpihost.js` | 1: `cells.js` |
+| `kpiHost.seek` | `views/lib/kpihost.js` | 1: `cells.js` |
+| `kpiHost.shownOf` | `views/lib/kpihost.js` | 1: `cells.js` |
+| `kpiHost.slideFilt` | `views/lib/kpihost.js` | 4: `cells.js`, `editor/pagefilt.js`, `shell/slides.js` and 1 more |
+| `kpiHost.state` | `views/lib/kpihost.js` | 2: `cells.js`, `views/lib/widgets/reading.js` |
+| `kpiHost.tapCard` | `views/lib/kpihost.js` | 1: `cells.js` |
+| `kpiHost.tapOn` | `views/lib/kpihost.js` | 1: `cells.js` |
+| `kpiHost.things` | `views/lib/kpihost.js` | 4: `cells.js`, `shell/documents.js`, `shell/views.js` and 1 more |
+| `kpiHost.timeLend` | `views/lib/kpihost.js` | 1: `cells.js` |
 | `kpiHost.today` | `views/lib/kpihost.js` | 4: `cells.js`, `grid.js`, `sheetface.js` and 1 more |
-| `kpiHost.why` | `views/lib/kpihost.js` | 1: `views/sheet.js` |
-| `kpiHost.words` | `views/lib/kpihost.js` | 3: `eyelist.js`, `shell/speak.js`, `views/lib/widgets/reading.js` |
+| `kpiHost.why` | `views/lib/kpihost.js` | 2: `cells.js`, `views/sheet.js` |
+| `kpiHost.words` | `views/lib/kpihost.js` | 4: `cells.js`, `eyelist.js`, `shell/speak.js` and 1 more |
 | `kpiLive` | `views/lib/widgets/model.js` | 12: `canvas/moving.js`, `editor/drawing.js`, `shell/archive.js` and 9 more |
 | `kpiLive.shown` | `views/lib/kpihost.js` | through its home: 12 |
 | `kpiLiveOf` | `views/lib/widgets/model.js` | 6: `editor/drawing.js`, `views/data.js`, `views/home.js` and 3 more |
@@ -406,82 +407,82 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 | `sheets` | `shell.html` | 20: `chooser.js`, `editor/hero.js`, `editor/pagefilt.js` and 17 more |
 | `sheetviews` | `sheetviews.js` | 2: `views/data.js`, `workspace.js` |
 | `shell` | `shell/bar.js` | 95: `anywhere.js`, `bringin.js`, `canvas/guides.js` and 92 more |
-| `shell.actions` | `shell/archive.js` | 2: `shell/documents.js`, `shell/views.js` |
-| `shell.admin` | `shell/admin.js` | 1: `shell/documents.js` |
-| `shell.arrange` | `shell/shared.js` | 2: `shell/documents.js`, `views/home.js` |
-| `shell.arrange.home` (only where its home stands) | `views/home.js` | 2: `shell/documents.js`, `shell/shared.js` |
-| `shell.assist` | `shell/shared.js` | 3: `shell/documents.js`, `shell/templates.js`, `views/home.js` |
-| `shell.bar` | `shell/bar.js` | 5: `helpview.js`, `present/export.js`, `shell/archive.js` and 2 more |
-| `shell.barDown` | `shell/bar.js` | 4: `shell/documents.js`, `views/home.js`, `views/lib/kpihost.js` and 1 more |
-| `shell.barFilt` | `shell/bar.js` | 2: `shell/documents.js`, `views/lib/kpihost.js` |
-| `shell.barNew` | `shell/bar.js` | 2: `shell/documents.js`, `views/home.js` |
-| `shell.barNewKey` | `shell/bar.js` | 2: `shell/documents.js`, `views/home.js` |
-| `shell.bookmarks` | `shell/archive.js` | 9: `editor/files.js`, `shell/bar.js`, `shell/documents.js` and 6 more |
-| `shell.company` | `shell/themes.js` | 1: `shell/documents.js` |
-| `shell.crumbIcon` | `shell/archive.js` | 3: `shell/documents.js`, `shell/views.js`, `views/home.js` |
-| `shell.dashOpen` | `shell/bar.js` | 2: `shell/documents.js`, `views/lib/widgets/hand.js` |
-| `shell.dashPlan` | `present/paper.js` | 3: `present/export.js`, `shell/documents.js`, `shell/settings.js` |
-| `shell.decks` | `shell/templates.js` | 19: `editor/drawing.js`, `editor/ends.js`, `editor/files.js` and 16 more |
-| `shell.devFonts` | `shell/settings.js` | 4: `editor/panel.js`, `shell/documents.js`, `views/data.js` and 1 more |
-| `shell.docIcon` | `shell/archive.js` | 1: `shell/documents.js` |
-| `shell.dock` | `shell/bar.js` | 3: `shell/documents.js`, `views/data.js`, `views/home.js` |
-| `shell.documents` | `shell/shared.js` | 5: `editor/ends.js`, `shell/documents.js`, `views/home.js` and 2 more |
-| `shell.dress` | `shell/bar.js` | 5: `anywhere.js`, `editor/screen.js`, `shell/documents.js` and 2 more |
-| `shell.drive` | `shell/drive.js` | 3: `shell/documents.js`, `shell/settings.js`, `views/data.js` |
-| `shell.edgeBack` | `shell/views.js` | 1: `shell/documents.js` |
-| `shell.editing` | `shell/bar.js` | 7: `present/map.js`, `present/mode.js`, `present/pages.js` and 4 more |
-| `shell.editor` | `shell/bar.js` | 6: `shell/documents.js`, `views/home.js`, `views/lib/kpihost.js` and 3 more |
-| `shell.eyes` | `shell/shared.js` | 3: `shell/bar.js`, `shell/documents.js`, `views/lib/widgets/kpi.js` |
-| `shell.fileLook` | `shell/views.js` | 2: `editor/sections.js`, `shell/documents.js` |
-| `shell.fontMenu` | `shell/settings.js` | 3: `panel.js`, `quickbar.js`, `shell/documents.js` |
-| `shell.help` | `shell/archive.js` | 3: `helpview.js`, `shell/documents.js`, `shell/settings.js` |
-| `shell.hero` | `shell/themes.js` | 5: `editor/head.js`, `editor/sections.js`, `shell/documents.js` and 2 more |
-| `shell.homeTop` | `views/home.js` | 2: `shell/bar.js`, `shell/documents.js` |
-| `shell.kept` | `shell/settings.js` | 3: `shell/documents.js`, `shell/themes.js`, `views/lib/widgets/window.js` |
-| `shell.keptRules` | `shell/slides.js` | 1: `shell/documents.js` |
-| `shell.keys` | `shell/archive.js` | 2: `helpview.js`, `shell/documents.js` |
+| `shell.actions` | `shell/archive.js` | 3: `cells.js`, `shell/documents.js`, `shell/views.js` |
+| `shell.admin` | `shell/admin.js` | 2: `cells.js`, `shell/documents.js` |
+| `shell.arrange` | `shell/shared.js` | 3: `cells.js`, `shell/documents.js`, `views/home.js` |
+| `shell.arrange.home` (only where its home stands) | `views/home.js` | 3: `cells.js`, `shell/documents.js`, `shell/shared.js` |
+| `shell.assist` | `shell/shared.js` | 4: `cells.js`, `shell/documents.js`, `shell/templates.js` and 1 more |
+| `shell.bar` | `shell/bar.js` | 6: `cells.js`, `helpview.js`, `present/export.js` and 3 more |
+| `shell.barDown` | `shell/bar.js` | 5: `cells.js`, `shell/documents.js`, `views/home.js` and 2 more |
+| `shell.barFilt` | `shell/bar.js` | 3: `cells.js`, `shell/documents.js`, `views/lib/kpihost.js` |
+| `shell.barNew` | `shell/bar.js` | 3: `cells.js`, `shell/documents.js`, `views/home.js` |
+| `shell.barNewKey` | `shell/bar.js` | 3: `cells.js`, `shell/documents.js`, `views/home.js` |
+| `shell.bookmarks` | `shell/archive.js` | 10: `cells.js`, `editor/files.js`, `shell/bar.js` and 7 more |
+| `shell.company` | `shell/themes.js` | 2: `cells.js`, `shell/documents.js` |
+| `shell.crumbIcon` | `shell/archive.js` | 4: `cells.js`, `shell/documents.js`, `shell/views.js` and 1 more |
+| `shell.dashOpen` | `shell/bar.js` | 3: `cells.js`, `shell/documents.js`, `views/lib/widgets/hand.js` |
+| `shell.dashPlan` | `present/paper.js` | 4: `cells.js`, `present/export.js`, `shell/documents.js` and 1 more |
+| `shell.decks` | `shell/templates.js` | 20: `cells.js`, `editor/drawing.js`, `editor/ends.js` and 17 more |
+| `shell.devFonts` | `shell/settings.js` | 5: `cells.js`, `editor/panel.js`, `shell/documents.js` and 2 more |
+| `shell.docIcon` | `shell/archive.js` | 2: `cells.js`, `shell/documents.js` |
+| `shell.dock` | `shell/bar.js` | 4: `cells.js`, `shell/documents.js`, `views/data.js` and 1 more |
+| `shell.documents` | `shell/shared.js` | 6: `cells.js`, `editor/ends.js`, `shell/documents.js` and 3 more |
+| `shell.dress` | `shell/bar.js` | 6: `anywhere.js`, `cells.js`, `editor/screen.js` and 3 more |
+| `shell.drive` | `shell/drive.js` | 4: `cells.js`, `shell/documents.js`, `shell/settings.js` and 1 more |
+| `shell.edgeBack` | `shell/views.js` | 2: `cells.js`, `shell/documents.js` |
+| `shell.editing` | `shell/bar.js` | 8: `cells.js`, `present/map.js`, `present/mode.js` and 5 more |
+| `shell.editor` | `shell/bar.js` | 7: `cells.js`, `shell/documents.js`, `views/home.js` and 4 more |
+| `shell.eyes` | `shell/shared.js` | 4: `cells.js`, `shell/bar.js`, `shell/documents.js` and 1 more |
+| `shell.fileLook` | `shell/views.js` | 3: `cells.js`, `editor/sections.js`, `shell/documents.js` |
+| `shell.fontMenu` | `shell/settings.js` | 4: `cells.js`, `panel.js`, `quickbar.js` and 1 more |
+| `shell.help` | `shell/archive.js` | 4: `cells.js`, `helpview.js`, `shell/documents.js` and 1 more |
+| `shell.hero` | `shell/themes.js` | 6: `cells.js`, `editor/head.js`, `editor/sections.js` and 3 more |
+| `shell.homeTop` | `views/home.js` | 3: `cells.js`, `shell/bar.js`, `shell/documents.js` |
+| `shell.kept` | `shell/settings.js` | 4: `cells.js`, `shell/documents.js`, `shell/themes.js` and 1 more |
+| `shell.keptRules` | `shell/slides.js` | 2: `cells.js`, `shell/documents.js` |
+| `shell.keys` | `shell/archive.js` | 3: `cells.js`, `helpview.js`, `shell/documents.js` |
 | `shell.lang` | `shell/speak.js` | 85: `anywhere.js`, `canvas/guides.js`, `canvas/moving.js` and 82 more |
-| `shell.mine` | `shell/mine.js` | 1: `shell/documents.js` |
-| `shell.navPaint` | `shell/views.js` | 2: `shell/documents.js`, `views/home.js` |
-| `shell.notes` | `shell/speak.js` | 10: `editor/saynotes.js`, `editor/stepsby.js`, `present/deck.js` and 7 more |
-| `shell.onRoute` | `present/shapes.js` | 2: `shell/documents.js`, `shell/views.js` |
-| `shell.opened` | `present/shapes.js` | 1: `shell/documents.js` |
-| `shell.pages` | `shell/themes.js` | 24: `canvas/renderer.js`, `deckfile.js`, `editor/drawing.js` and 21 more |
-| `shell.pages.calculate` | `views/data.js` | 3: `shell/documents.js`, `views/home.js`, `views/sheet.js` |
-| `shell.pages.copied` | `shell/themes.js` | 4: `shell/documents.js`, `views/data.js`, `views/home.js` and 1 more |
-| `shell.pages.copy` | `shell/themes.js` | 5: `shell/documents.js`, `shell/templates.js`, `views/data.js` and 2 more |
-| `shell.pages.copyWays` | `shell/themes.js` | 4: `shell/documents.js`, `shell/templates.js`, `views/home.js` and 1 more |
-| `shell.pages.fold` | `shell/themes.js` | 4: `shell/documents.js`, `views/data.js`, `views/home.js` and 1 more |
-| `shell.pages.look` | `shell/themes.js` | 4: `shell/documents.js`, `views/data.js`, `views/home.js` and 1 more |
-| `shell.pages.tabs` | `shell/themes.js` | 5: `shell/documents.js`, `sourceout.js`, `views/data.js` and 2 more |
-| `shell.prefCss` | `shell/settings.js` | 2: `present/export.js`, `shell/documents.js` |
-| `shell.present` | `present/export.js` | 15: `chapters.js`, `editor/drawing.js`, `editor/ends.js` and 12 more |
-| `shell.printText` | `present/paper.js` | 2: `shell/documents.js`, `sourcepaper.js` |
-| `shell.reframe` | `present/shapes.js` | 4: `present/export.js`, `present/paper.js`, `present/show.js` and 1 more |
-| `shell.refreshEdit` | `shell/bar.js` | 8: `editor/dash.js`, `present/export.js`, `shell/documents.js` and 5 more |
-| `shell.reportDress` | `shell/views.js` | 2: `present/paper.js`, `shell/documents.js` |
-| `shell.reportHtml` | `present/paper.js` | 1: `shell/documents.js` |
-| `shell.saveHtml` | `shell/settings.js` | 2: `present/deck.js`, `shell/documents.js` |
-| `shell.savePdf` | `present/paper.js` | 3: `present/deck.js`, `shell/documents.js`, `shell/settings.js` |
-| `shell.savePictures` | `present/paper.js` | 2: `present/deck.js`, `shell/documents.js` |
-| `shell.shared` | `shell/shared.js` | 2: `shell/archive.js`, `shell/documents.js` |
-| `shell.shelf` | `shell/archive.js` | 2: `shell/documents.js`, `views/home.js` |
-| `shell.shown` | `shell/views.js` | 6: `helpview.js`, `present/shapes.js`, `shell/bar.js` and 3 more |
-| `shell.site` | `shell/settings.js` | 1: `shell/documents.js` |
-| `shell.slideSize` | `shell/settings.js` | 2: `present/show.js`, `shell/documents.js` |
-| `shell.slides` | `shell/templates.js` | 22: `editor/ends.js`, `editor/head.js`, `editor/layoutcard.js` and 19 more |
-| `shell.stored` | `shell/slides.js` | 4: `editor/head.js`, `shell/documents.js`, `shell/mine.js` and 1 more |
-| `shell.story` | `shell/speak.js` | 5: `editor/ends.js`, `present/shapes.js`, `shell/decks.js` and 2 more |
-| `shell.tabs` | `shell/slides.js` | 8: `present/deck.js`, `present/show.js`, `shell/documents.js` and 5 more |
-| `shell.templates` | `shell/templates.js` | 2: `editor/files.js`, `shell/documents.js` |
-| `shell.themes` | `shell/themes.js` | 9: `editor/dashpanel.js`, `editor/ends.js`, `editor/head.js` and 6 more |
-| `shell.tilePicture` | `present/paper.js` | 2: `shell/documents.js`, `views/lib/widgets/heads.js` |
-| `shell.trail` | `shell/shared.js` | 6: `present/deck.js`, `shell/archive.js`, `shell/bar.js` and 3 more |
-| `shell.trailList` | `shell/shared.js` | 1: `shell/documents.js` |
-| `shell.upFirst` | `views/home.js` | 2: `shell/documents.js`, `shell/views.js` |
-| `shell.viewer` | `shell/shared.js` | 9: `editor/head.js`, `shell/bar.js`, `shell/basket.js` and 6 more |
-| `shell.watch` | `shell/watched.js` | 2: `shell/documents.js`, `views/data.js` |
-| `shell.who` | `shell/shared.js` | 1: `shell/documents.js` |
+| `shell.mine` | `shell/mine.js` | 2: `cells.js`, `shell/documents.js` |
+| `shell.navPaint` | `shell/views.js` | 3: `cells.js`, `shell/documents.js`, `views/home.js` |
+| `shell.notes` | `shell/speak.js` | 11: `cells.js`, `editor/saynotes.js`, `editor/stepsby.js` and 8 more |
+| `shell.onRoute` | `present/shapes.js` | 3: `cells.js`, `shell/documents.js`, `shell/views.js` |
+| `shell.opened` | `present/shapes.js` | 2: `cells.js`, `shell/documents.js` |
+| `shell.pages` | `shell/themes.js` | 25: `canvas/renderer.js`, `cells.js`, `deckfile.js` and 22 more |
+| `shell.pages.calculate` | `views/data.js` | 4: `cells.js`, `shell/documents.js`, `views/home.js` and 1 more |
+| `shell.pages.copied` | `shell/themes.js` | 5: `cells.js`, `shell/documents.js`, `views/data.js` and 2 more |
+| `shell.pages.copy` | `shell/themes.js` | 6: `cells.js`, `shell/documents.js`, `shell/templates.js` and 3 more |
+| `shell.pages.copyWays` | `shell/themes.js` | 5: `cells.js`, `shell/documents.js`, `shell/templates.js` and 2 more |
+| `shell.pages.fold` | `shell/themes.js` | 5: `cells.js`, `shell/documents.js`, `views/data.js` and 2 more |
+| `shell.pages.look` | `shell/themes.js` | 5: `cells.js`, `shell/documents.js`, `views/data.js` and 2 more |
+| `shell.pages.tabs` | `shell/themes.js` | 6: `cells.js`, `shell/documents.js`, `sourceout.js` and 3 more |
+| `shell.prefCss` | `shell/settings.js` | 3: `cells.js`, `present/export.js`, `shell/documents.js` |
+| `shell.present` | `present/export.js` | 16: `cells.js`, `chapters.js`, `editor/drawing.js` and 13 more |
+| `shell.printText` | `present/paper.js` | 3: `cells.js`, `shell/documents.js`, `sourcepaper.js` |
+| `shell.reframe` | `present/shapes.js` | 5: `cells.js`, `present/export.js`, `present/paper.js` and 2 more |
+| `shell.refreshEdit` | `shell/bar.js` | 9: `cells.js`, `editor/dash.js`, `present/export.js` and 6 more |
+| `shell.reportDress` | `shell/views.js` | 3: `cells.js`, `present/paper.js`, `shell/documents.js` |
+| `shell.reportHtml` | `present/paper.js` | 2: `cells.js`, `shell/documents.js` |
+| `shell.saveHtml` | `shell/settings.js` | 3: `cells.js`, `present/deck.js`, `shell/documents.js` |
+| `shell.savePdf` | `present/paper.js` | 4: `cells.js`, `present/deck.js`, `shell/documents.js` and 1 more |
+| `shell.savePictures` | `present/paper.js` | 3: `cells.js`, `present/deck.js`, `shell/documents.js` |
+| `shell.shared` | `shell/shared.js` | 3: `cells.js`, `shell/archive.js`, `shell/documents.js` |
+| `shell.shelf` | `shell/archive.js` | 3: `cells.js`, `shell/documents.js`, `views/home.js` |
+| `shell.shown` | `shell/views.js` | 7: `cells.js`, `helpview.js`, `present/shapes.js` and 4 more |
+| `shell.site` | `shell/settings.js` | 2: `cells.js`, `shell/documents.js` |
+| `shell.slideSize` | `shell/settings.js` | 3: `cells.js`, `present/show.js`, `shell/documents.js` |
+| `shell.slides` | `shell/templates.js` | 23: `cells.js`, `editor/ends.js`, `editor/head.js` and 20 more |
+| `shell.stored` | `shell/slides.js` | 5: `cells.js`, `editor/head.js`, `shell/documents.js` and 2 more |
+| `shell.story` | `shell/speak.js` | 6: `cells.js`, `editor/ends.js`, `present/shapes.js` and 3 more |
+| `shell.tabs` | `shell/slides.js` | 9: `cells.js`, `present/deck.js`, `present/show.js` and 6 more |
+| `shell.templates` | `shell/templates.js` | 3: `cells.js`, `editor/files.js`, `shell/documents.js` |
+| `shell.themes` | `shell/themes.js` | 10: `cells.js`, `editor/dashpanel.js`, `editor/ends.js` and 7 more |
+| `shell.tilePicture` | `present/paper.js` | 3: `cells.js`, `shell/documents.js`, `views/lib/widgets/heads.js` |
+| `shell.trail` | `shell/shared.js` | 7: `cells.js`, `present/deck.js`, `shell/archive.js` and 4 more |
+| `shell.trailList` | `shell/shared.js` | 2: `cells.js`, `shell/documents.js` |
+| `shell.upFirst` | `views/home.js` | 3: `cells.js`, `shell/documents.js`, `shell/views.js` |
+| `shell.viewer` | `shell/shared.js` | 10: `cells.js`, `editor/head.js`, `shell/bar.js` and 7 more |
+| `shell.watch` | `shell/watched.js` | 3: `cells.js`, `shell/documents.js`, `views/data.js` |
+| `shell.who` | `shell/shared.js` | 2: `cells.js`, `shell/documents.js` |
 | `showBar` | `presenting.js` | 3: `present/show.js`, `viewer.js`, `workspace.js` |
 | `sidePane` | `shell/head.js` | 4: `assist.js`, `editor/screen.js`, `shell/bar.js` and 1 more |
 | `sign` | `shell.html` | 4: `cells.js`, `tcards.js`, `views/lib/kpihost.js` and 1 more |
