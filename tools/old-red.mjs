@@ -82,9 +82,13 @@ function skips(said) {
   return out;
 }
 
-// The checks that fell in a unit file, each with the last line of what it said: one that is right alone says what it showed beside others.
+// The checks that fell in a unit file, each with what it said: the first line of a check program that says FAIL, else the last line that has words.
+// One that is right alone says what it showed beside others.
 function falls(said) {
-  return said.split(/^={70}$/m).slice(1).map((t) => `${t.match(/^(?:FAIL|ERROR): (\w+)/m)?.[1] ?? '?'}: ${t.split(/^-{70}$/m)[1]?.trim().split('\n').findLast((l) => /^\S/.test(l)) ?? 'it does not say why'}`);
+  return said.split(/^={70}$/m).slice(1).map((t) => {
+    const lines = (t.split(/^-{70}$/m)[1] ?? '').split('\n').map((l) => l.trim());
+    return `${t.match(/^(?:FAIL|ERROR): (\w+)/m)?.[1] ?? '?'}: ${lines.find((l) => /^(\w+Error: .*: +)?FAIL\b/.test(l)) ?? lines.findLast((l) => /\w{3}/.test(l)) ?? 'it does not say why'}`;
+  });
 }
 
 const DO = {

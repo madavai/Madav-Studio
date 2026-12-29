@@ -156,3 +156,9 @@ test('the checks\' page is built before the unit files start, so that none falls
   fs.writeFileSync(path.join(dir, 'engine/__main__.py'), 'raise SystemExit("no page")');
   assert.match(run(dir, 'units').stdout, /red, new\s+unit check\s+the checks' page\n.*could not be built/);
 });
+test('of many lines that a red unit file says, the one with the reason is shown', () => {
+  const units = { test_told: 'self.assertEqual(1, 0, "  ok    fine\\n  FAIL  the bar is too long\\n1 failed\\n}")', test_thrown: 'raise ValueError("no such file\\n}")' };
+  const r = run(project({ units }), 'units');
+  assert.match(r.stdout, /test_told\n\s+test_it: FAIL  the bar is too long\n/);
+  assert.match(r.stdout, /test_thrown\n\s+test_it: ValueError: no such file\n/);
+});
