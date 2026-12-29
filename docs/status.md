@@ -45,6 +45,9 @@ The second, `session_01R7sWUJM9Pfy2V8BvR8bPLL`, has stopped: it starts, merges a
   Nothing waits for it (decision 62). It reports to the third coordinator (told 22:38 UTC). Its copy is `fe26dc0`, older than the two checks mended since: those two may be red there.
   At 00:06 UTC of 29 December: block 488 of 559, and the blocks 25562, 37466 and 37680 seen red, not yet said whether known.
   Silent for 30 minutes: ask it, and look that its run is alive. A red check it finds that is not on the page becomes a new one in the plan; a fault of `tools/old-red.mjs` itself goes to whoever puts the checks on GitHub's machines.
+- Step 10, the editing screen gets doors, part 1 of 6: the worker `session_01R7sWUK9GJZJ45p54b5gWNY`, started 29 December 2026, 01:41 UTC, `claude-opus-5-6` at `high`,
+  on the branch `claude/step-10-the-editing-screen-gets-doors-part-1`. No pull request yet. Its brief: `docs/briefs/010-the-editing-screen-gets-doors-part-1-of-6.md`.
+  It sets how a door is written and checked for the later steps of doors, whose briefs are not written. Merges since decision 68: one of work (63) and one of papers with it (71).
 - Step 284, the old Studio's unit checks run on GitHub's machine: the worker `session_01R7sWUKqZxsRVuAviAcv8xV`, started 28 December 2026, 22:45 UTC, `claude-opus-5-6` at `high`,
   on the branch `claude/step-284-the-old-studio-s-checks-on-github`. It was told "The locks are on". Draft pull request 62.
   At 23:38 UTC: both workflows run; first times about 15 minutes for the units (8 machines) and over 30 for the walk (20 machines), not balanced. GitHub drew words at other widths: it tests a session's font settings. Its brief: `docs/briefs/284-the-old-studio-s-unit-checks-run-on-github-s-machi.md`.
@@ -58,8 +61,6 @@ The second, `session_01R7sWUJM9Pfy2V8BvR8bPLL`, has stopped: it starts, merges a
 
 ## What comes next
 
-- Step 10, the editing screen gets doors, part 1 of 6: its brief is `docs/briefs/010-the-editing-screen-gets-doors-part-1-of-6.md`, `claude-opus-5-6` at `high`. Its worker is started when this is on `main`.
-  It sets how a door is written and checked for steps 11 to 28. Their briefs are not written.
 - **Then stage 2 starts, with no further word of the owner (decision 53).** `node tools/plan.mjs --next` gives the order. Two workers at once (`CLAUDE.md`).
   - The lock starts steps in the order of their numbers. So: write the brief of step 9 (the lists of files become one), start its worker, bring "Building" to `main`, and then start step 284 beside it. Its brief is written: the coordinator's session goes into it first.
     Step 284 puts the old Studio's unit checks on GitHub's machines for every pull request, and the full walk there for the end of a stage.
