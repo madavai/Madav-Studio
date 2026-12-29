@@ -5,9 +5,9 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 
 ## The count
 
-- **515 names** hang on the shared name.
-- **515 are still asked for** by an old script: 489 by their own name, 26 because the name they hang under is. This is what shrinks as the parts move.
-- 502 are still offered by an old script, 7 have moved. Of those that moved, **7 go through the bridge today**.
+- **523 names** hang on the shared name.
+- **523 are still asked for** by an old script: 494 by their own name, 29 because the name they hang under is. This is what shrinks as the parts move.
+- 508 are still offered by an old script, 9 have moved. Of those that moved, **9 go through the bridge today**.
 - 6 are offered by no script: the old page builder or a check writes them.
 
 ## How to read it
@@ -119,7 +119,14 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 | `dyes` | `dyes.js` | 3: `gridsheet.js`, `views/data.js`, `workspace.js` |
 | `editor` | `editor/files.js` | 16: `deckfind.js`, `editor/ends.js`, `helpview.js` and 13 more |
 | `endless` | `endless.js` | 8: `canvas/moving.js`, `editor/blocks.js`, `editor/stepgal.js` and 5 more |
-| `exact` | `exact.js` | 28: `blocks.js`, `canvas/renderer.js`, `cells.js` and 25 more |
+| `exact` | moved, was `exact.js` | 25: `blocks.js`, `canvas/renderer.js`, `cells.js` and 22 more |
+| `exact.S` | `exact.for-ground-counting.js` | 4: `filters.js`, `pivot.js`, `views/lib/widgets/columns.js` and 1 more |
+| `exact.add` | `exact.for-ground-counting.js` | 19: `cells.js`, `filecut.js`, `filters.js` and 16 more |
+| `exact.counts` | `exact.for-ground-counting.js` | through its home: 25 |
+| `exact.of` | `exact.for-ground-counting.js` | through its home: 25 |
+| `exact.on` | `exact.for-ground-counting.js` | 1: `views/lib/widgets/lines.js` |
+| `exact.sum` | `exact.for-ground-counting.js` | through its home: 25 |
+| `exact.units` | `exact.for-ground-counting.js` | 1: `blocks.js` |
 | `eyelist` | `eyelist.js` | 3: `shell/shared.js`, `viewer.js`, `workspace.js` |
 | `farCame` | `views/lib/widgets/model.js` | 2: `views/sheet.js`, `workspace.js` |
 | `farCols` | `views/lib/widgets/model.js` | 2: `shell/templates.js`, `workspace.js` |
@@ -498,7 +505,8 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 | `srcout` | `sourceout.js` | 2: `views/data.js`, `workspace.js` |
 | `srcpaper` | `sourcepaper.js` | 2: `sourceout.js`, `workspace.js` |
 | `stack` | `stack.js` | 5: `viewer.js`, `views/lib/widgets/coldraw.js`, `views/lib/widgets/forms.js` and 2 more |
-| `stamp` | `stamp.js` | 5: `viewer.js`, `views/lib/kpihost.js`, `views/lib/widgets/reading.js` and 2 more |
+| `stamp` | moved, was `stamp.js` | 4: `stamp.for-object-chart.js`, `views/lib/widgets/reading.js`, `views/sheet.js` and 1 more |
+| `stamp.draw` | `stamp.for-object-chart.js` | 3: `viewer.js`, `views/lib/kpihost.js`, `views/lib/widgets/reading.js` |
 | `stand` | `stand.js` | 3: `chartcards.js`, `views/lib/widgets/options.js`, `workspace.js` |
 | `stem` | `shell.html` | 5: `editor/tabletools.js`, `shell/documents.js`, `shell/views.js` and 2 more |
 | `stepTime` | `steptime.js` | 6: `canvas/guides.js`, `canvas/objects.js`, `deckfile.js` and 3 more |

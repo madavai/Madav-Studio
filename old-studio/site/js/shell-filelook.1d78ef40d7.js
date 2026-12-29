@@ -1,9 +1,53 @@
 
-PORTAL.stamp=(function(){var b="January February March April May June July August September October November December".split(" ");function a(a){return(a<10?"0":"")+a;}
-function d(d,e){var c={};return(Array.isArray(d)?d:[]).map(function(a){return{d:new Date(a&&a.at?a.at:NaN),name:String(a&&a.name||"")};}).filter(function(a){var b=a.name+"|"+ +a.d;if(isNaN(a.d)||+a.d<=0||c[b])return false;c[b]=1;return true;}).sort(function(a,b){return b.d-a.d;}).map(function(d){var c=d.d;return{t:c.getDate()+" "+b[c.getMonth()]+(c.getFullYear()===e.getFullYear()?"":" "+c.getFullYear())+", "+a(c.getHours())+":"+a(c.getMinutes()),name:d.name};});}
-function c(b,d){if(!Array.isArray(b)||!b.length)return null;var a=document.createElement("p");a.className="fig-at";if(d)a.id=d;function c(d,c){var b=document.createElement("span");b.textContent=d;if(c)b.setAttribute("translate","no");a.appendChild(b);}
+(() => {
+var isHolder = (x) => (typeof x === "object" || typeof x === "function") && x !== null;
+function carry(shared, offered, list) {
+if (!isHolder(shared)) throw new Error(`The bridge (${list.from}): the old shared name is not there.`);
+for (const name of Object.keys(offered)) {
+if (!list.carried.includes(name) && !list.dropped.includes(name)) {
+throw new Error(`The bridge (${list.from}): "${name}" is not on the list of what existed. The bridge only carries what existed: nothing new is written against it.`);
+}
+}
+const order = [...list.carried].sort((a, b) => a.split(".").length - b.split(".").length || (a < b ? -1 : a > b ? 1 : 0));
+hang: for (const name of order) {
+if (!Object.hasOwn(offered, name) || offered[name] === void 0) {
+throw new Error(`The bridge (${list.from}): "${name}" is still asked for by an old script, and the moved part does not offer it.`);
+}
+const steps = name.split(".");
+const last = steps.pop();
+let holder = shared;
+for (const [i, step] of steps.entries()) {
+const next = holder[step];
+if (!isHolder(next) && list.where.includes(name)) continue hang;
+if (!isHolder(next)) {
+throw new Error(`The bridge (${list.from}): "${name}" cannot be hung, because "${steps.slice(0, i + 1).join(".")}" is not there yet. What offers it must stand earlier in the page.`);
+}
+holder = next;
+}
+holder[last] = offered[name];
+}
+}
+var MON = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+var two = (n2) => (n2 < 10 ? "0" : "") + n2;
+function rows(list, now) {
+const had = {};
+return (Array.isArray(list) ? list : []).map((x) => ({ d: new Date(x && x.at ? x.at : NaN), name: String(x && x.name || "") })).filter((x) => {
+const k = x.name + "|" + +x.d;
+if (isNaN(+x.d) || +x.d <= 0 || had[k]) return false;
+had[k] = 1;
+return true;
+}).sort((a, b) => +b.d - +a.d).map((x) => {
+const d = x.d;
+return { t: d.getDate() + " " + MON[d.getMonth()] + (d.getFullYear() === now.getFullYear() ? "" : " " + d.getFullYear()) + ", " + two(d.getHours()) + ":" + two(d.getMinutes()), name: x.name };
+});
+}
+var stamp = { rows };
+var names = { stamp };
+carry(typeof window !== "undefined" ? window.PORTAL = window.PORTAL || {} : globalThis.PORTAL = globalThis.PORTAL || {}, names, { "from": "apps/bridge/src/carried/stamp.ts", "carried": ["stamp"], "dropped": [], "where": [] });
+})();
+(function(){function a(b,d){if(!Array.isArray(b)||!b.length)return null;var a=document.createElement("p");a.className="fig-at";if(d)a.id=d;function c(d,c){var b=document.createElement("span");b.textContent=d;if(c)b.setAttribute("translate","no");a.appendChild(b);}
 c("Figures of");b.forEach(function(d,e){a.appendChild(document.createTextNode(e?" \u00b7 ":" "));c(String(d.t));if(b.length>1&&d.name){a.appendChild(document.createTextNode(" "));c("("+d.name+")",true);}});return a;}
-return{rows:d,draw:c};})();
+PORTAL.stamp.draw=a;})();
 (function(){var ae=(typeof window!=="undefined"?(window.PORTAL=window.PORTAL||{}):this.PORTAL||(this.PORTAL={}));var r="#101418",n="#ffffff",h=124;function c(a){a=String(a||"").trim();if(/^#[0-9a-f]{3}$/i.test(a))a="#"+a.slice(1).split("").map(function(a){return a+a;}).join("");return/^#[0-9a-f]{6}$/i.test(a)?a.toLowerCase():"";}
 function x(b){var a=parseInt(b.slice(1),16);return[a>>16&255,a>>8&255,a&255].map(function(a){a/=255;return a<=0.03928?a/12.92:Math.pow((a+0.055)/1.055,2.4);}).reduce(function(a,c,b){return a+c*[0.2126,0.7152,0.0722][b];},0);}
 function Q(a){a=(a||[]).map(c).filter(Boolean);if(!a.length)return n;var d=Math.min.apply(null,a.map(function(a){return 1.05/(x(a)+0.05);})),b=Math.min.apply(null,a.map(function(a){return(x(a)+0.05)/(x(r)+0.05);}));return d>=b?n:r;}

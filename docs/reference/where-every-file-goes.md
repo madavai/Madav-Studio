@@ -7,10 +7,10 @@ A file is moved by this list, never by a guess. Made in step 4, on 28 December 2
 
 | What | How many |
 |---|---|
-| Rows, one a file of `git ls-files old-studio` | 2,191: the 2,183 of the copy, two that step 9 made, and two that step 10 made, and 4 that step 30 cut out |
-| Files that go to a part of the three tiers or to what runs | 337 |
+| Rows, one a file of `git ls-files old-studio` | 2,193: the 2,183 of the copy, two that step 9 made, and two that step 10 made, and 4 that step 30 cut out, and 2 that step 31 cut out |
+| Files that go to a part of the three tiers or to what runs | 339 |
 | Files whose place is asked and not yet answered | 0 |
-| Files that have moved | 9 |
+| Files that have moved | 11 |
 
 ## How to read a row
 
@@ -1448,7 +1448,8 @@ No row says "asked" today. A place that turns out uncertain later is asked, and 
 | `templates/editor/typing.js` | Typing in place: words kept as values with their looks, Undo word by word, lists and levels, a box grown to its words; also pictures, crop and copying a look. | `packages/object-text` | `tool-undo`: undo while typing (lines 146-191); `object-media`: pictures, crop (lines 440-532); `object-media`: icon changed (lines 533-542); `object-appearance`: copy a look (lines 543-571); `tool-workbench`: align, spread (lines 572-579) | no |
 | `templates/editor/window.js` | Any shape as a window: a picture, a chart or a block shows through it, moved and zoomed behind it. | `packages/object-shape` | none | no |
 | `templates/endless.js` | Keeps every movement without an end running only while it is in view and the page shows. | `packages/ground-door` (decision 47) | none | no |
-| `templates/exact.js` | Adds figures exactly, without the small errors of computer arithmetic, and writes a figure, a share or an amount the way it is shown everywhere. | `packages/ground-figures` | `ground-counting`: exact adding (lines 37-54) | no |
+| `templates/exact.for-ground-counting.js` | Cut out of `exact.js`. | `packages/ground-counting` | none | no |
+| `templates/exact.js` | Adds figures exactly, without the small errors of computer arithmetic, and writes a figure, a share or an amount the way it is shown everywhere. | `packages/ground-figures` | `ground-counting`: exact adding (lines 37-54) | step 31, to `packages/ground-figures/src/exact.ts` |
 | `templates/eyelist.js` | The window that lists everything on a dashboard or in a presentation, with an eye to show or hide each and arrows or a drag to move it. | `packages/tool-screen` | none | no |
 | `templates/fcard.js` | The card that builds a formula by clicks: a sentence whose parts are chosen from lists of headings, the result before it is kept, how it works, and the list of every function. | `packages/object-table` | `ground-formulas`: which headings and values a part offers, what a click means (lines 168-248); `ground-formulas`: the first rows tried, the name of a filled column (lines 286-333) | no; read again |
 | `templates/fhow.js` | How each formula works in plain words and three languages: its steps, its parts, what to do about a mistake, and the search by a reader's own words. | `packages/ground-formulas` | `ground-words`: the sentences, parts, remedies and groups in three languages (lines 29-322) | no |
@@ -1579,7 +1580,8 @@ No row says "asked" today. A place that turns out uncertain later is asked, and 
 | `templates/spotbox.js` | A double click on a tile, a chart or a living block enlarges it to the middle and dims the rest. Also lays the dark with a moving light for a spotlight step. | `packages/tool-presenting` | `tool-steps`: the dark of a spotlight step (lines 139-164) | no |
 | `templates/spotlight.js` | The rules behind the spotlight: when a double click enlarges, how large and where to, and the place, shape and glide of the light of a spotlight step. | `packages/tool-presenting` | `tool-steps`: the light of a spotlight step, also for a file (lines 75-114) | no |
 | `templates/stack.js` | Works out where each part of a stacked column, bar or area begins and ends, so that no white line shows between parts. | `packages/ground-counting` | none | no |
-| `templates/stamp.js` | Says when the figures were last brought in, such as Figures of 23 December, 22:40, and draws that line. | `packages/ground-figures` | `object-chart`: the line itself (lines 14-18) | no |
+| `templates/stamp.for-object-chart.js` | Cut out of `stamp.js`. | `packages/object-chart` | none | no |
+| `templates/stamp.js` | Says when the figures were last brought in, such as Figures of 23 December, 22:40, and draws that line. | `packages/ground-figures` | `object-chart`: the line itself (lines 14-18) | step 31, to `packages/ground-figures/src/stamp.ts` |
 | `templates/stand.js` | The rules of where a chart's fields stand: which boxes each form has, what a field dropped or moved makes of the chart, which option belongs in which card, and the sentence that says the chart. | `packages/object-chart` | none | no; read again |
 | `templates/stepby.js` | Makes ordinary steps from a script (a sentence a step, things lit by their names) or from the arrows between things. | `packages/tool-steps` | none | no |
 | `templates/steptime.js` | A chart’s months as steps, a step that waits for a guess and says how close it came, and a recorded pace. | `packages/tool-steps` | none | no |

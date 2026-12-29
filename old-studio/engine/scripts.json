@@ -29,6 +29,7 @@
     ] },
     { "script": "shell-exact", "files": [
       { "file": "exact.js", "viewer": 50, "why": "a figure added exactly, as whole ten-thousandths (PF9): the app's and a file's one rule" },
+      { "file": "exact.for-ground-counting.js", "viewer": 51, "why": "exact adding (cut out of exact.js, step 31)" },
       { "file": "howmade.js", "viewer": 60, "why": "how a total is made, its word beside it (R-Total-2): the app's and a file's one rule and drawing" }
     ] },
     { "script": "shell-filters", "files": [
@@ -210,6 +211,7 @@
     { "script": "shell-drive", "files": [ { "file": "drive.js", "never": 350 } ] },
     { "script": "shell-filelook", "files": [
       { "file": "stamp.js", "viewer": 260, "why": "when its figures were last brought in (GF1)" },
+      { "file": "stamp.for-object-chart.js", "viewer": 261, "why": "the line itself (cut out of stamp.js, step 31)" },
       { "file": "filelook.js", "viewer": 270, "why": "the band, the forms, the count of lines, a strip as values (U11)" }
     ] },
     { "script": "shell-app", "files": [ { "file": "shell.js", "never": 230, "parts": [
