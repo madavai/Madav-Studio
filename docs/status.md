@@ -27,6 +27,8 @@ The second, `session_01R7sWUJM9Pfy2V8BvR8bPLL`, has stopped: it starts, merges a
 
 - Stage 2: step 9, pull request 63 (29 December 2026, 01:38 UTC). The one list of scripts is `old-studio/engine/scripts.json`; `python3 -m engine.scripts --write` makes the other lists (`how-the-move-goes.md`, "The one list of scripts").
   Its worker and its reviewer are archived. Found by it: `test_ownwords` is red only under load, on `main` too: step 287, Wish, not yet shown to the owner as placed.
+- Stage 2: step 285, pull request 74 (29 December 2026, 02:51 UTC): the guard `tools/old-studio-checks.mjs` runs in the gate and holds the old Studio's checks and the three `tools/old-*` files that run them.
+  A step that changes one needs `Check behind: <file>: <the reason>` in its pull request, written after its reviewer decided. Proposed for the template: two `env` lines so the gate reads comments with a key.
 - Stage 1, "Before the move": steps 1 to 8, 245 and 265, pull requests 4, 15, 39, 27, 16, 31, 34, 36, 54 and 48. What each built and what its reviewer tried stands on its step in `docs/plan/`.
 - What stage 1 left for every later step:
   - `old-studio/`: the copy, 2,183 files, the old Studio's state `0bb31357`. Two of its checks were mended since (steps 245 and 265); nothing of the app.
@@ -45,8 +47,8 @@ The second, `session_01R7sWUJM9Pfy2V8BvR8bPLL`, has stopped: it starts, merges a
 ## Running
 
 - Step 10, the editing screen gets doors, part 1 of 6: the worker `session_01R7sWUK9GJZJ45p54b5gWNY`, started 29 December 2026, 01:41 UTC, `claude-opus-5-6` at `high`,
-  on the branch `claude/step-10-the-editing-screen-gets-doors-part-1`. No pull request yet. Its brief: `docs/briefs/010-the-editing-screen-gets-doors-part-1-of-6.md`.
-  It sets how a door is written and checked: the later steps of doors wait for it (written on them by the third coordinator), and their briefs are not written. Merges since decision 68: one of work (63) and one of papers with it (71).
+  on the branch `claude/step-10-the-editing-screen-gets-doors-part-1`. Draft pull request 72, its long checks end about 03:15 UTC. Its brief: `docs/briefs/010-the-editing-screen-gets-doors-part-1-of-6.md`.
+  It sets how a door is written and checked: the later steps of doors wait for it (written on them by the third coordinator), and their briefs are not written.
 - Step 284, the old Studio's unit checks run on GitHub's machine: the worker `session_01R7sWUKqZxsRVuAviAcv8xV`, started 28 December 2026, 22:45 UTC, `claude-opus-5-6` at `high`,
   on the branch `claude/step-284-the-old-studio-s-checks-on-github`. It was told "The locks are on". Draft pull request 62.
   At 23:38 UTC: both workflows run; first times about 15 minutes for the units (8 machines) and over 30 for the walk (20 machines), not balanced. GitHub drew words at other widths: it tests a session's font settings. Its brief: `docs/briefs/284-the-old-studio-s-unit-checks-run-on-github-s-machi.md`.
@@ -78,7 +80,6 @@ The second, `session_01R7sWUJM9Pfy2V8BvR8bPLL`, has stopped: it starts, merges a
   - The coordinator speeds up without asking wherever the stability of the solution is not at risk, and says what it changed with the next merge.
 - The owner approved the ten steps of stage 1 and agreed to steps 285 and 286 on 28 December 2026 ("Approve all ten", "Agree to both").
   Step 285 is Ready, early in stage 2: it is briefed when one of the two workers is free. Step 286 is for stage 9.
-  Until step 285 is built, a reviewer of any step that touches `old-studio/tools/` or `old-studio/tests/` compares those files with `main` itself.
 - The red checks (decision 60): steps 246 to 283 are Wish, each placed in a stage: 252, 254 and 260 at the end of stage 3; 261 at the end of stage 6; the checks that are behind or red only under load in stage 9; 250, 262, 263, 264 and 283 in stage 11.
   Each is read back and agreed when its stage comes.
 - The Studio's link is renewed after each stage that has closed, the same artifact: `python3 -m engine build` and `python3 -m engine artifact` in `old-studio/`,
@@ -103,6 +104,7 @@ The second, `session_01R7sWUJM9Pfy2V8BvR8bPLL`, has stopped: it starts, merges a
 - The old Studio is `DTCKit/DTCKit`, paused by the owner at `0bb31357`. Stage 2 needs nothing of it that is not in `old-studio/` (checked 28 December 2026). Its five paused pull requests are done after the move (decision 13). `private/` is never fetched.
 - "Handoff review", `session_01R7sWUJQ9E8hUJX9bCEovBA`, is the owner's own session for the project template and not of the move: it is left alone. The template is public: it is read by cloning, never by adding it.
 - Owed to the owner at the end of stage 2 (his words of 29 December 2026): how many merges were papers and how many were work. He corrected the third coordinator: too many papers were merged one by one.
+  Since decision 68: work 63 and 74; papers 71 (with 63), 73 (a brief, at once) and 75 (with 74).
   Until 00:42 UTC of 29 December it merged ten, all papers: 58 (handover), 59 (a brief), 60, 61, 64, 65, 66, 67, 69 (the rules, asked for alone), 70. From then on, for every coordinator (decision 68): papers wait on the branch and go with the next merged step.
 
 ## The short list of the handover
