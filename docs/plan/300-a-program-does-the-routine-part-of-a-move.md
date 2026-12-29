@@ -1,18 +1,19 @@
 # 300. A program does the routine part of a move
 
-- State: Wish
+- State: Ready
 - When: Next
+- Agreed: 29 December 2026, "yes"
 - Stage: 3. The ground is drawn out
 - Waits for: 28
 
 ## What we agreed
 
-(not agreed yet: read back to the owner)
-
 Stage 3 moves 192 pieces out of the old folder into thirteen parts, in 35 moves. Every move repeats the same routine around the real work:
 a piece is cut out of its old file, it is deleted from the old place, a note says which new piece answers the old name, the Studio is built again, and the list of where every file went is brought up to date.
 
 A program does that routine, the same way every time. The worker does what needs judgement: it writes the piece as TypeScript, with its types, in its new part.
+
+It is built once, in stage 3, and used in every later stage that moves pieces.
 
 It is tried first on the smallest part, "Figures and dates" (steps 30 and 31, 12 pieces). Only if that goes well is it used for the other twelve parts. If it does not help, the moves are made by hand as planned, and the program is taken out again.
 
@@ -63,7 +64,7 @@ Moving all 192 pieces by hand from the start: the routine is the same each time,
 
 ### Still open
 
-Read back to the owner before it is built.
+None.
 
 ## Reference
 

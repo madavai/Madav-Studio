@@ -95,3 +95,6 @@ A big one, hard to undo or long discussed, has a page with its reasons in `docs/
     The coordinator chooses how many, never two in the same files or the same joined script, and fewer when the seven-day limit or its own memory calls for it.
 73. 29 December 2026: stage 3, "The ground is drawn out", is agreed as read back: the 35 moves of steps 30 to 64 into thirteen parts of the ground, nothing a person sees changed: "yes".
     Its three mends of red checks (steps 252, 254 and 260) go after the move, by decision 70. It starts when stage 2 has closed.
+74. 29 December 2026: step 300, a program for the routine part of a move, is the first step of stage 3 and serves every later stage that moves pieces: "do it", then "yes" to the step as read back. It is tried on the smallest part first, and dropped without harm if it does not help.
+    A standing word for every coordinator: "Do not propose anything that puts the entire stability at risk. I am not a developer ... act as an architect of this project, guiding me in the right direction. Do not misguide me."
+    And: "You are going too fast." He is written to only when a step is merged or a decision is his, in a few plain lines, one thing at a time.
