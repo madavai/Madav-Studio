@@ -322,6 +322,18 @@ No fault of the app was seen in these. **This part holds what has been seen so f
 - **On the old Studio's own list**: No.
 - **Red in the old Studio at `0bb31357` too**: Not known: the old Studio does not name it. The files are the same, and the check waits a set time that a busy machine does not keep to. Nothing is wrong in the app as far as this check shows.
 
+### 39. Pressed point `F348`: One click on the More arrow beside an empty Target
+
+- **What it tries**: A person clicks the More arrow beside the empty Target of a chart: 0, then 1, then 2, then Less: 1. An arrow held down counts on after 0.4 seconds, as it should.
+- **What it shows instead**: 3 and 4 where 1 and 2 are wanted, or figures near them.
+- **When it is red**: Beside other runs. Right alone, 4 of 4, and with only the processor held busy, 10 of 10. With other points starting in the same run it was red in 6 of 9.
+- **Why**: The check is behind. It means to lift the button 20 thousandths of a second after pressing it. All points of a group are pressed by one program.
+  That program stands still for a second when it starts another point. The lift is then sent too late, so the button is truly held, and the app counts on as it does for a held arrow.
+- **Is it the app?**: No. A click of 0.06 to 0.3 seconds was counted once in 49 of 49, on a page slowed 4 to 12 times or frozen for up to 1.5 seconds while the button was lifted.
+- **To see it**: Hold the pressing program still for half a second before each lift, with nothing else running. The same presses are red (a, b, d and e). With 0.3 seconds it is right.
+- **On the old Studio's own list**: Yes: `docs/handoff.md`, section 7, as one that is right alone and red now and then when the machine is busy.
+- **Red in the old Studio at `0bb31357` too**: Only while the machine is busy, there as here. Found on 29 December 2026 by the walkthrough of stage 1, after the count at the top of this page (step 289).
+
 ## Skipped, so not passed
 
 A check that is skipped did not pass. The command names each one, never counts it as green, and fails for one that is not known. One is known:
