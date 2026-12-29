@@ -47,6 +47,16 @@ The program marks a stretch as moved whole in `where-every-file-goes.md`, also w
 - **Eleven old checks also read the text of the file they load**, for "no page, no store, no clock". A line that has moved is not in that text any more. `test/values-alone.test.ts` reads every file of the part for it, by the names in its code, so a sentence may say "Date". A new piece is held by it as soon as it stands in `src/`.
 - **Large tables are held by a print** (`test/old/tables.json`: how many texts, and a mark over all of them, letter by letter and in order), so that the words do not stand twice.
 
+## When another move was merged first
+
+Counting (step 38) was merged while this one waited. Both had written the same eleven files. What worked, on 29 December 2026:
+
+- **`apps/bridge/src/names.json` remembers what the scripts no longer say**: "moved, was `board-foot-words-three.js`". `node tools/bridge.mjs --write` on one side's list loses that of the other side, says nothing, and `--check` holds all the same.
+  So both lists are handed to the program's own `listOf` (`tools/bridge.mjs`) as what stood before, and `listText` writes the new one. Then look that each name reads as one of the two sides had it, and that "moved" on its page is the sum.
+- `docs/reference/where-every-file-goes.md`: take `main`'s, then `--only bridge,build,mark` for each step writes this side's rows and counts again. Then the two rows above.
+- `apps/bridge/package.json`: the program writes a part into it only when it carries a piece for the first time. Take `main`'s, add the part's one line, then `npm install` makes the lock file.
+- `scripts.json`, `slice.py` and `shell.html` came together without a conflict; `python3 -m engine.scripts --check` holds them. The built page is built anew, never taken from a side.
+
 ## Which old checks need what
 
 - **A check that loads one old script by itself** needs its made script before it, as the first notes say. The name is that of the cut file: `ls old-studio/templates | grep "^<name>-"`.

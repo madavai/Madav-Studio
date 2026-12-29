@@ -5,6 +5,7 @@
   "type": "module",
   "exports": { ".": "./src/index.ts" },
   "dependencies": {
+    "@madav-studio/ground-counting": "0.0.0",
     "@madav-studio/ground-figures": "0.0.0",
     "@madav-studio/ground-words": "0.0.0"
   }

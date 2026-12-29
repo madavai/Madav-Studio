@@ -5,9 +5,9 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 
 ## The count
 
-- **542 names** hang on the shared name.
-- **542 are still asked for** by an old script: 513 by their own name, 29 because the name they hang under is. This is what shrinks as the parts move.
-- 508 are still offered by an old script, 28 have moved. Of those that moved, **28 go through the bridge today**.
+- **546 names** hang on the shared name.
+- **546 are still asked for** by an old script: 517 by their own name, 29 because the name they hang under is. This is what shrinks as the parts move.
+- 508 are still offered by an old script, 32 have moved. Of those that moved, **32 go through the bridge today**.
 - 6 are offered by no script: the old page builder or a check writes them.
 
 ## How to read it
@@ -87,11 +87,15 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 | `core` | `core.js` | 37: `brand.js`, `bringin.js`, `chapters.js` and 34 more |
 | `core.tab` | `core.js` | 7: `chapters.js`, `shell/basket.js`, `shell/decks.js` and 4 more |
 | `currency` | `shell.html` | 4: `canvas/renderer.js`, `editor/drawing.js`, `shell/views.js` and 1 more |
+| `cutBlocksBudgetBurnDown` | moved, was `blocks-budget-burn-down.js` | 2: `blocks.js`, `workspace.js` |
+| `cutBlocksForecastOutlier` | moved, was `blocks-forecast-outlier.js` | 2: `blocks.js`, `workspace.js` |
+| `cutBlocksRecordsPaceStock` | moved, was `blocks-records-pace-stock.js` | 2: `blocks.js`, `workspace.js` |
 | `cutBoardFootWordsThree` | moved, was `board-foot-words-three.js` | 2: `board.js`, `workspace.js` |
 | `cutBrandNamesWordsColours` | moved, was `brand-names-words-colours.js` | 2: `brand.js`, `workspace.js` |
 | `cutCanvasModelRounding` | moved, was `canvas/model-rounding.js` | 2: `canvas/model.js`, `workspace.js` |
 | `cutDatarulesCheckResultSaid` | moved, was `datarules-check-result-said.js` | 2: `datarules.js`, `workspace.js` |
 | `cutDeckreadSentencesLeftOut` | moved, was `deckread-sentences-left-out.js` | 2: `deckread.js`, `workspace.js` |
+| `cutDiveGroupingComesNext` | moved, was `dive-grouping-comes-next.js` | 2: `dive.js`, `workspace.js` |
 | `cutDyesColourNameShade` | moved, was `dyes-colour-name-shade.js` | 2: `dyes.js`, `workspace.js` |
 | `cutDyesSentencesThreeLanguages` | moved, was `dyes-sentences-three-languages.js` | 2: `dyes.js`, `workspace.js` |
 | `cutFhowSentencesPartsRemedies` | moved, was `fhow-sentences-parts-remedies.js` | 2: `fhow.js`, `workspace.js` |

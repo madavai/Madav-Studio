@@ -7,10 +7,10 @@ A file is moved by this list, never by a guess. Made in step 4, on 28 December 2
 
 | What | How many |
 |---|---|
-| Rows, one a file of `git ls-files old-studio` | 2,212: the 2,183 of the copy, two that step 9 made, and two that step 10 made, and 4 that step 30 cut out, and 2 that step 31 cut out, and 9 that step 32 cut out, and 10 that step 33 cut out |
-| Files that go to a part of the three tiers or to what runs | 358 |
+| Rows, one a file of `git ls-files old-studio` | 2,216: the 2,183 of the copy, two that step 9 made, and two that step 10 made, and 4 that step 30 cut out, and 2 that step 31 cut out, and 4 that step 38 cut out, and 9 that step 32 cut out, and 10 that step 33 cut out |
+| Files that go to a part of the three tiers or to what runs | 362 |
 | Files whose place is asked and not yet answered | 0 |
-| Files that have moved | 30 |
+| Files that have moved | 34 |
 
 ## How to read a row
 
@@ -1344,7 +1344,10 @@ No row says "asked" today. A place that turns out uncertain later is asked, and 
 | `templates/assistant.json` | What the assistant is told, in plain sentences, and the four things it may do, each with the values it may hand over; and what a model is told that is asked one question with no tools. | `packages/tool-find` | none | no; read again |
 | `templates/away.js` | The one rule for whatever a click opens: a press elsewhere or Escape shuts it, a window alone and never the one under it. | `packages/tool-screen` | none | no |
 | `templates/barplan.js` | Decides which icons the top bar shows, in which order, on a computer, a tablet and a phone. Also decides how any row of controls shrinks to icons, and which files Download offers for each kind of page. | `apps/studio` | `tool-screen`: how any row of controls drops its words until it fits (lines 111-133); `tool-hand-on`: what Present and Download offer for a kind of page (lines 134-142) | no |
-| `templates/blocks.js` | The rules of all living blocks: the options each takes, its figures, and what is drawn at each moment of its play. It draws nothing itself. | `packages/object-chart-blocks` | `ground-counting`: forecast, outlier (lines 1788-1840); `ground-counting`: records, pace, stock (lines 2190-2271); `ground-counting`: budget, burn-down, break-even (lines 3108-3202); `tool-hand-on`: file's plain shapes (lines 3720-3754); `object-shape`: shape following a figure (lines 3756-3795) | no |
+| `templates/blocks-budget-burn-down.js` | Cut out of `blocks.js`: budget, burn-down, break-even. | `packages/ground-counting` | none | step 38, to `packages/ground-counting/src/blocks-budget-burn-down.ts` |
+| `templates/blocks-forecast-outlier.js` | Cut out of `blocks.js`: forecast, outlier. | `packages/ground-counting` | none | step 38, to `packages/ground-counting/src/blocks-forecast-outlier.ts` |
+| `templates/blocks-records-pace-stock.js` | Cut out of `blocks.js`: records, pace, stock. | `packages/ground-counting` | none | step 38, to `packages/ground-counting/src/blocks-records-pace-stock.ts` |
+| `templates/blocks.js` | The rules of all living blocks: the options each takes, its figures, and what is drawn at each moment of its play. It draws nothing itself. | `packages/object-chart-blocks` | `ground-counting`: forecast, outlier (lines 1788-1840) (moved, step 38), in part: `series`, `ahead`, `pairs`, `daysTo`, `poly`, `along` are left here; `ground-counting`: records, pace, stock (lines 2190-2271) (moved, step 38), in part: `frame`, `phrase`, `aim`, `hitOf`, `recordOf`, `fewOf`, `starsOf`, `oneIn`, `lapsOf` are left here; `ground-counting`: budget, burn-down, break-even (lines 3108-3202) (moved, step 38), in part: `leverOf`, `zoomOf`, `morphOf`, `storyOf`, `ticksOf`, `queueOf`, `relayOf`, `benchOf`, `spendOf`, `basketOf`, `reviewsOf`, `wpOf` are left here; `tool-hand-on`: file's plain shapes (lines 3720-3754); `object-shape`: shape following a figure (lines 3756-3795) | no |
 | `templates/board-foot-words-three.js` | Cut out of `board.js`: the foot's words in three languages. | `packages/ground-words` | none | step 32, to `packages/ground-words/src/board-foot-words-three.ts` |
 | `templates/board.js` | The rules of a board to decide at: which card stands in which column, what each column's per cent makes of its figure, and the decision with its date. | `packages/ground-counting` | `ground-values`: cleaning and moving of cards (lines 28-69); `ground-words`: the foot's words in three languages (lines 87-95) (moved, step 32) | no |
 | `templates/brand-names-words-colours.js` | Cut out of `brand.js`: names, words, colours, look. | `packages/ground-words` | none | step 32, to `packages/ground-words/src/brand-names-words-colours.ts` |
@@ -1392,7 +1395,8 @@ No row says "asked" today. A place that turns out uncertain later is asked, and 
 | `templates/deckread-sentences-left-out.js` | Cut out of `deckread.js`: the sentences for what is left out. | `packages/ground-words` | none | step 32, to `packages/ground-words/src/deckread-sentences-left-out.ts` |
 | `templates/deckread.js` | Reads a presentation file slide by slide into plain values: places, words, pictures, tables, charts and notes. It names what cannot come along. | `packages/ground-reading` | `ground-words`: the sentences for what is left out (lines 70-94) (moved, step 32) | no |
 | `templates/decksecs.js` | The rules of a presentation's sections: name, fold, move, remove, and what happens to them when slides are moved, added or deleted. | `packages/process-presentation` | none | no |
-| `templates/dive.js` | Opens a chart large over the page; a press on a mark zooms into that member, again and again, down to single lines, with a trail back up. | `packages/tool-presenting` | `ground-counting`: which grouping comes next and what each level shows (lines 20-58) | no |
+| `templates/dive-grouping-comes-next.js` | Cut out of `dive.js`: which grouping comes next and what each level shows. | `packages/ground-counting` | none | step 38, to `packages/ground-counting/src/dive-grouping-comes-next.ts` |
+| `templates/dive.js` | Opens a chart large over the page; a press on a mark zooms into that member, again and again, down to single lines, with a trail back up. | `packages/tool-presenting` | `ground-counting`: which grouping comes next and what each level shows (lines 20-58) (moved, step 38) | no |
 | `templates/docicon.js` | Which icon stands for a document, the default of its kind or the one a person chose, and the cleaning of the kept choices. | `apps/studio` | none | no |
 | `templates/drive.js` | The rules for choosing a file in a person's own drive, and for keeping a saved copy of all their work in that drive: when to save, what changed, what to ask when another device saved later. | `packages/tool-bring-in` | `ground-keeping`: the saved copy: parts, timing, newer copy, status words (lines 108-194) | no |
 | `templates/dyes-colour-name-shade.js` | Cut out of `dyes.js`: a colour's name from its shade. | `packages/ground-words` | none | step 32, to `packages/ground-words/src/dyes-colour-name-shade.ts` |

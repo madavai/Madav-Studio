@@ -1,6 +1,6 @@
 {
   "what": "The names the old Studio's scripts hang on the shared name PORTAL. Made by node tools/bridge.mjs --write, never by hand.",
-  "count": {"names":542,"asked":542,"byName":513},
+  "count": {"names":546,"asked":546,"byName":517},
   "walks": ["workspace.js"],
   "unread": [],
   "names": {
@@ -67,11 +67,15 @@
     "core": {"offers":["core.js"],"moved":[],"asks":["brand.js","bringin.js","chapters.js","chipf.js","deckfind.js","dive.js","editor/head.js","editor/insert.js","editor/pane.js","editor/sections.js","glass.js","helpview.js","layouts.js","notice.js","present/map.js","present/shapes.js","present/show.js","present/time.js","register.js","shell/admin.js","shell/basket.js","shell/decks.js","shell/documents.js","shell/rail.js","shell/settings.js","shell/themes.js","shell/views.js","spotbox.js","views/data.js","views/lib/kpihost.js","views/lib/slide.js","views/lib/widgets/cards.js","views/lib/widgets/chead.js","views/lib/widgets/heads.js","views/lib/widgets/inserts.js","views/lib/widgets/model.js"]},
     "core.tab": {"offers":["core.js"],"moved":[],"asks":["chapters.js","shell/basket.js","shell/decks.js","shell/documents.js","views/lib/kpihost.js","views/lib/widgets/heads.js","views/lib/widgets/model.js"]},
     "currency": {"offers":["shell.html"],"moved":[],"asks":["canvas/renderer.js","editor/drawing.js","shell/views.js"]},
+    "cutBlocksBudgetBurnDown": {"offers":[],"moved":["blocks-budget-burn-down.js"],"asks":["blocks.js"]},
+    "cutBlocksForecastOutlier": {"offers":[],"moved":["blocks-forecast-outlier.js"],"asks":["blocks.js"]},
+    "cutBlocksRecordsPaceStock": {"offers":[],"moved":["blocks-records-pace-stock.js"],"asks":["blocks.js"]},
     "cutBoardFootWordsThree": {"offers":[],"moved":["board-foot-words-three.js"],"asks":["board.js"]},
     "cutBrandNamesWordsColours": {"offers":[],"moved":["brand-names-words-colours.js"],"asks":["brand.js"]},
     "cutCanvasModelRounding": {"offers":[],"moved":["canvas/model-rounding.js"],"asks":["canvas/model.js"]},
     "cutDatarulesCheckResultSaid": {"offers":[],"moved":["datarules-check-result-said.js"],"asks":["datarules.js"]},
     "cutDeckreadSentencesLeftOut": {"offers":[],"moved":["deckread-sentences-left-out.js"],"asks":["deckread.js"]},
+    "cutDiveGroupingComesNext": {"offers":[],"moved":["dive-grouping-comes-next.js"],"asks":["dive.js"]},
     "cutDyesColourNameShade": {"offers":[],"moved":["dyes-colour-name-shade.js"],"asks":["dyes.js"]},
     "cutDyesSentencesThreeLanguages": {"offers":[],"moved":["dyes-sentences-three-languages.js"],"asks":["dyes.js"]},
     "cutFhowSentencesPartsRemedies": {"offers":[],"moved":["fhow-sentences-parts-remedies.js"],"asks":["fhow.js"]},
