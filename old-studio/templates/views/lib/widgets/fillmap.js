@@ -1,3 +1,7 @@
+/* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+offers: nothing
+offers on PORTAL: fillMap
+*/
 // A map whose countries are filled by their figure (step CP2b, points C37 and C28; the owner, 23 December 2026: "Chart types: I need every
 // capability"): five steps of one colour with their key, on the world, a continent or the part that has figures. The borders are a public
 // set's (data/borders.json, engine/ingest/borders.py), drawn as they are given. Rules and drawing in one place, asked by the engine

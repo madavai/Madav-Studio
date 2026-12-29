@@ -1,3 +1,37 @@
+  /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+  offers: aliveGo, aliveKind, asForm, barPop, barState, barTool, bpShut, copyCan, coreOk, dashTargets, dress, farAgain, fileName, foreign, formsOf,
+    fText, giveTo, heard, IDEA_PV, ideaCome, ideaOf, ideaOpen, ideaPut, leftAt, lineRow, LIVEAT, liveLeft, liveNow, nameIt, nameOf, oddOf, oddPut,
+    oddRight, ownMeasures, pageName, picks, pictureCopy, quickTools, saidOf, saidOut, showsOf, showView, sizeOf, srcAt, stdAt, stdDesc, stdForms,
+    takeIn, TOOK, unname, untake, wake, webOf, withTable, XLS
+  offers on PORTAL: nothing
+  uses model.js: ctlLiveOf, ctlPage, ctlTiles, ctlView, CTRY, D, DIM, DIMS, env, FORMS, h, has, HT, HTF, KEY, KINDS, LIVE, MAX, MEAS, MI, NODIM, ONE,
+    root, SIZES, TWO, view, WS, X
+  uses lines.js: auto, clean, fits, formWhy, LENS, low, newId, ruleSays, wearIn, winKeep
+  uses cforms.js: cfAs, cfTidy, landsOf
+  uses kpi.js: apply, ASD, askName, at, atOf, barPaint, can, canV, closeUp, copy, cur (set), diveOpen, DL, DS, EXPORT, fNow, freeArrange, here, inTab,
+    keep, layout (set), migrate, MV, mvSt (set), named, NVIEW, persist, playGo, playing, playStop, pushUndo, quick (set), readAll, SEED, seedBack,
+    SEEDBY, seedDesc, seedId, seedMine, SEEDNM, seeLend, snapNow, standardItems, star (set), start, state, STD, STDBY, stepSt (set), svb, syncStar,
+    tabName, tabNow, tabOrd (set), tabsKeep, tabsOf, undoLast, undoSnap (set), vid, views, WAIT (set), wearK (set)
+  uses twotabs.js: firstId
+  uses hand.js: askEdit, ASKS, canHand, colList, dupOf, editOn, GRID, HOLD, picks0, select, slideRows
+  uses reading.js: BDN, came, ideaLater, openLines, RECS, ROWSOF
+  uses markmenu.js: headSet
+  uses standing.js: heldDrop, shownNow, standPut, visitDrop
+  uses way.js: wayBtn
+  uses window.js: blockFigs, figsLead, figsOf, fxClean, LOOKS
+  uses options.js: openWin, shape
+  uses on PORTAL cards.js: cards
+  uses on PORTAL chead.js: chead
+  uses on PORTAL dsteps.js: dsteps
+  uses on PORTAL dlook.js: dlook
+  uses on PORTAL sviews.js: sviews
+  uses on PORTAL svpanel.js: sviews.open
+  uses on PORTAL ledger.js: ledger
+  uses on PORTAL headdraw.js: headDraw
+  uses on PORTAL model.js: farCopy, farNode.dots, farNode.head, farNode.stick, farWake
+  uses on PORTAL dctl.js: dctl
+  uses on PORTAL dmove.js: dmove
+  */
   // ---- one KPI downloaded by itself: its figures as a workbook, or the tile as a picture
   function picture(node) {
     /*app<*/

@@ -1,3 +1,28 @@
+  /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+  offers: BKCMP, BKHOLD, BKKIND, blockFigs, blockPlay, blockShow, closeWin, figsLead, figsOf, fxBase, fxClean, fxOn, fxStyle, LOOKS, lookTile,
+    openFigures, part, partNew, tcOf, TFS, THING, thingClean, thingName, thingSays, tileTb, win
+  offers on PORTAL: fxFile
+  uses model.js: ctlFollow, ctlThing, D, DIMS, env, h, KINDS, LIVE, root, view, X
+  uses lines.js: isOn, LENS
+  uses kpi.js: at, can, copy, layout, state, tabNow, tabsOf
+  uses hand.js: askEdit, blockSet, editOn, GRID, select, TBED
+  uses heads.js: coreOk
+  uses on PORTAL cards.js: cards
+  uses on PORTAL tables.js: tables
+  uses on PORTAL model.js: farNode, farNode.head, figuresWin
+  set by hand.js: BKCMP. Why: the side a living block's Compare was turned to for the moment: a new engine takes it over while the dashboard is edited
+    (`took`). Taken apart: with HOLD, BKHOLD, BKKIND, BKCMP and TFS it is one thing, what the visit holds, and gets one holder.
+  set by hand.js: BKHOLD. Why: the figures a reader gave a living block for the moment: a new engine takes them over (`took`). Taken apart: as for
+    BKCMP.
+  set by hand.js: BKKIND. Why: the kind a reader gave a living block for the moment: a new engine takes it over (`took`). Taken apart: as for BKCMP.
+  set by hand.js: TFS. Why: the filters a reader set on a table for the moment: a new engine takes them over (`took`). Taken apart: as for BKCMP.
+  set by standing.js: BKCMP. Why: emptied when another view opens. Taken apart: as for hand.js, the holder offers to empty what the visit holds.
+  set by standing.js: BKHOLD. Why: emptied when another view opens, or when it became part of a saved view. Taken apart: as for BKCMP.
+  set by standing.js: BKKIND. Why: emptied when another view opens, or when it became part of a saved view. Taken apart: as for BKCMP.
+  set by standing.js: TFS. Why: emptied when another view opens. Taken apart: as for BKCMP.
+  set by options.js: win. Why: the window of options just opened, so that `closeWin` can close it. Taken apart: whoever opens it hands it over, and
+    the closing stays in one place.
+  */
   // ---- the window that adds or changes a KPI. Only what can be drawn is offered; what cannot is said in words, and the
   // KPI is shown as it will look before it is added.
 

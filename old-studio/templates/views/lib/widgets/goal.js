@@ -1,3 +1,8 @@
+/* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+offers: nothing
+offers on PORTAL: goal
+uses on PORTAL plot.js: plot
+*/
 // A figure and its goal (step GF1; points B18 and B46; the mock docs/briefs/mocks/goal-figure.html): one rule for the app and a downloaded
 // file, so that neither judges or draws otherwise. Values in, values or a drawing out; no engine, no page of its own.
 //

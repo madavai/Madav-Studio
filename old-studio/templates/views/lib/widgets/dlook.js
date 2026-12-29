@@ -1,3 +1,7 @@
+  /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+  offers: nothing
+  offers on PORTAL: dlook
+  */
   // ---- a dashboard's look from the design theme it wears (plan step U8; the owner's observation 91: "themes for dashboards (a design
   // theme a dashboard may wear, the house theme by default)"). Pure rules on values: no page, no screen, no store. What a slide's look comes
   // from is the canvas's (`palette`, `tokens`, `hex`); this asks it, never a second rule.

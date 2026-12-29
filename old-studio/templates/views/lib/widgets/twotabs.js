@@ -1,3 +1,17 @@
+  /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+  offers: farFirst, farHeard, farIn, farStood, firstId, MINE9
+  offers on PORTAL: nothing
+  uses model.js: env, KEY, LIVE, view
+  uses kpi.js: at, canV, CLOSE0 (set), copy, cur (set), DL, DS, layout (set), LINE, MV, mvSt (set), named, persist, picFrom, PL, recOf, refresh,
+    standardItems, star (set), state, stateOf, stepSt (set), syncStar, tabOrd (set), tileRead, undoLast, vid, views (set), viewsIn, wearK (set),
+    wholeNow
+  uses hand.js: dashTell, GRID, mark, sel (set)
+  uses on PORTAL places.js: places
+  uses on PORTAL dsteps.js: dsteps
+  uses on PORTAL dlook.js: dlook
+  set by kpi.js: MINE9. Why: the keeping failed, so what this browser tab last kept is put back to what it was. Taken apart: the joining of two
+    browser tabs offers to take its last step back.
+  */
   // ---- the same dashboard open in two tabs of the browser (step HF13, point F665; decision 6124). Each tab holds the dashboard and keeps it whole, and none heard the other: the tab that
   // changed something last wrote its tiles over what the other had made or taken in. The one rule of two tabs' work (PORTAL.join, step HF6) held here:
   //   - what stands in the browser is asked before every keep (`farIn` in `persist`), and joined with what this tab holds: tile by tile, view by view, a tile's values each by itself;

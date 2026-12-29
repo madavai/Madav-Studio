@@ -1,3 +1,7 @@
+/* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+offers: nothing
+offers on PORTAL: plot
+*/
 // What every drawn chart asks, in the app and in a downloaded file alike (step CP1f, the faults a reviewer's own hands found on the charts):
 // one code for both, so that neither draws otherwise. No engine, no page of its own.
 //

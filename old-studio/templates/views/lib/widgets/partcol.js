@@ -1,3 +1,7 @@
+/* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+offers: nothing
+offers on PORTAL: partCol
+*/
 // The colour of one part of a chart (PORTAL.partCol; step CP1b, point C41): a column, a bar, a dot, a step of its own colour, and a colour for a rise, a fall, the whole and
 // what is below zero. The app and a downloaded page lay it on a chart once it is drawn, so no form knows of it. What a chart keeps:
 //   pc      { <a member, by the name its card says>: "#rrggbb" }, "=<a measure's name>" for a measure of a combined chart: it stays that member's in any order and after a newer file

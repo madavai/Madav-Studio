@@ -1,3 +1,15 @@
+  /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+  offers: compares, EACHM, EACHP, eachSays, itself, keysOf, lineAt, monthsIn, perOf, pvPer, runOf, soFar
+  offers on PORTAL: nothing
+  uses model.js: C, DIM, eff, inner, MEAS, NODIM
+  uses lines.js: cube, own
+  uses times.js: timely, tmFn
+  uses pivots.js: pvDay, pvFig
+  uses goals.js: goalRows
+  uses on PORTAL figures.js: figures
+  uses on PORTAL goal.js: goal
+  uses on PORTAL ledger.js: ledger
+  */
   // ---- what compares two periods ranks each of them by itself (step R-Filter-3, the point F684; decisions 10259 and 10260). A tile's own filter that ranks (the 2 largest, above
   // average) picks its rows over all that shows. A change between two periods read off those rows is not the change of the two largest: they may be others in each. So:
   // ONLY a figure known to compare two periods is counted with each of those periods ranked by itself (`own` with `each`; PORTAL.filters.apiece says where not: beside the names of

@@ -1,3 +1,7 @@
+/* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+offers: nothing
+offers on PORTAL: cards
+*/
 // One panel and one formatting model (plan step U3; the owner's observations 90 and 91: "consistent in slides and dashboards when the
 // object is of similar nature"; rules first, observation 108). Nothing here names a screen or touches a page: values in, values out, so a
 // slide's thing and a dashboard's tile ask the same rules. A look itself (its fields, cleaner, reader and writer) is the canvas's.

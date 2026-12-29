@@ -1,3 +1,52 @@
+  /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+  offers: ALIGNS, apart, auto, bareCur, blanks, chooser, clean, click, click0, click1, colours, cube, CUBES, fits, formWhy, hidOf, isOn, keyFn, KNOW,
+    LAG, legend, LENS, lensMake, litOn, litting, low, lword, mbOf, mbOn, monthly, monthSeen, newId, on1, ordName, OVER, own, OWNIO, parts, parts2,
+    pick, picks2, press, ruleBy, ruleIo, ruleSays, show, swatch, text, text1, titled, titleSay, titleWay, under, wearIn, whole, winKeep, yearBack,
+    yearPut
+  offers on PORTAL: nothing
+  uses model.js: base, C, calcsFor, ctlPage, CTRY, D, DF, DFS, DIM, DIMS, DRILLF, eff, env, FORMS, h, has, inner, KINDS, LIVE, M0, MEAS, MI, MODEF,
+    MONTHS, MULTIF, NDIM, NDIMP, NFS, NMORE, NMOREP, NODIM, num, ONCE, ONE, OPS, PAL, REST, ROWS, SEP, size, TALL, TOPF, TOPS, TRENDF, TWO, view, WS,
+    X, XA
+  uses times.js: calcWord, isT, SYF, timed, timely, tmFn, tmG, tmGroup, tmPairs, tmRaw, tmSy
+  uses ways.js: ways, wyClean, wyKnow
+  uses forms.js: CFS, PAS, STEER, steered
+  uses pivots.js: pvFig, pvIn, pvWhy, VDIMS
+  uses more.js: figClean, keysClean
+  uses cforms.js: cfClean, cfFits, cfWhy
+  uses kpi.js: apply, atOf, can, CMPAGE, CMPS, copy, derive, layout, tabName
+  uses reading.js: bookData
+  uses markmenu.js: markOf
+  uses standing.js: standKey
+  uses window.js: fxClean, partNew, THING, thingClean, thingName, thingSays
+  uses on PORTAL dsteps.js: dsteps
+  uses on PORTAL tables.js: tables
+  uses on PORTAL sviews.js: sviews
+  uses on PORTAL figures.js: figures
+  uses on PORTAL goal.js: goal
+  uses on PORTAL tablook.js: tablook
+  uses on PORTAL ledger.js: ledger
+  uses on PORTAL columns.js: columns
+  uses on PORTAL plot.js: plot
+  uses on PORTAL order.js: order
+  uses on PORTAL partcol.js: partCol
+  uses on PORTAL beside.js: beside
+  uses on PORTAL axes.js: axes
+  uses on PORTAL dctl.js: dctl
+  uses on PORTAL dmove.js: dmove
+  set by forms.js: LENS. Why: lent while a sticker asks which months a chart counts, under the view it stands in, then given back. Taken apart: the
+    view is handed to `own`, or lent by one function that gives it back.
+  set by kpi.js: KNOW. Why: while one chart is drawn it says which chart that is and which lines it counts, so that its marks can be asked later.
+    Taken apart: the drawing hands it to its marks.
+  set by kpi.js: LAG. Why: on while a chart is drawn a year back under this year's months, so that its months are named by the year before. Taken
+    apart: the drawing says so to whoever writes a month.
+  set by reading.js: LENS. Why: lent each time a figure is asked for a slide or another page (its members, its working, its drawing, its lines), under
+    that view, then given back. Taken apart: as for forms.js, one way of lending for all.
+  set by noted.js: LENS. Why: lent while a chart is drawn dry to gather its figures by period, then given back. Taken apart: as for forms.js.
+  set by markmenu.js: LENS. Why: put back, for one press on a mark, to the view the chart was drawn under, then given back. Taken apart: as for
+    forms.js.
+  set by markmenu.js: OVER. Why: put back, for one press on a mark, to the filter that lay over the tile as it was drawn, then given back. Taken
+    apart: it is lent together with LENS, by one function.
+  */
   // ---- a description, made safe: whatever was kept (an older version, a file changed by hand) comes out as a description
   // with known fields only. What it then cannot show is said by fits().
   // any shape as a window on a dashboard (plan steps SH8 and SH4; observation 274): a chart tile and a block tile keep a window (`wn`) and

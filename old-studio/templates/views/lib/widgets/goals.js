@@ -1,3 +1,14 @@
+  /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+  offers: goalCards, goalRows, goalTile, sizesOf, totalCard
+  offers on PORTAL: nothing
+  uses model.js: adds, C, ctlPins, DIM, eff, env, inner, MEAS, MI, SIZES, X
+  uses lines.js: cube, LENS, OVER, own, show
+  uses forms.js: single, STEER
+  uses pivots.js: pvFig
+  uses kpi.js: EXPORT
+  uses on PORTAL figures.js: figures
+  uses on PORTAL goal.js: goal
+  */
   // ---- a figure with its goal, small or full (step GF1; points B18 and B46). The rule and the drawing are PORTAL.goal's; here the page's lines
   // are asked: the goal's figure (typed, the total of a column under the same filters, the same months a year before) and what it is compared with
   // the tile's lines under every filter but the months, its own filters first: what a year or a month before is taken from. One whose own dropdown (`slice`) narrows it keeps the lines it shows

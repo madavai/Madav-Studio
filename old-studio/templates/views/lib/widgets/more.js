@@ -1,3 +1,15 @@
+  /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+  offers: FCALC, FDIM, figClean, figsForm, flowForm, keysClean, keysForm, later, lineCol, lineKeys, linesForm, NFIG, plain, sheetCols
+  offers on PORTAL: nothing
+  uses model.js: C, D, DIM, DIMS, dressed, env, h, MEAS, num, signed, X, XA
+  uses lines.js: click, cube, isOn, low, text
+  uses apiece.js: itself
+  uses kpi.js: CMPAGE, EXPORT, months2
+  uses standing.js: turned
+  uses on PORTAL figures.js: figures
+  uses on PORTAL tablook.js: tablook
+  uses on PORTAL plot.js: plot
+  */
   // ---- What the Organization pages' own tiles were, as forms of the one engine (plan step OL-5; the owner's observation 253: "each
   // built-in tile becomes an ordinary chart where a chart can say what it shows; what no chart can say today ... becomes a capability of
   // the one engine, so every tile is one logic"). Each is a description of values, drawn here for any page's data, on a dashboard and

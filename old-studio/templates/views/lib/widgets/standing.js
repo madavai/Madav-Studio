@@ -1,3 +1,13 @@
+  /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+  offers: heldDrop, heldNow, shownNow, standKeep, standKey, standOf, standPut, standText, turned, unsaved, visitDrop
+  offers on PORTAL: nothing
+  uses model.js: D, has, LIVE, MI, view, X
+  uses lines.js: clean, text
+  uses kpi.js: copy, cur (set), keep, layout (set), refresh, SEEDOWN, star (set), state, syncStar, views (set)
+  uses hand.js: editOn, HOLD (set)
+  uses window.js: BKCMP (set), BKHOLD (set), BKKIND (set), blockFigs, TFS (set)
+  uses on PORTAL sviews.js: sviews
+  */
   // ---- what a dashboard shows beside what is kept of it (step SV2, the point F494; decisions 10067 and 10068). What a reader changes on a
   // tile while the dashboard is read is the visit's: its head's changes (`HOLD`: filters, Stands apart, form, Measure, By, stickers, From
   // and To, a pivot's boxes), a living block's figures and kind (`BKHOLD`, `BKKIND`), a borrowed chart's own months and pivot, a pivot's

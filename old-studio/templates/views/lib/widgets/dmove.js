@@ -1,3 +1,10 @@
+/* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+offers: nothing
+offers on PORTAL: dmove
+uses on PORTAL cards.js: cards
+uses on PORTAL places.js: places
+uses on PORTAL dctl.js: dctl
+*/
 
 // A dashboard's tiles asked as things (PORTAL.dmove; plan step OL-3 of docs/plan-editor.md, section 17; the owner's observations 247,
 // 253, 274 and 288: "every kind of thing uses the same code"; a shape or an icon "As tiles in the grid", "connectors join one tile to
