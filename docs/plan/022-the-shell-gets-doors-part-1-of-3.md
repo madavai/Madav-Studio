@@ -4,7 +4,7 @@
 - When: Now
 - Agreed: 28 December 2026, "Agree, start when stage 1 closes"
 - Stage: 2. The knots are opened
-- Waits for: 9
+- Waits for: 10
 
 ## What we agreed
 
