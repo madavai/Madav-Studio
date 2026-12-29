@@ -13,7 +13,7 @@ import { fileURLToPath } from "url";
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const script = (name) => execFileSync(process.env.PYTHON || "python3", ["-m", "engine.parts", name], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 27 });   // a template by the one rule (engine/parts.py): the large scripts are folders of parts
 globalThis.PORTAL = process.env.PORTAL_THEME ? { theme: JSON.parse(fs.readFileSync(process.env.PORTAL_THEME, "utf8")) } : {};      // what the build left of the theme (engine/theme.py, `page`)
-for (const f of ["canvas-model-rounding.js", "canvas.js", "brand.js"]) new Function(script(f))();      // the canvas first: the reader draws a presentation program's forms by its `preset`
+for (const f of ["canvas-model-rounding.js", "canvas.js", "brand-names-words-colours.js", "brand.js"]) new Function(script(f))();      // the canvas first: the reader draws a presentation program's forms by its `preset`
 const B = PORTAL.brand, [mode, a, b, c, d] = process.argv.slice(2);
 const out = (v) => process.stdout.write(JSON.stringify(v));
 try {

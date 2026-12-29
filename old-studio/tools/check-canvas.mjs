@@ -290,7 +290,7 @@ async function main() {
   check(same(T(made()), made()), "a theme as the editing screen writes it at step S6 (texts of every role with words formatted one by one, a shape's own words, a radial gradient, opacity, the four effects, a blend mode, a line's heads turned, a picture cropped, an icon's colour, a group) passes the cleaner as it is", J(T(made())).slice(0, 400));
 
   const g = good(), gc = T(g);
-  if (!globalThis.PORTAL.figs) new Function(fs.readFileSync(path.join(ROOT, "templates", "figs.js"), "utf8"))();      // the clock's words, which say the footer's day
+  if (!globalThis.PORTAL.figs) ["figs-dates-clock.js", "figs.js"].forEach((f) => new Function(fs.readFileSync(path.join(ROOT, "templates", f), "utf8"))());      // the clock's words, which say the footer's day
   { const foot = (ft, t, slide) => { const q = { id: "ofooter1", k: "text", ft, x: 1, y: 5, w: 6, h: 0.2, paras: t ? [{ t }] : [] }; return slide ? C.clean({ v: 1, slides: { slide01: { objs: [q] } } }, "slide").slides.slide01.objs[0] : C.clean({ v: 2, main: { objs: [q] } }).main.objs.find((x) => x.id === "ofooter1"); }, now = new Date(), says = (q) => { const s = C.says(q, {}); return s && s.paras[0].t; };
     check(foot("tomorrow", "A").ft === undefined && foot("day", "A", true).ft === undefined && says(foot("2026-12-24", "Board meeting")) === "Board meeting \u00b7 24 December 2026" && says(foot("none", "Words")) === "Words" && says(foot("none", "")) == null && new RegExp("^" + now.getDate() + " \\S+ " + now.getFullYear() + "$").test(says(foot("day", ""))),
       "a footer (step PS1): its words, then the day it is shown, the day typed or none; a date that is none is not kept, and a slide's own text is no footer", J([says(foot("day", "")), says(foot("2026-12-24", "Board meeting"))])); }
@@ -807,8 +807,8 @@ async function main() {
 
   // ---- an uploaded cover or closing slide made editable (plan step S8): PORTAL.canvas.fromFile on every test file's first slide, as
   // the page's own reader gives it (templates/brand.js, `one`), as a cover and as a closing; PORTAL.canvas.animFor on what stands
-  if (!globalThis.PORTAL.brand) new Function(fs.readFileSync(path.join(ROOT, "templates", "brand.js"), "utf8"))();
-  if (!globalThis.PORTAL.deckRead) new Function("window", fs.readFileSync(path.join(ROOT, "templates", "deckread.js"), "utf8"))(globalThis);      // the one reading of a presentation file (step OP1)
+  if (!globalThis.PORTAL.brand) ["brand-names-words-colours.js", "brand.js"].forEach((f) => new Function(fs.readFileSync(path.join(ROOT, "templates", f), "utf8"))());
+  if (!globalThis.PORTAL.deckRead) ["deckread-sentences-left-out.js", "deckread.js"].forEach((f) => new Function("window", fs.readFileSync(path.join(ROOT, "templates", f), "utf8"))(globalThis));      // the one reading of a presentation file (step OP1)
   const BR = globalThis.PORTAL.brand, RD = globalThis.PORTAL.deckRead, DIR = path.join(ROOT, "tests", "templates");
   const FILES = fs.readdirSync(DIR).filter((f) => /\.pptx$/i.test(f)).sort().map((f) => path.join(DIR, f)).filter((f) => fs.existsSync(f));
   const ffBad = [], ffSeen = { files: 0, objs: 0, text: 0, art: 0, title: 0, by: 0, steps: 0, gone: 0, paras: 0 };

@@ -30,6 +30,10 @@ def lists():
         t = p.read_text(encoding="utf-8")
         for m in HANDED.finditer(t):
             out.append((p.relative_to(T).as_posix(), m.group(1), t.count("\n", 0, m.start(1)) + 1))
+    for name in ("gridsheet-french-spanish.ts", "filterways-words-french-spanish.ts"):      # moved into a part (steps 32 and 33): the first list of the file
+        t = (ROOT.parent / "packages" / "ground-words" / "src" / name).read_text(encoding="utf-8")
+        a = t.index(": readonly Said[] = [")
+        out.append((name, t[a:t.index("\n];", a)], t.count("\n", 0, a) + 1))
     return out
 
 
@@ -52,7 +56,7 @@ class WordsOnce(unittest.TestCase):
     def test_every_list_is_read(self):
         where = [w for w, _, _ in lists()]
         self.assertEqual(where[0], "shell/languages.js")
-        for name in ("tcards.js", "tguide.js", "gridsheet.js", "quickbar.js", "fwords.js"):
+        for name in ("tcards.js", "tguide.js", "gridsheet-french-spanish.ts", "filterways-words-french-spanish.ts", "quickbar.js", "fwords.js"):
             self.assertIn(name, where, "a part's own words, handed in as it is read")
         self.assertGreater(sum(len(TRIPLE.findall(t)) for _, t, _ in lists()), 6000)
 

@@ -8,7 +8,7 @@ import { fileURLToPath } from "url";
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 let bad = 0; const check = (ok, name, said) => { console.log((ok ? "  ok    " : "  FAIL  ") + name + (ok || !said ? "" : "  (" + said + ")")); if (!ok) bad++; };
 const SRC = fs.readFileSync(path.join(ROOT, "templates", "notice.js"), "utf8"), W = {};
-new Function("window", "globalThis", SRC)(W, W);
+new Function("window", "globalThis", fs.readFileSync(path.join(ROOT, "templates", "notice-sentence-language.js"), "utf8") + SRC)(W, W);
 const N = W.PORTAL.notice, J = JSON.stringify, pure = SRC.slice(0, SRC.indexOf("// ---- the drawing"));
 const REG = JSON.parse(fs.readFileSync(path.join(ROOT, "templates", "register.json"), "utf8"));
 const months = (n) => Array.from({ length: n }, (_, i) => "2026-" + String(i + 1).padStart(2, "0"));

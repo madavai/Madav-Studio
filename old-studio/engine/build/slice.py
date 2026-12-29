@@ -24,6 +24,7 @@ PARTS = (
     "exact.for-ground-counting.js",    # exact adding (cut out of exact.js, step 31)
     "howmade.js",                      # how a total is made, its word beside it (R-Total-2): the app's and a file's one rule and drawing
     "names.js",                        # what a name is (KN1): a file finds a kept name by the app's one rule
+    "filters-filter-said-words.js",
     "filters.js",                      # what a filter is (FL1): a file ranks its rows by the app's one rule
     "periods.js",                      # a day's week, month, quarter and year: the app's, a chart's axis and a pivot's in a file (PT1, CP1b)
     "views/lib/widgets/chead.js",      # a chart's head and its three dots, one rule for the app and a file (U11)
@@ -56,6 +57,7 @@ PARTS = (
     "fullscale.js",                    # the scale of a page in full screen (U15e)
     "dashfit.js",                      # a dashboard presented laid like a slide, the app's and the file's one rule (DP2)
     "scrolly.js",                      # told by scrolling: the steps follow the reader's scroll (ST6, F10)
+    "notice-sentence-language.js",
     "notice.js",                       # the notices read from a chart's figures (FR-N), the app's and the file's one rule (FL1)
     "matter.js",                       # depth, light and material (FR-I): a file wears it flat, with shadows at rest (FL1)
     "timeplay.js",                     # play through time and its one rule of the handle (FR-B), the app's and the file's (FL1)
@@ -73,6 +75,7 @@ SCRIPTS = (
     ("shell-cutblocksbudgetburndown", "blocks-budget-burn-down.js"),
     ("shell-cutblocksforecastoutlier", "blocks-forecast-outlier.js"),
     ("shell-blocks", "blocks.js"),         # the living blocks (L4)
+    ("shell-cutfigsdatesclock", "figs-dates-clock.js"),
     ("shell-figs", "figs.js"),             # figures as a thing writes them, asked by the canvas
     ("shell-living", "living.js"),         # figures that count by themselves in words
     ("shell-chipf", "chipf.js"),           # a chip's filter rule, asked by the motion engine
@@ -86,7 +89,7 @@ SCRIPTS = (
 
 # scripts of the page handed only to a file that holds what asks for them: (id on the page, the parts it holds, what asks)
 ASKED = (
-    ("shell-pivot", ("pivot.js", "pivotdraw.js"), "pv"),       # a pivot table: its rules and its one drawing, the app's and a file's (V22)
+    ("shell-pivot", ("pivot-said-sentences.js", "pivot.js", "pivotdraw.js"), "pv"),       # a pivot table: its rules and its one drawing, the app's and a file's (V22)
     ("shell-callouts", ("callouts.js",), "co"),       # notes on a chart's marks, a chart then and now, one drawn as art or as a town: only where the page holds one (step VF2, F687)
     ("shell-thennow", ("thennow.js",), "tn"),
     ("shell-figart", ("figart.js",), "mt"),
@@ -107,9 +110,11 @@ REFUSED = (
     "deckin.js",
     "deckcharts.js",
     "deckappears.js",
+    "deckread-sentences-left-out.js",
     "deckread.js",
     "opendeck.js",
     "decksecs.js",
+    "brand-names-words-colours.js",
     "brand.js",
     "help",                            # the Help
     "help.js",
@@ -124,6 +129,7 @@ REFUSED = (
     "dbopen.js",
     "sources.js",
     "sheetface.js",
+    "gridsheet-french-spanish.js",
     "gridsheet.js",
     "sheettabs.js",
     "watch.js",

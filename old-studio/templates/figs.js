@@ -35,10 +35,7 @@
   var G = typeof window !== "undefined" ? window : globalThis;
   G.PORTAL = G.PORTAL || {};
   var TO = /^[\w-]{1,60}$/, ID = /^f[a-z0-9]{3,10}$/, LIM = { kpi: 20000, t: 40, list: 400 };
-  var CLOCKS = ["open", "left", "date", "time", "rate"], PERS = { s: 1, m: 60, h: 3600, d: 86400 }, DAY = /^(\d{4})-(\d{2})-(\d{2})$/;
-  var MONTHS = { en: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
-    fr: ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"],
-    es: ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"] };
+  var CLOCKS = G.PORTAL.cutFigsDatesClock.CLOCKS, PERS = G.PORTAL.cutFigsDatesClock.CLOCK_PER, DAY = /^(\d{4})-(\d{2})-(\d{2})$/;
   function isObj(v) { return !!v && typeof v === "object" && !Array.isArray(v); }
   // a description as plain values (what JSON holds), or null
   function plain(v) { try { var s = JSON.stringify(v); if (!s || s.length > LIM.kpi) return null; var o = JSON.parse(s); return isObj(o) ? o : null; } catch (e) { return null; } }
@@ -63,19 +60,8 @@
   }
   // the same figure: its own id, else its page and description
   function key(fg) { return fg.i ? "i:" + fg.i : fg.ck ? "c:" + JSON.stringify(fg) : "d:" + fg.from + JSON.stringify(fg.kpi); }
-  // a day's number from the civil calendar (days since 1 March of year 0), so two dates are subtracted with no clock
-  function dayNo(y, m, d) { y -= m <= 2 ? 1 : 0; var era = Math.floor(y / 400), yoe = y - era * 400, doy = Math.floor((153 * (m + (m > 2 ? -3 : 9)) + 2) / 5) + d - 1; return era * 146097 + yoe * 365 + Math.floor(yoe / 4) - Math.floor(yoe / 100) + doy; }
-  function two(n) { return (n < 10 ? "0" : "") + n; }
-  function group(n, lang) { var s = String(n), sep = lang === "fr" ? "\u202f" : lang === "es" ? "." : ","; return s.replace(/\B(?=(\d{3})+(?!\d))/g, sep); }
-  function clock(fg, at, lang) {
-    if (!isObj(fg) || CLOCKS.indexOf(fg.ck) < 0 || !isObj(at)) return "";
-    var L = MONTHS[lang] ? lang : "en", gone = Math.max(0, Math.floor(((+at.ms || 0) - (+at.open || 0)) / 1000));
-    if (fg.ck === "open") { var hh = Math.floor(gone / 3600), mm = Math.floor((gone % 3600) / 60), ss = gone % 60; return hh ? hh + ":" + two(mm) + ":" + two(ss) : mm + ":" + two(ss); }
-    if (fg.ck === "time") return two(+at.h || 0) + ":" + two(+at.mi || 0);
-    if (fg.ck === "date") { var mn = MONTHS[L][Math.max(1, Math.min(12, +at.mo || 1)) - 1], d = +at.d || 1, y = +at.y || 2000; return L === "es" ? d + " de " + mn + " de " + y : d + " " + mn + " " + y; }
-    if (fg.ck === "left") { var m = DAY.exec(String(fg.to || "")); if (!m) return ""; return String(Math.max(0, dayNo(+m[1], +m[2], +m[3]) - dayNo(+at.y || 2000, +at.mo || 1, +at.d || 1))); }
-    var per = PERS[fg.per] || 1, r = typeof fg.r === "number" ? fg.r : 1; return group(Math.floor(r * gone / per), L);
-  }
+  // the words of a clock figure stand in figs-dates-clock.js (step 32); what is asked of it here goes through the bridge
+  function clock(fg, at, lang) { return G.PORTAL.cutFigsDatesClock.clock.apply(this, arguments); }
   function live(paras, now) {
     if (!Array.isArray(paras)) return paras;
     return paras.map(function (p) {

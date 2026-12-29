@@ -70,11 +70,7 @@
     return out;
   }
   function under(n, x, w) { n = Math.round(fin(n)); w = fin(w); if (n < 1 || !(w > 0)) return -1; return Math.max(0, Math.min(n - 1, Math.floor(fin(x) / w * n))); }
-  function says(o) {
-    o = o || {}; var fmt = typeof o.fmt === "function" ? o.fmt : function (v) { return String(Math.round(v)); }, ch = fin(o.total) - fin(o.real);
-    if (o.kind === "plan") return "Plan, not data: " + (o.n === 1 ? "1 move" : fin(o.n) + " moves") + " \u00b7 the total stays " + fmt(fin(o.total));
-    var t = "What if " + fmt(fin(o.total)) + " \u00b7 really " + fmt(fin(o.real)) + ", " + (ch >= 0 ? "+" : "\u2212") + fmt(Math.abs(ch));
-    return t;
-  }
+  // the sentence stands in handle-sentence-if-plan.js (step 33); what is asked of it here goes through the bridge
+  function says(o) { return G.PORTAL.cutHandleSentenceIfPlan.handleSays.apply(this, arguments); }
   G.PORTAL.handle = { LIM: LIM.slice(), NM: NM, NMOVE: NMOVE, pct: pct, by: by, marks: marks, what: what, moves: moves, pour: pour, poured: poured, table: table, under: under, says: says };
 })();

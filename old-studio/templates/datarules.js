@@ -144,23 +144,10 @@
     list(issues).forEach(function (x) { if (x && x.n > 0) out.found++; else if (x) out.pass++; });
     return out;
   }
-  function ways(o) {
-    o = o || {};
-    return { label: typeof o.label === "function" ? o.label : String, count: typeof o.count === "function" ? o.count : String, figure: typeof o.figure === "function" ? o.figure : function (k, v) { return String(v); } };
-  }
-  function say(c, o) {
-    c = one(c); if (!c) return "";
-    var w = ways(o), L = w.label(c.col);
-    return c.kind === "given" ? L + " is never empty" : c.kind === "unique" ? L + " has no value twice"
-      : c.kind === "list" ? (c.list.length === 1 ? L + " is always " + c.list[0] : L + " is one of " + w.count(c.list.length) + " values")
-      : c.kind === "between" ? (c.min === c.max ? L + " is " + w.figure(c.col, c.min) : L + " is between " + w.figure(c.col, c.min) + " and " + w.figure(c.col, c.max))
-      : c.kind === "pattern" ? L + " looks like " + c.like : L + " is a date";
-  }
-  function found(x, o) { var n = x && x.n > 0 ? x.n : 0; return n ? ways(o).count(n) + (n === 1 ? " row" : " rows") : ""; }
-  function head(h, o) {
-    if (!h || !(h.pass + h.found)) return "";
-    return h.found ? ways(o).count(h.found) + (h.found === 1 ? " check found something" : " checks found something") : "All checks pass";
-  }
+  // the sentences stand in datarules-check-result-said.js (step 32); what is asked of it here goes through the bridge
+  function say(c, o) { c = one(c); return c ? P.cutDatarulesCheckResultSaid.checkSaid(c, o) : ""; }
+  function found(x, o) { return P.cutDatarulesCheckResultSaid.checkFound.apply(this, arguments); }
+  function head(h, o) { return P.cutDatarulesCheckResultSaid.checksHead.apply(this, arguments); }
   function all(pr, kept) {
     var mine = clean(kept), by = {}, used = {}, out = [], order = pr ? list(pr.cols).map(function (c) { return c.key; }) : [];
     mine.forEach(function (c) { by[c.id] = c; });

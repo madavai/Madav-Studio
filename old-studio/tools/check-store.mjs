@@ -207,7 +207,7 @@ check(JSON.stringify(company({ names: "x", colours: [], logo: { src: "https://el
 }
 // ---- a theme's Basics (observation 430, step DT1): the store's strict copy against the page's own rule (`basics` in templates/brand.js)
 {
-  const src = fs.readFileSync(new URL("../templates/brand.js", import.meta.url), "utf8"), i = src.indexOf("  function basics(v) {"), page = new Function("HEX", src.slice(i, src.indexOf("\n  }", i) + 4) + "; return basics;")(/^#[0-9A-Fa-f]{6}$/);
+  const src = fs.readFileSync(new URL("../templates/brand-names-words-colours.js", import.meta.url), "utf8"), i = src.indexOf("  function basics(v) {"), page = new Function("HEX", src.slice(i, src.indexOf("\n  }", i) + 4) + "; return basics;")(/^#[0-9A-Fa-f]{6}$/);
   const good = { brand: "#1a2b3c", heading: "Some Serif", body: "", lg: 2 }, docs = [good, null, "x", [], {}, { brand: "red" }, { brand: ["#112233"] }, { brand: "#112233", heading: "a;b", body: "<b>", lg: 8 }, { brand: "#112233", heading: 5, lg: 1.5, more: 1 }, { brand: "#112233", body: "x".repeat(61), lg: "1" }, { brand: "#112233", lg: NaN }];
   check(docs.every((d) => JSON.stringify(basics(d)) === JSON.stringify(page(d))) && JSON.stringify(basics(good)) === JSON.stringify({ brand: "#1A2B3C", heading: "Some Serif", body: "", lg: 2 }) && basics(docs[5]) === null && JSON.stringify(basics(docs[7])) === JSON.stringify({ brand: "#112233", heading: "", body: "", lg: -1 }),
     "a theme's Basics are cleaned by the store exactly as by the page: a colour, two fonts' names and a logo's place, nothing else", JSON.stringify(docs.map(basics)));

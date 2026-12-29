@@ -84,14 +84,7 @@
     var C = cols(bd), R = row(r);
     return (Array.isArray(cards) ? cards : []).filter(Boolean).map(function (c) { var i = col(R, c.k, C.length); return [String(c.n != null ? c.n : c.k), C[i][0], num(c.v), after(c.v, C[i][1])]; });
   }
-  var W = {
-    en: { now: "Now", aft: "after the board", on: "Decided on", not: "Not decided" },
-    fr: { now: "Maintenant", aft: "après le tableau", on: "Décidé le", not: "Pas décidé" },
-    es: { now: "Ahora", aft: "tras el tablero", on: "Decidido el", not: "Sin decidir" }
-  };
-  function says(f, o) {
-    o = o || {}; var w = W[o.lang] || W.en, fmt = typeof o.fmt === "function" ? o.fmt : function (v) { return String(Math.round(v)); }, ch = num(f && f.after) - num(f && f.now);
-    return w.now + " " + fmt(num(f && f.now)) + " \u00b7 " + w.aft + " " + fmt(num(f && f.after)) + ", " + (ch > 0 ? "+" : ch < 0 ? "\u2212" : "") + fmt(Math.abs(ch)) + " \u00b7 " + (o.at ? w.on + " " + o.at : w.not);
-  }
+  // the foot's words stand in board-foot-words-three.js (step 32); what is asked of it here goes through the bridge
+  function says(f, o) { return G.PORTAL.cutBoardFootWordsThree.boardSays.apply(this, arguments); }
   G.PORTAL.board = { COLS: copy(COLS), clean: clean, parse: parse, names: names, rules: rules, row: row, table: table, move: move, next: next, col: col, figs: figs, decide: decide, undecide: undecide, decision: decision, says: says };
 })();

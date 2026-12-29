@@ -8,7 +8,7 @@ let bad = 0; const check = (ok, name, extra) => { if (!ok) bad++; console.log((o
 const ctx = { window: {} }; vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(path.join(ROOT, "templates", "watch.js"), "utf8"), ctx);
 vm.runInContext(fs.readFileSync(path.join(ROOT, "templates", "sources.js"), "utf8"), ctx);
-ctx.PORTAL = ctx.window.PORTAL; ["exact.js", "exact.for-ground-counting.js", "profile.js", path.join("views", "lib", "widgets", "inserts.js")].forEach((f) => vm.runInContext(fs.readFileSync(path.join(ROOT, "templates", f), "utf8"), ctx));      // the one profile and the chart a column makes (step DA3e)
+ctx.PORTAL = ctx.window.PORTAL; ["exact.js", "exact.for-ground-counting.js", "profile-findings-facts-said.js", "profile.js", path.join("views", "lib", "widgets", "inserts.js")].forEach((f) => vm.runInContext(fs.readFileSync(path.join(ROOT, "templates", f), "utf8"), ctx));      // the one profile and the chart a column makes (step DA3e)
 // what a rule takes up of a list, counted (never timed: a loaded machine is no fault of the rule): `n` how many times, `most` the furthest one
 const tally = (a) => { const t = { n: 0, most: -1 }; t.list = new Proxy(a, { get: (o, k) => { if (typeof k === "string" && /^\d+$/.test(k)) { t.n++; t.most = Math.max(t.most, +k); } return o[k]; } }); return t; };
 const S = ctx.window.PORTAL.sources, W = ctx.window.PORTAL.watch, J = (x) => JSON.stringify(x);
@@ -113,7 +113,7 @@ const baseWas = J(base), dv = S.derive(base);
   check(J([own({}), own({ per: { fc1: 1 } }), own({ per: { fc1: 1 }, tot: { fc1: "sum" } })]) === J(["", "fc1", ""]), "R-Total-2: a calculated column the same, by the one question whether it is averaged", J([own({}), own({ per: { fc1: 1 } })])); }
 // what the act set never outlives it: through a Save, a newer file, a heading typed anew (its column has another key then) and a file without the column, by the two doors a source's rows come in by; the per cent taken off, nothing of it is left
 { const c5 = { TextDecoder, TextEncoder, URL, setTimeout, clearTimeout, PORTAL: { SIGNS: JSON.parse(/PORTAL\.SIGNS = (\{[^;]*\});/.exec(fs.readFileSync(path.join(ROOT, "templates", "shell.html"), "utf8"))[1]) } }; c5.window = c5; vm.createContext(c5);
-  ["exact.js", "exact.for-ground-counting.js", "names.js", "filters.js", "profile.js", "ingest.js", "sources.js", "formula.js"].forEach((f) => vm.runInContext(fs.readFileSync(path.join(ROOT, "templates", f), "utf8"), c5)); const I5 = c5.PORTAL.ingest, S5 = c5.PORTAL.sources;
+  ["exact.js", "exact.for-ground-counting.js", "names.js", "filters-filter-said-words.js", "filters.js", "profile-findings-facts-said.js", "profile.js", "ingest.js", "sources.js", "formula.js"].forEach((f) => vm.runInContext(fs.readFileSync(path.join(ROOT, "templates", f), "utf8"), c5)); const I5 = c5.PORTAL.ingest, S5 = c5.PORTAL.sources;
   const bytes = (l) => new TextEncoder().encode(l.join("\n") + "\n"), keyOf = (d, n) => d.cols.find((k) => d.labels[k] === n), per = (d, look, names) => { const l = Object.assign({}, look); delete l.per; if (names.length) l.per = Object.fromEntries(names.map((n) => [keyOf(d, n), 1])); return S5.look.clean(l, d.cols); };
   const says5 = (d) => d.cols.slice(1).map((k) => d.labels[k] + " " + (!d.sums.includes(k) ? "dim" : (d.avg || []).includes(k) ? "avg" : "sum")).join(", ") + (d.kinds ? ", kept " + Object.keys(d.kinds).map((k) => k + " " + d.kinds[k]).join(" ") : "");
   const DO = { look: async (d, names) => { const n = Object.assign({}, d); S5.perLaid(n, per(n, d.look, names), true); return n; },
@@ -543,7 +543,7 @@ check(J(S.tiles([], {})) === "[]" && J(S.tiles([recB], {}).map((g) => g.id)) ===
 // 4q. a source's health kept with its head (step DA5b, decisions 9256 to 9261): the two counts by the record's own rule, cleaned when
 // read back, on the home's tile in the words of PORTAL.datarules.head
 {
-  vm.runInContext(fs.readFileSync(path.join(ROOT, "templates", "datarules.js"), "utf8"), ctx); const DR = ctx.window.PORTAL.datarules;
+  ["datarules-check-result-said.js", "datarules.js"].forEach((f) => vm.runInContext(fs.readFileSync(path.join(ROOT, "templates", f), "utf8"), ctx)); const DR = ctx.window.PORTAL.datarules;
   const t5 = { cols: ["d0", "m0"], dims: { d0: ["North", "South", ""] }, sums: ["m0"], labels: { d0: "Region", m0: "Amount" }, rows: [[0, 5], [1, 7], [2, 1], [0, 2]],
     checks: [{ id: "given:d0", kind: "given", col: "d0" }, { id: "between:m0", kind: "between", col: "m0", min: 0, max: 10 }] }, w5 = J(t5);
   const h5 = S.health(t5), iss = DR.check(t5, DR.clean(t5.checks)), rec5 = S.record({ page: { id: "aaaa5555", title: "Orders", file: "o.csv" }, data: t5, check: (tb, cs) => S.issuesOf(t5, tb, cs) });
@@ -783,7 +783,7 @@ check(J(S.tiles([], {})) === "[]" && J(S.tiles([recB], {}).map((g) => g.id)) ===
 
 // RF1 (point F239; docs/briefs/RF1.md): a renamed column is found in a newer file by the name it was given and by the file's own, its key with its charts, filters and links the same
 {
-  const c6 = { window: {}, TextDecoder }; vm.createContext(c6); ["profile.js", "ingest.js"].forEach((f) => vm.runInContext(fs.readFileSync(path.join(ROOT, "templates", f), "utf8"), Object.assign(c6, { PORTAL: c6.window.PORTAL || (c6.window.PORTAL = {}) })));
+  const c6 = { window: {}, TextDecoder }; vm.createContext(c6); ["profile-findings-facts-said.js", "profile.js", "ingest.js"].forEach((f) => vm.runInContext(fs.readFileSync(path.join(ROOT, "templates", f), "utf8"), Object.assign(c6, { PORTAL: c6.window.PORTAL || (c6.window.PORTAL = {}) })));
   const IN = c6.window.PORTAL.ingest, read = async (t, d) => (await IN.any("v.csv", new TextEncoder().encode(t), d ? { kinds: d.kinds, names: d.names } : undefined)).data, meet = async (d, t) => { const a = IN.page.align(d, await read(t, d)); return Object.assign(a.data, { gone: a.gone, fresh: a.fresh }); };
   const d0 = await read("Region,City,Margin %,Units\nNorth,Oslo,10,-4\nSouth,Rome,30,7\n,Riga,n/a,\n"), key = (d, l) => d.cols.find((k) => d.labels[k] === l), R = key(d0, "Region"), M = key(d0, "Margin %"), U = key(d0, "Units"); d0.names = { [R]: { from: "Region", to: "Place" }, [M]: { from: "Margin %", to: "Gain" } };
   { // HF9 (point F408): a column gone and back is the same column: its key, its place, never one's of another heading or kind

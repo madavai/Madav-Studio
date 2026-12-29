@@ -12,7 +12,7 @@ const read = (...p) => fs.readFileSync(path.join(ROOT, ...p), "utf8"), J = JSON.
 globalThis.window = globalThis; globalThis.PORTAL = {};
 new Function(read("templates", "exact.js"))(); new Function(read("templates", "exact.for-ground-counting.js"))();
 const SRC = read("templates", "periods.js") + read("templates", "pivot.js"), code = SRC.replace(/^\s*\/\/.*$/gm, "");
-new Function(SRC)();
+new Function(read("templates", "pivot-said-sentences.js") + SRC)();
 const PV = PORTAL.pivot, PE = PORTAL.periods;
 check(!/\b(document|localStorage|querySelector|addEventListener|Date|performance|setTimeout|fetch)\b/.test(code), "the two parts name no page, no screen, no store and no clock");
 
