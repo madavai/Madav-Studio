@@ -34,6 +34,7 @@
     ] },
     { "script": "shell-filters", "files": [
       { "file": "names.js", "viewer": 70, "why": "what a name is (KN1): a file finds a kept name by the app's one rule" },
+      { "file": "filters-filter-said-words.js", "viewer": 79 },
       { "file": "filters.js", "viewer": 80, "why": "what a filter is (FL1): a file ranks its rows by the app's one rule" }
     ] },
     { "script": "shell-dbopen", "files": [ { "file": "dbopen.js", "never": 270 } ] },
@@ -43,6 +44,7 @@
     { "script": "shell-reorder", "handed": 30, "why": "the one drag (EN10): the eye list's rows put in another order, in the app and in a file", "files": [ { "file": "reorder.js" } ] },
     { "script": "shell-looks", "handed": 40, "why": "a block's and a thing's looks, asked by the canvas", "files": [ { "file": "looks.js" } ] },
     { "script": "shell-blocks", "handed": 50, "why": "the living blocks (L4)", "files": [ { "file": "blocks.js" } ] },
+    { "script": "shell-cutfigsdatesclock", "handed": 59, "files": [ { "file": "figs-dates-clock.js" } ] },
     { "script": "shell-figs", "handed": 60, "why": "figures as a thing writes them, asked by the canvas", "files": [ { "file": "figs.js" } ] },
     { "script": "shell-callouts", "asked": 20, "by": "co", "why": "notes on a chart's marks, a chart then and now, one drawn as art or as a town: only where the page holds one (step VF2, F687)", "files": [ { "file": "callouts.js" } ] },
     { "script": "shell-chapters", "files": [ { "file": "chapters.js" } ] },
@@ -59,7 +61,7 @@
     { "script": "shell-chipf", "handed": 80, "why": "a chip's filter rule, asked by the motion engine", "files": [ { "file": "chipf.js" } ] },
     { "script": "shell-handle", "files": [ { "file": "handle.js" } ] },
     { "script": "shell-stickers", "files": [ { "file": "stickers.js" } ] },
-    { "script": "shell-board", "files": [ { "file": "board.js" } ] },
+    { "script": "shell-board", "files": [ { "file": "board-foot-words-three.js" }, { "file": "board.js" } ] },
     { "script": "shell-pasteany", "files": [ { "file": "pasteany.js" } ] },
     { "script": "shell-recipes", "handed": 90, "why": "recipes, \"When … then\" (L2), asked by the canvas's mover", "files": [ { "file": "recipes.js" } ] },
     { "script": "shell-motion", "files": [ { "file": "motion.js", "viewer": 330, "why": "the motion engine (L1)" } ] },
@@ -94,6 +96,7 @@
       { "file": "inplace.js", "never": 30 }
     ] },
     { "script": "view-home", "files": [ { "file": "views/home.js" } ] },
+    { "script": "shell-cutdatarulescheckresultsaid", "files": [ { "file": "datarules-check-result-said.js" } ] },
     { "script": "view-lib-kpi", "files": [
       { "file": "profile.js" },
       { "file": "datarules.js" },
@@ -163,7 +166,7 @@
     { "script": "shell-core", "files": [ { "file": "core.js", "never": 220 } ] },
     { "script": "shell-pictures", "files": [ { "file": "pictures.js", "never": 260 } ] },
     { "script": "shell-bringin", "files": [ { "file": "bringin.js", "never": 250 } ] },
-    { "script": "shell-brand", "files": [ { "file": "brand.js", "never": 160 } ] },
+    { "script": "shell-brand", "files": [ { "file": "brand-names-words-colours.js", "never": 159 }, { "file": "brand.js", "never": 160 } ] },
     { "script": "shell-workspace", "files": [ { "file": "workspace.js", "never": 340, "why": "the shared store, a drive, what is kept" } ] },
     { "script": "shell-ingest", "files": [ { "file": "ingest.js", "never": 240, "why": "the readers and the joins" } ] },
     { "script": "shell-gallery", "files": [ { "file": "gallery.js", "never": 60 } ] },
@@ -242,6 +245,7 @@
     { "script": "shell-deckin", "files": [
       { "file": "deckcharts.js", "never": 110 },
       { "file": "deckappears.js", "never": 120 },
+      { "file": "deckread-sentences-left-out.js", "never": 129 },
       { "file": "deckread.js", "never": 130 },
       { "file": "deckin.js", "never": 100 },
       { "file": "opendeck.js", "never": 140 },
@@ -263,10 +267,13 @@
       { "file": "fpicks.js" },
       { "file": "fcard.js" },
       { "file": "fwords.js" },
+      { "file": "fhow-sentences-parts-remedies.js" },
       { "file": "fhow.js" },
       { "file": "sheettabs.js", "never": 310 },
       { "file": "sortcard.js" },
       { "file": "sheetviews.js" },
+      { "file": "dyes-colour-name-shade.js" },
+      { "file": "dyes-sentences-three-languages.js" },
       { "file": "dyes.js" },
       { "file": "sourceout.js" },
       { "file": "sourcepaper.js" },

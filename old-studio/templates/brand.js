@@ -28,50 +28,16 @@
   function int(v) { var k = parseInt(v, 10); if (isNaN(k)) throw new Error("not a number: " + v); return k; }
   function esc(t) { return t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
 
-  // ---- the company's colours (engine/company.py) ---------------------------------------------------------------------
-  var HEX = /^#[0-9A-Fa-f]{6}$/, NEUTRAL = "#2F6FED", COLOURS = ["brand", "strong", "ink", "deep", "title", "titleOnDark"];
-  function rgb(h) { return [1, 3, 5].map(function (i) { return parseInt(h.slice(i, i + 2), 16); }); }
-  function hexOf(c) { return "#" + c.map(function (v) { var k = Math.max(0, Math.min(255, Math.trunc(round(v)))); return (k < 16 ? "0" : "") + k.toString(16).toUpperCase(); }).join(""); }
-  function mix(c, to, share) { return c.map(function (a, i) { return a + (to[i] - a) * share; }); }
-  function luminance(c) { var lin = function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * lin(c[0]) + 0.7152 * lin(c[1]) + 0.0722 * lin(c[2]); }
-  function contrast(a, b) { var la = luminance(a), lb = luminance(b); return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05); }
-  function darken(c, least) { for (var step = 0; step <= 100; step++) { var d = mix(c, [0, 0, 0], step / 100); if (contrast(d, [255, 255, 255]) >= least) return d; } return [0, 0, 0]; }
-  function colours(given) {
-    given = given && typeof given === "object" ? given : {};
-    var ok = {}; Object.keys(given).forEach(function (k) { if (typeof given[k] === "string" && HEX.test(given[k])) ok[k] = given[k].toUpperCase(); });
-    var acc = G.PORTAL && G.PORTAL.theme && G.PORTAL.theme.accent, brand = rgb(ok.brand || (typeof acc === "string" && HEX.test(acc) ? acc.toUpperCase() : NEUTRAL)), strong = darken(brand, 4.0);
-    var rules = { brand: brand, strong: strong, ink: darken(brand, 4.5), deep: mix(brand, [0, 0, 0], 0.8), title: ok.strong ? rgb(ok.strong) : strong, titleOnDark: mix(brand, [255, 255, 255], 0.6) };
-    if (!ok.brand) ok = {};                                           // no brand given: the theme's accent, and every shade follows from it
-    var out = {}; COLOURS.forEach(function (k) { out[k] = ok[k] || hexOf(rules[k]); }); return out;
-  }
-  function css(c) {
-    var t = function (h) { return rgb(h).join(","); };
-    // the key (plan step RL1, observation 280): the brand deepened until a white icon stands 3.2 to 1 on it, the rail's tools' ground; worked out, never kept
-    var key = hexOf(darken(rgb(c.brand), 3.2));
-    // readable on every Brand colour (observation 464, "Mend the rule"): the words on a fill of the brand (white, or the brand's dark
-    // shade where white does not read) and the brand as the dark face shows it (lightened until it stands on the dark ground); the
-    // canvas's one rule (PORTAL.canvas.onAcc, lit), which a design theme's holder asks too
-    var on = CV.onAcc(c.brand, c.deep), lt = CV.lit(c.brand), sl = CV.litShade(c.brand, c.strong);      // `sl`: the strong shade in the dark face, itself while the brand needs no lightening
-    return ":root,:host{--brand:" + c.brand + ";--brand-rgb:" + t(c.brand) + ";--brand-strong:" + c.strong + ";--brand-strong-rgb:" + t(c.strong) + ";--brand-ink:" + c.ink +
-      ";--brand-deep:" + c.deep + ";--brand-deep-rgb:" + t(c.deep) + ";--brand-title:" + c.title + ";--brand-title-dark:" + c.titleOnDark +
-      ";--brand-key:" + key + ";--brand-key-rgb:" + t(key) + ";--on-acc:" + on + ";--brand-lit:" + lt + ";--brand-lit-rgb:" + t(lt) + ";--brand-strong-lit:" + sl + "}";
-  }
-  // ---- a colour as written (#rgb, #rrggbb, #rrggbbaa, rgb(), rgba()) -> [r, g, b, alpha]: the rule of `rgba` in engine/theme.py ----
-  var T_NUM = "(?:\\d+\\.\\d+|\\.\\d+|\\d+)";
-  function tRgba(text) {
-    var t = String(text).trim();
-    if (t.charAt(0) === "#") { var h = t.slice(1); if (h.length === 3 || h.length === 4) h = h.split("").map(function (c) { return c + c; }).join(""); return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16), h.length === 8 ? parseInt(h.slice(6, 8), 16) / 255 : 1]; }
-    var p = (t.match(new RegExp(T_NUM, "g")) || []).map(Number);
-    return [Math.trunc(round(p[0])), Math.trunc(round(p[1])), Math.trunc(round(p[2])), p.length > 3 ? p[3] : 1];
-  }
-  // an emblem as the page shows it (frontpage.mark): its own styles out (the page's stylesheet animates it), its size set by the page
-  function mark(svg) {
-    svg = String(svg || "").replace(/<style>[\s\S]*?<\/style>/g, "").replace(/<!--[\s\S]*?-->/g, "").replace(/^\s*<\?xml[^>]*\?>/, "");
-    svg = svg.replace(/<svg ([^>]*?)width="\d+" height="\d+"/, '<svg class="brand-mark" $1');
-    if (!/class="brand-mark"/.test(svg)) svg = svg.replace(/<svg\b/, '<svg class="brand-mark"');
-    svg = svg.replace(/(<g>\s*<text fill="var\(--mark-title)/, '<circle class="core" r="407" fill="var(--mark-core, transparent)"/>$1');
-    return svg.replace(/>\s+</g, "><").trim();
-  }
+  // the company's colours, a colour as written and an emblem stand in brand-names-words-colours.js (step 32); what is asked of it here goes through the bridge
+  var HEX = /^#[0-9A-Fa-f]{6}$/, NEUTRAL = "#2F6FED";
+  function rgb(h) { return G.PORTAL.cutBrandNamesWordsColours.rgbOf.apply(this, arguments); }
+  function contrast(a, b) { return G.PORTAL.cutBrandNamesWordsColours.contrast.apply(this, arguments); }
+  function darken(c, least) { return G.PORTAL.cutBrandNamesWordsColours.darken.apply(this, arguments); }
+  function colours(given) { return G.PORTAL.cutBrandNamesWordsColours.colours(given, G.PORTAL && G.PORTAL.theme && G.PORTAL.theme.accent, NEUTRAL); }
+  // `css`: the words on a fill of the brand, and the brand as the dark face shows it, are the canvas's one rule (PORTAL.canvas.onAcc, lit); `litShade`: the strong shade in the dark face, itself while the brand needs no lightening
+  function css(c) { return G.PORTAL.cutBrandNamesWordsColours.coloursCss(c, CV.onAcc(c.brand, c.deep), CV.lit(c.brand), CV.litShade(c.brand, c.strong)); }
+  function tRgba(text) { return G.PORTAL.cutBrandNamesWordsColours.rgbaOf.apply(this, arguments); }
+  function mark(svg) { return G.PORTAL.cutBrandNamesWordsColours.emblem.apply(this, arguments); }
 
   // ---- a zip, every entry read at once --------------------------------------------------------------------------------
   // `rest(bytes)`: given by a reader that takes a damaged file too (templates/deckread.js, point F719): what can be read of a part cut off or damaged. The answer's `torn` then names each part
@@ -1417,14 +1383,8 @@
   function own() {
     try { var o = JSON.parse(localStorage.getItem(KEY) || "null"); return o && typeof o === "object" && !Array.isArray(o) ? o : null; } catch (e) { return null; }
   }
-  // A design theme's Basics, kept beside its values only while its slides set their own (observation 430, step DT1; while they follow, what
-  // the slides wear is Basics): { brand: "#RRGGBB", heading, body: a font's name ("" the house's), lg: which of the theme's logos (-1 none) }
-  // -> the same cleaned, or null. The same rule as `basics` in functions/api/store.js: change the two together (tools/check-store.mjs)
-  function basics(v) {
-    if (!v || typeof v !== "object" || Array.isArray(v) || typeof v.brand !== "string" || !HEX.test(v.brand)) return null;
-    var f = function (x) { return typeof x === "string" && /^[^"\\;:<>{}()\/\u0000-\u001f]{1,60}$/.test(x) ? x : ""; };
-    return { brand: v.brand.toUpperCase(), heading: f(v.heading), body: f(v.body), lg: v.lg >= 0 && v.lg < 8 && v.lg === Math.floor(v.lg) ? v.lg : -1 };
-  }
+  // a theme's Basics cleaned stand in brand-names-words-colours.js (step 32); what is asked of it here goes through the bridge
+  function basics(v) { return G.PORTAL.cutBrandNamesWordsColours.basics.apply(this, arguments); }
   // What the default design theme gives the app (observation 464 b; the owner, 22 December 2026: "when in settings, if the user chooses a
   // theme ... the band color, title font, and reading font are what get applied across the application"): its Basics' Brand colour and
   // two fonts, and nothing else of it (the app's grounds, shapes, sizes and logo stay Madav's). Only once a theme was chosen in Settings:
@@ -1462,7 +1422,7 @@
     Object.keys(s).forEach(function (n) { if (JSON.stringify(s[n]) === JSON.stringify(b[n])) delete s[n]; });
     return Object.keys(s).length ? s : null;
   }
-  function word(v) { return typeof v === "string" && v.replace(/\s+/g, " ").trim() ? v.replace(/\s+/g, " ").trim().slice(0, 80) : ""; }
+  function word(v) { return G.PORTAL.cutBrandNamesWordsColours.companyWord.apply(this, arguments); }
   // the company as it shows: the editor's words where given, else the build's; a short form not given follows a name that is
   // (the build's rule: the short form is the name when left out)
   function merged(o) {
@@ -1484,60 +1444,11 @@
     c.colours = o.colours && HEX.test(o.colours.brand || "") ? colours(o.colours) : JSON.parse(JSON.stringify(b.colours));
     return c;
   }
-  // The words of the company's trade an editor set (CoE, CHR, Work ID...: the keys of TERMS in engine/company.py), over the build's.
-  // The same rules as `terms` and `plural` there: change the two together (tests/test_company.py compares them). A key the editor
-  // gives a word for takes that word, with its plural by the language's common rule when none is given, and its French and
-  // Spanish only where the editor gives them (else the word stays as written, as a name does); any other key is the build's.
-  var TERM_LANGS = ["fr", "es"];
-  function plural(one, lang) {
-    if (!one) return one;
-    var last = one.charAt(one.length - 1), low = one.toLowerCase();
-    if (last !== last.toLowerCase()) return lang === "en" ? one + "s" : one;
-    if (lang === "fr") return /[sxz]$/.test(low) ? one : one + "s";
-    if (lang === "es") return one + (/[aeiouáéó]$/.test(low) ? "s" : "es");
-    if (/[^aeiou]y$/.test(low)) return one.slice(0, -1) + "ies";
-    return one + (/(s|x|z|ch|sh)$/.test(low) ? "es" : "s");
-  }
-  function termWord(v) { return typeof v === "string" ? v.replace(/[<>{}]/g, " ").replace(/\s+/g, " ").trim().slice(0, 60) : ""; }      // a word: no markup, no placeholder
-  function forms(v, lang) {
-    if (typeof v === "string") v = { one: v };
-    if (!v || typeof v !== "object") return null;
-    var one = termWord(v.one); if (!one) return null;
-    return { one: one, many: termWord(v.many) || plural(one, lang) };
-  }
-  function terms(given, built) {
-    var out = {}; given = given && typeof given === "object" && !Array.isArray(given) ? given : {}; built = built || {};
-    Object.keys(built).forEach(function (k) {
-      var g = given[k], mine = forms(g, "en"), b = JSON.parse(JSON.stringify(built[k]));
-      if (!mine) {                                                   // no English word: the build's, with the editor's French or Spanish over it
-        TERM_LANGS.forEach(function (l) { var f = g && typeof g === "object" ? forms(g[l], l) : null; if (f) b[l] = f; });
-        out[k] = b; return;
-      }
-      TERM_LANGS.forEach(function (l) { var f = g && typeof g === "object" ? forms(g[l], l) : null; if (f) mine[l] = f; });
-      out[k] = mine;
-    });
-    return out;
-  }
-  // The blocks of Ops KPIs and the order of their tabs (`ops` in engine/company.py: the same rules, change the two together;
-  // tests/test_brand.py compares them): a key of OPS is the portal's own block, an object { name, id, join, column } a block of
-  // the company's own. Not a list: null (the portal's four, in their order).
-  var OPS = ["team", "projects", "chrs", "run"], OPS_JOINS = ["workId", "personId"];
-  function ops(given) {
-    if (!Array.isArray(given)) return null;
-    var out = [], used = {}, own = 0;
-    given.forEach(function (v) {
-      if (typeof v === "string") { var k0 = v.trim().toLowerCase(); if (OPS.indexOf(k0) >= 0 && !used[k0]) { used[k0] = 1; out.push(k0); } return; }
-      if (!v || typeof v !== "object" || Array.isArray(v) || own >= 8) return;
-      var name = typeof v.name === "string" ? v.name.replace(/[<>{}]/g, " ").replace(/\s+/g, " ").trim().slice(0, 40).trim() : ""; if (!name) return;
-      var raw = typeof v.id === "string" && v.id.trim() ? v.id : name, base = raw.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 24).replace(/^-+|-+$/g, "") || "block", k = base, n = 2;
-      while (used[k] || OPS.indexOf(k) >= 0 || k === "summary") { k = base.slice(0, 20).replace(/^-+|-+$/g, "") + "-" + n; n++; }
-      used[k] = 1; own++;
-      var b = { id: k, name: name };
-      if (OPS_JOINS.indexOf(v.join) >= 0) { b.join = v.join; var col = typeof v.column === "string" ? v.column.replace(/[<>{}]/g, " ").replace(/\s+/g, " ").trim().slice(0, 60) : ""; if (col) b.column = col; }
-      out.push(b);
-    });
-    return out;
-  }
+  // the company's words of trade and the blocks of Ops KPIs stand in brand-names-words-colours.js (step 32); what is asked of it here goes through the bridge
+  var OPS = G.PORTAL.cutBrandNamesWordsColours.OPS;
+  function plural(one, lang) { return G.PORTAL.cutBrandNamesWordsColours.plural.apply(this, arguments); }
+  function terms(given, built) { return G.PORTAL.cutBrandNamesWordsColours.terms.apply(this, arguments); }
+  function ops(given) { return G.PORTAL.cutBrandNamesWordsColours.opsBlocks.apply(this, arguments); }
   function jsonEnd(t, i) {                                           // where the JSON object that starts at i ends
     var depth = 0, str = false;
     for (; i < t.length; i++) {

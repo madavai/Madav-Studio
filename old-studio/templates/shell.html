@@ -87,6 +87,7 @@ PORTAL.code = function (id) { var s = document.getElementById(id), k = PORTAL.co
 </script>
 <script id="shell-filters" data-part>
 /*@include names.js*/
+/*@include filters-filter-said-words.js*/
 /*@include filters.js*/
 </script>
 <script id="shell-dbopen" data-part>
@@ -109,6 +110,9 @@ PORTAL.code = function (id) { var s = document.getElementById(id), k = PORTAL.co
 </script>
 <script id="shell-blocks" data-part>
 /*@include blocks.js*/
+</script>
+<script id="shell-cutfigsdatesclock" data-part>
+/*@include figs-dates-clock.js*/
 </script>
 <script id="shell-figs" data-part>
 /*@include figs.js*/
@@ -159,6 +163,7 @@ PORTAL.code = function (id) { var s = document.getElementById(id), k = PORTAL.co
 /*@include stickers.js*/
 </script>
 <script id="shell-board" data-part>
+/*@include board-foot-words-three.js*/
 /*@include board.js*/
 </script>
 <script id="shell-pasteany" data-part>
@@ -192,6 +197,9 @@ PORTAL.code = function (id) { var s = document.getElementById(id), k = PORTAL.co
 <script id="view-home" data-part>
 /*@include views/home.js*/
 </script>
+<script id="shell-cutdatarulescheckresultsaid">
+/*@include datarules-check-result-said.js*/
+</script>
 <script id="view-lib-kpi" data-part>
 /*@include profile.js*/
 /*@include datarules.js*/
@@ -221,6 +229,7 @@ PORTAL.code = function (id) { var s = document.getElementById(id), k = PORTAL.co
 /*@include bringin.js*/
 </script>
 <script id="shell-brand">
+/*@include brand-names-words-colours.js*/
 /*@include brand.js*/
 </script>
 <script id="shell-workspace">
@@ -356,6 +365,7 @@ PORTAL.register.take(
 <script id="shell-deckin">
 /*@include deckcharts.js*/
 /*@include deckappears.js*/
+/*@include deckread-sentences-left-out.js*/
 /*@include deckread.js*/
 /*@include deckin.js*/
 /*@include opendeck.js*/
@@ -383,10 +393,13 @@ PORTAL.register.take(
 /*@include fpicks.js*/
 /*@include fcard.js*/
 /*@include fwords.js*/
+/*@include fhow-sentences-parts-remedies.js*/
 /*@include fhow.js*/
 /*@include sheettabs.js*/
 /*@include sortcard.js*/
 /*@include sheetviews.js*/
+/*@include dyes-colour-name-shade.js*/
+/*@include dyes-sentences-three-languages.js*/
 /*@include dyes.js*/
 /*@include sourceout.js*/
 /*@include sourcepaper.js*/
@@ -421,6 +434,7 @@ var PORTAL = window.PORTAL = window.PORTAL || {};
 /*@include exact.for-ground-counting.js*/
 /*@include howmade.js*/
 /*@include names.js*/
+/*@include filters-filter-said-words.js*/
 /*@include filters.js*/
 /*@include periods.js*/
 /*@include views/lib/widgets/chead.js*/

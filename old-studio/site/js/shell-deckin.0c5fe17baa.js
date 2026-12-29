@@ -68,6 +68,116 @@ if(e.cover){i.ap=1;i.shows=["s0f"];}
 if(e.till!==undefined&&i.shows.indexOf(name(e.till))<0)i.shows.push(name(e.till));if(e.out!==undefined){j=b(e.ox.f,l,false);if(j.near)d("eOut",e.sp);if(e.ox.f.dur>5050)d("eLong",e.sp);k.out=j.way||"fade";if(j.side)k.to=j.side;if(!k.s)k.s=e.ox.f.dur?a(e.ox.f.dur,0.2,5):0.2;}
 if(Object.keys(k).length)i.se=k;});});if(p)i.objs.unshift(p);if(i.objs.length>n.LIMITS.objs)i.pg=1;return i;}
 e.deckAppears={lay:i,way:b};})();
+(() => {
+var isHolder = (x) => (typeof x === "object" || typeof x === "function") && x !== null;
+function carry(shared, offered, list) {
+if (!isHolder(shared)) throw new Error(`The bridge (${list.from}): the old shared name is not there.`);
+for (const name of Object.keys(offered)) {
+if (!list.carried.includes(name) && !list.dropped.includes(name)) {
+throw new Error(`The bridge (${list.from}): "${name}" is not on the list of what existed. The bridge only carries what existed: nothing new is written against it.`);
+}
+}
+const order = [...list.carried].sort((a, b) => a.split(".").length - b.split(".").length || (a < b ? -1 : a > b ? 1 : 0));
+hang: for (const name of order) {
+if (!Object.prototype.hasOwnProperty.call(offered, name) || offered[name] === void 0) {
+throw new Error(`The bridge (${list.from}): "${name}" is still asked for by an old script, and the moved part does not offer it.`);
+}
+const steps = name.split(".");
+const last = steps.pop();
+let holder = shared;
+for (const [i, step] of steps.entries()) {
+const next = holder[step];
+if (!isHolder(next) && list.where.includes(name)) continue hang;
+if (!isHolder(next)) {
+throw new Error(`The bridge (${list.from}): "${name}" cannot be hung, because "${steps.slice(0, i + 1).join(".")}" is not there yet. What offers it must stand earlier in the page.`);
+}
+holder = next;
+}
+holder[last] = offered[name];
+}
+}
+var LEFT_OUT = {
+bad: "A slide that could not be read",
+torn: "A slide whose part of the file is damaged: what could be read of it stands there",
+thing: "A thing of a slide that could not be read",
+tChart: "A chart whose figures are damaged in the file, or missing: it is left out",
+tPic: "A picture that is damaged in the file, or missing",
+tDia: "A diagram whose drawing is damaged in the file: what could be read of it stands there",
+tNotes: "Notes that are damaged in the file: what could be read of them stands there",
+tLay: "A slide whose layout is damaged in the file: its places and its looks may differ",
+tList: "The file\u2019s own list of its slides is damaged: their order and their size may differ",
+film: "A film: its first picture stands in its place",
+sound: "A sound",
+object: "An object of another program: its picture stands in its place",
+gone: "An object of another program",
+diagram: "A diagram: it came in as shapes",
+nodiagram: "A diagram left out: the file holds no drawing of it that can be read",
+equation: "An equation: its picture stands in its place",
+ink: "A drawing by pen: its picture stands in its place",
+chart: "A chart",
+cNone: "A chart whose figures are not in the file",
+cLong: "A chart with a figure of 16 digits or more: it is not drawn",
+cBeside: "Bars side by side: columns side by side stand in their place",
+cAreas: "Areas one behind the other: lines stand in their place",
+cLines: "Lines stacked on each other: areas stand in their place",
+cStock: "A chart of prices without three of them: lines stand in its place",
+cSurface: "A surface: lines stand in its place",
+cRings: "A ring of several rows: its first row is drawn, all of them stand in its figures",
+cPies: "A pie with a second one: its smallest slices stand there",
+cMixed: "Stacked columns beside a line: the columns stand side by side",
+cKinds: "Several kinds in one chart, with more than four rows or figures below zero: all stand as columns",
+cDots: "Points of several rows: all wear one colour",
+cJoined: "Points joined by a line: the points stand alone",
+cPoints: "A chart of more than 300 points: the first 300 are drawn, all stand in its figures",
+cSums: "A waterfall: the app works out its total and stands it at its end",
+cAxis: "An axis title: it is the name of its column in the chart\u2019s figures",
+cFunnel: "A funnel in an order of its own: the largest stands first",
+cLands: "A map with a name the app does not know as a country: it stands in a line under the map",
+cMap: "A map of names the app does not know as countries: bars stand in its place",
+cRadar: "A radar of fewer than three names or more than 25: lines stand in its place",
+cSeries: "A chart of more than 25 rows of figures: the smallest stand together",
+control: "A control",
+picture: "A picture of a kind this browser cannot draw",
+away: "A picture kept on the web, not in the file",
+tint: "A picture\u2019s colour correction",
+form: "A drawing the app has no shape for: a picture stands in its place",
+tiny: "A shape smaller than the app\u2019s smallest: a picture stands in its place",
+table: "A table larger than a slide\u2019s table holds: a picture stands in its place",
+marks: "A list whose marks are pictures: dots stand in their place",
+curve: "Words on a curve the app does not have: they stand straight",
+file: "A link to a file on a computer",
+inside: "A link to another slide inside a text",
+field: "Slide numbers and dates stand as they were written",
+trans: "A way of coming in the app does not have: the nearest one plays",
+moves: "Movements of things on a slide",
+eTurn: "A thing that turns as it comes in: Zoom plays",
+eBounce: "A thing that bounces in: Rise plays",
+eStripes: "A thing that comes in by stripes: Wipe plays",
+eShape: "A thing that opens out of a shape: Zoom plays",
+eRound: "A thing that comes in round, like a clock\u2019s hand: Fade plays",
+eNear: "An entrance the app does not have: the nearest one plays",
+eOut: "A way of going out the app does not have: the nearest one plays",
+eSub: "A line that comes in after the point it stands under: it comes with that point",
+ePts: "A list or a chart that comes in part by part: it comes in whole",
+ePart: "A list of which only some lines come in: it stands whole from the start",
+eLater: "A thing that goes by itself, or at a press of its own: it goes at the next press",
+eCover: "A thing that stands until a later press: it comes a moment after its slide",
+eWays: "A list whose points each come in their own way: all come in as the first one does",
+eLong: "A wait over 10 seconds, or a movement over 5: it is cut to that",
+eAgain: "A thing that comes or goes a second time: only the first time plays",
+eStay: "A list whose points go again: they stay",
+eMany: "Things that come in after a slide\u2019s last step here: they stand from the start",
+emph: "Movements that are no entrance: an emphasis, a path, one a click on a thing starts",
+times: "The slides\u2019 own times",
+comment: "Comments",
+cell: "A link in a table",
+cut: "Words beyond 2,000 letters or 60 lines in one text",
+ground: "Things at the bottom of a very full slide are drawn into its background",
+slides: "Slides beyond what this browser keeps"
+};
+var names = { cutDeckreadSentencesLeftOut: { LEFT_OUT } };
+carry(typeof window !== "undefined" ? window.PORTAL = window.PORTAL || {} : globalThis.PORTAL = globalThis.PORTAL || {}, names, { "from": "apps/bridge/src/carried/deckread-sentences-left-out.ts", "carried": ["cutDeckreadSentencesLeftOut"], "dropped": [], "where": [] });
+})();
 (function(){"use strict";var K=typeof window!=="undefined"?window:globalThis,PORTAL=K.PORTAL=K.PORTAL||{},r=PORTAL.brand,v=PORTAL.canvas;if(!r||!r.core||!v)return;var b=r.core,a=b.A,c=b.P,n=b.R,C=b.EMU,m=b.PT,p=b.Reader.prototype,aD=b.int,h=b.round,k=b.firstColour;var x="{http://schemas.openxmlformats.org/markup-compatibility/2006}",Z="{http://schemas.openxmlformats.org/officeDocument/2006/math}",L="{http://schemas.microsoft.com/office/powerpoint/2010/main}",e="{http://schemas.openxmlformats.org/drawingml/2006/chart}";function s(b,a){return Object.prototype.hasOwnProperty.call(b,a);}
 function f(a){return String(a||"").replace(/^\{[^}]*\}/,"");}
 function l(a,b){a=String(a==null?"":a).trim();if(!a)return b;return/%$/.test(a)?parseFloat(a)/100:(parseFloat(a)||0)/100000;}
@@ -88,7 +198,7 @@ r=l(b.slice(0,p));s=l(b.slice(p,p+B));}
 for(;;){var m=x(r);if(m<256){v(m);continue;}if(m===256)break;var w=ad[m-257];if(!w)throw c;var D=w[0]+a(w[1]),i=x(s);if(!(i<30))throw c;var C=i<4?0:(i>>1)-1,y=(i<4?i:2+(i&1)<<C)+1+a(C);if(y>h)throw c;for(f=0;f<D;f++)v(j[h-y]);}}}catch(a){if(a!==c)throw a;}
 return j.slice(0,h);}
 function o(b,a){if(b.has(a)&&!b.torn[a]&&/\.(xml|rels)$/i.test(a)){try{b.tree(a);}catch(c){b.torn[a]=1;}}return!!b.torn[a];}
-var q={bad:"A slide that could not be read",torn:"A slide whose part of the file is damaged: what could be read of it stands there",thing:"A thing of a slide that could not be read",tChart:"A chart whose figures are damaged in the file, or missing: it is left out",tPic:"A picture that is damaged in the file, or missing",tDia:"A diagram whose drawing is damaged in the file: what could be read of it stands there",tNotes:"Notes that are damaged in the file: what could be read of them stands there",tLay:"A slide whose layout is damaged in the file: its places and its looks may differ",tList:"The file’s own list of its slides is damaged: their order and their size may differ",film:"A film: its first picture stands in its place",sound:"A sound",object:"An object of another program: its picture stands in its place",gone:"An object of another program",diagram:"A diagram: it came in as shapes",nodiagram:"A diagram left out: the file holds no drawing of it that can be read",equation:"An equation: its picture stands in its place",ink:"A drawing by pen: its picture stands in its place",chart:"A chart",cNone:"A chart whose figures are not in the file",cLong:"A chart with a figure of 16 digits or more: it is not drawn",cBeside:"Bars side by side: columns side by side stand in their place",cAreas:"Areas one behind the other: lines stand in their place",cLines:"Lines stacked on each other: areas stand in their place",cStock:"A chart of prices without three of them: lines stand in its place",cSurface:"A surface: lines stand in its place",cRings:"A ring of several rows: its first row is drawn, all of them stand in its figures",cPies:"A pie with a second one: its smallest slices stand there",cMixed:"Stacked columns beside a line: the columns stand side by side",cKinds:"Several kinds in one chart, with more than four rows or figures below zero: all stand as columns",cDots:"Points of several rows: all wear one colour",cJoined:"Points joined by a line: the points stand alone",cPoints:"A chart of more than 300 points: the first 300 are drawn, all stand in its figures",cSums:"A waterfall: the app works out its total and stands it at its end",cAxis:"An axis title: it is the name of its column in the chart’s figures",cFunnel:"A funnel in an order of its own: the largest stands first",cLands:"A map with a name the app does not know as a country: it stands in a line under the map",cMap:"A map of names the app does not know as countries: bars stand in its place",cRadar:"A radar of fewer than three names or more than 25: lines stand in its place",cSeries:"A chart of more than 25 rows of figures: the smallest stand together",control:"A control",picture:"A picture of a kind this browser cannot draw",away:"A picture kept on the web, not in the file",tint:"A picture’s colour correction",form:"A drawing the app has no shape for: a picture stands in its place",tiny:"A shape smaller than the app’s smallest: a picture stands in its place",table:"A table larger than a slide’s table holds: a picture stands in its place",marks:"A list whose marks are pictures: dots stand in their place",curve:"Words on a curve the app does not have: they stand straight",file:"A link to a file on a computer",inside:"A link to another slide inside a text",field:"Slide numbers and dates stand as they were written",trans:"A way of coming in the app does not have: the nearest one plays",moves:"Movements of things on a slide",eTurn:"A thing that turns as it comes in: Zoom plays",eBounce:"A thing that bounces in: Rise plays",eStripes:"A thing that comes in by stripes: Wipe plays",eShape:"A thing that opens out of a shape: Zoom plays",eRound:"A thing that comes in round, like a clock’s hand: Fade plays",eNear:"An entrance the app does not have: the nearest one plays",eOut:"A way of going out the app does not have: the nearest one plays",eSub:"A line that comes in after the point it stands under: it comes with that point",ePts:"A list or a chart that comes in part by part: it comes in whole",ePart:"A list of which only some lines come in: it stands whole from the start",eLater:"A thing that goes by itself, or at a press of its own: it goes at the next press",eCover:"A thing that stands until a later press: it comes a moment after its slide",eWays:"A list whose points each come in their own way: all come in as the first one does",eLong:"A wait over 10 seconds, or a movement over 5: it is cut to that",eAgain:"A thing that comes or goes a second time: only the first time plays",eStay:"A list whose points go again: they stay",eMany:"Things that come in after a slide’s last step here: they stand from the start",emph:"Movements that are no entrance: an emphasis, a path, one a click on a thing starts",times:"The slides’ own times",comment:"Comments",cell:"A link in a table",cut:"Words beyond 2,000 letters or 60 lines in one text",ground:"Things at the bottom of a very full slide are drawn into its background",slides:"Slides beyond what this browser keeps"};var N={"\u00a7":"▪","\u00d8":"➢","\u00fc":"✓","\u00fb":"✗",q:"❑",v:"❖",l:"●",n:"■",m:"❍",o:"□",u:"◆","\u00e0":"→","\u00e8":"➔","\u00f0":"⇨",F:"☞",J:"☺","\u00a8":"◻","\u00fe":"☑","\u00a1":"○","\u009f":"•","\u009e":"·","\u00b7":"•","\u00ab":"★","\u00d6":"✦"};function V(d,c){var a=String(d||"").charAt(0),b=a.charCodeAt(0);if(b>=0xf000&&b<=0xf0ff)a=String.fromCharCode(b-0xf000);if(/wingdings|webdings|symbol|marlett|monotype sorts/i.test(c||""))return N[a]||"•";if(b>=0xe000&&b<=0xf8ff)return N[a]||"•";return a==="o"&&/courier/i.test(c||"")?"○":a||"•";}
+var q=PORTAL.cutDeckreadSentencesLeftOut.LEFT_OUT;var N={"\u00a7":"▪","\u00d8":"➢","\u00fc":"✓","\u00fb":"✗",q:"❑",v:"❖",l:"●",n:"■",m:"❍",o:"□",u:"◆","\u00e0":"→","\u00e8":"➔","\u00f0":"⇨",F:"☞",J:"☺","\u00a8":"◻","\u00fe":"☑","\u00a1":"○","\u009f":"•","\u009e":"·","\u00b7":"•","\u00ab":"★","\u00d6":"✦"};function V(d,c){var a=String(d||"").charAt(0),b=a.charCodeAt(0);if(b>=0xf000&&b<=0xf0ff)a=String.fromCharCode(b-0xf000);if(/wingdings|webdings|symbol|marlett|monotype sorts/i.test(c||""))return N[a]||"•";if(b>=0xe000&&b<=0xf8ff)return N[a]||"•";return a==="o"&&/courier/i.test(c||"")?"○":a||"•";}
 function aA(b,a){return/^(wingdings( [23])?|webdings|symbol)$/i.test(a||"")?b.replace(/[^\s]/g,function(b){return V(b,a);}):b;}
 var $={attrib:{bg1:"lt1",tx1:"dk1",bg2:"lt2",tx2:"dk2"}};function D(e,j,p){b.Reader.call(this,e,j,p);this.ids=true;this.miss={};var self=this,d=null;var k=b.rels(e.read(b.relsOf(this.master))).filter(function(a){return/\/theme$/.test(b.attr(a,"Type"));})[0],i=k&&e.has(b.target(this.master,k))?e.tree(b.target(this.master,k)).find(a+"themeElements"):null,h=this.roots[this.master].find(c+"clrMap")||(e.torn[this.master]?$:null),m=i&&i.find(a+"clrScheme"),n=i&&i.find(a+"fontScheme");if(m){var g={};m.kids.forEach(function(c){var a=c.kids[0],b=a&&(a.get("lastClr")||a.get("val"));if(b&&/^[0-9A-Fa-f]{6}$/.test(b))g[f(c.tag)]=b.toUpperCase();});if(h)Object.keys(h.attrib).forEach(function(a){if(g[h.attrib[a]])g[a]=g[h.attrib[a]];});this.colour=g;}
 if(n)[["major","+mj-lt"],["minor","+mn-lt"]].forEach(function(b){var c=n.find(a+b[0]+"Font/"+a+"latin");self.fonts[b[1]]=c?c.get("typeface")||"":self.fonts[b[1]];});[j,this.lay].forEach(function(b){if(!d)d=self.roots[b].find(c+"clrMapOvr/"+a+"overrideClrMapping");});if(d){var l=Object.assign({},this.colour);Object.keys(d.attrib).forEach(function(a){if(self.colour[d.attrib[a]])l[a]=self.colour[d.attrib[a]];});this.colour=l;this.over=JSON.stringify(d.attrib);}

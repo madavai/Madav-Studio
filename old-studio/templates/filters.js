@@ -243,33 +243,13 @@ on = r1.map(at); r1.forEach(function (r, i) { (by[on[i]] = by[on[i]] || []).push
     });
     return { rows: rows, said: said, dead: dead, miss: miss, gone: gone };
   }
-  function goneSaid(n) { return n + (n === 1 ? " value it leaves out is" : " values it leaves out are") + " not in this data"; }
-  var TIMES = [["m0", "This month", { last: 1, of: "month" }], ["m1", "Last month", { last: 1, of: "month", back: 1 }], ["m3", "Last 3 months", { last: 3, of: "month" }], ["q0", "This quarter", { last: 1, of: "quarter" }], ["y0", "This year so far", { last: 1, of: "year" }], ["y1", "Last year", { last: 1, of: "year", back: 1 }]];
-  // the months chosen among the data's (`on` { month: 1 }; none of them: every month), in words, `say(month)` a month's own: what a figure covers, in the app and in its downloaded page (step VF2, F416)
-  function period(all, on, say) {
-    var ms = all.filter(function (m) { return on && on[m]; }), a, b; if (!ms.length) ms = all; if (!ms.length) return ""; a = all.indexOf(ms[0]); b = all.indexOf(ms[ms.length - 1]);
-    if (ms.length === b - a + 1) return say(ms[0]) + (b > a ? " to " + say(ms[ms.length - 1]) : "");
-    return ms.length <= 4 ? ms.map(say).join(", ") : ms.length + " months";
-  }
+  // a filter in words stands in filters-filter-said-words.js (step 32); what is asked of it here goes through the bridge
+  var SPOKEN = PORTAL.cutFiltersFilterSaidWords, TIMES = SPOKEN.FILTER_TIMES, READY = SPOKEN.FILTER_READY, OLD = SPOKEN.FILTER_OLD;
+  function goneSaid(n) { return PORTAL.cutFiltersFilterSaidWords.filterGone.apply(this, arguments); }
+  function period(all, on, say) { return PORTAL.cutFiltersFilterSaidWords.period.apply(this, arguments); }
+  function says(v, o) { return PORTAL.cutFiltersFilterSaidWords.filterSays.apply(this, arguments); }
   function times(all, now) { return TIMES.map(function (t) { return [t[0], t[1], clean(t[2]), months(t[2], all || [], now).length]; }); }
-  // the ready choices of a column of days: the first two say "today" only where the newest day is today
-  var READY = [["d0", "Today", { last: 1, of: "day" }], ["d1", "Yesterday", { last: 1, of: "day", back: 1 }], ["w0", "This week", { last: 1, of: "week" }], ["w1", "Last week", { last: 1, of: "week", back: 1 }], ["d7", "Last 7 days", { last: 7, of: "day" }]]
-    .concat(TIMES.slice(0, 4), [["q1", "Last quarter", { last: 1, of: "quarter", back: 1 }]], TIMES.slice(4)), OLD = { d0: "Newest day", d1: "The day before" };
   function ready(top, now) { var is = !now || now <= top; return READY.map(function (t) { return [t[0], !is && OLD[t[0]] || t[1], clean(t[2]), stretch(t[2], top, now)]; }); }
-  function named(l, o) { var n = l.map(function (x) { return x === "" ? "Not given" : o.name ? o.name(x) : x; }); return n.length > 2 ? n.length + " chosen" : n.join(", "); }
-  function timeOf(v, old) { var t = READY.filter(function (x) { return x[2].last === v.last && x[2].of === v.of && (x[2].back || 0) === (v.back || 0); })[0]; return t ? old && OLD[t[0]] || t[1] : "Last " + v.last + " " + v.of + "s"; }
-  function ties(n, o) { return o.kept > n ? ", " + o.kept + " with ties" : ""; }
-  function says(v, o) {
-    var num = o.num || String, out = [];
-    if (Array.isArray(v)) return named(v, o);
-    if (v.last) return timeOf(v, o.old) + (v.in ? ", " + named(v.in, { name: o.month }) : "");
-    if (v.from || v.to) { var say = function (t) { return MON.test(t) ? (o.month || String)(t) : (o.day || String)(t); }, a = v.from && say(v.from), z = v.to && say(v.to); a = !z ? "from " + a : !a ? "up to " + z : a === z ? a : a + " to " + z; return a + (v.in ? ", " + named(v.in, { name: o.month }) : ""); }
-    if (v.over) return "above average"; if (v.most) return "the " + v.most + " largest" + ties(v.most, o);
-    if (figure(v)) return v.max === undefined ? "at least " + num(v.min) : v.min === undefined ? "at most " + num(v.max) : num(v.min) + " to " + num(v.max);
-    if (v.top) out.push("the " + v.top + " largest" + (v.by && o.by && o.by(v.by) ? " by " + o.by(v.by) : "") + ties(v.top, o));
-    if (v.begin) out.push("begins with \u201c" + v.begin + "\u201d"); if (v.end) out.push("ends with \u201c" + v.end + "\u201d"); if (v.hold) out.push("contains \u201c" + v.hold + "\u201d"); if (v.lack) out.push("does not contain \u201c" + v.lack + "\u201d");
-    if (v.in) out.push((v.not ? "all but " : "") + named(v.in, o)); return out.join(", ");
-  }
   function sig(v) { v = clean(v); if (!v) return ""; if (Array.isArray(v)) return JSON.stringify(v.slice().sort()); return JSON.stringify(Object.keys(v).sort().map(function (k) { return [k, k === "in" ? v[k].slice().sort() : v[k]]; })); }
   function same(a, b) { return sig(a) === sig(b); }
   return { TYPED: TYPED, called: called, AWAY: AWAY, away: away, clean: clean, rule: rule, figure: figure, months: months, span: span, period: period, fits: fits, bare: bare, settle: settle, through: through, ranks: ranks, apiece: apiece, asks: asks, own: own, goneSaid: goneSaid, inside: inside, says: says, times: times, dayNo: dayNo, daysOf: daysOf, stretch: stretch, ready: ready, timed: timed, daily: daily, sieve: sieve, rank: rank, sig: sig, same: same, NONE: NONE };
