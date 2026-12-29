@@ -12,7 +12,7 @@ const HERE = path.join(path.dirname(fileURLToPath(import.meta.url)), ".."), HELD
 const src = (...p) => fs.readFileSync(path.join(ROOT, ...p), "utf8"), box = vm.createContext({ console, TextEncoder, TextDecoder, setTimeout, clearTimeout, performance, Blob, Response, DecompressionStream, DOMParser: undefined }); box.window = box; box.localStorage = { getItem: () => null, setItem() {}, removeItem() {} }; box.addEventListener = () => {}; box.document = { addEventListener() {}, hidden: false };
 box.HOUSE = src("themes", "house.json"); box.SG = /PORTAL\.SIGNS = (\{[^;]*\});/.exec(src("templates", "shell.html"))[1]; vm.runInContext("PORTAL = { theme: JSON.parse(HOUSE), SIGNS: JSON.parse(SG) };", box);
 vm.runInContext(execFileSync(process.env.PYTHON || "python3", ["-m", "engine.parts", "canvas.js"], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 27 }), box, { filename: "canvas.js" });
-["exact.js", "names.js", "filters.js", "profile.js", "grid.js", "views/lib/widgets/ledger.js", "morefns.js", "fillfns.js", "ingest.js", "sources.js", "sheetface.js", "fpicks.js"].forEach((f) => vm.runInContext("(function () {" + src("templates", f) + "\n})();", box, { filename: f }));
+["exact.js", "exact.for-ground-counting.js", "names.js", "filters.js", "profile.js", "grid.js", "views/lib/widgets/ledger.js", "morefns.js", "fillfns.js", "ingest.js", "sources.js", "sheetface.js", "fpicks.js"].forEach((f) => vm.runInContext("(function () {" + src("templates", f) + "\n})();", box, { filename: f }));
 const P = box.PORTAL, X = P.cells, S = P.sources, IN = P.ingest, A1 = P.formula.addr, ID = "ab12cd34";
 
 // ---- a source as its page opens it, and what is kept of it

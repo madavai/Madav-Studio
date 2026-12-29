@@ -15,7 +15,7 @@ let bad = 0; const check = (ok, name, said) => { console.log((ok ? "  ok    " : 
 const read = (...p) => fs.readFileSync(path.join(ROOT, ...p), "utf8"), J = JSON.stringify;
 globalThis.window = globalThis; globalThis.PORTAL = {};
 const SRC = read("templates", "datarules.js"), code = SRC.replace(/^\s*\/\/.*$/gm, "");
-new Function(read("templates", "exact.js"))();
+new Function(read("templates", "exact.js"))(); new Function(read("templates", "exact.for-ground-counting.js"))();
 new Function(read("templates", "ingest.js"))();
 new Function(read("templates", "profile.js"))();
 new Function(SRC)();

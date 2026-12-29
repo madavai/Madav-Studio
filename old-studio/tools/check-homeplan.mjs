@@ -5,7 +5,7 @@
 import fs from "node:fs"; import path from "node:path"; import vm from "node:vm"; import { fileURLToPath } from "node:url";
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), ".."), SRC = fs.readFileSync(path.join(ROOT, "templates", "homeplan.js"), "utf8");
 let bad = 0; const check = (ok, name, extra) => { if (!ok) bad++; console.log((ok ? "  ok    " : "  FAIL  ") + name + (extra ? "  (" + extra + ")" : "")); };
-const ctx = { window: {} }; vm.createContext(ctx); vm.runInContext(SRC, ctx);
+const ctx = { window: {} }; vm.createContext(ctx); ["homeplan-written-figure-read.js", "homeplan-number-written-same.js"].forEach((f) => vm.runInContext(fs.readFileSync(path.join(ROOT, "templates", f), "utf8"), ctx)); vm.runInContext(SRC, ctx);
 const H = ctx.window.PORTAL.homeplan, J = (x) => JSON.stringify(x);
 const docs = [{ key: "doc-a" }, { key: "doc-b" }, { key: "deck-x" }, { key: "page-y" }];
 const keys = (t) => t.map((x) => x.key), ons = (t) => t.map((x) => x.on ? 1 : 0).join("");

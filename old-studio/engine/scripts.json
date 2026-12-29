@@ -29,6 +29,7 @@
     ] },
     { "script": "shell-exact", "files": [
       { "file": "exact.js", "viewer": 50, "why": "a figure added exactly, as whole ten-thousandths (PF9): the app's and a file's one rule" },
+      { "file": "exact.for-ground-counting.js", "viewer": 51, "why": "exact adding (cut out of exact.js, step 31)" },
       { "file": "howmade.js", "viewer": 60, "why": "how a total is made, its word beside it (R-Total-2): the app's and a file's one rule and drawing" }
     ] },
     { "script": "shell-filters", "files": [
@@ -62,6 +63,7 @@
     { "script": "shell-pasteany", "files": [ { "file": "pasteany.js" } ] },
     { "script": "shell-recipes", "handed": 90, "why": "recipes, \"When … then\" (L2), asked by the canvas's mover", "files": [ { "file": "recipes.js" } ] },
     { "script": "shell-motion", "files": [ { "file": "motion.js", "viewer": 330, "why": "the motion engine (L1)" } ] },
+    { "script": "shell-cutcanvasmodelrounding", "handed": 99, "files": [ { "file": "canvas-model-rounding.js" } ] },
     { "script": "shell-canvas", "handed": 100, "why": "the canvas: the one drawer of a block and a strip, the mover, the step player, the thing player", "files": [ { "file": "canvas.js", "parts": [
         { "file": "formula.js", "door": true, "note": "the formula rules, PORTAL.formula (step DA4a1): a file of their own beside the canvas, read first, so the canvas finds them" },
         { "file": "cells.js", "door": true, "note": "a sheet's and a table's rules, PORTAL.cells (step TE1a, the one table engine): read right after the formula rules, so the canvas finds\nthe table's rules there and hands in what they ask of it" },
@@ -84,6 +86,7 @@
         { "file": "canvas/forms.js", "door": true, "note": "adjust handles, merging forms, a form's points, a drawing of one's own" },
         { "file": "canvas/ownforms.js", "door": true, "note": "shapes by rule with dials, the hand-drawn look's one rule (plan steps SH6 and SH3)" }
       ] } ] },
+    { "script": "shell-canvas-units", "files": [ { "file": "canvas-guides-units.js" } ] },
     { "script": "shell-shapeart", "files": [ { "file": "shapeart.js" } ] },
     { "script": "shell-icons", "files": [ { "file": "icons.js" } ] },
     { "script": "shell-sorter", "files": [
@@ -194,6 +197,8 @@
       { "file": "scenes.js" },
       { "file": "travel.js" }
     ] },
+    { "script": "shell-cuthomeplannumberwrittensame", "handed": 109, "files": [ { "file": "homeplan-number-written-same.js" } ] },
+    { "script": "shell-cuthomeplanwrittenfigureread", "handed": 108, "files": [ { "file": "homeplan-written-figure-read.js" } ] },
     { "script": "shell-homeplan", "handed": 110, "why": "how a figure is written, asked by the living figures", "files": [ { "file": "homeplan.js" } ] },
     { "script": "shell-docicon", "files": [ { "file": "docicon.js" } ] },
     { "script": "shell-watch", "files": [ { "file": "watch.js", "never": 320 } ] },
@@ -206,6 +211,7 @@
     { "script": "shell-drive", "files": [ { "file": "drive.js", "never": 350 } ] },
     { "script": "shell-filelook", "files": [
       { "file": "stamp.js", "viewer": 260, "why": "when its figures were last brought in (GF1)" },
+      { "file": "stamp.for-object-chart.js", "viewer": 261, "why": "the line itself (cut out of stamp.js, step 31)" },
       { "file": "filelook.js", "viewer": 270, "why": "the band, the forms, the count of lines, a strip as values (U11)" }
     ] },
     { "script": "shell-app", "files": [ { "file": "shell.js", "never": 230, "parts": [

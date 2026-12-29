@@ -11,7 +11,7 @@ const read = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
 const parts = (dir) => read(path.join(dir, "parts.txt")).split("\n").map((l) => l.trim()).filter((l) => l && !l.startsWith("#")).map((n) => read(path.join(dir, n))).join("\n");
 const G = { PORTAL: {} }; G.window = G; G.self = G; G.globalThis = G;
 new Function("PORTAL", "window", "self", parts("templates/canvas"))(G.PORTAL, G, G);
-new Function("window", read("templates/homeplan.js"))(G);
+for (const f of ["homeplan-written-figure-read.js", "homeplan-number-written-same.js", "homeplan.js"]) new Function("window", read("templates/" + f))(G);
 new Function("window", "globalThis", read("templates/living.js"))(G, G);
 const L = G.PORTAL.living, C = G.PORTAL.canvas, J = JSON.stringify;
 const SRC = read("templates/living.js"), pure = SRC.slice(0, SRC.indexOf("// ---- the drawing made alive"));

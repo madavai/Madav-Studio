@@ -82,6 +82,7 @@ PORTAL.code = function (id) { var s = document.getElementById(id), k = PORTAL.co
 </script>
 <script id="shell-exact" data-part>
 /*@include exact.js*/
+/*@include exact.for-ground-counting.js*/
 /*@include howmade.js*/
 </script>
 <script id="shell-filters" data-part>
@@ -169,8 +170,14 @@ PORTAL.code = function (id) { var s = document.getElementById(id), k = PORTAL.co
 <script id="shell-motion" data-part>
 /*@include motion.js*/
 </script>
+<script id="shell-cutcanvasmodelrounding" data-part>
+/*@include canvas-model-rounding.js*/
+</script>
 <script id="shell-canvas" data-part>
 /*@include canvas.js*/
+</script>
+<script id="shell-canvas-units" data-part>
+/*@include canvas-guides-units.js*/
 </script>
 <script id="shell-shapeart" data-part>
 /*@include shapeart.js*/
@@ -292,6 +299,12 @@ PORTAL.register.take(
 /*@include scenes.js*/
 /*@include travel.js*/
 </script>
+<script id="shell-cuthomeplannumberwrittensame" data-part>
+/*@include homeplan-number-written-same.js*/
+</script>
+<script id="shell-cuthomeplanwrittenfigureread" data-part>
+/*@include homeplan-written-figure-read.js*/
+</script>
 <script id="shell-homeplan" data-part>
 /*@include homeplan.js*/
 </script>
@@ -324,6 +337,7 @@ PORTAL.register.take(
 </script>
 <script id="shell-filelook" data-part>
 /*@include stamp.js*/
+/*@include stamp.for-object-chart.js*/
 /*@include filelook.js*/
 </script>
 <script id="shell-app" data-part>
@@ -404,6 +418,7 @@ var PORTAL = window.PORTAL = window.PORTAL || {};
 /*@include menu.js*/
 /*@include ticks.js*/
 /*@include exact.js*/
+/*@include exact.for-ground-counting.js*/
 /*@include howmade.js*/
 /*@include names.js*/
 /*@include filters.js*/
@@ -425,6 +440,7 @@ var PORTAL = window.PORTAL = window.PORTAL || {};
 /*@include views/lib/widgets/goal.js*/
 /*@include views/lib/widgets/tablook.js*/
 /*@include stamp.js*/
+/*@include stamp.for-object-chart.js*/
 /*@include filelook.js*/
 /*@include stack.js*/
 /*@include views/lib/widgets/stock.js*/

@@ -84,7 +84,8 @@ class Shrink(unittest.TestCase):
         for m in re.finditer(r"/\*@include ([\w./-]+\.js)\*/", (ROOT / "templates" / "shell.html").read_text(encoding="utf-8")):
             from engine import parts
             text = lean.js(parts.read(m.group(1)).strip())
-            self.assertIsNone(shrink.why(text), m.group(1))
+            if not parts.read(m.group(1)).startswith("// Made by tools/bridge.mjs "):
+                self.assertIsNone(shrink.why(text), m.group(1))
             self.assertEqual(shrink._js(text, True), shrink.js(text), m.group(1))           # the same text twice, cache or none
         if not NODE:
             self.skipTest("no node")

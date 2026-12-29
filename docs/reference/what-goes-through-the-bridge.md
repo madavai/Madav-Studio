@@ -5,9 +5,9 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 
 ## The count
 
-- **512 names** hang on the shared name.
-- **512 are still asked for** by an old script: 486 by their own name, 26 because the name they hang under is. This is what shrinks as the parts move.
-- 506 are still offered by an old script, 0 have moved. Of those that moved, **0 go through the bridge today**.
+- **523 names** hang on the shared name.
+- **523 are still asked for** by an old script: 494 by their own name, 29 because the name they hang under is. This is what shrinks as the parts move.
+- 508 are still offered by an old script, 9 have moved. Of those that moved, **9 go through the bridge today**.
 - 6 are offered by no script: the old page builder or a check writes them.
 
 ## How to read it
@@ -46,16 +46,16 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 | `canvas.HAND` | `canvas/ownforms.js` | 7: `cells.js`, `deckfile.js`, `layouts.js` and 4 more |
 | `canvas.MERGES` | `canvas/forms.js` | 7: `cells.js`, `deckfile.js`, `layouts.js` and 4 more |
 | `canvas.SHADED` | `canvas/ownforms.js` | 9: `brand.js`, `cells.js`, `deckfile.js` and 6 more |
-| `canvas.UNITS` | `canvas/guides.js` | 9: `cells.js`, `deckfile.js`, `editor/drawing.js` and 6 more |
+| `canvas.UNITS` | moved, was `canvas-guides-units.js`, `canvas/guides.js` | 9: `cells.js`, `deckfile.js`, `editor/drawing.js` and 6 more |
 | `canvas.adjust` | `canvas/forms.js` | 9: `cells.js`, `deckfile.js`, `editor/gestures.js` and 6 more |
 | `canvas.grow` | `canvas/grow.js` | 8: `cells.js`, `deckfile.js`, `editor/shapes.js` and 5 more |
 | `canvas.hand` | `canvas/ownforms.js` | 7: `cells.js`, `deckfile.js`, `layouts.js` and 4 more |
 | `canvas.handFx` | `canvas/ownforms.js` | 8: `cells.js`, `deckfile.js`, `layouts.js` and 5 more |
-| `canvas.inUnit` | `canvas/guides.js` | 8: `cells.js`, `deckfile.js`, `editor/drawing.js` and 5 more |
+| `canvas.inUnit` | moved, was `canvas-guides-units.js`, `canvas/guides.js` | 8: `cells.js`, `deckfile.js`, `editor/drawing.js` and 5 more |
 | `canvas.join` | `canvas/guides.js` | 9: `cells.js`, `deckfile.js`, `editor/gestures.js` and 6 more |
 | `canvas.merge` | `canvas/forms.js` | 8: `cells.js`, `deckfile.js`, `editor/insert.js` and 5 more |
 | `canvas.nfCode` | `canvas/guides.js` | 8: `cells.js`, `deckfile.js`, `layouts.js` and 5 more |
-| `canvas.ofUnit` | `canvas/guides.js` | 8: `cells.js`, `deckfile.js`, `editor/drawing.js` and 5 more |
+| `canvas.ofUnit` | moved, was `canvas-guides-units.js`, `canvas/guides.js` | 8: `cells.js`, `deckfile.js`, `editor/drawing.js` and 5 more |
 | `canvas.order` | `canvas/guides.js` | 7: `cells.js`, `deckfile.js`, `layouts.js` and 4 more |
 | `canvas.outline` | `canvas/forms.js` | 8: `cells.js`, `deckfile.js`, `editor/insert.js` and 5 more |
 | `canvas.own` | `canvas/ownforms.js` | 15: `canvas/renderer.js`, `cells.js`, `deckfile.js` and 12 more |
@@ -65,7 +65,7 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 | `canvas.snap` | `canvas/guides.js` | 10: `cells.js`, `deckfile.js`, `editor/gestures.js` and 7 more |
 | `canvas.svgOf` | `canvas/forms.js` | 9: `cells.js`, `deckfile.js`, `editor/insert.js` and 6 more |
 | `canvas.tail` | `canvas/ownforms.js` | 9: `cells.js`, `deckfile.js`, `editor/gestures.js` and 6 more |
-| `canvas.unit` | `canvas/guides.js` | 8: `cells.js`, `deckfile.js`, `editor/drawing.js` and 5 more |
+| `canvas.unit` | moved, was `canvas-guides-units.js`, `canvas/guides.js` | 8: `cells.js`, `deckfile.js`, `editor/drawing.js` and 5 more |
 | `canvas.win` | `canvas/window.js` | 13: `cells.js`, `deckfile.js`, `editor/dashpanel.js` and 10 more |
 | `canvas.wordsAt` | `canvas/forms.js` | 9: `cells.js`, `deckfile.js`, `editor/gestures.js` and 6 more |
 | `canvas.wordsIns` | `canvas/forms.js` | 8: `cells.js`, `deckfile.js`, `editor/shapes.js` and 5 more |
@@ -87,6 +87,9 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 | `core` | `core.js` | 37: `brand.js`, `bringin.js`, `chapters.js` and 34 more |
 | `core.tab` | `core.js` | 7: `chapters.js`, `shell/basket.js`, `shell/decks.js` and 4 more |
 | `currency` | `shell.html` | 4: `canvas/renderer.js`, `editor/drawing.js`, `shell/views.js` and 1 more |
+| `cutCanvasModelRounding` | moved, was `canvas/model-rounding.js` | 2: `canvas/model.js`, `workspace.js` |
+| `cutHomeplanNumberWrittenSame` | moved, was `homeplan-number-written-same.js` | 2: `homeplan.js`, `workspace.js` |
+| `cutHomeplanWrittenFigureRead` | moved, was `homeplan-written-figure-read.js` | 2: `homeplan.js`, `workspace.js` |
 | `dashfit` | `dashfit.js` | 8: `present/export.js`, `present/pages.js`, `present/paging.js` and 5 more |
 | `dataAgain` | `views/data.js` | 5: `shell/documents.js`, `shell/slides.js`, `shell/versions.js` and 2 more |
 | `dataAt` | `views/data.js` | 2: `shell/documents.js`, `workspace.js` |
@@ -116,7 +119,14 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 | `dyes` | `dyes.js` | 3: `gridsheet.js`, `views/data.js`, `workspace.js` |
 | `editor` | `editor/files.js` | 16: `deckfind.js`, `editor/ends.js`, `helpview.js` and 13 more |
 | `endless` | `endless.js` | 8: `canvas/moving.js`, `editor/blocks.js`, `editor/stepgal.js` and 5 more |
-| `exact` | `exact.js` | 28: `blocks.js`, `canvas/renderer.js`, `cells.js` and 25 more |
+| `exact` | moved, was `exact.js` | 25: `blocks.js`, `canvas/renderer.js`, `cells.js` and 22 more |
+| `exact.S` | `exact.for-ground-counting.js` | 4: `filters.js`, `pivot.js`, `views/lib/widgets/columns.js` and 1 more |
+| `exact.add` | `exact.for-ground-counting.js` | 19: `cells.js`, `filecut.js`, `filters.js` and 16 more |
+| `exact.counts` | `exact.for-ground-counting.js` | through its home: 25 |
+| `exact.of` | `exact.for-ground-counting.js` | through its home: 25 |
+| `exact.on` | `exact.for-ground-counting.js` | 1: `views/lib/widgets/lines.js` |
+| `exact.sum` | `exact.for-ground-counting.js` | through its home: 25 |
+| `exact.units` | `exact.for-ground-counting.js` | 1: `blocks.js` |
 | `eyelist` | `eyelist.js` | 3: `shell/shared.js`, `viewer.js`, `workspace.js` |
 | `farCame` | `views/lib/widgets/model.js` | 2: `views/sheet.js`, `workspace.js` |
 | `farCols` | `views/lib/widgets/model.js` | 2: `shell/templates.js`, `workspace.js` |
@@ -495,7 +505,8 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 | `srcout` | `sourceout.js` | 2: `views/data.js`, `workspace.js` |
 | `srcpaper` | `sourcepaper.js` | 2: `sourceout.js`, `workspace.js` |
 | `stack` | `stack.js` | 5: `viewer.js`, `views/lib/widgets/coldraw.js`, `views/lib/widgets/forms.js` and 2 more |
-| `stamp` | `stamp.js` | 5: `viewer.js`, `views/lib/kpihost.js`, `views/lib/widgets/reading.js` and 2 more |
+| `stamp` | moved, was `stamp.js` | 4: `stamp.for-object-chart.js`, `views/lib/widgets/reading.js`, `views/sheet.js` and 1 more |
+| `stamp.draw` | `stamp.for-object-chart.js` | 3: `viewer.js`, `views/lib/kpihost.js`, `views/lib/widgets/reading.js` |
 | `stand` | `stand.js` | 3: `chartcards.js`, `views/lib/widgets/options.js`, `workspace.js` |
 | `stem` | `shell.html` | 5: `editor/tabletools.js`, `shell/documents.js`, `shell/views.js` and 2 more |
 | `stepTime` | `steptime.js` | 6: `canvas/guides.js`, `canvas/objects.js`, `deckfile.js` and 3 more |

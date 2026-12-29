@@ -120,7 +120,7 @@ uses screen.js: say
 - **A door does not say who writes a field of an offered thing.** In the show: `show` (by `pview.js`, `map.js`, `shapes.js`, `export.js`), `PG` (`paper.js`), `parts` (`pages.js`, `deck.js`), `built` (`shapes.js`), `ctl` (`show.js`) and `PAGES` (`export.js`).
   Also in the show: `stage` (written by `deck.js` and `pages.js`); `byStep`, which `shapes.js` declares, `mode.js` pushes an address into and `shapes.js` reads, real state shared by two files;
   the rows of the flow and of the show's list (`sec`, `soloL` of `deck.js`), changed in place by `export.js` and `show.js`; and `S` (`PORTAL.shell`, declared in `deck.js`), on which `paper.js`, `shapes.js` and `export.js` hang their own functions.
-- **A door is no rule.** The page carries a mark of six files that say what a formula answers (`RULED` in `engine/build/portal.py`; `formula.js` and `cells.js` are parts of the canvas), and a kept source is worked out anew when that mark changes.
+- **A door is no rule.** The page carries a mark of seven files that say what a formula answers (`RULED` in `engine/build/portal.py`; `formula.js` and `cells.js` are parts of the canvas), and a kept source is worked out anew when that mark changes.
   `portal.py` reads the six without their door, so a door there changes neither the mark nor the page. A change below the door still does.
 - **What the doors of the canvas do not say** (steps 25 and 26; whoever takes out one of these files reads it here):
   - `formula.js` and `cells.js` are closed functions of their own, so their doors name nothing. They reach the canvas through `PORTAL.formula`, `PORTAL.cells` and `PORTAL.canvas`.
@@ -137,7 +137,7 @@ uses screen.js: say
 
 ### What a moving step has to know, beyond the bridge
 
-- **The mark of the rules.** The old page builder marks the rules by the text of six files (`old-studio/engine/build/portal.py`, `RULED`: `exact.js`, `ingest.js`, `formula.js`, `morefns.js`, `fillfns.js`, `cells.js`).
+- **The mark of the rules.** The old page builder marks the rules by the text of seven files (`old-studio/engine/build/portal.py`, `RULED`: `exact.js`, `exact.for-ground-counting.js`, `ingest.js`, `formula.js`, `morefns.js`, `fillfns.js`, `cells.js`).
   With a made script in the place of one of them the mark (`PORTAL.RULES`) changes, and a kept source is worked out anew when it is opened. The step that moves one of the six decides on it.
 - **Asked by the walk alone.** Eight first-level names are asked for by no script but `workspace.js`, which walks over every name for its `keptRules`. They stay hung until it has moved.
 - **Asked by the old checks alone.** `judge`, `masters` and `newer` are asked for by no script of the page. The list does not read the old checks: the step that moves one of them looks there itself.
