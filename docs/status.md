@@ -27,6 +27,8 @@ The second, `session_01R7sWUJM9Pfy2V8BvR8bPLL`, has stopped: it starts, merges a
 
 - Stage 2: step 9, pull request 63 (29 December 2026, 01:38 UTC). The one list of scripts is `old-studio/engine/scripts.json`; `python3 -m engine.scripts --write` makes the other lists (`how-the-move-goes.md`, "The one list of scripts").
   Its worker and its reviewer are archived. Found by it: `test_ownwords` is red only under load, on `main` too: step 287, Wish, not yet shown to the owner as placed.
+- Stage 2: step 284, pull request 62 (29 December 2026, 05:00 UTC): GitHub runs the old Studio's unit checks on every pull request (about 14 minutes) and the full walk by hand (Actions, "full walk", about 20 minutes).
+  Proposed for `CLAUDE.md`, on the owner's yes: "The full walk: GitHub, Actions, `full walk`, Run workflow". For him by hand: add "the old Studio's unit checks" to the ruleset of `main`; delete the branches `claude/scratch-284-*`.
 - Stage 2: step 10, pull request 72 (29 December 2026, 04:53 UTC): how a door is written and held (`how-the-move-goes.md`, "A door"); `python3 -m engine.doors --write <files>` writes doors. Ten of 54 files of the editing screen have theirs.
 - Stage 2: step 289, pull request 76 (29 December 2026, 03:50 UTC): F348 is red beside others because the check is behind; it is on the list of known red ones.
   Beside it a rare fault of the app was found: one short click on an arrow counts 2 or more when the browser itself hangs. Steps 292 and 293: after the move (decision 70: the move first, a rare fault last).
@@ -49,12 +51,13 @@ The second, `session_01R7sWUJM9Pfy2V8BvR8bPLL`, has stopped: it starts, merges a
 
 ## Running
 
-- The doors of the five joined scripts, one worker a script, each brief for several steps (`docs/briefs/011-`, `016-`, `022-`, `025-`, `027-`), all `claude-opus-5-6` at `high`. Their sessions are written here as each starts.
-  Only the worker of the chart engine changes `engine/doors.py`. All five write their own rows of `engine/scripts.json`: merged one after the other, each merges `main` after another's merge. One reviewer a script.
-- Step 284, the old Studio's unit checks run on GitHub's machine: the worker `session_01R7sWUKqZxsRVuAviAcv8xV`, started 28 December 2026, 22:45 UTC, `claude-opus-5-6` at `high`,
-  on the branch `claude/step-284-the-old-studio-s-checks-on-github`. It was told "The locks are on". Draft pull request 62.
-  At 03:13 UTC of 29 December: the units 13.3 to 14.8 minutes (six runs, 208 of 208); the walk about 20 minutes, its last three rounds run; report about 04:15 UTC. New red by turns: FX23, PS1.
-  Its reviewer, started early on the code at `01dc138`: `session_01R7sWUN6n4Sypi9LbtXq7uQ`, reports by 05:00 UTC and gives the "Check behind" lines the guard asks for.
+- The doors of the five joined scripts, one worker a script, each brief for several steps, all `claude-opus-5-6` at `high`. One reviewer a script. Merged one after the other; each merges `main` after another's merge. Only the chart engine's worker changes `engine/doors.py`.
+  - The editing screen, step 11, step 12, step 13, step 14 and step 15: `session_01R7sWUMfqsNQ6xvQrAbPvmg`, started 29 December, 04:57 UTC, branch `claude/step-11-the-editing-screen-gets-doors-part-2`.
+  - The chart engine, step 16, step 17, step 18, step 19, step 20 and step 21: brief `docs/briefs/016-`, branch `claude/step-16-the-chart-engine-gets-doors-part-1`. Started when this is on `main`.
+  - The shell, step 22, step 23 and step 24: brief `docs/briefs/022-`, branch `claude/step-22-the-shell-gets-doors-part-1`. Started when this is on `main`.
+  - The canvas, step 25 and step 26: brief `docs/briefs/025-`, branch `claude/step-25-the-canvas-gets-doors-part-1`. Started when this is on `main`.
+  - The show, step 27 and step 28: brief `docs/briefs/027-`, branch `claude/step-27-the-show-gets-doors-part-1`. Started when this is on `main`.
+  The start guard takes a step that is Ready or Building, and wants every step before it Building on `main`: so all are marked Building in one pull request, then started.
 
 ### When a reviewer says "passes"
 
@@ -72,9 +75,7 @@ The second, `session_01R7sWUJM9Pfy2V8BvR8bPLL`, has stopped: it starts, merges a
     To know for step 9's brief: a script kept in parts is cut free of `parts.txt` before it is carried (`how-the-move-goes.md`); step 9 makes those lists one.
   - Step 29 waits for step 28: its exact list is written then and read back to the owner before it is built.
   - A step of stage 2 is accepted when nothing green turns red (decision 51). Nothing of stage 2 is put on a link by itself (decision 52); the Studio's link is renewed when the stage has closed (decision 56).
-- **Owed to the owner: the comparison "before GitHub and with GitHub", for his knowledge.** When step 284 is merged, the coordinator tells him the measured times side by side, kind by kind
-  (before: the unit checks for one step 50 to 75 minutes in a session; the full walk 6.5 hours in one session, about 2 in three), what was gained, and which kind stays in sessions.
-  It also writes them as a page he can read, `docs/pages/checks-on-github.md` (the skill `status-report`, a Comparison). Not done until he has it.
+- The comparison before and with GitHub is given to the owner: `docs/pages/checks-on-github.md`. Owed still: the measured time of the first door steps in the new way, beside steps 9 and 10 (about three hours each).
 - **For every brief from step 11 on (decision 71):** the same built page as `main`: no walk, no points. The unit checks: GitHub's, on the pull request, not a session's. One reviewer may take the door steps of one script together.
 - **The owner's rules for speed and for the checks** (decisions 61 to 65), in force on `docs/reference/how-the-move-goes.md`, "Which checks, and when" and "Where each check runs":
   - Each kind of check runs where it is faster and as sure, GitHub's machines or a session. Not everything goes to GitHub.
@@ -105,7 +106,7 @@ The second, `session_01R7sWUJM9Pfy2V8BvR8bPLL`, has stopped: it starts, merges a
 - The old Studio is `DTCKit/DTCKit`, paused by the owner at `0bb31357`. Stage 2 needs nothing of it that is not in `old-studio/` (checked 28 December 2026). Its five paused pull requests are done after the move (decision 13). `private/` is never fetched.
 - "Handoff review", `session_01R7sWUJQ9E8hUJX9bCEovBA`, is the owner's own session for the project template and not of the move: it is left alone. The template is public: it is read by cloning, never by adding it.
 - Owed to the owner at the end of stage 2 (his words of 29 December 2026): how many merges were papers and how many were work. He corrected the third coordinator: too many papers were merged one by one.
-  Since decision 68: work 63 and 74; papers 71 (with 63), 73 (a brief, at once) and 75 (with 74). Then work 76 and its papers, work 72 and its papers with five briefs.
+  Since decision 68: work 63 and 74; papers 71 (with 63), 73 (a brief, at once) and 75 (with 74). Then work 76 and its papers, work 72 and its papers with five briefs, work 62 and its papers.
   Until 00:42 UTC of 29 December it merged ten, all papers: 58 (handover), 59 (a brief), 60, 61, 64, 65, 66, 67, 69 (the rules, asked for alone), 70. From then on, for every coordinator (decision 68): papers wait on the branch and go with the next merged step.
 
 ## The short list of the handover
