@@ -9,7 +9,7 @@ import { after, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 import { bridgeProblems, buildBridge, carriedOf, carryProblems, CARRIED, freshList, LIST, listText, OLD, PAGE, pageText, writeBridge } from './bridge.mjs';
-import { homeName, madeForACut, move, rowsOf, told } from './move.mjs';
+import { homeName, madeForACut, move, remembers, rowsOf, told } from './move.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const gone = [];
@@ -543,17 +543,68 @@ test('it says every file it changed, those of the built page too', async () => {
   assert.deepEqual((await c.go({ page: true })).changed, []);
 });
 
-test('a file of the part that would stand in two made scripts is refused: what it remembers would be there twice', async () => {
+const brought = (helper) => ({ ...PIECES, 'helper.ts': helper, 'head-twice.ts': `import { help } from './helper.ts';\n${PIECES['head-twice.ts'].replace('x * 2', 'help(x) * 2')}`, 'mid-area.ts': "import { help } from './helper.ts';\nexport const area = (w: number): number => help(w) * w;\n" });
+
+test('a file of the part in two made scripts: one that remembers is refused, a plain function goes on and is named', async () => {
   const c = project();
   await c.go();
-  written(c, { ...PIECES, 'store.ts': 'let n = 0;\nexport const count = (): number => (n += 1);\n', 'head-twice.ts': `import { count } from './store.ts';\n${PIECES['head-twice.ts'].replace('x * 2', '(count(), x * 2)')}`,
-    'mid-area.ts': "import { count } from './store.ts';\nexport const area = (w: number): number => (count(), w * w);\n" });
+  written(c, brought('let n = 0;\nexport function help(x: number): number { n += 1; return x; }\n'));
   const out = await c.go();
   assert.equal(out.refused.length, 1);
-  assert.match(out.refused[0], /^packages\/ground-small\/src\/store\.ts: it would stand in two made scripts, of apps\/bridge\/src\/carried\/sums-head-twice\.ts and of apps\/bridge\/src\/carried\/sums-mid-area\.ts/);
-  assert.match(out.notes.join('\n'), /the made script of sums-head-twice\.js holds of the part: packages\/ground-small\/src\/head-twice\.ts, packages\/ground-small\/src\/store\.ts/);
+  assert.match(out.refused[0], /^packages\/ground-small\/src\/helper\.ts stands in 2 made scripts, of apps\/bridge\/src\/carried\/sums-head-twice\.ts, apps\/bridge\/src\/carried\/sums-mid-area\.ts, each with a copy of its own, and it remembers: `let n` at its top level can change\. What remembers has to stand once: carry the pieces that share it as one piece, or leave all but one/);
+  assert.match(out.notes.join('\n'), /the made script of sums-head-twice\.js holds of the part: packages\/ground-small\/src\/head-twice\.ts, packages\/ground-small\/src\/helper\.ts/);
   assert.doesNotMatch(c.old('sums/mid-area.js'), /^\/\/ Made by/);
   assert.equal(page(c), ANSWER);
+  // The same two pieces with a helper that remembers nothing.
+  written(c, brought('export function help(x: number): number { return x; }\n'));
+  const fine = await c.go();
+  assert.deepEqual(fine.refused, []);
+  assert.match(fine.notes.join('\n'), /helper\.ts stands in 2 made scripts, of .*\. It remembers nothing, so each may have its copy/);
+  assert.match(c.old('sums-mid-area.js'), /^\/\/ Made by/);
+  assert.equal(page(c), ANSWER);
+});
+
+test('what an earlier move carried is named, and never stops a row that has nothing to do with it', async () => {
+  const c = project();
+  written(c, brought('export function help(x: number): number { return x; }\n'));
+  assert.deepEqual((await c.go({ rows: [1, 2] })).refused, []);
+  // Since then the helper remembers, and the bridge was made anew by its own program.
+  written(c, brought('let n = 0;\nexport function help(x: number): number { n += 1; return x; }\n'));
+  writeBridge(c.dir, await buildBridge(c.dir, JSON.parse(c.text(LIST)), carriedOf(c.dir)));
+  c.keep();
+  const other = await c.go({ rows: [3] });
+  assert.deepEqual(other.refused, [], 'cut and carried all the same');
+  assert.match(c.old('closed-word.js'), /^\/\/ Made by/);
+  assert.match(other.notes.join('\n'), /helper\.ts stands in 2 made scripts, .* An earlier move carried them, and it remembers/);
+  assert.match((await c.go({ rows: [1], actions: ['bridge'] })).refused.join('\n'), /What remembers has to stand once/, 'a row it has to do with is stopped');
+});
+
+test('whether a file remembers is read from its text, and what cannot be told counts as remembering', async () => {
+  const nothing = {
+    'functions and types': 'import { a } from "./a.ts";\nexport type T = { n: number };\nexport interface I { a: T }\nexport function f<X>(x: X): X { let n = 0; n += 1; return x; }\nexport const g = (x: number): number => { const m = new Map(); m.set(x, 1); return m.size; };\nconst h = async function (): Promise<void> {};\nexport { h };\nexport * from "./b.ts";\nexport default function (): void { f(1); g.call(null, 2); }\n',
+    'values that never change': 'export const DAY = 24 * 60 * 60, NAME = "a", ON = true, NONE = null, LESS = -DAY;\nexport const F = Object.freeze({ a: 1, b: Object.freeze([1, 2]) });\n',
+    'a list of its own that is only looked at': 'const K = { in: 1, cm: 2.54 } as Record<string, number>, L = ["a", "b"];\nexport const f = (k: string): number => (k in K ? K[k]! : K.in!) + L.indexOf(k) + Object.keys(K).length;\n',
+  };
+  for (const [what, text] of Object.entries(nothing)) assert.equal(await remembers(text), null, what);
+  const something = ['let n = 0;', 'export var n = 1;', 'const m = new Map();', 'export const L = [1];', 'const L = [1];\nexport { L };', 'const L = [1];\nexport const f = () => L;', 'const L = [1];\nexport const f = () => L.push(2);', 'const L = [1];\nexport const f = () => { L[0] = 2; };',
+    'const L = [1];\nexport const f = () => { L[0]++; };', 'const O = { a: 1 };\nexport const f = () => { O.a = 2; };', 'const O = { a: [1] };\nexport const f = () => O.a;', 'export const F = Object.freeze({ a: [1] });', 'export function f(): void { f.n = 1; }', 'export function f(): void { f = null; }',
+    'export const f = (() => { let n = 0; return () => (n += 1); })();', 'const R = /a/g;\nexport const f = (s: string) => R.test(s);', 'export class A {}', 'start();\nfunction start() {}', 'const L = [1];\nexport const f = () => `${L[0]++}`;', 'export const now = Date.now();', 'if (true) { globalThis.x = 1; }'];
+  for (const text of something) assert.notEqual(await remembers(text), null, text);
+  assert.match(await remembers('export class A {}'), /at its top level is more than a function or a value that never changes/);
+});
+
+test('a piece of a joined script is carried only where the order is proved: a script that does not wait asks one that does', async () => {
+  const c = project();
+  await c.go({ rows: [1] });
+  written(c);
+  // The joined script is read at once though it stands after the first screen's; the made one before it would wait.
+  c.put(`${OLD}/first.js`, 'window.PORTAL = window.PORTAL || {};\n');
+  c.put('old-studio/engine/scripts.json', c.text('old-studio/engine/scripts.json').replace('    { "script": "sums"', '    { "script": "first", "files": [ { "file": "first.js" } ] },\n    { "script": "sums"'));
+  c.put(`${OLD}/shell.html`, `<script id="first">\n/*@include first.js*/\n</script>\n${c.old('shell.html')}`);
+  c.put('old-studio/engine/build/split.py', c.text('old-studio/engine/build/split.py').replace('"shell-app"', '"first"').replace('"shell-words"', '"sums"'));
+  assert.equal(spawnSync('python3', ['-B', '-m', 'engine.scripts', '--write'], { cwd: path.join(c.dir, 'old-studio') }).status, 0);
+  c.keep();
+  await refused(c, { rows: [1] }, /^sums-head-twice\.js: it cannot be proved that on the page this file is read before sums\.js, which asks it\.$/);
 });
 
 test('one refused piece leaves the others whole, and one part of the routine runs alone', async () => {

@@ -174,7 +174,9 @@ uses screen.js: say
 - **A downloaded file carries the new script with the old one**, by the same way (`viewer`, `handed` or `asked`) and before it. A stretch between marks that leave it out of such a file (`/*app<*/`) is refused.
 - **A piece of a closed function** (`homeplan.js`) is a script by itself from the cut on, reached the same way.
 - **What runs while the script loads keeps its moment.** A piece holds functions, and values made from nothing but themselves. A line that hangs or sets something (`P.sums.area = area`), or reads something, stays in the old file.
-- **What each made script holds of the part is listed**, by the builder. A file of the part that would stand in two made scripts is refused: each script has a copy of its own, so what the file remembers would be there twice.
+- **What each made script holds of the part is listed**, by the builder: each has a copy of its own. A file in two made scripts that remembers nothing (functions, types, values that never change) goes on, and is named under "To know".
+  (Two copies are two objects: a frozen one that serves as a mark, compared with `===` by both pieces, is not the same in both. The program does not see that.)
+  One that remembers something is refused, for the two copies would not know of each other; so is one of which that cannot be told. What an earlier move carried never stops a row that has nothing to do with it.
 - **All is worked out on a copy.** A refused piece leaves everything as it was, and the other rows go on. Where the page cannot be built or the bridge does not hold, everything is put back.
 - **In other files of a joined script only the door changes**, where it names the file a function stands in. The program compares the rest and stops if a letter of it is different. It says every file it changed, those of the built page too.
 - A second run changes nothing. The last line says whether anything is left for the worker.
@@ -191,7 +193,7 @@ uses screen.js: say
 | A line that hangs, sets or reads something while the script loads; a value that would be there earlier than something that runs before it; an order of loading that cannot be proved | In a file of its own it would be done at another moment. |
 | A stretch a downloaded file leaves out by its marks | As a script by itself it would be carried there. |
 | A piece of a closed function that uses what stands beside it | Nothing outside can reach that. |
-| A file of the part that two made scripts would hold | What it remembers would be there twice. |
+| A file of the part that remembers something, in two made scripts | It would be remembered twice. Carry the pieces that share it as one, or leave all but one in the old folder, where they ask that one through the shared name. |
 | A name the part does not offer, or a carried file that names what neither the door nor the list holds | The old script stays. |
 | Lines that no longer hold; a file that is no script of `old-studio/templates/`; a changed file it did not write | It would be a guess. |
 
@@ -200,6 +202,7 @@ uses screen.js: say
 - The piece as TypeScript, and what it uses that has not moved: the program names it, with its file. It never writes or changes a function of the Studio.
 - **The old checks that load one old script by itself.** A check that reads `canvas.js` or `homeplan.js` alone does not find a piece that has left it, whoever moved it. On the trial 13 of the 56 check files that read those two scripts were red for this alone:
   with the made scripts handed to them too, all 13 were right. A check that looks for a moved line in the old text is red as well. Each is named in the pull request, and the reviewer decides (the skill `check-step`).
+- **A function that is handed on outside the piece can still be turned into text** by whoever gets it, under another name or by `[f].join("")`. The text is then the thin line's. The program sees only `String(f)`, `f + ""` and `String(PORTAL.x)`.
 - **`PORTAL.words` stands in `shell.html`**, and `ingest.js` hands its text to a worker (`String(PORTAL.words)`). Who moves it by hand decides how the worker gets it.
 - The mark of the rules, where one of the six files is touched. The program says so.
 - A part of a joined script that was not cut out by the program (`shell/speak.js`) and that its neighbours use: it does not say which file would keep the thin lines.

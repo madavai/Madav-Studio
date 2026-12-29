@@ -15,8 +15,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { build } from 'esbuild';
-import { MADE } from './bridge-names.mjs';
+import { build, transform } from 'esbuild';
+import { MADE, words } from './bridge-names.mjs';
 import { bridgeProblems, buildBridge, byName, carriedOf, carryProblems, CARRIED, freshList, keptList, LIST, listText, OLD, PAGE, pageText, writeBridge } from './bridge.mjs';
 
 const ROWS = 'docs/reference/where-every-file-goes.md';
@@ -408,7 +408,7 @@ async function carry(at, step, { file, to, n }, say, late) {
     proveOrder(at, free, place.parts.find((f) => f !== file));
   }
   fs.rmSync(at(`${OLD}/${file}`));
-  const held = await writeTheBridge(at, before);
+  const held = await writeTheBridge(at, before, [carried], say);
   say.note(`the made script of ${free} holds of the part: ${some(held.get(carried) ?? [])}`);
   if (place.parts) {
     for (const f of [source, ...got.offers.flatMap((o) => o.files), ...got.uses.flatMap((u) => u.files)]) if (f) late.doors.add(f);
@@ -420,35 +420,131 @@ async function carry(at, step, { file, to, n }, say, late) {
   return true;
 }
 
-async function writeTheBridge(at, before) {
+// `mine`: the carried files this is about. What an earlier move carried is named, and stops nothing that has nothing to do with it.
+async function writeTheBridge(at, before, mine = [], say = null) {
   const root = at('');
   const list = freshList(root, before ?? keptList(root));
   const carried = carriedOf(root);
   const problems = carryProblems(list, carried);
   if (problems.length) throw new Refused(problems.join('\n'));
   const made = await buildBridge(root, list, carried).catch((e) => { throw new Refused(e.errors?.map((x) => x.text).join('\n') ?? e.message); });
-  const held = await heldBy(at, carried);
+  const { held, shared } = await heldBy(at, carried);
+  await twiceHeld(at, shared, mine, say);
   put(at(LIST), listText(list));
   put(at(PAGE), pageText(list));
   writeBridge(root, made);
   return held;
 }
-// The files of the parts each made script holds, as the builder lists them: carried file → [file]. Each script has a copy of its own, so a file that two of
-// them hold is refused: what it remembers would be there twice, and the two would not know of each other.
+// The files of the parts each made script holds, as the builder lists them: `held`, carried file → [file], and `shared`, a file that two or more hold → those.
 async function heldBy(at, carried) {
-  if (!carried.length) return new Map();
+  const [held, who] = [new Map(), new Map()];
+  if (!carried.length) return { held, shared: who };
   const { metafile } = await build({ absWorkingDir: at(''), entryPoints: carried.map((c) => c.file), outdir: 'held', outbase: '.', bundle: true, format: 'esm', platform: 'browser', target: 'es2023', write: false, metafile: true, logLevel: 'silent' });
-  const held = new Map();
-  const first = new Map();
   for (const o of Object.values(metafile.outputs)) {
     const mine = Object.entries(o.inputs).filter(([f, x]) => f !== o.entryPoint && x.bytesInOutput > 0).map(([f]) => f).sort();
     held.set(o.entryPoint, mine);
-    for (const f of mine) {
-      if (first.has(f)) throw new Refused(`${f}: it would stand in two made scripts, of ${first.get(f)} and of ${o.entryPoint}, and what it remembers would be there twice. Cut the two pieces as one, or give each what it needs in a file of its own.`);
-      first.set(f, o.entryPoint);
-    }
+    for (const f of mine) who.set(f, [...(who.get(f) ?? []), o.entryPoint].sort());
   }
-  return held;
+  return { held, shared: new Map([...who].filter(([, all]) => all.length > 1)) };
+}
+// Each made script has a copy of its own of what it holds. Two copies of a file that remembers nothing are as good as one; of one that remembers, they part.
+async function twiceHeld(at, shared, mine, say) {
+  for (const [f, all] of shared) {
+    const why = /\.tsx?$/.test(f) ? await remembers(read(at(f))) : 'it is no TypeScript file, and what it remembers cannot be told';
+    const stands = `${f} stands in ${all.length} made scripts, of ${some(all)}`;
+    if (why && all.some((c) => mine.includes(c))) throw new Refused(`${stands}, each with a copy of its own, and ${why}. What remembers has to stand once: carry the pieces that share it as one piece, or leave all but one of them in the old folder, where they ask that one through the shared name.`);
+    say?.note(why ? `${stands}. An earlier move carried them, and ${why}: tell the coordinator` : `${stands}. It remembers nothing, so each may have its copy`);
+  }
+}
+
+const PRIMITIVE = new Set(['true', 'false', 'null', 'undefined', 'NaN', 'Infinity']);
+const SUMS = new Set(['+', '-', '*', '/', '%', '**', '(', ')', '!', '~', '<<', '>>', '>>>', '&', '|', '^']);
+const LOOKS = new Set(['length', 'indexOf', 'lastIndexOf', 'includes', 'join', 'at', 'slice', 'concat']);
+// Whether a file of a part remembers something from one call to the next: null, or why it does, or why that cannot be told. Read from its text: at its top
+// level it may have functions, types (the builder takes them out first) and values that never change. Everything else is taken for something that remembers.
+export async function remembers(text) {
+  const w = words((await transform(text, { loader: 'ts', target: 'esnext', logLevel: 'silent' })).code, '');
+  const is = (i, ...signs) => w[i]?.k === 'sign' && signs.includes(w[i].v);
+  const named = (i, name) => w[i]?.k === 'id' && w[i].v === name;
+  const past = (i) => { let d = 0; for (; i < w.length; i += 1) { if (is(i, '(', '[', '{')) d += 1; else if (is(i, ')', ']', '}')) { d -= 1; if (!d) return i + 1; } } return i; };      // the place after what is opened here
+  const end = (i) => { while (i < w.length && !is(i, ';')) i = is(i, '(', '[', '{') ? past(i) : i + 1; return i; };
+  const functions = new Set();
+  const single = new Set();      // a figure, a text, a yes or no
+  const lists = new Set();       // a list or an object of such values, which nobody outside the file gets
+  // A value that never changes, from a to b: 'function', 'single', 'frozen' or 'list'; null for anything else.
+  const plain = (a, b) => b > a && w.slice(a, b).every((t) => (t.k === 'id' ? PRIMITIVE.has(t.v) || single.has(t.v) : t.k === 'sign' ? SUMS.has(t.v) : t.k === 'text' || (t.k === 'other' && !t.v.startsWith('/'))));
+  const flat = (a, b, inner) => {      // `[1, "a"]`, `{ a: 1, "b": 2 }`: each entry single, or what `inner` takes
+    if (!is(a, '[', '{') || past(a) !== b) return false;
+    const keyed = is(a, '{');
+    for (let i = a + 1; i < b - 1;) {
+      let to = i;
+      while (to < b - 1 && !is(to, ',')) to = is(to, '(', '[', '{') ? past(to) : to + 1;
+      const from = keyed ? i + 2 : i;
+      if (keyed && !(['id', 'text', 'other'].includes(w[i].k) && is(i + 1, ':'))) return false;
+      if (!plain(from, to) && !inner?.(from, to)) return false;
+      i = to + 1;
+    }
+    return true;
+  };
+  const frozen = (a, b) => named(a, 'Object') && is(a + 1, '.') && named(a + 2, 'freeze') && is(a + 3, '(') && past(a + 3) === b && flat(a + 4, b - 1, frozen);
+  const kind = (a, b) => {
+    const at = named(a, 'async') ? a + 1 : a;
+    if (named(at, 'function')) { let i = at; while (!is(i, '(')) i += 1; return past(past(i)) === b ? 'function' : null; }
+    if (is(at, '(') ? is(past(at), '=>') : w[at]?.k === 'id' && is(at + 1, '=>')) return 'function';
+    if (plain(a, b)) return 'single';
+    return frozen(a, b) ? 'frozen' : flat(a, b) ? 'list' : null;
+  };
+  const given = new Set();      // what the file hands out by name
+  for (let i = 0; i < w.length;) {
+    if (is(i, ';')) { i += 1; continue; }
+    const out = named(i, 'export');
+    if (named(i, 'import') && !is(i + 1, '(', '.')) { i = end(i); continue; }
+    if (out && is(i + 1, '{', '*')) {
+      const to = end(i);
+      if (is(i + 1, '{') && !w.slice(i, to).some((t, k) => t.v === 'from' && w[i + k + 1]?.k === 'text')) for (let k = i + 2; !is(k, '}'); k += 1) if (w[k].k === 'id') given.add(w[k].v);
+      i = to;
+      continue;
+    }
+    if (out) i += 1;
+    if (named(i, 'default')) i += 1;
+    const at = named(i, 'async') ? i + 1 : i;
+    if (named(at, 'function')) {
+      let k = at + 1;
+      if (is(k, '*')) k += 1;
+      if (w[k]?.k === 'id') { functions.add(w[k].v); k += 1; }
+      i = past(past(k));
+      continue;
+    }
+    const to = end(i);
+    if (named(i, 'let') || named(i, 'var')) return `it remembers: \`${w[i].v} ${w[i + 1]?.v}\` at its top level can change`;
+    if (!named(i, 'const')) return `whether it remembers cannot be told: \`${w.slice(i, Math.min(to, i + 6)).map((t) => t.v).join(' ')}\` at its top level is more than a function or a value that never changes`;
+    for (let k = i + 1; k < to;) {
+      let stop = k;
+      while (stop < to && !is(stop, ',')) stop = is(stop, '(', '[', '{') ? past(stop) : stop + 1;
+      const name = w[k].v;
+      const what = w[k].k === 'id' && is(k + 1, '=') ? kind(k + 2, stop) : null;
+      if (!what) return `whether it remembers cannot be told: \`${name}\` at its top level is no function, and no value that never changes (a list or an object is one when it is frozen: Object.freeze)`;
+      if (what === 'function') functions.add(name); else if (what === 'single') single.add(name); else if (what === 'list') { lists.add(name); if (out) given.add(name); }
+      k = stop + 1;
+    }
+    i = to;
+  }
+  for (const n of lists) if (given.has(n)) return `whether it remembers cannot be told: the list \`${n}\` is handed out, and whoever gets it could change it. Freeze it (Object.freeze)`;
+  // A function can carry something as a field of its own, and a list of the file's own can be written into.
+  for (let i = 0; i < w.length; i += 1) {
+    const t = w[i];
+    if (t.k === 'template' && /[^=!<>]=[^=>]|\+\+|--/.test(t.v)) return 'whether it remembers cannot be told: something is set inside a text with ${...}';
+    if (t.k !== 'id' || is(i - 1, '.', '?.')) continue;
+    if (functions.has(t.v) && (is(i + 1, '.', '?.', '[') && !['call', 'apply', 'bind'].includes(w[i + 2]?.v) || (is(i + 1, '=') && !named(i - 1, 'const') && !is(i - 1, ',')))) return `it can remember: \`${t.v}\`, a function of it, has something set or read on itself`;
+    if (!lists.has(t.v) || (is(i + 1, '=') && (named(i - 1, 'const') || is(i - 1, ',')))) continue;
+    const to = is(i + 1, '[') ? past(i + 1) : is(i + 1, '.', '?.') ? i + 3 : i + 1;
+    const only = (is(i + 1, '[') && !is(to, '=', '(', '++', '--', '+=', '-=', '*=', '/=', '||=', '&&=', '??=') && !is(i - 1, '++', '--') && !named(i - 1, 'delete'))
+      || (is(i + 1, '.', '?.') && (LOOKS.has(w[i + 2].v) ? !is(to, '=') : !is(to, '=', '(', '++', '--', '+=', '-=', '*=', '/=', '||=', '&&=', '??=') && !is(i - 1, '++', '--') && !named(i - 1, 'delete')))
+      || (is(i - 1, '(') && is(i + 1, ')') && named(i - 2, 'keys') && named(i - 4, 'Object'))
+      || named(i - 1, 'in');
+    if (!only) return `whether it remembers cannot be told: the list \`${t.v}\` is changed, or handed on to somebody who could change it. Freeze it (Object.freeze) where nobody has to`;
+  }
+  return null;
 }
 
 // ---- the list of where every file goes -----------------------------------------------------------------------------------
@@ -532,7 +628,7 @@ function files(root) {
 // Gives { did, was, notes, left, refused, changed }: what was done, what was so already, what to know, what is the worker's, why not, the files.
 export async function move(root, step, { rows: only = null, lines = {}, actions = ACTIONS, dry = false, also = [], page = true } = {}) {
   const out = { did: [], was: [], notes: [], left: [], refused: [], changed: [] };
-  const say = { did: (s) => out.did.push(s), was: (s) => out.was.push(s), note: (s) => out.notes.push(s), left: (s) => { if (!out.left.includes(s)) out.left.push(s); } };
+  const say = { did: (s) => out.did.push(s), was: (s) => out.was.push(s), note: (s) => { if (!out.notes.includes(s)) out.notes.push(s); }, left: (s) => { if (!out.left.includes(s)) out.left.push(s); } };
   const copy = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'a-move-')));
   const at = (f) => path.join(copy, f);
   try {
@@ -632,7 +728,7 @@ export async function move(root, step, { rows: only = null, lines = {}, actions 
       settle(at, late, say);
       if (late.asked.size) await writeTheBridge(at);
     }
-    if (actions.includes('bridge')) await step1(CARRIED, () => writeTheBridge(at));
+    if (actions.includes('bridge')) await step1(CARRIED, () => writeTheBridge(at, null, moves.filter((m) => m.to && standing(m.file)).map((m) => `${CARRIED}/${today(m.file).replace(/\.js$/, '.ts')}`), say));
     if (actions.includes('mark')) await step1(ROWS, async () => marks(at, step, moves.filter((m) => standing(m.file) && !(m.cut && !ours(m.file, m.from))).map((m) => ({ ...m, was: m.file, file: today(m.file) })), say));
 
     // What is different now, and only that, goes into the project.
