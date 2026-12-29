@@ -121,6 +121,12 @@ Handed over by `session_01R7sWUKtjTrxHvv2aTGpWhh`. What this page held before: `
 
 None.
 
+### Since the fourth coordinator took over
+
+- Decided for the owner: a piece cut out of a joined script answers under one new name on the bridge (step 300); the mark of the rules may change with `exact.js`; `apps/bridge/src/index.ts` is mended inside pull request 93 (`Object.hasOwn` shut older browsers out).
+- Faults found: step 301 (a downloaded presentation sometimes leaves out its strip, an old race, for after the move). The block FX23 was red in both walks that closed stage 2 (step 294).
+- In this session: one `list_events` cost about 10,000 tokens; a papers branch needs a new name after each squash.
+
 ## Questions waiting for their step
 
 - For the program of step 300, with the next papers: one line on "A move with the program" that `remembers` does not see `Object.assign` on a function brought in from another file, nor an object's own `map` that keeps something on what it is given.
