@@ -161,6 +161,8 @@ The times are from 28 December 2026, on a machine with 4 cores. They run inside 
   **A step that takes an old check away brings its number down there**, in the same pull request. Otherwise the run is red, and that is meant: a check that is lost is never lost quietly.
 - The times in that file only share the work out evenly. Where a machine is often the last by far, they are written anew from a run's results.
 - **What a check said**: a machine that was red keeps the words of all its checks for 14 days, under "Artifacts" on the run's page.
+- **A check that hangs** is stopped after 35 minutes, red and named (the longest one ever took 26). The log of each machine has a line for every check as it ends.
+- **About 40 machines run at once** for this account, seen on 29 December 2026. A full walk and one pull request fill them. More wait in line, and the wait is no fault.
 - **What the machines have**: `docs/reference/the-old-checks.md`, "What the machine needs".
 - **A stranger's pull request**: the workflows ask for no secret and may only read. Whether they start at all for somebody from outside is the owner's setting: Settings, Actions, General, "Require approval for all external contributors".
 
