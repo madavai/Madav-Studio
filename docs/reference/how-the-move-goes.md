@@ -115,6 +115,7 @@ uses screen.js: say
 - **A door adds lines at the top of its file.** The lines a plan's step or `where-every-file-goes.md` names are counted without the door.
 - **The shell.** `shell/languages.js` is no part of the joined script: it is a script of its own (`shell-words`) that shares no name with the 20 files and hands its lists over by one call, `PORTAL.shell.lang.give` (`speak.js`). It has no door.
   Several files write into the same lists and tables without giving the name another value (`ROUTES`, `VIEWS`, `pagesData`, `slideList`, `decks`): a door shows who uses them, not who fills them. Whoever takes one of these files out looks for that by hand.
+  What one file asks of another through `PORTAL.shell` is in no door either: a door holds declared names alone.
 
 ### What a moving step has to know, beyond the bridge
 

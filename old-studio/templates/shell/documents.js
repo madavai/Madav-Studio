@@ -30,8 +30,9 @@
   set by decks.js: docInto. Why: slides are moved into a new presentation: decks.js puts the folder they came from here just before dkNew reads it,
     and empties it right after. Whoever takes one of the two out gives dkNew the folder with the call.
   set by archive.js: farT. Why: farT is a count that goes up when the list of data sources changes, so formulas that read another source read it anew.
-    archive.js raises it when a dashboard or a source is put away or brought back. Whoever takes one of the two out has documents.js offer one call
-    that says the sources changed.
+    archive.js raises it itself when a dashboard or a source is put away, again for each source that reads the cells of a source put away, and when a
+    dashboard comes back whose figures had stayed as a data source (pgJoined); all else that comes back raises it here, in pgFresh. Whoever takes one
+    of the two out has documents.js offer one call that says the sources changed.
   set by templates.js: docInto. Why: the New screen puts the folder it was opened for here and empties it as it shuts; a presentation from a file,
     from a template or from pieces puts it here again just before it is made. It waits here while the person chooses, so whoever takes one of the two
     out decides where it waits, or hands it on with every call.
