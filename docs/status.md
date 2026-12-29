@@ -105,7 +105,7 @@ The second, `session_01R7sWUJM9Pfy2V8BvR8bPLL`, has stopped: it starts, merges a
 - The old Studio is `DTCKit/DTCKit`, paused by the owner at `0bb31357`. Stage 2 needs nothing of it that is not in `old-studio/` (checked 28 December 2026). Its five paused pull requests are done after the move (decision 13). `private/` is never fetched.
 - "Handoff review", `session_01R7sWUJQ9E8hUJX9bCEovBA`, is the owner's own session for the project template and not of the move: it is left alone. The template is public: it is read by cloning, never by adding it.
 - Owed to the owner at the end of stage 2 (his words of 29 December 2026): how many merges were papers and how many were work. He corrected the third coordinator: too many papers were merged one by one.
-  Until 00:42 UTC of 29 December it merged ten, all papers: 58 (handover), 59 (a brief), 60, 61, 64, 65, 66, 67, 69 (the rules, asked for alone), 70. From then on: papers wait on the branch and go with the next merged step.
+  Until 00:42 UTC of 29 December it merged ten, all papers: 58 (handover), 59 (a brief), 60, 61, 64, 65, 66, 67, 69 (the rules, asked for alone), 70. From then on, for every coordinator (decision 68): papers wait on the branch and go with the next merged step.
 
 ## The short list of the handover
 
