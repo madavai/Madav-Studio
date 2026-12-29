@@ -106,7 +106,7 @@ The owner's rule (decisions 63, 64 and 65): each kind of check runs where it is 
 |---|---|---|
 | **The gate** | GitHub, for every pull request | About a minute. |
 | **The checks of the part a step touched** | The worker's session, and again the reviewer's | Seconds to minutes, and the session has the answer at once. |
-| **The old Studio's unit checks** | GitHub, for every pull request | Under 15 minutes on ten machines, against 55 to 65 in a session, and nobody waits for it in a session. |
+| **The old Studio's unit checks** | GitHub, for every pull request | 13 to 15 minutes on ten machines, against 55 to 65 in a session, and no session has to run it. |
 | **The full walk at the end of a stage** | GitHub, started by hand | About 20 minutes, against six and a half hours in one session or about two in three. The same checks, each exactly once. |
 | **Building a step, reviewing it** | Sessions | They need judgement. |
 
