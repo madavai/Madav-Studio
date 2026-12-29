@@ -47,7 +47,7 @@ The second, `session_01R7sWUJM9Pfy2V8BvR8bPLL`, has stopped: it starts, merges a
 ## Running
 
 - Step 10, the editing screen gets doors, part 1 of 6: the worker `session_01R7sWUK9GJZJ45p54b5gWNY`, started 29 December 2026, 01:41 UTC, `claude-opus-5-6` at `high`,
-  on the branch `claude/step-10-the-editing-screen-gets-doors-part-1`. Draft pull request 72, its long checks end about 03:15 UTC. Its brief: `docs/briefs/010-the-editing-screen-gets-doors-part-1-of-6.md`.
+  on the branch `claude/step-10-the-editing-screen-gets-doors-part-1`. Built: pull request 72, head `eb3bb40`; its reviewer `session_01R7sWUKbapzXudqZxVzY8Vw` reports by 05:15 UTC. Its brief: `docs/briefs/010-the-editing-screen-gets-doors-part-1-of-6.md`.
   It sets how a door is written and checked: the later steps of doors wait for it (written on them by the third coordinator), and their briefs are not written.
 - Step 289, the More arrow (F348), looked at early: the worker `session_01R7sWUKUBq48bWvEccrq5z3`, started 29 December 2026, 02:54 UTC, `claude-opus-5-6` at `high`,
   on the branch `claude/step-289-the-more-arrow-f348`. Its brief: `docs/briefs/289-a-red-check-only-under-load-the-more-arrow-f348.md`. It mends nothing of the app.
