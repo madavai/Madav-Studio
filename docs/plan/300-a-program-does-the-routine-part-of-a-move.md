@@ -1,7 +1,7 @@
 # 300. A program does the routine part of a move
 
-- State: Ready
-- When: Next
+- State: Building
+- When: Now
 - Agreed: 29 December 2026, "yes"
 - Stage: 3. The ground is drawn out
 - Waits for: 28

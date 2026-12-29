@@ -37,7 +37,9 @@ Model: `claude-fable-5-2`. The session has the Madav-Studio repository alone, an
 
 ## Running
 
-None. No worker and no reviewer runs; all of stage 2's sessions are archived.
+- Step 300, the program for the routine of a move: its brief is `docs/briefs/300-a-program-does-the-routine-part-of-a-move.md`, branch `claude/step-300-a-program-does-the-routine-part-of-a-move`, `claude-opus-5-6` at `high`.
+  No worker runs yet: its worker is started when the full walk has closed stage 2 (run 52468849575 on `main` at `17a9202`, started 06:59 UTC), and its session is written here then.
+  All of stage 2's sessions are archived.
 
 - A worker's session cannot stop with a commit that is not pushed: ask a worker to commit only when all is decided, so that it pushes once.
 - Merge each with a message of its own (`commit_title`, `commit_message`): a squash takes the commits' words, and "[skip ci]" in them stops the job on `main` that keeps GitHub's installs.
