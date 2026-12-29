@@ -27,7 +27,9 @@ list names it, `state`) stands in a list this program makes, engine/state-<scrip
                                                   is today; every "Why: ..." is kept
 
 The build stops with the same sentences (`hold`), so a doorway that is forgotten fails the build, not the user. A file with no door yet
-is counted and fails nothing; from a file that has one, nobody takes a name its door does not offer.
+is counted and fails nothing; from a file that has one, nobody takes a name its door does not offer. Which files have one the one list
+says too (`door`, written there by --write), so a door that is taken away or cannot be read is named, and is never taken for "no door yet".
+In a script with a door a name that no file declares is named as well, unless it is the browser's own (BROWSER, below).
 """
 import posixpath
 import re
@@ -45,6 +47,18 @@ LINE = re.compile(r"(offers|uses|set by)(?: ([\w./-]+))?: *(.*)")
 NAME = re.compile(r"([A-Za-z_$][\w$]*)( \(set\))?")
 WIDE = 150
 GIVES = {"=", "+=", "-=", "*=", "/=", "%=", "**=", "<<=", ">>=", ">>>=", "&=", "|=", "^="}
+
+# what every script may name without declaring it: the language's and the browser's own, and the page's one shared name. The check knows no
+# other, so a name that is missing is not taken for one of them: a script that asks the browser for something new adds it here
+BROWSER = set("""PORTAL window document globalThis undefined NaN Infinity Array Boolean Date Error Float64Array Int32Array Uint32Array Uint8Array
+DataView Intl JSON Map Math Number Object Promise RegExp Set String WeakMap WeakRef WeakSet isFinite isNaN parseFloat parseInt decodeURIComponent
+encodeURIComponent unescape atob btoa caches console crypto fetch history localStorage location matchMedia navigator performance screen
+sessionStorage addEventListener removeEventListener setInterval setTimeout clearInterval clearTimeout requestAnimationFrame cancelAnimationFrame
+requestIdleCallback cancelIdleCallback getComputedStyle Blob CSS CSSStyleSheet CompressionStream DecompressionStream CustomEvent DOMException
+DOMParser Event File HTMLInputElement Image IntersectionObserver KeyboardEvent MouseEvent MutationObserver NodeFilter ResizeObserver Response
+ShadowRoot Storage TextDecoder TextEncoder URL URLSearchParams XMLSerializer""".split())
+# after one of these a line goes on, so a `function` on the next one is a value and declares nothing
+GOES_ON = {"typeof", "instanceof", "in", "of", "new", "delete", "void", "throw", "case", "do", "else", "try", "finally"}
 
 
 class Unread(Exception):
@@ -114,13 +128,26 @@ def said(body, where):
     return door, out
 
 
+def _ended(toks):
+    """The tokens with every line ended that a `function` on the next line ends without a semicolon: the reader of the page builder
+    (engine/build/shrink.py) takes such a function for a value, and its name would be declared nowhere."""
+    out = []
+    for t in toks:
+        if t.k == "id" and t.v == "function" and out and (t.nl or out[-1].k == "mark" and out[-1].nl):
+            a = next((x for x in reversed(out) if x.k != "mark"), t)
+            if a.k in ("num", "str", "re") or (a.k == "id" and a is not t and a.v not in GOES_ON) or (a.k == "p" and a.v in ("]", "++", "--")):
+                out.append(shrink.Tok("p", ";", False, ""))
+        out.append(t)
+    return out
+
+
 def true(script, names, texts, state=None):
     """What each file of a joined script really offers, uses and sets: ({file: Door}, {name: the files that declare it for others},
-    what lies on the object `state` names, None without one)."""
+    what lies on the object `state` names, None without one, {file: the names no file declares})."""
     toks, own = [], []
     for f in names:
         try:
-            some = shrink.tokens(lean.js(texts[f]))[:-1]
+            some = _ended(shrink.tokens(lean.js(texts[f]))[:-1])
         except shrink.Unknown as e:
             raise Unread("%s: the reader of the doors cannot follow it (%s)" % (f, e))
         if some:
@@ -133,7 +160,7 @@ def true(script, names, texts, state=None):
     except shrink.Unknown as e:
         raise Unread("%s: the reader of the doors cannot follow it (%s)" % (script, e))
     at = dict((id(t), i) for i, t in enumerate(toks))
-    declared, doors, homes = set(), dict((f, Door()) for f in names), {}
+    declared, doors, homes, nowhere = set(), dict((f, Door()) for f in names), {}, {}
     todo = [top]
     while todo:
         s = todo.pop()
@@ -146,9 +173,11 @@ def true(script, names, texts, state=None):
     for t, s in refs:
         while s is not None and t.v not in s.names:
             s = s.up
-        if s is None:
-            continue                # the browser's own, or the page's
         i = at[id(t)]
+        if s is None:
+            if t.v not in BROWSER:
+                nowhere.setdefault(own[i], set()).add(t.v)
+            continue
         if t.v == state:
             on.setdefault(id(s), []).append(i)
         if id(t) in declared and not many.get(t.v):
@@ -166,7 +195,7 @@ def true(script, names, texts, state=None):
         raise Unread("engine/scripts.json: %s keeps its state on %s, and no file of it declares that name" % (script, state))
     # a function may have a name of the same letters of its own: the state is the one most files name
     held = _state(state, toks, own, max(on.values(), key=lambda places: len(set(own[i] for i in places))), texts) if state else None
-    return doors, many, held
+    return doors, many, held, nowhere
 
 
 def _state(name, toks, own, places, texts):
@@ -236,6 +265,20 @@ def states():
     return dict((r["file"], r["state"]) for r in one.rows(one.load()) if "state" in r)
 
 
+def listed():
+    """The files the one list says have a door."""
+    return set(r["file"] for r in one.rows(one.load()) if r.get("door"))
+
+
+def list_door(f):
+    """Says in the one list that a file has a door."""
+    text = one.LIST.read_text(encoding="utf-8")
+    new, n = re.subn(r'("file":\s*"%s")' % re.escape(f), r'\1, "door": true', text)
+    if n != 1:
+        raise Unread("engine/scripts.json: %s has no row of its own to say that it has a door" % f)
+    write(one.LIST, new)
+
+
 def list_of(script):
     return ROOT / "engine" / ("state-%s.txt" % one.folder(script).replace("/", "-"))
 
@@ -261,14 +304,14 @@ def list_text(script, names, held):
 def look(script, names):
     """One joined script: ({file: its door as written, None without one}, what lies on its state, the sentences on what does not agree)."""
     texts = dict((f, (TEMPLATES / f).read_text(encoding="utf-8")) for f in names)
-    state = states().get(script)
-    key = (state,) + tuple(texts.items())
+    state, had = states().get(script), listed() & set(names)
+    key = (state, had) + tuple(texts.items())
     if _READ.get(script, (None,))[0] != key:      # kept for the run: a check builds more than once
-        _READ[script] = (key, _look(script, names, texts, state))
+        _READ[script] = (key, _look(script, names, texts, state, had))
     return _READ[script][1]
 
 
-def _look(script, names, texts, state):
+def _look(script, names, texts, state, had):
     short = dict((f, posixpath.relpath(f, one.folder(script))) for f in names)
     out, written = [], {}
     for f in names:
@@ -277,10 +320,15 @@ def _look(script, names, texts, state):
         out += bad
         if len(re.findall(r"/\* DOOR\b", texts[f])) > (body is not None):
             out.append("%s has a door that does not stand at its very top, or two doors" % f)
-    if not any(written.values()) and not state:
+        if f in had and body is None:
+            out.append("%s has a door by the one list (engine/scripts.json, `door`), and none can be read at its top: "
+                       "python3 -m engine.doors --write %s" % (f, f))
+        if f not in had and body is not None:
+            out.append("%s has a door, and its row in the one list (engine/scripts.json) does not say so: python3 -m engine.doors --write %s" % (f, f))
+    if not any(written.values()) and not state and not had:
         return written, None, out
     try:
-        real, many, held = true(script, names, texts, state)
+        real, many, held, nowhere = true(script, names, texts, state)
     except Unread as e:
         return written, None, out + [str(e)]
     of = dict((s, f) for f, s in short.items())
@@ -291,6 +339,7 @@ def _look(script, names, texts, state):
         if any(written[f] for f in files):
             out.append("%s is declared by %s: one name, one file" % (name, " and by ".join(files)))
     for f in names:
+        out += ["%s uses %s, which no file of %s declares and which is not the browser's own (BROWSER in engine/doors.py)" % (f, n, script) for n in sorted(nowhere.get(f, ()))]
         door, is_ = written[f], real[f]
         for there, used in sorted(is_.uses.items(), key=lambda x: names.index(x[0])):
             for name, gives in sorted(used.items()):
@@ -361,6 +410,8 @@ def put(files):
             new = text_of(real[f], f, names, script, said(body, f)[0] if body is not None else None, indent) + rest
             if new != texts[f]:
                 write(TEMPLATES / f, new)
+            if f not in listed():
+                list_door(f)
             out.append((f, new != texts[f]))
     return out
 
