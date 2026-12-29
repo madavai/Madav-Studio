@@ -10,3 +10,8 @@ Moved here from the status file on 29 December 2026 by the fourth coordinator, `
      It was red in both, with the same two lines ("a tile pasted takes the first hole it fits"). The bytes are the same, so the doors are not its cause; it is written on step 294. It is on no list of known ones yet, so every full walk that meets it says "did not pass".
   4. The Studio's link is renewed (08:11 UTC, decision 56); the page was opened in a browser first, served as the link serves it: no error, the home screen shows. The owner was given the list of what stage 2 completed.
      Opened as a file from the disk the page shows errors of letters: it must be served as UTF-8, as the link does.
+
+## Also moved here from the status file, word for word
+
+- The program after its first real use: of twelve rows it took three the whole way (2, 8, 9, two with lines given), and served the three hand-cut ones by half (`--only carry,bridge,build,mark`); six rows stayed. The move took about an hour, twenty minutes of it cutting and carrying, the rest proof.
+  It is kept. The owner was told. Look again after "Words" and "Counting".
