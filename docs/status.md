@@ -27,6 +27,7 @@ The second, `session_01R7sWUJM9Pfy2V8BvR8bPLL`, has stopped: it starts, merges a
 
 - Stage 2: step 9, pull request 63 (29 December 2026, 01:38 UTC). The one list of scripts is `old-studio/engine/scripts.json`; `python3 -m engine.scripts --write` makes the other lists (`how-the-move-goes.md`, "The one list of scripts").
   Its worker and its reviewer are archived. Found by it: `test_ownwords` is red only under load, on `main` too: step 287, Wish, not yet shown to the owner as placed.
+- Stage 2: step 10, pull request 72 (29 December 2026, 04:53 UTC): how a door is written and held (`how-the-move-goes.md`, "A door"); `python3 -m engine.doors --write <files>` writes doors. Ten of 54 files of the editing screen have theirs.
 - Stage 2: step 289, pull request 76 (29 December 2026, 03:50 UTC): F348 is red beside others because the check is behind; it is on the list of known red ones.
   Beside it a rare fault of the app was found: one short click on an arrow counts 2 or more when the browser itself hangs. Steps 292 and 293: after the move (decision 70: the move first, a rare fault last).
 - Stage 2: step 285, pull request 74 (29 December 2026, 02:51 UTC): the guard `tools/old-studio-checks.mjs` runs in the gate and holds the old Studio's checks and the three `tools/old-*` files that run them.
@@ -48,10 +49,8 @@ The second, `session_01R7sWUJM9Pfy2V8BvR8bPLL`, has stopped: it starts, merges a
 
 ## Running
 
-- Step 10, the editing screen gets doors, part 1 of 6: the worker `session_01R7sWUK9GJZJ45p54b5gWNY`, started 29 December 2026, 01:41 UTC, `claude-opus-5-6` at `high`,
-  on the branch `claude/step-10-the-editing-screen-gets-doors-part-1`. Built: pull request 72, head `eb3bb40`; its reviewer `session_01R7sWUKbapzXudqZxVzY8Vw` reports by 05:15 UTC. Its brief: `docs/briefs/010-the-editing-screen-gets-doors-part-1-of-6.md`.
-  At 04:03 UTC: four holes of the check its reviewer found are mended, head `ee8e310`. The check found an old fault of the Studio (`apartBy3` in `cells.js`): it waits for stage 11, and the check lists that one name as known.
-  It sets how a door is written and checked: the later steps of doors wait for it (written on them by the third coordinator), and their briefs are not written.
+- The doors of the five joined scripts, one worker a script, each brief for several steps (`docs/briefs/011-`, `016-`, `022-`, `025-`, `027-`), all `claude-opus-5-6` at `high`. Their sessions are written here as each starts.
+  Only the worker of the chart engine changes `engine/doors.py`. All five write their own rows of `engine/scripts.json`: merged one after the other, each merges `main` after another's merge. One reviewer a script.
 - Step 284, the old Studio's unit checks run on GitHub's machine: the worker `session_01R7sWUKqZxsRVuAviAcv8xV`, started 28 December 2026, 22:45 UTC, `claude-opus-5-6` at `high`,
   on the branch `claude/step-284-the-old-studio-s-checks-on-github`. It was told "The locks are on". Draft pull request 62.
   At 03:13 UTC of 29 December: the units 13.3 to 14.8 minutes (six runs, 208 of 208); the walk about 20 minutes, its last three rounds run; report about 04:15 UTC. New red by turns: FX23, PS1.
@@ -106,7 +105,7 @@ The second, `session_01R7sWUJM9Pfy2V8BvR8bPLL`, has stopped: it starts, merges a
 - The old Studio is `DTCKit/DTCKit`, paused by the owner at `0bb31357`. Stage 2 needs nothing of it that is not in `old-studio/` (checked 28 December 2026). Its five paused pull requests are done after the move (decision 13). `private/` is never fetched.
 - "Handoff review", `session_01R7sWUJQ9E8hUJX9bCEovBA`, is the owner's own session for the project template and not of the move: it is left alone. The template is public: it is read by cloning, never by adding it.
 - Owed to the owner at the end of stage 2 (his words of 29 December 2026): how many merges were papers and how many were work. He corrected the third coordinator: too many papers were merged one by one.
-  Since decision 68: work 63 and 74; papers 71 (with 63), 73 (a brief, at once) and 75 (with 74). Then work 76 and its papers.
+  Since decision 68: work 63 and 74; papers 71 (with 63), 73 (a brief, at once) and 75 (with 74). Then work 76 and its papers, work 72 and its papers with five briefs.
   Until 00:42 UTC of 29 December it merged ten, all papers: 58 (handover), 59 (a brief), 60, 61, 64, 65, 66, 67, 69 (the rules, asked for alone), 70. From then on, for every coordinator (decision 68): papers wait on the branch and go with the next merged step.
 
 ## The short list of the handover
