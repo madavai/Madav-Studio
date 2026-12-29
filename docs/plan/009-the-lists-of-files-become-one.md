@@ -1,6 +1,6 @@
 # 9. The lists of files become one
 
-- State: Building
+- State: Done
 - When: Now
 - Agreed: 28 December 2026, "Agree, start when stage 1 closes"
 - Stage: 2. The knots are opened
@@ -85,4 +85,12 @@ None.
 
 ## Tried
 
-None.
+29 December 2026, by a reviewer who did not build it. Pull request 63.
+
+The one list is `old-studio/engine/scripts.json`. The five `parts.txt` stay as files, written by a program from it, because about fifty older checks open them by their path.
+First look: an older check that was green, `tests.test_sendto`, was red, because the list lay in `templates/` and named `shell/mine.js`. The check stayed as it was; the list moved to `engine/`. Second look, at `925bda0`: passes.
+The built page: the branch and `main` each built fresh in a folder of its own and compared file by file: the same byte for byte, 117 files. The five `parts.txt` hold `main`'s lines in the same order after a new first line.
+Nothing in `old-studio/tests` or `old-studio/tools` differs from `main`. Planted on copies, each named and the build stopped: a script in no list, a row with no file, a `parts.txt` changed by hand.
+Three files renamed in the one list on a copy: the `parts.txt`, `shell.html` and `slice.py` all followed.
+Every unit file ran, 208: none new is red. Four were red beside others and right alone; three of them are known, and `test_ownwords` is red only under load, on `main` too: step 287.
+The tools' tests 181 of 181, 15 check programs, 4 blocks of the walk on downloaded files (58 checks), the gate: green. Not tried: the rest of the walk, the pressed points, the app page.

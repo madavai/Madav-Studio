@@ -10,7 +10,8 @@ It is for agents. The owner reads his own page, which takes "In one line" and "W
 
 ## In one line
 
-Stage 1 is closed: the old Studio is in the new project, unchanged and proven, and everything is ready to change its inside safely. Stage 2, the knots are opened, has started: step 9, the lists of files become one, and step 284, the old checks on GitHub's machines, are being built side by side.
+Stage 1 is closed: the old Studio is in the new project, unchanged and proven, and everything is ready to change its inside safely. Stage 2, the knots are opened: step 9 is done, the lists of files are one. 
+Step 284, the old checks on GitHub's machines, is being built, and step 10, the first doors of the editing screen, starts beside it.
 
 ## Which build
 
@@ -24,6 +25,8 @@ The second, `session_01R7sWUJM9Pfy2V8BvR8bPLL`, has stopped: it starts, merges a
 
 ## Merged
 
+- Stage 2: step 9, pull request 63 (29 December 2026, 01:38 UTC). The one list of scripts is `old-studio/engine/scripts.json`; `python3 -m engine.scripts --write` makes the other lists (`how-the-move-goes.md`, "The one list of scripts").
+  Its worker and its reviewer are archived. Found by it: `test_ownwords` is red only under load, on `main` too: step 287, Wish, not yet shown to the owner as placed.
 - Stage 1, "Before the move": steps 1 to 8, 245 and 265, pull requests 4, 15, 39, 27, 16, 31, 34, 36, 54 and 48. What each built and what its reviewer tried stands on its step in `docs/plan/`.
 - What stage 1 left for every later step:
   - `old-studio/`: the copy, 2,183 files, the old Studio's state `0bb31357`. Two of its checks were mended since (steps 245 and 265); nothing of the app.
@@ -42,14 +45,6 @@ The second, `session_01R7sWUJM9Pfy2V8BvR8bPLL`, has stopped: it starts, merges a
   Nothing waits for it (decision 62). It reports to the third coordinator (told 22:38 UTC). Its copy is `fe26dc0`, older than the two checks mended since: those two may be red there.
   At 00:06 UTC of 29 December: block 488 of 559, and the blocks 25562, 37466 and 37680 seen red, not yet said whether known.
   Silent for 30 minutes: ask it, and look that its run is alive. A red check it finds that is not on the page becomes a new one in the plan; a fault of `tools/old-red.mjs` itself goes to whoever puts the checks on GitHub's machines.
-- Step 9, the lists of files become one: the worker `session_01R7sWUMEhnHPo4shF5z5S37`, started 28 December 2026, 22:44 UTC, `claude-opus-5-6` at `high`,
-  on the branch `claude/step-9-the-lists-of-files-become-one`. It was told "The locks are on". Its brief: `docs/briefs/009-the-lists-of-files-become-one.md`.
-  Built: pull request 63, head `bdf673b`, reported 23:18 UTC. The one list is `old-studio/templates/scripts.json`; `old-studio/engine/scripts.py` makes the other lists from it.
-  Its reviewer: `session_01R7sWUK42Xcf6vU8BMuWZsF`, `claude-opus-5-6` at `high`, was told "The locks are on". At 00:08 UTC of 29 December it said "gaps", at `bdf673b`:
-  `tests.test_sendto` is red because the one list is a `.json` in `templates/` that names `shell/mine.js`; the list moves to `old-studio/engine/`. And "three stylesheets" are four.
-  The worker was told at 00:09 UTC and mends it in pull request 63; then the reviewer looks again. All else passed: the built page is the same, 206 of 208 unit files green, 15 check programs, 4 walk blocks.
-  Decided for its brief: the five `parts.txt` stay as files, written by a program from the one list, because about fifty older checks open them by their path. The owner is told with the merge.
-
 - Step 284, the old Studio's unit checks run on GitHub's machine: the worker `session_01R7sWUKqZxsRVuAviAcv8xV`, started 28 December 2026, 22:45 UTC, `claude-opus-5-6` at `high`,
   on the branch `claude/step-284-the-old-studio-s-checks-on-github`. It was told "The locks are on". Draft pull request 62.
   At 23:38 UTC: both workflows run; first times about 15 minutes for the units (8 machines) and over 30 for the walk (20 machines), not balanced. GitHub drew words at other widths: it tests a session's font settings. Its brief: `docs/briefs/284-the-old-studio-s-unit-checks-run-on-github-s-machi.md`.
@@ -63,6 +58,8 @@ The second, `session_01R7sWUJM9Pfy2V8BvR8bPLL`, has stopped: it starts, merges a
 
 ## What comes next
 
+- Step 10, the editing screen gets doors, part 1 of 6: its brief is `docs/briefs/010-the-editing-screen-gets-doors-part-1-of-6.md`, `claude-opus-5-6` at `high`. Its worker is started when this is on `main`.
+  It sets how a door is written and checked for steps 11 to 28. Their briefs are not written.
 - **Then stage 2 starts, with no further word of the owner (decision 53).** `node tools/plan.mjs --next` gives the order. Two workers at once (`CLAUDE.md`).
   - The lock starts steps in the order of their numbers. So: write the brief of step 9 (the lists of files become one), start its worker, bring "Building" to `main`, and then start step 284 beside it. Its brief is written: the coordinator's session goes into it first.
     Step 284 puts the old Studio's unit checks on GitHub's machines for every pull request, and the full walk there for the end of a stage.
