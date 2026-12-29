@@ -76,6 +76,7 @@ The second, `session_01R7sWUJM9Pfy2V8BvR8bPLL`, has stopped: it starts, merges a
 - **Owed to the owner: the comparison "before GitHub and with GitHub", for his knowledge.** When step 284 is merged, the coordinator tells him the measured times side by side, kind by kind
   (before: the unit checks for one step 50 to 75 minutes in a session; the full walk 6.5 hours in one session, about 2 in three), what was gained, and which kind stays in sessions.
   It also writes them as a page he can read, `docs/pages/checks-on-github.md` (the skill `status-report`, a Comparison). Not done until he has it.
+- **For every brief from step 11 on (decision 71):** the same built page as `main`: no walk, no points. The unit checks: GitHub's, on the pull request, not a session's. One reviewer may take the door steps of one script together.
 - **The owner's rules for speed and for the checks** (decisions 61 to 65), in force on `docs/reference/how-the-move-goes.md`, "Which checks, and when" and "Where each check runs":
   - Each kind of check runs where it is faster and as sure, GitHub's machines or a session. Not everything goes to GitHub.
   - The full walk at the end of a stage is split: over GitHub's machines once step 284 is Done and measured as faster, until then over three sessions. Every check runs exactly once; the counts are added up against the totals.
@@ -102,7 +103,6 @@ The second, `session_01R7sWUJM9Pfy2V8BvR8bPLL`, has stopped: it starts, merges a
   After a first compaction the coordinator tells the owner what `node tools/memory-check.mjs --show` says: he asked for it.
 - The coordinator's own changes go on a branch `claude/coordinator-<number>`, a new one after each merge: a forced push is not allowed here. The papers of a merge go to `main` in one pull request (decision 49).
 - A worker's start is refused while a step before it in the plan is not being built on `main`: bring "Building" to `main` first, then start the next worker.
-- A change of the built page needs `node tools/build-page.mjs --write-marks`; two branches that change it meet in `tools/page-marks.txt`.
 - The old Studio is `DTCKit/DTCKit`, paused by the owner at `0bb31357`. Stage 2 needs nothing of it that is not in `old-studio/` (checked 28 December 2026). Its five paused pull requests are done after the move (decision 13). `private/` is never fetched.
 - "Handoff review", `session_01R7sWUJQ9E8hUJX9bCEovBA`, is the owner's own session for the project template and not of the move: it is left alone. The template is public: it is read by cloning, never by adding it.
 - Owed to the owner at the end of stage 2 (his words of 29 December 2026): how many merges were papers and how many were work. He corrected the third coordinator: too many papers were merged one by one.
