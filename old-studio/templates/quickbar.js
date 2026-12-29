@@ -235,11 +235,4 @@ PORTAL.quickbar = (function () {
   };
 })();
 // its words in French and Spanish (as templates/tcards.js hands its own)
-PORTAL.shell.lang.more([
-  ["Quick bar", "Barre rapide", "Barra rápida"],
-  ["Drag to put the quick bar anywhere. Press twice to put it back in the middle.", "Faites glisser la barre rapide où vous voulez. Cliquez deux fois pour la remettre au milieu.", "Arrastre la barra rápida a donde quiera. Pulse dos veces para devolverla al centro."], ["Open the quick bar", "Ouvrir la barre rapide", "Abrir la barra rápida"],
-  ["Choose what the quick bar holds", "Choisir le contenu de la barre rapide", "Elegir qué contiene la barra rápida"], ["Make the quick bar small", "Réduire la barre rapide", "Reducir la barra rápida"],
-  ["There is nothing to set with it for what is chosen.", "Rien à régler ici pour ce qui est choisi.", "No hay nada que ajustar aquí para lo elegido."], ["{n} of 30", "{n} sur 30", "{n} de 30"], ["The bar holds 30. Take one off first.", "La barre en contient 30. Retirez-en un d’abord.", "La barra tiene 30. Quite uno primero."], ["The whole group, one button", "Tout le groupe, en un bouton", "Todo el grupo, en un botón"], ["Back to the usual", "Revenir à l’habituel", "Volver a lo habitual"], ["Another colour…", "Une autre couleur…", "Otro color…"],
-  ["Search what the panel offers", "Chercher dans le panneau", "Buscar en el panel"], ["Smaller words", "Mots plus petits", "Palabras más pequeñas"], ["Larger words", "Mots plus grands", "Palabras más grandes"], ["One decimal fewer", "Une décimale de moins", "Un decimal menos"], ["One decimal more", "Une décimale de plus", "Un decimal más"],
-  ["Merge and centre", "Fusionner et centrer", "Combinar y centrar"], ["Your colour", "Votre couleur", "Su color"], ["It opens in the middle while a sheet is edited.", "Elle s’ouvre au milieu pendant la modification d’une feuille.", "Se abre en el centro mientras se edita una hoja."], ["It is off on this device.", "Elle est désactivée sur cet appareil.", "Está desactivada en este dispositivo."], ["The small bar over a sheet that is edited", "La petite barre au-dessus d’une feuille en cours de modification", "La barra pequeña sobre una hoja que se edita"], ["Turn off", "Désactiver", "Desactivar"], ["Turn on", "Activer", "Activar"], ["less", "moins", "menos"], ["more", "plus", "más"]
-]);
+PORTAL.shell.lang.more(PORTAL.cutQuickbarSentencesThreeLanguages.QUICKBAR_WORDS);
