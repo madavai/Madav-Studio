@@ -1,5 +1,6 @@
 
 (() => {
+"use strict";
 var isHolder = (x) => (typeof x === "object" || typeof x === "function") && x !== null;
 function carry(shared, offered, list) {
 if (!isHolder(shared)) throw new Error(`The bridge (${list.from}): the old shared name is not there.`);
@@ -27,21 +28,13 @@ holder = next;
 holder[last] = offered[name];
 }
 }
-function ease(k) {
-const at2 = Math.max(0, Math.min(1, +k || 0));
-return 1 - Math.pow(1 - at2, 2);
+function count(text) {
+const m = /^(\D*?)(\d[\d,]*\.?\d*)([\s\S]*)$/.exec(String(text == null ? "" : text));
+if (!m) return null;
+const end = parseFloat(m[2].replace(/,/g, ""));
+if (!isFinite(end)) return null;
+return { pre: m[1], end, dec: (m[2].split(".")[1] || "").length, sep: m[2].indexOf(",") >= 0, post: m[3], text: String(text) };
 }
-function write(c, v) {
-if (!c) return "";
-let t = (+v || 0).toFixed(c.dec);
-if (c.sep) t = t.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-return c.pre + t + c.post;
-}
-function at(c, k) {
-if (!c) return "";
-if (+k >= 1) return c.text;
-return write(c, c.end * ease(k));
-}
-var names = { cutHomeplanNumberWrittenSame: { at, ease, write } };
-carry(typeof window !== "undefined" ? window.PORTAL = window.PORTAL || {} : globalThis.PORTAL = globalThis.PORTAL || {}, names, { "from": "apps/bridge/src/carried/homeplan-number-written-same.ts", "carried": ["cutHomeplanNumberWrittenSame"], "dropped": [], "where": [] });
+var names = { cutHomeplanWrittenFigureRead: { count } };
+carry(typeof window !== "undefined" ? window.PORTAL = window.PORTAL || {} : globalThis.PORTAL = globalThis.PORTAL || {}, names, { "from": "apps/bridge/src/carried/homeplan-written-figure-read.ts", "carried": ["cutHomeplanWrittenFigureRead"], "dropped": [], "where": [] });
 })();

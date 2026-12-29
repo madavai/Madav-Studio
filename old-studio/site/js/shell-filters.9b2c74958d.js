@@ -40,6 +40,7 @@ var w={amp:"&",quot:"\"",lt:"<",gt:">",nbsp:"\u00a0"};function C(a){return(Strin
 function H(b,c){var a={};Object.keys(b).forEach(function(d){a[d]=b[d].map(function(a,b){return c(a)?a:e+b;});});return a;}
 return{fig:h,sign:l,show:r,bare:x,look:B,kept:z,one:F,by:y,places:q,sorter:m,several:J,ordered:G,meet:D,handed:o,mined:E,parts:H,telling:K,marked:C};})();
 (() => {
+"use strict";
 var isHolder = (x) => (typeof x === "object" || typeof x === "function") && x !== null;
 function carry(shared, offered, list) {
 if (!isHolder(shared)) throw new Error(`The bridge (${list.from}): the old shared name is not there.`);

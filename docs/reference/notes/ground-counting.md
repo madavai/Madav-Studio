@@ -30,10 +30,9 @@ It goes when `blocks.js` itself moves (step 88, `packages/object-chart-blocks`):
 - **The program's thin lines ask `PORTAL` by that name alone** where the old script reaches it by a name of its own (`G.PORTAL`, `P = (G.PORTAL = …)`). On the page that is the same.
   An old check that hands the script only a `window` does not find it. Here they were written as `G.PORTAL` by hand.
 
-## A made script is not strict
+## A made script is strict since step 302
 
-The old scripts say `"use strict"`; the bridge's builder leaves it out of a made script. The pieces of this move were compared on 4.3 million made-up values, and that was the one difference: `level` (`dive.js`), handed a text where a description belongs, threw before and answers now.
-Nothing in the app hands it one. Whoever moves a piece that relies on such an error looks for it; the coordinator knows.
+When these pieces moved it was not. They were compared on 4.3 million made-up values, and that was the one difference: `level` (`dive.js`), handed a text where a description belongs, went on where the old line had stopped. It stops again: `docs/reference/notes/the-bridge.md`.
 
 ## Exact adding has a switch
 

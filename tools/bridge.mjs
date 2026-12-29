@@ -2,12 +2,15 @@
 // The bridge to the old shared name, its build side. The carrying itself is apps/bridge.
 //   node tools/bridge.mjs            makes each carried file into the script that stands where the old one stood
 //   node tools/bridge.mjs --write    the same, and writes anew the list of what existed and its page
-//   node tools/bridge.mjs --check    the list is not behind the copy, nothing is carried that may not be, and the made scripts are up to date
+//   node tools/bridge.mjs --write --with <file>    the same where two moves met: <file> is the other side's list, and what either knows as moved is kept
+//   node tools/bridge.mjs --check    the list is not behind the copy, nothing is carried that may not be, the made scripts are up to date,
+//                                    and each is in every downloaded file that carries a script asking for it (tools/bridge-held.mjs)
 // The list is read from the old scripts by a program (tools/bridge-names.mjs), never typed.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
+import { heldIn } from './bridge-held.mjs';
 import { MADE, readNames, SHARED, words } from './bridge-names.mjs';
 
 export const OLD = 'old-studio/templates';                             // where the old scripts are, and where a made script stands
@@ -32,6 +35,17 @@ export function listOf(folder, before = { names: {} }) {
     if (now.offers.length ? now.where : was.where) out[name].where = true;      // a name that has moved keeps how it was hung
   }
   return { walks, unread: unread.filter((u) => !u.walks).map((u) => `${u.file}: ${u.why}`), names: out };
+}
+
+// Two lists of two moves that met: each knows what its own move took along, and nothing of the other's. What either says is kept, as what stood before.
+export function together(one, other) {
+  const names = {};
+  for (const name of new Set([...Object.keys(one.names), ...Object.keys(other.names)])) {
+    const said = [one, other].map((l) => l.names[name]).filter(Boolean);
+    const all = (what) => [...new Set(said.flatMap((e) => e[what]))];
+    names[name] = { offers: all('offers'), moved: all('moved'), ...(said.some((e) => e.where) ? { where: true } : {}) };
+  }
+  return { names };
 }
 
 // Where a name stands: an old script still offers it, it has moved, or no script ever offered it (the page builder writes it, or a check).
@@ -166,6 +180,7 @@ export function carryProblems(list, carried) {
       by.set(name, c.file);
       if (!entry) problems.push(`${c.file}: "${name}" is not on the list of what existed (${LIST}). The bridge only carries what existed: nothing new is written against it.`);
       else if (stateOf(entry) === 'old') problems.push(`${c.file}: "${name}" is still offered by an old script (${entry.offers.join(', ')}). Take it off the old file first.`);
+      else if (stateOf(entry) === 'never') problems.push(`${c.file}: "${name}" is carried, and the list (${LIST}) does not know that it has moved. The list lost it, as one side's does where two moves met: lay the other side's beside it, \`node tools/bridge.mjs --write --with <the other side's names.json>\`.`);
     }
   }
   for (const [name, entry] of Object.entries(list.names)) {
@@ -181,6 +196,14 @@ export function carryProblems(list, carried) {
 
 // The carried names of one file that no old script asks for any more: on the list, and no longer hung.
 export const droppedOf = (list, c) => c.names.filter((n) => list.names[n] && !askersOf(list, n).length);
+
+// A made script is strict, as the old scripts are: what may not be written stops it with an error, and is never passed over without a word. It says so inside
+// its own function, so nothing beside it becomes strict: one script of the page holds several files. (The builder's own switch says it outside.)
+const OPENS = '(() => {\n';
+function strictly(text, file) {
+  if (!text.startsWith(OPENS)) throw new Error(`${file}: the builder no longer begins a script with a function of its own (${JSON.stringify(text.slice(0, 40))}), so it cannot be made strict there.`);
+  return `${OPENS}  "use strict";\n${text.slice(OPENS.length)}`;
+}
 
 // Every made script: its place under the old scripts → its text. Nothing is written.
 export async function buildBridge(root, list, carried) {
@@ -205,7 +228,7 @@ carry(typeof window !== "undefined" ? (window.${SHARED} = window.${SHARED} || {}
     });
     // What the build only warns of is refused here: a name brought in that the moved part does not offer would be hung as nothing.
     if (warnings.length) throw new Error(warnings.map((x) => `${c.file}: ${x.text}`).join('\n'));
-    made.set(c.stands, `${MADE} ${c.file}: not written by hand. It hangs what the moved part offers on the old shared name.\n${outputFiles[0].text}`);
+    made.set(c.stands, `${MADE} ${c.file}: not written by hand. It hangs what the moved part offers on the old shared name.\n${strictly(outputFiles[0].text, c.file)}`);
   }
   return made;
 }
@@ -231,7 +254,8 @@ export function keptList(root) {
 }
 export const freshList = (root, before = keptList(root)) => listOf(path.join(root, OLD), before);
 
-// Everything --check holds: the list and its page are what the copy gives today, the carrying is allowed, the made scripts are up to date.
+// Everything --check holds: the list and its page are what the copy gives today, the carrying is allowed, each made script goes into every downloaded
+// file that asks for it, and the made scripts are up to date.
 export async function bridgeProblems(root) {
   const problems = [];
   const anew = `Made anew by: node tools/bridge.mjs --write`;
@@ -240,7 +264,7 @@ export async function bridgeProblems(root) {
   if (has(LIST) !== listText(list)) problems.push(`${LIST} is behind the old scripts in ${OLD}/: a name, who offers it or who asks for it has changed. ${anew}`);
   if (has(PAGE) !== pageText(list)) problems.push(`${PAGE} is behind the list. ${anew}`);
   const carried = carriedOf(root);
-  problems.push(...carryProblems(list, carried));
+  problems.push(...carryProblems(list, carried), ...heldIn(root, list, carried));
   if (problems.length) return problems;
   const made = await buildBridge(root, list, carried);
   for (const [name, text] of made) if (has(`${OLD}/${name}`) !== text) problems.push(`${OLD}/${name} is not what ${CARRIED}/ builds today. ${anew}`);
@@ -258,7 +282,10 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
       console.log(`The bridge: ${c.names} names on the list, ${c.asked} still asked for, ${c.carried} carried. The list is what the old scripts say today.`);
     } else {
       const write = process.argv.includes('--write');
-      const list = write ? freshList(root) : keptList(root);
+      const beside = process.argv.indexOf('--with');
+      if (beside >= 0 && !(write && process.argv[beside + 1])) throw new Error('--with goes with --write, and names the other side\'s list.');
+      const before = beside < 0 ? keptList(root) : together(keptList(root), JSON.parse(read(process.argv[beside + 1])));
+      const list = write ? freshList(root, before) : before;
       const carried = carriedOf(root);
       const problems = carryProblems(list, carried);
       if (problems.length) { console.error(problems.join('\n')); process.exit(1); }
