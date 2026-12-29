@@ -1,0 +1,64 @@
+name: full walk
+
+# Everything the old Studio has of checks, split over many machines side by side, with one list at the end. Started by hand alone:
+# Actions, "full walk", "Run workflow". When it is run, and by whom: docs/reference/how-the-move-goes.md.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  machine:
+    name: the machine
+    uses: ./.github/workflows/old-studio-machine.yml
+
+  walk:
+    name: the walk
+    needs: machine
+    uses: ./.github/workflows/old-studio-part.yml
+    with:
+      kinds: walk
+      parts: '[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]'
+  app:
+    name: the app page
+    needs: machine
+    uses: ./.github/workflows/old-studio-part.yml
+    with:
+      kinds: app
+      parts: '[1, 2, 3, 4, 5, 6]'
+  units:
+    name: unit checks
+    needs: machine
+    uses: ./.github/workflows/old-studio-part.yml
+    with:
+      kinds: units
+      # The same shares as for a pull request: over fewer machines the heaviest files met on one, and took 23 minutes instead of 13.
+      parts: '[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]'
+  points:
+    name: pressed points and programs
+    needs: machine
+    uses: ./.github/workflows/old-studio-part.yml
+    with:
+      kinds: page,programs,points
+      parts: '[1, 2, 3, 4]'
+
+  sum:
+    name: the one list
+    if: ${{ always() }}
+    needs: [machine, walk, app, units, points]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.24.0'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: result-*
+          path: results
+      - name: Every check ran exactly once, and nothing new is red
+        run: node tools/old-sum.mjs results --ended "$ENDED"
+        env:
+          ENDED: ${{ join(needs.*.result, ',') }}

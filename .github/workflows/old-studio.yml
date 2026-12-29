@@ -1,0 +1,62 @@
+name: old studio
+
+# The old Studio's unit checks, for every pull request, beside the gate (checks.yml). What it holds: docs/reference/how-the-move-goes.md.
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A newer commit of the same pull request stops the run of the older one.
+concurrency:
+  group: old-studio-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  machine:
+    name: the machine
+    uses: ./.github/workflows/old-studio-machine.yml
+
+  units:
+    name: unit checks
+    needs: machine
+    uses: ./.github/workflows/old-studio-part.yml
+    with:
+      kinds: units
+      parts: '[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]'
+
+  own:
+    name: this project's checks that open a page
+    needs: machine
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/old-studio-machine
+      - run: node tools/setup.mjs
+      - name: They run here, and none is passed over
+        run: |
+          files=$(grep -lE "'NOT CHECKED HERE" tools/*.test.mjs $(find packages apps -name '*.test.ts' -not -path '*/node_modules/*'))
+          node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=tap --test-reporter-destination=own.tap $files
+          grep -qx '# skipped 0' own.tap || { echo '::error::A check that opens a page was passed over'; exit 1; }
+
+  sum:
+    name: the old Studio's unit checks
+    if: ${{ always() }}
+    needs: [machine, units, own]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.24.0'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: result-*
+          path: results
+      - name: Every check ran exactly once, and nothing new is red
+        run: node tools/old-sum.mjs results --kinds units --ended "$ENDED"
+        env:
+          ENDED: ${{ join(needs.*.result, ',') }}

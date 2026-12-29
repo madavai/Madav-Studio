@@ -1,0 +1,21 @@
+name: the machine of the old Studio's checks
+
+# Downloads what the old Studio's checks need, once, and keeps it for every machine that runs them. The two workflows call it first.
+# By itself it runs only when the list of what is needed has changed on main: what main keeps is there for every pull request.
+on:
+  workflow_call:
+  push:
+    branches: [main]
+    paths: ['.github/actions/old-studio-machine/**']
+
+permissions:
+  contents: read
+
+jobs:
+  ready:
+    name: ready
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/old-studio-machine

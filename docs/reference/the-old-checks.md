@@ -55,23 +55,41 @@ Decided by the reviewer of step 3, a session that did not build it, on 28 Decemb
 |---|---|---|
 | **Python 3**, its standard library | 3.13.18 | No page is built, and no unit check runs. |
 | **Node** | 22.24.0 | No check program runs. |
-| **Playwright** and its Chromium | 1.63.0, the version `old-studio/package.json` names | No walk, no points. 16 unit files are red, and others skip their part in the browser **without being red**. `node tools/old-red.mjs` names each skipped check and fails for it. |
+| **Playwright** and a browser | 1.63.0, the version `old-studio/package.json` names, with Chrome 159.0.8154.112 | No walk, no points. 16 unit files are red, and others skip their part in the browser **without being red**. `node tools/old-red.mjs` names each skipped check and fails for it. |
 | **LibreOffice** | 24.2.7 | `test_deckfile`, the empty start and eleven blocks of the walk do not open the downloaded file in it, and are **not red** for it. The two commands name them as skipped, and fail. |
 
-This machine has all of it when a session starts. GitHub's machine has no browser.
+A session's machine has all of it when it starts. GitHub's machine gets it from `.github/actions/old-studio-machine/`, each at one exact version:
+
+| What | On GitHub | Where the version stands |
+|---|---|---|
+| **The machine itself** | Ubuntu 24.04, 4 processors | `runs-on` in each workflow |
+| **Python** | 3.13.18 | `action.yml` |
+| **Node** | 22.24.0 | `action.yml`, and the last job of the two workflows |
+| **Playwright** | 1.63.0 | `action.yml` |
+| **The browser** | Chrome for Testing 159.0.8154.112, from Google's own downloads | `action.yml`, with its sum |
+| **LibreOffice** | 24.2.7, as Ubuntu 24.04 packs it (`4:24.2.7-0ubuntu0.24.04.7`) | `action.yml` |
+| **The fonts** | Those of a session's machine, as Ubuntu 24.04 packs them | `install.sh` |
+
+- **The browser is a session's, not the one that belongs to Playwright 1.63.0** (Chromium 153). The list of red checks was made on a session's machine, which has 159: in 153 the point F352 and the block at line 26560 are red, tried in a session too.
+  When the browser of the sessions becomes a newer one, this version is brought up to it: `chromium.launch()` and `version()` say which it is.
+- **How words are drawn is part of it.** The old checks hold the widths of words and marks of drawings. So `install.sh` starts the browser as a session does, with `--font-render-hinting=none`
+  (words are measured as they are, not fitted to a screen's dots), `56-old-studio.conf` gives a page the same plain font (Inter), and the fonts only GitHub's machine has are taken away.
+  Without the first a chart cuts "Harbour shop" to "Harbour s…", and good checks are red.
+- It is downloaded once and kept: the first job of a run, "the machine", does it, and the others take it from there in under a minute. What `main` keeps is there for every pull request. Not used for a week, GitHub throws it away, and the next run downloads it again.
+- When Ubuntu brings a newer LibreOffice, the same old one is taken from Ubuntu's archive as it stood on 28 December 2026. That can take a quarter of an hour, once.
 
 ## What this project's gate runs of them
 
 Three that need no browser: the colours and sizes, `check-fictional.mjs`, and that the page kept in `old-studio/` is the one its files build. Together about 40 seconds.
 
-The unit checks stay out. The gate gives each command 150 seconds, and they take 50 minutes here, four at once. On a machine with no browser they still take 18 minutes, one file alone (`test_twotables`) takes 8, and 16 files are red.
-No check was cut to make them fit. What a job of their own needs: `docs/reference/how-the-move-goes.md`, "Which checks, and when".
+The unit checks stay out: the gate gives each command 150 seconds. They have a job of their own beside it, on many machines: `docs/reference/how-the-move-goes.md`, "The old Studio's checks on GitHub's machines".
 
 ## Who may change one of them
 
 Every step of the move is proven by these checks, so who builds a step never decides alone that one of them changes. The gate runs `node tools/old-studio-checks.mjs`, which compares the work with `main`.
 
-- **What it holds**: the files named in `tools/old-studio-checks.json`: all of `old-studio/tools/` and `old-studio/tests/`, and two lists in `old-studio/docs/briefs/` that checks read. Also what runs them here: `tools/old-red.mjs`, `tools/old-walk.mjs` and `tools/old-red-known.json`, where one more line makes a red check a known one. It holds itself and its list too.
+- **What it holds**: the files named in `tools/old-studio-checks.json`: all of `old-studio/tools/` and `old-studio/tests/`, and two lists in `old-studio/docs/briefs/` that checks read. Also what runs them here: `tools/old-red.mjs`, `tools/old-walk.mjs` and `tools/old-red-known.json`, where one more line makes a red check a known one,
+  and what shares them out over GitHub's machines and adds them up: `tools/old-split.mjs`, `tools/old-split.json` with the totals, and `tools/old-sum.mjs`. It holds itself and its list too.
 - **What it leaves out**: six programs in `old-studio/tools/` that no check starts or reads. The list names each with its reason. A program that a check starts later is taken out of that part of the list.
 - **What it names**: a line changed or removed, a file removed or moved, a line that switches a check off, and a line that is only added ("added"). A new file is free, and is held once it is on `main`.
 - **How a change is decided**: somebody who did not build the work writes a comment in the pull request, one line a file, or a folder that ends with `/`. Then the checks of the pull request are run again.
