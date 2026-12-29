@@ -1,3 +1,15 @@
+  /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+  offers: VS_SAID, vsFinish, vsKeys, vsOpen, vsStale
+  uses bar.js: say
+  uses settings.js: IN
+  uses documents.js: pagesData, pgData, pgDrawn, pgFaceOf, pgFail, pgFresh, pgNow, pgOne, pgSave, pgSlices, pgThen, tbEntry, tbNew, tbSrc, tbTabs,
+    tbThen
+  uses shared.js: wrote
+  set by documents.js: VS_SAID. Why: VS_SAID is the message with an Undo that still stands for a source. documents.js puts three of its own here (the
+    charts count another table, the kinds of its columns changed, a row that holds a total is counted no more) and empties it when that Undo is
+    pressed; vsStale takes the message down at the source's next change. Whoever takes one of the two out decides who keeps the one message, and
+    offers a call to say one.
+  */
   // ---- earlier versions of a data source (step VS1; docs/briefs/VS1.md): what the one list (PORTAL.verslist, read after the shell) asks of the shell. A source of several tabs is one list, and a
   // moment is the whole source as it stood then, so it is never half of one file and half of another. `line` is a line of PORTAL.versions.lines: { at, of: { a tab's id: its version's id, "" the one in use } }
   function vsTabs(id) { var sid = tbSrc(id), l = tbTabs(sid); return l.length ? l : [{ id: sid, name: "" }]; }

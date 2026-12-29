@@ -131,6 +131,9 @@ uses screen.js: say
   - `objects.js` fills the list `PRESETS` of `model.js` with the names of the shapes as it loads. The name keeps its value, so no "set by" says it.
   - What a downloaded file leaves out begins in one file and ends in another: `guides.js` to the top of `window.js`, and the end of `window.js` to the top of `ownforms.js`. `grow.js` and `forms.js` lie in it whole.
 - **A door adds lines at the top of its file.** The lines a plan's step or `where-every-file-goes.md` names are counted without the door.
+- **The shell.** `shell/languages.js` is no part of the joined script: it is a script of its own (`shell-words`) that shares no name with the 20 files and hands its lists over by one call, `PORTAL.shell.lang.give` (`speak.js`). It has no door.
+  Several files write into the same lists and tables without giving the name another value (`ROUTES`, `VIEWS`, `pagesData`, `slideList`, `decks`): a door shows who uses them, not who fills them. Whoever takes one of these files out looks for that by hand.
+  What one file asks of another through `PORTAL.shell` is in no door of the shell either: its row in the one list has no `through`, as the chart engine's has.
 
 ### What a moving step has to know, beyond the bridge
 

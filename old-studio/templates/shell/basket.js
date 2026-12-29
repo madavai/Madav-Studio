@@ -1,3 +1,12 @@
+  /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+  offers: bkPaint
+  uses head.js: current, el, icon, ROUTES
+  uses bar.js: barKind, CAN, editors, say
+  uses documents.js: pgBlank, pgEdit
+  uses slides.js: SL_MAX, slAsk, slideList, slMake, slOn, slPut
+  uses decks.js: decks, DK_MAX, dkOf
+  uses shared.js: wrote
+  */
   // ---- the basket (step OL-SD; the owner's observation 286, chosen idea 2, "Collect while reading": "a floating basket that follows the
   // reader, New dashboard or New slide from it, or add to an existing one"). What it holds and where it is kept is PORTAL.collect
   // (templates/collect.js): this part only draws it. A small pill at the bottom right of every page while the basket holds something:

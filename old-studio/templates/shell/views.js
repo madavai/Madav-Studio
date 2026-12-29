@@ -1,3 +1,12 @@
+  /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+  offers: context, doc, here, host, I18N_SRC, offer, portalHtml, route, SEGCSS, segs, soften, viewHtml
+  uses head.js: COVER, current (set), downloadsReady, el, HOSTED, hosts, icon, label, labelSubs, mounted, providers, ROUTES, SET, used, VIEWS
+  uses bar.js: back, crumbs, editors, fullBtn, fwd, main, MARK, MOON, paintEdit, paintUp, say, shell, SUN, theme
+  uses settings.js: applyPrefs, SEC, viewable
+  uses documents.js: blockOf, docKey, pgWait
+  uses decks.js: ctxKey, edGo (set), edOpen, edSel (set), HIST, histCtx
+  uses shared.js: asPaint, begun
+  */
   // ---- what views get from the shell
   function dataOf(id) { return JSON.parse(document.getElementById(id).textContent); }
   // a text's fingerprint: two 32-bit mixes of every character (cyrb53) and its length; the same text always gives the same fingerprint

@@ -1,3 +1,16 @@
+/* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+offers: COVER, current, downloadsReady, el, HOSTED, hosts, icon, isPage, label, LABELS, labels, labelStamp, labelSubs, mounted, pagesOnly, providers,
+  ROUTES, SET, tellLabels, used, VIEWS
+set by bar.js: current. Why: current says which view shows. A page that does not show is sometimes drawn ahead (PORTAL.shell.mount: the home, a page
+  whose charts another one asks for), and bar.js puts back the view that was there before the drawing. Whoever takes one of the two out decides who
+  keeps the view that shows, and gives mount a way to draw without changing it.
+set by views.js: current. Why: every change of page ends in show() of views.js, which writes here which view shows now. Whoever takes one of the two
+  out decides whether the name moves to views.js, the one that truly changes it, or head.js offers a way to say it.
+set by slides.js: labels. Why: another tab changed the name of a page or a tile, and slides.js, which joins what the tabs keep, takes all the names as
+  joined. Whoever takes one of the two out has head.js hand over its own way to take them, together with labelStamp.
+set by slides.js: labelStamp. Why: the time the names were last changed comes in with them from another tab. It decides whether names from the shared
+  database are newer, so whoever takes one of the two out keeps it in one act with labels.
+*/
 // The shell: the bar on top and the router underneath. It never leaves this page: every view is part of this
 // one file, and moving between them only changes the #name at the end of the address.
 (function () {

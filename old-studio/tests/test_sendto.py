@@ -11,6 +11,8 @@ import shutil
 import subprocess
 import unittest
 
+from engine import doors
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
@@ -20,13 +22,13 @@ def read(*p):
 
 
 def code():
-    """Every page script and stylesheet of templates/, joined."""
+    """Every page script and stylesheet of templates/, joined; a script without its door (engine/doors.py), which names files and is never in the page."""
     out = []
     for base, _, files in os.walk(os.path.join(ROOT, "templates")):
         for n in files:
             if n.endswith((".js", ".css", ".html", ".json")):
                 with open(os.path.join(base, n), encoding="utf-8") as f:
-                    out.append((os.path.relpath(os.path.join(base, n), ROOT), f.read()))
+                    out.append((os.path.relpath(os.path.join(base, n), ROOT), doors.cut(f.read())[1]))
     return out
 
 

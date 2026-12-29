@@ -1,3 +1,33 @@
+  /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+  offers: ctxKey, ctxOf, ctxRename, decks, DK_ADD, DK_ENDS, DK_MAX, dkAdd, dkCount, dkDue, dkEndAt, dkEndFiles, dkEndKeep, dkEndLoad, dkEndMini,
+    dkEndRaw, dkEndsFiles, dkEndsFor, dkEnsure, dkEnsureId, dkEyeOff, dkFilesGone, dkFilesIn, dkFill, dkGet, dkId, dkKeep, dkLookOf, dkNew, dkOf,
+    dkOut, dkOwn, dkOwnIn, dkOwnKeep, dkPut, dkReady, dkRemove, dkRename, dkSetLook, dkThemesIn, dkTidy, dkTrail, docName, edGo, edOpen, edSel, HIST,
+    histCtx, histDo, histRedo, histTell, histUndo, lookApi, nSaid, opCopy, opDuplicate, opEndAdd, opEndAgain, opEye, opLand, opMove, opOrder, opPaste,
+    opRemove, opSection, opTargets, secHolds, slClip, slCount, slEdit, slErase, slHidden, slPack, slShows, slUnpack, slWords, sxOf
+  uses head.js: el, icon, label, LABELS, ROUTES
+  uses bar.js: paintEdit, say
+  uses views.js: here, route
+  uses settings.js: IN, SEC
+  uses documents.js: blockOf, card, closeCards, dashRename, docInto (set), secOf, sxList, tb, tbFigsGone
+  uses themes.js: CO, coIn, coRec, coSrc, endsOf, TH_STD, thOf, thRead
+  uses slides.js: cvKeep, cvMem, cvRead, END_WHY, FILE, ONEREC, recRead, SL_MAX, SL_TITLE, slAsk, slFresh, slGet, slId, slideList (set), slKeep,
+    slName, slNames, slOld, slRename, slRoute, slStore, slThDue, slThemes, slTidy, slWear, slWearOf, tabHold, tabKept, tabMoved, TABS, tabText,
+    tabWhere
+  uses templates.js: slGone, TP_PPI, tpApart, tpMedia, tpPicture, tpRoom, tpSvgUrl
+  uses example.js: exGone
+  uses shared.js: begun, viewer, wrote
+  set by views.js: edGo. Why: edGo is the address the editing screen asked to go to next. When that page comes, views.js reads it, empties it and
+    opens the screen there, so it counts once. Whoever takes one of the two out decides how the wish is handed over: one call that reads and empties
+    it.
+  set by views.js: edSel. Why: edSel is what the editing screen chooses as it opens, and goes with edGo: views.js reads and empties both at the same
+    moment. Whoever takes one of the two out hands them over together.
+  set by slides.js: edGo. Why: a slide made from the editing screen opens there: slMake writes its address here just before it goes to it. Whoever
+    takes one of the two out has decks.js offer a call that asks for the screen at an address.
+  set by archive.js: decks. Why: decks is the list of presentations. One put into Archive or Recently deleted is taken out of it, and one brought back
+    is added and tidied. Whoever takes one of the two out has decks.js offer both, to take out and to put back whole.
+  set by templates.js: edGo. Why: a slide made from a layout with places to fill, or added from the editing screen, opens on that screen: its address
+    is written here just before it is gone to. Whoever takes one of the two out has decks.js offer a call that asks for the screen at an address.
+  */
   // ---- presentations of several slides (piece 7 of the studio; the owner chose "a deck holds your slides"). A presentation
   // is an ordered list of the reader's own slides under a title, kept in this browser (`portal.decks`) and carried by a downloaded
   // HTML file (`decks` in fp-data). A slide stands in one presentation at most; the slides kept before stay slides of
