@@ -42,7 +42,9 @@ Model: `claude-fable-5-2`. The session has the Madav-Studio repository alone, an
   reviewer `session_01R7sWULpsZUusS3ptBsTSMS`, started 16:30.
   The worker's finding (16:30): the check is behind and the app is right. The block's two pages share one browser's clipboard; when their copies meet within 250 ms, one page pastes nothing, as the app's rule wants. No tile stood in a wrong place: one was missing.
   The mend it advises: three lines of `old-studio/tools/check-served.js` (41195, 41196, 41215), so that the two widths copy and paste in turn; no built file changes. The reviewer decides; the coordinator writes the "Check behind" line; then one push.
-  Words (95): its 49 older checks are decided and written (16:27); three small gaps are with its worker for one push.
+  Words (95): passes at `c18b6a1` (16:49); its 49 older checks are decided, written and changed; what the reviewer tried stands on its steps already. It waits for the walk. It and 96 change 11 of the same files: the second takes `main` in.
+  After `move.mjs --only mark` the rows of `brand.js` and `judge.js` in `where-every-file-goes.md` are put right by hand again ("in part").
+  Step 294 (98): the reviewer decided "check behind" (16:47), the line is written, the worker makes the three-line change and pushes once.
   It finds out first whether the check or the app is wrong and tells the coordinator before it mends anything. Then the full walk on GitHub, again until one passes with nothing red and new. Only then pull requests 95 and 96 are merged, each on today's `main`.
 - "Words", step 32 and step 33: brief `docs/briefs/032-words-move-1-of-6.md`, branch `claude/step-32-words-move-1-of-6`, part `packages/ground-words`, `claude-opus-5-6` at `xhigh`; worker `session_01R7sWUN6tWvLoji1CeDWmPK`, started 14:07 UTC; pull request 95, reported built 15:30;
   reviewer `session_01R7sWUMzBC31RtoCg9iL24X`, started 15:31; earlier

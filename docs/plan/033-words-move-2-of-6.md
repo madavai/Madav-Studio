@@ -97,4 +97,18 @@ None.
 
 ## Tried
 
-None.
+29 December 2026, by a reviewer who did not build it, in two looks. Pull request 95, steps 32 and 33 together.
+
+Each of the 19 pieces was read beside the old lines. 31 tables of words were compared letter for letter and in their order, and about two million answers with empty, negative, very large and odd values in three languages.
+One difference was found, in a notice of a kind that does not exist, and mended.
+Built fresh: 108 of `main`'s 121 built files are the same byte for byte, 13 differ, 3 are new. The mark of the rules is `main`'s. The made scripts are read in the right order on the page, in both downloads and in the file's viewer.
+Beside `main` in a browser, in English, French and Spanish: 46 screens, about 212,600 texts in each language, with their colours and fonts: none different, no error.
+The same for the formula help, the columns' filter windows, the editing screen, Settings, presenting, the Download window, two downloaded dashboards and a downloaded presentation through 46 presses.
+5,915 states of filtered tiles, in the app and in a downloaded page: the same words as `main`. These comparisons were made on the commit before the last push, which changed one line of the notices.
+49 older checks were decided as behind, each with its "Check behind" line. With their new lines all 176 check programs give `main`'s count of right answers, with a trap in the place of every missing name: it never fired.
+Of 22 faults put into the moved pieces, 17 were seen by a check and 5 were not; the same checks miss those five on `main`'s old lines too.
+Three small gaps were found and mended: the notice's guard, a rule on the moved lines that nothing held any more (no page, no store, no clock), and three rows of the list of files.
+Eight blocks of the walk were green (FL1, PT1a, FN3, OP1, DA5a, FR-N, Y1, FL2) and eight pressed points (D38, D39, B26, B30, P5, V18, F356, F684).
+GitHub ran the old Studio's unit checks on `c18b6a1`: 208 of 208 files, none new red; four known ones were red beside others and right alone.
+Known limits: nothing holds that the two scripts for the data rules and the filter's days stay out of a downloaded file; a dashboard file grew by 10 KB and a presentation by 17 KB.
+Not tried: the full walk, and a real old browser. The pull request waited for the walk (decision 80).
