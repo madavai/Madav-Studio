@@ -41,6 +41,8 @@ Model: `claude-fable-5-2`. The session has the Madav-Studio repository alone, an
 - **The full walk has passed** (run 52587241642 on `main` at `03caa9d`, 29 December, 18:35 to 19:00 UTC): "Nothing new is red, and every check ran exactly once"; 28 red and known, 8 red beside others and right alone, none new.
   So stage 2 is closed (decision 80), with the program's step, "Figures and dates" and the mended block FX23 in the walk.
   Counting (96) is merged (19:03). Words (95) takes `main` in, lets the program make the lists anew and pushes once; its reviewer looks at that difference; then it is merged.
+- Step 302, the bridge's safety step (decision 81, the owner: "First"): brief `docs/briefs/302-the-bridge-s-scripts-are-strict-and-held-in-a-downloaded-file.md`, branch `claude/step-302-the-bridge-s-scripts-are-strict-and-held-in-a-downloaded-file`, `claude-opus-5-6` at `xhigh`.
+  Its worker is started when Words (95) is merged and this brief is on `main`; it runs alone, and no move starts beside it. The next parts wait for it; which they are stands under "What comes next".
 - "Words", step 32 and step 33: brief `docs/briefs/032-words-move-1-of-6.md`, branch `claude/step-32-words-move-1-of-6`, part `packages/ground-words`, `claude-opus-5-6` at `xhigh`; worker `session_01R7sWUN6tWvLoji1CeDWmPK`, started 14:07 UTC; pull request 95, reported built 15:30;
   reviewer `session_01R7sWUMzBC31RtoCg9iL24X`, started 15:31; earlier
   (14:38: all rows cut and carried in its tree, the long checks running).
@@ -65,6 +67,7 @@ Model: `claude-fable-5-2`. The session has the Madav-Studio repository alone, an
 
 - **Read first:** `docs/reference/how-the-move-goes.md`, "The owner's rules for the move", and "Project rules" in `CLAUDE.md` (decisions 68 to 78). Stability comes first. Every brief names that table to its worker and its reviewer.
 - **Stage 2 is closed** since the full walk passed on 29 December, 19:00 UTC (decision 80). What the coordinator did on 29 December, the two red walks and the proof of the same bytes: `docs/history/the-move-2026-12-29-the-close-of-stage-2.md`. Never close a stage on a red walk.
+- **After the bridge's safety step**: the second half of Words (its moves 3 to 6) and the sheet's own rules first, then the second move of Counting, the switchboard and the first of Formulas, as their "Waits for" allow; up to five side by side, the later of two merged moves always taking `main` in.
 - **Stage 3** (agreed, decision 73). Step 300 is merged (91): `node tools/move.mjs <step>`, on the page "A move with the program".
   It was first, alone: the program for the routine of a move (decision 74), reviewed as hard as the doors' check, tried on "Figures and dates" (steps 30 and 31) before any other part.
   Then one part a brief, never two (decision 75); a worker's notes in a file of its own, listed on the main page by the coordinator (decision 77); up to five workers, never two in one part (decision 72).
