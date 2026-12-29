@@ -1,6 +1,6 @@
 # 285. The guard of older checks also holds the old Studio's check programs
 
-- State: Building
+- State: Done
 - When: Now
 - Agreed: 28 December 2026, "Agree to both"
 - Stage: 2. The knots are opened
@@ -61,4 +61,11 @@ The reports of the reviewers of steps 245 and 265 (their steps' "Tried"). `tools
 
 ## Tried
 
-None.
+29 December 2026, by a reviewer who did not build it. Pull request 74.
+
+The project's own guard is `tools/old-studio-checks.mjs` with its list `tools/old-studio-checks.json`; the gate runs it. The template's `tools/old-checks.mjs` is unchanged.
+On a scratch copy the guard named each of these and ended red: a line changed in `check-served.js`; a check program removed, renamed, moved and edited, emptied or made a link to nothing; a line only added to an older test;
+a line that switches a check off; a line added to `tools/old-red-known.json`; the whole `old-studio/tests/` folder moved; the guard's own list emptied in the same work. A new check program and a new test file were free.
+A comment `Check behind: <file>: <the reason>` freed its file; one without a reason, or for another file, did not. The guard cannot tell who wrote the comment: that is held by the rule, as in the template's guard.
+It holds all of `old-studio/tools/` but six files no check starts or reads, all of `old-studio/tests/`, and `tools/old-red.mjs`, `tools/old-red-known.json` and `tools/old-walk.mjs`.
+The tools' tests 190 of 190, the types, the shape check and the gate (30 seconds, the guard 0.04) pass. Not tried: a real comment freeing a real pull request on GitHub's machine.
