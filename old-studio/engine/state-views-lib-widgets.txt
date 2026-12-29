@@ -1,0 +1,37 @@
+# Made by `python3 -m engine.doors --write`, never changed by hand.
+# What lies on LIVE, the object every file of templates/views/lib/widgets.js is handed: each field, who puts it there, who reads it or takes it away.
+# 28 fields, 17 of them touched by more than one file, 3 put by several.
+bare | put by not seen | read by heads.js
+bmd | put by reading.js | read by reading.js
+ctl | put by model.js | read by model.js, kpi.js
+drill | put by not seen | read by lines.js, kpi.js, reading.js, standing.js
+eng | put by not seen | read by kpi.js, hand.js, heads.js, reading.js, markmenu.js, standing.js, window.js, handon.js, options.js
+hand | put by model.js | read by model.js, hand.js
+hears | put by kpi.js | read by kpi.js
+hid | put by several: lines.js, standing.js | read by lines.js, standing.js
+inbox | put by not seen | read by kpi.js, heads.js, reading.js
+keptNow | put by heads.js | read by heads.js
+keptRaw | put by heads.js | read by heads.js
+laid | put by kpi.js | read by kpi.js, reading.js
+mk | put by forms.js | read by forms.js, reading.js
+opened | put by kpi.js | read by kpi.js
+ord | put by standing.js | read by reading.js, standing.js
+pages | put by not seen | read by model.js, kpi.js, hand.js, heads.js, reading.js, window.js
+pv | put by several: pivots.js, standing.js | read by pivots.js, standing.js
+shown | put by kpi.js | read by kpi.js, twotabs.js, hand.js, heads.js, reading.js
+slice | put by not seen | read by kpi.js, reading.js, standing.js, options.js
+stayed | put by kpi.js | read by kpi.js
+step | put by kpi.js | read by kpi.js, hand.js
+tab | put by not seen | read by kpi.js, twotabs.js, hand.js, heads.js, reading.js, way.js
+tabFocus | put by kpi.js | read by kpi.js
+two | put by several: kpi.js, standing.js | read by kpi.js, reading.js, standing.js
+wake | put by hand.js | read by nobody
+waking | put by not seen | read by reading.js
+what | put by not seen | read by model.js, kpi.js, options.js
+xfo | put by options.js | read by options.js
+not seen: views/lib/widgets/model.js, line 642: LIVE handed on or given whole
+not seen: views/lib/widgets/standing.js, line 66: a field whose name is put together
+not seen: views/lib/widgets/standing.js, line 66: a field whose name is put together
+not seen: views/lib/widgets/standing.js, line 66: a field whose name is put together
+not seen: views/lib/widgets/standing.js, line 85: a field whose name is put together
+not seen: views/lib/widgets/standing.js, line 85: a field whose name is put together
