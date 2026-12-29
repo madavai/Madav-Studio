@@ -6,16 +6,16 @@ It is for agents. The owner reads his own page, which takes "In one line" and "W
 
 - The report's link: https://claude.ai/artifact/22nGnXG1HKZp1EWAY2MzG3 (slug `0858c84a-68d0-4f09-8815-00a196a638bc`)
 - The Studio's link, where the owner sees the product (step 244): https://claude.ai/artifact/ALnimdxuPuTZs278jcpFXE
-  (slug `4ba58e3d-50de-4c49-af52-592a7e00b159`, version `1798493073-90f1` of 28 December 2026: the Studio built from the copy, stage 1).
+  (slug `4ba58e3d-50de-4c49-af52-592a7e00b159`, version `1798531865-de78` of 29 December 2026: the Studio built from `main` at `4580e47`, stage 2; `index.html` alone was renewed, the example's files are the same).
 
 ## In one line
 
-Stage 2, the knots are opened, is nearly through: the doors of all five scripts are merged. Step 29 is built later, with each thing (decision 79). The full walk on GitHub closes the stage.
-GitHub now tests every change by itself. Stage 3 is agreed and starts when stage 2 has closed.
+Stage 2, the knots are opened, is closed: every file of the five scripts has its door, and the built Studio is the same as before, file for file.
+Stage 3, the ground is drawn out, is being built: the program for the routine of a move is merged (step 300), and the first real move, "Figures and dates", is next. GitHub tests every change by itself.
 
 ## Which build
 
-The move: the Studio that exists is moved into this project, into three tiers, in TypeScript. Stage 2 of 11, "The knots are opened", is being built.
+The move: the Studio that exists is moved into this project, into three tiers, in TypeScript. Stage 3 of 11, "The ground is drawn out", is being built.
 
 ## Who coordinates
 
@@ -37,9 +37,11 @@ Model: `claude-fable-5-2`. The session has the Madav-Studio repository alone, an
 
 ## Running
 
-- Step 300, the program for the routine of a move: its brief is `docs/briefs/300-a-program-does-the-routine-part-of-a-move.md`, branch `claude/step-300-a-program-does-the-routine-part-of-a-move`, `claude-opus-5-6` at `high`.
-  No worker runs yet: its worker is started when the full walk has closed stage 2 (run 52468849575 on `main` at `17a9202`, started 06:59 UTC), and its session is written here then.
-  All of stage 2's sessions are archived.
+- "Figures and dates", step 30 and step 31, the first real move and the program's first use: brief `docs/briefs/030-figures-and-dates-move-1-of-2.md`, branch `claude/step-30-figures-and-dates-move-1-of-2`, `claude-opus-5-6` at `xhigh`.
+  Its worker is started when this brief is on `main`, and its session is written here then. Its reviewer: the same model and effort, started the moment the worker reports built; it opens the screens in a browser.
+  It changes the built Studio, so it runs the walk blocks and pressed points of its part. Rows the program refuses and that cannot leave yet stay behind and are written on the step.
+  Its notes go to `docs/reference/notes/ground-figures.md`; the coordinator adds the one line on `how-the-move-goes.md` that names it, with these papers' next.
+  The sessions of the program's step are archived.
 
 - A worker's session cannot stop with a commit that is not pushed: ask a worker to commit only when all is decided, so that it pushes once.
 - Merge each with a message of its own (`commit_title`, `commit_message`): a squash takes the commits' words, and "[skip ci]" in them stops the job on `main` that keeps GitHub's installs.
@@ -54,13 +56,16 @@ Model: `claude-fable-5-2`. The session has the Madav-Studio repository alone, an
 ## What comes next
 
 - **Read first:** `docs/reference/how-the-move-goes.md`, "The owner's rules for the move", and "Project rules" in `CLAUDE.md` (decisions 68 to 78). Stability comes first. Every brief names that table to its worker and its reviewer.
-- **To close stage 2**, in this order:
-  1. Done: the doors of all five scripts are merged (81, 82, 84, 85, 83).
-  2. Done: step 29 left stage 2 on the owner's word, "With each thing later" (decision 79). It stands in stage 4, and its cut is read back with that stage's details.
-  3. The full walk on GitHub, on `main`: Actions, "full walk", "Run workflow" (a session starts it with the workflow's dispatch; the button itself was never pressed). Nothing new red: stage 2 is closed. The next stage never starts while a walk runs.
-     Red now and then, known and each a step for later: steps 287, 288, 290, 291 and 294 to 299. A walk red for one of those alone is run again.
-  4. The Studio's link is renewed (decision 56), as written below, and the owner gets one list of what stage 2 completed, with the count of merges: papers and work (decision 68).
-- **Then stage 3** (agreed, decision 73). Step 300 first, alone: the program for the routine of a move (decision 74), reviewed as hard as the doors' check, tried on "Figures and dates" (steps 30 and 31) before any other part.
+- **Stage 2 is closed** (29 December 2026, 08:08 UTC), on these grounds:
+  1. The doors of all five scripts are merged (81, 82, 84, 85, 83), and step 29 left the stage on the owner's word (decision 79).
+  2. The built Studio is the same, byte for byte, as when the full walk was last green (run 52445826778 on `3a1920d`, 04:04 UTC): built anew at `3a1920d` and at `main` `4580e47`, all 117 files of `old-studio/site` compared,
+     one mark over them all: `13ef55a0…e63` for both. The walk's own program did not change between the two. By decision 62 the walk could have been left out.
+  3. The full walk ran twice on GitHub all the same (runs 52468849575 on `17a9202` and 52473800011 on `4580e47`): everything ran exactly once, and the one red called new in both is the block FX23 of the app page, step 294, known as red now and then.
+     It was red in both, with the same two lines ("a tile pasted takes the first hole it fits"). The bytes are the same, so the doors are not its cause; it is written on step 294. It is on no list of known ones yet, so every full walk that meets it says "did not pass".
+  4. The Studio's link is renewed (08:11 UTC, decision 56); the page was opened in a browser first, served as the link serves it: no error, the home screen shows. The owner was given the list of what stage 2 completed.
+     Opened as a file from the disk the page shows errors of letters: it must be served as UTF-8, as the link does.
+- **Stage 3** (agreed, decision 73). Step 300 is merged (91): `node tools/move.mjs <step>`, on the page "A move with the program".
+  It was first, alone: the program for the routine of a move (decision 74), reviewed as hard as the doors' check, tried on "Figures and dates" (steps 30 and 31) before any other part.
   Then one part a brief, never two (decision 75); a worker's notes in a file of its own, listed on the main page by the coordinator (decision 77); up to five workers, never two in one part (decision 72).
   Stage 3's order stands on its steps' "Waits for": 30 first; words (32) and counting (38) after it; some parts can run side by side.
 - **How each step is checked** (decision 71): GitHub runs the unit checks; no session runs them or the walk by hand. The same built Studio as `main`, byte for byte: no walk and no pressed point. A step that changes the built Studio runs the walk blocks and points of its part.
@@ -69,8 +74,9 @@ Model: `claude-fable-5-2`. The session has the Madav-Studio repository alone, an
   Written to slowly, a few plain lines, one thing at a time, only when a step is merged or a decision is his. He is no developer: an architect's advice, with the risk named in detail before anything else.
   A fault found on the way is written down as a step for after the move and he is not asked, unless it is highly critical. `CLAUDE.md` and `AGENTS.md` change only on his yes to the exact lines.
   A prompt that waits blocks the coordinator: use it only while he is in the chat. He asked not to get the measured time of every step.
+- A papers branch is used once: after its squash it cannot be pushed again without force, which is refused. Take a new name each time (`claude/coordinator-4-papers-2`, `-3`).
 - Papers wait on a branch `claude/coordinator-<number>` and go to `main` with the next merged step; a brief whose worker starts now, or a handover, goes at once (decision 68). Every pull request waits about 14 minutes for the unit checks, papers too (decision 76).
-  Merges since decision 68: work 63, 74, 76, 72, 62, 81, 82, 84; papers 71, 73, 75, 77, 79, 80, 86, 87, 88, 89 and the papers of steps 16 to 24; work 85, 83. Before it, the third coordinator merged ten of papers one by one, and was corrected.
+  Merges since decision 68: work 63, 74, 76, 72, 62, 81, 82, 84; papers 71, 73, 75, 77, 79, 80, 86, 87, 88, 89, 90; work 85, 83, 91. Before it, the third coordinator merged ten of papers one by one, and was corrected.
 - A worker's start: the guard takes a step that is Ready or Building and wants every step before it Building on `main`. So mark a batch Building in one pull request, then start its workers.
 - The Studio's link is renewed after each stage that has closed, the same artifact: `python3 -m engine build` and `python3 -m engine artifact` in `old-studio/`,
   then the files `index.html` (from `.artifacts/dtc-portal.html`), `example/brenvo.json.gz` (unpacked first: an artifact refuses gz bytes) and `example/brenvo.v`,
@@ -110,6 +116,9 @@ Handed over by `session_01R7sWUKtjTrxHvv2aTGpWhh`. What this page held before: `
 None.
 
 ## Questions waiting for their step
+
+- For the program of step 300, with the next papers: one line on "A move with the program" that `remembers` does not see `Object.assign` on a function brought in from another file, nor an object's own `map` that keeps something on what it is given.
+- After "Figures and dates": how much of the routine did the program really take? It cuts 16 of stage 3's 164 stretches as the plan's lines stand. If it does not help, it is taken out again (decision 74), and the owner is told plainly either way.
 
 - Two, for steps 48 and 216 and for the step that takes the old page builder away, stand at the end of `docs/history/handover-the-move-2026-12-28-second.md`.
 - For the brief of the step that builds the shell: the guard of the tiers refuses a name put together as it runs in `apps/` too.

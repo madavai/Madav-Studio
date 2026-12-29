@@ -9,6 +9,9 @@
 (not agreed yet: read back to the owner when its stage comes)
 
 Block FX23 of the walk (line 41164 of the walk on 29 December 2026) is red by turns, alone too: in 2 of 7 full walks on GitHub and in 1 of 12 runs in a session. It is on no list.
+It was red again in both full walks that closed stage 2 (29 December 2026, runs 52468849575 and 52473800011), each time by
+"a tile pasted takes the first hole it fits" and "a table added from the insert bar stands in the first free place".
+The built Studio was the same, byte for byte, as in the four green walks before.
 
 It is found out whether the check is behind or the app is wrong, and it is mended or listed with its reason. The move comes first (decision 70).
 
