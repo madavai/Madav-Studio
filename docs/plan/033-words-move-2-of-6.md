@@ -83,6 +83,10 @@ One small move: the rows of the list are taken from the copy and put at their ne
 
 None.
 
+### Rows that stay (29 December 2026: untouched, each until the step named; the full lines stand in pull request 95)
+
+- Row 5 (`judge.js`), in part: its words in three languages have moved. Lines 460-644 stay: a rule's sentence is put together and read back by the rule's own cleaner, tables and finders. With `judge.js`, to `packages/ground-counting`.
+
 ### Turned down, and why
 
 None.

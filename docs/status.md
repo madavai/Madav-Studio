@@ -43,16 +43,14 @@ Model: `claude-fable-5-2`. The session has the Madav-Studio repository alone, an
   Counting (96) is merged (19:03). Words (95) takes `main` in, lets the program make the lists anew and pushes once; its reviewer looks at that difference; then it is merged.
 - Step 302, the bridge's safety step (decision 81, the owner: "First"): brief `docs/briefs/302-the-bridge-s-scripts-are-strict-and-held-in-a-downloaded-file.md`, branch `claude/step-302-the-bridge-s-scripts-are-strict-and-held-in-a-downloaded-file`, `claude-opus-5-6` at `xhigh`.
   Its worker is started when Words (95) is merged and this brief is on `main`; it runs alone, and no move starts beside it. The next parts wait for it; which they are stands under "What comes next".
-- "Words", step 32 and step 33: brief `docs/briefs/032-words-move-1-of-6.md`, branch `claude/step-32-words-move-1-of-6`, part `packages/ground-words`, `claude-opus-5-6` at `xhigh`; worker `session_01R7sWUN6tWvLoji1CeDWmPK`, started 14:07 UTC; pull request 95, reported built 15:30;
-  reviewer `session_01R7sWUMzBC31RtoCg9iL24X`, started 15:31; earlier
-  (14:38: all rows cut and carried in its tree, the long checks running).
-  Decided: row 3 of the first Words move (two tables of sentences in `cells.js`) stays, untouched, until `cells.js` moves: 27 older checks and the mark of the rules stay as they are. Of `brand.js` and `judge.js` a part stays. About 24 older checks wait for its reviewer.
+- "Words", step 32 and step 33: pull request 95, head `ef29cd9` (19:58 UTC), which holds today's `main` with Counting; worker `session_01R7sWUN6tWvLoji1CeDWmPK`, reviewer `session_01R7sWUMzBC31RtoCg9iL24X` (both `claude-opus-5-6` at `xhigh`).
+  It passed its review at `c18b6a1`; the reviewer now looks at the difference of taking `main` in. When it says "passes" and both required checks are green on `ef29cd9`: merge it, then its papers (the steps Done; "Tried" and the rows that stay stand on them already; the brief `docs/briefs/032-` deleted), archive both sessions.
+  To know: taking `main` in, the worker had to give the bridge's list (`names.json`) the lists of both sides by hand, because `bridge.mjs --write` loses "moved, was" of the other side and `--check` does not see it. It is point 5 of the brief of step 302.
   Their old files do not meet, but both change the same made lists (`names.json`, `scripts.json`, `where-every-file-goes.md`, the lock file). So: whichever is merged second merges `main` first, lets the program make the lists anew, pushes once,
   and its reviewer looks at that difference. Never merge a pull request whose head does not hold today's `main` when another move was merged since: GitHub does not test the two together by itself.
   How a move's older checks go (37 on the first move): the worker names each with its line and changes none; the reviewer decides; the coordinator writes the "Check behind" lines in one comment, one line a file; then the worker changes exactly those and pushes once.
 
-- Words at 15:30: 19 of 20 rows moved (18 cut by hand and carried by the program), `brand.js` and `judge.js` in part. 48 old check programs are red, 49 files would need 67 lines, none changed: the reviewer decides, the coordinator writes the lines.
-  An old fault found, for a step after the move: `fhow.js` names the part `base` twice, so the card of LOG says OFFSET's words. Two limits of the tools: `--only mark` marks a stretch as moved whole where a part stays; the bridge's builder writes accents as signs.
+- An old fault for a step after the move, not written as a step yet: `fhow.js` names the part `base` twice, so the card of LOG says OFFSET's words; LOG's own words left the code with the move and stand in `docs/reference/notes/ground-words.md`.
 - A worker's session cannot stop with a commit that is not pushed: ask a worker to commit only when all is decided, so that it pushes once.
 - Merge each with a message of its own (`commit_title`, `commit_message`): a squash takes the commits' words, and "[skip ci]" in them stops the job on `main` that keeps GitHub's installs.
 

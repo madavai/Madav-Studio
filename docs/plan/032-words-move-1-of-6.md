@@ -82,6 +82,11 @@ One small move: the rows of the list are taken from the copy and put at their ne
 
 None.
 
+### Rows that stay (29 December 2026: untouched, each until the step named; the full lines stand in pull request 95)
+
+- Row 2 (`brand.js`), in part: `own`, `dress`, `adminOwn`, `siteOwn`, `siteFoot`, `merged`, `texts`, `jsonEnd`, `setNames`, `accent`, `worn`, `appOf`, `split`, `setAll` and what runs as the script loads stay: they read what the browser keeps and write into the page's own texts. With the rest of `brand.js`.
+- Row 3 (`cells.js`, its two tables of sentences), whole: it could go, and stays by decision until `cells.js` itself moves: 27 more older checks would have needed a line, and the mark of the rules would have changed.
+
 ### Turned down, and why
 
 None.
