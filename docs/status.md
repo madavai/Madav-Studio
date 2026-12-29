@@ -85,8 +85,8 @@ The second, `session_01R7sWUJM9Pfy2V8BvR8bPLL`, has stopped: it starts, merges a
   - The coordinator speeds up without asking wherever the stability of the solution is not at risk, and says what it changed with the next merge.
 - The owner approved the ten steps of stage 1 and agreed to steps 285 and 286 on 28 December 2026 ("Approve all ten", "Agree to both").
   Step 285 is Ready, early in stage 2: it is briefed when one of the two workers is free. Step 286 is for stage 9.
-- The red checks (decision 60): steps 246 to 283 are Wish, each placed in a stage: 252, 254 and 260 at the end of stage 3; 261 at the end of stage 6; the checks that are behind or red only under load in stage 9; 250, 262, 263, 264 and 283 in stage 11.
-  Each is read back and agreed when its stage comes.
+- Stage 3 is agreed (decision 73): steps 30 to 64 are Ready and start when stage 2 has closed; steps 252, 254 and 260 went to stage 11.
+  The red checks (decision 60), each Wish and read back when its stage comes: 261 at the end of stage 6; those behind or red only under load in stage 9; 250, 262, 263, 264 and 283 in stage 11.
 - The Studio's link is renewed after each stage that has closed, the same artifact: `python3 -m engine build` and `python3 -m engine artifact` in `old-studio/`,
   then the files `index.html` (from `.artifacts/dtc-portal.html`), `example/brenvo.json.gz` (unpacked first: an artifact refuses gz bytes) and `example/brenvo.v`,
   with the abilities of `old-studio/portal.config.json` declared after it. What the two commands write in `old-studio/` is not committed. The old Studio's own link is another artifact and is never touched.

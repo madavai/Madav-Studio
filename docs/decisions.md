@@ -93,3 +93,5 @@ A big one, hard to undo or long discussed, has a page with its reasons in `docs/
     The unit checks are run by GitHub on the pull request, never by hand in a session, once step 284 is on `main` (decisions 64 and 65). A worker and a reviewer run only what reads the files a step changed. The coordinator's briefs of steps 9 and 10 asked for more than that: its fault.
 72. 29 December 2026: up to five workers at once: "increase 3 worker sessions to 5 ... It is not mandatory to have 5 sessions all the time. I will leave it to your decision, as long as you are able to run 5 sessions without putting each other at risk and you are able to manage."
     The coordinator chooses how many, never two in the same files or the same joined script, and fewer when the seven-day limit or its own memory calls for it.
+73. 29 December 2026: stage 3, "The ground is drawn out", is agreed as read back: the 35 moves of steps 30 to 64 into thirteen parts of the ground, nothing a person sees changed: "yes".
+    Its three mends of red checks (steps 252, 254 and 260) go after the move, by decision 70. It starts when stage 2 has closed.

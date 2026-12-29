@@ -1,8 +1,8 @@
 # 260. A red check: TE2f, a word found and replaced in a large sheet
 
 - State: Wish
-- When: Next
-- Stage: 3. The ground is drawn out
+- When: Later
+- Stage: 11. After the move
 
 ## What we agreed
 

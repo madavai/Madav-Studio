@@ -1,7 +1,8 @@
 # 34. Words: move 3 of 6
 
-- State: Wish
+- State: Ready
 - When: Next
+- Agreed: 29 December 2026, "yes"
 - Stage: 3. The ground is drawn out
 - Waits for: 17, 33
 

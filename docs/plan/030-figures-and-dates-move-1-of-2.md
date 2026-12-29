@@ -1,7 +1,8 @@
 # 30. Figures and dates: move 1 of 2
 
-- State: Wish
+- State: Ready
 - When: Next
+- Agreed: 29 December 2026, "yes"
 - Stage: 3. The ground is drawn out
 - Waits for: 4, 5, 7, 9, 10, 13, 25, 26
 
