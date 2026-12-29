@@ -11,7 +11,7 @@ It is for agents. The owner reads his own page, which takes "In one line" and "W
 ## In one line
 
 Stage 2, the knots are opened, is closed: every file of the five scripts has its door, and the built Studio is the same as before, file for file.
-Stage 3, the ground is drawn out, has begun with step 300, the program for the routine of a move. GitHub tests every change by itself.
+Stage 3, the ground is drawn out, is being built: the program for the routine of a move is merged (step 300), and the first real move, "Figures and dates", is next. GitHub tests every change by itself.
 
 ## Which build
 
@@ -37,17 +37,11 @@ Model: `claude-fable-5-2`. The session has the Madav-Studio repository alone, an
 
 ## Running
 
-- Step 300, the program for the routine of a move: worker `session_01R7sWULg5VLdHGcfphjWhCA` (`claude-opus-5-6` at `high`, started 08:09 UTC), branch `claude/step-300-a-program-does-the-routine-part-of-a-move`,
-  brief `docs/briefs/300-a-program-does-the-routine-part-of-a-move.md`. Pull request 91, head `b0cd753`, reported built at 09:07 UTC; reviewer `session_01R7sWUJtZWht76BM3Famatz` (`claude-opus-5-6` at `high`, started 09:07).
-  Both were told "The locks are on". The command is `node tools/move.mjs <step>`. Decided by the coordinator on the worker's question: a piece cut out of a joined script answers under one new name on the bridge, beginning with `cut`,
-  and the old file keeps one thin line a function; five conditions, each held by a test (only functions, the order of loading proven, downloaded files, the names counted, the page says it).
-  The worker's doubts, given to the reviewer to judge: on the plan's lines the program cuts 16 of stage 3's 164 stretches, 60 wait for the worker to give the lines, 88 are refused (35 for values);
-  old checks that load one old script alone turn red when a piece leaves it (13 of 56 in the trial); each made script holds its own copy of its part, so a store two pieces share would be doubled.
-  The reviewer's first verdict (09:26 UTC): gaps, nine points, sent to the worker at 09:27 to mend in the same pull request with one push; the program is worth keeping and its way holds.
-  The gaps: a thin line is another function than the piece's own (listeners, `instanceof`); the order of loading unproven for a piece that goes after its script; what a piece hangs not always seen; three smaller wrong cuts; a crash for a sentence;
-  a guard no test holds; the built page's files not listed; and, decided by the coordinator, a file that stands in two made scripts is refused. Of the ten rows of the first move of "Figures and dates" only 2 and 9 go the whole way today.
-  When the reviewer has judged them: the owner is told at the merge, in plain words, how much of the routine the program really takes.
-  All of stage 2's sessions are archived. "Figures and dates" waits for it: it is the program's first real use, and its brief is written when step 300 is merged.
+- "Figures and dates", step 30 and step 31, the first real move and the program's first use: brief `docs/briefs/030-figures-and-dates-move-1-of-2.md`, branch `claude/step-30-figures-and-dates-move-1-of-2`, `claude-opus-5-6` at `xhigh`.
+  Its worker is started when this brief is on `main`, and its session is written here then. Its reviewer: the same model and effort, started the moment the worker reports built; it opens the screens in a browser.
+  It changes the built Studio, so it runs the walk blocks and pressed points of its part. Rows the program refuses and that cannot leave yet stay behind and are written on the step.
+  Its notes go to `docs/reference/notes/ground-figures.md`; the coordinator adds the one line on `how-the-move-goes.md` that names it, with these papers' next.
+  The sessions of the program's step are archived.
 
 - A worker's session cannot stop with a commit that is not pushed: ask a worker to commit only when all is decided, so that it pushes once.
 - Merge each with a message of its own (`commit_title`, `commit_message`): a squash takes the commits' words, and "[skip ci]" in them stops the job on `main` that keeps GitHub's installs.
@@ -70,7 +64,8 @@ Model: `claude-fable-5-2`. The session has the Madav-Studio repository alone, an
      It was red in both, with the same two lines ("a tile pasted takes the first hole it fits"). The bytes are the same, so the doors are not its cause; it is written on step 294. It is on no list of known ones yet, so every full walk that meets it says "did not pass".
   4. The Studio's link is renewed (08:11 UTC, decision 56); the page was opened in a browser first, served as the link serves it: no error, the home screen shows. The owner was given the list of what stage 2 completed.
      Opened as a file from the disk the page shows errors of letters: it must be served as UTF-8, as the link does.
-- **Stage 3** (agreed, decision 73). Step 300 first, alone: the program for the routine of a move (decision 74), reviewed as hard as the doors' check, tried on "Figures and dates" (steps 30 and 31) before any other part.
+- **Stage 3** (agreed, decision 73). Step 300 is merged (91): `node tools/move.mjs <step>`, on the page "A move with the program".
+  It was first, alone: the program for the routine of a move (decision 74), reviewed as hard as the doors' check, tried on "Figures and dates" (steps 30 and 31) before any other part.
   Then one part a brief, never two (decision 75); a worker's notes in a file of its own, listed on the main page by the coordinator (decision 77); up to five workers, never two in one part (decision 72).
   Stage 3's order stands on its steps' "Waits for": 30 first; words (32) and counting (38) after it; some parts can run side by side.
 - **How each step is checked** (decision 71): GitHub runs the unit checks; no session runs them or the walk by hand. The same built Studio as `main`, byte for byte: no walk and no pressed point. A step that changes the built Studio runs the walk blocks and points of its part.
@@ -81,7 +76,7 @@ Model: `claude-fable-5-2`. The session has the Madav-Studio repository alone, an
   A prompt that waits blocks the coordinator: use it only while he is in the chat. He asked not to get the measured time of every step.
 - A papers branch is used once: after its squash it cannot be pushed again without force, which is refused. Take a new name each time (`claude/coordinator-4-papers-2`, `-3`).
 - Papers wait on a branch `claude/coordinator-<number>` and go to `main` with the next merged step; a brief whose worker starts now, or a handover, goes at once (decision 68). Every pull request waits about 14 minutes for the unit checks, papers too (decision 76).
-  Merges since decision 68: work 63, 74, 76, 72, 62, 81, 82, 84; papers 71, 73, 75, 77, 79, 80, 86, 87, 88, 89, 90; work 85, 83. Before it, the third coordinator merged ten of papers one by one, and was corrected.
+  Merges since decision 68: work 63, 74, 76, 72, 62, 81, 82, 84; papers 71, 73, 75, 77, 79, 80, 86, 87, 88, 89, 90; work 85, 83, 91. Before it, the third coordinator merged ten of papers one by one, and was corrected.
 - A worker's start: the guard takes a step that is Ready or Building and wants every step before it Building on `main`. So mark a batch Building in one pull request, then start its workers.
 - The Studio's link is renewed after each stage that has closed, the same artifact: `python3 -m engine build` and `python3 -m engine artifact` in `old-studio/`,
   then the files `index.html` (from `.artifacts/dtc-portal.html`), `example/brenvo.json.gz` (unpacked first: an artifact refuses gz bytes) and `example/brenvo.v`,
@@ -121,6 +116,9 @@ Handed over by `session_01R7sWUKtjTrxHvv2aTGpWhh`. What this page held before: `
 None.
 
 ## Questions waiting for their step
+
+- For the program of step 300, with the next papers: one line on "A move with the program" that `remembers` does not see `Object.assign` on a function brought in from another file, nor an object's own `map` that keeps something on what it is given.
+- After "Figures and dates": how much of the routine did the program really take? It cuts 16 of stage 3's 164 stretches as the plan's lines stand. If it does not help, it is taken out again (decision 74), and the owner is told plainly either way.
 
 - Two, for steps 48 and 216 and for the step that takes the old page builder away, stand at the end of `docs/history/handover-the-move-2026-12-28-second.md`.
 - For the brief of the step that builds the shell: the guard of the tiers refuses a name put together as it runs in `apps/` too.

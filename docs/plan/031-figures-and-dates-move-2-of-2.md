@@ -1,7 +1,7 @@
 # 31. Figures and dates: move 2 of 2
 
-- State: Ready
-- When: Next
+- State: Building
+- When: Now
 - Agreed: 29 December 2026, "yes"
 - Stage: 3. The ground is drawn out
 - Waits for: 30
