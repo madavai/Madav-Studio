@@ -1,6 +1,6 @@
 # 38. Counting: move 1 of 5
 
-- State: Building
+- State: Done
 - When: Now
 - Agreed: 29 December 2026, "yes"
 - Stage: 3. The ground is drawn out
@@ -80,6 +80,16 @@ One small move: the rows of the list are taken from the copy and put at their ne
 
 None.
 
+### Rows that stay (29 December 2026: untouched, each until the step named; the full lines stand in pull request 96)
+
+- Row 1, in part: `leverOf`, `zoomOf`, `morphOf`, `storyOf`, `ticksOf`, `queueOf`, `relayOf`, `benchOf`, `spendOf`, `basketOf`, `reviewsOf`, `wpOf`, `NOTUP`: they write a member's figure through `PORTAL.exact.cell` and `PORTAL.motion`, or ask what the drawing asks. With step 88.
+- Row 2, in part: `frame`, `phrase`, `aim`, `hitOf`, `recordOf`, `fewOf`, `starsOf`, `oneIn`, `lapsOf`, and what is set while the script loads. With step 88.
+- Row 3, in part: `series`, `ahead`, `pairs`, `daysTo`, `poly`, `along`: the forecast writes a member's figure, the rest is the drawing's. With step 88.
+- Rows 4, 5 and 6 (series, sort, a table as figures), whole: they ask the table's rules in `cells.js`. With step 43, or right after it.
+- Row 8 (the exact adding), whole: `PORTAL.exact.on` is a live switch that `add` reads at every addition; a moved `add` would not hear it. With step 40 (`views/lib/widgets/lines.js`).
+- Row 9 (rows filtered, searched and ordered), whole: it asks `PORTAL.filters`, `names`, `ledger`, `sources` and `kpiHost`. Right after step 41; three small rules of days of `sources.js` move only with step 136.
+- Row 10 (which word a total needs), whole: it asks the reader's rule of a rate and the language in use. After steps 48 and 37.
+
 ### Turned down, and why
 
 None.
@@ -94,4 +104,17 @@ None.
 
 ## Tried
 
-None.
+29 December 2026, by a reviewer who did not build it, in three looks. Pull request 96.
+
+Each piece was read beside the old lines, and 1.75 million answers were compared in three time zones, with empty, negative, very large and very small values, odd types and names and figures of other languages.
+One difference: `level`, handed something that is no chart description, threw before and answers now; nothing in the app hands it one. What `PORTAL.blocks` (184 names) and `PORTAL.dive` (14) offer is the same.
+All 134 living blocks were drawn, read and written flat by both builds: over a million comparisons, none different.
+Built fresh: 117 of `main`'s 121 built files are the same byte for byte; `index.html`, `sw.js`, `shell-blocks` and `shell-dive` differ, four made scripts are new, and they come before the script that asks them on the page and in both downloaded files.
+In a browser beside `main`, into the shadow roots: 121,554 elements, none different in words, place, size or path, no error: home, four slides with 36 blocks, the editing screen with a target typed and undone, the presentation,
+a dashboard with 36 blocks, filtered, ten charts dived into and back up, a downloaded presentation and dashboard. "Cards by status" was seen on a slide and a dashboard.
+All 176 old check programs ran with something that notes who asks for a name that left: two do. Three older checks were behind and are changed as decided, each with its "Check behind" line: `check-blocks` (217 right, as on `main`), `check-dive` (10),
+and `test_blocks`, which had stayed green and held less. 29 functions broken one at a time: the changed checks see what `main`'s see.
+Three gaps were found and mended in the same pull request: `test_blocks`; 13 edges the part's tests did not see; two reasons and one name in the papers.
+Six blocks of the walk, five pressed points (B60, F202, F333, F417, F721) and the budget of calls: right. The rows that stay are untouched and their reasons true. All 21 thin lines written as `G.PORTAL` by hand are right.
+GitHub ran the old Studio's unit checks on `2f30438`: 208 of 208 files, none new red; three known ones were red beside others and right alone.
+Not tried: the full walk. Known limits: two breaks of the part's tests can change an answer on input the app never gives (a month such as "2026-13" in `paceOf`; a chart with two groupings of its own asked with none used in order); the pieces answer both as before.
