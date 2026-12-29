@@ -1,0 +1,22 @@
+{
+  "what": "The files of the old Studio that are checks, or that its checks run by or read, and the programs that run them here, for tools/old-studio-checks.mjs. A name that ends with / is a whole folder. What is new in a folder is held from then on.",
+  "hold": [
+    "old-studio/tools/",
+    "old-studio/tests/",
+    "old-studio/docs/briefs/PN1-list.json",
+    "old-studio/docs/briefs/dive/track.json",
+    "tools/old-red.mjs",
+    "tools/old-red-known.json",
+    "tools/old-walk.mjs",
+    "tools/old-studio-checks.mjs",
+    "tools/old-studio-checks.json"
+  ],
+  "leave": [
+    { "file": "old-studio/tools/make-fictional.py", "why": "It writes the made-up company's files, and no check starts it." },
+    { "file": "old-studio/tools/perf/a11y.js", "why": "It prints what it measures. It is started by hand, and no check starts or reads it." },
+    { "file": "old-studio/tools/perf/holders.js", "why": "The same." },
+    { "file": "old-studio/tools/perf/leaks.js", "why": "The same." },
+    { "file": "old-studio/tools/perf/moments.js", "why": "The same." },
+    { "file": "old-studio/tools/perf/slide-focus.js", "why": "The same." }
+  ]
+}
