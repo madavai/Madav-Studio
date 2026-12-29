@@ -1,14 +1,20 @@
-Steps 34 to 37: Words: moves 3 to 6 of 6
+Step 34: Words: move 3 of 6
 
 - Build: the move. Its status file: `docs/status.md`.
 - Coordinator: `session_01R7sWUJKD4cro9jt2mD1big`. You report there, and ask there.
-- Branch: `claude/step-34-words-move-3-of-6`. Pull request: "Step 34: Words: move 3 of 6". It holds steps 34, 35, 36 and 37, the last four moves of one part, 15 rows (decision 75).
+- Branch: `claude/step-34-words-move-3-of-6`. Pull request: "Step 34: Words: move 3 of 6". It holds step 34 alone, 10 rows: the parts "Counting" and "The switchboard" wait for it, so it is kept small and goes first; moves 4 to 6 (steps 35 to 37) follow in a brief of their own.
 - Model: `claude-opus-5-6` at `xhigh`. More than the least, because a move changes what runs, and the ground is what every later tier stands on.
+
+## 0. Before anything else: the bridge's safety step is not merged yet
+
+Step 302 (pull request 101) makes every script the bridge writes strict and changes all the made scripts; it is in review and will be merged before your move. Until the coordinator tells you it is merged:
+read, plan, cut on your branch in your own tree, and write your pieces as TypeScript with their tests, comparing each with the old lines. Do NOT carry, do not let the program write the bridge's lists or made scripts into a commit, and push nothing.
+When the coordinator says it is merged: take `main` in, then carry, build, and run every check of part 5 on that. Your pieces then run strict, as the old strict scripts did: a piece cut out of an old file that was NOT strict must be looked at for what strict changes (the brief of step 302, point 2, lists it).
 
 ## 1. Why
 
-It builds step 34, `docs/plan/034-words-move-3-of-6.md`, then step 35, `035-words-move-4-of-6.md`, step 36, `036-words-move-5-of-6.md`, and step 37, `037-words-move-6-of-6.md`, in that order, each with a commit of its own. Read the top of each and "What is always true" in `docs/blueprint.md`, and no other step.
-Every line of "Good looks like" and "Ifs and buts" of each is yours to make true. What the reading found for this part: `docs/materials/reading/ground-words.md`.
+It builds step 34, `docs/plan/034-words-move-3-of-6.md`. Read its top and "What is always true" in `docs/blueprint.md`, and no other step.
+Every line of "Good looks like" and "Ifs and buts" is yours to make true. What the reading found for this part: `docs/materials/reading/ground-words.md`.
 Read first "The owner's rules for the move" in `docs/reference/how-the-move-goes.md` and "Project rules" in `CLAUDE.md`: stability comes first, and they hold for you.
 Read on that page, whole: "How one part moves", "How a part is put on the bridge", "What a moving step has to know, beyond the bridge", "A move with the program" and "Which checks, and when"; `docs/reference/the-framework.md` for what the ground may use;
 and, whole, the notes of the moves before you, every file in `docs/reference/notes/`: what they learned is yours to use, and the merged moves (pull requests 93, 96 and 95) are your examples.
@@ -35,7 +41,7 @@ The carried files in `apps/bridge/src/carried/`, the made scripts in `old-studio
 6. **The notes for the next worker** (decision 77), in a file of their own: `docs/reference/notes/ground-words.md`. Only what is new beside the first notes: which refusals you met and how each was answered, which old checks load one old script alone and what they needed, what the next mover of this part must know, the time it took. Hand the program its name with `--also`.
    You do not write on `how-the-move-goes.md`. A fault or a limit of the program you find is told to the coordinator, not mended here.
 
-These are the last moves of this part. Three of your rows need care of their own: `shell/languages.js` (step 36) is a script of its own that hands its lists over by one call, `PORTAL.shell.lang.give`; `shell/speak.js` (step 37) is a part of a joined script that the program does not cut, and its neighbours use it; and `PORTAL.words` stands in `shell.html`, whose text `ingest.js` hands to a worker. Read what "A move with the program" says of each, and ask the coordinator before you decide how one is kept, the recommended answer first.
+Moves 4 to 6 of this part (steps 35 to 37) are a later brief: leave their rows alone, and write in your notes what they will need.
 Your notes go into the part's file that exists, `docs/reference/notes/ground-words.md`: add to it, under a heading of your own.
 
 ## 4. What not to do, and who else is in these files

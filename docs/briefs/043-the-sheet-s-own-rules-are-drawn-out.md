@@ -5,6 +5,12 @@ Step 43: The sheet's own rules are drawn out
 - Branch: `claude/step-43-the-sheet-s-own-rules-are-drawn-out`. Pull request: "Step 43: The sheet's own rules are drawn out". It holds step 43 alone.
 - Model: `claude-opus-5-6` at `xhigh`. More than the least, because a move changes what runs, and the ground is what every later tier stands on.
 
+## 0. Before anything else: the bridge's safety step is not merged yet
+
+Step 302 (pull request 101) makes every script the bridge writes strict and changes all the made scripts; it is in review and will be merged before your move. Until the coordinator tells you it is merged:
+read, plan, cut on your branch in your own tree, and write your pieces as TypeScript with their tests, comparing each with the old lines. Do NOT carry, do not let the program write the bridge's lists or made scripts into a commit, and push nothing.
+When the coordinator says it is merged: take `main` in, then carry, build, and run every check of part 5 on that. Your pieces then run strict, as the old strict scripts did: a piece cut out of an old file that was NOT strict must be looked at for what strict changes (the brief of step 302, point 2, lists it).
+
 ## 1. Why
 
 It builds step 43, `docs/plan/043-the-sheet-s-own-rules-are-drawn-out.md`. Read its top and "What is always true" in `docs/blueprint.md`, and no other step.

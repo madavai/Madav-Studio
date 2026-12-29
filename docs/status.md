@@ -46,8 +46,11 @@ Model: `claude-fable-5-2`. The session has the Madav-Studio repository alone, an
   Worker `session_01R7sWUMGf6gy6D9ar1jvvxn`, started 20:28 UTC; pull request 101, head `45d868b`, reported built 21:44 (told to push at 21:41). Reviewer `session_01R7sWUMooMNhs8VVKoFzSkE`, started 21:44. It runs alone.
   What it did: every made script is strict (two answers of 361,430 changed, both back to the old lines' error); a new check `tools/bridge-held.mjs` inside `bridge.mjs --check`; `--write --with <the other side's names.json>` for two moves that met.
   29 made scripts and 22 built files differ; the mark of the rules changes with `exact.js`.
-  Ready for after its merge, on this papers branch and not yet on `main`: the briefs `docs/briefs/034-words-move-3-of-6.md` (the last four moves of Words, 15 rows) and `docs/briefs/043-the-sheet-s-own-rules-are-drawn-out.md` (`cells.js`);
-  their steps are marked as being built in the same pull request as step 302's papers, then both workers start. The next parts wait for it; which they are stands under "What comes next".
+- The owner (22:00 UTC): "I requested at least three worker sessions if there is room for parallel sessions without putting stability into risk." So, beside step 302, two moves are started now, and they only read, cut and write TypeScript:
+  they carry nothing and push nothing until step 302 is merged, then take `main` in and run all their checks on the strict bridge.
+  - "Words", step 34 alone (10 rows; Counting and the switchboard wait for it): brief `docs/briefs/034-words-move-3-of-6.md`, branch `claude/step-34-words-move-3-of-6`, `claude-opus-5-6` at `xhigh`.
+  - "The sheet's own rules", step 43 (`cells.js`): brief `docs/briefs/043-the-sheet-s-own-rules-are-drawn-out.md`, branch `claude/step-43-the-sheet-s-own-rules-are-drawn-out`, `claude-opus-5-6` at `xhigh`. It sends its plan in ten lines before it cuts.
+  Their workers are started when these briefs are on `main`. A third move has room only when step 34 is merged: then the second move of Counting, the switchboard and the last three moves of Words can run beside the sheet.
 - Words (95) is merged (20:13 UTC), on top of Counting; its sessions are archived. No move runs.
   The rule for two moves side by side, kept:
   Their old files do not meet, but both change the same made lists (`names.json`, `scripts.json`, `where-every-file-goes.md`, the lock file). So: whichever is merged second merges `main` first, lets the program make the lists anew, pushes once,
