@@ -184,7 +184,7 @@ One command, at the top of the project: `node tools/old-red.mjs`. It runs every 
 
 ## Red beside other runs, right alone
 
-No fault of the app was seen in these. **This part holds what has been seen so far.** On a busy machine another check may fall. One that is right when it runs again alone is added here, and is never called a new fault.
+No fault of the app made these red. **This part holds what has been seen so far.** On a busy machine another check may fall. One that is right when it runs again alone is added here, and is never called a new fault.
 
 ### 22. Unit check file `test_notices`: the line under a chart
 

@@ -21,7 +21,7 @@ One click must be one step. A figure that jumps by itself is a wrong figure the 
 - One short click is one step, also when the browser hung across it.
 - A held arrow still counts on, and stops the moment the pointer lifts.
 - Every More and Less arrow made the same way behaves so, not only the Target's.
-- A check holds it, and fails without the mend. Nothing that was green turns red (decision 51).
+- A check holds it, and fails without the mend: it wants exactly one step for one short click, since how many too many differs from run to run (2 to 7 were seen). Nothing that was green turns red (decision 51).
 
 ## Ifs and buts
 
