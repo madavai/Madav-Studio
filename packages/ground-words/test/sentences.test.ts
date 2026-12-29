@@ -30,6 +30,10 @@ test('a notice speaks the language of the frames it is handed, else English', ()
   assert.equal(noticeSay(x, 'Ventes', { lang: 'fr', frames: { ntDip: '{t} : {m} tombe à {v}, {p} sous {b}.', ntQ: 'T', ntBq: 'les {n} trimestres' } }), 'Ventes : T4 26 tombe à 7, 25\u00a0% sous les 4 trimestres.');
 });
 
+test('a notice of a kind that is none says nothing, also where every object has something by that name', () => {
+  for (const kind of ['constructor', 'toString', '__proto__', 'hasOwnProperty', 'other']) assert.equal(noticeSay({ kind, m: 'May', v: 1, n: 3 }, 'Sales'), '', kind);
+});
+
 test('names matched to a list, and what a newer file changed', () => {
   assert.equal(masterSay('head', { n: 0 }, { lang: 'fr' }), front.MASTER_WORDS.fr.noNames);
   assert.equal(masterSay('again', { holds: [], gone: [['a', 'A'], ['b', 'A']] }), '0 accepted names hold · 1 right name is no longer in the list', 'a right name that left is counted once');

@@ -16,8 +16,8 @@ let bad = 0; const check = (ok, name, said) => { console.log((ok ? "  ok    " : 
 const read = (...p) => fs.readFileSync(path.join(ROOT, ...p), "utf8"), S = JSON.stringify;
 globalThis.window = globalThis; globalThis.PORTAL = {};
 const SRC = read("templates", "judge.js"), code = SRC.replace(/^\s*\/\/.*$/gm, "").replace(/\s+\/\/ .*$/gm, "");
-for (const f of ["exact.js", "exact.for-ground-counting.js", "ingest.js", "profile.js", "watch.js", "sources.js", "phrase.js"]) new Function(read("templates", f))();
-new Function(SRC)();
+for (const f of ["exact.js", "exact.for-ground-counting.js", "ingest.js", "profile-findings-facts-said.js", "profile.js", "watch.js", "sources.js", "phrase.js"]) new Function(read("templates", f))();
+new Function(read("templates", "judge-rule-sentence-read.js") + SRC)();
 const J = PORTAL.judge, PR = PORTAL.profile, IN = PORTAL.ingest, SO = PORTAL.sources;
 check(!/\b(document|localStorage|querySelector|addEventListener|Date|performance|setTimeout|fetch|Math\.random)\b/.test(code), "the part names no page, no screen, no store, no clock and no chance");
 check(S(J.OPS.map((o) => o[0])) === S(["is", "not", "in", "out", "has", "starts", "ends", "over", "under", "least", "most", "between", "before", "after", "empty", "given", "found", "lost"]) && S(J.DOS) === S(["mark", "set", "group"]) && S(J.LANGS) === S(["en", "fr", "es"]),

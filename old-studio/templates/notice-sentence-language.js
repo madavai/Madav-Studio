@@ -55,7 +55,7 @@
   var FRAME_OF = { spike: "ntSpike", dip: "ntDip", high: "ntHigh", low: "ntLow", breakUp: "ntBreakUp", breakDown: "ntBreakDown" };
   var isObj = (v) => !!v && typeof v === "object" && !Array.isArray(v);
   var txt = (v, n2) => String(v == null ? "" : v).replace(/[\u0000-\u001f<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, n2);
-  var fill = (fr, map) => fr.replace(/\{(\w+)\}/g, (_, k) => map[k] != null ? String(map[k]) : "");
+  var fill = (fr, map) => String(fr || "").replace(/\{(\w+)\}/g, (_, k) => map[k] != null ? String(map[k]) : "");
   function pct(x, lang) {
     const n2 = Math.round(Math.abs(x) * 100);
     return lang === "fr" ? n2 + "\xA0%" : n2 + "%";

@@ -6,7 +6,7 @@ import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 const A = process.argv.slice(2), at = A.indexOf("--beside"), BESIDE = at < 0 ? "" : A.splice(at, 2)[1], ROUNDS = +A[0] || 400, HERE = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
-const load = (dir) => { const G = {}, read = (f) => fs.readFileSync(path.join(dir, "templates", f), "utf8"); new Function("PORTAL", "window", read("exact.js") + (fs.existsSync(path.join(dir, "templates", "exact.for-ground-counting.js")) ? read("exact.for-ground-counting.js") : ""))(G, { PORTAL: G }); new Function("PORTAL", read("filters.js"))(G); return G; };
+const load = (dir) => { const G = {}, read = (f) => fs.readFileSync(path.join(dir, "templates", f), "utf8"); new Function("PORTAL", "window", read("exact.js") + (fs.existsSync(path.join(dir, "templates", "exact.for-ground-counting.js")) ? read("exact.for-ground-counting.js") : ""))(G, { PORTAL: G }); new Function("PORTAL", "window", (fs.existsSync(path.join(dir, "templates", "filters-filter-said-words.js")) ? read("filters-filter-said-words.js") : "") + read("filters.js"))(G, { PORTAL: G }); return G; };
 const G = load(HERE), OLD = BESIDE ? load(BESIDE) : null; let bad = 0, n = 0; const J = JSON.stringify, check = (ok, name, said) => { console.log((ok ? "  ok    " : "  FAIL  ") + name + (ok || said === undefined ? "" : "  (" + J(said).slice(0, 400) + ")")); if (!ok) bad++; };
 let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, pick = (k) => Math.floor(rnd() * k);
 // a row: [day, land, shop, way, sales, units]

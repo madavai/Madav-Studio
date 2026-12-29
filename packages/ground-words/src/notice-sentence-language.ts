@@ -18,7 +18,8 @@ export interface NoticeWays { lang?: string; frames?: Readonly<Record<string, un
 
 const isObj = (v: unknown): boolean => !!v && typeof v === 'object' && !Array.isArray(v);
 const txt = (v: unknown, n: number): string => String(v == null ? '' : v).replace(/[\u0000-\u001f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
-const fill = (fr: string, map: Readonly<Record<string, unknown>>): string => fr.replace(/\{(\w+)\}/g, (_, k: string) => (map[k] != null ? String(map[k]) : ''));
+// (A kind such as "constructor" has no frame, and says nothing.)
+const fill = (fr: string | undefined, map: Readonly<Record<string, unknown>>): string => String(fr || '').replace(/\{(\w+)\}/g, (_, k: string) => (map[k] != null ? String(map[k]) : ''));
 function pct(x: number, lang?: string | null): string { const n = Math.round(Math.abs(x) * 100); return lang === 'fr' ? n + '\u00a0%' : n + '%'; }
 
 export function noticeSay(x?: Notice | null, t?: unknown, o?: NoticeWays | null): string {

@@ -5,7 +5,7 @@ import path from "path";
 import { fileURLToPath } from "url";
 const T = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "templates"), read = (f) => fs.readFileSync(path.join(T, f), "utf8");
 let bad = 0; const J = JSON.stringify, check = (ok, name, said) => { console.log((ok ? "  ok    " : "  FAIL  ") + name + (ok || said === undefined ? "" : "  (" + J(said) + ")")); if (!ok) bad++; };
-const P = {}; new Function("PORTAL", read("exact.js").replace(/window\.PORTAL/g, "PORTAL"))(P); new Function("PORTAL", read("filters.js"))(P);
+const P = {}; new Function("PORTAL", read("exact.js").replace(/window\.PORTAL/g, "PORTAL"))(P); new Function("PORTAL", "window", read("filters-filter-said-words.js") + read("filters.js"))(P, { PORTAL: P });
 const G = globalThis; G.PORTAL = P; new Function(read("anywhere.js"))(); new Function(read("viewlink.js"))(); const V = G.PORTAL.viewlink, A = G.PORTAL.anywhere;
 const is = (a, b, name) => check(J(a) === J(b), name, a), round = (v) => V.read(V.code(v)), F = (f, l) => ({ f: { months: [], F: f }, ...(l ? { l } : {}) });
 
