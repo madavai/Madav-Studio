@@ -105,6 +105,9 @@ uses screen.js: say
   - Another script with such an object gets its list by the field `state` in its row of `engine/scripts.json`.
 - **One such name is known**: `cells.js`, a part of the canvas, uses `apartBy3`, which nobody there declares. It is an old fault, mended after the move (step 293). It stands under `nobodyDeclares` in the one list, with its step.
   The check passes over what stands there, and is red for a line that is no longer true: the line goes out with the mend.
+- **The show starts and ends in two files.** `start` in `show.js` fills what `stop` in `shapes.js` empties (`on`, `solo`, `soloL`, `DE`, `auto`, `bar`, `ctl`, `nav`), which is why so many names of `present.js` are "set by" another file: 41 names, in 60 lines.
+  Whoever takes the first of its files out decides who keeps the running show. Five names stand in `show.js` and only `shapes.js` uses them (`armT`, `gLater`, `lock`, `playFrom`, `playT`).
+- **A door does not say who writes a field of an offered thing.** In the show: `show` (by `pview.js`, `map.js`, `shapes.js`, `export.js`), `PG` (`paper.js`), `parts` (`pages.js`, `deck.js`), `built` (`shapes.js`), `ctl` (`show.js`) and `PAGES` (`export.js`).
 - **A door is no rule.** The page carries a mark of six files that say what a formula answers (`RULED` in `engine/build/portal.py`; `formula.js` and `cells.js` are parts of the canvas), and a kept source is worked out anew when that mark changes.
   `portal.py` reads the six without their door, so a door there changes neither the mark nor the page. A change below the door still does.
 - **A door adds lines at the top of its file.** The lines a plan's step or `where-every-file-goes.md` names are counted without the door.

@@ -1,3 +1,16 @@
+  /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+  offers: asPictures, exportDeck, legible, stoodSaid, xml, zip
+  uses deck.js: addPage, all, changedOf, cols, el, endCols, endLook, endOf, F, FONT, here, icon, offEnd, open, PAGES, PV (set), PX, R, retake, RFAM,
+    S, sec (set), secList, SH, SW, T, TFAM, tidySec, titleOf, upOf, worn, wornFiles, XE (set)
+  uses mode.js: anPlay, dir (set), fileDraw, goRel, goTo, heads, KP, on, place, slideOf
+  uses pages.js: countOf, coverOff, dashApp, dashOff, numBase, selfGround, specialBox
+  uses paging.js: base, pgAt, pgGrid, pgShow, pgTab, plainOf, XP (set)
+  uses show.js: arrive, calm, DIRS, flowKeep, groundOf, moveLay, noteKey, show, showKeep, start, TR, trDef, trEach, trEnd, trOf, TRS, trSecs
+  uses map.js: mpFileOn
+  uses shapes.js: bodyAttrs, boxesXml, brandOn, fillXml, fitXml, fmtOf, geomXml, HX, liftPlace, liftTiles, lnXml, paraAttrs, paraXml, plTiles,
+    runAttrs, runKids, shapeEl, shXml, stepsOf, stop, transArt, transGal, unlift
+  uses paper.js: calmed, kindOf, raster
+  */
   // ---- export: the deck as a presentation file, the portal's own package (templates/deckfile.js)
   function xml(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
   function emu(inch) { return Math.round(inch * 914400); }

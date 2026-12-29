@@ -1,3 +1,18 @@
+  /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+  offers: dark, numE, numGone, numKey, numT, openPresenter, presAt, pwBlank, pwGone, pwPaint, pwSay, pwSoon, tHeld, twins
+  uses deck.js: el, F, FONT, icon, now, PX, R, S, SH, slides, special, SW, titleOf
+  uses mode.js: bar, go, pzSay, root, stage, step
+  uses pages.js: dashApp, fitOf, shownNo, specialBox
+  uses paging.js: base, pgAt
+  uses show.js: built, capBox, clock, faceOf, groundOf, ink, laser, lum, namedAt, nameOf, nextId, noteOf, notesBox, paintExtras, playAt (set),
+    pres (set), show, showKeep, slHost, stepNote, t0 (set), themeWas, toggleNotes
+  uses shapes.js: brandOn, stepsNow
+  set by show.js: tHeld. Why: a start lets the clock run. To decide with `t0` of show.js: the clock goes to one file, which offers to start it.
+  set by shapes.js: numE. Why: the browser ends full screen with the same Escape that cleared a typed number: shapes.js hears it, keeps the show, and
+    forgets that Escape. To decide: pview.js offers the question, and forgets by itself.
+  set by shapes.js: presAt. Why: the browser ends full screen when the presenter's window opens: shapes.js hears it, keeps the show, and forgets the
+    opening. To decide with `numE`.
+  */
   // ---- the presenter's window (step PW1; the owner's observation 495: "Build presenter view"; the points P78, P79 and P80): this slide
   // as the room sees it and the next one, the notes, the clock, every slide small to jump to, Blank the screen, a slide by its number. It
   // is a window of the app's own, written by this script, and everything it does goes through the show's own `step`, `go` and `clock`:
