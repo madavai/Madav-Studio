@@ -10,7 +10,7 @@ throw new Error(`The bridge (${list.from}): "${name}" is not on the list of what
 }
 const order = [...list.carried].sort((a, b) => a.split(".").length - b.split(".").length || (a < b ? -1 : a > b ? 1 : 0));
 hang: for (const name of order) {
-if (!Object.hasOwn(offered, name) || offered[name] === void 0) {
+if (!Object.prototype.hasOwnProperty.call(offered, name) || offered[name] === void 0) {
 throw new Error(`The bridge (${list.from}): "${name}" is still asked for by an old script, and the moved part does not offer it.`);
 }
 const steps = name.split(".");
@@ -27,13 +27,21 @@ holder = next;
 holder[last] = offered[name];
 }
 }
-function count(text) {
-const m = /^(\D*?)(\d[\d,]*\.?\d*)([\s\S]*)$/.exec(String(text == null ? "" : text));
-if (!m) return null;
-const end = parseFloat(m[2].replace(/,/g, ""));
-if (!isFinite(end)) return null;
-return { pre: m[1], end, dec: (m[2].split(".")[1] || "").length, sep: m[2].indexOf(",") >= 0, post: m[3], text: String(text) };
+function ease(k) {
+const at2 = Math.max(0, Math.min(1, +k || 0));
+return 1 - Math.pow(1 - at2, 2);
 }
-var names = { cutHomeplanWrittenFigureRead: { count } };
-carry(typeof window !== "undefined" ? window.PORTAL = window.PORTAL || {} : globalThis.PORTAL = globalThis.PORTAL || {}, names, { "from": "apps/bridge/src/carried/homeplan-written-figure-read.ts", "carried": ["cutHomeplanWrittenFigureRead"], "dropped": [], "where": [] });
+function write(c, v) {
+if (!c) return "";
+let t = (+v || 0).toFixed(c.dec);
+if (c.sep) t = t.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+return c.pre + t + c.post;
+}
+function at(c, k) {
+if (!c) return "";
+if (+k >= 1) return c.text;
+return write(c, c.end * ease(k));
+}
+var names = { cutHomeplanNumberWrittenSame: { at, ease, write } };
+carry(typeof window !== "undefined" ? window.PORTAL = window.PORTAL || {} : globalThis.PORTAL = globalThis.PORTAL || {}, names, { "from": "apps/bridge/src/carried/homeplan-number-written-same.ts", "carried": ["cutHomeplanNumberWrittenSame"], "dropped": [], "where": [] });
 })();

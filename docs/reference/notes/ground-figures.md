@@ -36,7 +36,8 @@ For whoever moves the next part of the ground. What the program and the bridge d
   Nothing is said where no figure differs (`fmRules` in `shell/documents.js`). The adding is no longer in the mark: a mend of `exact.for-ground-counting.js` would not be seen.
 - **A made script is not shortened.** The old page builder renames what nobody outside a script asks for (`engine/build/shrink.py`), and does not follow what the bridge's own code is written in. It leaves such a script as it is, which is safe.
   Each made script brings the bridge's 2 KB with it: the page grew by 5 KB in six scripts, a downloaded file by 10 to 13. `tests/test_shrink.py` is red for it: it expects every script to be renamed.
-- **The least a browser must be.** A made script asks for `Object.hasOwn`, which no old script did. The page's colours ask for a newer browser already (`color-mix`).
+- **A made script runs where the old scripts run.** The bridge first asked for `Object.hasOwn`. In a browser without it the home was empty, and nothing here had shown it. `apps/bridge/test/what-a-browser-needs.test.ts` holds it now: every made script runs with the newer functions taken away.
+  A part is held by it as soon as it is carried: no `?.`, no `??`, nothing of the last years.
 
 ## Which old checks load one script alone
 
@@ -55,6 +56,8 @@ A check that loads one old script by itself is red as soon as a piece leaves it,
 - To know which are right without touching one: run it with a small file under `NODE_OPTIONS=--require` that adds the made script as `templates/exact.js` is read.
 - `check-totalacts.mjs` and `check-twice.mjs` each start four workers of up to 2 GB. Beside other checks the machine runs out of memory, and a check that was fine is red.
 - The app's pages stand in shadow roots. A comparison of "every element's words" that does not go into them compares ten texts and says "the same".
+- **A check that stays right can hold less.** Where a script goes on without a word when a name is missing (`exact.add ? … : a + b`), a check that loads the old script alone is green and proves nothing of what has left. Put something there that throws when it is asked for, and run every green check once.
+- **Run all of them, not those a search finds.** Some load a script through another file (`sourcekit.mjs`, `panelstates.js`, `check-template.mjs` for `test_brand`), and one that is started without its arguments ends well and has checked nothing. All 176 take about a quarter of an hour, two at once.
 
 ## The time it took
 

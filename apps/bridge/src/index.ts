@@ -24,7 +24,7 @@ export function carry(shared: unknown, offered: Readonly<Record<string, unknown>
   // A name before what hangs under it.
   const order = [...list.carried].sort((a, b) => a.split('.').length - b.split('.').length || (a < b ? -1 : a > b ? 1 : 0));
   hang: for (const name of order) {
-    if (!Object.hasOwn(offered, name) || offered[name] === undefined) {
+    if (!Object.prototype.hasOwnProperty.call(offered, name) || offered[name] === undefined) {      // not Object.hasOwn: the old page runs in browsers that have none
       throw new Error(`The bridge (${list.from}): "${name}" is still asked for by an old script, and the moved part does not offer it.`);
     }
     const steps = name.split('.');
