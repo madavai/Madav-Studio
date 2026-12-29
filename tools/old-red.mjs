@@ -112,6 +112,8 @@ const DO = {
   async units() {
     const left = known.filter((k) => k.left).map((k) => k.unit);
     const files = mine('units', unitFiles(old, known).filter(asked));
+    // Built once before they start: a file that finds no such page skips a check, and two that build it do so side by side.
+    if (files.length && !(await run([...PAGE.split(' '), '--test'], 'the-checks-page')).ok) found('red, new', 'unit check', "the checks' page", ['it could not be built: python3 -m engine build --test']);
     const one = (f, name) => run(['python3', '-m', 'unittest', '-v', `tests.${f}`], name), red = [], last = new Map();
     await several(files, 4, async (f) => { const r = await one(f, f); last.set(f, r); mark('units', f, r.seconds); if (!r.ok) red.push(f); });
     for (const f of red.sort()) {

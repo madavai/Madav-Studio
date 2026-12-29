@@ -147,3 +147,13 @@ test('a red unit file names the check in it that fell, and what it said', () => 
   assert.match(r.stdout, /red, new\s+unit check\s+test_bad\n\s+test_it: AssertionError: lost/);
   assert.match(r.stdout, /right alone\s+unit check\s+test_busy\n\s+test_it: AssertionError: .*too early/);
 });
+test('the checks\' page is built before the unit files start, so that none skips because it came first', () => {
+  const dir = project({ units: { test_page: 'pass' } });
+  fs.writeFileSync(path.join(dir, 'engine/__main__.py'), 'import os, sys\nif "--test" in sys.argv:\n    os.makedirs(".test", exist_ok=True)\n    open(".test/index.html", "w").close()\n');
+  fs.writeFileSync(path.join(dir, 'tests/test_page.py'), 'import os, unittest\nclass T(unittest.TestCase):\n    @unittest.skipUnless(os.path.exists(".test/index.html"), "the page is not built")\n    def test_it(self):\n        pass\n');
+  const r = run(dir, 'units');
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  assert.match(r.stdout, /1 ran, 1 green/);
+  fs.writeFileSync(path.join(dir, 'engine/__main__.py'), 'raise SystemExit("no page")');
+  assert.match(run(dir, 'units').stdout, /red, new\s+unit check\s+the checks' page\n.*could not be built/);
+});
