@@ -38,7 +38,11 @@ Model: `claude-fable-5-2`. The session has the Madav-Studio repository alone, an
 ## Running
 
 - **Nothing is merged until the full walk has passed clean** (decision 80, 16:05 UTC). The owner corrected the close of stage 2: its two walks ended "did not pass" for FX23, and that is no passed walk.
-  First step 294, the block FX23, is built: brief `docs/briefs/294-a-red-check-now-and-then-the-block-fx23.md`, branch `claude/step-294-a-red-check-now-and-then-the-block-fx23`, `claude-opus-5-6` at `xhigh`; worker `session_01R7sWUJcPRbdvSXVqFiqKtu`, started 16:20 UTC.
+  First step 294, the block FX23, is built: brief `docs/briefs/294-a-red-check-now-and-then-the-block-fx23.md`, branch `claude/step-294-a-red-check-now-and-then-the-block-fx23`, `claude-opus-5-6` at `xhigh`; worker `session_01R7sWUJcPRbdvSXVqFiqKtu`, started 16:20 UTC;
+  reviewer `session_01R7sWULpsZUusS3ptBsTSMS`, started 16:30.
+  The worker's finding (16:30): the check is behind and the app is right. The block's two pages share one browser's clipboard; when their copies meet within 250 ms, one page pastes nothing, as the app's rule wants. No tile stood in a wrong place: one was missing.
+  The mend it advises: three lines of `old-studio/tools/check-served.js` (41195, 41196, 41215), so that the two widths copy and paste in turn; no built file changes. The reviewer decides; the coordinator writes the "Check behind" line; then one push.
+  Words (95): its 49 older checks are decided and written (16:27); three small gaps are with its worker for one push.
   It finds out first whether the check or the app is wrong and tells the coordinator before it mends anything. Then the full walk on GitHub, again until one passes with nothing red and new. Only then pull requests 95 and 96 are merged, each on today's `main`.
 - "Words", step 32 and step 33: brief `docs/briefs/032-words-move-1-of-6.md`, branch `claude/step-32-words-move-1-of-6`, part `packages/ground-words`, `claude-opus-5-6` at `xhigh`; worker `session_01R7sWUN6tWvLoji1CeDWmPK`, started 14:07 UTC; pull request 95, reported built 15:30;
   reviewer `session_01R7sWUMzBC31RtoCg9iL24X`, started 15:31; earlier
@@ -71,14 +75,7 @@ Model: `claude-fable-5-2`. The session has the Madav-Studio repository alone, an
 ## What comes next
 
 - **Read first:** `docs/reference/how-the-move-goes.md`, "The owner's rules for the move", and "Project rules" in `CLAUDE.md` (decisions 68 to 78). Stability comes first. Every brief names that table to its worker and its reviewer.
-- **Stage 2 was closed by the coordinator** (29 December 2026, 08:08 UTC) on the grounds below, **and the owner corrected it** (decision 80): it is closed only when a full walk has passed. Never close a stage on a red walk.
-  1. The doors of all five scripts are merged (81, 82, 84, 85, 83), and step 29 left the stage on the owner's word (decision 79).
-  2. The built Studio is the same, byte for byte, as when the full walk was last green (run 52445826778 on `3a1920d`, 04:04 UTC): built anew at `3a1920d` and at `main` `4580e47`, all 117 files of `old-studio/site` compared,
-     one mark over them all: `13ef55a0…e63` for both. The walk's own program did not change between the two. By decision 62 the walk could have been left out.
-  3. The full walk ran twice on GitHub all the same (runs 52468849575 on `17a9202` and 52473800011 on `4580e47`): everything ran exactly once, and the one red called new in both is the block FX23 of the app page, step 294, known as red now and then.
-     It was red in both, with the same two lines ("a tile pasted takes the first hole it fits"). The bytes are the same, so the doors are not its cause; it is written on step 294. It is on no list of known ones yet, so every full walk that meets it says "did not pass".
-  4. The Studio's link is renewed (08:11 UTC, decision 56); the page was opened in a browser first, served as the link serves it: no error, the home screen shows. The owner was given the list of what stage 2 completed.
-     Opened as a file from the disk the page shows errors of letters: it must be served as UTF-8, as the link does.
+- **Stage 2 is not closed** until a full walk has passed (decision 80). What the coordinator did on 29 December, the two red walks and the proof of the same bytes: `docs/history/the-move-2026-12-29-the-close-of-stage-2.md`. Never close a stage on a red walk.
 - **Stage 3** (agreed, decision 73). Step 300 is merged (91): `node tools/move.mjs <step>`, on the page "A move with the program".
   It was first, alone: the program for the routine of a move (decision 74), reviewed as hard as the doors' check, tried on "Figures and dates" (steps 30 and 31) before any other part.
   Then one part a brief, never two (decision 75); a worker's notes in a file of its own, listed on the main page by the coordinator (decision 77); up to five workers, never two in one part (decision 72).
