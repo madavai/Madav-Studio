@@ -8,7 +8,7 @@ import path from 'node:path';
 
 export const SHARED = 'PORTAL';
 export const MADE = '// Made by tools/bridge.mjs from';      // the first line of a script the bridge made: no old script, and not read
-const LIST = 'scripts.json';      // the one list of the page's scripts: a script kept in parts is its parts joined in its order (old-studio/engine/scripts.py)
+const LIST = '../engine/scripts.json';      // from the folder of the scripts, the one list of them: a script kept in parts is its parts joined in its order (old-studio/engine/scripts.py)
 const PARTS = 'parts.txt';      // a folder of scripts with no such list says the order beside the parts themselves
 
 const ID = /[A-Za-z_$\u00c0-\uffff][\w$\u00c0-\uffff]*/y;

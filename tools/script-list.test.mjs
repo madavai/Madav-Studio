@@ -1,4 +1,4 @@
-// The one list of the old Studio's scripts (old-studio/templates/scripts.json) and what is made from it (old-studio/engine/scripts.py):
+// The one list of the old Studio's scripts (old-studio/engine/scripts.json) and what is made from it (old-studio/engine/scripts.py):
 // the list and the files agree, every made list is what the one list gives, and a file that moves is followed in all of them.
 // What would change a file is tried on a copy, never on the real ones.
 import assert from 'node:assert/strict';
@@ -92,7 +92,7 @@ test('a file that gets another name in the one list gets it in every list made f
   const moves = [['views/lib/widgets/chead.js', 'views/lib/widgets/tilehead.js'], ['thennow.js', 'beforeafter.js'], ['deckread.js', 'present/readdeck.js'], ['timebar.js', 'views/lib/bar.js']];
   for (const [a, b] of moves) {
     c.move(`templates/${a}`, `templates/${b}`);
-    c.change('templates/scripts.json', `"file": "${a}"`, `"file": "${b}"`);
+    c.change('engine/scripts.json', `"file": "${a}"`, `"file": "${b}"`);
   }
   assert.match(run(c.dir, '--check').said, /shell\.html is not what the one list gives[\s\S]*slice\.py is not what the one list gives/);
   const r = run(c.dir, '--write');
@@ -110,11 +110,11 @@ test('a file that gets another name in the one list gets it in every list made f
 
 test('a part cut free of its joined script: its row moves to a script of its own, and its line leaves the made list', () => {
   const c = copy();
-  const list = JSON.parse(c.text('templates/scripts.json'));
+  const list = JSON.parse(c.text('engine/scripts.json'));
   const shell = list.page.find((s) => s.script === 'shell-app').files[0];
   const at = shell.parts.findIndex((p) => p.file === 'shell/speak.js');
   list.page.splice(list.page.findIndex((s) => s.script === 'shell-app'), 0, { script: 'shell-speak', files: shell.parts.splice(at, 1) });
-  c.put('templates/scripts.json', JSON.stringify(list));
+  c.put('engine/scripts.json', JSON.stringify(list));
   assert.match(run(c.dir, '--check').said, /shell\.html has no script shell-speak/);
   c.change('templates/shell.html', '<script id="shell-app" data-part>', '<script id="shell-speak" data-part>\n/*@include shell/speak.js*/\n</script>\n<script id="shell-app" data-part>');
   const r = run(c.dir, '--write');
@@ -127,12 +127,12 @@ test('a part cut free of its joined script: its row moves to a script of its own
 
 test('what the list says of a downloaded file cannot contradict itself, and no file stands in it twice', () => {
   const c = copy();
-  const list = JSON.parse(c.text('templates/scripts.json'));
+  const list = JSON.parse(c.text('engine/scripts.json'));
   const row = (f) => list.page.flatMap((s) => s.files).flatMap((r) => [r, ...(r.parts ?? [])]).find((r) => r.file === f);
   row('panel.js').viewer = 15;
   row('win.js').viewer = row('away.js').viewer;
   list.page.at(-1).files.push({ file: 'menu.js' });
-  c.put('templates/scripts.json', JSON.stringify(list));
+  c.put('engine/scripts.json', JSON.stringify(list));
   const { said } = run(c.dir, '--check');
   assert.match(said, /panel\.js goes into a downloaded file, and the list says never/);
   assert.match(said, /away\.js and win\.js have the same place under viewer/);
@@ -142,7 +142,7 @@ test('what the list says of a downloaded file cannot contradict itself, and no f
 test('a list that is not whole is said in a sentence, and nothing is written', () => {
   const c = copy(), before = c.all();
   for (const [t, why] of [['{ "page": [', /scripts\.json cannot be read/], ['{ "beside": [] }', /scripts\.json cannot be read: KeyError\('page'\)/]]) {
-    c.put('templates/scripts.json', t);
+    c.put('engine/scripts.json', t);
     for (const what of ['--check', '--write']) {
       const r = run(c.dir, what);
       assert.equal(r.status, 1);
@@ -165,19 +165,20 @@ test('the page is not built from lists that do not agree', () => {
 test('the reader of the shared name takes the parts from the one list, not from the lists made from it', () => {
   const dir = folder();
   const put = (f, t) => { fs.mkdirSync(path.dirname(path.join(dir, f)), { recursive: true }); fs.writeFileSync(path.join(dir, f), t); };
-  put('scripts.json', JSON.stringify({ page: [{ script: 'a', files: [{ file: 'shell.js', parts: [{ file: 'cells.js' }, { file: 'shell/b.js' }, { file: 'shell/a.js' }] }] }], beside: [] }));
-  put('shell/parts.txt', 'a.js\nb.js\n');
-  for (const f of ['cells.js', 'shell/a.js', 'shell/b.js']) put(f, '');
-  assert.deepEqual(scripts(dir).find((s) => s.name === 'shell.js').pieces.map((p) => p.file), ['cells.js', 'shell/b.js', 'shell/a.js']);
-  fs.rmSync(path.join(dir, 'shell/b.js'));
-  assert.throws(() => scripts(dir), /scripts\.json names shell\/b\.js, which is not there/);
+  put('engine/scripts.json', JSON.stringify({ page: [{ script: 'a', files: [{ file: 'shell.js', parts: [{ file: 'cells.js' }, { file: 'shell/b.js' }, { file: 'shell/a.js' }] }] }], beside: [] }));
+  put('templates/shell/parts.txt', 'a.js\nb.js\n');
+  for (const f of ['cells.js', 'shell/a.js', 'shell/b.js']) put(`templates/${f}`, '');
+  const all = path.join(dir, 'templates');
+  assert.deepEqual(scripts(all).find((s) => s.name === 'shell.js').pieces.map((p) => p.file), ['cells.js', 'shell/b.js', 'shell/a.js']);
+  fs.rmSync(path.join(all, 'shell/b.js'));
+  assert.throws(() => scripts(all), /engine\/scripts\.json names shell\/b\.js, which is not there/);
 });
 
 test('what the builder still names by hand is in the list: the files whose text marks the rules', () => {
   const ruled = /\bRULED = [^(]*\(([^)]*)\)/.exec(fs.readFileSync(path.join(old, 'engine/build/portal.py'), 'utf8'));
   assert.ok(ruled, 'portal.py names them');
   const files = [...ruled[1].matchAll(/"([^"]+)"/g)].map((m) => m[1]);
-  const list = JSON.parse(fs.readFileSync(path.join(old, 'templates/scripts.json'), 'utf8'));
+  const list = JSON.parse(fs.readFileSync(path.join(old, 'engine/scripts.json'), 'utf8'));
   const rows = list.page.flatMap((s) => s.files).flatMap((r) => [r, ...(r.parts ?? [])]).map((r) => r.file);
   assert.ok(files.length > 0);
   for (const f of files) assert.ok(rows.includes(f), `${f} is a row of the one list`);

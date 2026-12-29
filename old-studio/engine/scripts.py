@@ -1,8 +1,8 @@
-"""The one list of the page's scripts, templates/scripts.json, and every list that is made from it (step 9 of the move).
+"""The one list of the page's scripts, engine/scripts.json, and every list that is made from it (step 9 of the move).
 
 The list names each script of the page once: where it is, which script of the page or which joined script it is a part of and at
-which place, and whether a downloaded file carries it. What each field means stands at its top. It lies in templates/ because it
-is read together with the scripts it names, by the page builder (Python) and by the tools of the move (Node) alike.
+which place, and whether a downloaded file carries it. What each field means stands at its top. It is read by the page
+builder (Python) and by the tools of the move (Node) alike, and lies beside the builder: whatever stands in templates/ is the page's own.
 
 Made from it, never changed by hand:
 
@@ -23,11 +23,11 @@ import sys
 from .pages import write
 from .paths import ROOT, TEMPLATES
 
-LIST = TEMPLATES / "scripts.json"
+LIST = ROOT / "engine" / "scripts.json"
 SLICE = ROOT / "engine" / "build" / "slice.py"
 PAGE = TEMPLATES / "shell.html"
 VIEWER = "viewer-src"      # the text block of the page that a downloaded file takes: the files with a place under `viewer`, in that order
-MADE = "# Made from templates/scripts.json by `python3 -m engine.scripts --write`, never changed by hand."
+MADE = "# Made from engine/scripts.json by `python3 -m engine.scripts --write`, never changed by hand."
 ROWS = {"script": {"script", "files", "handed", "asked", "by", "why"}, "file": {"file", "parts", "note", "viewer", "never", "why"}}
 INCLUDE = re.compile(r"/\*@include ([\w./-]+)\*/")
 BLOCK = re.compile(r'(<script\b[^>]*?\bid="([\w-]+)"[^>]*>)([\s\S]*?)(</script>)')
@@ -196,7 +196,7 @@ def said(p):
 
 
 def unread(e):
-    return str(e) if isinstance(e, Unfit) else "templates/scripts.json cannot be read: %r" % e
+    return str(e) if isinstance(e, Unfit) else "engine/scripts.json cannot be read: %r" % e
 
 
 def faults():
@@ -211,7 +211,7 @@ def hold():
     """Stops the build where the lists do not agree."""
     out = faults()
     if out:
-        raise SystemExit("The one list of scripts (templates/scripts.json):\n  " + "\n  ".join(out))
+        raise SystemExit("The one list of scripts (engine/scripts.json):\n  " + "\n  ".join(out))
 
 
 def main(argv):

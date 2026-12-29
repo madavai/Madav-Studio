@@ -56,7 +56,7 @@ Row 4 above, for the step that moves an old script, for example `old-studio/temp
 
 ### The one list of scripts
 
-`old-studio/templates/scripts.json` names every script of the old page once, in a row of its own: where the file is, which script of the page or which joined script it is a part of and at which place, and whether a downloaded file carries it.
+`old-studio/engine/scripts.json` names every script of the old page once, in a row of its own: where the file is, which script of the page or which joined script it is a part of and at which place, and whether a downloaded file carries it.
 It is the only one kept by hand. What each field means stands at its top. `old-studio/engine/scripts.py` makes the others from it:
 
 | Made from the one list | What it holds |

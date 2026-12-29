@@ -2,7 +2,7 @@
 
 The owner chose "Same view and animation" and "Yes, playing slice only": a dashboard downloaded as HTML shows and plays what the app
 shows, and carries only what shows and plays that dashboard. What it carries is said in the one list of the page's scripts
-(templates/scripts.json): PARTS, SCRIPTS, ASKED and REFUSED below are made from it (python3 -m engine.scripts --write), never by hand.
+(engine/scripts.json): PARTS, SCRIPTS, ASKED and REFUSED below are made from it (python3 -m engine.scripts --write), never by hand.
 Each part is the app's own, carried whole and unchanged (never a copy written a second time), in two ways:
 
   PARTS    files of templates/ written into the text block `viewer-src` of templates/shell.html, in this order, the file's own viewer last

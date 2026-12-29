@@ -1,4 +1,4 @@
-# Made from templates/scripts.json by `python3 -m engine.scripts --write`, never changed by hand.
+# Made from engine/scripts.json by `python3 -m engine.scripts --write`, never changed by hand.
 # The parts of templates/editor.js, in their order (step RS7; engine/parts.py joins them as they are).
 # this device's choices, the theme as it is made, what is kept, the undo stack
 head.js

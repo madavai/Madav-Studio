@@ -1,4 +1,4 @@
-# Made from templates/scripts.json by `python3 -m engine.scripts --write`, never changed by hand.
+# Made from engine/scripts.json by `python3 -m engine.scripts --write`, never changed by hand.
 # The parts of templates/views/lib/widgets.js, in their order (step RS7; engine/parts.py joins them as they are).
 # the tabs of a dashboard as values (plan step U1): pure rules, no page
 tabs.js

@@ -1,7 +1,7 @@
 """The large scripts in parts (step RS7 of docs/plan-restructure.md): one rule puts each back together.
 
 A script too large for one file is a folder beside where the file stood, named after it without ".js" (templates/shell.js is
-templates/shell/), holding its parts. Which parts, and in which order, the one list of the page's scripts says (templates/scripts.json,
+templates/shell/), holding its parts. Which parts, and in which order, the one list of the page's scripts says (engine/scripts.json,
 engine/scripts.py); the folder's `parts.txt` is made from it, for whoever reads that (one file name a line; a line starting with "#"
 is a note). The script is its parts' text joined as it is, nothing added and nothing taken, so the
 built page is byte for byte what it was when the script was one file. Every reader goes through `read`: the build
@@ -41,7 +41,7 @@ def read(name):
         return whole.read_text(encoding="utf-8")
     d = folder(name)
     if name not in one.joined():
-        raise FileNotFoundError("templates/%s is neither a file nor a script the one list joins from parts (templates/scripts.json)" % name)
+        raise FileNotFoundError("templates/%s is neither a file nor a script the one list joins from parts (engine/scripts.json)" % name)
     return "".join((d / p).read_text(encoding="utf-8") for p in names(name))
 
 

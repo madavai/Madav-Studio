@@ -1,4 +1,4 @@
-# Made from templates/scripts.json by `python3 -m engine.scripts --write`, never changed by hand.
+# Made from engine/scripts.json by `python3 -m engine.scripts --write`, never changed by hand.
 # The parts of templates/canvas.js, in their order (step RS7; engine/parts.py joins them as they are).
 # the formula rules, PORTAL.formula (step DA4a1): a file of their own beside the canvas, read first, so the canvas finds them
 ../formula.js

@@ -95,14 +95,14 @@ blocks and writes `site/index.html`. A view never reads a source, and an adapter
   same before and after"). `templates/shell.js`, `editor.js`, `canvas.js`, `present.js` and `views/lib/widgets.js` are the folders
   `templates/shell/`, `editor/`, `canvas/`, `present/` and `views/lib/widgets/`: each part a few hundred to two thousand lines of one area, cut
   between lines at the comment headings the file already had, the code moved and not changed. The one list of the page's scripts,
-  `templates/scripts.json`, names a script's parts in their order, each with what it holds; the folder's `parts.txt` is made from it. **One rule joins them**, `engine/parts.py` `read`: the parts'
+  `engine/scripts.json`, names a script's parts in their order, each with what it holds; the folder's `parts.txt` is made from it. **One rule joins them**, `engine/parts.py` `read`: the parts'
   text as it is, nothing added and nothing taken. Every reader goes through it: the build (`engine/build/portal.py`, which still names each
   script in `shell.html` as `shell.js`), the tests (`parts.read("canvas.js")`) and the Node checks (`python3 -m engine.parts canvas.js`, or the
   interpreter named by `PYTHON`); never a second way of joining. A new part is a file of its folder and a row of
-  `templates/scripts.json`, then `python3 -m engine.scripts --write`; `parts.txt` is never changed by hand.
+  `engine/scripts.json`, then `python3 -m engine.scripts --write`; `parts.txt` is never changed by hand.
   `tests/test_parts.py` holds that each list names every part once, that no script stands both as a file and as a folder, that the join is what
   the page carries and that no check under `tools/` opens one of the old files.
-- **One list names every script of the page** (step 9 of the move into Madav-Studio): `templates/scripts.json`, a row a file: which script of the page or
+- **One list names every script of the page** (step 9 of the move into Madav-Studio): `engine/scripts.json`, a row a file: which script of the page or
   which joined script it is a part of, at which place, and whether a downloaded file carries it. `engine/scripts.py` makes the rest from it: the
   five `parts.txt`, the `/*@include*/` lines of the scripts in `shell.html` (`viewer-src` too) and the four tuples of `engine/build/slice.py`.
   After a change of the list: `python3 -m engine.scripts --write`. The build stops where the list, the files and what is made from it do not agree.
