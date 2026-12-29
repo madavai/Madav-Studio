@@ -11,16 +11,24 @@ PACKAGES="libreoffice-calc=$OFFICE libreoffice-impress=$OFFICE libreoffice-write
 
 npm install --global --no-audit --no-fund "playwright@$PLAYWRIGHT"
 export NODE_PATH="$(npm root --global)"
-playwright install chromium
+playwright install --only-shell chromium
 
-# The browser is started as on a session's machine: it measures words as they are, not fitted to the dots of a screen. Without it the same words
-# are wider or narrower, a chart cuts other names short, and good checks are red. The old Studio's checks start it themselves, so it is said here.
-shell="$(ls -d "$kept"/browsers/chromium_headless_shell-*/chrome-headless-shell-linux64)/chrome-headless-shell"
-if [ ! -e "$shell.own" ]; then
-  mv "$shell" "$shell.own"
-  printf '#!/bin/sh\nexec "%s" --font-render-hinting=none --disable-lcd-text "$@"\n' "$shell.own" >"$shell"
-  chmod +x "$shell"
+# The browser is the one of a session's machine, and it is started as there. The old Studio's checks were proven on it, and they start it themselves,
+# by Playwright's own place for it: so that place is given this one.
+# - Its version: in the older one that belongs to this Playwright good checks are red (the point F352, the block of the walk at line 26560).
+# - Words are measured as they are, not fitted to the dots of a screen: else a chart cuts other names short, and more good checks are red.
+own="$kept/browsers/chrome-$CHROME/chrome-headless-shell-linux64/chrome-headless-shell"
+if [ ! -x "$own" ]; then
+  curl -fsSL --retry 5 -o "$kept/chrome.zip" "https://storage.googleapis.com/chrome-for-testing-public/$CHROME/linux64/chrome-headless-shell-linux64.zip"
+  echo "$CHROME_SUM  $kept/chrome.zip" | sha256sum --check --quiet
+  mkdir -p "$kept/browsers/chrome-$CHROME"
+  unzip -q "$kept/chrome.zip" -d "$kept/browsers/chrome-$CHROME"
+  rm "$kept/chrome.zip"
 fi
+place="$(ls -d "$kept"/browsers/chromium_headless_shell-*/chrome-headless-shell-linux64)/chrome-headless-shell"
+rm "$place"
+printf '#!/bin/sh\nexec "%s" --font-render-hinting=none --disable-lcd-text "$@"\n' "$own" >"$place"
+chmod +x "$place"
 
 load() {
   # shellcheck disable=SC2086

@@ -11,7 +11,13 @@ inputs:
     description: Node
   playwright:
     default: '1.63.0'
-    description: Playwright, the version old-studio/package.json names, with the Chromium that belongs to it
+    description: Playwright, the version old-studio/package.json names
+  chrome:
+    default: '159.0.8154.112'
+    description: The browser, the version of a session's machine, from Google's own downloads for tests (Chrome for Testing)
+  chrome-sum:
+    default: '698e182d4e1144476a76e1453057a7cd8b4a5532270ff8813942df620b02a802'
+    description: The sha256 of that download, so that nothing else is ever run in its place
   office:
     default: '4:24.2.7-0ubuntu0.24.04.7'
     description: LibreOffice, as Ubuntu 24.04 packs it
@@ -35,10 +41,12 @@ runs:
           ~/kept/browsers
           ~/kept/packages
         key: old-studio-machine-${{ runner.os }}-${{ inputs.playwright }}-${{ hashFiles('.github/actions/old-studio-machine/action.yml', '.github/actions/old-studio-machine/install.sh') }}
-    - name: Playwright, its Chromium, LibreOffice and the fonts
+    - name: Playwright, the browser, LibreOffice and the fonts
       shell: bash
       run: bash "$GITHUB_ACTION_PATH/install.sh"
       env:
         PLAYWRIGHT: ${{ inputs.playwright }}
+        CHROME: ${{ inputs.chrome }}
+        CHROME_SUM: ${{ inputs.chrome-sum }}
         OFFICE: ${{ inputs.office }}
         UBUNTU: ${{ inputs.ubuntu }}
