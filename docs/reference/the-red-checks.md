@@ -354,9 +354,10 @@ On a machine with no browser many more are skipped, and the command fails for ea
 - **What it was**: the check is behind, and the app is right. No tile ever stood in a wrong place: the pasted tile was missing, 7 tiles where the check wants 8.
   The block opens two pages, 1440 and 1024 wide, side by side in one browser, and one browser has one clipboard. Each page presses Ctrl+C, waits 250 thousandths of a second and presses Ctrl+V.
   When the other page copies in between, the first finds the other's tile there, pastes nothing and says so. That is what was decided: what was copied last is what a paste brings (5916 of the old Studio).
+- **When it was red**: on a quiet machine in 22 of 32 runs, beside others and under load in 2 of 22. A busy machine hid it, because the two pages then stand further apart in time.
 - **How it was found**: the red words were read for how many tiles there are, not only for where they stand. Then two pages copied and pasted with a set time between the two copies.
   In one browser 30, 100 and 200 thousandths apart was red every time, for the page that copied first; 300 and 400 was never red. With a browser each it was never red.
-- **What is done**: waits for the reviewer of step 294. Proposed: the two widths copy and paste in turn.
+- **What was done**: the two widths copy and paste in turn, on the reviewer's decision. Nothing else in the block changed. It is still red when a pasted tile takes a wrong place: that was tried with three faults planted in the app's placing.
 - **For a new check**: two pages that press Ctrl+C side by side need a browser each, or take turns. Blocks that run side by side do not meet: each has a browser of its own.
 
 ## Not on this list
