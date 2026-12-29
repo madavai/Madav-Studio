@@ -143,6 +143,46 @@ test('--write writes a door as the script is, keeps its reasons, and changes not
   assert.match(r.said, /small\/fourth\.js is no file of a joined script/);
 });
 
+// The same small script, keeping its state on S: its list is made, and read again.
+function kept(first, second, third) {
+  const c = small(first, second, third);
+  const list = path.join(c.dir, 'engine/scripts.json');
+  const data = JSON.parse(fs.readFileSync(list, 'utf8'));
+  data.page[0].files[0].state = 'S';
+  fs.writeFileSync(list, JSON.stringify(data));
+  const r = python(c.dir, '-m', 'engine.doors', '--write');
+  return { ...c, ...r, list: () => fs.readFileSync(path.join(c.dir, 'engine/state-small.txt'), 'utf8') };
+}
+const PUTS = swap(FIRST, 'own = 1;', 'own = 1, S = { mode: own ? "a" : "b", "two": { deep: 1 } };').replace('offers: LAST, open, word', 'offers: LAST, open, S, word');
+const READS = swap(swap(SECOND, 'LAST (set), word', 'LAST (set), S, word'), 'LAST = word(s) + own;', `LAST = word(s) + own; S.n = 1; S.n += 2; S["two"].deep = 3; delete S.mode; if (S && S.mode) S.list = [];
+      /* a note
+         of two lines */ (function () { var S = { inner: 1 }; return S.other; })();`);
+
+test('what lies on the state of a script is made into a list: who puts a field there, and who reads it', () => {
+  const c = kept(PUTS, READS, swap(THIRD, 'function hidden() {}', 'function hidden() { S.list = S.n; }'));
+  assert.equal(c.status, 0, c.said);
+  assert.match(c.list(), /^# Made by `python3 -m engine\.doors --write`, never changed by hand\.\n/);
+  assert.deepEqual(c.list().split('\n').slice(2), ['# 4 fields, 4 of them touched by more than one file, 1 put by several.',
+    'list | put by several: second.js, third.js | read by nobody', 'mode | put by first.js | read by second.js',
+    'n | put by second.js | read by second.js, third.js', 'two | put by first.js | read by second.js', '']);
+  c.put('small/third.js', THIRD);
+  red(c, 'engine/state-small.txt is not what the script gives: python3 -m engine.doors --write');
+});
+
+test('a field that no file puts on the state is named; a place that cannot be read stands in the list, with its line', () => {
+  let c = kept(PUTS, READS, swap(THIRD, 'function hidden() {}', 'function hidden() { return S.nowhere; }'));
+  assert.equal(c.status, 1);
+  assert.ok(c.said.includes('small/third.js reads S.nowhere, which no file of small.js puts there'), c.said);
+  c = kept(PUTS, READS, swap(THIRD, 'function hidden() {}', '// a note\n\n    /* and\n one more */\n    function hidden(k) { S["a" + k] = 1;\n      open(S); return S.nowhere; }'));
+  assert.equal(c.status, 0, c.said);
+  const line = (what) => c.text('small/third.js').split('\n').findIndex((l) => l.includes(what)) + 1;
+  assert.ok(c.list().includes('nowhere | put by not seen | read by third.js\n'), c.list());
+  assert.ok(c.list().endsWith(`not seen: small/third.js, line ${line('S["a"')}: a field whose name is put together\nnot seen: small/third.js, line ${line('open(S)')}: S handed on or given whole\n`), c.list());
+  c = kept(FIRST, SECOND, THIRD);
+  assert.equal(c.status, 1);
+  assert.ok(c.said.includes('small.js keeps its state on S, and no file of it declares that name'), c.said);
+});
+
 test('the build of the old page stops at a door that is not true', () => {
   const dir = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'a-door-')));
   gone.push(dir);

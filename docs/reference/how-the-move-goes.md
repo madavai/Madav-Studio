@@ -98,8 +98,11 @@ uses screen.js: say
 - **What a step of doors does**: `python3 -m engine.doors --write editor/steps.js editor/panel.js` writes the doors of its files as the script is today.
   It reads what it wrote, gives every "set by" its reason, and names those in its pull request. Who changes a file that has a door writes it anew the same way, and the difference shows what now reaches where.
 - **A name that is set by another file** cannot be handed over as it stands: whoever takes one of the two files out decides how it is kept. Nothing is rewritten to make a door neat.
-- **What a door does not say**: what lies on an object that is handed round. The editing screen keeps its state on one, `E`, which `head.js` offers as one name: 313 fields, 175 of them touched by more than one file and 61 written by more than one (29 December 2026).
-  A step that takes a file out looks for its `E.` itself.
+- **A door holds the names a file declares. What lies on `E` is held by a made list.** The editing screen keeps its state on one object, `E`, which `head.js` offers as one name: 313 fields, 176 of them touched by more than one file, 61 put there by more than one (29 December 2026).
+  `old-studio/engine/state-editor.txt` names each field, who puts it there and who reads it; "several" marks one with more than one owner, which is no fault. A file that is taken out is handed `E`, and reads there which fields it needs.
+  - The check is red where a file reads a field no file puts, and where the list is not what the script gives: `python3 -m engine.doors --write` makes it anew, never by hand.
+  - A field whose name is put together while the page runs, or `E` handed on whole, stands at the foot of the list as "not seen", with its file and line. There is none today. With one, a field nobody is seen to put is marked in the list and is no fault.
+  - Another script with such an object gets its list by the field `state` in its row of `engine/scripts.json`.
 - **A door adds lines at the top of its file.** The lines a plan's step or `where-every-file-goes.md` names are counted without the door.
 
 ### What a moving step has to know, beyond the bridge

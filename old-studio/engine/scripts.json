@@ -3,7 +3,7 @@
     "The one list of the page's scripts, kept by hand. Every other list of them is made from it: python3 -m engine.scripts --write.",
     "Made from it: the five parts.txt, the /*@include*/ lines of the scripts in shell.html, and PARTS, SCRIPTS, ASKED and REFUSED of engine/build/slice.py.",
     "A row names one file, once, by its path in templates/. A file that moves or gets another name changes here, in one place.",
-    "page: the scripts of shell.html by their id, in the page's order, each with its files in their order. parts: a script kept in parts, its parts in the order they are joined; note: what a part holds.",
+    "page: the scripts of shell.html by their id, in the page's order, each with its files in their order. parts: a script kept in parts, its parts in the order they are joined; note: what a part holds; state: the one object every part is handed and keeps things on (engine/doors.py makes the list of what lies on it).",
     "What a downloaded dashboard file carries: viewer (a file written into viewer-src, by this place), handed (a script every file gets), asked (a script only some files get; by: what asks), never (refused, whatever is asked).",
     "Those four are places, in tens so that one fits between two: 25 stands between 20 and 30. why: the reason beside a place; it stands at the first of the files it holds for.",
     "beside: what is in none of the page's scripts and is named all the same, with its reason.",
@@ -312,7 +312,7 @@
       { "file": "findbar.js" },
       { "file": "deckfind.js" }
     ] },
-    { "script": "shell-editor", "files": [ { "file": "editor.js", "never": 10, "why": "editing screens, slides' own screens", "parts": [
+    { "script": "shell-editor", "files": [ { "file": "editor.js", "never": 10, "why": "editing screens, slides' own screens", "state": "E", "parts": [
         { "file": "editor/head.js", "note": "this device's choices, the theme as it is made, what is kept, the undo stack" },
         { "file": "editor/screen.js", "note": "the screen, the dividers, a slide's strip, where the slide stands" },
         { "file": "editor/dash.js", "note": "a dashboard on the screen: its own tabs as the strip, the dashboard on the stage (plan step U1)" },

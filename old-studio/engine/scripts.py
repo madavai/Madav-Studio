@@ -28,7 +28,7 @@ SLICE = ROOT / "engine" / "build" / "slice.py"
 PAGE = TEMPLATES / "shell.html"
 VIEWER = "viewer-src"      # the text block of the page that a downloaded file takes: the files with a place under `viewer`, in that order
 MADE = "# Made from engine/scripts.json by `python3 -m engine.scripts --write`, never changed by hand."
-ROWS = {"script": {"script", "files", "handed", "asked", "by", "why"}, "file": {"file", "parts", "note", "viewer", "never", "why"}}
+ROWS = {"script": {"script", "files", "handed", "asked", "by", "why"}, "file": {"file", "parts", "state", "note", "viewer", "never", "why"}}
 INCLUDE = re.compile(r"/\*@include ([\w./-]+)\*/")
 BLOCK = re.compile(r'(<script\b[^>]*?\bid="([\w-]+)"[^>]*>)([\s\S]*?)(</script>)')
 
