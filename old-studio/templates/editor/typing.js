@@ -1,3 +1,27 @@
+    /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+    offers: alignTo, bindType, brush, brushSet, brushTile, brushTop, canType, capNow, capSaid, caretAt, cropEnd, cropGhost, cropMove, cropStart,
+      curveOff, drawOpts, fitSet, flat, grow, growHand, headsLay, iconSet, lenOf, level, lineOf, listGet, listSet, lookFor, nodeOf, onKeysAt,
+      paraRange, picFile, picReplace, picSlot, picSrc, pointAt, pointIn, rebase, retype, selNow, selRead, selSet, sortKeys, spicsOf, splice, spread,
+      textModel, typeEnd, typeStart, typingThis, unflat, units, upTo, wordAt, wordsAre, wordsBack, wordsFrom, wordsGet, wordsHand, wordsOn, wordsSet,
+      wordsStep
+    uses head.js: C, chosen, coreHeld, cv, dress, E, edit, el, files, fromFile, groundNow, isEnd, keep, look, LOOKK, nameSync, O_DASH, objOf, P, pal,
+      pushUndo, PX, r2, redo, refresh, sameAs, save, SL, snap, T, tbFm, undo, upNow, WK
+    uses screen.js: paintTop, say, wordsOf
+    uses hero.js: heroPicIn, heroPicSize
+    uses insert.js: addAt, dashAdd1, toolSet, trail
+    uses drawing.js: bbox, drawOver, frameBox, isPlace, liveChart, nameOf, objMax, pageNow, placeAt, placesOf, rulers, underTy
+    uses gestures.js: choose, focusSel, inSlide, least, members, moveNodes, redrawOne
+    uses tables.js: bindCell, cellPut, tbLay, tbOf, tbPer, tbRoles, tbSync, tbTyped
+    uses tabletools.js: tbBrush, tbLinkCols, tbLinkSay
+    uses steps.js: act, menuShut
+    uses figin.js: figNowFn, figPaint
+    uses panel.js: fput, fv, isHead, one1, paintPanel, tokOf, weight
+    uses dashpanel.js: dFresh
+    uses dashtable.js: dtEnd
+    uses pastein.js: bareAtCaret, clipHeld, clipRead, picIn, wordsAtCaret
+    uses leads.js: leadHtml, leadIn, leadOnWords, slideKey
+    uses files.js: objCtx
+    */
     // ---- typing in place (docs/plan-editor.md 5.3): a double click, Enter or F2 on a text or a shape, or a second click on a text chosen,
     // types its words on the slide itself. A text's words are paragraphs with roles and runs: what the browser writes is read back as plain
     // letters and set against what was there (what stayed keeps its look, what is new takes the look of the letter before it, a new line the

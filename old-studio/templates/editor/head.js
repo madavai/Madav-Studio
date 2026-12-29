@@ -1,3 +1,45 @@
+/* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+offers: animNow, AREA, asFile, barKind, biWhere, BK_IC, BLENDS, BLK, bringIn, BVN, BY_IC, BY_W, C, CANVASES, CARRY, CH_IC, CH_ID, CH_MON, chipOf,
+  chosen, CK_NAMES, CK_SIZE, CMPD_IC, COLK, colon, colourDef, copy, coreBuilt, coreHeld, coreOf, coreOffSaid, coreOn, coreRow, cv, darkGround,
+  DASH_NAMES, DIR_IC, DKE, docName, docPic, dress, E, ED, edit, editable, eff, el, facts, ffOf, fileOf, files, finish, fitKept, flush, FROM_FILE,
+  fromFile, FXD, FXK, FXN, FXW, glyph, GN, gridKey, gridOn, groundNow, handKeep, HANDT, HEADZW, histStep, hold, IC, icon, isEnd, JOINED, keep,
+  keepFirst, KIC, LATER, LAYS, lockNow, logosOf, look, LOOKK, LTN, MAIN_PT, MAXK, MAXW, MERGE, MO, MO_IC, MTN, NAMES, nameSync, NS, o, O_DASH, O_HERO,
+  objOf, ON_KS, open, OWN, P, pal, partChanged, partClean, PAT_NAMES, picOf, placeName, PPT, prefs, prefsPut, preview, PRN, pushUndo, PX, QUICK, r2,
+  railAsk, railChip, railRead, railTools, RB, RC_IC, RC_SHORT, RCP, redo, refresh, restore, RFP, ROT, sameAs, samePic, save, scratchOf, sectHero,
+  SEED, SEED_LINK, SEEDS, SHEET_ACC, shutNow, SL, SL_IC, slideCanvas, snap, T, tabLay, TB_COL0, TB_COLS, TB_IC, TB_KEYS, TB_MERGED, TB_ROWS, tbFm,
+  tbGrown, TEX_NAMES, TFXD, TH, themePart, themeParts, TIPS, titleOf, TOKN, TOOLS, TYPO, undo, UNITW, upNow, valuesOut, VERBS, wearGone, wearHit,
+  wearName, wearSet, WHERE, WK, wordsWas, ZOOMS
+uses screen.js: build, ctxNow, firstFocus, flash, histSaid, keptSig, layout, miniLate, onCore, onHist, onResize, onSelChange, paintStrip, paintTop,
+  say, unsay
+uses dash.js: dashDrawn, dashDraws, dashGive
+uses hero.js: heroDark, heroDoc, heroJoined, heroKeep, heroMidOff, heroWear
+uses ground.js: bgDone
+uses insert.js: pick, rejoinAll
+uses drawing.js: drawAll
+uses gestures.js: focusSel
+uses typing.js: brushSet, canType, cropEnd, onKeysAt, typeEnd, typeStart, wordsBack, wordsStep
+uses tables.js: tbNow
+uses tabletools.js: tbLinkAll
+uses steps.js: away, menuShut, onNow, onTidy, outer
+uses saynotes.js: ntFar, ntStep
+uses stepsby.js: sbByTidy
+uses motion.js: moTidy
+uses looks.js: lkTidy
+uses phrase.js: phLang
+uses ends.js: playEnd
+uses layoutcard.js: layHook
+uses sections.js: isTheme, onOv, sectClean, sectOf
+uses preview.js: themeView
+uses panel.js: paintPanel
+uses dashtable.js: dtEnd, dtPin
+uses pastein.js: outerClip
+set by screen.js: CARRY. Why: the line of Undo of the screen that shuts itself, left for the screen that opens next: it has to outlive the one and be
+  there before the other, so it stands beside both.
+set by dash.js: HANDT. Why: a tile copied or cut on a dashboard waits for every dashboard's screen: it is kept beside the screens, and the copying is
+  done in dash.js.
+set by recipes.js: RCP. Why: asked for once more at its first use, where the page had no recipes yet as this file was read.
+set by panel.js: GN. Why: one count for the whole page, so that no two drawn icons have the same id; panel.js draws them and counts on.
+*/
 // The editing screen (PORTAL.editor; docs/plan-editor.md, section 5; observation 6, items bb and cc: "the editing screen: the slide
 // large in the middle, a strip of slides on the left ... a quiet side panel"; "keep the canvas with its rulers in inches, its grid";
 // "you click on the object, and the panel shows on the right with details"). One full-window layer (#ed) in the document, in the

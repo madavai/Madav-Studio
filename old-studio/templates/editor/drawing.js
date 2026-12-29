@@ -1,3 +1,35 @@
+    /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+    offers: bbox, chAbout, chartOwn, chartWin, chEng, chFull, chGet, chInto, chIntoOk, chIo, chMenuRow, chMonths, chMonthWords, chOptRows, chOpts,
+      chPages, chPlace, chPress, chPut, chSaysPress, chSig, drawAll, drawOver, drawStage, frameBox, in2, isPlace, lenRows, liveChart, lkCard, nameOf,
+      objMax, pageNow, paintCorner, placeAt, placeDress, placeNow, placePick, placesOf, placeView, rulers, rulersMenu, rulersSet, sampleTiles,
+      slideWords, snapIn, snapV, tbChart, tbLinked, un, underTy, wgRoot
+    uses head.js: BLK, bringIn, C, CH_IC, CH_ID, CH_MON, chosen, colon, copy, coreOn, cv, darkGround, docPic, E, edit, eff, el, files, fitKept,
+      fromFile, gridOn, groundNow, IC, icon, KIC, lockNow, look, NAMES, NS, O_DASH, objOf, P, pal, prefsPut, pushUndo, PX, r2, RB, ROT, T, tbGrown,
+      TOKN, UNITW, upNow
+    uses screen.js: deckNow, drawDoc, layout, paintStrip, paintTop, say, wordsOf
+    uses dash.js: dashPlace, dashSay
+    uses hero.js: heroStage
+    uses insert.js: addAt, adjPlace, endsPlace, galAt, isLine, joined, meets, ptsOn, ptsPlace, toolSet
+    uses gestures.js: choose, focusSel, inSlide, moveNodes, redrawOne
+    uses typing.js: bindType, cropGhost, drawOpts, headsLay, picReplace, selSet, typingThis
+    uses tables.js: tbLay, tbNow, tbSync, tbTyped
+    uses figtable.js: ftGet, ftSecs, ftSet
+    uses steps.js: act, MENU, menuOpen, menuShut, namePlace, onNow, stepColour, stepIds, stepMk, stepNo, steppable, trigMark
+    uses timeline.js: tlPaint
+    uses spotstep.js: spOver
+    uses camstep.js: cmOver
+    uses blocks.js: chAlive
+    uses phrase.js: phLang
+    uses ideas.js: idOver, idWear
+    uses pagefilt.js: pfPaint, pfStart
+    uses ends.js: artKind, endIsOff, ownObjs, paintUp
+    uses sections.js: onOv, ovDraw, sectPaint
+    uses panel.js: colourEdit, fontStack, isHead, logoSrc, one1, paintPanel, sizeSec, tokName, tokOf
+    uses dashpanel.js: dFresh, dTheme, optRowOf
+    uses dashtable.js: dtEnd
+    uses pane.js: chartCard, chartRows, optCards, tileLookSecs
+    uses files.js: arrangeSec
+    */
     // ---- the drawing: the canvas's renderer, at 128 pixels to the inch, scaled to the room; the ground, its picture, and on Main the
     // sample tiles of a page in the places for content (they wear the Look's tiles)
     function drawAll(o) {

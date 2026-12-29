@@ -3,10 +3,11 @@
     "The one list of the page's scripts, kept by hand. Every other list of them is made from it: python3 -m engine.scripts --write.",
     "Made from it: the five parts.txt, the /*@include*/ lines of the scripts in shell.html, and PARTS, SCRIPTS, ASKED and REFUSED of engine/build/slice.py.",
     "A row names one file, once, by its path in templates/. A file that moves or gets another name changes here, in one place.",
-    "page: the scripts of shell.html by their id, in the page's order, each with its files in their order. parts: a script kept in parts, its parts in the order they are joined; note: what a part holds.",
+    "page: the scripts of shell.html by their id, in the page's order, each with its files in their order. parts: a script kept in parts, its parts in the order they are joined; note: what a part holds; state: the one object every part is handed and keeps things on (engine/doors.py makes the list of what lies on it); door: the part has a door at its top (engine/doors.py writes this one).",
     "What a downloaded dashboard file carries: viewer (a file written into viewer-src, by this place), handed (a script every file gets), asked (a script only some files get; by: what asks), never (refused, whatever is asked).",
     "Those four are places, in tens so that one fits between two: 25 stands between 20 and 30. why: the reason beside a place; it stands at the first of the files it holds for.",
     "beside: what is in none of the page's scripts and is named all the same, with its reason.",
+    "nobodyDeclares: a name a file (`in`) of a joined script uses and no file of it declares, an old fault that is known, with the step that mends it (engine/doors.py). The line goes out with the mend.",
     "byHand: what is still named by hand elsewhere, with its reason."
   ],
   "byHand": [
@@ -14,6 +15,9 @@
     { "what": "templates/shell.html: the four stylesheets", "why": "They are no scripts, and two of them stand on the page twice, once for the shell and once for the pages." },
     { "what": "templates/shell/views.js: the ids of the scripts marked asked; engine/build/split.py: the ids shell-app and shell-words", "why": "views.js decides while the app runs whether a file holds what asks for one. split.py says which scripts wait for the first screen. Both name a script's id, never a file, so a file that moves does not touch them (tests/test_slice.py and tests/test_split.py hold them)." },
     { "what": "engine/build/portal.py: RULED, the six files whose text marks the rules", "why": "It says which files hold the rules a kept source was worked out by, no order and no place. The step that moves one of the six decides on it." }
+  ],
+  "nobodyDeclares": [
+    { "in": "cells.js", "name": "apartBy3", "why": "step 293" }
   ],
   "page": [
     { "script": "shell-endless", "handed": 10, "why": "what moves without an end moves only while it is in view (observation 476, SP4), the app's and a file's one watcher", "files": [ { "file": "endless.js" } ] },
@@ -312,17 +316,17 @@
       { "file": "findbar.js" },
       { "file": "deckfind.js" }
     ] },
-    { "script": "shell-editor", "files": [ { "file": "editor.js", "never": 10, "why": "editing screens, slides' own screens", "parts": [
-        { "file": "editor/head.js", "note": "this device's choices, the theme as it is made, what is kept, the undo stack" },
-        { "file": "editor/screen.js", "note": "the screen, the dividers, a slide's strip, where the slide stands" },
-        { "file": "editor/dash.js", "note": "a dashboard on the screen: its own tabs as the strip, the dashboard on the stage (plan step U1)" },
-        { "file": "editor/hero.js", "note": "the home's band on the screen: its size, its ground by the fill's own rows, its two cards, its rail, its pop-up on a tablet (observation 458)" },
-        { "file": "editor/ground.js", "note": "THE ONE CARD BACKGROUND: Solid, Linear, Radial or Picture on the band, a theme's three pages and a slide of one's own (observations 469, 471)" },
-        { "file": "editor/insert.js", "note": "the insert bar, shapes of one's own, merge shapes, edit points, lines that stay joined" },
-        { "file": "editor/drawing.js", "note": "the drawing, a chart on a slide, what is chosen, lengths, the rulers" },
-        { "file": "editor/gestures.js", "note": "the gestures, the list of everything on the page, smart guides" },
-        { "file": "editor/typing.js", "note": "typing in place, pictures, arranging" },
-        { "file": "editor/tables.js", "note": "a table on a slide, a table changed, cells copied and typed, cells from a spreadsheet" },
+    { "script": "shell-editor", "files": [ { "file": "editor.js", "never": 10, "why": "editing screens, slides' own screens", "state": "E", "parts": [
+        { "file": "editor/head.js", "door": true, "note": "this device's choices, the theme as it is made, what is kept, the undo stack" },
+        { "file": "editor/screen.js", "door": true, "note": "the screen, the dividers, a slide's strip, where the slide stands" },
+        { "file": "editor/dash.js", "door": true, "note": "a dashboard on the screen: its own tabs as the strip, the dashboard on the stage (plan step U1)" },
+        { "file": "editor/hero.js", "door": true, "note": "the home's band on the screen: its size, its ground by the fill's own rows, its two cards, its rail, its pop-up on a tablet (observation 458)" },
+        { "file": "editor/ground.js", "door": true, "note": "THE ONE CARD BACKGROUND: Solid, Linear, Radial or Picture on the band, a theme's three pages and a slide of one's own (observations 469, 471)" },
+        { "file": "editor/insert.js", "door": true, "note": "the insert bar, shapes of one's own, merge shapes, edit points, lines that stay joined" },
+        { "file": "editor/drawing.js", "door": true, "note": "the drawing, a chart on a slide, what is chosen, lengths, the rulers" },
+        { "file": "editor/gestures.js", "door": true, "note": "the gestures, the list of everything on the page, smart guides" },
+        { "file": "editor/typing.js", "door": true, "note": "typing in place, pictures, arranging" },
+        { "file": "editor/tables.js", "door": true, "note": "a table on a slide, a table changed, cells copied and typed, cells from a spreadsheet" },
         { "file": "editor/tabletools.js", "note": "a table's filters, tools and look, the Table panel" },
         { "file": "editor/figtable.js", "note": "a chart that is a table: the card Colour by value over what it shows (step GF1b)" },
         { "file": "editor/steps.js", "note": "what is done to the things chosen, steps on a slide, what a click does, the keys" },

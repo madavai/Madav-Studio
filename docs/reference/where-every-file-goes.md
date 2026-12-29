@@ -7,7 +7,7 @@ A file is moved by this list, never by a guess. Made in step 4, on 28 December 2
 
 | What | How many |
 |---|---|
-| Rows, one a file of `git ls-files old-studio` | 2,185: the 2,183 of the copy, and two that step 9 made |
+| Rows, one a file of `git ls-files old-studio` | 2,187: the 2,183 of the copy, two that step 9 made, and two that step 10 made |
 | Files that go to a part of the three tiers or to what runs | 333 |
 | Files whose place is asked and not yet answered | 0 |
 | Files that have moved | 5 |
@@ -1078,6 +1078,7 @@ No row says "asked" today. A place that turns out uncertain later is asked, and 
 | `engine/build/worldmap.py` | Puts the outline of the land into the page, for every map. | The page builder: written again in TypeScript, last | none | no |
 | `engine/build/yours.py` | Hands the page the icons and shapes of one's own that lie in two folders of the repository. | The page builder: written again in TypeScript, last | none | no |
 | `engine/company.py` | Reads the company's settings (names, colours, words, drives, sign-in, foot, switches), cleans each and hands them to the page. | `packages/ground-words` | `ground-figures`: currency signs (lines 184-208); `ground-values`: blocks, drives (lines 308-409); `ground-access`: groups (lines 412-458); `ground-values`: foot, switches (lines 461-522); `ground-keeping`: how long kept (lines 525-538); the page builder: hand-over (lines 541-660) | no |
+| `engine/doors.py` | Holds the doors: that each file of a joined script which has one says at its top what it offers to the others and what it uses from them. New in step 10. | The page builder: written again in TypeScript, last | none | no |
 | `engine/exact.py` | Adds figures exactly, so a total is the same in any order, and rounds to whole units as the page does. | `packages/ground-counting` | `ground-figures`: whole units (lines 44-48) | no |
 | `engine/geo.py` | Turns a place on the globe into a point on the flat map. | The page builder: written again in TypeScript, last | none | no |
 | `engine/host.py` | Makes a folder with everything one company's own web address needs, and the steps to set it up in plain words. | The page builder: written again in TypeScript, last | `apps/host`: names at the host, what looks like a secret (lines 42-159); `apps/host`: settings files and the steps (lines 166-270) | no |
@@ -1117,6 +1118,7 @@ No row says "asked" today. A place that turns out uncertain later is asked, and 
 | `engine/start/sections.json` | A sample page the app starts with: sections. | Content: its named place with the words, sample content and test data | none | no |
 | `engine/start/services.json` | A sample page the app starts with: services. | Content: its named place with the words, sample content and test data | none | no |
 | `engine/start/vision.json` | A sample page the app starts with: vision. | Content: its named place with the words, sample content and test data | none | no |
+| `engine/state-editor.txt` | Made list: what lies on the one object the files of the editing screen are all handed, each field with who puts it there and who reads it. New in step 10. | The page builder: written again in TypeScript, last | none | no |
 | `engine/theme.py` | Reads the house theme and turns it into the named colours, sizes, corners, shadows and fonts that every stylesheet uses; also checks the house's own slides. | The page builder: written again in TypeScript, last | `ground-words`: the theme as values and steps (lines 41-138); `ground-values`: the check of the house's slides (lines 196-252) | no |
 | `functions/api/assist.js` | Runs at the web address: takes the conversation of the assistant's panel, checks it, sends it on and gives the answer back; counts how often each person asks. | `apps/host` | `ground-access`: who is an editor (lines 33-41); `ground-access`: who is asking (lines 99-156); `ground-values`: the check of a conversation (lines 72-97) | no |
 | `functions/api/store.js` | Runs at the web address: keeps what people share and each person's own work, and cleans all that is sent. | `apps/host` | `ground-keeping`: joining lists (lines 44-76); `ground-values`: drawings, logos, settings (lines 78-506); `ground-values`: a theme's slides (lines 507-917); `ground-access`: roles (lines 918-976); `ground-values`: templates (lines 1023-1046); `ground-access`: who asks (lines 1064-1121) | no |

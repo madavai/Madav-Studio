@@ -1,3 +1,30 @@
+    /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+    offers: choose, chooseAll, clampMove, focusSel, gestures, hull, inch, inSlide, layBuild, layersSet, least, members, moveNodes, paintLayers,
+      redrawOne, tipAt
+    uses head.js: AREA, C, chosen, copy, coreOn, cv, E, edit, el, FROM_FILE, IC, icon, isEnd, keep, lockNow, look, LOOKK, NS, O_DASH, objOf, P,
+      pushUndo, PX, r2, refresh, sameAs, snap, T, TB_COL0
+    uses screen.js: layout, paintTop, say, wordsOf
+    uses dash.js: dashMates, dashMove
+    uses insert.js: addAt, adjPlace, bendFit, bends, boxQ, boxS, dots, dotsOff, endsPlace, ffGhost, ffPress, freeMake, ghostLine, holders, isLine,
+      jBox, jDot, joined, jSite, lineL, linePut, MARGIN, ownSize, ptsBox, ptsEnd, ptsMenu, ptsOn, ptsPlace, ptsPut, ptsRuns, rejoinAll, resite,
+      toolSet, trail
+    uses drawing.js: bbox, chPress, drawOver, frameBox, in2, isPlace, nameOf, placeDress, placeNow, placeView, rulers, slideWords, snapIn, snapV, un
+    uses typing.js: brushSet, canType, cropEnd, cropMove, drawOpts, growHand, headsLay, lineOf, lookFor, picFile, picReplace, typeEnd, typeStart
+    uses tables.js: tbAt, tbAutos, tbBox, tbDrag, tbDrop, tbEdit, tbGeo, tbHover, tbLay, tbMenu, tbNow, tbOf, tbPick, tbRow0, tbRowsH, tbSaid, tbSel,
+      tbSized, tbWhole
+    uses tabletools.js: tbLookGive
+    uses steps.js: act, chipAt, chipPress, menu, menuShut, nameEnd, stepDrop, stepToggle, stripObj, trigDrop, trigEnd, trigToggle
+    uses stepparts.js: ptPress
+    uses chartpart.js: cpPress
+    uses sketch.js: skMove, skPress, skUp
+    uses ends.js: endTake, playEnd
+    uses layoutcard.js: placeCan, placeGo
+    uses sections.js: basicsLogo, onBasics, onOv
+    uses panel.js: isHead, logoTake, paintHead, paintPanel
+    uses dashpanel.js: dashHide, dashPick, dFresh, dIc, dRows
+    uses dashmany.js: dMany
+    uses files.js: fileTake, sheetTake
+    */
     // ---- the gestures on the slide (ported from the old screen's preview): choose, add with Shift, a marquee, move, size by eight
     // handles, turn by the handle above, smart guides (below), a tenth of an inch the snap where nothing is near (Alt free); never
     // off the slide: an area (the title, the subtitle, the place for content, the page number, a logo box, a box) stays whole on it, any
