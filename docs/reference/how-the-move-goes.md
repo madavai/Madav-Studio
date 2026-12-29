@@ -48,6 +48,13 @@ Row 4 above, for the step that moves an old script, for example `old-studio/temp
 - **A script kept in parts** (`shell/`, `canvas/`, `editor/`, `present/`, `views/lib/widgets/`) is one script: its pieces share one function. A piece is carried only after it is cut free:
   it becomes a file of its own, its row in the one list goes from the joined script to a script of its own, and that script gets its tag in `shell.html` ("The one list of scripts", below; row 2 of "How one part moves"). So `shell.lang`, which `shell/speak.js` hangs, is cut free before it is carried.
   A piece that is deleted and still named in the one list stops `node tools/bridge.mjs --write`, and the build of the old page, with a sentence that says so.
+- **A made script is strict**, as the old scripts are: a write to what may not be written (a figure the ledger has frozen, a text taken for a description) stops with an error, and is never passed over without a word.
+  `"use strict"` stands first inside the made script's own function, so nothing beside it on the page becomes strict. `apps/bridge/test/strict.test.ts` is red for a made script that is not. Six old scripts were not strict before they moved (`docs/reference/notes/the-bridge.md`): whoever moves another of that kind looks for what strict changes.
+- **A made script goes wherever a script goes that asks for it.** `node tools/bridge.mjs --check` reads which scripts a downloaded file carries, and is red, with both names, where one that asks for a made script is carried and the made script is not, or stands after it. There are two such files:
+  a dashboard's (`handed`, `asked` and `viewer` in `old-studio/engine/scripts.json`) and one of the page's own scripts (`data-part` on their tags in `shell.html`).
+  What stands between `/*app<*/` and `/*>app*/` is in neither, so a script that asks only there does not ask in a file, and its made script is rightly left out (`datarules.js`, `filterways.js`). No exception is written down anywhere.
+  "After" is red for a name that begins with `cut`, and for any other name where both are carried the same way: a name of the old Studio may be asked for once the file runs, as `blocks.js` asks for `exact`.
+- **Two moves that met**: each side's list knows only what its own move took along. Take one side's list, then `node tools/bridge.mjs --write --with <the other side's names.json>`: what either knows is kept. Without it `--write` and `--check` are red for each carried name the list does not know as moved.
 - A name no old script asks for any more stays on the list, marked so, and is no longer hung. The build says that it can go from the carried file. A carried file with no name left is deleted, and its made script goes with it.
 - `node tools/bridge.mjs --check` holds all of it, and the gate runs it: the list is what the old scripts say today, and every made script is what its carried file builds today.
   Who changes an old script so that a name or who asks for it changes writes the list anew, with `--write`.
@@ -174,6 +181,7 @@ uses screen.js: say
 - **A downloaded file carries the new script with the old one**, by the same way (`viewer`, `handed` or `asked`) and before it. A stretch between marks that leave it out of such a file (`/*app<*/`) is refused.
 - **A piece of a closed function** (`homeplan.js`) is a script by itself from the cut on, reached the same way.
 - **What runs while the script loads keeps its moment.** A piece holds functions, and values made from nothing but themselves. A line that hangs or sets something (`P.sums.area = area`), or reads something, stays in the old file.
+- **What the program makes is strict, and is held in a downloaded file**: "How a part is put on the bridge", above. The program puts the made script beside the script it was cut out of, by the same way; the check holds it there afterwards, also where a row or a tag was written by hand.
 - **What each made script holds of the part is listed**, by the builder: each has a copy of its own. A file in two made scripts that remembers nothing (functions, types, values that never change) goes on, and is named under "To know".
   A list or an object at the top of such a file counts as one that never changes only when it is frozen (`Object.freeze`), and a function only where it is called and nothing else.
   (Two copies are two objects: a frozen one that serves as a mark, compared with `===` by both pieces, is not the same in both. The program does not see that.)
@@ -182,7 +190,7 @@ uses screen.js: say
 - **In other files of a joined script only the door changes**, where it names the file a function stands in. The program compares the rest and stops if a letter of it is different. It says every file it changed, those of the built page too.
 - A second run changes nothing. The last line says whether anything is left for the worker.
 - **What a file two made scripts share may hold is judged from its text**, and two contrived forms are not seen: `Object.assign` on a function brought in from another file, and an object's own `map` that keeps something on what it is given.
-- **The notes of each part that has moved**, one file a part, for whoever moves the next: `docs/reference/notes/ground-figures.md` (steps 30 and 31).
+- **The notes of each part that has moved**, one file a part, for whoever moves the next: `docs/reference/notes/ground-figures.md` (steps 30 and 31). Of the bridge itself: `docs/reference/notes/the-bridge.md` (step 302).
 - **A piece mended after it was carried**: `node tools/move.mjs 30 --only bridge,build` makes its script and the page anew. What another program or a hand wrote is asked about first (`--also`).
 
 **What it refuses**, each with a sentence that names the file and the reason. That piece is moved by hand, and the sentence is written on its step:

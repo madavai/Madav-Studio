@@ -102,6 +102,24 @@ export function scripts(folder) {
   return out.filter((s) => !s.pieces.some((p) => p.text.startsWith(MADE)));
 }
 
+// A script without what a downloaded file leaves out: all from one mark to the next, also where the two stand in different parts (`pack`, templates/shell/views.js).
+const [FROM, TO] = ['/*app<*/', '/*>app*/'];
+export function withoutMarked(pieces) {
+  let marked = false;
+  return pieces.map(({ file, text }) => {
+    let kept = '';
+    for (let i = 0; i < text.length;) {
+      const mark = marked ? TO : FROM;
+      const at = text.indexOf(mark, i);
+      if (!marked) kept += text.slice(i, at < 0 ? text.length : at);
+      if (at < 0) break;
+      marked = !marked;
+      i = at + mark.length;
+    }
+    return { file, text: kept };
+  });
+}
+
 const PLACES = new Set(['typeof', 'window', 'globalThis', 'self', 'global', 'this']);
 const WHOLE = new Set(['.', '=', '||', '?', ':', '!==', '===', '!=', '==']);
 const is = (t, v) => t !== undefined && t.k === 'sign' && t.v === v;
@@ -267,8 +285,9 @@ export function readScript(pieces) {
 // Everything the scripts of a folder hang on the shared name and ask of it:
 // { names: Map(name → { offers: [file], asks: [file] }), unread: [{ file, why }] }, the files sorted.
 // `known`: names that are on the list already. A name that has moved is offered by no old script, and is still what is asked for.
-export function readNames(folder, known = []) {
-  const read = scripts(folder).map((s) => readScript(s.pieces));
+// `carried`: the scripts as a downloaded file has them, without what stands between the marks.
+export function readNames(folder, known = [], carried = false) {
+  const read = scripts(folder).map((s) => readScript(carried ? withoutMarked(s.pieces) : s.pieces));
   const offered = new Map();
   const always = new Set();      // the names some script hangs whether their home stands or not
   for (const r of read) for (const o of r.offers) { if (!offered.has(o.name)) offered.set(o.name, new Set()); offered.get(o.name).add(o.file); if (!o.where) always.add(o.name); }

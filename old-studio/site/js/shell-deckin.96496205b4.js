@@ -69,6 +69,7 @@ if(e.till!==undefined&&i.shows.indexOf(name(e.till))<0)i.shows.push(name(e.till)
 if(Object.keys(k).length)i.se=k;});});if(p)i.objs.unshift(p);if(i.objs.length>n.LIMITS.objs)i.pg=1;return i;}
 e.deckAppears={lay:i,way:b};})();
 (() => {
+"use strict";
 var isHolder = (x) => (typeof x === "object" || typeof x === "function") && x !== null;
 function carry(shared, offered, list) {
 if (!isHolder(shared)) throw new Error(`The bridge (${list.from}): the old shared name is not there.`);
