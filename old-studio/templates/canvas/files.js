@@ -1,3 +1,13 @@
+  /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+  offers: animFor, carrySlide, design, fileKind, fitIn, fitted, flow, fresh, fromFile, groupIn, groupOut, lay, opened, owned, picDims, picTile,
+    rehome, room, scaleObj, slFigure, slMain, tileLook, tileThing, toFlow
+  uses model.js: BENDS, dashHas, dashKind, F_ONE, fmt, font, G, HEX, isObj, joins, KINDS, LIMITS, line, LINES, ON_K, r2, SP, SRC, TO, WARPS, WORD_PT
+  uses tables.js: SIDES
+  uses tabletools.js: plain
+  uses objects.js: newId, obj, objs, wordsBox
+  uses slides.js: canvasOfT, copy, hexOf, house, lookOf, lum, sizeOf, themeNow, unfilled
+  uses guides.js: join
+  */
   // ---- tiles laid out on a slide, and a slide of one's own made before the canvas (docs/plan-editor.md 3.10 and section 4; step S10a).
   // A tile is what the KPI engine (lib/widgets.js) keeps on a slide: a component of the reader's own (`{ type: "kpi", form: "text", kind,
   // title, note, val, img, to, ph, fx, runs, memo, size, at, tab }`: a heading, a text, a list, steps, a statement, a figure, a table, a

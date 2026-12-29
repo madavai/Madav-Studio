@@ -1,3 +1,20 @@
+  /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+  offers: buttonGo, clean, defHandles, defOf, defParse, face, faceHas, faceKind, freeBoth, FTAGS, geom, HEADS, htmlDoc, htmlFrame, htmlRule,
+    htmlStill, htmlStillEl, IC, newId, newStep, NUMS, obj, objs, onOf, onOval, pageFilt, PI, pin, preset, route, S4, SHADED, SHAPES, sites, spotClean,
+    standIn, STARS, themeOf, wordsBox
+  uses model.js: AV, bendOf, BENDS, colour, ENDS, enterClean, FACES, FITS, fmt, font, FOOT, FORMS, G, gradOf, HEAD_Z, headSize, IC_NAME, ID, int,
+    isObj, joinOf, joins, KINDS, LIMITS, line, LINES, MO_K, MOVE, n, num, on, ON_DO, ON_GO, ON_K, ON_REL, ON_TAB, OUTS, PAGE, paras, PART_K, PLACES,
+    PRESETS, r2, SITE_MAX, SIZES, SLIDE, SP, SPECIAL, SPOT_FS, SRC, STAMP, STEP, STEP_NT, STEP_PT, STEP_S, STEP_TMS, stepView, THEME, TILE, TILES, TO,
+    WAYS, WEAR, webOf, whole, WORD_PT, words
+  uses tables.js: table
+  uses tabletools.js: chartPlain, LFORMS
+  uses presetdefs.js: PDEFS
+  uses slides.js: unfilled
+  uses appears.js: appears, stepsHid
+  uses guides.js: partClean
+  uses window.js: WIN_K, winClean, winMove
+  uses ownforms.js: ruleHas, ruleOf, tailOf
+  */
   // ---- one object -------------------------------------------------------------------------------------------------------
   // id "" when its own cannot be read (the canvas gives it one); null when the object cannot be read where it stands
   // a free form's outline (round step R14): up to 256 closed runs of whole numbers, x then y, 0 to 100000 across its box, 4000

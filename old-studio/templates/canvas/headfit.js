@@ -1,3 +1,9 @@
+  /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+  offers: headFit
+  uses model.js: G, isObj, WARPS
+  uses slides.js: lookOf, sizeOf, themeNow
+  uses renderer.js: faceOf, ownFace
+  */
   // ---- a title is never cut (step FX27, the deep dive's fault 4; decision 5885): how large a slide's title and subtitle are written, one
   // rule for the slide edited, read and presented, its small pictures and its presentation file. It is the show's own rule, asked by all:
   //   words that fit their line stand as the theme writes them, also where that line is taller than its box and nothing stands in the way;

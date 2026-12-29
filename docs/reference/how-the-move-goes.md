@@ -112,6 +112,12 @@ uses screen.js: say
 - **A door does not say who writes a field of an offered thing.** In the show: `show` (by `pview.js`, `map.js`, `shapes.js`, `export.js`), `PG` (`paper.js`), `parts` (`pages.js`, `deck.js`), `built` (`shapes.js`), `ctl` (`show.js`) and `PAGES` (`export.js`).
 - **A door is no rule.** The page carries a mark of six files that say what a formula answers (`RULED` in `engine/build/portal.py`; `formula.js` and `cells.js` are parts of the canvas), and a kept source is worked out anew when that mark changes.
   `portal.py` reads the six without their door, so a door there changes neither the mark nor the page. A change below the door still does.
+- **What the doors of the canvas do not say** (steps 25 and 26; whoever takes out one of these files reads it here):
+  - `formula.js` and `cells.js` are closed functions of their own, so their doors name nothing. They reach the canvas through `PORTAL.formula`, `PORTAL.cells` and `PORTAL.canvas`.
+    `tables.js` reads their rules as it loads, and hands `LIMITS`, `RUNS_ON` and a few cleaners back to both through `reads(...)`.
+  - `guides.js` makes `PORTAL.canvas`; `grow.js`, `window.js`, `forms.js` and `ownforms.js`, read after it, hang their names on it.
+  - `objects.js` fills the list `PRESETS` of `model.js` with the names of the shapes as it loads. The name keeps its value, so no "set by" says it.
+  - What a downloaded file leaves out begins in one file and ends in another: `guides.js` to the top of `window.js`, and the end of `window.js` to the top of `ownforms.js`. `grow.js` and `forms.js` lie in it whole.
 - **A door adds lines at the top of its file.** The lines a plan's step or `where-every-file-goes.md` names are counted without the door.
 
 ### What a moving step has to know, beyond the bridge
