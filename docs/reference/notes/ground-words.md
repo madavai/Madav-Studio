@@ -51,8 +51,8 @@ The program marks a stretch as moved whole in `where-every-file-goes.md`, also w
 
 Counting (step 38) was merged while this one waited. Both had written the same eleven files. What worked, on 29 December 2026:
 
-- **`apps/bridge/src/names.json` remembers what the scripts no longer say**: "moved, was `board-foot-words-three.js`". `node tools/bridge.mjs --write` on one side's list loses that of the other side, says nothing, and `--check` holds all the same.
-  So both lists are handed to the program's own `listOf` (`tools/bridge.mjs`) as what stood before, and `listText` writes the new one. Then look that each name reads as one of the two sides had it, and that "moved" on its page is the sum.
+- **`apps/bridge/src/names.json` remembers what the scripts no longer say**: "moved, was `board-foot-words-three.js`". `node tools/bridge.mjs --write` on one side's list lost that of the other side, said nothing, and `--check` held all the same.
+  Since step 302 it says so, and `node tools/bridge.mjs --write --with <the other side's list>` keeps what both know. The other side's list: `git show origin/main:apps/bridge/src/names.json > <a file outside the project>`.
 - `docs/reference/where-every-file-goes.md`: take `main`'s, then `--only bridge,build,mark` for each step writes this side's rows and counts again. Then the two rows above.
 - `apps/bridge/package.json`: the program writes a part into it only when it carries a piece for the first time. Take `main`'s, add the part's one line, then `npm install` makes the lock file.
 - `scripts.json`, `slice.py` and `shell.html` came together without a conflict; `python3 -m engine.scripts --check` holds them. The built page is built anew, never taken from a side.

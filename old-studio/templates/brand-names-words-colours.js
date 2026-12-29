@@ -1,5 +1,6 @@
 // Made by tools/bridge.mjs from apps/bridge/src/carried/brand-names-words-colours.ts: not written by hand. It hangs what the moved part offers on the old shared name.
 (() => {
+  "use strict";
   // apps/bridge/src/index.ts
   var isHolder = (x) => (typeof x === "object" || typeof x === "function") && x !== null;
   function carry(shared, offered, list) {

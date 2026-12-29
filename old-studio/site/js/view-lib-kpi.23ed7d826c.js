@@ -1,5 +1,6 @@
 
 (() => {
+"use strict";
 var isHolder = (x) => (typeof x === "object" || typeof x === "function") && x !== null;
 function carry(shared, offered, list) {
 if (!isHolder(shared)) throw new Error(`The bridge (${list.from}): the old shared name is not there.`);
