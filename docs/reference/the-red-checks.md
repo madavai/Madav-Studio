@@ -347,6 +347,19 @@ A check that is skipped did not pass. The command names each one, never counts i
 
 On a machine with no browser many more are skipped, and the command fails for each. Some checks pass over a part and still say that they passed. The command names those too: with no browser `test_endless` and `test_core_engine`; without LibreOffice `test_deckfile`, the empty start and eleven blocks of the walk.
 
+## Found and mended without an entry
+
+**The block of the walk at line 41164, `FX23: on a dashboard the tiles close up by themselves`** (step 294), red by turns, alone too, on a page that did not change. Its two red lines were always "a tile pasted takes the first hole it fits" and "a table added from the insert bar stands in the first free place", at one of its two widths and never at both.
+
+- **What it was**: the check is behind, and the app is right. No tile ever stood in a wrong place: the pasted tile was missing, 7 tiles where the check wants 8.
+  The block opens two pages, 1440 and 1024 wide, side by side in one browser, and one browser has one clipboard. Each page presses Ctrl+C, waits 250 thousandths of a second and presses Ctrl+V.
+  When the other page copies in between, the first finds the other's tile there, pastes nothing and says so. That is what was decided: what was copied last is what a paste brings (5916 of the old Studio).
+- **When it was red**: on a quiet machine in 22 of 32 runs, beside others and under load in 2 of 22. A busy machine hid it, because the two pages then stand further apart in time.
+- **How it was found**: the red words were read for how many tiles there are, not only for where they stand. Then two pages copied and pasted with a set time between the two copies.
+  In one browser 30, 100 and 200 thousandths apart was red every time, for the page that copied first; 300 and 400 was never red. With a browser each it was never red.
+- **What was done**: the two widths copy and paste in turn, on the reviewer's decision. Nothing else in the block changed. It is still red when a pasted tile takes a wrong place: that was tried with three faults planted in the app's placing.
+- **For a new check**: two pages that press Ctrl+C side by side need a browser each, or take turns. Blocks that run side by side do not meet: each has a browser of its own.
+
 ## Not on this list
 
 - **A fault with no check**: the old full test found by hand that the list of slides beside a slide being read jumps back to the top (`old-studio/docs/briefs/FULL1-MENDS.md`, half 1, number 1). No check is red for it.
