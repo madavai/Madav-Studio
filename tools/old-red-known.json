@@ -35,6 +35,7 @@
   {"point": "B35", "load": true, "old": false, "why": "Right alone."},
   {"point": "P71", "load": true, "old": false, "why": "Right alone."},
   {"point": "V1", "load": true, "old": false, "why": "Right alone."},
+  {"point": "F348", "load": true, "old": true, "why": "Right alone. The check is behind: beside others it lifts the button too late, so the arrow is truly held and counts on, as it should."},
   {"unit": "test_brand", "skip": ["test_the_emblem_is_shown_the_same_way"], "old": true, "why": "No emblem is plugged in."},
   {"unit": "test_rules", "left": true, "why": "Tests the old CLAUDE.md, AGENTS.md and .claude/rules/ alone."},
   {"unit": "test_adr", "left": true, "why": "Tests the form of the old skills and decision pages alone."},
