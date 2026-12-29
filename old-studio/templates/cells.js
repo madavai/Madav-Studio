@@ -1,3 +1,6 @@
+/* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+offers: nothing
+*/
 // A handmade sheet's own rules (PORTAL.cells; step DA4a1 of docs/plan-data.md, Part A, A7, and the owner's thirteen requirements of
 // docs/handoff-data.md, D-6; grown for volume in step DA4a3, D-20). The owner, 20 December 2026: "Let's use a single engine. If there
 // is more to be added, let's upgrade the existing table engine." So a sheet is the table's cells (`t` its words, `fm` its formula

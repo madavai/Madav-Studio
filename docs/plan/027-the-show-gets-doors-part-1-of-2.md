@@ -1,6 +1,6 @@
 # 27. The show gets doors: part 1 of 2
 
-- State: Building
+- State: Done
 - When: Now
 - Agreed: 28 December 2026, "Agree, start when stage 1 closes"
 - Stage: 2. The knots are opened
@@ -80,4 +80,11 @@ None.
 
 ## Tried
 
-None.
+29 December 2026, by a reviewer who did not build it. Pull request 82, steps 27 and 28 together.
+
+The doors were written by the program. With its door taken off, each of the 14 files of the show is `main`'s file, byte for byte; they are exactly the rows of the two lists (10 and 4).
+`main` and the branch were built fresh side by side and compared file by file: the same. So no block of the walk and no pressed point was run (decision 71).
+Every "offers" and "uses" line was held against the code by a second reader (the TypeScript parser over the joined script): 607 uses, no difference. "Set by": 60 lines for 41 names, none missing, none too many.
+All 60 reasons were read against the lines that set the names; none is untrue. The main finding holds: the show starts in `show.js` and ends in `shapes.js`.
+One gap, in words: the page "A door" left out who writes `stage`, `byStep`, the rows of the flow and `S`. The coordinator added them with these papers.
+GitHub ran the old Studio's unit checks: 208 of 208 files, none new red; three known ones were red beside others and right alone. Not tried: nothing was pressed by hand.

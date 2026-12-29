@@ -1,3 +1,30 @@
+  /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+  offers: blockWaits, bodyAttrs, boxCss, boxesXml, brandOn, buildStep, byStep, capOf, dropBack, fillXml, fitXml, fmtOf, geomXml, HX, kept, lastAt,
+    liftPlace, liftTiles, lnXml, mark, optsOpen, ownFull, paraAttrs, paraXml, planDrawn, play, playPaint, plTiles, resize, runAttrs, runKids, shapeEl,
+    showPaint, shXml, stepsNow, stepsOf, stop, textCss, textWords, toggleFull, transArt, transGal, transOpen, unlift
+  uses deck.js: asSlides, auto (set), close, cols, DE (set), el, F, flowStart, framed, here, icon, now, panel, PX, R, S, slides, slides0, solo (set),
+    soloL (set), special (set)
+  uses mode.js: at, bar (set), ctl (set), dir (set), go, label, landAt (set), on (set), paint, parts, pzSay, root, saidN (set), stage (set), step
+  uses pages.js: dashOff, dashStep, drawSpecial, frame, headOf, placeStage
+  uses paging.js: base, pgOff, pgStep
+  uses corner.js: nav (set)
+  uses show.js: armT (set), arrive, built (set), calm, capBox (set), closeDrawer, DIRS, drawer, endExtras, faceOf, filtShut, gKeyOf, gLater (set),
+    groundApply, groundOf, GROUNDS, gWas, hex6, INFILE, ink, inkMake, leave, leaveEnd, lock (set), lookOf, lookSet, mixHex, moveSet, pen,
+    playAt (set), playFrom (set), playing (set), playT (set), plCorner, plSteps, pzCard, pzShut, pzUp, SECS, show, showKeep, shown (set), slGone,
+    slPlayStop, start, storyOnly (set), strokes (set), toggleFilt, toggleInk, toggleNotes, TR, TR_MAX, TR_MIN, trDef, trEach, TRG, trOf, trSecs,
+    WALL_KEY, WALL_MS
+  uses pview.js: dark, numE (set), numGone, numKey, numT, presAt (set), pwSay
+  uses time.js: tmKey
+  uses map.js: mapOn, mpArrive, mpCan, mpKey, mpSet
+  set by show.js: kept. Why: a start keeps the top bar's own buttons, in their order, before it takes some into the show's bar; `stop` puts them back.
+    To decide: start and stop belong together, and this goes with them.
+  set by show.js: lastAt. Why: a start keeps the page that shows, so that a link from it is known as one. To decide: shapes.js offers to be told where
+    the show began.
+  set by show.js: ownFull. Why: a start says whether this show asked for full screen, so that `stop` ends it and leaves one the reader was already in.
+    To decide with `kept`.
+  set by show.js: resize. Why: a start makes what the two buttons for the size of the text do, because it knows the buttons; the + and - keys of
+    shapes.js do the same. To decide: it is declared where the bar is built, and offered to the keys.
+  */
   // ---- a box's own format and the places for content (the owner, 9 December 2026, observation 6, items j, k, t and v; the theme's
   // Main, PORTAL.canvas.frameOf). Values only: a title's, a subtitle's and the page number's font, style, paragraph and box; Main's
   // format on the text and the tiles of the page; a place for content (the slide's tiles fill Main first, then the boxes in order)

@@ -1,3 +1,12 @@
+/* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+offers: AV, bendOf, BENDS, BEVELS, boxStyle, CELLS, colour, dash, DASHES, dashHas, dashKind, ENDS, ENTER_D, ENTER_LAP, ENTER_S, ENTER_SIDED,
+  ENTER_SIDES, enterCan, enterClean, ENTERS, F_COL, F_ONE, FACES, FITS, fixed, fmt, FONT, font, FOOT, FORMS, FX_PRESETS, fxOne, G, gradOf, HEAD_Z,
+  headSize, HEX, IC_NAME, ID, int, isObj, joinOf, joins, KINDS, LIGHTS, LIMITS, line, LINES, lookRead, lookWrite, lstops, marksOf, MATERIALS, MO_K,
+  MOVE, n, num, on, ON_DO, ON_GO, ON_K, ON_REL, ON_TAB, OUTS, PAGE, PAGE_INKS, paras, PART_FAINT, PART_K, PART_N, PATTERNS, patternTile, PLACES,
+  PRESETS, r2, rnd, ROLES, ROW_FAINT, runs, shadowAt, SITE_MAX, SIZES, SLIDE, SP, SPECIAL, SPOT_FS, SRC, STAMP, STEP, STEP_FOLLOW, STEP_NT, STEP_PACE,
+  STEP_PT, STEP_S, STEP_TMS, stepView, stops, stopsOf, texture, TEXTURES, THEME, TILE, TILES, TO, TOKENS, TRAIL, WARPS, WAYN, WAYS, WEAR, webOf,
+  whole, WORD_PT, words
+*/
 // The canvas (PORTAL.canvas): one model for what stands on a design theme's three canvases (its cover, its main template, its
 // closing slide) and, later, on a slide of one's own (the owner, 9 December 2026, observation 6, items bb and cc: "a theme
 // holds three canvases: the cover, one main template, the closing"; "we will reuse the same concept in creating a new slide").

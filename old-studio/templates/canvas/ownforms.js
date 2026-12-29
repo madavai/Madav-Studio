@@ -1,3 +1,9 @@
+  /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+  offers: handFx, ruleHas, ruleOf, tailOf
+  uses model.js: AV, G, isObj, rnd
+  uses objects.js: defParse, FTAGS, geom, PI, pin, S4, SHADED
+  uses forms.js: flat
+  */
   /*>app*/
   // (step WK1) these shapes are drawn in a downloaded file too: this part stands outside the app-only part that guides.js opens
   // and apart.js closes, so a file of the portal keeps it (objects.js asks ruleHas, ruleOf)

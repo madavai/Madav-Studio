@@ -1,3 +1,10 @@
+  /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+  offers: colAZ, colNo, curSign, CVS, flOf, FLS, fmLex, fmSay, fmShift, FORMULA, formula, laid, NF_FR, NFS, numSay, refSay, roundUp, SIDES, table,
+    tbody, tcalc, tcols, tcover, tdate, tdays, tdfmt, tdOf, tfig, tfmt, thid, tkey, tnum, TPAD, tput, tres, TRULES, tsay, TSTYLE, TSTYLES, ttick
+  uses model.js: CELLS, colour, fmt, G, isObj, LIMITS, num, runs, whole, words
+  uses tabletools.js: tshow
+  uses guides.js: orderOf, RUNS_ON
+  */
   // ---- a table (a slide's own: plan step S13a), its look (S13b), its cells, figures and dates (S13c, N15b), its filters' and tools' kept
   // values (N15a, N15d) and what a cell says: their rules stand in templates/cells.js (PORTAL.cells.rules, step TE1a of the one table
   // engine: the owner, 23 December 2026, "one table engine"), the canvas's part right after the formula rules. The canvas hands in
