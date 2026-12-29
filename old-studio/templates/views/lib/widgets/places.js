@@ -1,3 +1,7 @@
+/* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+offers: nothing
+offers on PORTAL: places
+*/
 // A tile's place on a dashboard, as values (plan step U4; the owner's observation 91: "one way of placing (free with smart guides and
 // same-size snapping on dashboards too, "Snap to columns" kept as a choice)"; rules first, observation 108). Nothing here names a screen
 // or touches a page: values in, values out. The engine measures its grid once (`geo`) and asks these rules where a tile stands in

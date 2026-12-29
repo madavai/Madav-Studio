@@ -1,3 +1,7 @@
+/* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+offers: nothing
+offers on PORTAL: ledger
+*/
 // A figure is asked once: the ledger (plan step PF1; the deep review's D1, docs/history/performance-deep-review.md; the owner's
 // observation 276: "an innovative way to make this application work super fast ... keeping data 100% accurate on numbers and quality").
 // Nothing here names a page, a screen or a store, and nothing goes by the clock: values in, values out. A page's engine keeps one book;

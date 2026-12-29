@@ -7,6 +7,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { after, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { readNames, scripts } from './bridge-names.mjs';
 
 const old = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'old-studio');
 const gone = [];
@@ -79,6 +80,7 @@ test('every door of the old Studio is true, and the files with none yet are coun
   for (const f of ['head', 'screen', 'dash', 'hero', 'ground', 'insert', 'drawing', 'gestures', 'typing', 'tables']) {
     assert.match(fs.readFileSync(path.join(old, `templates/editor/${f}.js`), 'utf8'), /^\s*\/\* DOOR\b/, `${f}.js says at its top what it offers and uses`);
   }
+  assert.match(r.said, /views\/lib\/widgets\.js: 52 of 52 files have a door\n/);
 });
 
 test('true doors pass: a word in a note, a property, a key and a name of the same letters inside a function are no use', () => {
@@ -266,6 +268,149 @@ test('a field that no file puts on the state is named; a place that cannot be re
   c = kept(FIRST, SECOND, THIRD);
   assert.equal(c.status, 1);
   assert.ok(c.said.includes('small.js keeps its state on S, and no file of it declares that name'), c.said);
+});
+
+// The same small script, its files speaking to each other through PORTAL as well: its doors are written, and read again.
+const HANGS = swap(FIRST, 'var LAST = null, own = 1;', `var LAST = null, own = 1;
+  PORTAL.one = { size: 1 };
+  window.PORTAL.one.deep = function () {};
+  PORTAL.alone = 1;
+  PORTAL.elsewhere.more = 1;`);
+const ASKS = swap(SECOND, 'paint({', 'var P = PORTAL, W = P.one; if (PORTAL.two && P.two.x) W.deep(P.elsewhere.other, PORTAL.nowhere.at); paint({');
+const TWO = swap(THIRD, 'function hidden() {}', 'PORTAL.two = PORTAL.two || {}; function hidden(PORTAL, y) { return PORTAL.one + y.PORTAL.one; }');
+function speaks(first = HANGS, second = ASKS, third = TWO, through = 'PORTAL') {
+  const c = small(first, second, third);
+  const list = path.join(c.dir, 'engine/scripts.json');
+  const data = JSON.parse(fs.readFileSync(list, 'utf8'));
+  data.page[0].files[0].through = through;
+  fs.writeFileSync(list, JSON.stringify(data));
+  return { ...c, written: python(c.dir, '-m', 'engine.doors', '--write', 'small/first.js', 'small/second.js', 'small/third.js') };
+}
+const lines = (c, f) => c.text(`small/${f}.js`).split('*/')[0].split('\n').map((l) => l.trim()).filter((l) => l.includes(' on PORTAL'));
+
+test('a door says what its file hangs on PORTAL for the others and what it asks of it there, also by a second name', () => {
+  const c = speaks();
+  assert.equal(c.written.status, 0, c.written.said);
+  assert.deepEqual(lines(c, 'first'), ['offers on PORTAL: one, one.deep']);      // `alone` nobody asks, `elsewhere` another script hangs
+  assert.deepEqual(lines(c, 'second'), ['offers on PORTAL: nothing', 'uses on PORTAL first.js: one, one.deep', 'uses on PORTAL third.js: two']);
+  assert.deepEqual(lines(c, 'third'), ['offers on PORTAL: two']);      // a parameter and a property of that name are not the shared name
+  assert.equal(check(c.dir).status, 0);
+  // a second name one file makes and another uses; and all that hangs under a name that is handed on whole, or asked for by a name put together
+  const deep = ['uses on PORTAL first.js: one, one.deep'];
+  for (const how of ['var W = PORTAL.one; paint(own ? 1 : W);', 'paint(PORTAL.one);', 'PORTAL.one[own]();', 'paint(own && PORTAL.one || null);', 'return PORTAL.one;', 'own = { it: PORTAL.one };', 'for (var k in PORTAL.one) paint(k);', 'var q = (PORTAL.one || {}).deep;']) {
+    const d = speaks(HANGS, swap(SECOND, 'paint({ word: 1 }.word);', `paint(1); ${how}`));
+    assert.equal(d.written.status, 0, d.written.said);
+    assert.deepEqual(lines(d, 'second').slice(1), deep, how);
+  }
+  for (const how of ['if (PORTAL.one) paint(2);', 'own = PORTAL.one.size;', 'paint(PORTAL.one === own);', 'own = typeof PORTAL.one;', 'own = !PORTAL.one;', 'own = "deep" in PORTAL.one;', 'PORTAL.one();', 'paint(PORTAL.one && 1);', 'paint(PORTAL.one ? 1 : 2);', 'if (own || PORTAL.one)\n        paint(2);', 'paint(!(own || PORTAL.one));', 'paint((own || PORTAL.one) === own);', 'var q = own[0] && PORTAL.one; q();']) {
+    assert.deepEqual(lines(speaks(HANGS, swap(SECOND, 'paint({ word: 1 }.word);', `paint(1); ${how}`)), 'second').slice(1), ['uses on PORTAL first.js: one'], how);
+  }
+  assert.deepEqual(lines(speaks(HANGS, swap(SECOND, 'paint({ word: 1 }.word);', 'paint(1); PORTAL["one"]["deep"]();')), 'second').slice(1), ['uses on PORTAL first.js: one.deep']);      // what is asked belongs to the longest name
+  const e = speaks(swap(HANGS, 'own = 1;', 'own = 1, LOOK = PORTAL.two;'), ASKS, swap(TWO, 'return x.draw;', 'return LOOK.draw;'));
+  assert.deepEqual(lines(e, 'first'), ['offers on PORTAL: one, one.deep', 'uses on PORTAL third.js: two'], e.written.said);
+  const f = speaks(HANGS, ASKS, swap(TWO, 'PORTAL.two = PORTAL.two || {};', 'PORTAL.two = 1; PORTAL.one.under = 2;'));
+  assert.deepEqual(lines(f, 'third'), ['offers on PORTAL: two', 'uses on PORTAL first.js: one']);      // who hangs a name under another's needs that one
+});
+
+test('every way the old scripts take a second name of PORTAL is followed: what is hung and asked by it is in the doors', () => {
+  for (const how of ['var P = PORTAL;', 'var P = (window.PORTAL = window.PORTAL || {});', 'var P = window.PORTAL = window.PORTAL || {}, own2 = 1;', 'var P = window.PORTAL = {};', 'var P = window.PORTAL || (window.PORTAL = {});',
+    'var P = typeof PORTAL === "object" ? PORTAL : {};', 'var P = !own && PORTAL;', 'var P = own === 1 && word({ a: [1] }) ? null : PORTAL;', 'var P; P = { a: 1 } && PORTAL;', 'var P = PORTAL || {};', 'var P = own ? PORTAL : null;',
+    'var P = (typeof window !== "undefined" ? (window.PORTAL = window.PORTAL || {}) : this.PORTAL || (this.PORTAL = {}));']) {
+    const c = speaks(HANGS, swap(SECOND, 'paint({ word: 1 }.word);', `paint(1); ${how} P.brandNew = 1; P.one.deep();`), swap(TWO, 'return x.draw;', 'return x.draw + PORTAL.brandNew;'));
+    assert.equal(c.written.status, 0, `${how}: ${c.written.said}`);
+    assert.deepEqual(lines(c, 'second'), ['offers on PORTAL: brandNew', 'uses on PORTAL first.js: one.deep'], how);
+    assert.deepEqual(lines(c, 'third').slice(1), ['uses on PORTAL second.js: brandNew'], how);
+  }
+  const own = speaks(HANGS, swap(SECOND, 'var own = "hidden";', 'var own = "hidden"; var PORTAL = window.PORTAL = window.PORTAL || {}; PORTAL.brandNew = 1; PORTAL.one.deep();'), swap(TWO, 'return x.draw;', 'return x.draw + PORTAL.brandNew;'));
+  assert.deepEqual(lines(own, 'second'), ['offers on PORTAL: brandNew', 'uses on PORTAL first.js: one.deep'], own.written.said);
+  const home = speaks(HANGS, swap(SECOND, 'paint({ word: 1 }.word);', 'paint(1); var W = PORTAL.mine = PORTAL.mine || {}; W.deep = 1;'), swap(TWO, 'return x.draw;', 'return x.draw + PORTAL.mine.deep;'));
+  assert.deepEqual(lines(home, 'third').slice(1), ['uses on PORTAL second.js: mine.deep'], home.written.said);
+});
+
+test('a door that is not true of PORTAL is named, on both sides', () => {
+  const change = (f, from, to) => { const c = speaks(); c.put(`small/${f}.js`, swap(c.text(`small/${f}.js`), from, to)); return c; };
+  red(change('second', 'uses on PORTAL third.js: two\n', '\n'), 'small/second.js asks for PORTAL.two of small/third.js, and its door does not list it (uses on PORTAL third.js)');
+  red(change('first', 'offers on PORTAL: one, one.deep', 'offers on PORTAL: one'), 'small/second.js asks for PORTAL.one.deep of small/first.js, and the door of small/first.js does not offer it (offers on PORTAL)');
+  red(change('first', 'offers on PORTAL: one', 'offers on PORTAL: alone, one'), 'the door of small/first.js offers PORTAL.alone, which this file does not hang there for another file');
+  red(change('second', 'third.js: two', 'third.js: three, two'), 'the door of small/second.js lists PORTAL.three of small/third.js, which it does not ask for from there');
+  red(change('second', 'on PORTAL third.js', 'on PORTAL fourth.js'), 'the door of small/second.js names fourth.js, which is no other file of small.js');
+  red(change('first', 'PORTAL: one, one.deep', 'PORTAL: one one.deep'), "its door has a name that cannot be read in the line offers on PORTAL: 'one one.deep'");
+  red(change('first', 'PORTAL: one, one.deep', 'PORTAL: one, one, one.deep'), 'its door names one twice under offers on PORTAL');
+  red(change('first', 'offers on PORTAL:', 'offers on PORTAL third.js:'), 'its door has a line that names a file and may not');
+  red(change('third', 'PORTAL.two = PORTAL.two || {};', 'PORTAL.two = 1; PORTAL.one = 2;'), 'one is hung on PORTAL by small/first.js and by small/third.js: one name, one file');
+});
+
+test('a place where PORTAL cannot be followed is named with its line, and lines on PORTAL stand only where the one list says that a script speaks through it', () => {
+  for (const how of ['paint(PORTAL);', 'own = PORTAL[own];', 'return PORTAL;', 'var P = PORTAL; paint(P);', 'PORTAL = { one: 1 };', 'for (own in PORTAL) paint(own);', 'Object.keys(PORTAL);', '(window.PORTAL = window.PORTAL || {}).x = 1;', 'paint(window.PORTAL = window.PORTAL || {});', 'return window.PORTAL = window.PORTAL || {};',
+    '(function (Q) { Q.x = 1; })(PORTAL);', 'own = { it: PORTAL };', 'own = [PORTAL];', 'own.it = PORTAL;', 'return own && PORTAL;', 'paint(own || PORTAL);',
+    'own = word()(PORTAL) === 1;', 'return own && (window.PORTAL = window.PORTAL || {});']) {
+    const c = speaks(HANGS, swap(SECOND, 'paint({ word: 1 }.word);', `paint(1);\n      ${how}`));
+    const line = c.text('small/second.js').split('\n').findIndex((l) => l.includes(how)) + 1;
+    assert.equal(c.written.status, 1, how);
+    assert.ok(c.written.said.includes(`small/second.js, line ${line}: PORTAL is handed on whole, and what is asked of it there cannot be read`), `${how}: ${c.written.said}`);
+  }
+  for (const how of ['own = typeof PORTAL !== "undefined" && PORTAL.one;', 'if (PORTAL && PORTAL.one) paint(1);', 'window.PORTAL = window.PORTAL || {};', 'if (!window.PORTAL) window.PORTAL = {};', 'if (own) { window.PORTAL = window.PORTAL || {}; }', 'own = PORTAL === undefined;', 'if (own || PORTAL) paint(1);']) {
+    const c = speaks(HANGS, swap(SECOND, 'paint({ word: 1 }.word);', `paint(1); ${how}`));
+    assert.equal(c.written.status, 0, `${how}: ${c.written.said}`);
+  }
+  assert.ok(speaks(HANGS, ASKS, TWO, 'OTHER').written.status === 1);
+  red(speaks(HANGS, ASKS, TWO, 'OTHER'), 'small.js speaks through OTHER, and a door knows PORTAL alone');
+  red(small(swap(FIRST, 'uses second.js: draw', 'offers on PORTAL: one\nuses second.js: draw')), 'the door of small/first.js speaks of PORTAL, and the one list does not say that small.js speaks through it');
+  const plain = small(HANGS, ASKS, TWO);      // a script the list says nothing of: its doors come out without a word of PORTAL
+  assert.equal(python(plain.dir, '-m', 'engine.doors', '--write', 'small/first.js', 'small/second.js', 'small/third.js').status, 0);
+  assert.deepEqual(['first', 'second', 'third'].flatMap((f) => lines(plain, f)), []);
+});
+
+test('the state of a script is read by every way the one list names to it, and a way no file goes is named', () => {
+  const state = (ways, more = {}) => {
+    const c = small(swap(FIRST, 'own = 1;', 'own = 1, S = PORTAL.now();'), swap(SECOND, 'paint({', 'if (S.mode) S.n = 1; paint({'),
+      swap(THIRD, 'function hidden() {}', `PORTAL.now = function () { return PORTAL.kept || (PORTAL.kept = { mode: 1, eng: {} }); };
+    function hidden(k) { var P = PORTAL, was = P.now().waking; P.now().waking = k; if (P.kept && P.kept.list) was = 2; return P.now().eng[k] || was; }
+    function again() { var S = PORTAL.now(), T = PORTAL.kept; S.late = 1; return T.early; }
+    function other() { var S = { mine: 1 }; return S.mine; }`));
+    const list = path.join(c.dir, 'engine/scripts.json');
+    const data = JSON.parse(fs.readFileSync(list, 'utf8'));
+    Object.assign(data.page[0].files[0], { state: 'S', through: 'PORTAL', stateBy: ways }, more);
+    fs.writeFileSync(list, JSON.stringify(data));
+    const r = python(c.dir, '-m', 'engine.doors', '--write');
+    const at = path.join(c.dir, 'engine/state-small.txt');
+    return { ...r, list: fs.existsSync(at) ? fs.readFileSync(at, 'utf8').split('\n').slice(3, -1) : [], line: (w) => c.text('small/third.js').split('\n').findIndex((l) => l.includes(w)) + 1 };
+  };
+  const r = state(['PORTAL.now()', 'PORTAL.kept']);
+  assert.deepEqual(r.list, ['early | put by not seen | read by third.js', 'eng | put by third.js | read by third.js', 'late | put by third.js | read by nobody', 'list | put by not seen | read by third.js',
+    'mode | put by third.js | read by second.js', 'n | put by second.js | read by nobody', 'waking | put by third.js | read by third.js', `not seen: small/third.js, line ${r.line('PORTAL.kept || (')}: S handed on or given whole`], r.said);
+  assert.ok(state(['PORTAL.now()', 'PORTAL.kept', 'PORTAL.gone()']).said.includes('stateBy names PORTAL.gone(), and no file of small.js goes that way'));
+  assert.ok(state(['PORTAL.now()'], { through: undefined }).said.includes('small.js has other ways to its state (`stateBy`), and not both `state` and `through`'));
+  assert.ok(state([]).list.some((l) => l.startsWith('not seen: small/first.js')));      // without its ways the giving is said to be unseen, never passed over
+});
+
+test('the doors of the chart engine say of PORTAL what the reader of the bridge reads there', () => {
+  const script = scripts(path.join(old, 'templates')).find((s) => s.name === 'views/lib/widgets.js');
+  const base = (f) => path.basename(f);
+  const dir = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'a-door-')));
+  gone.push(dir);
+  for (const p of script.pieces) fs.writeFileSync(path.join(dir, base(p.file)), p.text);
+  fs.writeFileSync(path.join(dir, 'parts.txt'), script.pieces.map((p) => base(p.file)).join('\n'));
+  const { names, unread } = readNames(dir);      // this script alone, by the other reader: words and signs, not functions
+  assert.deepEqual(unread, []);
+  const read = new Set([...names].flatMap(([name, x]) => (x.offers.length ? x.asks.map((a) => `${a} asks ${x.offers.join()} for ${name}`) : [])));
+  const said = new Map(script.pieces.map((p) => {
+    const rows = [];
+    for (const l of p.text.split('*/')[0].split('\n').slice(1).map((x) => x.trim()).filter(Boolean)) {
+      if (/^(offers|uses|set by)( on PORTAL)?( [\w./-]+)?: /.test(l)) rows.push(l); else rows[rows.length - 1] += ` ${l}`;
+    }
+    return [base(p.file), rows];
+  }));
+  const listed = (f) => said.get(f).flatMap((r) => { const m = /^uses on PORTAL (\S+): (.*)$/.exec(r); return m ? m[2].split(', ').map((n) => `${f} asks ${m[1]} for ${n}`) : []; });
+  const doors = new Set([...said.keys()].flatMap(listed));
+  assert.ok(read.size > 150, `${read.size} names asked`);
+  assert.deepEqual([...read].filter((x) => !doors.has(x)), []);
+  // more than that reader sees: a second name one file makes and another file uses (`LOOKS = PORTAL.cards` of window.js)
+  for (const x of [...doors].filter((y) => !read.has(y))) {
+    const [, f, name] = /^(\S+) asks \S+ for (\S+)$/.exec(x);
+    const second = [...said].flatMap(([g, rows]) => (g === f ? [] : [...script.pieces.find((p) => base(p.file) === g).text.matchAll(new RegExp(`([\\w$]+) = PORTAL\\.${name.replaceAll('.', '\\.')}\\b`, 'g'))].map((m) => [g, m[1]]))).filter(([g, n]) => said.get(f).some((r) => r.startsWith(`uses ${g}: `) && r.split(': ')[1].split(', ').includes(n)));
+    assert.ok(second.length, `${x}: through a second name of another file`);
+  }
 });
 
 // The scripts and the page builder of the old Studio copied, and what else the builder reads, linked: it is only read.

@@ -1,3 +1,8 @@
+  /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+  offers: nothing
+  offers on PORTAL: sviews.open
+  uses on PORTAL sviews.js: sviews
+  */
   // ---- the one panel Saved views (step EN3; observation 459, "Make panels one"), a dashboard's and a slide's; the rules are PORTAL.sviews':
   //   open(o)                 -> the card under its button. o { h, icon: the place's own makers; by, host: its button and the page it stands
   //                              in; title, note; views(): the rows, Standard first: [{ id, name, sub, on, star }]; show(i), save(name) (it

@@ -1,3 +1,8 @@
+/* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+offers: nothing
+offers on PORTAL: stock
+uses on PORTAL plot.js: plot
+*/
 // A stock chart (step CP2a, point C36; the owner, 23 December 2026: "Chart types: I need every capability"): one mark a day from the
 // lowest figure to the highest, with the closing one and, where there is one, the opening one. Rules and drawing in one place, asked by
 // the engine (widgets/kpi.js) and by a downloaded file's viewer (templates/viewer.js) alike, so neither draws otherwise. No engine, no page.

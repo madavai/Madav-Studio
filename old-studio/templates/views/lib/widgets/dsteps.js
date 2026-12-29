@@ -1,3 +1,8 @@
+/* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+offers: nothing
+offers on PORTAL: dsteps
+uses on PORTAL tabs.js: tabs
+*/
 // Steps on a dashboard as values (plan step U6; the owner's observation 94: "I like bringing the steps concept into the dashboard. That
 // way, a user can build a dashboard like a storyline", chosen "Each step lights its tiles"; observation 88, step N16: each step's own
 // colour, 1 2 3 or A B C, the circles' font; observation 90: a dashboard's steps work as a slide's; rules first, observation 108).

@@ -1,3 +1,7 @@
+/* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+offers: nothing
+offers on PORTAL: figures
+*/
 // Wrong figures on a dashboard (plan step NF1; the owner's observation 150, "wrong figures first"; rules first, observation 108).
 // Nothing here names a screen or touches a page: values in, values out, so the engine's charts, its averaged measures and a page
 // made from a file all ask the same rules.

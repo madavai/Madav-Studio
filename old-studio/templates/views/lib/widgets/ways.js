@@ -1,3 +1,12 @@
+  /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+  offers: ways, wyClean, WYF, wyG, wyKey, wyKnow, wyNot, wyOf, wyPivot, wyVals, wyWhy, wyWord
+  offers on PORTAL: nothing
+  uses model.js: C, D, DIM, has, MEAS, X
+  uses lines.js: fits, formWhy
+  uses times.js: tmOwn
+  uses pivots.js: pvFig
+  uses on PORTAL figures.js: figures
+  */
   // ---- a value as a sum, an average, a count, how many different ones, the smallest or the largest (step CP1b, point C3; the pivot's own ways). What a chart keeps
   // beside its values:   ag   { <a value of it: a measure's key, or a grouping's of words>: "avg" | "count" | "diff" | "min" | "max" }
   // only where it is not what the value is by itself: a measure's sum, a field of words counted. Kept beside the real key, so whoever reads which columns a chart needs

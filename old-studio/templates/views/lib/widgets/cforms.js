@@ -1,3 +1,18 @@
+  /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+  offers: cfAs, cfCarry, cfClean, cfFits, cfRows, cfSet, cfTidy, cfTime, cfTurn, cfWhy, fillForm, landsOf, pieTwoForm, stockForm
+  offers on PORTAL: nothing
+  uses model.js: adds, C, CTRY, D, DIM, DIMS, eff, env, h, HT, inner, MEAS, PAL, X, XA
+  uses lines.js: click1, cube, CUBES, keyFn, litOn, litting, mbOn, monthly, monthSeen, on1, press, swatch, text, text1
+  uses times.js: isT, timely
+  uses pivots.js: pvFig
+  uses kpi.js: copy, EXPORT, said
+  uses on PORTAL ledger.js: ledger
+  uses on PORTAL plot.js: plot
+  uses on PORTAL stock.js: stock
+  uses on PORTAL pie2.js: pieTwo
+  uses on PORTAL fillmap.js: fillMap
+  uses on PORTAL model.js: borders
+  */
   // ---- the forms that came with step CP2 (the owner, 23 December 2026: "Chart types: I need every capability"): what the engine hands
   // each of them and what each keeps. How a form works out its marks and draws them is its own file, before the engine and in a
   // downloaded file alike (widgets/stock.js, widgets/pie2.js, widgets/fillmap.js); the shared lists hold one line that calls here.

@@ -1,3 +1,8 @@
+/* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+offers: nothing
+offers on PORTAL: beside
+uses on PORTAL plot.js: plot
+*/
 // Two or three measures of a chart beside each other (step CP1a, point C1: "Two or three measures dropped into Values stand beside each other"):
 // on columns, bars, a line, an area and a radar each measure is a colour of its own with its name in the legend. One rule for the app and a
 // downloaded file: no engine, no page of its own. A chart keeps the further measures as `xm`, as a table keeps its further columns.

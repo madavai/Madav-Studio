@@ -1,3 +1,8 @@
+/* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+offers: nothing
+offers on PORTAL: optRows
+uses on PORTAL order.js: order
+*/
 // A chart's options as rows of the one panel (step EN7; observation 459, row 7 of the audit EN1, the owner: "Same cards as panel"). The
 // engine says a chart's options as plain rows in sections (`optsOf`, widgets/options.js); this part makes each of them a row of
 // PORTAL.panel, once, for every place that shows a chart's options: the editing screen's panel (a chart on a slide, a dashboard's tile,

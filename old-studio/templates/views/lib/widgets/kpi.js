@@ -1,3 +1,150 @@
+  /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+  offers: apply, ASD, askName, at, atOf, backTo, barPaint, can, canV, capRow, CARM, change, clickArm, clickTake, CLOSE0, closes, closeUp, CMPAGE,
+    CMPS, colIn, copy, cur, derive, dismiss, diveOpen, DL, DROP, DRY, DS, EXPORT, fill, filtSig, fNow, freeArrange, freeMap, full, geoOf, HELD, here,
+    ids, init, inTab, isFree, isStandard, JARM, joinArm, joinChoose, joinDo, joinGeo, joinList, joinPaint, joinTake, JSEL, keep, kept, KEPT9, kpi,
+    laidFree, layout, laySet, LB, LINE, LKFLY, lookClear, lookGo, lookLay, lookNow, lookRow, looksUp, migrate, migrated, months2, move, movePreview,
+    MOVER, MV, mvSt, mvWith, named, NVIEW, ONEV, onGrid, ORD, pageLend, persist, picFrom, pickOf, pickRows, PL, place, playGo, playing, playStop,
+    pushUndo, quick, readAll, recOf, redoLast, refresh, REFUSED9, remFigs, remKept, remOpen, REMS, REMW, roomWhy, ROWH, rowIn, said, saveNow, seat,
+    SEED, seedBack, SEEDBY, seedDesc, seedId, SEEDJ, seedMine, SEEDNM, seedOf, SEEDOWN, SEEDSG, seeLend, seen, snapNow, standardItems, star, start,
+    state, stateOf, STD, STDBY, stepArr, stepDo, stepDrop, stepGo, stepLay, stepNow, stepsLend, stepSt, stepStrip, stepViewOf, STRIP, svb, syncStar,
+    tabName, tabNow, tabOrd, TABS, tabsKeep, tabsOf, tabStrip, tabsUp, tidy, tileRead, tileSay, undoLast, undoSnap, vid, views, viewsIn, WAIT, wearDo,
+    wearK, wearPaint, wholeNow, wide, widthOf, wornNow
+  offers on PORTAL: nothing
+  uses model.js: adds, C, ctlCt, ctlFollow, ctlKey, ctlLive, ctlPage, ctlPins, ctlThing, ctlTiles, ctlView, DF (set), DIM, DIMS, dressed, DRILLF, eff,
+    env, FORMS, h, has, HT, inner, insights, KEY, KINDS, leversOf, LIVE, MAX, MEAS, MI, MULTIF, NMULTI, NODIM, num, OPS, PAL, PCT, root, SAYS, SEP,
+    signed, signedOf, SOLID, SPARK, SPCT, TOPF, TWO, view, whatBar, WHATS, whatWhy, WS, X, XA
+  uses lines.js: apart, auto, blanks, clean, click1, cube, fits, hidOf, keyFn, KNOW (set), LAG (set), LENS, low, on1, own, parts, press, show, text,
+    text1, wearIn, whole, winKeep, yearBack, yearPut
+  uses times.js: calcWord, timed, timely, tmBy
+  uses apiece.js: compares, eachSays, itself, monthsIn, perOf, runOf, soFar
+  uses forms.js: bars, bdShape, boardForm, boxes, bullet, columns, falls, figure, funnel, gauge, hdFigs, heat, hist, mix, pie, radar, scatter, single,
+    slicer, spark, sun, table, treemap, waterfall, world
+  uses pivots.js: pivotForm, pvFig
+  uses more.js: figsForm, flowForm, keysForm, later, linesForm, plain
+  uses cforms.js: fillForm, pieTwoForm, stockForm
+  uses twotabs.js: farFirst, farIn, farStood, firstId, MINE9 (set)
+  uses goals.js: goalTile
+  uses hand.js: boxesBut, canHand, DASH, dashTell, editOn, eyeSrc, GRID, guidesOff, HOLD, LAND (set), landNew, mark, marksAt, NEXT (set), sel (set),
+    select, stepsChoose, STEPSEL, unselect
+  uses heads.js: asForm, barPop, barState, barTool, bpShut, coreOk, foreign, liveLeft, nameOf, takeIn, TOOK, wake, XLS
+  uses reading.js: aboutBox, aboutFrom, aboutOwn, closeAbout, lastKeep, LATE, lateAll, openAbout, ROWSOF, seatsOf
+  uses noted.js: ntCut, ntGrow, SEEN
+  uses several.js: placeMany
+  uses standing.js: heldNow, standKeep, standKey, standPut, standText, unsaved
+  uses window.js: closeWin, fxClean, fxOn, LOOKS, part
+  uses handon.js: HAND
+  uses on PORTAL tabs.js: tabs
+  uses on PORTAL cards.js: cards
+  uses on PORTAL places.js: places
+  uses on PORTAL dsteps.js: dsteps
+  uses on PORTAL dlook.js: dlook
+  uses on PORTAL sviews.js: sviews
+  uses on PORTAL figures.js: figures
+  uses on PORTAL goal.js: goal
+  uses on PORTAL tablook.js: tablook
+  uses on PORTAL ledger.js: ledger
+  uses on PORTAL plot.js: plot
+  uses on PORTAL partcol.js: partCol
+  uses on PORTAL beside.js: beside
+  uses on PORTAL axes.js: axes
+  uses on PORTAL small.js: smallChart
+  uses on PORTAL model.js: farWake
+  uses on PORTAL dctl.js: dctl
+  uses on PORTAL dmove.js: dmove
+  set by twotabs.js: CLOSE0. Why: another browser tab's work was taken in, so the picture of the tiles before the last change holds no longer. Taken
+    apart: one function of the arrangement forgets it.
+  set by twotabs.js: cur. Why: lent for a moment while a record is read, then given back; and which view shows once another browser tab's work is
+    taken in. Taken apart: with `views`.
+  set by twotabs.js: layout. Why: the tiles as another browser tab left them are taken in. Taken apart: the arrangement (layout, tabOrd, stepSt,
+    wearK, mvSt, views, cur, star) gets one holder that reads it and changes it whole; this is the doorway step 29 asks for.
+  set by twotabs.js: mvSt. Why: connectors, looks and motion another browser tab left are taken in with its tiles. Taken apart: with `layout`, by the
+    one holder of the arrangement.
+  set by twotabs.js: star. Why: lent for a moment while a record is read, then given back; and the star joined with another browser tab's. Taken
+    apart: with `views`.
+  set by twotabs.js: stepSt. Why: the strip of steps another browser tab left is taken in with its tiles. Taken apart: with `layout`, by the one
+    holder of the arrangement.
+  set by twotabs.js: tabOrd. Why: the order of the tabs another browser tab left is taken in with its tiles. Taken apart: with `layout`, by the one
+    holder of the arrangement.
+  set by twotabs.js: views. Why: lent for a moment to read or write a record as this dashboard would, then given back; and the views joined with
+    another browser tab's. Taken apart: with `layout`; the reading of a record gets views of its own.
+  set by twotabs.js: wearK. Why: the design theme another browser tab left is taken in with its tiles. Taken apart: with `layout`, by the one holder
+    of the arrangement.
+  set by hand.js: CLOSE0. Why: the last hidden tile shows again and all stand as they stood, so nothing may close up over them. Taken apart: the eye
+    says to the arrangement that nothing closes up.
+  set by hand.js: cur. Why: taken over with the whole arrangement by a new engine (`took`). Taken apart: with `views`.
+  set by hand.js: DROP. Why: where the hand let a tile go, so that it glides from there to its place. Taken apart: it is handed to `place` with the
+    tile.
+  set by hand.js: HELD. Why: the tiles just dropped among the rows: the others close up round them. Taken apart: it is handed on with the change,
+    never left lying.
+  set by hand.js: JSEL. Why: which connector is chosen: let go of when a tile is chosen or the connector is deleted, and taken over by a new engine.
+    Taken apart: with `sel`, MANY and WITH it is one thing, what is in hand, and gets one holder.
+  set by hand.js: layout. Why: tiles hidden, put elsewhere, dressed or taken off a tab, their steps changed, a drag given up, or the whole taken over
+    by a new engine. Taken apart: as for twotabs.js, each change goes through the one holder.
+  set by hand.js: LB. Why: whose Undo is meant: a new engine takes the dashboard over while it is edited (`took`), and points it at itself. Taken
+    apart: LINE and LB are handed over together, by the holder of the line of Undo.
+  set by hand.js: LINE. Why: the line of Undo of the engine before is taken over by the new one while the dashboard is edited (`took`). Taken apart:
+    as for LB.
+  set by hand.js: mvSt. Why: a copy joined to its tile, how the tiles stood before one was hidden, the looks changed, or the whole taken over by a new
+    engine. Taken apart: with `layout`.
+  set by hand.js: seat. Why: where each tile stands is measured as a page in rows becomes a free one (`landNew`). Taken apart: the board that is drawn
+    owns the places, and offers to read and to set them.
+  set by hand.js: star. Why: taken over with the whole arrangement by a new engine (`took`). Taken apart: with `views`.
+  set by hand.js: stepSt. Why: the steps changed on the editing screen, a step given a look, or the whole taken over by a new engine. Taken apart:
+    with `layout`.
+  set by hand.js: tabOrd. Why: taken over with the whole arrangement by a new engine (`took`). Taken apart: with `layout`.
+  set by hand.js: undoSnap. Why: says that a change was just made or taken back, so that the line over the tiles offers Undo. Taken apart: the line of
+    Undo says so itself, with `pushUndo` and the dropping of a step.
+  set by hand.js: views. Why: taken over with the whole arrangement by a new engine (`took`). Taken apart: with `layout`.
+  set by hand.js: wearK. Why: taken over with the whole arrangement by a new engine (`took`). Taken apart: with `layout`.
+  set by heads.js: cur. Why: which saved view shows: another is opened, saved or removed, or the first is made for tiles sent here. Taken apart: with
+    `views`.
+  set by heads.js: layout. Why: tiles sent here come in or go again, another saved view is shown, or what shows is saved as a view. Taken apart: as
+    for twotabs.js.
+  set by heads.js: mvSt. Why: another saved view is shown, with its own connectors and looks. Taken apart: with `layout`.
+  set by heads.js: quick. Why: a chart's options are opened from its dots while the page is read, so that closing them ends the editing too. Taken
+    apart: the window of options keeps it, and answers whether it was kept or left.
+  set by heads.js: star. Why: the view a page opens with: starred by a person, moved to a view just saved, given to the first view that tiles sent
+    here make (`takeIn`), or gone with a view removed. Taken apart: with `views`.
+  set by heads.js: stepSt. Why: another saved view is shown, with its own steps. Taken apart: with `layout`.
+  set by heads.js: tabOrd. Why: another saved view is shown, with its own tabs. Taken apart: with `layout`.
+  set by heads.js: undoSnap. Why: emptied when another view is shown or saved: no Undo is offered there. Taken apart: as for hand.js.
+  set by heads.js: WAIT. Why: tiles sent here that found their tab full wait in it until one is removed (`takeIn`). Taken apart: it goes with
+    `takeIn`, and the keeping asks for what waits.
+  set by heads.js: wearK. Why: another saved view is shown, with the theme it wears. Taken apart: with `layout`.
+  set by reading.js: DRY. Why: on while a tile's one figure is read without drawing the tile, then given back. Taken apart: the drawing takes `dry` as
+    a value and answers with the figure.
+  set by reading.js: EXPORT. Why: the tables behind the tiles are emptied each time the page's standard tiles are read in anew, before a board is
+    drawn. Taken apart: the drawing offers to empty them. Others write into it too, each the table of the tile it draws (forms.js, cforms.js,
+    goals.js, more.js, pivots.js), and handon.js takes out again what it only drew to read.
+  set by reading.js: ONEV. Why: emptied before and after a dry drawing, which leaves the tile's one figure in it. Taken apart: the dry drawing answers
+    with the figure, and the name goes.
+  set by reading.js: ORD. Why: the page's own order of its tiles, read in each time the page hands over its standard tiles (`stdIn`). Taken apart:
+    what a page opens with (ORD, SEED, SEEDBY, SEEDJ, SEEDSG, STD, STDBY) is one thing, set by one function.
+  set by reading.js: REMW. Why: let go of as soon as the board shows and the remarkable's steps are asked for again. Taken apart: the drawing of the
+    board calls one function of the steps, which knows whether it waits.
+  set by reading.js: seat. Why: where each tile stands is worked out anew with each drawing of the board. Taken apart: as for hand.js.
+  set by reading.js: SEED. Why: the page's opening charts, read in by `stdIn`. Taken apart: as for ORD.
+  set by reading.js: SEEDBY. Why: the page's opening charts by their id, read in by `stdIn`. Taken apart: as for ORD.
+  set by reading.js: SEEDJ. Why: the opening charts as text, by which an untouched one is known: emptied when they are read in anew (`stdIn`). Taken
+    apart: as for ORD.
+  set by reading.js: SEEDSG. Why: the opening charts' cleaned text, by which an untouched one is known: emptied when they are read in anew (`stdIn`).
+    Taken apart: as for ORD.
+  set by reading.js: STD. Why: the page's standard tiles, those its own code draws, read in by `stdIn`. Taken apart: as for ORD.
+  set by reading.js: STDBY. Why: the page's standard tiles by their id, read in by `stdIn`. Taken apart: as for ORD.
+  set by noted.js: DRY. Why: on while a chart is drawn dry to gather its figures by period, then given back. Taken apart: as for reading.js.
+  set by several.js: HELD. Why: the tiles just moved, sized or put in a row together: the others close up round them. Taken apart: as for hand.js.
+  set by several.js: JSEL. Why: the chosen connector is let go of when several tiles are chosen. Taken apart: as for hand.js.
+  set by several.js: layout. Why: several tiles changed, put in order or removed at once; also changed for a moment to try an order, and given back.
+    Taken apart: as for twotabs.js; the trying works on a copy.
+  set by several.js: undoSnap. Why: says that several tiles were just changed, or that nothing moved after all. Taken apart: as for hand.js.
+  set by standing.js: cur. Why: which view shows after a saving is taken back by Undo. Taken apart: with `views`.
+  set by standing.js: layout. Why: a saved view is taken back by Undo, and the tiles stand as before the saving. Taken apart: as for twotabs.js.
+  set by standing.js: star. Why: the starred view was made by the saving that Undo takes back: the star before it stands again. Taken apart: with
+    `views`.
+  set by standing.js: views. Why: a saved view is taken back by Undo: it goes, or is as it was. Taken apart: with `layout`.
+  set by options.js: quick. Why: let go of once such a change is kept. Taken apart: as for heads.js.
+  set by options.js: undoSnap. Why: the state before a change made in the window of options is taken as one step of Undo. Taken apart: as for hand.js.
+  */
   // ---- Goals, a forecast and what changed (the owner chose "goals and scorecard", "forecast to year end" and "variance explained").
   // All three are fixed rules over the page's own figures; nobody decides anything and the same figures always give the same tile.
   var CMPS = [["", "The latest month on the month before"], ["yoy", "The latest month on the same month a year before"], ["ytd", "The year to date on the same months a year before"]];

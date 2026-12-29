@@ -1,3 +1,40 @@
+  /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+  offers: carryDef, openWin, optsOf, OVSTOOD, putOpt, shape
+  offers on PORTAL: nothing
+  uses model.js: adds, AIM, AS, C, calcsFor, ctlFollow, ctlPage, ctlPins, CTRY, CUR, D, DFS, DIM, DIMS, DRILLF, eff, env, FORMS, h, has, leversOf,
+    LIVE, M0, MEAS, MI, MODEF, MODES, MULTIF, NDIM, NMORE, NODIM, ONE, root, ROWS, SAYF, SOLID, SVG, TOPF, TOPS, TRENDF, TRENDS, TWO, twoOf, UNIT,
+    view, whatWhy, X, XA
+  uses lines.js: ALIGNS, apart, auto, bareCur, clean, cube, fits, formWhy, low, newId, ordName, OVER, own, OWNIO, parts, ruleBy, ruleIo, ruleSays,
+    text, titleSay, under
+  uses times.js: isT, SYF, timed, timely, tmBy, tmCan, tmDim, tmG, tmOwn, tmSy
+  uses ways.js: WYF, wyG, wyKey, wyNot, wyOf, wyVals, wyWhy, wyWord
+  uses forms.js: bdWhy, hdWhy, slWhy
+  uses pivots.js: pvCards, pvCarry, pvKnown, PVSTOOD (set)
+  uses more.js: FCALC, FDIM, lineCol, lineKeys, NFIG
+  uses cforms.js: cfCarry, cfRows, cfSet, cfTidy, cfTime, cfTurn
+  uses kpi.js: ASD, at, canV, change, CMPAGE, CMPS, copy, dismiss, DL, DS, EXPORT, here, isFree, isStandard, joinList, kept, kpi, layout, lookNow,
+    pickOf, pickRows, PL, pushUndo, quick (set), readAll, roomWhy, saveNow, seedId, seedMine, snapNow, state, STDBY, stepArr, stepSt, stepViewOf,
+    tabNow, tabOrd, TABS, tabsOf, tileSay, undoSnap (set), wearK, wearPaint, wornNow
+  uses goals.js: goalCards, sizesOf, totalCard
+  uses hand.js: ASKS, editOn, fpDivider, GRID, HOLD, select
+  uses heads.js: asForm, coreOk, leftAt, nameIt, nameOf, ownMeasures, showsOf, stdForms, unname
+  uses reading.js: board, lateAll, lateStood, seatsOf, tileDraw
+  uses noted.js: ntCut, ntGrow, ntOver
+  uses window.js: BKHOLD, BKKIND, blockFigs, closeWin, fxStyle, THING, win (set)
+  uses on PORTAL tabs.js: tabs
+  uses on PORTAL places.js: places
+  uses on PORTAL dsteps.js: dsteps
+  uses on PORTAL dlook.js: dlook
+  uses on PORTAL goal.js: goal
+  uses on PORTAL plot.js: plot
+  uses on PORTAL order.js: order
+  uses on PORTAL beside.js: beside
+  uses on PORTAL axes.js: axes
+  uses on PORTAL optrows.js: optRows
+  uses on PORTAL model.js: farField
+  uses on PORTAL dctl.js: dctl
+  uses on PORTAL dmove.js: dmove
+  */
   // ---- a KPI's options as data (round step R18; the owner's observation 54: "I need full chart options to change anything and
   // everything. Like, when a new chart is added in the dashboard, I should be able to change the parameter, dimension, everything").
   // Three rules of the engine, so any place that holds a chart of this page (the editing screen's panel today, a dashboard's pane or

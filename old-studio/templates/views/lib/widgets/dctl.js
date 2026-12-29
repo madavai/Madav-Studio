@@ -1,3 +1,8 @@
+/* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+offers: nothing
+offers on PORTAL: dctl
+uses on PORTAL ledger.js: ledger
+*/
 // Controllers on a dashboard, and the what-if cockpit (PORTAL.dctl; plan step CT1 of docs/plan-editor.md, section 17; the owner's
 // observations 174 (C6), 176, 238, 274 and 288: "Adds on top, saved with views"; "It should do the work for me"; "controllers driving
 // several tiles at once: a slider moves cost, margin and headcount together, a dial sets the month for the page"; "When a capability is

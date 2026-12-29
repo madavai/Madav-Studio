@@ -1,3 +1,7 @@
+/* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+offers: nothing
+offers on PORTAL: chead
+*/
 // One chart's head and its three dots, as values (plan step U5; the owner's observations 90 and 91:
 // "I don't want the user to feel two different objects inside the same application"; "one tile and its controls, one chart window";
 // rules first, observation 108). One rule for a dashboard's tile and a chart on a slide: what its head shows (its form and the forms

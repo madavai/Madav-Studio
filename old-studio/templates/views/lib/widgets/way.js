@@ -1,3 +1,12 @@
+  /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+  offers: wayBtn, wayNow, wayPrint, wayPut
+  offers on PORTAL: nothing
+  uses model.js: ctlLiveOf, ctlPage, ctlTiles, ctlView, h, LIVE, root, view, X
+  uses kpi.js: copy, cur, ids, layout, star, state, tabNow, tabsOf, tidy, views
+  uses heads.js: saidOut, showView
+  uses on PORTAL ledger.js: ledger
+  uses on PORTAL dctl.js: dctl
+  */
   // ---- what a dashboard shows of its views, handed out and taken in as values (step FL3): a link to a view, and what was left as it was. `wayNow` says it, `wayPut`
   // lays it on the page without drawing it -> { miss: [[what, its name]] what this dashboard does not have, again: is it to be drawn anew }
   //   w: the saved view that shows ("" Standard; not said for the one the page keeps by itself, which is each browser's own), n: its name, t: the tab, c: the controllers (`cs`, handed out alone: each in words)

@@ -1,3 +1,8 @@
+/* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+offers: nothing
+offers on PORTAL: headDraw
+uses on PORTAL chead.js: chead
+*/
 // One tile's head drawn, for the app and a downloaded file alike (step HD1; the owner's observation 355: "Every tile's icons and
 // everything are supposed to be consistent. It is supposed to be a single code"; chosen "One shared head"). What a head shows is the one
 // rule PORTAL.chead (its form, Measure, By, the filter of its own, the three dots' entries); this part draws it: the form button with the

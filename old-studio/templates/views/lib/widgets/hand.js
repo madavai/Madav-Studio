@@ -1,3 +1,53 @@
+  /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+  offers: askEdit, ASKS, blockSet, boxesBut, byCol, canHand, colList, DASH, dashTell, dupOf, editOn, EDRAW, eyeSrc, fpDivider, fxJoin, fxUndo, GRID,
+    guidesOff, handles, hands, HOLD, LAND, landNew, lookHold, mark, marksAt, monthsN, NEXT, noClick, PICK, picks0, REACH, sel, select, slideRows,
+    slidesOf, snapCols, stepsChoose, STEPSEL, TBED, tileOf, unselect, wgOf
+  offers on PORTAL: nothing
+  uses model.js: ctlKey, ctlLive, ctlPage, ctlTiles, D, DIM, DIMS, env, h, KINDS, LIVE, M0, MEAS, MI, root, view, WS
+  uses lines.js: auto, clean, fits, newId
+  uses forms.js: tabOf
+  uses kpi.js: apply, ASD, at, backTo, can, CARM, clickArm, clickTake, CLOSE0 (set), closeUp, colIn, copy, cur (set), DL, DROP (set), DS, fNow,
+    freeMap, geoOf, HELD (set), here, ids, isFree, JARM, joinArm, joinChoose, joinDo, joinGeo, joinList, joinPaint, joinTake, JSEL (set), KEPT9,
+    laidFree, layout (set), laySet, LB (set), LINE (set), lookClear, lookGo, lookLay, lookNow, move, movePreview, MOVER, MV, mvSt (set), mvWith,
+    onGrid, persist, picFrom, PL, place, pushUndo, redoLast, REFUSED9, remFigs, roomWhy, ROWH, rowIn, saveNow, seat (set), seen, snapNow,
+    standardItems, star (set), start, state, stateOf, STDBY, stepArr, stepDo, stepDrop, stepGo, stepNow, stepSt (set), STRIP, tabName, tabNow,
+    tabOrd (set), TABS, tabsOf, tidy, undoLast, undoSnap (set), views (set), wearDo, wearK (set), wide, widthOf, wornNow
+  uses goals.js: sizesOf
+  uses heads.js: aliveGo, aliveKind, copyCan, coreOk, foreign, formsOf, giveTo, heard, ideaOf, ideaOpen, ideaPut, leftAt, nameOf, pageName, saidOf,
+    showsOf, sizeOf, srcAt, stdAt, stdForms, wake, webOf, withTable
+  uses reading.js: ENG, litCan, members
+  uses several.js: arrowDo, countSaid, grabMany, handIds, inMany, laid, MANY (set), manyAbout, manyAll, manyDel, manyDo, manyFrame, manyLook,
+    manyMenu, manyPress, manySet, moveSay, nodesOf, seqPut, shownOf, underThem, WITH (set)
+  uses markmenu.js: tileMenu
+  uses window.js: BKCMP (set), BKHOLD (set), BKKIND (set), blockFigs, blockPlay, closeWin, figsLead, figsOf, fxBase, fxClean, LOOKS, lookTile, tcOf,
+    TFS (set), THING, thingClean, thingName, thingSays, tileTb
+  uses handon.js: slideItem
+  uses options.js: optsOf, putOpt, shape
+  uses on PORTAL tabs.js: tabs
+  uses on PORTAL inserts.js: inserts
+  uses on PORTAL cards.js: cards
+  uses on PORTAL places.js: places
+  uses on PORTAL dsteps.js: dsteps
+  uses on PORTAL tables.js: tables
+  uses on PORTAL dlook.js: dlook
+  uses on PORTAL model.js: farTile, farWake
+  uses on PORTAL dctl.js: dctl
+  uses on PORTAL dmove.js: dmove
+  set by kpi.js: LAND. Why: the tile just added is to land at the place drawn for it. Taken apart: `here` answers with the place, and whoever adds the
+    tile puts it there.
+  set by kpi.js: NEXT. Why: the place drawn for the next tile is used up as the tile is made (`here`). Taken apart: as for LAND.
+  set by kpi.js: sel. Why: the chosen tile is let go of when a connector is chosen. Taken apart: with JSEL, MANY and WITH it is one thing, what is in
+    hand, and gets one holder.
+  set by twotabs.js: sel. Why: the chosen tile was removed in another browser tab. Taken apart: as for kpi.js.
+  set by reading.js: GRID. Why: the board just drawn, which the hands then work on. Taken apart: the drawing hands its board to the hands (`hands`),
+    and who needs it asks for it.
+  set by several.js: fxJoin. Why: on while a colour of several tiles follows the hand, so that all of it is one step of Undo. Taken apart: with
+    lookHold it goes to the one rule of a look being tried.
+  set by several.js: lookHold. Why: the state before a colour of several tiles is tried, for its Cancel, as for one tile. Taken apart: as for fxJoin.
+  set by several.js: sel. Why: let go of when several tiles are chosen, or when the tab that shows does not hold it. Taken apart: as for kpi.js.
+  set by standing.js: HOLD. Why: what a reader changed on the tiles for the moment is emptied when it is saved or another view opens. Taken apart:
+    HOLD, BKHOLD, BKKIND, BKCMP and TFS are one thing, what the visit holds, and get one holder.
+  */
   // ---- the tile chosen on the editing screen (plan steps U1 to U5; the studio frame that first held this was deleted from the
   // codebase by plan step D5, observation 91: "Deleted, after moving"). The editing screen holds the dashboard (`DASH.listen`) and asks
   // this engine for the rest: a click on a tile (not on one of its marks, which filter the page as always) chooses it, its options

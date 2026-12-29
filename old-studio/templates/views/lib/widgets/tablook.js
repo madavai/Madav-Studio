@@ -1,3 +1,8 @@
+/* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+offers: nothing
+offers on PORTAL: tablook
+uses on PORTAL figures.js: figures
+*/
 // How a chart's table looks (step GF1b; points B55 and B56): its Total row and its colours by value, one rule for a dashboard's table, a chart
 // that is a table on a slide and a downloaded file. No rule of a table stands here: a colour by value is PORTAL.cells' own, asked of a sheet made
 // of what the table shows, as a data source's sheet asks it. It is the tile's look: no figure of the data is changed by it.

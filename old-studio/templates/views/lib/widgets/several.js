@@ -1,3 +1,23 @@
+  /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+  offers: arrowDo, countSaid, grabMany, handIds, inMany, laid, MANY, manyAbout, manyAll, manyDel, manyDo, manyFrame, manyLook, manyMenu, manyOn,
+    manyPress, manySet, moveSay, nodesOf, placeMany, seqPut, shownOf, tabLeft, underThem, WITH
+  offers on PORTAL: nothing
+  uses model.js: env, h, HT, HTF, root, SIZES
+  uses kpi.js: apply, askName, at, backTo, CARM, closes, copy, freeMap, full, geoOf, HELD (set), isFree, JARM, joinPaint, JSEL (set), layout (set),
+    LINE, PL, place, pushUndo, roomWhy, saveNow, seat, seen, snapNow, start, state, stateOf, tabNow, tabsOf, undoSnap (set), wide, widthOf
+  uses hand.js: ASKS, dashTell, editOn, EDRAW, fxJoin (set), fxUndo, GRID, lookHold (set), mark, noClick, PICK, REACH, sel (set), select, snapCols,
+    stepsChoose, tileOf, unselect, wgOf
+  uses heads.js: saidOf
+  uses markmenu.js: HOLDON, MIC
+  uses window.js: closeWin, fxBase, THING, thingClean
+  uses on PORTAL places.js: places
+  uses on PORTAL headdraw.js: headDraw
+  set by hand.js: MANY. Why: one tile, the steps or nothing is chosen instead, the editing ends, or a new engine takes over what was chosen. Taken
+    apart: with `sel`, JSEL and WITH it is one thing, what is in hand, and gets one holder.
+  set by hand.js: WITH. Why: choosing more with each press ends with the choice or the editing, or is taken over by a new engine. Taken apart: as for
+    MANY.
+  set by markmenu.js: WITH. Why: "Choose with others" in a tile's menu starts it, a right click ends it. Taken apart: as for MANY.
+  */
   // ---- several tiles chosen, and a tile moved by the arrow keys (step PC1b, the points B9, B10 and B14; the owner's list of the deep dive: "Choose
   // several tiles and move, size, colour or delete them together", "same panel, same Undo"). On the editing screen alone. Two or more tiles of
   // the tab that shows are chosen together (`MANY`, in the order they were chosen); no one tile is then in hand (`sel` is ""), so whatever

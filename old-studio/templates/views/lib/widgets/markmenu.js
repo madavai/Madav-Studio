@@ -1,3 +1,18 @@
+  /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+  offers: headSet, HOLDON, markOf, MIC, rightOn, tileMenu
+  offers on PORTAL: nothing
+  uses model.js: C, D, DIM, env, LIVE, MI, root, view
+  uses lines.js: chooser, isOn, keyFn, KNOW, LENS (set), OVER (set), text
+  uses times.js: tmPairs
+  uses kpi.js: apply, at, CARM, copy, JARM, layout, STDBY
+  uses hand.js: ASKS, editOn, EDRAW, GRID, HOLD, PICK, sel, select, tileOf
+  uses heads.js: copyCan, nameOf, pictureCopy, saidOf
+  uses reading.js: openLines, ROWSOF
+  uses several.js: inMany, manyMenu, WITH (set)
+  uses on PORTAL sviews.js: sviews
+  uses on PORTAL headdraw.js: headDraw
+  uses on PORTAL dctl.js: dctl
+  */
   // ---- a right click on a tile and on one of its marks (step PC1b, the point B16; the owner's list of the deep dive: "Right-click a tile for
   // what can be done"). No second list: a tile's lines are those of its three dots (`node._tools`, handed by quickTools; drawn by
   // PORTAL.headDraw.open, the one maker of those lines), at the pointer, by the one menu. A mark (a bar, a slice, a row's name, a pivot's

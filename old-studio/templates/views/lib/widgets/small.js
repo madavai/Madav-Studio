@@ -1,3 +1,8 @@
+/* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+offers: nothing
+offers on PORTAL: smallChart
+uses on PORTAL dlook.js: dlook
+*/
 // The chart engine's small chart (PORTAL.smallChart; step EN11 of section 17, row 22 of the engines' audit, observation 459: "The bars are
 // the chart engine's small chart and wear the dashboard's own colour and theme"): a few figures already in hand drawn with the marks the
 // engine draws, for a place that holds no chart of its own (a home tile's small bars: which bars show and their figures are the place's).

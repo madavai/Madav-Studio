@@ -1,3 +1,7 @@
+/* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+offers: nothing
+offers on PORTAL: inserts
+*/
 // What a document's insert bar holds and the chart a column makes (plan step U2; the owner's observations 92 and 94: "the slide's own
 // bar" on a dashboard; the row "One of its columns" of Add a chart is gone since step AC1; rules first, observation 108). Nothing here names a screen or touches a
 // page: values in, values out, so the editing screen's bar, the New screen's picker and a dashboard built from a file all

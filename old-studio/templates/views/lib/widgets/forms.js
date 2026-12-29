@@ -1,3 +1,30 @@
+  /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+  offers: bars, bdShape, bdWhy, boardForm, boxes, bullet, CFS, columns, falls, figure, funnel, gauge, hdAgain, hdFigs, hdWhy, heat, hist, mix, PAS,
+    pie, radar, scatter, single, skX, slicer, slWhy, spark, STEER, steered, sun, table, tabOf, treemap, waterfall, world
+  offers on PORTAL: nothing
+  uses model.js: adds, AIM, C, DIM, eff, env, h, HT, inner, LIVE, MEAS, num, REST, signed, signedOf, SPCT, SVG, view, X, XA
+  uses lines.js: blanks, clean, click, click0, click1, colours, cube, hidOf, legend, LENS (set), litOn, litting, low, lword, mbOf, mbOn, monthly,
+    monthSeen, on1, own, parts, parts2, picks2, press, show, swatch, text, text1, whole
+  uses times.js: isT, timely, tmBy, tmPairs, tmStill
+  uses more.js: sheetCols
+  uses kpi.js: copy, EXPORT
+  uses hand.js: editOn
+  uses heads.js: coreOk
+  uses reading.js: askOf
+  uses standing.js: turned
+  uses on PORTAL figures.js: figures
+  uses on PORTAL goal.js: goal
+  uses on PORTAL tablook.js: tablook
+  uses on PORTAL ledger.js: ledger
+  uses on PORTAL plot.js: plot
+  uses on PORTAL order.js: order
+  uses on PORTAL beside.js: beside
+  uses on PORTAL axes.js: mixDraw
+  uses on PORTAL coldraw.js: colDraw, flow.runs, spark
+  uses on PORTAL small.js: smallChart
+  uses on PORTAL fillmap.js: fillMap
+  uses on PORTAL model.js: atlas, land
+  */
   // ---- the forms
   // One figure: the total, or what a calculation makes of it (an average per month, the latest month on the one before,
   // the year to date on last year). -> { v, m, sub }

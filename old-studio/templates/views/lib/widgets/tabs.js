@@ -1,3 +1,7 @@
+/* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+offers: nothing
+offers on PORTAL: tabs
+*/
 // The tabs of a dashboard as values (plan step U1; the owner's observations 91 and 92: "Its own tabs, like a slide strip"; rules
 // first, observation 108). Nothing here names a screen or touches the page: values in, values out, so the tabs on the page as it is
 // read, the strip of the editing screen and Undo all ask the same rules.

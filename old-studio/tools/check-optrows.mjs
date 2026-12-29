@@ -11,7 +11,7 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), ".."), read
 let bad = 0; const check = (ok, name, said) => { console.log((ok ? "  ok    " : "  FAIL  ") + name + (ok || said == null ? "" : "  (" + said + ")")); if (!ok) bad++; };
 const SRC = read("views/lib/widgets/optrows.js"), J = JSON.stringify, bare = (s) => s.replace(/^\s*\/\/.*$/gm, "");
 check(!/localStorage|innerHTML|optsOf\(|setKey\(|kpiHost|\.form\b/.test(bare(SRC)), "it holds no rule of a chart, keeps nothing and writes no markup: rows in, the panel's rows out");
-check(/^PORTAL\.optRows = \(function \(\) \{\n  \/\*app<\*\/[\s\S]*\/\*>app\*\/\n\}\)\(\);\s*$/.test(bare(SRC).trim()), "the whole of it stands between the app's marks: a downloaded file carries none of it");
+check(/^PORTAL\.optRows = \(function \(\) \{\n  \/\*app<\*\/[\s\S]*\/\*>app\*\/\n\}\)\(\);\s*$/.test(bare(SRC.replace(/^\s*\/\* DOOR\b[\s\S]*?\*\/\n/, "")).trim()), "the whole of it stands between the app's marks: a downloaded file carries none of it");
 
 // ---- a stand-in page: elements with children, attributes and ears; a menu and a list of values to tick that say what they were asked
 class N {

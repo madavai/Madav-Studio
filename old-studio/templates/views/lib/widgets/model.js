@@ -1,3 +1,31 @@
+/* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+offers: adds, AIM, AS, base, C, CALC, CALC1, calcsFor, ctlCt, ctlFollow, ctlKey, ctlLive, ctlLiveOf, ctlPage, ctlPins, ctlThing, ctlTiles, ctlView,
+  CTRY, CUR, D, DF, DFS, DIM, DIMS, dressed, DRILLF, eff, env, FORMS, h, has, HT, HTF, inner, insights, KEY, KINDS, leversOf, LIVE, M0, MAX, MEAS, MI,
+  MODEF, MODES, MONTHS, MULTIF, NDIM, NDIMP, NFS, NMORE, NMOREP, NMULTI, NODIM, num, ONCE, ONE, OPS, PAL, PCT, REST, root, ROWS, SAYF, SAYS, SEP,
+  signed, signedOf, size, SIZES, SOLID, SPARK, SPCT, SVG, TALL, TOPF, TOPS, TRENDF, TRENDS, TWO, twoOf, UNIT, view, whatBar, WHATS, whatWhy, WS, X, XA
+offers on PORTAL: atlas, borders, farCopy, farField, farNode, farNode.dots, farNode.head, farNode.stick, farTile, farWake, figuresWin, land, overRoot
+uses lines.js: cube, low, monthly, text1
+uses times.js: calcWord, timely
+uses ways.js: ways
+uses kpi.js: layout, tabNow, tabsOf
+uses heads.js: coreOk
+uses reading.js: litCan
+uses on PORTAL chead.js: chead
+uses on PORTAL figures.js: figures
+uses on PORTAL goal.js: goal
+uses on PORTAL headdraw.js: headDraw
+uses on PORTAL plot.js: plot
+uses on PORTAL order.js: order
+uses on PORTAL beside.js: beside
+uses on PORTAL fillmap.js: fillMap
+uses on PORTAL window.js: fxFile
+uses on PORTAL dctl.js: dctl
+uses on PORTAL dmove.js: dmove
+set by pivots.js: DF. Why: lends its own way of writing months while it names a file's months, and gives the old one back. Taken apart: the way of
+  writing is handed to `text` as a value.
+set by kpi.js: DF. Why: at the start of each drawing it is the chart's own way of writing months, at the end empty again. Taken apart: the drawing
+  hands it on, or one function sets it and gives it back.
+*/
 // The KPIs of a page as a list its reader can change (the owner: "the user can add any number of more KPIs or remove KPIs
 // from a page... super flexible, super dynamic"). A page hands over its standard KPIs; a reader may remove any of them, move
 // them, change their width, and add KPIs of their own: any measure, by up to five dimensions, in any form (big figure,
