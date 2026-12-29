@@ -1,3 +1,41 @@
+    /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+    offers: act, away, chipAt, chipPress, clickSec, enterNow, enterOf, enterPut, enterRows, goList, inStep, MENU, menu, menuAt, menuOpen, menuShut,
+      nameEnd, namePlace, nameStart, onGet, onKey, onNow, onPut, onTidy, outer, pointsRow, showsRow, showsSec, SIDE_W, stepAt, stepById, stepChosen,
+      stepColour, stepCtxGet, stepCtxSet, stepDrop, stepEdit, stepGroup, stepHold, stepIds, stepMk, stepNo, stepObj, steppable, stepSig, stepThings,
+      stepToggle, stripObj, stripOwn, tileSteps, trigable, trigDrop, trigEnd, trigMark, trigTo, trigToggle
+    uses head.js: C, chosen, colon, colourDef, copy, coreOn, cv, E, edit, el, ffOf, FROM_FILE, fromFile, glyph, handKeep, IC, icon, JOINED, keep, KIC,
+      lockNow, look, LOOKK, MAXK, MAXW, NAMES, O_DASH, objOf, ON_KS, P, pal, partChanged, pushUndo, PX, r2, RCP, redo, refresh, sameAs, snap, T, TOKN,
+      undo, VERBS
+    uses screen.js: ctxNow, say, sayOwn, stripItems, stripKey, unsay
+    uses dash.js: dashAct, dashMates, dashMove, dashSay
+    uses insert.js: ffEnd, formGal, galAt, handSet, isLine, joined, mergeCan, mergeGal, ptsCan, ptsEnd, ptsKey, ptsStart, toolSet
+    uses drawing.js: bbox, drawAll, drawOver, isPlace, nameOf, snapIn
+    uses gestures.js: choose, chooseAll, clampMove, focusSel, inSlide, least, members
+    uses typing.js: alignTo, brush, brushSet, canType, cropEnd, spread, typeEnd, typeStart, wordsHand
+    uses tables.js: tbKey, tbLay, tbMenu, tbRowsH, tbSel, tbSized
+    uses appear.js: apLand, apSteps, apTidy
+    uses stepsby.js: sbByOn, sbByPut, sbByRows, sbBySet, sbByText
+    uses steptime.js: stTPaceRows, stTWaitRows
+    uses forks.js: fkSec
+    uses timeline.js: tlRow
+    uses stepparts.js: ptRow
+    uses spotstep.js: spGet, spOn, spPut, spSec, spSeedAll
+    uses camstep.js: cmGet, cmOn, cmPut, cmSec
+    uses motion.js: moEdit, moOne, tileQ
+    uses recipes.js: rcAddMenu, rcCan, rcLine, rcNow, rcRows
+    uses looks.js: looksSec, stepLookSec
+    uses sketch.js: skDrop, skMake
+    uses ends.js: partBack
+    uses layoutcard.js: placeGo
+    uses sections.js: onOv
+    uses panel.js: colourEdit, fontList, fontStack, isHead, paintHead, sizeSec, tokName, tokOf
+    uses dashpanel.js: dAbout, dashPanel, dColourDef, dFresh, dSteps
+    uses dashmany.js: dMany, dmSay
+    uses dashtable.js: dtEnd, dtKeys
+    uses pastein.js: barHas, clipOut, pasteHas, pasteMenu, pasteWait
+    uses leads.js: slideKey
+    uses files.js: arrangeSec, pagesList
+    */
     // ---- what is done to the things chosen (the keys, the right-click's menu): cut, copy, paste, duplicate, order, group, remove
     // ---- steps on a slide (plan step S14b; the owner's observation 25: "one section is linked to the other section, where it makes an
     // animation. Very intuitive ... I want this capability for the user when creating new slides"). The slide's one step strip: its steps

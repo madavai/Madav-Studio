@@ -1,3 +1,8 @@
+    /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+    offers: ftRow, ftSec
+    uses head.js: C, coreOn, cv, E, edit, el, look, objOf, T, themeParts
+    uses ends.js: headWords, partOf
+    */
     // ---- the footer (step PS1; the point P28 of the deep dive): one text of the theme's main page, `ft` on it saying the date that stands
     // after its words: the day it is shown, a day typed, or none. It is drawn, presented and written to a file as any text of the page
     // (`says` in canvas/renderer.js reads its date), stands on every slide at one place, and a slide lets it go by its own switch: the

@@ -1,3 +1,14 @@
+    /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+    offers: depthSec, matlSec, mtPut, mtrSec
+    uses head.js: colon, coreOn, E, edit, el, IC, icon, O_DASH, objOf, P, T
+    uses screen.js: say
+    uses steps.js: MENU, menuAt, menuShut
+    uses thennow.js: tnMonths, tnOf
+    uses timeplay.js: tpOf
+    uses figart.js: faArtRows, faKn, faSaid
+    uses panel.js: paintPanel
+    uses dashpanel.js: dFresh
+    */
     // ---- depth, weight and material (group FR-I: plan rows F15, AL1, AL2, BL1, BL8; the owner's observations 163 and 176, "It should
     // feel alive": weight, momentum, light, depth). Three cards, one code for a slide and a dashboard, each asked of the core engine's
     // table (what was made keeps showing: observation 333):

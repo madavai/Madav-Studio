@@ -1,3 +1,18 @@
+    /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+    offers: leadable, leadHtml, leadIn, leadOnWords, leadsSec, slideKey
+    uses head.js: C, chosen, colon, E, edit, el, IC, icon, keep, objOf, ON_KS, P, preview, T
+    uses screen.js: say, slideNew
+    uses insert.js: isLine
+    uses drawing.js: isPlace
+    uses gestures.js: focusSel
+    uses typing.js: grow, pointAt, retype, selRead, selSet, typeEnd, unflat, wordAt, wordsStep
+    uses tables.js: tbNow, tbSel
+    uses tabletools.js: tbGet, tbSet
+    uses steps.js: goList, MENU, menuOpen, menuShut, onNow, trigEnd
+    uses motion.js: moFor
+    uses panel.js: fput, fv, isHead, one1
+    uses files.js: objCtx, pagesList
+    */
     // ---- WHERE A THING OR ITS WORDS LEAD (step PC1, point P39; decisions 5918, 5919): a web address, a mail address, a page or another slide. One small card for all of
     // it, "Leads to": from its row in the panel and by Ctrl+K. Its first line is the address. What is kept is one value: `web` (`PORTAL.canvas.web`, the one
     // rule of an address) on the words chosen or on the thing; a page or a slide is a text's `to` and any other thing's click (`on`, step S14c). A thing leads to one place

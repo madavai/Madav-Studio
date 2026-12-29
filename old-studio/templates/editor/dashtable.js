@@ -1,3 +1,17 @@
+    /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+    offers: dDrawing, dtDel, dtEnd, dtKeys, dtLay, dtPin, dtSync, dtType, handCtx, tbHere
+    uses head.js: C, copy, cv, E, look, O_DASH, P, PX, r2, refresh, save, SL
+    uses screen.js: say
+    uses dash.js: dashSay
+    uses insert.js: toolSet
+    uses drawing.js: drawAll, drawOver
+    uses gestures.js: focusSel
+    uses typing.js: cropEnd, nodeOf, typeEnd, typeStart
+    uses steps.js: act, MENU
+    uses sketch.js: skArm, skDrop
+    uses dashpanel.js: dAbout, dCtx, dFresh
+    uses files.js: objCtx
+    */
     // ---- a table on a dashboard as on a slide (plan step U3b; the owner's observation 110: "We agreed to have the same as the slide with
     // table insert with mouse drag and drop and all of its capabilities on the right panel"; observation 91, "one table (as N15e)"). The
     // bar's Table arms the dashboard's drawing (`O_DASH.api.draw`): a drag draws a table of as many rows and columns as its place holds, a

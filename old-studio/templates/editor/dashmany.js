@@ -1,3 +1,14 @@
+    /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+    offers: dmAct, dMany, dmFrameOn, dmPanel, dmSay, dmSecs
+    uses head.js: C, copy, E, el, IC, icon, O_DASH, P, T
+    uses screen.js: layout, say
+    uses dash.js: dashAct
+    uses steps.js: act
+    uses panel.js: colourRow, paneFrame
+    uses dashpanel.js: dashPanel, dColourDef, dFresh, dInkWords, dSnapOn, dTheme, tileSizeSec
+    uses pane.js: lookFx, lookSecs, paneSecs, paneWear
+    uses files.js: arrangeSec, fxRead, fxSec, fxWrite
+    */
     // ---- several tiles chosen on a dashboard (step PC1b, the points B9 and B10): Shift and a press, a frame drawn round them, Ctrl+A or a
     // finger's "Choose with others" choose them in the engine (views/lib/widgets/several.js); here the one pane shows what they share, in the
     // form several things of a slide have: Arrange (the slide's own rows Align and Distribute on a free canvas, and Same width, Same height,
