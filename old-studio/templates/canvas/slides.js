@@ -1,3 +1,11 @@
+  /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+  offers: canvasOfT, carryBase, carryTheme, contrast, copy, cssOn, curve, curveBox, curveSvg, cvFace, cvFacts, framed, frameOf, hexOf, hintInk, house,
+    ink, inkF, legible, lit, litShade, lookOf, looks, lum, mix, ON_LEAST, onAcc, paintOf, palette, reface, resolve, rgba, scratch, sizeOf, std,
+    styled, TEXT_STYLES, textStyle, themeNow, tilesBase, tlook, tokens, TS_KEYS, unfilled, whiter, WORD_STYLES, wordCss, wordStyle, worn, WS_KEYS
+  uses model.js: F_COL, FITS, fmt, font, G, gradOf, HEX, isObj, KINDS, LIMITS, line, LINES, on, r2, SIZES, texture, TILE, TILES, TOKENS, WARPS
+  uses tables.js: tcover, tres, TRULES, TSTYLE, TSTYLES
+  uses objects.js: themeOf
+  */
   // ---- colours: a token is read against the theme the slide wears -------------------------------------------------------
   // the brand's shades (brand, strong, ink, deep: the theme's colours, by default the ones slides wear, `worn`) and
   // the house face's (dark, grey, panel: its light face's text, quiet text and tile, PORTAL.theme); white is white

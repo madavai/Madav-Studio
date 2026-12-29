@@ -1,3 +1,8 @@
+  /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+  offers: flat
+  uses model.js: AV, G, isObj
+  uses objects.js: defHandles, defParse, geom, onOval, PI, pin, STARS
+  */
   // ---- a form's adjust handles (round step R10; the owner's observation 50, "shapes handled as expected"). One rule on a form's own
   // name, its box and its adjustments (the values `preset` draws by: a rounded corner's reach, an arrow's head and shaft, a star's
   // inner points, a callout's pointer, a brace's curl...). It keeps nothing, draws nothing and names nothing of what the form stands

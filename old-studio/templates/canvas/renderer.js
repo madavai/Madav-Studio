@@ -1,3 +1,18 @@
+  /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+  offers: blockTile, byValue, chartTile, draw, faceOf, fitCells, groundCss, groundPic, hash, mini, ownFace, says, stepMarks, stripTile, tableTile,
+    thingTile, TILE_PX, tileFace, tileScale
+  uses model.js: boxStyle, font, G, ID, isObj, KINDS, marksOf, stops, WARPS
+  uses tables.js: laid, tbody, tcols, tcover, TPAD, TRULES, tsay
+  uses tabletools.js: LFORMS, TF_OPEN, tfigs, tfMenu, thash, tlink, troom, tspilt, tview
+  uses objects.js: face, geom, htmlFrame, htmlStillEl, onOf, wordsBox
+  uses slides.js: canvasOfT, contrast, copy, cssOn, curveSvg, hexOf, house, ink, inkF, legible, lookOf, looks, lum, mix, ON_LEAST, paintOf, palette,
+    reface, resolve, rgba, sizeOf, themeNow, tlook, tokens, unfilled, wordCss
+  uses headfit.js: headFit
+  uses moving.js: blkDraw, blkFigs, blkTones, ctlBuild, moLists
+  uses appears.js: appears, stepsHid
+  uses guides.js: partName, stepMark
+  uses window.js: winInner, winPath
+  */
   // ---- the renderer: a list of objects drawn into `root` (an element, in the document or a shadow root), each placed absolutely
   // at `o.px` pixels to the inch (128 on a slide, present.js's PX), in paint order. Words in the `.pz-tx > p` structure (so a
   // cover's animations name a paragraph as before); shapes by present.js's own drawing (`shapeEl`: so the slide, the editing

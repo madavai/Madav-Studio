@@ -1,3 +1,8 @@
+  /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+  offers: appears, stepsHid
+  uses model.js: enterClean, LIMITS
+  uses objects.js: newId, newStep
+  */
   // ---- Appears (step PS1; the points P69 to P71 of the deep dive: "Make a thing appear on the next press", "Bring in bullets one by one",
   // "Entrances and exits"; decisions 5930 to 5934). A row on a thing says when it comes where its slide is presented: with the slide, on
   // the next press, after the one before. What it writes is ordinary steps, so the one step rule (`step`), the one drawer and player

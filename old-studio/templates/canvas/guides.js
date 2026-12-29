@@ -1,3 +1,30 @@
+  /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+  offers: DIM, join, orderOf, partClean, partName, RUNS_ON, stepMark
+  uses model.js: BENDS, BEVELS, boxStyle, dash, DASHES, ENDS, ENTER_D, ENTER_LAP, ENTER_S, ENTER_SIDED, ENTER_SIDES, enterCan, enterClean, ENTERS,
+    fixed, fmt, FORMS, FX_PRESETS, fxOne, G, gradOf, headSize, isObj, joins, KINDS, LIGHTS, LIMITS, LINES, lookRead, lookWrite, lstops, marksOf,
+    MATERIALS, n, num, ON_DO, ON_GO, ON_REL, ON_TAB, OUTS, PAGE_INKS, paras, PART_FAINT, PART_K, PART_N, PATTERNS, patternTile, PRESETS, r2, ROLES,
+    ROW_FAINT, shadowAt, SPOT_FS, STEP, STEP_FOLLOW, STEP_NT, STEP_PACE, STEP_PT, STEP_S, STEP_TMS, stepView, stops, stopsOf, texture, TEXTURES,
+    TOKENS, TRAIL, WARPS, WAYN, WAYS, webOf, WORD_PT
+  uses tables.js: CVS, FLS, formula, laid, NFS, roundUp, table, tbody, tcalc, tcols, tcover, tdate, tdays, tdfmt, tfmt, thid, tkey, tnum, TPAD, tput,
+    tres, tsay, TSTYLES, ttick
+  uses tabletools.js: csvText, LFORMS, sheet, tcsv, TF_OPEN, tfigs, tfind, tfMenu, tgroups, thash, tkeep, tlink, trepl, troom, tsheet, tshow, tspilt,
+    tvals, tview, xfmt
+  uses sheetbook.js: nfCode
+  uses wordsin.js: wordsIn
+  uses presetdefs.js: PDEFS
+  uses objects.js: buttonGo, clean, defHandles, defOf, defParse, face, faceHas, faceKind, geom, HEADS, htmlDoc, htmlRule, htmlStill, IC, newId,
+    newStep, NUMS, obj, onOf, pageFilt, preset, route, SHAPES, sites, spotClean, standIn, wordsBox
+  uses slides.js: canvasOfT, carryBase, carryTheme, contrast, curve, curveBox, curveSvg, cvFace, cvFacts, framed, frameOf, hexOf, hintInk, house, ink,
+    inkF, legible, lit, litShade, lookOf, looks, lum, mix, onAcc, paintOf, palette, reface, resolve, scratch, sizeOf, std, styled, TEXT_STYLES,
+    textStyle, tilesBase, tlook, tokens, TS_KEYS, unfilled, WORD_STYLES, wordCss, wordStyle, worn, WS_KEYS
+  uses files.js: animFor, carrySlide, design, fileKind, fitIn, fitted, flow, fresh, fromFile, groupIn, groupOut, lay, opened, owned, picDims, picTile,
+    rehome, room, scaleObj, slFigure, slMain, tileLook, tileThing, toFlow
+  uses headfit.js: headFit
+  uses renderer.js: blockTile, byValue, chartTile, draw, fitCells, groundCss, groundPic, hash, mini, says, stepMarks, stripTile, tableTile, thingTile,
+    TILE_PX, tileFace, tileScale
+  uses moving.js: blkDraw, blkFigs, blkFrames, blkLay, blkTones, linePulse, lookLay, lookUnlay, moLists, mover, PULSE_MS, traceLen, traceOf
+  uses appears.js: appears, stepsHid
+  */
   // ---- steps on a slide (plan step S14b; the owner's observation 25: "one section is linked to the other section, where it makes an
   // animation. Very intuitive ... I want this capability for the user when creating new slides"; decisions 565 to 586). A slide's
   // parts shown step by step, as the Services delivery slide shows its flow: a step chosen lights its things, the rest step back.

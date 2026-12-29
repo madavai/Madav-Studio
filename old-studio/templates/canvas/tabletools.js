@@ -1,3 +1,11 @@
+  /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+  offers: chartPlain, cssDecl, csvText, hat, LFORMS, plain, sheet, tcsv, TF_OPEN, tfigs, tfind, tfMenu, tgroups, thash, tkeep, tlink, trepl, troom,
+    tsheet, tshow, tspilt, tvals, tview, xfmt
+  uses model.js: FONT, G, HEX, isObj, LIMITS, r2
+  uses tables.js: colAZ, curSign, flOf, fmShift, FORMULA, numSay, tbody, tcalc, tcols, tcover, tdate, tdOf, tfig, thid, tnum, tres, TRULES, tsay,
+    ttick
+  uses sheetbook.js: BOOK, book, bookPeek, bookSheet, bookTable, bookUsed, boxOf, boxSay, figWords, gridTable, nfCode, xun
+  */
   // ---- a table's filters (plan step N15a): which rows show, the table as it shows, a column's values and its groups. Their rules stand
   // in templates/cells.js (PORTAL.cells.rules, step TE1a); the canvas keeps the names, read from there
   var tshow = TRULES.tshow, tview = TRULES.tview, tgroups = TRULES.tgroups, tvals = TRULES.tvals;
