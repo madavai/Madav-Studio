@@ -175,6 +175,7 @@ uses screen.js: say
 - **A piece of a closed function** (`homeplan.js`) is a script by itself from the cut on, reached the same way.
 - **What runs while the script loads keeps its moment.** A piece holds functions, and values made from nothing but themselves. A line that hangs or sets something (`P.sums.area = area`), or reads something, stays in the old file.
 - **What each made script holds of the part is listed**, by the builder: each has a copy of its own. A file in two made scripts that remembers nothing (functions, types, values that never change) goes on, and is named under "To know".
+  A list or an object at the top of such a file counts as one that never changes only when it is frozen (`Object.freeze`), and a function only where it is called and nothing else.
   (Two copies are two objects: a frozen one that serves as a mark, compared with `===` by both pieces, is not the same in both. The program does not see that.)
   One that remembers something is refused, for the two copies would not know of each other; so is one of which that cannot be told. What an earlier move carried never stops a row that has nothing to do with it.
 - **All is worked out on a copy.** A refused piece leaves everything as it was, and the other rows go on. Where the page cannot be built or the bridge does not hold, everything is put back.

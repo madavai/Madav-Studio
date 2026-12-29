@@ -583,12 +583,17 @@ test('whether a file remembers is read from its text, and what cannot be told co
   const nothing = {
     'functions and types': 'import { a } from "./a.ts";\nexport type T = { n: number };\nexport interface I { a: T }\nexport function f<X>(x: X): X { let n = 0; n += 1; return x; }\nexport const g = (x: number): number => { const m = new Map(); m.set(x, 1); return m.size; };\nconst h = async function (): Promise<void> {};\nexport { h };\nexport * from "./b.ts";\nexport default function (): void { f(1); g.call(null, 2); }\n',
     'values that never change': 'export const DAY = 24 * 60 * 60, NAME = "a", ON = true, NONE = null, LESS = -DAY;\nexport const F = Object.freeze({ a: 1, b: Object.freeze([1, 2]) });\n',
-    'a list of its own that is only looked at': 'const K = { in: 1, cm: 2.54 } as Record<string, number>, L = ["a", "b"];\nexport const f = (k: string): number => (k in K ? K[k]! : K.in!) + L.indexOf(k) + Object.keys(K).length;\n',
+    'functions that are only called': 'const g = (x: number): number => x;\nexport function f(l: number[]): number[] { const o = { g: 1 }; return l.map(g).filter((x) => g(x) > o.g).sort(g); }\nexport const h = (s: string): string => s.replace(/a/, k);\nfunction k(x: string): string { return x + x; }\n',
   };
   for (const [what, text] of Object.entries(nothing)) assert.equal(await remembers(text), null, what);
   const something = ['let n = 0;', 'export var n = 1;', 'const m = new Map();', 'export const L = [1];', 'const L = [1];\nexport { L };', 'const L = [1];\nexport const f = () => L;', 'const L = [1];\nexport const f = () => L.push(2);', 'const L = [1];\nexport const f = () => { L[0] = 2; };',
     'const L = [1];\nexport const f = () => { L[0]++; };', 'const O = { a: 1 };\nexport const f = () => { O.a = 2; };', 'const O = { a: [1] };\nexport const f = () => O.a;', 'export const F = Object.freeze({ a: [1] });', 'export function f(): void { f.n = 1; }', 'export function f(): void { f = null; }',
     'export const f = (() => { let n = 0; return () => (n += 1); })();', 'const R = /a/g;\nexport const f = (s: string) => R.test(s);', 'export class A {}', 'start();\nfunction start() {}', 'const L = [1];\nexport const f = () => `${L[0]++}`;', 'export const now = Date.now();', 'if (true) { globalThis.x = 1; }'];
+  // A list or an object that is not frozen, however it is written into, and also one that is only looked at.
+  for (const use of ['S.length += 1', 'S.length++', '++S.a', 'delete S.at', 'S.a ^= 1', 'S.a **= 2', 'S.a <<= 1', 'S.a >>>= 1', '[S.a] = [S.a + 1]', 'for (S.a of [1]);', '({ x: S.a } = { x: 2 })', 'return S.a']) something.push(`const S = { length: 0, a: 1 };\nexport function f() { ${use}; }`);
+  // A function something is kept on.
+  for (const use of ['Object.assign(f, { n: 0 })', 'Object.defineProperty(f, "n", { value: 1, writable: true })', 'Reflect.set(f, "n", 1)', 'const g = f; g.n = 1', 'keep(f)', '[1].map(function () { this.n = 1; }, f)', '[1].reduce((a) => { a.n = 1; return a; }, f)', '[f][0].n = 1', '({ f }).f.n = 1', '({ x: f }).x.n = 1', '`${Object.assign(f, {})}`', 'return f']) something.push(`function keep(g) { g.n = 1; }\nexport function f() { ${use}; }`);
+  something.push('export const f = function g() { g.n = (g.n || 0) + 1; return g.n; };', 'export const f = () => { Object.assign(f, { n: 0 }); };', 'const f = () => 1;\nObject.assign(f, { n: 0 });\nexport { f };');
   for (const text of something) assert.notEqual(await remembers(text), null, text);
   assert.match(await remembers('export class A {}'), /at its top level is more than a function or a value that never changes/);
 });

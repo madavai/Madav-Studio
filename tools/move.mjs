@@ -459,9 +459,10 @@ async function twiceHeld(at, shared, mine, say) {
 
 const PRIMITIVE = new Set(['true', 'false', 'null', 'undefined', 'NaN', 'Infinity']);
 const SUMS = new Set(['+', '-', '*', '/', '%', '**', '(', ')', '!', '~', '<<', '>>', '>>>', '&', '|', '^']);
-const LOOKS = new Set(['length', 'indexOf', 'lastIndexOf', 'includes', 'join', 'at', 'slice', 'concat']);
+// What takes a function only to call it. Whatever else a function of the file is handed to could put something on it.
+const CALLERS = new Set(['map', 'flatMap', 'forEach', 'filter', 'some', 'every', 'find', 'findIndex', 'findLast', 'reduce', 'reduceRight', 'sort', 'toSorted', 'replace', 'replaceAll']);
 // Whether a file of a part remembers something from one call to the next: null, or why it does, or why that cannot be told. Read from its text: at its top
-// level it may have functions, types (the builder takes them out first) and values that never change. Everything else is taken for something that remembers.
+// level it may have functions, types (the builder takes them out first) and values that never change: a figure, a text, a frozen list or object. Everything else is taken for something that remembers.
 export async function remembers(text) {
   const w = words((await transform(text, { loader: 'ts', target: 'esnext', logLevel: 'silent' })).code, '');
   const is = (i, ...signs) => w[i]?.k === 'sign' && signs.includes(w[i].v);
@@ -469,9 +470,9 @@ export async function remembers(text) {
   const past = (i) => { let d = 0; for (; i < w.length; i += 1) { if (is(i, '(', '[', '{')) d += 1; else if (is(i, ')', ']', '}')) { d -= 1; if (!d) return i + 1; } } return i; };      // the place after what is opened here
   const end = (i) => { while (i < w.length && !is(i, ';')) i = is(i, '(', '[', '{') ? past(i) : i + 1; return i; };
   const functions = new Set();
+  const said = new Set();        // the places where a function is declared or given out by name
   const single = new Set();      // a figure, a text, a yes or no
-  const lists = new Set();       // a list or an object of such values, which nobody outside the file gets
-  // A value that never changes, from a to b: 'function', 'single', 'frozen' or 'list'; null for anything else.
+  // A value that never changes, from a to b: 'function', 'single' or 'frozen'; null for anything else.
   const plain = (a, b) => b > a && w.slice(a, b).every((t) => (t.k === 'id' ? PRIMITIVE.has(t.v) || single.has(t.v) : t.k === 'sign' ? SUMS.has(t.v) : t.k === 'text' || (t.k === 'other' && !t.v.startsWith('/'))));
   const flat = (a, b, inner) => {      // `[1, "a"]`, `{ a: 1, "b": 2 }`: each entry single, or what `inner` takes
     if (!is(a, '[', '{') || past(a) !== b) return false;
@@ -489,19 +490,24 @@ export async function remembers(text) {
   const frozen = (a, b) => named(a, 'Object') && is(a + 1, '.') && named(a + 2, 'freeze') && is(a + 3, '(') && past(a + 3) === b && flat(a + 4, b - 1, frozen);
   const kind = (a, b) => {
     const at = named(a, 'async') ? a + 1 : a;
-    if (named(at, 'function')) { let i = at; while (!is(i, '(')) i += 1; return past(past(i)) === b ? 'function' : null; }
+    if (named(at, 'function')) {
+      let i = at;
+      while (!is(i, '(')) i += 1;
+      if (past(past(i)) !== b) return null;
+      if (w[i - 1].k === 'id' && !named(i - 1, 'function')) { functions.add(w[i - 1].v); said.add(i - 1); }      // the name it has inside itself
+      return 'function';
+    }
     if (is(at, '(') ? is(past(at), '=>') : w[at]?.k === 'id' && is(at + 1, '=>')) return 'function';
     if (plain(a, b)) return 'single';
-    return frozen(a, b) ? 'frozen' : flat(a, b) ? 'list' : null;
+    return frozen(a, b) ? 'frozen' : null;
   };
-  const given = new Set();      // what the file hands out by name
   for (let i = 0; i < w.length;) {
     if (is(i, ';')) { i += 1; continue; }
     const out = named(i, 'export');
     if (named(i, 'import') && !is(i + 1, '(', '.')) { i = end(i); continue; }
     if (out && is(i + 1, '{', '*')) {
       const to = end(i);
-      if (is(i + 1, '{') && !w.slice(i, to).some((t, k) => t.v === 'from' && w[i + k + 1]?.k === 'text')) for (let k = i + 2; !is(k, '}'); k += 1) if (w[k].k === 'id') given.add(w[k].v);
+      for (let k = i; k < to; k += 1) said.add(k);
       i = to;
       continue;
     }
@@ -511,7 +517,7 @@ export async function remembers(text) {
     if (named(at, 'function')) {
       let k = at + 1;
       if (is(k, '*')) k += 1;
-      if (w[k]?.k === 'id') { functions.add(w[k].v); k += 1; }
+      if (w[k]?.k === 'id') { functions.add(w[k].v); said.add(k); k += 1; }
       i = past(past(k));
       continue;
     }
@@ -523,28 +529,28 @@ export async function remembers(text) {
       while (stop < to && !is(stop, ',')) stop = is(stop, '(', '[', '{') ? past(stop) : stop + 1;
       const name = w[k].v;
       const what = w[k].k === 'id' && is(k + 1, '=') ? kind(k + 2, stop) : null;
-      if (!what) return `whether it remembers cannot be told: \`${name}\` at its top level is no function, and no value that never changes (a list or an object is one when it is frozen: Object.freeze)`;
-      if (what === 'function') functions.add(name); else if (what === 'single') single.add(name); else if (what === 'list') { lists.add(name); if (out) given.add(name); }
+      if (!what) return `whether it remembers cannot be told: \`${name}\` at its top level is no function, and no value that never changes (a list or an object is one only when it is frozen: Object.freeze)`;
+      if (what === 'function') { functions.add(name); said.add(k); } else if (what === 'single') single.add(name);
       k = stop + 1;
     }
     i = to;
   }
-  for (const n of lists) if (given.has(n)) return `whether it remembers cannot be told: the list \`${n}\` is handed out, and whoever gets it could change it. Freeze it (Object.freeze)`;
-  // A function can carry something as a field of its own, and a list of the file's own can be written into.
+  // A function can carry something as a field of its own. So each is only called, or handed to what only calls it; any other use cannot be told.
+  const opens = [];
   for (let i = 0; i < w.length; i += 1) {
     const t = w[i];
-    if (t.k === 'template' && /[^=!<>]=[^=>]|\+\+|--/.test(t.v)) return 'whether it remembers cannot be told: something is set inside a text with ${...}';
-    if (t.k !== 'id' || is(i - 1, '.', '?.')) continue;
-    if (functions.has(t.v) && (is(i + 1, '.', '?.', '[') && !['call', 'apply', 'bind'].includes(w[i + 2]?.v) || (is(i + 1, '=') && !named(i - 1, 'const') && !is(i - 1, ',')))) return `it can remember: \`${t.v}\`, a function of it, has something set or read on itself`;
-    if (!lists.has(t.v) || (is(i + 1, '=') && (named(i - 1, 'const') || is(i - 1, ',')))) continue;
-    const to = is(i + 1, '[') ? past(i + 1) : is(i + 1, '.', '?.') ? i + 3 : i + 1;
-    const only = (is(i + 1, '[') && !is(to, '=', '(', '++', '--', '+=', '-=', '*=', '/=', '||=', '&&=', '??=') && !is(i - 1, '++', '--') && !named(i - 1, 'delete'))
-      || (is(i + 1, '.', '?.') && (LOOKS.has(w[i + 2].v) ? !is(to, '=') : !is(to, '=', '(', '++', '--', '+=', '-=', '*=', '/=', '||=', '&&=', '??=') && !is(i - 1, '++', '--') && !named(i - 1, 'delete')))
-      || (is(i - 1, '(') && is(i + 1, ')') && named(i - 2, 'keys') && named(i - 4, 'Object'))
-      || named(i - 1, 'in');
-    if (!only) return `whether it remembers cannot be told: the list \`${t.v}\` is changed, or handed on to somebody who could change it. Freeze it (Object.freeze) where nobody has to`;
+    if (is(i, '(', '[', '{')) opens.push(i); else if (is(i, ')', ']', '}')) opens.pop();
+    if (t.k === 'template' && (/[^=!<>]=[^=>]|\+\+|--/.test(t.v) || [...functions].some((f) => new RegExp(`(^|[^\\w$.])${f.replaceAll('$', '\\$')}(?![\\w$]|\\s*\\()`).test(t.v)))) return 'whether it remembers cannot be told: something is set, or a function handed on, inside a text with ${...}';
+    if (t.k !== 'id' || !functions.has(t.v) || said.has(i) || is(i - 1, '.', '?.') || is(i + 1, '(')) continue;
+    if (is(i - 1, '{', ',') && is(i + 1, ':')) continue;      // a key of that name
+    if (is(i + 1, '.', '?.') && ['call', 'apply', 'bind'].includes(w[i + 2]?.v) && is(i + 3, '(')) continue;
+    const to = opens.at(-1);
+    // The first thing `map` and its like are given is what they call; for `replace` it is the second. What stands after it they hand on (`this`, a start).
+    const nth = w.slice(to + 1, i).filter((x, k) => x.k === 'sign' && x.v === ',').length;
+    if (is(to, '(') && is(i - 1, '(', ',') && is(i + 1, ')', ',') && CALLERS.has(w[to - 1]?.v) && is(to - 2, '.', '?.') && nth === (/^replace/.test(w[to - 1].v) ? 1 : 0)) continue;
+    return `whether it remembers cannot be told: \`${t.v}\`, a function of it, is used other than by calling it, and something could be kept on it`;
   }
-  return null;
+  return opens.length ? 'whether it remembers cannot be told: its text cannot be followed to its end' : null;
 }
 
 // ---- the list of where every file goes -----------------------------------------------------------------------------------
