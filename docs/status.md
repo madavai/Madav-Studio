@@ -48,11 +48,14 @@ Model: `claude-fable-5-2`. The session has the Madav-Studio repository alone, an
 - The owner (22:00 UTC): "I requested at least three worker sessions if there is room for parallel sessions without putting stability into risk", and (22:02): "Add additional sessions only if there is no risk. Don't put stability at risk."
   So two moves were started beside the safety step and only read, cut and wrote until it was merged; now they carry and check on the strict bridge:
   - "Words", step 34 alone (10 rows; Counting and the switchboard wait for it): brief `docs/briefs/034-words-move-3-of-6.md`, branch `claude/step-34-words-move-3-of-6`, `claude-opus-5-6` at `xhigh`; worker `session_01R7sWUNHfef1SjpUAVmbZhN`, started 22:14 UTC.
+    Pull request 104, reported built 23:46; reviewer `session_01R7sWUL1yn6o1DB72dGigFC`, started 23:47. All ten rows moved, row 9 in part; 24 older check files wait for the reviewer's decision.
   - "The sheet's own rules", step 43 (`cells.js`): brief `docs/briefs/043-the-sheet-s-own-rules-are-drawn-out.md`, branch `claude/step-43-the-sheet-s-own-rules-are-drawn-out`, `claude-opus-5-6` at `xhigh`; worker `session_01R7sWUMZHUu2z1uNKVPrjM7`, started 22:14 UTC.
+    Draft pull request 103, not reported built yet.
   Its plan is agreed (22:20): two pull requests: first the table's rules (`tableRules`, lines 1958-2871 of `cells.js`), by this worker; the sheet itself later, by a new worker on a branch ending in `-2`, into the same made script.
     Agreed with it: the row of figures and dates that stayed from the first move (2231-2596) goes along into `packages/ground-figures`; the cleaners (2017-2204) go along as one file of their own in `packages/ground-sheet`, which the cleaners' own move later lifts whole into `packages/ground-values`;
     the new made script joins the mark of the rules. About 45 older checks will need the made script handed to them. The rows of Counting that wait for `cells.js` are freed by it and are not its own.
-  A third move has room only when step 34 is merged:
+  Ready on this papers branch for the moment step 34 is merged (their steps are then marked as being built in the same pull request as its papers, and their workers start):
+  the briefs `docs/briefs/035-words-move-4-of-6.md` (the last three moves of Words), `039-counting-move-2-of-5.md` and `057-the-switchboard-moves.md`. Each sends its plan in ten lines before it cuts.
   then the second move of Counting, the switchboard and the last three moves of Words can run beside the sheet.
 - Words (95) is merged (20:13 UTC), on top of Counting; its sessions are archived. No move runs.
   The rule for two moves side by side, kept:
