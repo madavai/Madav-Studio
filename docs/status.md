@@ -27,8 +27,9 @@ The second, `session_01R7sWUJM9Pfy2V8BvR8bPLL`, has stopped: it starts, merges a
 
 - Stage 2: step 9, pull request 63 (29 December 2026, 01:38 UTC). The one list of scripts is `old-studio/engine/scripts.json`; `python3 -m engine.scripts --write` makes the other lists (`how-the-move-goes.md`, "The one list of scripts").
   Its worker and its reviewer are archived. Found by it: `test_ownwords` is red only under load, on `main` too: step 287, Wish, not yet shown to the owner as placed.
+- Stage 2: step 10, pull request 72 (29 December 2026, 04:53 UTC): how a door is written and held (`how-the-move-goes.md`, "A door"); `python3 -m engine.doors --write <files>` writes doors. Ten of 54 files of the editing screen have theirs.
 - Stage 2: step 289, pull request 76 (29 December 2026, 03:50 UTC): F348 is red beside others because the check is behind; it is on the list of known red ones.
-  Beside it a rare fault of the app was found: one short click on an arrow counts 2 or more when the browser itself hangs. Step 292, Wish, asked of the owner: after the move (advised) or early.
+  Beside it a rare fault of the app was found: one short click on an arrow counts 2 or more when the browser itself hangs. Steps 292 and 293: after the move (decision 70: the move first, a rare fault last).
 - Stage 2: step 285, pull request 74 (29 December 2026, 02:51 UTC): the guard `tools/old-studio-checks.mjs` runs in the gate and holds the old Studio's checks and the three `tools/old-*` files that run them.
   A step that changes one needs `Check behind: <file>: <the reason>` in its pull request, written after its reviewer decided. Proposed for the template: two `env` lines so the gate reads comments with a key.
 - Stage 1, "Before the move": steps 1 to 8, 245 and 265, pull requests 4, 15, 39, 27, 16, 31, 34, 36, 54 and 48. What each built and what its reviewer tried stands on its step in `docs/plan/`.
@@ -48,9 +49,8 @@ The second, `session_01R7sWUJM9Pfy2V8BvR8bPLL`, has stopped: it starts, merges a
 
 ## Running
 
-- Step 10, the editing screen gets doors, part 1 of 6: the worker `session_01R7sWUK9GJZJ45p54b5gWNY`, started 29 December 2026, 01:41 UTC, `claude-opus-5-6` at `high`,
-  on the branch `claude/step-10-the-editing-screen-gets-doors-part-1`. Built: pull request 72, head `eb3bb40`; its reviewer `session_01R7sWUKbapzXudqZxVzY8Vw` reports by 05:15 UTC. Its brief: `docs/briefs/010-the-editing-screen-gets-doors-part-1-of-6.md`.
-  It sets how a door is written and checked: the later steps of doors wait for it (written on them by the third coordinator), and their briefs are not written.
+- The doors of the five joined scripts, one worker a script, each brief for several steps (`docs/briefs/011-`, `016-`, `022-`, `025-`, `027-`), all `claude-opus-5-6` at `high`. Their sessions are written here as each starts.
+  Only the worker of the chart engine changes `engine/doors.py`. All five write their own rows of `engine/scripts.json`: merged one after the other, each merges `main` after another's merge. One reviewer a script.
 - Step 284, the old Studio's unit checks run on GitHub's machine: the worker `session_01R7sWUKqZxsRVuAviAcv8xV`, started 28 December 2026, 22:45 UTC, `claude-opus-5-6` at `high`,
   on the branch `claude/step-284-the-old-studio-s-checks-on-github`. It was told "The locks are on". Draft pull request 62.
   At 03:13 UTC of 29 December: the units 13.3 to 14.8 minutes (six runs, 208 of 208); the walk about 20 minutes, its last three rounds run; report about 04:15 UTC. New red by turns: FX23, PS1.
@@ -65,7 +65,7 @@ The second, `session_01R7sWUJM9Pfy2V8BvR8bPLL`, has stopped: it starts, merges a
 
 ## What comes next
 
-- **Then stage 2 starts, with no further word of the owner (decision 53).** `node tools/plan.mjs --next` gives the order. Three workers at once (decision 69), one a joined script; the later doors once step 10 is merged. The seven-day limit warns until 30 December.
+- **Then stage 2 starts, with no further word of the owner (decision 53).** `node tools/plan.mjs --next` gives the order. Up to five workers at once (decision 72), one a joined script; the later doors once step 10 is merged. The seven-day limit warns until 30 December.
   - The lock starts steps in the order of their numbers. So: write the brief of step 9 (the lists of files become one), start its worker, bring "Building" to `main`, and then start step 284 beside it. Its brief is written: the coordinator's session goes into it first.
     Step 284 puts the old Studio's unit checks on GitHub's machines for every pull request, and the full walk there for the end of a stage.
   - The doors, steps 10 to 28, wait for step 9 (written on them by the second coordinator): step 9 changes how the five scripts are joined, and the doors change those same scripts. Their briefs are not written.
@@ -75,6 +75,7 @@ The second, `session_01R7sWUJM9Pfy2V8BvR8bPLL`, has stopped: it starts, merges a
 - **Owed to the owner: the comparison "before GitHub and with GitHub", for his knowledge.** When step 284 is merged, the coordinator tells him the measured times side by side, kind by kind
   (before: the unit checks for one step 50 to 75 minutes in a session; the full walk 6.5 hours in one session, about 2 in three), what was gained, and which kind stays in sessions.
   It also writes them as a page he can read, `docs/pages/checks-on-github.md` (the skill `status-report`, a Comparison). Not done until he has it.
+- **For every brief from step 11 on (decision 71):** the same built page as `main`: no walk, no points. The unit checks: GitHub's, on the pull request, not a session's. One reviewer may take the door steps of one script together.
 - **The owner's rules for speed and for the checks** (decisions 61 to 65), in force on `docs/reference/how-the-move-goes.md`, "Which checks, and when" and "Where each check runs":
   - Each kind of check runs where it is faster and as sure, GitHub's machines or a session. Not everything goes to GitHub.
   - The full walk at the end of a stage is split: over GitHub's machines once step 284 is Done and measured as faster, until then over three sessions. Every check runs exactly once; the counts are added up against the totals.
@@ -101,11 +102,10 @@ The second, `session_01R7sWUJM9Pfy2V8BvR8bPLL`, has stopped: it starts, merges a
   After a first compaction the coordinator tells the owner what `node tools/memory-check.mjs --show` says: he asked for it.
 - The coordinator's own changes go on a branch `claude/coordinator-<number>`, a new one after each merge: a forced push is not allowed here. The papers of a merge go to `main` in one pull request (decision 49).
 - A worker's start is refused while a step before it in the plan is not being built on `main`: bring "Building" to `main` first, then start the next worker.
-- A change of the built page needs `node tools/build-page.mjs --write-marks`; two branches that change it meet in `tools/page-marks.txt`.
 - The old Studio is `DTCKit/DTCKit`, paused by the owner at `0bb31357`. Stage 2 needs nothing of it that is not in `old-studio/` (checked 28 December 2026). Its five paused pull requests are done after the move (decision 13). `private/` is never fetched.
 - "Handoff review", `session_01R7sWUJQ9E8hUJX9bCEovBA`, is the owner's own session for the project template and not of the move: it is left alone. The template is public: it is read by cloning, never by adding it.
 - Owed to the owner at the end of stage 2 (his words of 29 December 2026): how many merges were papers and how many were work. He corrected the third coordinator: too many papers were merged one by one.
-  Since decision 68: work 63 and 74; papers 71 (with 63), 73 (a brief, at once) and 75 (with 74). Then work 76 and its papers.
+  Since decision 68: work 63 and 74; papers 71 (with 63), 73 (a brief, at once) and 75 (with 74). Then work 76 and its papers, work 72 and its papers with five briefs.
   Until 00:42 UTC of 29 December it merged ten, all papers: 58 (handover), 59 (a brief), 60, 61, 64, 65, 66, 67, 69 (the rules, asked for alone), 70. From then on, for every coordinator (decision 68): papers wait on the branch and go with the next merged step.
 
 ## The short list of the handover

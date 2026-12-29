@@ -165,3 +165,7 @@ Moved here on 29 December 2026 by `session_01R7sWUKtjTrxHvv2aTGpWhh`, word for w
 
 - For the briefs of steps 48 and 216: in the copy, the left-behind stretch of `ingest.js` is lines 1039-1513 and 1594-1683. A step names lines as read on 27 December; `where-every-file-goes.md` has the copy's lines.
 - For the step that takes the old page builder away: `old-studio/themes/house.json` stays behind (decision 50), and `engine/theme.py` reads it until then.
+
+Moved here on 29 December 2026 by `session_01R7sWUKtjTrxHvv2aTGpWhh`, word for word (it stands in the briefs and on `how-the-move-goes.md`):
+
+- A change of the built page needs `node tools/build-page.mjs --write-marks`; two branches that change it meet in `tools/page-marks.txt`.

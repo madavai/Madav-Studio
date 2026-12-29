@@ -1,6 +1,6 @@
 # 10. The editing screen gets doors: part 1 of 6
 
-- State: Building
+- State: Done
 - When: Now
 - Agreed: 28 December 2026, "Agree, start when stage 1 closes"
 - Stage: 2. The knots are opened
@@ -82,4 +82,13 @@ None.
 
 ## Tried
 
-None.
+29 December 2026, by a reviewer who did not build it. Pull request 72.
+
+A door is a note at the top of a file: what it offers to the other files of its script and what it uses from them. `old-studio/engine/doors.py` holds it, and the build stops where one is not true. Ten of the 54 files of the editing screen have theirs.
+A second reader of the code, a standard parser, gave the same doors for all 160 files of the five joined scripts, and the same 313 fields of the shared object `E`, which a made list names (`engine/state-editor.txt`).
+Planted on copies, each red with the file and the name: a use not listed, a name not offered, a line no longer used, the made list changed by hand, a door deleted or mistyped, a function after a line with no semicolon, a field of `E` nobody puts.
+First look: four holes of the check, none met by a real file; then one gap, a door could not be written on `cells.js`. All mended, each with a test that is red without the mend. Last look, at `44e88b8`: passes.
+The built page is the same byte for byte as `main`'s, also with doors written on all 160 files on a copy. The ten files without their door are `main`'s.
+Every unit file ran once, 208: none new is red; three known ones were red beside others and right alone. 24 of 25 check programs and 8 blocks of the walk (183 checks) were green; one check program was red once under heavy load.
+The four names of `head.js` that another file gives a value (CARRY, HANDT, RCP, GN) have true reasons in its door. Found by the check, an old fault of the app, not mended: step 293.
+Not tried: the full walk. Known for later: in the chart engine 29 of 52 files speak through `window.PORTAL`, which a door does not see.
