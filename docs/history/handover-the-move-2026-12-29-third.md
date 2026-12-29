@@ -153,3 +153,11 @@ None.
   The table "The parts, by tier" in `docs/reference/the-project-it-moves-into.md` names none of these, so the guard refuses them. Asked with the details of stage 4.
 - Before each of stages 3 to 11 begins: its details are asked and read back to the owner, as was done for stage 2 (decision 44).
 - Before step 218, the first of stage 10: its details were written without a talk with the owner. They are asked before that stage begins.
+
+## Moved here from the status file on 29 December 2026 by the fourth coordinator, word for word
+
+Under "Decided for the owner since the last handover":
+
+- Step 9: the five `parts.txt` stay as files, written by a program from the one list, because about fifty older checks open them by their path. He was told.
+- Step 10: what lies on the shared object `E` is not in the doors but in a list the check makes; the mark of the rules is read without the doors. He was told.
+- The models: every worker and reviewer of stage 2 on `claude-opus-5-6` at `high`, but step 285 at `medium`.

@@ -38,16 +38,17 @@ Model: `claude-fable-5-2`. The session has the Madav-Studio repository alone, an
 ## Running
 
 - **Nothing is merged until the full walk has passed clean** (decision 80, 16:05 UTC). The owner corrected the close of stage 2: its two walks ended "did not pass" for FX23, and that is no passed walk.
-  First step 294, the block FX23, is built: brief `docs/briefs/294-a-red-check-now-and-then-the-block-fx23.md`, branch `claude/step-294-a-red-check-now-and-then-the-block-fx23`, `claude-opus-5-6` at `xhigh`; its worker is started when the brief is on `main`.
+  First step 294, the block FX23, is built: brief `docs/briefs/294-a-red-check-now-and-then-the-block-fx23.md`, branch `claude/step-294-a-red-check-now-and-then-the-block-fx23`, `claude-opus-5-6` at `xhigh`; worker `session_01R7sWUJcPRbdvSXVqFiqKtu`, started 16:20 UTC.
   It finds out first whether the check or the app is wrong and tells the coordinator before it mends anything. Then the full walk on GitHub, again until one passes with nothing red and new. Only then pull requests 95 and 96 are merged, each on today's `main`.
 - "Words", step 32 and step 33: brief `docs/briefs/032-words-move-1-of-6.md`, branch `claude/step-32-words-move-1-of-6`, part `packages/ground-words`, `claude-opus-5-6` at `xhigh`; worker `session_01R7sWUN6tWvLoji1CeDWmPK`, started 14:07 UTC; pull request 95, reported built 15:30;
   reviewer `session_01R7sWUMzBC31RtoCg9iL24X`, started 15:31; earlier
   (14:38: all rows cut and carried in its tree, the long checks running).
   Decided: row 3 of the first Words move (two tables of sentences in `cells.js`) stays, untouched, until `cells.js` moves: 27 older checks and the mark of the rules stay as they are. Of `brand.js` and `judge.js` a part stays. About 24 older checks wait for its reviewer.
-- "Counting", step 38: brief `docs/briefs/038-counting-move-1-of-5.md`, branch `claude/step-38-counting-move-1-of-5`, part `packages/ground-counting`, `claude-opus-5-6` at `xhigh`; worker `session_01R7sWUJE9Cwg5V8TNzPDq3R`, started 14:07 UTC; pull request 96, reported built 15:22;
+- "Counting", step 38: brief `docs/briefs/038-counting-move-1-of-5.md`, branch `claude/step-38-counting-move-1-of-5`, part `packages/ground-counting`, `claude-opus-5-6` at `xhigh`; worker `session_01R7sWUJE9Cwg5V8TNzPDq3R`, started 14:07 UTC; pull request 96, head `2f30438`, reported built 15:22;
   reviewer `session_01R7sWULQoUCyofMhdGjKP7i`, started 15:23. All three were told "The locks are on".
   Moved: row 7 whole, rows 1, 2 and 3 in part. Stay: the rest of those, and rows 4, 5, 6, 8, 9, 10; row 8 (`exact.for-ground-counting.js`) by the coordinator's decision, for the live switch `PORTAL.exact.on`; a line for each stands in the pull request, for the step.
-  Open: `check-blocks.mjs` and `check-dive.mjs` wait for the reviewer's decision, so GitHub's unit checks are red until then. Two limits of the tools the reviewer judges: a made script is not strict; `move.mjs` writes `PORTAL` where a script knows only `G.PORTAL`.
+  Its three older checks are decided, written and changed (`check-blocks.mjs`, `check-dive.mjs`, `test_blocks.py`); the reviewer's last report is due after GitHub's run on `2f30438`.
+  The reviewer advises a small step of its own before the next moves: "use strict" inside a made script, so that a wrong write fails loudly. To be read back to the owner.
   Their old files do not meet, but both change the same made lists (`names.json`, `scripts.json`, `where-every-file-goes.md`, the lock file). So: whichever is merged second merges `main` first, lets the program make the lists anew, pushes once,
   and its reviewer looks at that difference. Never merge a pull request whose head does not hold today's `main` when another move was merged since: GitHub does not test the two together by itself.
   Counting's row `exact.for-ground-counting.js` reaches into `packages/ground-figures`: its worker asks the coordinator before it changes anything there.
@@ -88,7 +89,7 @@ Model: `claude-fable-5-2`. The session has the Madav-Studio repository alone, an
   A prompt that waits blocks the coordinator: use it only while he is in the chat. He asked not to get the measured time of every step.
 - A papers branch is used once: after its squash it cannot be pushed again without force, which is refused. Take a new name each time (`claude/coordinator-4-papers-2`, `-3`).
 - Papers wait on a branch `claude/coordinator-<number>` and go to `main` with the next merged step; a brief whose worker starts now, or a handover, goes at once (decision 68). Every pull request waits about 14 minutes for the unit checks, papers too (decision 76).
-  Merges since decision 68: work 63, 74, 76, 72, 62, 81, 82, 84; papers 71, 73, 75, 77, 79, 80, 86, 87, 88, 89, 90, 92, 94; work 85, 83, 91, 93. Before it, the third coordinator merged ten of papers one by one, and was corrected.
+  Merges since decision 68: work 63, 74, 76, 72, 62, 81, 82, 84; papers 71, 73, 75, 77, 79, 80, 86, 87, 88, 89, 90, 92, 94, 97; work 85, 83, 91, 93. Before it, the third coordinator merged ten of papers one by one, and was corrected.
 - A worker's start: the guard takes a step that is Ready or Building and wants every step before it Building on `main`. So mark a batch Building in one pull request, then start its workers.
 - The Studio's link is renewed after each stage that has closed, the same artifact: `python3 -m engine build` and `python3 -m engine artifact` in `old-studio/`,
   then the files `index.html` (from `.artifacts/dtc-portal.html`), `example/brenvo.json.gz` (unpacked first: an artifact refuses gz bytes) and `example/brenvo.v`,
@@ -104,11 +105,8 @@ Handed over by `session_01R7sWUKtjTrxHvv2aTGpWhh`. What this page held before: `
 
 ### Decided for the owner since the last handover
 
-- Step 9: the five `parts.txt` stay as files, written by a program from the one list, because about fifty older checks open them by their path. He was told.
-- Step 10: what lies on the shared object `E` is not in the doors but in a list the check makes; the mark of the rules is read without the doors. He was told.
 - The doors of the five scripts were given out as five briefs, one a script, and merged in a chain. Step 24's one file gets no door. Two words-only gaps of reviewers were mended by the coordinator on the reference page.
 - Four older checks were changed on their reviewers' decisions: one line of `tools/doors.test.mjs` (84), three lines of `test_sendto.py` (83), and one line each of `check-optrows.mjs` and `test_dashreads.py` (85).
-- The models: every worker and reviewer of stage 2 on `claude-opus-5-6` at `high`, but step 285 at `medium`.
 
 ### Faults found since the last handover
 
@@ -129,6 +127,7 @@ None.
 
 ### Since the fourth coordinator took over
 
+- The owner asked why he gets "No news." every two minutes (16:05 UTC). Every wake ends in a line to him: so fewer wakes. No pull request is subscribed to; workers and reviewers write only for a question, "built" or a verdict, one complete message; one check-in about every half hour.
 - **The fourth coordinator closed stage 2 on a red walk and was corrected by the owner**: "This is a violation of coordinator responsibility. You cannot close when full walk shows red." Decision 80. Never again: a red walk is asked about, not explained away.
 - Decided for the owner: a piece cut out of a joined script answers under one new name on the bridge (step 300); the mark of the rules may change with `exact.js`; `apps/bridge/src/index.ts` is mended inside pull request 93 (`Object.hasOwn` shut older browsers out).
 - Faults found: step 301 (a downloaded presentation sometimes leaves out its strip, an old race, for after the move). The block FX23 was red in both walks that closed stage 2 (step 294).
