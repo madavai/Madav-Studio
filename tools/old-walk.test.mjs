@@ -124,3 +124,15 @@ test('the list of known red blocks: each is one block of the walk, with its reas
     assert.ok(k.why && (k.load || k.red.length), k.block);
   }
 });
+test('a part of the walk: the parts together run every block and the opening with the end, each once', () => {
+  const dir = project([['one', 'check(true, "a");'], ['two', 'check(true, "b");'], ['three', 'check(true, "c");']]);
+  const names = [1, 2, 3].flatMap((n) => {
+    const out = path.join(dir, `result-${n}.json`), r = walk(dir, '--part', `${n}/3`, '--results', out);
+    assert.equal(r.status, 0, r.stdout + r.stderr);
+    assert.match(r.stdout, new RegExp(`This is part ${n} of 3`));
+    return JSON.parse(fs.readFileSync(out, 'utf8')).map((b) => b.name);
+  });
+  assert.deepEqual(names.sort(), ['The opening and the end of the walk', 'one', 'three', 'two']);
+  assert.equal(walk(dir, '--part', '4/3').status, 1);
+  assert.equal(walk(dir, '--part', '1/3', '--only', 'one').status, 2, 'a part of a part is not a thing');
+});

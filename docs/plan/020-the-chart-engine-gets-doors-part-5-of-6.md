@@ -1,6 +1,6 @@
 # 20. The chart engine gets doors: part 5 of 6
 
-- State: Ready
+- State: Building
 - When: Now
 - Agreed: 28 December 2026, "Agree, start when stage 1 closes"
 - Stage: 2. The knots are opened

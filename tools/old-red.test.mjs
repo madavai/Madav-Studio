@@ -141,3 +141,30 @@ test('every known one exists, and stands on its page: a red one with an entry of
   for (const k of red) assert.equal(entries.filter((l) => l.includes(`\`${k.block ?? k.unit ?? k.point}\``)).length, 1, `the page has no entry of its own for ${k.block ?? k.unit ?? k.point}`);
   assert.equal(entries.length, red.length, 'an entry on the page that the list of known red ones does not have');
 });
+test('a red unit file names the check in it that fell, and what it said', () => {
+  const once = 'f = "once2"; was = os.path.exists(f); open(f, "w").close(); self.assertTrue(was, "too early")';
+  const r = run(project({ units: { test_bad: 'self.fail("lost")', test_busy: once } }), 'units');
+  assert.match(r.stdout, /red, new\s+unit check\s+test_bad\n\s+test_it: AssertionError: lost/);
+  assert.match(r.stdout, /right alone\s+unit check\s+test_busy\n\s+test_it: AssertionError: .*too early/);
+});
+test('the checks\' page is built before the unit files start, so that none falls because it came first', () => {
+  const dir = project({ units: { test_page: 'self.assertTrue(os.path.exists(".test/index.html"))' } });
+  fs.writeFileSync(path.join(dir, 'engine/__main__.py'), 'import os, sys\nif "--test" in sys.argv:\n    os.makedirs(".test", exist_ok=True)\n    open(".test/index.html", "w").close()\n');
+  const r = run(dir, 'units');
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  assert.match(r.stdout, /1 ran, 1 green/);
+  fs.writeFileSync(path.join(dir, 'engine/__main__.py'), 'raise SystemExit("no page")');
+  assert.match(run(dir, 'units').stdout, /red, new\s+unit check\s+the checks' page\n.*could not be built/);
+});
+test('of many lines that a red unit file says, the one with the reason is shown', () => {
+  const units = { test_told: 'self.assertEqual(1, 0, "  ok    fine\\n  FAIL  the bar is too long\\n1 failed\\n}")', test_thrown: 'raise ValueError("no such file\\n}")' };
+  const r = run(project({ units }), 'units');
+  assert.match(r.stdout, /test_told\n\s+test_it: FAIL  the bar is too long\n/);
+  assert.match(r.stdout, /test_thrown\n\s+test_it: ValueError: no such file\n/);
+});
+test('a check that hangs is stopped, red and named', () => {
+  const dir = project({ units: { test_good: 'pass', test_hangs: 'import time; time.sleep(60)' } });
+  const r = spawnSync(process.execPath, [path.join(root, 'tools/old-red.mjs'), '--old', dir, '--known', path.join(dir, 'known.json'), '--kind', 'units'], { encoding: 'utf8', env: { ...process.env, OLD_STUDIO_LIMIT: '0.03' } });
+  assert.equal(r.status, 1, r.stdout + r.stderr);
+  assert.match(r.stdout, /red, new\s+unit check\s+test_hangs\n\s+Error: stopped after 0\.03 minutes/);
+});
