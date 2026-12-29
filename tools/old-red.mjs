@@ -13,13 +13,13 @@
 // What is known stands in tools/old-red-known.json alone: a red one (`red`, or `load` where it is right alone), a skipped one (`skip`),
 // and a unit file that is left out because it tests the old rule pages (`left`). In plain words: docs/reference/the-red-checks.md.
 // Ends with 1 when something is red or skipped that is not known. It is not part of the gate.
-import { spawn, spawnSync } from 'node:child_process';
+import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PAGE, PROGRAMS, inGroups, pressedPoints, readPart, shareOf, unitFiles } from './old-split.mjs';
-import { KNOWN, NO_OFFICE, asksOffice, firstLines as linesOf, hasOffice, nameOfRun, readKnown } from './old-walk.mjs';
+import { KNOWN, NO_OFFICE, asksOffice, firstLines as linesOf, hasOffice, nameOfRun, readKnown, start } from './old-walk.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const KINDS = ['page', 'programs', 'units', 'points', 'walk', 'app'];
@@ -47,13 +47,10 @@ fs.mkdirSync(logs, { recursive: true });
 // Runs one command in old-studio/ with a temporary folder of its own, and gives back what it said.
 function run(cmd, name) {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'old-red-')), log = path.join(logs, `${name.replace(/[^\w.-]+/g, '-')}.log`);
-  const start = Date.now();
+  const from = Date.now();
   return new Promise((resolve) => {
     const out = fs.openSync(log, 'w');
-    const child = spawn(cmd[0], cmd.slice(1), { cwd: old, env: { ...process.env, TMPDIR: tmp }, stdio: ['ignore', out, out] });
-    const done = (code) => { fs.closeSync(out); fs.rmSync(tmp, { recursive: true, force: true }); resolve({ ok: code === 0, said: fs.readFileSync(log, 'utf8'), seconds: Math.round((Date.now() - start) / 1000) }); };
-    child.on('error', () => done(1));
-    child.on('close', done);
+    start(cmd[0], cmd.slice(1), { cwd: old, env: { ...process.env, TMPDIR: tmp }, stdio: ['ignore', out, out] }, (code, stopped) => { if (stopped) fs.writeSync(out, `\n${stopped}\n`); fs.closeSync(out); fs.rmSync(tmp, { recursive: true, force: true }); resolve({ ok: code === 0, said: fs.readFileSync(log, 'utf8'), seconds: Math.round((Date.now() - from) / 1000) }); });
   });
 }
 async function several(jobs, atOnce, one) {
@@ -64,6 +61,8 @@ async function several(jobs, atOnce, one) {
 const firstLines = (app) => linesOf(old, app);
 const list = [], counts = [], ran = {};   // ran: of each kind the name of each check that ran, and its seconds
 const mark = (kind, name, seconds) => { (ran[kind] ??= []).push({ name, seconds }); };
+let ended = 0;   // a line as each one ends: when a machine is stopped, its log still says how far it came
+const told = (name, r, of) => console.log(`${++ended}/${of}  ${r.ok ? 'green' : 'red  '}  ${r.seconds} s  ${name}`);
 const mine = (kind, items, nameOf) => shareOf(kind, items, part, nameOf);
 const found = (say, what, name, red = [], beside = []) => list.push({ say, what, name, red: [...red, ...beside.map((l) => `red beside others alone: ${l}`)] });
 const count = (what, ran, red, skipped = 0) => { if (!ran) return; counts.push(`${what}: ${ran} ran, ${ran - red - skipped} green${skipped ? `, ${skipped} with skipped checks` : ''}`); console.log(`${new Date().toISOString().slice(11, 16)} UTC  ${counts.at(-1)}`); };
@@ -85,6 +84,8 @@ function skips(said) {
 // The checks that fell in a unit file, each with what it said: the first line of a check program that says FAIL, else the last line that has words.
 // One that is right alone says what it showed beside others.
 function falls(said) {
+  const stopped = said.match(/^Error: stopped after .*$/m);
+  if (stopped) return [stopped[0]];
   return said.split(/^={70}$/m).slice(1).map((t) => {
     const lines = (t.split(/^-{70}$/m)[1] ?? '').split('\n').map((l) => l.trim());
     return `${t.match(/^(?:FAIL|ERROR): (\w+)/m)?.[1] ?? '?'}: ${lines.find((l) => /^(\w+Error: .*: +)?FAIL\b/.test(l)) ?? lines.findLast((l) => /\w{3}/.test(l)) ?? 'it does not say why'}`;
@@ -119,8 +120,9 @@ const DO = {
     // Built once before they start: a file that finds no such page skips a check, and two that build it do so side by side.
     if (files.length && !(await run([...PAGE.split(' '), '--test'], 'the-checks-page')).ok) found('red, new', 'unit check', "the checks' page", ['it could not be built: python3 -m engine build --test']);
     const one = (f, name) => run(['python3', '-m', 'unittest', '-v', `tests.${f}`], name), red = [], last = new Map();
-    await several(files, 4, async (f) => { const r = await one(f, f); last.set(f, r); mark('units', f, r.seconds); if (!r.ok) red.push(f); });
+    await several(files, 4, async (f) => { const r = await one(f, f); last.set(f, r); mark('units', f, r.seconds); told(f, r, files.length); if (!r.ok) red.push(f); });
     for (const f of red.sort()) {
+      console.log(`alone again: ${f}`);
       const was = last.get(f), r = await one(f, `${f}.alone`);
       last.set(f, r);
       found(r.ok ? 'red beside others, right alone' : known.some((k) => k.unit === f && k.red) ? 'red, known' : 'red, new', 'unit check', f, falls((r.ok ? was : r).said));

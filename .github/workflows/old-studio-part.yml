@@ -20,7 +20,7 @@ jobs:
   part:
     name: ${{ matrix.part }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 100
     strategy:
       fail-fast: false
       matrix:
@@ -41,7 +41,7 @@ jobs:
           path: result.json
           if-no-files-found: error
       - name: Each check's own words
-        if: ${{ failure() }}
+        if: ${{ !success() }}
         uses: actions/upload-artifact@v4
         with:
           name: words-${{ inputs.kinds }}-${{ matrix.part }}

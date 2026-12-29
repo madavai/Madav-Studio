@@ -94,14 +94,25 @@ export function verdict(block, first, again, known) {
   return { say: all ? 'red, known' : 'red, new', red, ...(all && { known: k }), ...(beside.length && { beside }) };
 }
 
+// A check that hangs is stopped with everything it started, and says so: it is red, and named. The longest one ever took 26 minutes.
+const LIMIT = Number(process.env.OLD_STUDIO_LIMIT ?? 35) * 60000;   // the word is for the tests alone
+export function start(cmd, args, options, done) {
+  const child = spawn(cmd, args, { ...options, detached: true });
+  let ended = false, stopped = '';
+  const end = (code) => { if (ended) return; ended = true; clearTimeout(timer); done(code, stopped); };
+  const timer = setTimeout(() => { stopped = `Error: stopped after ${LIMIT / 60000} minutes, it did not end by itself`; try { process.kill(-child.pid, 'SIGKILL'); } catch { /* it has just ended */ } }, LIMIT);
+  child.on('error', () => end(1));
+  child.on('close', end);
+}
+
 // Runs one program of the old Studio with a temporary folder of its own, and keeps what it wrote.
 function run(old, args, log) {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'old-walk-'));
-  const start = Date.now();
+  const from = Date.now();
   return new Promise((resolve) => {
     const out = fs.openSync(log, 'w');
-    const child = spawn(process.execPath, args, { cwd: old, env: { ...process.env, TMPDIR: tmp }, stdio: ['ignore', out, out] });
-    const done = (code) => {
+    start(process.execPath, args, { cwd: old, env: { ...process.env, TMPDIR: tmp }, stdio: ['ignore', out, out] }, (code, stopped) => {
+      if (stopped) fs.writeSync(out, `\n${stopped}\n`);
       fs.closeSync(out);
       fs.rmSync(tmp, { recursive: true, force: true });
       const said = fs.readFileSync(log, 'utf8').split('\n');
@@ -111,10 +122,8 @@ function run(old, args, log) {
       // An error stopped it before its last words: that error is what is red.
       const threw = !last && code !== 0 && said.find((l) => /^(\S+: )?\w*Error: /.test(l));
       if (threw) red.push(`stopped by an error: ${threw}`);
-      resolve({ ok: code === 0, red, checks: said.filter((l) => /^ {2}(ok {4}|FAIL {2})/.test(l)).length, seconds: (Date.now() - start) / 1000 });
-    };
-    child.on('error', () => done(1));
-    child.on('close', done);
+      resolve({ ok: code === 0, red, checks: said.filter((l) => /^ {2}(ok {4}|FAIL {2})/.test(l)).length, seconds: (Date.now() - from) / 1000 });
+    });
   });
 }
 

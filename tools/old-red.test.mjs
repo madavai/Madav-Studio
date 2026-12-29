@@ -162,3 +162,9 @@ test('of many lines that a red unit file says, the one with the reason is shown'
   assert.match(r.stdout, /test_told\n\s+test_it: FAIL  the bar is too long\n/);
   assert.match(r.stdout, /test_thrown\n\s+test_it: ValueError: no such file\n/);
 });
+test('a check that hangs is stopped, red and named', () => {
+  const dir = project({ units: { test_good: 'pass', test_hangs: 'import time; time.sleep(60)' } });
+  const r = spawnSync(process.execPath, [path.join(root, 'tools/old-red.mjs'), '--old', dir, '--known', path.join(dir, 'known.json'), '--kind', 'units'], { encoding: 'utf8', env: { ...process.env, OLD_STUDIO_LIMIT: '0.03' } });
+  assert.equal(r.status, 1, r.stdout + r.stderr);
+  assert.match(r.stdout, /red, new\s+unit check\s+test_hangs\n\s+Error: stopped after 0\.03 minutes/);
+});
