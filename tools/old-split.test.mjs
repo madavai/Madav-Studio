@@ -102,6 +102,7 @@ test('known ones and those right alone pass, and are named; one that is not on t
 test('from the machines to the sum: two parts run, their results are added up, and one that is left out fails', () => {
   const dir = folder(), out = folder(), write = (n, t) => { fs.mkdirSync(path.dirname(path.join(dir, n)), { recursive: true }); fs.writeFileSync(path.join(dir, n), t); };
   write('tests/__init__.py', '');
+  for (const n of ['__init__', '__main__']) write(`engine/${n}.py`, '');
   for (const n of ['a', 'b', 'c']) write(`tests/test_${n}.py`, 'import unittest\nclass T(unittest.TestCase):\n    def test_it(self):\n        pass\n');
   write('known.json', '[]');
   write('split.json', '{"totals":{"units":3}}');
