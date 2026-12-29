@@ -32,7 +32,7 @@ class Blocks(unittest.TestCase):
         src = read("templates", "blocks.js")
         moved = "".join(read("..", "packages", "ground-counting", "src", f) for f in ("blocks-figures.ts", "blocks-forecast-outlier.ts", "blocks-records-pace-stock.ts", "blocks-budget-burn-down.ts"))
         code = re.sub(r"^\s*//.*$", "", src + moved, flags=re.M)
-        for word in ("document", "window.", "Date.now", "performance", "setTimeout", "requestAnimationFrame", "querySelector"):
+        for word in ("document", "window.", "Date.now", "performance", "setTimeout", "requestAnimationFrame", "querySelector", "cubic-bezier"):
             self.assertNotIn(word, code, word)
         self.assertNotIn("/*app<*/", src)
         self.assertRegex(read("templates", "shell.html"), r'<script id="shell-blocks" data-part>\s*/\*@include blocks\.js\*/\s*</script>')
