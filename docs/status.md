@@ -45,7 +45,7 @@ Model: `claude-fable-5-2`. The session has the Madav-Studio repository alone, an
   old checks that load one old script alone turn red when a piece leaves it (13 of 56 in the trial); each made script holds its own copy of its part, so a store two pieces share would be doubled.
   The reviewer's first verdict (09:26 UTC): gaps, nine points, sent to the worker at 09:27 to mend in the same pull request with one push; the program is worth keeping and its way holds.
   The gaps: a thin line is another function than the piece's own (listeners, `instanceof`); the order of loading unproven for a piece that goes after its script; what a piece hangs not always seen; three smaller wrong cuts; a crash for a sentence;
-  a guard no test holds; the built page's files not listed; and, decided by the coordinator, a file that stands in two made scripts is refused. Of step 30's rows only 2 and 9 go the whole way today.
+  a guard no test holds; the built page's files not listed; and, decided by the coordinator, a file that stands in two made scripts is refused. Of the ten rows of the first move of "Figures and dates" only 2 and 9 go the whole way today.
   When the reviewer has judged them: the owner is told at the merge, in plain words, how much of the routine the program really takes.
   All of stage 2's sessions are archived. "Figures and dates" waits for it: it is the program's first real use, and its brief is written when step 300 is merged.
 
