@@ -1,6 +1,6 @@
 # 13. The editing screen gets doors: part 4 of 6
 
-- State: Building
+- State: Done
 - When: Now
 - Agreed: 28 December 2026, "Agree, start when stage 1 closes"
 - Stage: 2. The knots are opened
@@ -82,4 +82,13 @@ None.
 
 ## Tried
 
-None.
+29 December 2026, by a reviewer who did not build it. Pull request 81, steps 11 to 15 together.
+
+The doors were written by the program. With its door cut off, each of the 44 files is `main`'s file, byte for byte, and the 44 are exactly the rows of the five steps' lists (10, 10, 10, 10, 4).
+`main` and the branch were built fresh in two folders and compared file by file, 117 files: no difference. So no block of the walk and no pressed point was run (decision 71).
+A second reader of the code, TypeScript's own name resolution, was held against all 54 doors of the editing screen: 2,689 uses, no difference. Writing the doors anew over all 54 files changed nothing.
+No "set by" line is new. The two names of `head.js` that these files set have true reasons (RCP, GN). One field put on another file's object is named under "A door": `SL.held`.
+All 54 files of the editing screen have a door. The tools' tests 234 of 234, the gate, both guards, the bridge's 512 names: pass.
+GitHub ran the old Studio's unit checks: 208 of 208 files, none new red; two known ones were red beside others and right alone.
+Known for whoever takes files out later: the same kind of field as `SL.held` stands in three files of step 10 (`dash.js`, `hero.js`, `screen.js`), and the made list of `E` names only the first level of a field.
+Not tried: the Studio opened by hand. From the worker's start to the merge: 23 minutes.
