@@ -38,7 +38,13 @@ Model: `claude-fable-5-2`. The session has the Madav-Studio repository alone, an
 ## Running
 
 - "Figures and dates", step 30 and step 31, the first real move and the program's first use: brief `docs/briefs/030-figures-and-dates-move-1-of-2.md`, branch `claude/step-30-figures-and-dates-move-1-of-2`, `claude-opus-5-6` at `xhigh`.
-  Worker `session_01R7sWUKL9twVjMDcJ5GNxai`, started 11:39 UTC; no pull request yet. Its reviewer: the same model and effort, started the moment the worker reports built; it opens the screens in a browser.
+  Worker `session_01R7sWUKL9twVjMDcJ5GNxai`, started 11:39 UTC; pull request 93, reported built at 12:26. Reviewer `session_01R7sWUMHBMV1W6wPkW7Vyig`, the same model and effort, started 12:27. Both were told "The locks are on".
+  Moved: rows 2, 8 and 9 of the first move with the program, row 1 by hand, and both files of the second move (`exact.js`, `stamp.js`). Rows 3, 4, 5, 6, 7 and 10 stay, untouched, each with the program's sentence and the worker's advice in the pull request:
+  the coordinator writes them on the step with the papers. Of the 117 built files 111 are `main`'s byte for byte; `index.html`, `sw.js` and four scripts differ, four made scripts are new.
+  Open: about 30 older checks are red because they load one old script alone or read its text (22 check programs, `test_canvas`, `test_motion`, `test_shrink`, 4 tools tests). None is changed yet: the reviewer decides each,
+  the coordinator writes the "Check behind" lines on the pull request, then the worker changes exactly those lines and pushes once.
+  The mark of the rules changes with `exact.js`: agreed by the coordinator as the safe direction (worked out anew, never stale); a kept source opened with the same figures and nothing said.
+  Three limits of the bridge the reviewer judges: a made script is not shortened; it asks the browser for `Object.hasOwn`; a check that hands a script its own `PORTAL` must hand it `window` too.
   It changes the built Studio, so it runs the walk blocks and pressed points of its part. Rows the program refuses and that cannot leave yet stay behind and are written on the step.
   Its notes go to `docs/reference/notes/ground-figures.md`; the coordinator adds the one line on `how-the-move-goes.md` that names it, with these papers' next.
   The sessions of the program's step are archived.
