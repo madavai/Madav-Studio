@@ -42,7 +42,7 @@ jobs:
           if-no-files-found: error
           overwrite: true   # "Re-run failed jobs" brings a new one in its place
       - name: Each check's own words
-        if: ${{ !success() }}
+        if: ${{ always() }}
         uses: actions/upload-artifact@v4
         with:
           name: words-${{ inputs.kinds }}-${{ matrix.part }}
