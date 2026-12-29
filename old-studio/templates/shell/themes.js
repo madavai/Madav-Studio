@@ -1,3 +1,23 @@
+  /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+  offers: applyTheme, bandLay, brandIn, CO, coIn, coRec, coSrc, coTake, endsOf, heroIn, heroUse, TH_STD, thAgain, thCame, thDefault, thOf, thOpen,
+    thRead, thSend, wornOf
+  uses head.js: current, el, icon, mounted
+  uses bar.js: say
+  uses settings.js: appChosen, appWear, IN
+  uses documents.js: block, blockOf, brAgain, brOpen, brOut, brRead, card, fmFileSaid, pagesData, PG_MAX, pgAddsDone, pgAddsLeft, pgAfter, pgApart,
+    pgAsKept, pgBehind, pgBlank, pgBrief, pgCall, pgCancel, pgCells, pgChecks, pgColumn, pgCopied, pgCopyAsk, pgCopyFail, pgCopyNow, pgCopyWays,
+    pgData, pgDrop, pgEdit, pgEditable, pgFace, pgFail, pgFold, pgFollows, pgIsNew, pgKinds, pgLeft, pgLines, pgLink, pgLinked, pgList, pgLoad,
+    pgLook, pgNamesAt, pgNew, pgNone, pgOpens, pgQuiet, pgReads, pgRefresh, pgRemove, pgRename, pgRetype, pgSaving, pgSheet, pgSources, pgStart,
+    pgState, pgTableAt, pgTables, pgTitled, pgTwin, pgUnname, srcAsked, srcData, srcDownload, srcFactory, srcFrom, srcHere, srcLead, srcRecord,
+    srcSheet, srcStamp, srcUses, tb, tbBack, tbCopy, tbCopySrc, tbFore, tbIds, tbLine, tbMove, tbOut, tbRename, tbRow, tbSrc, tbStart, tbTabs
+  uses versions.js: vsOpen
+  uses slides.js: FILE, recSure, slAsk, slWearOf
+  uses archive.js: pgOut, shared
+  uses templates.js: thDrop
+  uses shared.js: begun, viewer, wrote
+  set by slides.js: coRec. Why: another tab changed the files of the default design theme (logo, pictures, cover), and slides.js reads them anew from
+    the browser's database and puts them here. Whoever takes one of the two out has themes.js offer a way to read them again itself.
+  */
   // ---- the company's settings in the app (the owner chose "a settings screen in the app": an editor fills in the names, uploads
   // the logo and picks the brand colour in Settings, and the page takes them at once; since 8 December 2026 a design theme). Kept in
   // this browser only (the owner's choice); the build's settings file (portal.config.json, "company") stays the default, and

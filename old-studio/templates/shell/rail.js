@@ -1,3 +1,8 @@
+  /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+  offers: railPaint
+  uses head.js: current, el, icon, ROUTES
+  uses bar.js: barKind, CAN, editors, filtBtn, NARROW, pencil, say
+  */
   // ---- the rail one click from reading (plan step RL1; the owner's observation 281: "In the center of the screen at the bottom, give an
   // icon. Click on that, and the rail smoothly fades in, so the user doesn't have to go and click on Change to add an object"; the closed
   // control chosen in observation 282: the labelled pill "Add"; the answers of observation 287). On a dashboard read and on a slide of

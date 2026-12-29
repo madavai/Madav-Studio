@@ -1,3 +1,23 @@
+  /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+  offers: dkBring, dkItems, dkSlide, G8, slGone, slLayouts, thDrop, TP_PPI, tpApart, tpLook, tpLookAPI, tpMedia, tpOpen, tpPicture, tpPrev, tpRoom,
+    tpSvgUrl, tpTake
+  uses head.js: el, hosts, icon, mounted, ROUTES, VIEWS
+  uses bar.js: save, say
+  uses views.js: here, offer, route
+  uses settings.js: closeMenu, IN, SEC
+  uses documents.js: bringWin, card, closeCards, docInto (set), PG_COPY_FULL, pgAsk, pgBlank, pgData, pgEdit, pgEvery, pgFirst, pgFull, pgHold,
+    pgList, pgNone, srcFactory, srcRecord, tb, tbFigs, tbFigsDrop, tbFigsTo, tbTabs
+  uses themes.js: CO, TH_STD, thOpen, thRead
+  uses slides.js: cvKeep, cvMem, cvRead, FILE, recSure, SL_MAX, SL_TITLE, slAnswered, slApply, slAsk, slCanvas, slCharts, slCopy, slDash, slDue,
+    slEdKeep, slFiles, slFollow, slFresh, slFromDash, slGet, slHas, slId, slideList (set), slKeep, slLinks, slMake, slMini, slName, slNew, slOn,
+    slPractice, slPut, slRead, slRename, slRoute, slSmall, slStand, slStandOn, slStore, slThemeCards, slTidy, slToName, slUp, slWait, slWear, slWearOf
+  uses decks.js: ctxKey, ctxOf, ctxRename, decks, DK_ADD, DK_MAX, dkCount, dkEndAt, dkEndFiles, dkEndKeep, dkEndLoad, dkEndMini, dkEndRaw,
+    dkEndsFiles, dkEndsFor, dkEnsureId, dkEyeOff, dkGet, dkKeep, dkLookOf, dkNew, dkOf, dkOut, dkOwnKeep, dkPut, dkRemove, dkRename, dkSetLook,
+    dkTidy, dkTrail, edGo (set), HIST, histDo, histRedo, histTell, histUndo, lookApi, nSaid, opCopy, opDuplicate, opEndAdd, opEndAgain, opEye, opMove,
+    opOrder, opPaste, opRemove, opSection, opTargets, secHolds, slClip, slCount, slEdit, slErase, slHidden, slShows, slWords
+  uses archive.js: shared
+  uses shared.js: AS, viewer, wrote
+  */
   // ---- a presentation brought in from a file (piece 7): a presentation file, a Markdown or an HTML file is read in the page
   // (templates/deckin.js, fixed rules, no model). The window says what it holds and offers the owner's two ways: "Make it
   // beautiful" (the same slides in the design theme, laid out again where a slide is crowded, every change listed and

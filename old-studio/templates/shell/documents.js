@@ -1,3 +1,44 @@
+  /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+  offers: addSaid, bkPick, bkSave, block, blockOf, brAgain, bringWin, brOpen, brOut, brRead, card, closeCards, dashName, dashRename, docInto, docKey,
+    docMove, documents, farAgain, farAverages, farStill, farT, farWas, fmFileSaid, keptWhy, KP, newSaid, outSaid, pagesData, pagesIn, PG_COPY_FULL,
+    PG_KEY, PG_MAX, pgAddsDone, pgAddsLeft, pgAfter, pgAlone, pgApart, pgAsk, pgAsKept, pgAsks, pgBase, pgBehind, pgBlank, pgBrief, pgCall, pgCancel,
+    pgCells, pgChecks, pgColumn, pgCopied, pgCopyAsk, pgCopyFail, pgCopyNow, pgCopyWays, pgData, pgDerived, pgDrawn, pgDrop, pgEdit, pgEditable,
+    pgEdited, pgEvery, pgFace, pgFaceOf, pgFail, pgFar, pgFirst, pgFold, pgFollows, pgFormulasFile, pgFormulasNew, pgFresh, pgFull, pgHold, pgIsNew,
+    pgKinds, pgLeft, pgLines, pgLink, pgLinked, pgList, pgLoad, pgLook, pgNames, pgNamesAt, pgNew, pgNone, pgNow, pgOne, pgOpens, pgPut, pgQuiet,
+    pgReads, pgRefresh, pgRemove, pgRename, pgRetype, pgRoom, pgRoute, pgSaid, pgSave, pgSaving, pgShape, pgSheet, pgSlices, pgSources, pgStart,
+    pgState, pgTableAt, pgTables, pgThen, pgTitled, pgTwin, pgUnname, pgWait, secOf, srcAsked, srcData, srcDownload, srcFactory, srcFrom, srcHere,
+    srcLead, srcRecord, srcSheet, srcStamp, srcUses, sxList, tb, tbAfter, tbAt, tbBack, tbCopy, tbCopySrc, tbEntry, tbFigs, tbFigsDrop, tbFigsGone,
+    tbFigsTo, tbFore, tbFresh, tbHas, tbIds, tbKeepAll, tbLine, tbMeet, tbMove, tbNew, tbOut, tbPut, tbRename, tbRow, tbSrc, tbStart, tbTabs, tbThen,
+    tbWhere, tooBig, turnSaid, turnsSaid, unread
+  uses head.js: current, el, icon, label, LABELS, mounted, ROUTES, tellLabels
+  uses bar.js: editors, say
+  uses views.js: here, offer, route
+  uses settings.js: appName, IN, keptNote, SEC, WS
+  uses versions.js: VS_SAID (set), vsFinish, vsKeys, vsStale
+  uses watched.js: srcConnect, WT, wtCan, wtChosen, wtGet, wtHandles, wtLine, wtLines, wtMeet, wtMove
+  uses drive.js: drChoose, drOf
+  uses slides.js: cvGen, cvIn, cvRead, cvStood, FILE, slAsk, slGet, slideList, slName, slRead, slRoute
+  uses decks.js: ctxOf, decks, dkGet, dkOf, dkTrail, sxOf
+  uses archive.js: shBack, shCan, SHF, shMove, srcAway
+  uses templates.js: dkBring
+  uses mine.js: mdGone
+  uses example.js: exGone
+  uses shared.js: viewer, wrote
+  set by slides.js: docInto. Why: docInto is the folder the next document made goes into. slMake empties it once the slide or its new presentation has
+    its place, so the next one does not land there too. Whoever takes one of the two out hands the folder to the maker with the call, and nothing is
+    left to empty.
+  set by decks.js: docInto. Why: slides are moved into a new presentation: decks.js puts the folder they came from here just before dkNew reads it,
+    and empties it right after. Whoever takes one of the two out gives dkNew the folder with the call.
+  set by archive.js: farT. Why: farT is a count that goes up when the list of data sources changes, so formulas that read another source read it anew.
+    archive.js raises it itself when a dashboard or a source is put away, again for each source that reads the cells of a source put away, and when a
+    dashboard comes back whose figures had stayed as a data source (pgJoined); all else that comes back raises it here, in pgFresh. Whoever takes one
+    of the two out has documents.js offer one call that says the sources changed.
+  set by templates.js: docInto. Why: the New screen puts the folder it was opened for here and empties it as it shuts; a presentation from a file,
+    from a template or from pieces puts it here again just before it is made. It waits here while the person chooses, so whoever takes one of the two
+    out decides where it waits, or hands it on with every call.
+  set by shared.js: docInto. Why: a presentation drawn from a description: the assistant puts the folder here, takes it away while the slides are
+    drawn, and puts it back just before the presentation is made. Whoever takes one of the two out gives dkNew the folder with the call.
+  */
   // ---- documents (piece 3 of the studio, "Your documents"). Every presentation and dashboard is a document: each slide of the
   // user's own that stands by itself, each presentation and each dashboard of one's own (from a file, or of tiles sent from other dashboards; no special My dashboard since plan step U18). One fixed rule, nobody decides. A document is in a
   // folder (a section, `PORTAL.workspace.sections.of`) or in none; it is listed newest first by the later of when it was

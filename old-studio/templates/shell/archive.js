@@ -1,3 +1,21 @@
+  /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+  offers: AC_KEY, acPaint, acTidy, acts, pgAway, pgOut, shared, shBack, shCan, SHF, shFind, shGone, shMove, slCarry, srcAway
+  uses head.js: current, el, icon, mounted, ROUTES, SET
+  uses bar.js: actIcon, barAnchor, CAN, paintBar, say
+  uses views.js: offer
+  uses settings.js: IN, SEC, WS
+  uses documents.js: card, farAgain, farT (set), farWas, KP, pagesData, PG_MAX, pgAlone, pgDerived, pgFar, pgFresh, pgList, pgNames, pgNone, pgPut,
+    pgRemove, pgRoute, secOf, srcFactory, tb, tbEntry, tbFigsGone, tbIds, tbSrc
+  uses versions.js: vsStale
+  uses slides.js: cvIn, cvKeep, FILE, SL_MAX, slAsk, slGet, slideList (set), slKeep, slName, slNames, slRoute, slTidy, tabWay
+  uses decks.js: decks (set), DK_MAX, dkEnsure, dkFilesGone, dkGet, dkId, dkKeep, dkOf, dkThemesIn, dkTidy, dkTrail, histTell, nSaid, slErase, slPack,
+    slUnpack
+  uses example.js: exGone
+  uses shared.js: acSnap, acStamp, shSoon, viewer, wrote
+  set by shared.js: acts. Why: acts is the list of actions people wrote down. The shared store sends it with what others changed, and shared.js joins
+    it here or puts the store's list in its place. Whoever takes one of the two out decides whether the actions move to shared.js, or archive.js
+    offers a way to take a list from the store.
+  */
   // ---- Archive and Recently deleted (the owner's observation 28e; one component for any document of the home, used by presentations
   // now). `portal.shelf` (templates/workspace.js holds what is kept and the seven days) keeps each document put away whole, as values;
   // a kind of document says here what it takes out of what is kept and how it is put back:

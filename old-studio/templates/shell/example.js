@@ -1,3 +1,13 @@
+  /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+  offers: exGive, exGone, exMemo, exText
+  uses settings.js: IN, WS
+  uses documents.js: pgList
+  uses slides.js: FILE, slGet
+  uses decks.js: dkGet
+  uses archive.js: SHF
+  uses mine.js: wsGive
+  uses shared.js: viewer, wrote
+  */
   // ---- the example every browser gets (step NV1; the owner, 20 December 2026: "This is only for testing temporarily. This won't be
   // given to users, so there's no such switch needed. Make it default available on the app. User should be able to click on the three
   // dots and delete dashboards or presentations." and, for a browser that already holds work, "Yes, added once beside it"). The

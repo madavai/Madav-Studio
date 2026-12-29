@@ -1,3 +1,11 @@
+  /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+  offers: DR, drCheck, drChoose, drOf, wtWay
+  uses head.js: el, HOSTED
+  uses settings.js: closePanel, WS
+  uses documents.js: card, pgBase, pgRefresh, tb
+  uses watched.js: wtAllow, wtCoarse, wtFirst, wtFrom, wtGet, wtKeep, wtPut, wtRepaint, wtSay, wtShow, wtTitle, wtTrail, wtWaitPaint
+  uses shared.js: viewer, wrote
+  */
   // ---- "Choose from my drive" (plan step U13; the owner's observation 101, the later way): a source's file chosen in a cloud drive's own
   // sign-in window, where no folder can be watched (a phone, a browser that cannot open a folder); never in the place of U12 on a computer
   // that can. The rules are values in templates/drive.js (PORTAL.drive: when it is offered, the company's drives, what a picker hands back);
