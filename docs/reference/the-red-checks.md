@@ -1,6 +1,6 @@
 # The red checks of the old Studio
 
-Every check of the old Studio that was red on the copy in `old-studio/` on 28 December 2026, an entry each. 38 were found, and 36 are left.
+Every check of the old Studio that was red on the copy in `old-studio/` on 28 December 2026, and one found the day after (entry 39), an entry each. 39 were found, and 37 are left.
 Gone, because they are mended: entry 1, the block of the walk at line 827 (step 245), and entry 21, the pressed point `F516` (step 265). The other entries keep their numbers.
 One of them is red by turns (13823): a green run of it proves nothing.
 What was green then stays green: a step of the move is accepted when nothing green turns red (decision 51). What checks there are and what they need: `docs/reference/the-old-checks.md`.
@@ -10,8 +10,8 @@ What was green then stays green: a step of the move is accepted when nothing gre
 | Unit check files | 214 | 0 | 6 |
 | Check programs no unit check starts, the colours and sizes, the empty start | 4 | 0 | 0 |
 | Blocks of the walk | 558 | 16 | 8 |
-| Pressed points | 523 | 3 | 3 |
-| **Together** | | **19** | **17** |
+| Pressed points | 523 | 3 | 4 |
+| **Together** | | **19** | **18** |
 
 The app page is walked with 240 of the same 558 blocks. 9 of them are red there, all in the first part below: lines 1034, 1070, 1366, 3486, 6104, 25562, 34389, 37466 and 43841. 38843 and 44504 were red there beside others and right alone.
 
@@ -184,7 +184,7 @@ One command, at the top of the project: `node tools/old-red.mjs`. It runs every 
 
 ## Red beside other runs, right alone
 
-No fault of the app was seen in these. **This part holds what has been seen so far.** On a busy machine another check may fall. One that is right when it runs again alone is added here, and is never called a new fault.
+No fault of the app made these red. **This part holds what has been seen so far.** On a busy machine another check may fall. One that is right when it runs again alone is added here, and is never called a new fault.
 
 ### 22. Unit check file `test_notices`: the line under a chart
 
@@ -321,6 +321,22 @@ No fault of the app was seen in these. **This part holds what has been seen so f
 - **When it is red**: Beside other runs. Right when it ran again alone.
 - **On the old Studio's own list**: No.
 - **Red in the old Studio at `0bb31357` too**: Not known: the old Studio does not name it. The files are the same, and the check waits a set time that a busy machine does not keep to. Nothing is wrong in the app as far as this check shows.
+
+### 39. Pressed point `F348`: One click on the More arrow beside an empty Target
+
+- **What it tries**: A person clicks the More arrow beside the empty Target of a chart: 0, then 1, then 2, then Less: 1. An arrow held down counts on after 0.4 seconds, as it should.
+- **What it shows instead**: 3 and 4 where 1 and 2 are wanted, or figures near them.
+- **When it is red**: Beside other runs. Right alone, 4 of 4, and with only the processor held busy, 10 of 10. With other points starting in the same run it was red in 6 of 9.
+- **Why**: The check is behind. It means to lift the button 20 thousandths of a second after pressing it. All points of a group are pressed by one program.
+  That program stands still for a second when it starts another point. The lift is then sent too late, so the button is truly held, and the app counts on as it does for a held arrow.
+- **Is it the app?**: Not for this red. A click of 0.06 to 0.3 seconds was counted once in 49 of 49, on a page slowed 4 to 12 times or frozen for up to 1.5 seconds while the button was lifted.
+- **A fault of the app beside it, not mended (step 292)**: When the browser's own process, not the page, hangs for more than about half a second during a short click, the app counts on by itself.
+  Hung for 0.6 seconds, a click of 0.08 seconds counted 2 too many, 6 of 6 times; for 1 second, 5 to 7 too many. For 0.2 seconds it was right, 6 of 6. It was not seen to come by itself.
+  The lift carries its true time, and `holdStep` (`old-studio/templates/panel.js`, line 149) does not look at it.
+- **To see that fault**: With a figure in the Target, press More, stop the browser's main process 40 thousandths of a second later (`SIGSTOP`), lift at 80, and let it go on after 1 second (`SIGCONT`).
+- **To see the red**: Hold the pressing program still for half a second before each lift, with nothing else running. The same presses are red (a, b, d and e). With 0.3 seconds it is right.
+- **On the old Studio's own list**: Yes: `docs/handoff.md`, section 7, as one that is right alone and red now and then when the machine is busy.
+- **Red in the old Studio at `0bb31357` too**: Only while the machine is busy, there as here. Found on 29 December 2026 by the walkthrough of stage 1 (step 289).
 
 ## Skipped, so not passed
 
