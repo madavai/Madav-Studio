@@ -12,7 +12,7 @@ It is for agents. The owner reads his own page, which takes "In one line" and "W
 
 Stage 2 is closed: its full walk has passed, after its one unsteady block was mended (the check was behind, the app is right).
 Stage 3, the ground is drawn out, is being built: the program for the routine of a move is merged (step 300), and so is the first real move, "Figures and dates" (step 30 and step 31). "Counting" (step 38) and the first two moves of "Words" (step 32, step 33) are merged too.
-A small safety step for the bridge, step 302, comes before the next moves.
+The bridge's safety step is merged too. Two moves are being built: the third move of "Words" and the sheet's own rules.
   GitHub tests every change by itself.
 
 ## Which build
@@ -42,18 +42,17 @@ Model: `claude-fable-5-2`. The session has the Madav-Studio repository alone, an
 - **The full walk has passed** (run 52587241642 on `main` at `03caa9d`, 29 December, 18:35 to 19:00 UTC): "Nothing new is red, and every check ran exactly once"; 28 red and known, 8 red beside others and right alone, none new.
   So stage 2 is closed (decision 80), with the program's step, "Figures and dates" and the mended block FX23 in the walk.
   Counting (96) is merged (19:03). Words (95) takes `main` in, lets the program make the lists anew and pushes once; its reviewer looks at that difference; then it is merged.
-- Step 302, the bridge's safety step (decision 81, the owner: "First"): brief `docs/briefs/302-the-bridge-s-scripts-are-strict-and-held-in-a-downloaded-file.md`, branch `claude/step-302-the-bridge-s-scripts-are-strict-and-held-in-a-downloaded-file`, `claude-opus-5-6` at `xhigh`.
-  Worker `session_01R7sWUMGf6gy6D9ar1jvvxn`, started 20:28 UTC; pull request 101, head `45d868b`, reported built 21:44 (told to push at 21:41). Reviewer `session_01R7sWUMooMNhs8VVKoFzSkE`, started 21:44. It runs alone.
-  What it did: every made script is strict (two answers of 361,430 changed, both back to the old lines' error); a new check `tools/bridge-held.mjs` inside `bridge.mjs --check`; `--write --with <the other side's names.json>` for two moves that met.
-  29 made scripts and 22 built files differ; the mark of the rules changes with `exact.js`.
-- The owner (22:00 UTC): "I requested at least three worker sessions if there is room for parallel sessions without putting stability into risk." So, beside step 302, two moves are started now, and they only read, cut and write TypeScript:
-  they carry nothing and push nothing until step 302 is merged, then take `main` in and run all their checks on the strict bridge.
+- The bridge's safety step is merged (101, 23:00 UTC), with no gap; its sessions are archived. Every made script is strict; `bridge.mjs --check` holds the downloaded files; `--write --with <the other side's names.json>` when two moves met.
+  Its one limit, accepted: a handed script that asks an old moved name while it loads is not seen by the check. Every brief of a move says: open a downloaded dashboard and a downloaded presentation.
+  Both workers below were told at 23:01 that it is merged: they take `main` in, carry, check and push.
+- The owner (22:00 UTC): "I requested at least three worker sessions if there is room for parallel sessions without putting stability into risk", and (22:02): "Add additional sessions only if there is no risk. Don't put stability at risk."
+  So two moves were started beside the safety step and only read, cut and wrote until it was merged; now they carry and check on the strict bridge:
   - "Words", step 34 alone (10 rows; Counting and the switchboard wait for it): brief `docs/briefs/034-words-move-3-of-6.md`, branch `claude/step-34-words-move-3-of-6`, `claude-opus-5-6` at `xhigh`; worker `session_01R7sWUNHfef1SjpUAVmbZhN`, started 22:14 UTC.
   - "The sheet's own rules", step 43 (`cells.js`): brief `docs/briefs/043-the-sheet-s-own-rules-are-drawn-out.md`, branch `claude/step-43-the-sheet-s-own-rules-are-drawn-out`, `claude-opus-5-6` at `xhigh`; worker `session_01R7sWUMZHUu2z1uNKVPrjM7`, started 22:14 UTC.
   Its plan is agreed (22:20): two pull requests: first the table's rules (`tableRules`, lines 1958-2871 of `cells.js`), by this worker; the sheet itself later, by a new worker on a branch ending in `-2`, into the same made script.
     Agreed with it: the row of figures and dates that stayed from the first move (2231-2596) goes along into `packages/ground-figures`; the cleaners (2017-2204) go along as one file of their own in `packages/ground-sheet`, which the cleaners' own move later lifts whole into `packages/ground-values`;
     the new made script joins the mark of the rules. About 45 older checks will need the made script handed to them. The rows of Counting that wait for `cells.js` are freed by it and are not its own.
-  Both must be told the moment step 302 is merged. The owner again (22:02): "Add additional sessions only if there is no risk. Don't put stability at risk." If the review of step 302 changes how the bridge works, both stop and wait. A third move has room only when step 34 is merged:
+  A third move has room only when step 34 is merged:
   then the second move of Counting, the switchboard and the last three moves of Words can run beside the sheet.
 - Words (95) is merged (20:13 UTC), on top of Counting; its sessions are archived. No move runs.
   The rule for two moves side by side, kept:
@@ -89,7 +88,7 @@ Model: `claude-fable-5-2`. The session has the Madav-Studio repository alone, an
   A prompt that waits blocks the coordinator: use it only while he is in the chat. He asked not to get the measured time of every step.
 - A papers branch is used once: after its squash it cannot be pushed again without force, which is refused. Take a new name each time (`claude/coordinator-4-papers-2`, `-3`).
 - Papers wait on a branch `claude/coordinator-<number>` and go to `main` with the next merged step; a brief whose worker starts now, or a handover, goes at once (decision 68). Every pull request waits about 14 minutes for the unit checks, papers too (decision 76).
-  Merges since decision 68: work 63, 74, 76, 72, 62, 81, 82, 84; papers 71, 73, 75, 77, 79, 80, 86, 87, 88, 89, 90, 92, 94, 97; 99; work 85, 83, 91, 93, 98, 96, 95. Before it, the third coordinator merged ten of papers one by one, and was corrected.
+  Merges since decision 68: work 63, 74, 76, 72, 62, 81, 82, 84; papers 71, 73, 75, 77, 79, 80, 86, 87, 88, 89, 90, 92, 94, 97; 99; work 85, 83, 91, 93, 98, 96, 95, 101. Before it, the third coordinator merged ten of papers one by one, and was corrected.
 - A worker's start: the guard takes a step that is Ready or Building and wants every step before it Building on `main`. So mark a batch Building in one pull request, then start its workers.
 - The Studio's link is renewed after each stage that has closed, the same artifact: `python3 -m engine build` and `python3 -m engine artifact` in `old-studio/`,
   then the files `index.html` (from `.artifacts/dtc-portal.html`), `example/brenvo.json.gz` (unpacked first: an artifact refuses gz bytes) and `example/brenvo.v`,

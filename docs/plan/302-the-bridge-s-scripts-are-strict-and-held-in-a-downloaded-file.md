@@ -1,6 +1,6 @@
 # 302. The bridge's scripts are strict, and held in a downloaded file
 
-- State: Building
+- State: Done
 - When: Now
 - Agreed: 29 December 2026, "First"
 - Stage: 3. The ground is drawn out
@@ -68,4 +68,19 @@ The pull requests of steps 38 (96) and 32 and 33 (95): their reviewers' reports.
 
 ## Tried
 
-None.
+29 December 2026, by a reviewer who did not build it. Pull request 101.
+
+Strict or not before the move was read in the old files: 18 were strict; `exact`, `filters`, `filterways`, `homeplan`, `pivot` and `stamp` were not. In those six every moved line was read: no `this`, no `arguments`, no `eval` or `with`, and they write only to what they made themselves.
+The old lines, `main` and the new scripts were asked the same, in three built pages, with odd and frozen values too: 434,658 questions, 128,376 of them to the six. No answer differs from the old lines: the same value, or the same kind of error.
+Against `main` only `level` and `terms` differ: both stop with an error again, as the old lines did. All that the 29 made scripts hang is the same as on `main`.
+"use strict" stands first inside each made script's own function, in all 29, in the built files and in the viewer's text; the next script in the same file stays as it was. Taken out, put before the function, or left out by the builder: a test is red each time.
+A protected figure: with the ledger's own text, a planted write stops with "Cannot assign to read only property"; in the loose script it was lost without a word.
+The check of downloaded files: 68 changes to the real list and page, one at a time: 48 red, each naming both scripts; the 19 that stayed green were looked at and are right or are the limit below. `datarules.js` and `filterways.js` are rightly left out of a download.
+Two moves that met, the real case of pull request 95: `--write` and `--check` are red and name the lost names; with `--with` the result is today's list and page, letter for letter. `main`'s old tool had passed the same case with 13 names, silently.
+Built fresh: 29 made scripts differ from `main`'s by one line each, 22 of 115 files in `site/js` by that line only, `index.html` and `sw.js`. A source kept under `main`'s build opens with the same figures and nothing said.
+Beside `main` in a browser, in English, French and Spanish: home, a dashboard with all 107 living blocks, a filter, a dive, a slide with a table of figures, dates and formulas, presenting, a formula cell edited, both downloads, the formula help card: the same words, no error.
+A browser without the newer functions opens the page.
+All 176 old check programs: 6,722 right answers on both builds. Six blocks of the walk and 38 pressed points right. No older check changed. GitHub: 208 of 208 unit files, nothing new red; five known ones red beside others and right alone.
+A limit, accepted by the coordinator: for names of the old Studio the check says "stands after" only where both scripts are carried the same way, because `exact.js` always stood after `blocks.js` in a downloaded dashboard.
+So a handed script that asks an old moved name while it loads is not seen (tried: the check stayed green and a downloaded dashboard stopped with an error). No script does so today; whoever writes one opens a downloaded dashboard.
+Not tried: the other blocks of the walk the moves named (the builder ran 58), dark and phone width, the full walk.
