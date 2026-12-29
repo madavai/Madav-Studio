@@ -96,7 +96,6 @@ The second, `session_01R7sWUJM9Pfy2V8BvR8bPLL`, has stopped: it starts, merges a
 - The plan's seven-day limit showed a warning in session records of 28 December 2026. If it is reached, sessions stop until it resets: fewer side by side then.
 - The rules were updated from the template at `26f858c` on the owner's word of 29 December 2026 (pull request 69): his page is larger, full width and has a download.
   His link declares the capability `downloads` since then. Not tried: the download icon as claude.ai shows it. The template is read from a clone in the scratch folder, never added.
-- The third coordinator's memory was at 60% at 00:39 UTC of 29 December, not compacted. Its one reminder looks in on the sessions about every 45 minutes (`send_later`).
 - The memory check says when to hand over (decision 48): one compaction is allowed; the handover is at 70% of the round after it, and at once after a second.
   After a first compaction the coordinator tells the owner what `node tools/memory-check.mjs --show` says: he asked for it.
 - The coordinator's own changes go on a branch `claude/coordinator-<number>`, a new one after each merge: a forced push is not allowed here. The papers of a merge go to `main` in one pull request (decision 49).
@@ -105,7 +104,8 @@ The second, `session_01R7sWUJM9Pfy2V8BvR8bPLL`, has stopped: it starts, merges a
 - A change of the built page needs `node tools/build-page.mjs --write-marks`; two branches that change it meet in `tools/page-marks.txt`.
 - The old Studio is `DTCKit/DTCKit`, paused by the owner at `0bb31357`. Stage 2 needs nothing of it that is not in `old-studio/` (checked 28 December 2026). Its five paused pull requests are done after the move (decision 13). `private/` is never fetched.
 - "Handoff review", `session_01R7sWUJQ9E8hUJX9bCEovBA`, is the owner's own session for the project template and not of the move: it is left alone. The template is public: it is read by cloning, never by adding it.
-- GitHub's check sometimes hangs at fetching the code for ten minutes and then goes on by itself. Twice on 28 December 2026.
+- Owed to the owner at the end of stage 2 (his words of 29 December 2026): how many merges were papers and how many were work. He corrected the third coordinator: too many papers were merged one by one.
+  Until 00:42 UTC of 29 December it merged ten, all papers: 58 (handover), 59 (a brief), 60, 61, 64, 65, 66, 67, 69 (the rules, asked for alone), 70. From then on: papers wait on the branch and go with the next merged step.
 
 ## The short list of the handover
 
