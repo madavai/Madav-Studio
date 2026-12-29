@@ -1,6 +1,6 @@
 # 284. The old Studio's unit checks run on GitHub's machine
 
-- State: Building
+- State: Done
 - When: Now
 - Agreed: 28 December 2026, "Agree with the sorting"
 - Stage: 2. The knots are opened
@@ -71,4 +71,13 @@ None.
 
 ## Tried
 
-None.
+29 December 2026, by a reviewer who did not build it. Pull request 62.
+
+Two jobs on GitHub. "old studio" runs the old Studio's unit checks by itself for every pull request; "full walk" is started by hand and runs everything, split over many machines, with one job that adds up.
+The split was read from the machines' own logs of one full walk, not from its sum: 208 unit files, 559 runs of the walk and 240 of the app page, each exactly once. The 523 points: by the sum's count.
+The programs were broken on purpose in a copy, ten ways (a part lost, a missing, doubled or short count let through, a new skip or a new red called fine, no stop for a hang): the tests fell each time.
+Planted through the real programs, every one red: a red check, a skip of a check, of a class and of a whole file, an empty file, a file that cannot be read, a hang, a missing part, a broken result, a machine that ended badly.
+On GitHub a planted red and a planted skip were red and named, and a machine without a result made the run red. One run that is green although a machine failed was whole after that machine ran again: no false green.
+The workflows may only read, ask for no secret and never use `pull_request_target`. The changes of `tools/old-red.mjs`, `tools/old-walk.mjs` and the guard's list were decided in the pull request, as the guard asks.
+Measured, three runs each: the unit checks of a pull request 14.1, 14.8 and 13.2 minutes (55 to 65 in a session); the full walk 20.4, 20.6 and 20.5 minutes (about six and a half hours in one session). `docs/pages/checks-on-github.md`.
+Not tried: a pull request from outside, the button itself, a hang on GitHub's own machines. Red now and then, each a step for later: steps 287 and 294 to 299.
