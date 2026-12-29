@@ -1,6 +1,6 @@
 # 289. A red check only under load: the More arrow beside an empty Target (F348)
 
-- State: Ready
+- State: Building
 - When: Now
 - Agreed: 29 December 2026, "Yes"
 - Stage: 2. The knots are opened

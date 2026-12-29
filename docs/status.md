@@ -49,6 +49,8 @@ The second, `session_01R7sWUJM9Pfy2V8BvR8bPLL`, has stopped: it starts, merges a
 - Step 10, the editing screen gets doors, part 1 of 6: the worker `session_01R7sWUK9GJZJ45p54b5gWNY`, started 29 December 2026, 01:41 UTC, `claude-opus-5-6` at `high`,
   on the branch `claude/step-10-the-editing-screen-gets-doors-part-1`. Draft pull request 72, its long checks end about 03:15 UTC. Its brief: `docs/briefs/010-the-editing-screen-gets-doors-part-1-of-6.md`.
   It sets how a door is written and checked: the later steps of doors wait for it (written on them by the third coordinator), and their briefs are not written.
+- Step 289, the More arrow (F348), looked at early: the worker `session_01R7sWUKUBq48bWvEccrq5z3`, started 29 December 2026, 02:54 UTC, `claude-opus-5-6` at `high`,
+  on the branch `claude/step-289-the-more-arrow-f348`. Its brief: `docs/briefs/289-a-red-check-only-under-load-the-more-arrow-f348.md`. It mends nothing of the app.
 - Step 284, the old Studio's unit checks run on GitHub's machine: the worker `session_01R7sWUKqZxsRVuAviAcv8xV`, started 28 December 2026, 22:45 UTC, `claude-opus-5-6` at `high`,
   on the branch `claude/step-284-the-old-studio-s-checks-on-github`. It was told "The locks are on". Draft pull request 62.
   At 23:38 UTC: both workflows run; first times about 15 minutes for the units (8 machines) and over 30 for the walk (20 machines), not balanced. GitHub drew words at other widths: it tests a session's font settings. Its brief: `docs/briefs/284-the-old-studio-s-unit-checks-run-on-github-s-machi.md`.
@@ -99,7 +101,6 @@ The second, `session_01R7sWUJM9Pfy2V8BvR8bPLL`, has stopped: it starts, merges a
   After a first compaction the coordinator tells the owner what `node tools/memory-check.mjs --show` says: he asked for it.
 - The coordinator's own changes go on a branch `claude/coordinator-<number>`, a new one after each merge: a forced push is not allowed here. The papers of a merge go to `main` in one pull request (decision 49).
 - A worker's start is refused while a step before it in the plan is not being built on `main`: bring "Building" to `main` first, then start the next worker.
-- `node tools/old-checks.mjs` names an older line that is changed or removed, not one that is only added: a reviewer reads the added lines of a changed check.
 - A change of the built page needs `node tools/build-page.mjs --write-marks`; two branches that change it meet in `tools/page-marks.txt`.
 - The old Studio is `DTCKit/DTCKit`, paused by the owner at `0bb31357`. Stage 2 needs nothing of it that is not in `old-studio/` (checked 28 December 2026). Its five paused pull requests are done after the move (decision 13). `private/` is never fetched.
 - "Handoff review", `session_01R7sWUJQ9E8hUJX9bCEovBA`, is the owner's own session for the project template and not of the move: it is left alone. The template is public: it is read by cloning, never by adding it.

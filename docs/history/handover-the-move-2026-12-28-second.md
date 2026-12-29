@@ -156,3 +156,7 @@ None.
 Moved here from the status file on 29 December 2026 by `session_01R7sWUKtjTrxHvv2aTGpWhh`, word for word, under "Questions waiting for their step":
 
 - For a step for Later: `tests/test_load.py` reads the link in `report.json` and needs another place for it before that file goes. Two possible older faults in `ingest.js` (lines 2606, 3669) stand in `what-the-reading-found.md`, not tried.
+
+Moved here on 29 December 2026 by `session_01R7sWUKtjTrxHvv2aTGpWhh`, word for word, from "What comes next" (step 285 now names an added line in the old Studio's checks):
+
+- `node tools/old-checks.mjs` names an older line that is changed or removed, not one that is only added: a reviewer reads the added lines of a changed check.
