@@ -37,11 +37,11 @@ Model: `claude-fable-5-2`. The session has the Madav-Studio repository alone, an
 
 ## Running
 
-
-  - "Words", step 32 and step 33: brief `docs/briefs/032-words-move-1-of-6.md`, branch `claude/step-32-words-move-1-of-6`, part `packages/ground-words`, `claude-opus-5-6` at `xhigh`; worker `session_01R7sWUN6tWvLoji1CeDWmPK`, started 14:07 UTC; pull request 95, not reported built yet (14:38: all rows cut and carried in its tree, the long checks running).
+- "Words", step 32 and step 33: brief `docs/briefs/032-words-move-1-of-6.md`, branch `claude/step-32-words-move-1-of-6`, part `packages/ground-words`, `claude-opus-5-6` at `xhigh`; worker `session_01R7sWUN6tWvLoji1CeDWmPK`, started 14:07 UTC; pull request 95, not reported built yet
+  (14:38: all rows cut and carried in its tree, the long checks running).
   Decided: row 3 of the first Words move (two tables of sentences in `cells.js`) stays, untouched, until `cells.js` moves: 27 older checks and the mark of the rules stay as they are. Of `brand.js` and `judge.js` a part stays. About 24 older checks wait for its reviewer.
-
-  - "Counting", step 38: brief `docs/briefs/038-counting-move-1-of-5.md`, branch `claude/step-38-counting-move-1-of-5`, part `packages/ground-counting`, `claude-opus-5-6` at `xhigh`; worker `session_01R7sWUJE9Cwg5V8TNzPDq3R`, started 14:07 UTC; pull request 96, reported built 15:22; reviewer `session_01R7sWULQoUCyofMhdGjKP7i`, started 15:23. All three were told "The locks are on".
+- "Counting", step 38: brief `docs/briefs/038-counting-move-1-of-5.md`, branch `claude/step-38-counting-move-1-of-5`, part `packages/ground-counting`, `claude-opus-5-6` at `xhigh`; worker `session_01R7sWUJE9Cwg5V8TNzPDq3R`, started 14:07 UTC; pull request 96, reported built 15:22;
+  reviewer `session_01R7sWULQoUCyofMhdGjKP7i`, started 15:23. All three were told "The locks are on".
   Moved: row 7 whole, rows 1, 2 and 3 in part. Stay: the rest of those, and rows 4, 5, 6, 8, 9, 10; row 8 (`exact.for-ground-counting.js`) by the coordinator's decision, for the live switch `PORTAL.exact.on`; a line for each stands in the pull request, for the step.
   Open: `check-blocks.mjs` and `check-dive.mjs` wait for the reviewer's decision, so GitHub's unit checks are red until then. Two limits of the tools the reviewer judges: a made script is not strict; `move.mjs` writes `PORTAL` where a script knows only `G.PORTAL`.
   Each reviewer: the same model and effort, started the moment its worker reports built.
