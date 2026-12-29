@@ -10,7 +10,7 @@ It is for agents. The owner reads his own page, which takes "In one line" and "W
 
 ## In one line
 
-Stage 1 is closed: the old Studio is in the new project, unchanged and proven, and everything is ready to change its inside safely. Stage 2, the knots are opened, has started: step 9 is being built, the lists of files become one. Step 284 starts beside it.
+Stage 1 is closed: the old Studio is in the new project, unchanged and proven, and everything is ready to change its inside safely. Stage 2, the knots are opened, has started: step 9, the lists of files become one, and step 284, the old checks on GitHub's machines, are being built side by side.
 
 ## Which build
 
@@ -32,6 +32,7 @@ The second, `session_01R7sWUJM9Pfy2V8BvR8bPLL`, has stopped: it starts, merges a
   - `tools/check-tiers.mjs` (the guard of the tiers), `tools/build-page.mjs` (`npm run build`, esbuild 0.28.2), `apps/bridge` with `tools/bridge.mjs` (the bridge to `window.PORTAL`, 512 names), `design/house-theme/` (the theme of 28 December 2026).
   - `docs/reference/how-the-move-goes.md`: how one part moves, which checks run when and where, and what a moving step has to know.
 
+- Step 244, a link where the owner sees the Studio: approved by the owner, "Madav Studio link looks good". The link is at the top of this file and, on his yes, in `CLAUDE.md`.
 - Stage 1 closed on 28 December 2026 without waiting for a full walk (decision 62). The two marks compared: the old Studio's built page, `old-studio/site`, is tree `08c3473100d5` on `main` at `fe26dc0`, where every check ran on it in step 3, and the same on `main` after step 245;
   `old-studio/templates` (`d61207fdab6b`) and `old-studio/engine` (`2f33b36214a6`) are the same too. Since then only two checks changed (`old-studio/tests/points.json`, `old-studio/tools/check-served.js`), each proven by its own step.
 
@@ -41,12 +42,12 @@ The second, `session_01R7sWUJM9Pfy2V8BvR8bPLL`, has stopped: it starts, merges a
   Nothing waits for it (decision 62). It reports to the third coordinator (told 22:38 UTC). Its copy is `fe26dc0`, older than the two checks mended since: those two may be red there.
   At 22:38 UTC: block 214 of 559 of the walk, then the app page (240 blocks); its end is expected about 02:15 UTC. Nothing new is red so far; block 17044, not on the page, was red beside others and runs alone yet.
   Silent for 30 minutes: ask it, and look that its run is alive. A red check it finds that is not on the page becomes a new one in the plan; a fault of `tools/old-red.mjs` itself goes to whoever puts the checks on GitHub's machines.
-- Step 244, a link where the owner sees the Studio: made by the second coordinator (the link is at the top of this file). It is Done when somebody who did not make it has tried it: the owner was given the link and asked to open it. His word makes it Done.
-  For `CLAUDE.md`, on the owner's yes alone: "The link where the owner tries the app" is this link.
-
 - Step 9, the lists of files become one: the worker `session_01R7sWUMEhnHPo4shF5z5S37`, started 28 December 2026, 22:44 UTC, `claude-opus-5-6` at `high`,
-  on the branch `claude/step-9-the-lists-of-files-become-one`. No pull request yet. Its brief: `docs/briefs/009-the-lists-of-files-become-one.md`.
+  on the branch `claude/step-9-the-lists-of-files-become-one`. It was told "The locks are on". No pull request yet. Its brief: `docs/briefs/009-the-lists-of-files-become-one.md`.
   Decided for its brief: the five `parts.txt` stay as files, written by a program from the one list, because about fifty older checks open them by their path. The owner is told with the merge.
+
+- Step 284, the old Studio's unit checks run on GitHub's machine: the worker `session_01R7sWUKqZxsRVuAviAcv8xV`, started 28 December 2026, 22:45 UTC, `claude-opus-5-6` at `high`,
+  on the branch `claude/step-284-the-old-studio-s-checks-on-github`. It was told "The locks are on". No pull request yet. Its brief: `docs/briefs/284-the-old-studio-s-unit-checks-run-on-github-s-machi.md`.
 
 ### When a reviewer says "passes"
 
@@ -74,9 +75,8 @@ The second, `session_01R7sWUJM9Pfy2V8BvR8bPLL`, has stopped: it starts, merges a
   - The full walk is left out when the built Studio is the same byte for byte as when every check last ran. The coordinator writes down the two marks it compared.
   - The next stage never starts while a walk runs. A mend is never inside a step that moves something.
   - The coordinator speeds up without asking wherever the stability of the solution is not at risk, and says what it changed with the next merge.
-- New from the review of step 245, both Wish and not yet shown to the owner as placed: step 285 (the guard of older checks does not look at the old Studio's check programs in `old-studio/tools/`: advised early in stage 2, and the tool is the template's)
-  and step 286 (a check that cannot see one lost tile: stage 9).
-  They were named to the owner at 22:37 UTC as not agreed: ask him for his yes when he is in the chat.
+- The owner approved the ten steps of stage 1 and agreed to steps 285 and 286 on 28 December 2026 ("Approve all ten", "Agree to both").
+  Step 285 is Ready, early in stage 2: it is briefed when one of the two workers is free. Step 286 is for stage 9.
   Until step 285 is built, a reviewer of any step that touches `old-studio/tools/` or `old-studio/tests/` compares those files with `main` itself.
 - The red checks (decision 60): steps 246 to 283 are Wish, each placed in a stage: 252, 254 and 260 at the end of stage 3; 261 at the end of stage 6; the checks that are behind or red only under load in stage 9; 250, 262, 263, 264 and 283 in stage 11.
   Each is read back and agreed when its stage comes.
