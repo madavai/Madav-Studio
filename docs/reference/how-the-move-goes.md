@@ -90,7 +90,7 @@ It is the only one kept by hand. What each field means stands at its top. `old-s
 | **After every step** | The quick checks: the types, this project's own checks, and that the built page is made without an error. | Whoever builds, and again whoever reviews. |
 | **For every pull request, by itself** | All 208 unit check files of the old Studio, and this project's checks that open a page in a browser: the result "the old Studio's unit checks". | GitHub's machines. Nobody runs them all in a session. |
 | **After every step** | The checks of the part that was touched: its check programs, and its own blocks of the walk in a browser. | Whoever builds, and again whoever reviews. |
-| **At the end of every stage** | Everything: all checks, and the full walk through the app in a browser (its time here: below). | GitHub's machines, side by side, started by the coordinator (decision 64): "The full walk on GitHub", below. |
+| **At the end of every stage** | Everything: all checks, and the full walk through the app in a browser (its time here: below). | GitHub's machines, side by side, started by the coordinator (decision 64): "The old Studio's checks on GitHub's machines", below. |
 
 - The full walk finds a fault: the stage is not closed, and the next stage does not begin before it is mended (decision 38).
 - Every check runs exactly once. The last job, "the one list", adds up what each machine ran and compares it with the totals. A count that is short makes the run red: the walk is not complete, and the stage does not close.
@@ -163,6 +163,8 @@ The times are from 28 December 2026, on a machine with 4 cores. They run inside 
 - **What a check said**: a machine that was red keeps the words of all its checks for 14 days, under "Artifacts" on the run's page.
 - **A check that hangs** is stopped after 35 minutes, red and named (the longest one ever took 26). The log of each machine has a line for every check as it ends.
 - **About 40 machines run at once** for this account, seen on 29 December 2026. A full walk and one pull request fill them. More wait in line, and the wait is no fault.
+- **GitHub itself loses a machine** now and then: it could not fetch the code, on 29 December 2026. The list then says which part did not come.
+  "Re-run failed jobs" on the run's page runs that machine and the list again, and nothing else.
 - **What the machines have**: `docs/reference/the-old-checks.md`, "What the machine needs".
 - **A stranger's pull request**: the workflows ask for no secret and may only read. Whether they start at all for somebody from outside is the owner's setting: Settings, Actions, General, "Require approval for all external contributors".
 
