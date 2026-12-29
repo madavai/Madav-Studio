@@ -11,7 +11,7 @@ import { decisions, undecided } from './old-checks.mjs';
 
 const LIST = 'tools/old-studio-checks.json';
 // Only for the words: every change of a held file is named, and one that switches a check off is named as that.
-const OFF = /\.(skip|only|todo)\b|\bx(it|test|describe)\(|@(unittest\.)?(skip|expectedFailure)|mark\.(skip|xfail)|\bskipTest\(|\b(skip|todo|only):\s*(true|['"`])|process\.exit\(0\)|sys\.exit\(0\)/;
+const OFF = /(?<!\.)\.(skip|only|todo)\b|\bx(it|test|describe)\(|@(unittest\.)?(skip|expectedFailure)|mark\.(skip|xfail)|\bskipTest\(|\b(skip|todo|only):\s*(true|['"`])|process\.exit\(0\)|sys\.exit\(0\)/;
 
 const git = (root, ...args) => {
   const r = spawnSync('git', args, { cwd: root, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 });

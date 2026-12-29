@@ -57,6 +57,7 @@ test('a line only added to an older check is held, and named as added', (t) => {
   assert.deepEqual(held(t, { [UNIT]: `${BEFORE[UNIT]}\ndef test_b(self): pass\n` }), [`${UNIT}: added: 2 lines, none taken out, first: (an empty line)`]);
   assert.deepEqual(held(t, { [WALK]: `wait(1);\n${BEFORE[WALK]}` }), [`${WALK}: added: 1 line, none taken out, first: wait(1);`]);
   assert.deepEqual(held(t, { [PROGRAM]: `process.exit(0);\n${BEFORE[PROGRAM]}` }), [`${PROGRAM}: switched off: process.exit(0);`]);
+  assert.match(held(t, { [WALK]: `const runs = [first, ...todo];\n${BEFORE[WALK]}` })[0], /: added: 1 line/, 'a list with the name "todo" switches nothing off');
   assert.match(held(t, { [UNIT]: BEFORE[UNIT].replace('\n', '\n    self.skipTest("later")\n') })[0], /switched off/);
 });
 
