@@ -50,6 +50,7 @@ The second, `session_01R7sWUJM9Pfy2V8BvR8bPLL`, has stopped: it starts, merges a
 
 - Step 10, the editing screen gets doors, part 1 of 6: the worker `session_01R7sWUK9GJZJ45p54b5gWNY`, started 29 December 2026, 01:41 UTC, `claude-opus-5-6` at `high`,
   on the branch `claude/step-10-the-editing-screen-gets-doors-part-1`. Built: pull request 72, head `eb3bb40`; its reviewer `session_01R7sWUKbapzXudqZxVzY8Vw` reports by 05:15 UTC. Its brief: `docs/briefs/010-the-editing-screen-gets-doors-part-1-of-6.md`.
+  At 04:03 UTC: four holes of the check its reviewer found are mended, head `ee8e310`. The check found an old fault of the Studio (`apartBy3` in `cells.js`), written down as a new step in the plan and asked of the owner.
   It sets how a door is written and checked: the later steps of doors wait for it (written on them by the third coordinator), and their briefs are not written.
 - Step 284, the old Studio's unit checks run on GitHub's machine: the worker `session_01R7sWUKqZxsRVuAviAcv8xV`, started 28 December 2026, 22:45 UTC, `claude-opus-5-6` at `high`,
   on the branch `claude/step-284-the-old-studio-s-checks-on-github`. It was told "The locks are on". Draft pull request 62.
