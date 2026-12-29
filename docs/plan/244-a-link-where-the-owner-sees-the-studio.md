@@ -1,8 +1,9 @@
 # 244. A link where the owner sees the Studio
 
-- State: Building
+- State: Approved
 - When: Now
 - Agreed: 28 December 2026, "Agree, start building"
+- Approved: 28 December 2026, "Madav Studio link looks good"
 - Stage: 1. Before the move
 - Waits for: 265
 
@@ -70,7 +71,9 @@ How the old Studio does it: `old-studio/.claude/skills/publish/SKILL.md`. The ol
 
 ## Tried
 
-28 December 2026, by the coordinator, who made the link; not yet by a session that did not make it, and not yet by the owner.
+28 December 2026, by the owner, who did not make it: he opened the link and wrote to the second coordinator "link works". His words were passed on to the third coordinator, which wrote them here.
+
+Before that, by the coordinator who made the link:
 
 The Studio was built from the copy and prepared as one artifact page, the old Studio's own way (`python3 -m engine artifact`), with its example unpacked beside it. A new private artifact was created from it: https://claude.ai/artifact/ALnimdxuPuTZs278jcpFXE
 The page was opened in Chromium from a copy of the same three files: the home shows with the Madav band and the example's documents (a presentation of 19 slides, dashboards with their figures). The console had two "not found" lines for files a plain folder does not serve, and no error of the page.

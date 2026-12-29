@@ -24,7 +24,7 @@ jobs:
     uses: ./.github/workflows/old-studio-part.yml
     with:
       kinds: units
-      parts: '[1, 2, 3, 4, 5, 6, 7, 8]'
+      parts: '[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]'
 
   own:
     name: this project's checks that open a page
