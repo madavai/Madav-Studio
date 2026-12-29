@@ -1,18 +1,18 @@
 # 289. A red check only under load: the More arrow beside an empty Target (F348)
 
-- State: Wish
-- When: Next
-- Stage: 9. The last steps
+- State: Ready
+- When: Now
+- Agreed: 29 December 2026, "Yes"
+- Stage: 2. The knots are opened
 
 ## What we agreed
-
-(not agreed yet: read back to the owner when its stage comes)
 
 Pressed point `F348`, one click on the More arrow beside an empty Target: the target became 3 and 4 where 1 and 2 are wanted.
 
 It was red when all checks ran side by side, and right in one run alone. The cause is not looked for yet.
 
-It is found out whether the check is behind or the app is wrong under load, and it is mended or listed with its reason.
+It is looked at early, in stage 2, before the editing screen's files are moved around it: a session finds out whether the check is behind or the app counts one click more than once under load.
+It mends nothing of the app: a fault of the app becomes a step of its own, read back to the owner.
 
 ## Why you want it
 
@@ -21,7 +21,7 @@ A check that is red only when the machine is busy hides a real red one behind it
 ## Good looks like
 
 - It is known which it is: the check, or the app.
-- A full run does not show it red, or it stands on `docs/reference/the-red-checks.md` and in `tools/old-red-known.json` with its reason.
+- If it is the check: it stands on `docs/reference/the-red-checks.md` and in `tools/old-red-known.json` with its reason. If it is the app: the fault is written down as a step, with how to see it.
 - Nothing that was green turns red (decision 51).
 
 ## Ifs and buts
@@ -48,7 +48,7 @@ A check that is red only beside others. One click counted more than once under l
 
 ### Options and advice
 
-Advised: with the other checks red only under load, in stage 9.
+Advised and agreed: early in stage 2, because a real fault is better known before the files around it move.
 
 ### Turned down, and why
 
@@ -56,7 +56,7 @@ None.
 
 ### Still open
 
-Whether the owner wants it, and when.
+None.
 
 ## Reference
 

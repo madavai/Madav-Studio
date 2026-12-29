@@ -37,7 +37,8 @@ The second, `session_01R7sWUJM9Pfy2V8BvR8bPLL`, has stopped: it starts, merges a
 
 - Step 244, a link where the owner sees the Studio: approved by the owner, "Madav Studio link looks good". The link is at the top of this file and, on his yes, in `CLAUDE.md`.
 - The walkthrough of stage 1 ended 29 December 2026, 02:14 UTC, on `main` at `fe26dc0`: stage 1 passes, nothing new is red. `node tools/old-red.mjs` ran whole for the first time, 6 hours 22 minutes.
-  Four checks were red beside others and right alone and not on the page: steps 288 to 291, Wish (289, the point F348, may be the app). The tool ends with 0 for such a one: it shows only in its list. Its session is archived.
+  Four checks were red beside others and right alone and not on the page: steps 288 to 291, Wish.
+  Step 289 (the point F348 may be the app) is Ready on the owner's "Yes" of 29 December: looked at early in stage 2, after step 285 in the order. The tool ends with 0 for such a one: it shows only in its list. Its session is archived.
 - Stage 1 closed on 28 December 2026 without waiting for a full walk (decision 62). The two marks compared: the old Studio's built page, `old-studio/site`, is tree `08c3473100d5` on `main` at `fe26dc0`, where every check ran on it in step 3, and the same on `main` after step 245;
   `old-studio/templates` (`d61207fdab6b`) and `old-studio/engine` (`2f33b36214a6`) are the same too. Since then only two checks changed (`old-studio/tests/points.json`, `old-studio/tools/check-served.js`), each proven by its own step.
 
