@@ -1,3 +1,8 @@
+/* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+offers: nothing
+offers on PORTAL: order
+uses on PORTAL plot.js: plot
+*/
 // The order a chart's members stand in (PORTAL.order; step CP1b, point C7), pure: values in, an order out; the app and a downloaded page ask it alike.
 // What a chart keeps:   sort  "value" (largest first), "name", "data" (as its rows have them), "by" (another figure: `sb`, a measure's key), "hand"
 //                       up    1: turned round (smallest first, Z to A ...)        tl   1: of `top` so many, the smallest rather than the largest

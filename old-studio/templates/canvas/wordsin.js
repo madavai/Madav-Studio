@@ -1,3 +1,9 @@
+  /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+  offers: wordsIn
+  uses model.js: LIMITS, r2, webOf
+  uses tabletools.js: cssDecl, hat
+  uses sheetbook.js: BOOK, xun
+  */
   // ---- words copied in another program, as the values of a text (step PC1, points P41 and P39; decision 5915). The clipboard's own words are read as text
   // by fixed rules and never put into a page: tag by tag, each letter with the look that stands round it. What comes in is what a text of a slide holds
   // and what is the words' own: bold, italic, underlined, struck through, raised and lowered, a link (`webOf`, the one rule of an address), a list with

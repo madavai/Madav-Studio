@@ -1,3 +1,11 @@
+  /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+  offers: blkDraw, blkFigs, blkFrames, blkLay, blkTones, ctlBuild, linePulse, lookLay, lookUnlay, moLists, mover, PULSE_MS, traceLen, traceOf
+  uses model.js: G, isObj, TRAIL
+  uses objects.js: geom
+  uses slides.js: contrast, hexOf, ink, lum, mix, rgba, whiter
+  uses guides.js: DIM, partName
+  uses ownforms.js: handFx, ruleHas
+  */
   // ---- things that follow a driver (plan step L1; the owner's observations 97 and 141: "an animation is values, never code: a driver,
   // a follower, a mapping"). The rules are the motion engine's (templates/motion.js, PORTAL.motion: pure); this lays their answer on
   // the drawing, as `stepShow` lays a step's. It stands outside the app's marks: a downloaded file plays what the app plays.

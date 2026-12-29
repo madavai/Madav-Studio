@@ -105,6 +105,14 @@ uses screen.js: say
   - Another script with such an object gets its list by the field `state` in its row of `engine/scripts.json`.
   - One more such place in the editing screen, on neither list nor door: `SL.held`. `head.js` offers `SL` (how a dashboard's screen keeps) and asks for its `held` as it keeps; `dashtable.js` puts `held` there while a tile's own thing is in hand.
     Whoever takes out one of the two hands `held` over with `SL`.
+- **The chart engine's files speak to each other through `PORTAL` too**, and their doors say it: `offers on PORTAL: beside` (what this file hangs there and another file of the script asks for) and `uses on PORTAL beside.js: beside`.
+  - It is switched on by the field `through` in the script's row of `engine/scripts.json`, and is held as the other lines are. A second name is followed (`var P = PORTAL`, `var P = (window.PORTAL = window.PORTAL || {})`, `var P = a && PORTAL`), also from file to file (`LOOKS = PORTAL.cards` of `window.js`).
+    A place where `PORTAL` is handed on whole is red, with its line. Not seen, and not said: `window["PORTAL"].x`, `"x" in PORTAL`, `w.PORTAL.x` after `var w = window`, `window.parent.PORTAL.x`.
+  - The names are those of the bridge's list, and only what goes from file to file inside this script. "offers on PORTAL: nothing" does not say that nobody asks: what other scripts ask of a file stands in `what-goes-through-the-bridge.md`.
+- **The chart engine has such an object too, `LIVE`** (which tab, step, view and engines show), made by `PORTAL.kpiLiveOf` in `model.js`: 29 fields, 19 of them touched by more than one file, 3 put there by more than one (29 December 2026).
+  `old-studio/engine/state-views-lib-widgets.txt` names them. `model.js` reaches it in other functions through `PORTAL.kpiLiveOf()` and `PORTAL.kpiLive`: the field `stateBy` in the script's row names those two ways, and what is put and read by them is counted.
+  Six places stand at the foot, with file and line: line 211 of `model.js` hands `LIVE` out, and `standing.js` puts field names together. Every field has a file that puts it. Other scripts reach it too: who, says the bridge's list under `kpiLive` and `kpiLiveOf`.
+- **A "set by" says that a name is given another value, not that what lies in it is changed**: `layout[x] = d` or `EXPORT[id] = …` of another file stands in its door as a use alone.
 - **One such name is known**: `cells.js`, a part of the canvas, uses `apartBy3`, which nobody there declares. It is an old fault, mended after the move (step 293). It stands under `nobodyDeclares` in the one list, with its step.
   The check passes over what stands there, and is red for a line that is no longer true: the line goes out with the mend.
 - **The show starts and ends in two files.** `start` in `show.js` fills what `stop` in `shapes.js` empties (`on`, `solo`, `soloL`, `DE`, `auto`, `bar`, `ctl`, `nav`), which is why so many names of `present.js` are "set by" another file: 41 names, in 60 lines.
@@ -112,6 +120,12 @@ uses screen.js: say
 - **A door does not say who writes a field of an offered thing.** In the show: `show` (by `pview.js`, `map.js`, `shapes.js`, `export.js`), `PG` (`paper.js`), `parts` (`pages.js`, `deck.js`), `built` (`shapes.js`), `ctl` (`show.js`) and `PAGES` (`export.js`).
 - **A door is no rule.** The page carries a mark of six files that say what a formula answers (`RULED` in `engine/build/portal.py`; `formula.js` and `cells.js` are parts of the canvas), and a kept source is worked out anew when that mark changes.
   `portal.py` reads the six without their door, so a door there changes neither the mark nor the page. A change below the door still does.
+- **What the doors of the canvas do not say** (steps 25 and 26; whoever takes out one of these files reads it here):
+  - `formula.js` and `cells.js` are closed functions of their own, so their doors name nothing. They reach the canvas through `PORTAL.formula`, `PORTAL.cells` and `PORTAL.canvas`.
+    `tables.js` reads their rules as it loads, and hands `LIMITS`, `RUNS_ON` and a few cleaners back to both through `reads(...)`.
+  - `guides.js` makes `PORTAL.canvas`; `grow.js`, `window.js`, `forms.js` and `ownforms.js`, read after it, hang their names on it.
+  - `objects.js` fills the list `PRESETS` of `model.js` with the names of the shapes as it loads. The name keeps its value, so no "set by" says it.
+  - What a downloaded file leaves out begins in one file and ends in another: `guides.js` to the top of `window.js`, and the end of `window.js` to the top of `ownforms.js`. `grow.js` and `forms.js` lie in it whole.
 - **A door adds lines at the top of its file.** The lines a plan's step or `where-every-file-goes.md` names are counted without the door.
 - **The shell.** `shell/languages.js` is no part of the joined script: it is a script of its own (`shell-words`) that shares no name with the 20 files and hands its lists over by one call, `PORTAL.shell.lang.give` (`speak.js`). It has no door.
   Several files write into the same lists and tables without giving the name another value (`ROUTES`, `VIEWS`, `pagesData`, `slideList`, `decks`): a door shows who uses them, not who fills them. Whoever takes one of these files out looks for that by hand.

@@ -1,3 +1,16 @@
+  /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+  offers: figsDrawn, HAND, slideItem
+  offers on PORTAL: nothing
+  uses model.js: LIVE, view
+  uses lines.js: clean, newId
+  uses kpi.js: ASD, at, copy, EXPORT, fNow, kpi, layout, STDBY, tabsOf, wearK
+  uses hand.js: GRID
+  uses heads.js: nameOf
+  uses reading.js: lateAll, overOf
+  uses window.js: tileTb
+  uses on PORTAL tables.js: tables
+  uses on PORTAL model.js: farWake
+  */
   // ---- a dashboard handed on (step HD1 of the ten; the owner's points B77 and B78): its tiles as the things of a slide, and the figures each
   // shows as a sheet of a workbook. Asked by Put on a slide, by the slides made from the whole dashboard and by its spreadsheet file.
   //   slideItem(it)   a tile as the shell lays it on a slide (`slides.put`, `slides.fromDash`): a chart alive (`far`: this page's, its form

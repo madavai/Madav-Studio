@@ -1,3 +1,25 @@
+  /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+  offers: pivotForm, pvCards, pvCarry, pvDay, pvFig, pvIn, pvKnown, PVSTOOD, pvWhy, VDIMS
+  offers on PORTAL: nothing
+  uses model.js: C, D, DF (set), DIM, DIMS, eff, env, h, has, LIVE, MEAS, MI, root, view, X
+  uses lines.js: clean, cube, isOn, keyFn, LENS, low, own, pick, press, ruleSays, text
+  uses times.js: timed
+  uses ways.js: wyPivot
+  uses apiece.js: EACHM, EACHP, itself, keysOf, lineAt, pvPer
+  uses forms.js: hdAgain
+  uses more.js: later
+  uses kpi.js: apply, at, copy, DRY, EXPORT, layout, said
+  uses hand.js: dashTell, editOn, HOLD
+  uses heads.js: coreOk, ownMeasures
+  uses reading.js: board, bookData, openLines, RECS, ROWSOF
+  uses markmenu.js: markOf
+  uses on PORTAL figures.js: figures
+  uses on PORTAL ledger.js: ledger
+  uses on PORTAL columns.js: columns
+  uses on PORTAL model.js: overRoot
+  set by options.js: PVSTOOD. Why: on while a tile is drawn for a downloaded file, so that a pivot table stands whole in it. Taken apart: the drawing
+    for a file says so to the pivot table.
+  */
   // ---- the pivot table (step PT1; the owner, 23 December 2026: "the pivot table is not dynamic in our dashboards"; decisions 9696 to
   // 9719). Its rules are pure and stand after the shell (templates/pivot.js, PORTAL.pivot; templates/periods.js, PORTAL.periods): what is
   // kept (`pv`, the four boxes), a pivot kept before read, the tree of rows and columns, every figure and how it is shown. This part

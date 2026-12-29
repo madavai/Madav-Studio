@@ -1,3 +1,8 @@
+  /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+  offers: BOOK, book, bookPeek, bookSheet, bookTable, bookUsed, boxOf, boxSay, figWords, gridTable, nfCode, xun
+  uses model.js: G, HEX, LIMITS, line, r2, words
+  uses tables.js: colAZ, colNo, fmLex, fmSay, fmShift, FORMULA, NF_FR, numSay, refSay, SIDES, table, tdfmt, tdOf, tfig, tfmt, tnum, tput
+  */
   // ---- a spreadsheet's table brought in whole (plan step N15f; the owner's observation 85: "a table with all formulas, design,
   // filters, and everything prepared in [a spreadsheet program] is uploaded here and/or copied and pasted here, and it works with all
   // the details"). The reader is the app's own: a workbook's parts are text, read here by fixed rules (nothing of the file is ever run,

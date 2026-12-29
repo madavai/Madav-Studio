@@ -1,3 +1,7 @@
+  /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+  offers: nothing
+  offers on PORTAL: sviews
+  */
   // ---- the same tools on a slide's charts as on a dashboard (plan step U9; the owner's observation 91: "the same top-bar tools on both"):
   // what a saved view of a slide holds and applying one, as values. Pure rules: no page, no screen, no
   // store. A saved view's name, how many a page keeps and what a filter is are the dashboard's own rules, kept here once: the engine's saved

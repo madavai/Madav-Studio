@@ -1,3 +1,7 @@
+/* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+offers: nothing
+offers on PORTAL: columns
+*/
 // The lines as columns, added in the same order (plan step PF4; the deep review's D2, docs/history/performance-deep-review.md part 5; the
 // owner's observation 276: "make this application work super fast ... keeping data 100% accurate on numbers and quality"). Pure: values
 // in, values out; nothing here names a page, a screen or a store, and nothing goes by the clock. A page's list of every line is read once

@@ -1,3 +1,6 @@
+/* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+offers: nothing
+*/
 // The formula rules (PORTAL.formula; step DA4a1 of docs/plan-data.md, Part A, A7: "One engine: the table engine of slides and
 // dashboards is the one sheet engine; its formula rules move into one file read by all three surfaces"). The owner, 21 December 2026:
 // "Allow this one move": the rules of a table's formulas (plan step N15c) stand here, moved word for word out of

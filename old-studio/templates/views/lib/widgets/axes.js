@@ -1,3 +1,9 @@
+/* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+offers: nothing
+offers on PORTAL: axes, mixDraw
+uses on PORTAL plot.js: plot
+uses on PORTAL coldraw.js: flow, flow.runs
+*/
 // The scales of a chart with two of them, and the drawing of Combined (step R-Drawn-3, point C20; decisions 10254 to 10258): one code for the app's charts and for
 // a downloaded page's. Pure: values in, values and elements out; no engine, no page of its own. The other charts take the same rule with their axes (point C5).
 //

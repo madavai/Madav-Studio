@@ -1,3 +1,11 @@
+/* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+offers: nothing
+offers on PORTAL: colDraw, flow, flow.runs, spark
+uses on PORTAL figures.js: figures
+uses on PORTAL plot.js: plot
+uses on PORTAL beside.js: beside
+uses on PORTAL axes.js: axes
+*/
 // Columns, a line and an area, split or not, with a second line, a target, a what-if, a trend and their scale: one drawing for the app's
 // charts and for the downloaded page's (HTML first; F108, F109 and F111: the page had four drawings of its own, and each knew less than the app's).
 // It counts nothing and knows no page: it is handed what is counted and how the place that draws says, marks and presses things.

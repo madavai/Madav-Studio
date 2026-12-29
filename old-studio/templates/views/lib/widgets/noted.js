@@ -1,3 +1,17 @@
+  /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+  offers: noted, ntCut, ntGrow, ntOver, SEEN
+  offers on PORTAL: nothing
+  uses model.js: C, D, DIM, DIMS, eff, env, MEAS, NODIM, num
+  uses lines.js: apart, bareCur, clean, cube, hidOf, keyFn, LENS (set), lensMake, OVER, OWNIO, text
+  uses times.js: isT, tmCan, tmDays, tmDim, tmOwn
+  uses pivots.js: pvFig
+  uses kpi.js: copy, derive, DRY (set), kpi
+  uses reading.js: askOf, BOOK, bookData
+  uses on PORTAL figures.js: figures
+  uses on PORTAL ledger.js: ledger
+  uses on PORTAL plot.js: plot
+  uses on PORTAL beside.js: beside
+  */
   // ---- what the line under a chart compares (PORTAL.notice; step FF3, observation 553 and point F698): the figures the tile itself is drawn from, never a count of its own.
   // The one drawer is run dry (`DRY`) up to the lines it would count (`SEEN`): its filters, the page's, a level gone down to, a controller it follows, all as drawn. Then:
   //   over time     (by day, week, month, quarter, year, or a year beside another) its whole, a figure a period as its axis has them, every year in its place

@@ -1,3 +1,38 @@
+  /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+  offers: aboutBox, aboutFrom, aboutOwn, askOf, BDN, board, BOOK, bookData, came, closeAbout, ENG, ideaLater, lastKeep, LATE, lateAll, lateStood,
+    litCan, members, openAbout, openLines, overOf, RECS, ROWSOF, seatsOf, tileDraw
+  offers on PORTAL: nothing
+  uses model.js: adds, C, D, DF, DIM, DIMS, env, h, has, LIVE, M0, MAX, MEAS, MI, num, root, SAYS, size, view, WHATS, WS, X, XA
+  uses lines.js: apart, auto, bareCur, clean, cube, CUBES, fits, keyFn, LENS (set), lensMake, low, newId, OVER, own, show, text, titled, titleSay,
+    titleWay, under
+  uses times.js: isT, timed
+  uses ways.js: wyKey
+  uses forms.js: skX, STEER, tabOf
+  uses pivots.js: pvFig
+  uses kpi.js: apply, ASD, at, barPaint, can, canV, capRow, CARM, CMPAGE, copy, cur, DRY (set), DS, EXPORT (set), fill, filtSig, fNow, here, init,
+    isFree, JARM, joinList, kpi, layout, LKFLY, lookRow, looksUp, migrate, migrated, mvSt, ONEV (set), ORD (set), pageLend, PL, playing, remKept,
+    remOpen, REMS, REMW (set), roomWhy, seat (set), SEED (set), SEEDBY (set), seedDesc, seedId, SEEDJ (set), SEEDNM, seedOf, SEEDSG (set), seeLend,
+    standardItems, state, STD (set), STDBY (set), stepLay, stepNow, stepsLend, stepSt, stepStrip, STRIP, tabNow, tabOrd, tabsOf, tabStrip, tabsUp,
+    views, wearK, wearPaint, wide, widthOf
+  uses twotabs.js: farHeard
+  uses hand.js: byCol, canHand, colList, dashTell, editOn, GRID (set), handles, hands, HOLD, monthsN, sel, slidesOf, TBED, unselect
+  uses heads.js: asForm, coreOk, dashTargets, dress, farAgain, fileName, foreign, formsOf, fText, heard, IDEA_PV, ideaCome, lineRow, LIVEAT, liveNow,
+    nameOf, oddOf, oddPut, oddRight, picks, quickTools, saidOf, showsOf, sizeOf, stdDesc, stdForms, takeIn, untake
+  uses noted.js: noted
+  uses several.js: inMany, manyOn, tabLeft
+  uses markmenu.js: rightOn
+  uses standing.js: standOf
+  uses way.js: wayNow, wayPrint, wayPut
+  uses window.js: BKCMP, BKHOLD, BKKIND, blockShow, fxOn, openFigures, tcOf, TFS, THING
+  uses handon.js: figsDrawn
+  uses options.js: carryDef, openWin, optsOf, OVSTOOD, putOpt, shape
+  uses on PORTAL places.js: places
+  uses on PORTAL dsteps.js: dsteps
+  uses on PORTAL figures.js: figures
+  uses on PORTAL ledger.js: ledger
+  uses on PORTAL beside.js: beside
+  uses on PORTAL model.js: atlas, farNode, farWake, overRoot
+  */
   // ---- About this data (the owner chose "data quality panel" and "data dictionary"): one window on every page of the engine.
   // Quality: what is off in the page's data, found by fixed rules over every line (not only what the filters show): a grouping
   // not given, a figure below zero or of zero, a month with nothing, a latest month much thinner than those before it, lines

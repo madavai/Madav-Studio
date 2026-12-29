@@ -1,3 +1,7 @@
+/* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+offers: nothing
+offers on PORTAL: tables
+*/
 // A table on a dashboard as on a slide (plan step U3b; the owner's observation 110: "We agreed to have the same as the slide with table
 // insert with mouse drag and drop and all of its capabilities on the right panel"; rules first, observation 108). Nothing here names a
 // screen or touches a page: values in, values out, so a slide and a dashboard ask the same rules.

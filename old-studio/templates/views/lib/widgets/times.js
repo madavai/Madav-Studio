@@ -1,3 +1,11 @@
+  /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+  offers: calcWord, isT, SYF, timed, timely, tmBy, tmCan, tmDays, tmDim, tmFn, tmG, tmGroup, tmOwn, tmPairs, tmRaw, tmStill, tmSy
+  offers on PORTAL: nothing
+  uses model.js: C, CALC, CALC1, D, DIM, env, MI, NODIM, X
+  uses lines.js: LAG, low
+  uses ways.js: ways
+  uses on PORTAL ledger.js: ledger
+  */
   // ---- a date by its day, week, month, quarter or year, and this year beside last year (step CP1b, points C2 and C40; the owner: "Days by week, quarter or
   // year, and back"). The periods are the pivot's own (PORTAL.periods): nothing here counts a week. What a chart keeps beside its fields:
   //   pg   { <a date field of it>: "y" | "q" | "m" | "w" | "d" }, only where it is not what the field is by itself (its months; its days where its names are days)

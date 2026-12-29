@@ -1,3 +1,7 @@
+/* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+offers: nothing
+offers on PORTAL: pieTwo
+*/
 // A pie whose small slices stand in a second one (step CP2a, point C39; the owner, 23 December 2026: "Chart types: I need every
 // capability"): the first pie names the large slices and holds the rest as one, Others; a second pie, or a bar, beside it shows what Others
 // is made of; two lines join the two. Every share is a share of the whole, in both. Rules and drawing in one place, asked by the engine
