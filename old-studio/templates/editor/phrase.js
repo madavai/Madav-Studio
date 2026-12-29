@@ -1,3 +1,11 @@
+    /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+    offers: phAbout, phBox, phLang, phPlace
+    uses head.js: BLK, colon, E, el, IC, icon, P, T
+    uses screen.js: say
+    uses insert.js: addAt
+    uses drawing.js: chEng, chPages, chPlace
+    uses blocks.js: blkAdd, blkCan, blkSeed
+    */
     // ---- the phrase box (plan step L6; the owner's observations 97, 156 and 157: "a phrase box read by fixed rules ('racing bars of cost
     // by CoE by month' picks a block and fills its slots)"; "the phrase box is one field inside the living blocks' gallery"; idea 1, "a
     // sentence box that suggests only the words it knows ... and shows what it will make before placing it"). One field at the top of the

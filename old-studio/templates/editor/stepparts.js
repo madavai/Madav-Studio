@@ -1,3 +1,10 @@
+    /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+    offers: ptAt, ptLargest, ptMarks, ptNode, ptPress, ptPut, ptRow, ptStep
+    uses head.js: C, colon, E, el, IC, icon, O_DASH, objOf, T
+    uses screen.js: say, sayOwn
+    uses steps.js: inStep, MENU, menuAt, stepEdit, stepIds, stepObj
+    uses dashpanel.js: dStepIn
+    */
     // ---- a step points at a part (plan step ST2; the owner's observations 174, "S3 point at one part", and 235, "Hide, come back"). With a
     // step in hand a click on a mark of a chart, a table's row or a block's member puts that part in the step (the thing too), again takes it
     // out; a click on its ground puts the whole thing in (its parts let go). Without a step in hand a click on a mark stays the chart's (`e.wgMark`).

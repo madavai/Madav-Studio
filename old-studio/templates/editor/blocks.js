@@ -1,3 +1,17 @@
+    /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+    offers: bkGet, bkNow, bkPut, bkSig, blkAdd, blkCan, blkCard, blkDesign, blkFigCards, blkSeed, blkWin, chAlive
+    uses head.js: BK_IC, BLK, bringIn, C, colon, coreOn, cv, E, edit, el, IC, icon, MO, O_DASH, objOf, P, pal, prefs, prefsPut, preview, T, TOKN
+    uses screen.js: say
+    uses dash.js: dashCtx, dashPlace, dashSaid, dashSay
+    uses insert.js: addAt, iconThemeCols
+    uses drawing.js: chartWin, chEng, chFull, chOptRows, chPages, wgRoot
+    uses gestures.js: choose, inSlide
+    uses steps.js: MENU, menuAt, menuShut
+    uses motion.js: ownSlide
+    uses phrase.js: phBox, phPlace
+    uses panel.js: colourEdit, one1, paintPanel, tokOf
+    uses dashpanel.js: dColourDef, dFresh
+    */
     // ---- living blocks (plan step L4; the owner's observation 97: "a gallery of living blocks filled from data"; kept simple: "Living
     // blocks and controllers are chips of the insert bar that exists; a block's figures are chosen in the chart's own chooser… A thing
     // comes alive in one or two clicks from a preset"). On a slide of one's own alone, as a controller. The Blocks chip opens the

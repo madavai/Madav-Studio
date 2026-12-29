@@ -1,3 +1,9 @@
+    /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+    offers: ftGet, ftSecs, ftSet
+    uses head.js: C, coreOn, E, P
+    uses screen.js: say
+    uses panel.js: fontList, fontStack, paintPanel
+    */
     // ---- a chart that is a table, on a dashboard or on a slide: the card Colour by value every table of cells has (PORTAL.tcards), asked for the
     // sheet the engine makes of what the table shows (PORTAL.tablook), one column at a time (step GF1b; point B56). It writes the tile's look alone:
     // the rules, by the columns' own names, through the engine's one writer of a chart's option (`cv`). No rule of a colour stands here.
