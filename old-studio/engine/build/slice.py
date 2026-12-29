@@ -69,6 +69,9 @@ SCRIPTS = (
     ("shell-said", "said.js"),             # what is said for a moment, at the foot (EN9): a chart's head says it in the app and in a file by one maker
     ("shell-reorder", "reorder.js"),       # the one drag (EN10): the eye list's rows put in another order, in the app and in a file
     ("shell-looks", "looks.js"),           # a block's and a thing's looks, asked by the canvas
+    ("shell-cutblocksrecordspacestock", "blocks-records-pace-stock.js"),
+    ("shell-cutblocksbudgetburndown", "blocks-budget-burn-down.js"),
+    ("shell-cutblocksforecastoutlier", "blocks-forecast-outlier.js"),
     ("shell-blocks", "blocks.js"),         # the living blocks (L4)
     ("shell-figs", "figs.js"),             # figures as a thing writes them, asked by the canvas
     ("shell-living", "living.js"),         # figures that count by themselves in words

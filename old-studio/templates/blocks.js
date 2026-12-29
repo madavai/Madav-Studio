@@ -1819,21 +1819,14 @@
     if (!M && n < 2) return null;
     return { across: F.m, up: M ? M.m : "Δ " + F.m, own: !!M, list: rows.map(function (r, i) { var U = M ? moreRow(F, 0, r.n) : null; return { n: r.n, i: i, x: whole(r), xs: wsay(r), y: U ? whole(U) : (r.v[n - 1] || 0) - (r.v[0] || 0) }; }) };
   }
-  function zs(a) { var m = a.reduce(function (s, x) { return s + x; }, 0) / Math.max(1, a.length), sd = Math.sqrt(a.reduce(function (s, x) { return s + (x - m) * (x - m); }, 0) / Math.max(1, a.length)); return a.map(function (x) { return sd ? (x - m) / sd : 0; }); }
-  function apart(P) {
-    if (!P || P.list.length < 3) return -1; var zx = zs(P.list.map(function (p) { return p.x; })), zy = zs(P.list.map(function (p) { return p.y; })), best = -1, d0 = -1;
-    P.list.forEach(function (p, i) { var d = zx[i] * zx[i] + zy[i] * zy[i]; if (d > d0 + 1e-9) { d0 = d; best = i; } }); return d0 > 0 ? best : -1;
-  }
-  function median(a) { var b = a.slice().sort(function (x, y) { return x - y; }), n = b.length; return n ? (n % 2 ? b[(n - 1) / 2] : (b[n / 2 - 1] + b[n / 2]) / 2) : 0; }
-  function quads(P) { return { x: median(P.list.map(function (p) { return p.x; })), y: median(P.list.map(function (p) { return p.y; })) }; }
+  // blocks-forecast-outlier.js stands in a file of its own (step 38); what is asked of it here goes through the bridge
+  function apart(P) { return G.PORTAL.cutBlocksForecastOutlier.apart.apply(this, arguments); }
+  function civil(y, m, d) { return G.PORTAL.cutBlocksForecastOutlier.civil.apply(this, arguments); }
+  function quads(P) { return G.PORTAL.cutBlocksForecastOutlier.quads.apply(this, arguments); }
   var DD = /^(\d{4})-(\d{2})-(\d{2})$/, MK = /^(\d{4})-(\d{2})$/;
   function daysTo(F, dd) {
     var d = DD.exec(dd || ""), last = MK.exec(F && F.months.length ? F.months[F.months.length - 1] : ""); if (!d || !last) return null;
     return civil(+d[1], +d[2], +d[3]) - civil(+last[1], +last[2] + 1, 1) + 1;      // the latest month's last day is the day before the next month's first
-  }
-  function civil(y, m, d) {                                            // the days from 1 March of year 0 to a date of the calendar, by arithmetic alone
-    y += Math.floor((m - 1) / 12); m = ((m - 1) % 12 + 12) % 12 + 1; if (m <= 2) y--; var era = Math.floor(y / 400), yoe = y - era * 400, mp = (m + 9) % 12, doy = Math.floor((153 * mp + 2) / 5) + d - 1;
-    return era * 146097 + yoe * 365 + Math.floor(yoe / 4) - Math.floor(yoe / 100) + doy;
   }
   function ticks(g, out, S, xs, y, z) {                                 // the months (or members) named under their places, as many as there is room for
     var N = S.names.length, room = N > 1 ? Math.abs(xs[1] - xs[0]) : g.bw, every = Math.max(1, Math.ceil((z * 0.6 * 4) / Math.max(1, room)));
@@ -2239,19 +2232,11 @@
     L.forEach(function (x) { var before = c; c += x.v; x.cum = c / sum; if (before / sum < 0.8 - 1e-9) few++; });
     return { list: L, sum: sum, few: few };
   }
-  function lampOf(q, F) {
-    var rows = F.rows.slice(0, 10), n = F.months.length, fig = function (r) { return n >= 1 ? r.v[n - 1] || 0 : whole(r); }, out = {};
-    if (q && q.tg > 0) { rows.forEach(function (r) { var v = fig(r); out[r.n] = v >= q.tg ? "ok" : v >= q.tg * 0.9 ? "warn" : "bad"; }); return { by: "tg", st: out }; }
-    var R = rows.map(function (r, i) { return { n: r.n, v: fig(r), i: i }; }).sort(function (a, b) { return b.v - a.v || a.i - b.i; }), N = R.length;
-    R.forEach(function (x, j) { out[x.n] = j < Math.ceil(N / 3) ? "ok" : j < N - Math.floor(N / 3) ? "warn" : "bad"; }); return { by: "rank", st: out };
-  }
+  // blocks-records-pace-stock.js stands in a file of its own (step 38); what is asked of it here goes through the bridge
+  function lampOf(q, F) { return G.PORTAL.cutBlocksRecordsPaceStock.lampOf.apply(this, arguments); }
+  function rateOf(F) { return G.PORTAL.cutBlocksRecordsPaceStock.rateOf.apply(this, arguments); }
+  function stockOf(q, F) { return G.PORTAL.cutBlocksRecordsPaceStock.stockOf.apply(this, arguments); }
   function starsOf(q, F) { var V = Math.max(0, F.all.v), tg = aim(q, F); return { of: 5, tg: tg, r: tg > 0 ? Math.round(Math.min(5, 5 * V / tg) * 10) / 10 : 0 }; }
-  function monthDays(key) { var m = MK.exec(key || ""); return m ? civil(+m[1], +m[2] + 1, 1) - civil(+m[1], +m[2], 1) : 0; }
-  function rateOf(F) {
-    var n = F.months.length, key = n ? F.months[n - 1] : "", d = monthDays(key); if (!d) return null;
-    var v = F.tot.v[n - 1] || 0, day = v / d, big = Math.abs(day), span = big >= 1 || !v ? "day" : big * 7 >= 1 ? "week" : "month", per = span === "day" ? day : span === "week" ? day * 7 : v;
-    return { day: r3(day), per: r3(per), span: span, days: d, month: F.names[n - 1] || key, v: v, s: F.tot.s[n - 1] || "" };
-  }
   function oneIn(q, F) {
     var P2 = parts(F, LIM.rows), L = P2.list, sh = 0, nm = "";
     if (L.length >= 2 && P2.sum > 0) { var b = L.slice().sort(function (a, c) { return c.v - a.v || a.i - c.i; })[0]; sh = b.v / P2.sum; nm = b.n; }
@@ -2262,12 +2247,6 @@
     var L = parts(F, 6).list.filter(function (x) { return x.v > 0; }); if (L.length < 2) return null;
     var order = L.slice().sort(function (a, b) { return a.v - b.v || a.i - b.i; }), mx = order[order.length - 1].v;
     return { list: L, order: order, full: nice(mx), max: mx };
-  }
-  function stockOf(q, F) {
-    var n = F.months.length, a = Math.max(0, n - 3), sum = 0, m = 0; if (!n) return null;
-    for (var j = a; j < n; j++) { var d = monthDays(F.months[j]); if (d) { sum += (F.tot.v[j] || 0) / d; m++; } }
-    if (!m) return null; var pace = sum / m, on = q && q.tg > 0 ? q.tg : Math.max(0, F.all.v); if (!(pace > 0) || !(on > 0)) return null;
-    return { on: on, pace: r3(pace), days: Math.round(on / pace * 10) / 10 };
   }
   function lit(k, flat) { return k == null || flat ? 1 : c01(k); }
   function clock(f) { var mn = Math.floor(c01(f) * 24 * 60 + 1e-6), h = Math.floor(mn / 60) % 25; return (h < 10 ? "0" : "") + h + ":" + ((mn % 60) < 10 ? "0" : "") + (mn % 60); }
@@ -3103,8 +3082,7 @@
   //                     the members, and not all ending in the same word (a label such as "… team"); a figure of 1 to 5 is said as stars
   var WL16 = ["lever", "zoom", "morph", "story", "ticks"], WL17 = ["queue", "burn", "cards", "relay", "bench", "spend", "drain", "even", "snow", "pace", "bucket", "basket", "reviews"];
   WL16.forEach(function (k) { LBF[k] = "story"; }); WL17.forEach(function (k) { LBF[k] = "work"; });
-  var WP0 = 20, MORPH = 24, QUEUE = 30, CARDS = 24, BENCH = 30, MON3 = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  var STATUS = [/^(to ?do|backlog|new|open|queued|planned|waiting)\b/i, /^(doing|in progress|progress|active|in review|review|testing|started|working)\b/i, /^(done|closed|resolved|complete|completed|finished|shipped)\b/i];
+  var WP0 = 20, MORPH = 24, QUEUE = 30, CARDS = 24, BENCH = 30;
   function wpOf(q) { return q && fin(q.wp) ? Math.max(-50, Math.min(50, Math.round(q.wp))) : WP0; }
   function leverOf(q, F, k) {
     var fp = P.fileplay; if (!fp || !fp.what) return null; var pct = Math.round(wpOf(q) * (k == null ? 1 : c01(k))), f = fp.what([["all", F.m || ""]], [pct]).f;
@@ -3138,21 +3116,16 @@
   }
   // a running total as it runs: a month below zero brings it down (step HF9, point F417)
   var NOTUP = "The figures so far come to nothing above zero.";
-  function runOf(v) { var c = 0; return v.map(function (x) { c += x || 0; return r3(c); }); }
-  function burnOf(q, F) {
-    var n = F.months.length; if (n < 2) return null; var run = runOf(F.tot.v), scope = q && q.tg > 0 ? q.tg : nice(run[n - 1] * 1.2); if (!(scope > 0)) return null;
-    var left = run.map(function (c) { return r3(Math.max(0, scope - c)); }), ideal = F.months.map(function (_, j) { return r3(scope * (1 - (j + 1) / n)); });
-    return { high: Math.max.apply(null, left.concat([scope])), scope: scope, left: left, ideal: ideal, end: left[n - 1], ahead: left[n - 1] <= ideal[n - 1] + 1e-9 };
-  }
-  function statusOf(nm) { for (var c = 0; c < STATUS.length; c++) if (STATUS[c].test(String(nm).trim())) return c; return -1; }
-  function cardsOf(F) {
-    var R = F.rows.map(function (r) { return { r: r, c: statusOf(r.n) }; }).filter(function (x) { return x.c >= 0; }), cols = [];
-    if (R.length < 2 || R.length * 2 < F.rows.length) return null; R.forEach(function (x) { if (cols.indexOf(x.c) < 0) cols.push(x.c); }); if (cols.length < 2) return null; cols.sort();
-    var n = Math.max(1, F.months.length), real = []; for (var j = 0; j < n; j++) real.push(cols.map(function (c) { return R.filter(function (x) { return x.c === c; }).reduce(function (a, x) { return a + (F.months.length ? x.r.v[j] || 0 : whole(x.r)); }, 0); }));
-    var by = real.map(function (b) { return b.map(function (v) { return Math.max(0, v); }); });      // `real`: what a column holds, said over it; `by`: the cards it can show
-    var busy = Math.max.apply(null, by.map(function (b) { return b.reduce(function (a, v) { return a + v; }, 0); }).concat([1e-9])), per = busy / CARDS;
-    return { cols: cols.map(function (c) { var nm = R.filter(function (x) { return x.c === c; })[0].r.n; return { c: c, n: nm }; }), by: by, real: real, cards: by.map(function (b) { return b.map(function (v) { return Math.round(v / per); }); }), per: r3(per), n: n };
-  }
+  // blocks-budget-burn-down.js stands in a file of its own (step 38); what is asked of it here goes through the bridge
+  function bucketOf(F) { return G.PORTAL.cutBlocksBudgetBurnDown.bucketOf.apply(this, arguments); }
+  function burnOf(q, F) { return G.PORTAL.cutBlocksBudgetBurnDown.burnOf.apply(this, arguments); }
+  function cardsOf(F) { return G.PORTAL.cutBlocksBudgetBurnDown.cardsOf.apply(this, arguments); }
+  function drainOf(q, F) { return G.PORTAL.cutBlocksBudgetBurnDown.drainOf.apply(this, arguments); }
+  function evenOf(q, F) { return G.PORTAL.cutBlocksBudgetBurnDown.evenOf.apply(this, arguments); }
+  function paceOf(q, F) { return G.PORTAL.cutBlocksBudgetBurnDown.paceOf.apply(this, arguments); }
+  function runOf(v) { return G.PORTAL.cutBlocksBudgetBurnDown.runOf.apply(this, arguments); }
+  function snowOf(F) { return G.PORTAL.cutBlocksBudgetBurnDown.snowOf.apply(this, arguments); }
+  function statusOf(nm) { return G.PORTAL.cutBlocksBudgetBurnDown.statusOf.apply(this, arguments); }
   function relayOf(F) { var P2 = parts(F, 6), L = P2.list, sum = P2.sum; if (L.length < 2 || !(sum > 0)) return null; var c = 0; L.forEach(function (x) { x.a = c / sum; c += x.v; x.b = c / sum; }); return { list: L, sum: sum, longest: L.reduce(function (b, x) { return x.v > b.v ? x : b; }, L[0]) }; }
   function benchOf(q, F) {
     var V = Math.max(0, F.all.v), cap = q && q.tg > 0 ? q.tg : target(q, F); if (!(cap > 0) || !(V > 0)) return null; var full = Math.min(BENCH, Math.round(BENCH * V / cap));
@@ -3160,39 +3133,6 @@
     return { seats: BENCH, full: full, cap: cap, v: V, list: L, by: by };
   }
   function spendOf(F) { var P2 = bigFirst(F, 6); if (P2.list.length < 2 || !(P2.sum > 0)) return null; var h = deal(P2.list, P2.sum, 100); return { list: P2.list, of: h }; }
-  function monthOn(key, m) { var M = MK.exec(key || ""); if (!M) return ""; var t = +M[1] * 12 + (+M[2] - 1) + m; return MON3[t % 12] + " " + Math.floor(t / 12); }
-  function drainOf(q, F) {
-    var n = F.months.length; if (!n) return null; var run = runOf(F.tot.v), budget = q && q.tg > 0 ? q.tg : nice(run[n - 1] * 1.2); if (!(budget > 0)) return null;
-    var left = run.map(function (c) { return r3(budget - c); }), a = Math.max(0, n - 3), pace = F.tot.v.slice(a).reduce(function (s, v) { return s + (v || 0); }, 0) / (n - a), out = -1;
-    for (var j = n - 1; j >= 0 && left[j] <= 0; j--) out = j;      // spent, and not above nothing again since: a month below zero gives some back
-    if (out >= 0) return { budget: budget, left: left, pace: r3(pace), by: "spent", at: F.names[out], months: 0 };
-    if (!(pace > 0)) return { budget: budget, left: left, pace: 0, by: "lasts", at: "", months: 0 };
-    var m = Math.ceil(left[n - 1] / pace - 1e-9), on = monthOn(F.months[n - 1], m);
-    return { budget: budget, left: left, pace: r3(pace), by: "runs", at: on || "", months: m };
-  }
-  function evenOf(q, F) {
-    var n = F.months.length; if (n < 2) return null; var A, B, an, bn;
-    if (q && q.tg > 0) { A = runOf(F.tot.v); B = F.months.map(function () { return q.tg; }); an = F.m; bn = ""; }
-    else { if (F.rows.length < 2) return null; A = runOf(F.rows[0].v); B = runOf(F.rows[1].v); an = F.rows[0].n; bn = F.rows[1].n; }
-    var at = -1; for (var j = 0; j < n; j++) if (A[j] >= B[j] - 1e-9) { at = j; break; }
-    return { A: A, B: B, an: an, bn: bn, at: at, month: at >= 0 ? F.names[at] : "", by: q && q.tg > 0 ? "target" : "rows" };
-  }
-  function snowOf(F) {
-    var n = F.months.length; if (n < 2) return null; var run = runOf(F.tot.v), i0 = run.findIndex ? run.findIndex(function (c) { return c > 0; }) : -1; if (i0 < 0 || i0 >= n - 1 || !(run[n - 1] > 0)) return null;
-    var g = Math.pow(run[n - 1] / run[i0], 1 / (n - 1 - i0)) - 1; return { run: run, grow: r3(g), last: run[n - 1], high: Math.max.apply(null, run) };
-  }
-  function paceOf(q, F) {
-    var n = F.months.length; if (!n) return null; var M = MK.exec(F.months[n - 1]), a = 0;
-    if (M) { for (var j = n - 1; j >= 0; j--) { var K = MK.exec(F.months[j]); if (!K || K[1] !== M[1]) break; a = j; } }
-    var done = M ? Math.min(12, +M[2]) : Math.min(12, n - a), so = F.tot.v.slice(a).reduce(function (s, v) { return s + (v || 0); }, 0); if (!(so > 0)) return null;
-    var per = so / Math.max(1, n - a), end = so + per * (12 - done), tg = q && q.tg > 0 ? q.tg : nice(end), on = end >= tg - 1e-9, rest = 12 - done;
-    return { so: r3(so), per: r3(per), end: r3(end), tg: tg, on: on, done: done, need: on || !rest ? 0 : r3((tg - so) / rest), short: on || rest ? 0 : r3(tg - so), year: M ? M[1] : "" };
-  }
-  function bucketOf(F) {
-    var n = F.months.length; if (n < 2 || F.rows.length < 2) return null; var I = F.rows[0], O = F.rows[1], c = 0;
-    var kept = F.months.map(function (_, j) { c += (I.v[j] || 0) - (O.v[j] || 0); return r3(c); });
-    return { inn: I, out: O, kept: kept, max: Math.max.apply(null, kept.map(Math.abs).concat([1e-9])) };
-  }
   function basketOf(F) { var P2 = bigFirst(F, 8); return P2.list.length >= 2 && P2.sum > 0 ? P2 : null; }
   function reviewsOf(F) {
     var ws = function (n) { return String(n).trim().split(/\s+/).filter(function (w) { return /[^\d&+\-–—.,;:!?'"“”()\/]/.test(w); }); }, R = F.rows.map(function (r, i) { return { n: r.n, v: whole(r), s: wsay(r), i: i, w: ws(r.n) }; }).filter(function (x) { return x.w.length >= 4; });

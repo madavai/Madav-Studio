@@ -5,9 +5,9 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 
 ## The count
 
-- **523 names** hang on the shared name.
-- **523 are still asked for** by an old script: 494 by their own name, 29 because the name they hang under is. This is what shrinks as the parts move.
-- 508 are still offered by an old script, 9 have moved. Of those that moved, **9 go through the bridge today**.
+- **527 names** hang on the shared name.
+- **527 are still asked for** by an old script: 498 by their own name, 29 because the name they hang under is. This is what shrinks as the parts move.
+- 508 are still offered by an old script, 13 have moved. Of those that moved, **13 go through the bridge today**.
 - 6 are offered by no script: the old page builder or a check writes them.
 
 ## How to read it
@@ -87,7 +87,11 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 | `core` | `core.js` | 37: `brand.js`, `bringin.js`, `chapters.js` and 34 more |
 | `core.tab` | `core.js` | 7: `chapters.js`, `shell/basket.js`, `shell/decks.js` and 4 more |
 | `currency` | `shell.html` | 4: `canvas/renderer.js`, `editor/drawing.js`, `shell/views.js` and 1 more |
+| `cutBlocksBudgetBurnDown` | moved, was `blocks-budget-burn-down.js` | 2: `blocks.js`, `workspace.js` |
+| `cutBlocksForecastOutlier` | moved, was `blocks-forecast-outlier.js` | 2: `blocks.js`, `workspace.js` |
+| `cutBlocksRecordsPaceStock` | moved, was `blocks-records-pace-stock.js` | 2: `blocks.js`, `workspace.js` |
 | `cutCanvasModelRounding` | moved, was `canvas/model-rounding.js` | 2: `canvas/model.js`, `workspace.js` |
+| `cutDiveGroupingComesNext` | moved, was `dive-grouping-comes-next.js` | 2: `dive.js`, `workspace.js` |
 | `cutHomeplanNumberWrittenSame` | moved, was `homeplan-number-written-same.js` | 2: `homeplan.js`, `workspace.js` |
 | `cutHomeplanWrittenFigureRead` | moved, was `homeplan-written-figure-read.js` | 2: `homeplan.js`, `workspace.js` |
 | `dashfit` | `dashfit.js` | 8: `present/export.js`, `present/pages.js`, `present/paging.js` and 5 more |
