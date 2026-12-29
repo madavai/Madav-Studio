@@ -329,8 +329,12 @@ No fault of the app was seen in these. **This part holds what has been seen so f
 - **When it is red**: Beside other runs. Right alone, 4 of 4, and with only the processor held busy, 10 of 10. With other points starting in the same run it was red in 6 of 9.
 - **Why**: The check is behind. It means to lift the button 20 thousandths of a second after pressing it. All points of a group are pressed by one program.
   That program stands still for a second when it starts another point. The lift is then sent too late, so the button is truly held, and the app counts on as it does for a held arrow.
-- **Is it the app?**: No. A click of 0.06 to 0.3 seconds was counted once in 49 of 49, on a page slowed 4 to 12 times or frozen for up to 1.5 seconds while the button was lifted.
-- **To see it**: Hold the pressing program still for half a second before each lift, with nothing else running. The same presses are red (a, b, d and e). With 0.3 seconds it is right.
+- **Is it the app?**: Not for this red. A click of 0.06 to 0.3 seconds was counted once in 49 of 49, on a page slowed 4 to 12 times or frozen for up to 1.5 seconds while the button was lifted.
+- **A fault of the app beside it, not mended (step 292)**: When the browser's own process, not the page, hangs for more than about half a second during a short click, the app counts on by itself.
+  Hung for 0.6 seconds, a click of 0.08 seconds counted 2 too many, 6 of 6 times; for 1 second, 5 to 7 too many. For 0.2 seconds it was right, 6 of 6. It was not seen to come by itself.
+  The lift carries its true time, and `holdStep` (`old-studio/templates/panel.js`, line 149) does not look at it.
+- **To see that fault**: With a figure in the Target, press More, stop the browser's main process 40 thousandths of a second later (`SIGSTOP`), lift at 80, and let it go on after 1 second (`SIGCONT`).
+- **To see the red**: Hold the pressing program still for half a second before each lift, with nothing else running. The same presses are red (a, b, d and e). With 0.3 seconds it is right.
 - **On the old Studio's own list**: Yes: `docs/handoff.md`, section 7, as one that is right alone and red now and then when the machine is busy.
 - **Red in the old Studio at `0bb31357` too**: Only while the machine is busy, there as here. Found on 29 December 2026 by the walkthrough of stage 1 (step 289).
 
