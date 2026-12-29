@@ -85,3 +85,5 @@ A big one, hard to undo or long discussed, has a page with its reasons in `docs/
 67. 28 December 2026: step 244 is approved, "Madav Studio link looks good", and the Studio's link stands in `CLAUDE.md` as the link where the owner tries the app: "yes".
 68. 29 December 2026: papers are not merged one by one: "my answers, status changes and decisions wait on your own branch, and go to main together with the next merged step". For every coordinator: "This approach applies to all coordinators ahead."
     Only a brief whose worker starts now, or a handover, goes at once. At the end of stage 2 the coordinator tells him how many merges were papers and how many were work.
+69. 29 December 2026: three workers at once, where their files do not meet: "Up to 3 for now". In stage 2 one worker a joined script, never two in one; the later doors start once step 10 is merged.
+    Five were weighed and wait for the seven-day limit, which resets on 30 December 2026: he can raise the number then. Step 289 is looked at early in stage 2: "Yes".
