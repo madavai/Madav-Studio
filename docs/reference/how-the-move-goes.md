@@ -133,6 +133,25 @@ uses screen.js: say
 - **Written by several scripts.** `kpiNames`, `land`, `recipes` and `phoneSheet.from` are written by more than one script, some while the page runs. The bridge hangs a name once: the step that moves one of them decides how it is kept.
 - **Inside a carried object.** The list knows the name, not what the object holds: a new function inside it (`exact.brandNew`) is not seen by the bridge. The reviewer of the moving step compares the object with the old one.
 
+## The owner's rules for the move
+
+They hold for every coordinator, worker and reviewer, in every stage. Each stands with his words in `docs/decisions.md`.
+
+| Rule | What it means | Decision |
+|---|---|---|
+| **Stability comes first** | Nothing is proposed or built that puts the stability of the Studio at risk. A proposal to the owner names its risk in detail, before anything else. | 74, 76 |
+| **The plan is followed** | The move and TypeScript come first, in the plan's order. A fault found on the way is written down as a step for after the move. Only a highly critical one is taken earlier, on his word. | 70 |
+| **Every change is tested** | GitHub runs the old Studio's unit checks on every pull request, and refuses a merge while a check is red or running. No pull request is let past them, papers included. | 64, 65, 76 |
+| **Every change is reviewed** | By a session that did not build it, at the same strength as its step, also where a program did the work. | 77 |
+| **No long check by hand** | A worker and a reviewer run only what reads the files a step changed. The unit checks are GitHub's; the full walk runs once at the end of a stage, on GitHub. | 62, 71 |
+| **The same built Studio needs no walk** | A step whose built Studio is the same byte for byte as `main`'s runs no block of the walk and no pressed point. A program proves the bytes. | 62, 71 |
+| **A program for what repeats** | Where the same work comes many times, the first step builds the program and the others use it: the doors (step 10), the routine of a move (step 300). It is tried small first and dropped without harm if it does not help. | 74 |
+| **One part a brief** | A brief may hold all the steps of one part, never of two; a very large part is cut in two. Every step keeps its number, its order and its review. | 75 |
+| **Notes in a file of their own** | What the next worker must know goes into a file of its own for that part. The coordinator writes the one line on this page that says where it is. | 77 |
+| **Up to five workers** | Never two in the same files or the same part. The coordinator runs fewer when the plan's limit or its own memory calls for it. | 72 |
+| **Papers wait** | The owner's answers, the status and the decisions go to `main` with the next merged step. Only a brief whose worker starts now, or a handover, goes at once. | 68 |
+| **The owner is written to slowly** | Only when a step is merged or a decision is his: a few plain lines, one thing at a time, the advice of an architect. He is no developer. | 74 |
+
 ## Which checks, and when
 
 "The step's checks pass" on a step means the first three rows. The full walk is never run for one step.
