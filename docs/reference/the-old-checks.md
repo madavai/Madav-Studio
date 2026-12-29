@@ -66,3 +66,15 @@ Three that need no browser: the colours and sizes, `check-fictional.mjs`, and th
 
 The unit checks stay out. The gate gives each command 150 seconds, and they take 50 minutes here, four at once. On a machine with no browser they still take 18 minutes, one file alone (`test_twotables`) takes 8, and 16 files are red.
 No check was cut to make them fit. What a job of their own needs: `docs/reference/how-the-move-goes.md`, "Which checks, and when".
+
+## Who may change one of them
+
+Every step of the move is proven by these checks, so who builds a step never decides alone that one of them changes. The gate runs `node tools/old-studio-checks.mjs`, which compares the work with `main`.
+
+- **What it holds**: the files named in `tools/old-studio-checks.json`: all of `old-studio/tools/` and `old-studio/tests/`, and two lists in `old-studio/docs/briefs/` that checks read. It holds itself and its list too.
+- **What it leaves out**: six programs in `old-studio/tools/` that no check starts or reads. The list names each with its reason. A program that a check starts later is taken out of that part of the list.
+- **What it names**: a line changed or removed, a file removed or moved, a line that switches a check off, and a line that is only added ("added"). A new file is free, and is held once it is on `main`.
+- **How a change is decided**: somebody who did not build the work writes a comment in the pull request, one line a file, or a folder that ends with `/`. Then the checks of the pull request are run again.
+  `Check behind: old-studio/tools/check-served.js: <the reason, in plain words>`
+- **In a session** it says what would be held and is not red: it does not see the comments. On GitHub it is red until every file is decided.
+- It stands beside `tools/old-checks.mjs`, the project template's, which holds the test files of the whole project by their names. A file that both name is freed by the same one comment.
