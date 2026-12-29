@@ -1,3 +1,7 @@
+  /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+  offers: nothing
+  uses model.js: G, isObj
+  */
   // ---- a diagram grown from a shape (plan step SH5; the owner's observation 172, idea 10: "Grow a diagram from a shape - this is
   // interesting. Make sure this shape has the capability to change the arrow and the box design based on the features available on the
   // right bar"; chosen "Next free place": the new shape lands in the nearest free place further along that side and its connector bends

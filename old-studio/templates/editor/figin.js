@@ -1,3 +1,11 @@
+    /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+    offers: figBar, figHere, figNowFn, figPaint, figSec
+    uses head.js: coreOn, E, edit, el, IC, icon, keep, MO_IC, O_DASH, objOf, P, T
+    uses screen.js: paintTop, say
+    uses typing.js: capNow, capSaid, grow, retype, selRead, selSet, splice, unflat, wordsStep
+    uses steps.js: MENU, menuAt, menuOpen, menuShut
+    uses panel.js: paintPanel
+    */
     // ---- live figures in sentences (plan step Y1; the owner's observation 95, idea B, placed "in place" on the insert bar; observation
     // 158: "Any dashboard's"): while a text is typed on a slide of one's own or a dashboard's tile, the insert bar shows "Insert a figure".
     // It opens a menu of every KPI of every dashboard and page (this dashboard's first), searched by the phrase box's own fold and stem;

@@ -1,3 +1,21 @@
+    /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+    offers: cellWords, tbBack, tbBrush, tbCards, tbChanged, tbChosen, tbFindOpen, tbFlClear, tbFlLay, tbFlOpen, tbFlRow, tbGet, tbGroupFlip, tbHost,
+      tbInOne, tbLinkAll, tbLinkCols, tbLinkSay, tbLinkTold, tbLinkWords, tbListOpen, tbLookGive, tbRun, tbSaidOf, tbSecs, tbSet, tbSheet, tbTick,
+      tbToolsLay, tbUnhide
+    uses head.js: C, chosen, COLK, colon, copy, coreOn, cv, E, edit, el, groundNow, IC, icon, keep, O_DASH, P, pal, r2, redo, T, TB_COLS, TB_IC,
+      TB_KEYS, TB_ROWS, tbFm, undo, WK
+    uses screen.js: paintTop, say, sayOwn, unsay
+    uses drawing.js: rulers, tbChart, tbLinked
+    uses gestures.js: focusSel, moveNodes
+    uses typing.js: brushSet, retype, typeEnd, wordsAre, wordsStep
+    uses tables.js: cellPut, fbPut, tbAutos, tbBox, tbClip, tbClipIn, tbCols, tbDo, tbFit, tbGeo, tbLay, tbNow, tbOf, tbOwner, tbPer, tbPick, tbSel,
+      tbSort, tbSync, tbTable, tbTidy, tbTyped, tbWhole, tbWhose
+    uses steps.js: menuAt
+    uses motion.js: ownSlide
+    uses panel.js: fontList, fontStack, paintHead, paintPanel, row, sizeSec, tokName, tokOf
+    uses dashpanel.js: dAbout, dFresh
+    uses files.js: arrangeSec, fxSec
+    */
     // ---- ONE PANEL FOR EVERY TABLE (step TE4a of the one table engine; the owner, 23 December 2026: "Whenever a user draws a table, be it in a
     // dashboard, be it in a presentation, be it in a data source, or be it in future capabilities, it has to be one engine"; "Don't delete
     // the existing"). A table on a slide and a table of one's own on a dashboard are the second and third place of the one set of cards

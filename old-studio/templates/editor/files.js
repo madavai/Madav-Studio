@@ -1,3 +1,35 @@
+    /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+    offers: advSec, arrangeSec, boxSec, fileTake, fillSaid, fxOf, fxRead, fxSec, fxWrite, heldSec, lettersSec, lineSaid, lstyleSaid, numSec, objCtx,
+      paBlank, pagesList, paMake, paOn, paRead, picRow, sheetCan, sheetPick, sheetPlace, sheetTake, stylesSec, tboxSec
+    uses head.js: biWhere, BLK, bringIn, BVN, C, chosen, COLK, colon, copy, coreOffSaid, coreOn, cv, E, ED, edit, el, flush, FROM_FILE, FXD, FXK, FXN,
+      FXW, glyph, IC, icon, JOINED, keep, lockNow, look, LTN, MERGE, MTN, O_DASH, objOf, open, P, pal, PAT_NAMES, PRN, r2, railRead, RFP, ROT, save,
+      SHEET_ACC, shutNow, SL, T, TEX_NAMES, TOKN, undo, WK
+    uses screen.js: paintTop, say, unsay
+    uses dash.js: dashSay
+    uses hero.js: heroMake
+    uses insert.js: addAt, joined, mergeArt, mergeCan, mergeDo, toolSet, whyNot
+    uses drawing.js: bbox, chGet, chPut, objMax
+    uses gestures.js: clampMove, focusSel, inSlide, least
+    uses typing.js: cropEnd, curveOff, fitSet, grow, growHand, listGet, listSet, picFile, picReplace, picSrc, retype, spicsOf, typeEnd, unflat, units,
+      wordsAre, wordsGet, wordsOn, wordsSet
+    uses tables.js: tbRowsH, tbSized
+    uses tabletools.js: tbBack, tbChanged, tbGet, tbSet
+    uses steps.js: act, enterNow, enterPut, menuAt, onGet, onPut, stepCtxGet, stepCtxSet
+    uses appear.js: apNow, apPut
+    uses motion.js: mcGet, mcPut, moFor, moGet, moPut
+    uses recipes.js: rcGet, rcPut
+    uses looks.js: lkCtxGet, lkCtxSet
+    uses blocks.js: bkGet, bkPut, blkAdd, blkCan
+    uses phrase.js: phAbout
+    uses shapes.js: manyGet, manySet, shGet, shKey, shSet
+    uses window.js: wnGet, wnKey, wnSet
+    uses living.js: lvGet, lvPut
+    uses ends.js: ownObjs
+    uses panel.js: bevIc, boxSaid, colourEdit, fback, fchg, fdef, fkNow, fkSet, followOf, fput, fv, fWas, fxIc, gput, gsCtx, gstops, htmlRead, insNow,
+      isHead, isMain, litIc, matIc, one1, picTile, reflIc, row, rows, scBase, shIc, sizeWords, smpGround, tokName, tokOf, weight, wFollow, wput
+    uses dashpanel.js: dFresh
+    uses dashtable.js: dtEnd
+    */
     // ---- a file on any slide (step N13; the owner's observation 83: "for any slide, I should be able to upload an existing
     // [presentation program] or HTML slide file and continue from there"). A slide file (.pptx, .potx) is read by the page's own reader as
     // round step R7 reads one (every slide a slide of one's own, exactly as designed); an HTML file of Madav Studio's is read back as

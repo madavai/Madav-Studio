@@ -1,3 +1,9 @@
+    /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+    offers: pfPaint, pfStart
+    uses head.js: cv, E, edit, el, P, T
+    uses screen.js: layout
+    uses drawing.js: drawAll
+    */
     // ---- a slide's page filters on its editing screen (plan step OL-3c; the owner's observations 274, 275 and 288: "Build them, as
     // switches", "Filter live while presenting"). The dashboard's own filter bar (PORTAL.kpiHost.filters, asked for a slide through
     // PORTAL.kpiHost.slideFilt: never a second bar) stands just above the slide, not on it, while a slide of one's own that holds a live

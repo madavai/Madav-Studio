@@ -1,3 +1,35 @@
+    /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+    offers: chartCard, chartRows, lookFx, lookSecs, noteRow, optCards, pageCtx, paneKind, paneSecs, paneWear, picPlaceSec, tileKind, tileLookSecs
+    uses head.js: barKind, colon, coreHeld, coreOf, coreOn, E, el, fromFile, IC, icon, isEnd, P, T, TYPO
+    uses hero.js: heroCards
+    uses ground.js: bgCtx
+    uses insert.js: isLine
+    uses drawing.js: chartOwn, chIo, chMenuRow, chMonthWords, isPlace
+    uses tabletools.js: tbSecs
+    uses steps.js: clickSec, showsSec, steppable, stripObj, stripOwn, trigable
+    uses appear.js: apCan, apSec
+    uses foot.js: ftSec
+    uses motion.js: ctlOwn, moCan, motionSec
+    uses looks.js: lookInSec
+    uses blocks.js: blkCard, blkDesign, blkFigCards
+    uses shapes.js: manySecs, shCards
+    uses window.js: wnCan, wnIntoSec, wnSec
+    uses ideas.js: idCan, idList, idSentence, wordsSec
+    uses figin.js: figSec
+    uses notes.js: noteCan, noteSec
+    uses living.js: lvSec
+    uses thennow.js: tnSec
+    uses timeplay.js: tpSec
+    uses matter.js: depthSec, matlSec, mtrSec
+    uses ends.js: animSecOf, endCtx, endSections, fileAs, filePicRow, slideCtx, slideSections, stayRow
+    uses layoutcard.js: placeGo
+    uses panel.js: boxSaid, colourRowO, cornerIc, fileChip, fkNow, fontList, fontStack, fv, htmlSec, isHead, logoSec, lookCtx, lookSections, one1,
+      rows, sizeSec, slideLogoSec, tokName, turnRow, typoChip
+    uses dashpanel.js: dAbout, tileCards
+    uses dashmany.js: dmSecs
+    uses leads.js: leadable, leadsSec
+    uses files.js: advSec, arrangeSec, boxSec, fillSaid, fxSec, heldSec, lettersSec, lineSaid, lstyleSaid, numSec, picRow, stylesSec, tboxSec
+    */
     // ---- THE ONE PANE BUILDER (plan step OL1 with PN2; the owner's observations 244, 247 and 249: "When a user clicks on a tile, be it
     // on a slide or on a dashboard, all of its capabilities should be shown in the right pane"; "any capability works one way"). Whatever
     // is chosen, a slide's thing, several things, a dashboard's tile or its strip of steps, or nothing on a page or the home's band, `paneSecs` makes the right pane's cards:

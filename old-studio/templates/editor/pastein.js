@@ -1,3 +1,20 @@
+    /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+    offers: bareAtCaret, barHas, clipHeld, clipOut, clipRead, outerClip, pasteHas, pasteMenu, pasteWait, picIn, sheetPaste, wordsAtCaret
+    uses head.js: C, copy, cv, E, edit, el, FROM_FILE, handKeep, keep, lockNow, look, O_DASH, objOf, P, PX, r2, undo
+    uses screen.js: say
+    uses hero.js: heroObj
+    uses insert.js: acts, toolSet, whyNot
+    uses drawing.js: isPlace, objMax, placesOf
+    uses gestures.js: focusSel, inSlide, least
+    uses typing.js: capNow, capSaid, cropEnd, drawOpts, flat, grow, picFile, picReplace, retype, selRead, splice, typeEnd, unflat, wordsBack,
+      wordsStep
+    uses tables.js: onClip
+    uses steps.js: act, MENU
+    uses ends.js: ownObjs
+    uses dashpanel.js: dFresh
+    uses leads.js: leadHtml, leadIn
+    uses files.js: paBlank, paMake, paOn, paRead, sheetCan, sheetPlace
+    */
     // ---- WHAT IS PASTED ON THE PAGE IN HAND (steps N15f, F18 and FX27; since step PC1 a part of its own, points P41 and P57; decisions 5915 to 5917). One way in
     // for the keys, the browser's own Paste and the menu's line: what was copied last is what comes. Cells are a table, figures a living block, as before;
     // words copied in another program are a text with their bold, italics, links and lists (`C.wordsIn`), "Words only" beside it and by Ctrl+Shift+V;

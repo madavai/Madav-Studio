@@ -1,3 +1,14 @@
+  /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+  offers: base, PG, pgAt, pgCut, pgGo, pgGrid, pgLay, pgName, pgNow, pgOff, pgReady, pgShow, pgStep, pgTab, pgTabs, pgWalk, plainOf, XP
+  uses deck.js: el, F, here, PAGES, PX, S, slides, solo (set), soloL (set), special, titleOf
+  uses mode.js: at (set), go, heads, landAt (set), on, paint, parts
+  uses pages.js: dashApp, frame, headOf, readOn
+  uses show.js: arrive, calm, leave, moveSet
+  uses pview.js: twins
+  uses shapes.js: stepsNow
+  set by export.js: XP. Why: the pages of a dashboard while its presentation file is written, so that `pgAt` finds them with no show running; emptied
+    when the file is there or failed. To decide: `pgAt` is handed the list to look in.
+  */
   // ---- a dashboard page after page (step HD1; the owner's point B81: "every tab, a long one in several pages cut between its rows of
   // tiles, no tile cut in half; the count says 3 of 7, the arrows and the list go through all of them, a filter set on one page holds on
   // the next"). A dashboard is presented alone, so its pages are the show's own slides (`solo`, `soloL`): the arrows, the count, the list,

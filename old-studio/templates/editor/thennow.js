@@ -1,3 +1,11 @@
+    /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+    offers: tnMonths, tnOf, tnSec
+    uses head.js: colon, coreOn, E, edit, el, IC, icon, O_DASH, objOf, P, T
+    uses screen.js: say
+    uses steps.js: MENU, menuAt, menuShut
+    uses panel.js: paintPanel
+    uses dashpanel.js: dFresh
+    */
     // ---- then and now (plan step Y5; the owner's observation 95, idea G, "Then and now as switches of a chart's card"): a chart chosen on
     // a slide of one's own or a dashboard shows the card "Then and now": its switch, then Then and Now, each a period of the chart's
     // page (its years, then its months: PORTAL.thenNow.periods), none chosen the rule's own. Where the chart is read or presented a

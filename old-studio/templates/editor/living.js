@@ -1,3 +1,9 @@
+    /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+    offers: lvGet, lvPut, lvSec
+    uses head.js: colon, coreOn, E, edit, P, T
+    uses screen.js: say, sayOwn
+    uses panel.js: paintPanel
+    */
     // ---- a living sentence (plan step TD1; the owner's observation 176, T1): the chosen text's card "Living sentence", on a slide of
     // one's own and a dashboard's text tile alike. Each figure of the words is a line (A1, B1… in their order): it stands, can be moved
     // (dragged where the text is read or presented; From and To its range, none said 0 to twice the figure) or is worked out by a formula

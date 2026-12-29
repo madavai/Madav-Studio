@@ -1,3 +1,8 @@
+  /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+  offers: WIN_K, winClean, winInner, winMove, winPath
+  uses model.js: AV, FORMS, G, isObj, LINES, PRESETS
+  uses objects.js: freeBoth, geom
+  */
   /*>app*/
   // (step SH4's fix) a downloaded file needs the window too: this part stands outside the app-only part that guides.js opens and apart.js
   // closes, as ownforms.js does (objects.js cleans a window with WIN_K and winClean)

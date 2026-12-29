@@ -1,3 +1,9 @@
+    /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+    offers: ntFar, ntOpen, ntPaint, ntStep
+    uses head.js: E, el, IC, icon, P, prefsPut, T
+    uses screen.js: layout, paintTop, say
+    uses stepsby.js: sbByNotes
+    */
     // ---- the speaker's notes under the slide (step PS1; the point P86 of the deep dive): one place, a band as wide as the slide's room,
     // on a slide of one's own and on a presentation's own cover and closing. It grows with its words (three lines to ten, then it
     // scrolls), stays open or folded from slide to slide (this device's choice), and is folded at first on a phone. What is typed is kept

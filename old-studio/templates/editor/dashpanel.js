@@ -1,3 +1,27 @@
+    /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+    offers: dAbout, dashHide, dashPanel, dashPick, dColourDef, dCtx, dFresh, dIc, dInkWords, dRows, dSnapOn, dStepIn, dSteps, dTheme, optRowOf,
+      tileCards, tileSizeSec
+    uses head.js: bringIn, C, copy, coreOn, cv, docName, E, el, finish, IC, icon, O_DASH, P, SL_IC, T, TOKN
+    uses screen.js: layout, paintStrip, paintTop, say
+    uses dash.js: dashAct, dashSay, dashWhere
+    uses drawing.js: chIo, chMonths, drawOver, lkCard
+    uses gestures.js: layersSet
+    uses typing.js: brushTop
+    uses figtable.js: ftGet, ftSecs, ftSet
+    uses steps.js: clickSec, enterNow, enterPut, menuAt, onGet, onPut, showsSec, stepChosen, stepCtxGet, stepCtxSet, steppable, stripObj, trigable,
+      trigEnd
+    uses motion.js: ctlCard, mcGet, mcOne, mcPut, moCan, moGet, moPut, moSig, motionSec, tileQ
+    uses recipes.js: rcGet, rcPut, rcSig
+    uses looks.js: lkCtxGet, lkCtxSet, lkSig, lookInSec, looksSec
+    uses blocks.js: bkGet, bkNow, bkPut, blkCard, blkDesign, blkFigCards
+    uses window.js: wnKey, wnSec, wnTile, wnTileGet, wnTileSet
+    uses ideas.js: idCan, idSentence, wordsSec
+    uses panel.js: colourRow, paintPanel, paneFrame, tokOf, whoNow
+    uses dashmany.js: dmPanel
+    uses dashtable.js: dtSync, dtType
+    uses pane.js: chartCard, chartRows, lookFx, lookSecs, noteRow, optCards, paneSecs, paneWear, picPlaceSec, tileKind
+    uses files.js: fxRead, fxSec, fxWrite
+    */
     // ---- one panel and one formatting model on a dashboard (plan step U3; the owner's observations 90 and 91: "one editor and panel, one
     // chart window, one formatting model"; "the same Properties panel cards; Copy the look; the list of everything; one Undo"). A tile
     // chosen on the dashboard (a click on it) shows its cards in the slide's own panel, in N3's layout, in the place of the studio

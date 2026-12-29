@@ -1,3 +1,16 @@
+  /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+  offers: countOf, coverOff, cvDeco, dashApp, dashOff, dashStep, drawSpecial, dressSpecial, fitOf, frame, headOf, numBase, placeStage, readOn,
+    selfGround, shownNo, specialBox
+  uses deck.js: cols, el, EN, endCols, endLook, endOf, F, fileData, here, now, offEnd, PAGES, PV, PX, R, S, SH, slides, special, SW, titleOf, upOf,
+    worn, wornFiles
+  uses mode.js: anPlay, ctl, dir, fileDraw, heads, on, parts, place, root, slideOf, stage, step
+  uses paging.js: PG, pgLay, pgReady
+  uses corner.js: nav, navCorner, placeNav
+  uses show.js: arrive, calm, darkFace, groundCss, groundOf, leave, leaving, lum, moveSet, shown (set)
+  uses shapes.js: fmtOf, liftPlace, liftTiles, plTiles, textWords, unlift
+  uses paper.js: XC
+  uses export.js: legible
+  */
   // ---- the house's own Main around a page and its own cover and closing slide (plan step S3; with no slide template), drawn by the
   // canvas's renderer (templates/canvas.js, PORTAL.canvas.draw) against the ground that shows, so on a dark one a word that could
   // not be read is white (the renderer's rule); a logo and a picture keep their own colours on any ground (step FX28)

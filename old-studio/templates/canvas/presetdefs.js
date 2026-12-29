@@ -1,3 +1,6 @@
+  /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+  offers: PDEFS
+  */
   // ---- the presentation format's own preset shapes, as the open standard itself defines them (plan step SH1): a table of values
   // written by tools/make-presets.py from the standard's own file of definitions; read by one rule, `defOf` (objects.js). Never
   // changed by hand: a shape the standard does not define is not a line here.
