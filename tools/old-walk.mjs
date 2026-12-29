@@ -5,6 +5,7 @@
 //   node tools/old-walk.mjs --app             the app page: the old Studio's own short list, old-studio/tools/walk-app.json
 //   node tools/old-walk.mjs --only "<words>"  the blocks alone whose first line has those words: one part, never the full walk
 //                                             ("The opening and the end" runs that one)
+//   node tools/old-walk.mjs --part 3/8        the third part of eight, for eight machines side by side: the parts together are exactly the whole (tools/old-split.mjs)
 //     --at-once 4   so many side by side      --logs <folder>   where each block's own words go      --results <file>   the result of each, for a program
 //
 // The old command, `node tools/check-served.js` in old-studio/, runs all blocks in one process, and a block that throws ends it.
@@ -18,11 +19,12 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
+import { readPart, shareOf } from './old-split.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 export const KNOWN = path.join(here, 'old-red-known.json');
 const HEAD = '  // ---- ';
-const OPENING = 'The opening and the end of the walk';
+export const OPENING = 'The opening and the end of the walk';
 const nameOf = (line) => line.slice(HEAD.length).trim();
 export const readKnown = (file = KNOWN) => JSON.parse(fs.readFileSync(file, 'utf8'));
 
@@ -69,10 +71,14 @@ export function appBlocks(walk, list) {
 }
 
 // The first lines of the blocks, for a program that asks which there are.
-export function firstLines(old, app) {
+const blocksOf = (old, app) => {
   const walk = fs.readFileSync(path.join(old, 'tools/check-served.js'), 'utf8');
-  return (app ? appBlocks(walk, JSON.parse(fs.readFileSync(path.join(old, 'tools/walk-app.json'), 'utf8')).blocks) : cut(walk).blocks).map((b) => b.name);
-}
+  return app ? appBlocks(walk, JSON.parse(fs.readFileSync(path.join(old, 'tools/walk-app.json'), 'utf8')).blocks) : cut(walk).blocks;
+};
+export const firstLines = (old, app) => blocksOf(old, app).map((b) => b.name);
+// Everything a whole run has, as its results name it: the blocks with their lines, and the opening with the end where it is not the app page.
+export const nameOfRun = (b) => `${b.line}  ${b.name}`;
+export const wholeWalk = (old, app) => [...(app ? [] : [{ line: 1, name: OPENING }]), ...blocksOf(old, app)].map(nameOfRun);
 
 // What a red line says, without the figures it adds, which differ from run to run.
 const wordsOf = (line) => line.split('  (')[0];
@@ -88,14 +94,25 @@ export function verdict(block, first, again, known) {
   return { say: all ? 'red, known' : 'red, new', red, ...(all && { known: k }), ...(beside.length && { beside }) };
 }
 
+// A check that hangs is stopped with everything it started, and says so: it is red, and named. The longest one ever took 26 minutes.
+const LIMIT = Number(process.env.OLD_STUDIO_LIMIT ?? 35) * 60000;   // the word is for the tests alone
+export function start(cmd, args, options, done) {
+  const child = spawn(cmd, args, { ...options, detached: true });
+  let ended = false, stopped = '';
+  const end = (code) => { if (ended) return; ended = true; clearTimeout(timer); done(code, stopped); };
+  const timer = setTimeout(() => { stopped = `Error: stopped after ${LIMIT / 60000} minutes, it did not end by itself`; try { process.kill(-child.pid, 'SIGKILL'); } catch { /* it has just ended */ } }, LIMIT);
+  child.on('error', () => end(1));
+  child.on('close', end);
+}
+
 // Runs one program of the old Studio with a temporary folder of its own, and keeps what it wrote.
 function run(old, args, log) {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'old-walk-'));
-  const start = Date.now();
+  const from = Date.now();
   return new Promise((resolve) => {
     const out = fs.openSync(log, 'w');
-    const child = spawn(process.execPath, args, { cwd: old, env: { ...process.env, TMPDIR: tmp }, stdio: ['ignore', out, out] });
-    const done = (code) => {
+    start(process.execPath, args, { cwd: old, env: { ...process.env, TMPDIR: tmp }, stdio: ['ignore', out, out] }, (code, stopped) => {
+      if (stopped) fs.writeSync(out, `\n${stopped}\n`);
       fs.closeSync(out);
       fs.rmSync(tmp, { recursive: true, force: true });
       const said = fs.readFileSync(log, 'utf8').split('\n');
@@ -105,10 +122,8 @@ function run(old, args, log) {
       // An error stopped it before its last words: that error is what is red.
       const threw = !last && code !== 0 && said.find((l) => /^(\S+: )?\w*Error: /.test(l));
       if (threw) red.push(`stopped by an error: ${threw}`);
-      resolve({ ok: code === 0, red, checks: said.filter((l) => /^ {2}(ok {4}|FAIL {2})/.test(l)).length, seconds: (Date.now() - start) / 1000 });
-    };
-    child.on('error', () => done(1));
-    child.on('close', done);
+      resolve({ ok: code === 0, red, checks: said.filter((l) => /^ {2}(ok {4}|FAIL {2})/.test(l)).length, seconds: (Date.now() - from) / 1000 });
+    });
   });
 }
 
@@ -117,9 +132,10 @@ async function main(args) {
   const take = (n) => { const i = args.indexOf(n); return i < 0 ? null : args.splice(i, 2)[1]; };
   const old = path.resolve(take('--old') ?? path.join(here, '..', 'old-studio'));
   const known = readKnown(take('--known') ?? KNOWN).filter((k) => k.block && !k.load);
-  const atOnce = Number(take('--at-once') ?? 3), only = take('--only'), logsAt = take('--logs'), resultsAt = take('--results');
+  const atOnce = Number(take('--at-once') ?? 3), only = take('--only'), logsAt = take('--logs'), resultsAt = take('--results'), partText = take('--part');
   const app = flag('--app'), noBuild = flag('--no-build');
-  if (args.length || !(atOnce >= 1)) { console.error('usage: node tools/old-walk.mjs [--app] [--only "<words>"] [--at-once 3] [--logs <folder>]'); return 2; }
+  if (args.length || !(atOnce >= 1) || (only && partText)) { console.error('usage: node tools/old-walk.mjs [--app] [--only "<words>" | --part 3/8] [--at-once 3] [--logs <folder>]'); return 2; }
+  const part = readPart(partText);
 
   if (!noBuild) {
     const has = spawnSync(process.execPath, ['-e', 'require("playwright")'], { cwd: old, encoding: 'utf8' });
@@ -139,14 +155,15 @@ async function main(args) {
 
   const logs = path.resolve(logsAt ?? fs.mkdtempSync(path.join(os.tmpdir(), 'old-walk-logs-')));
   fs.mkdirSync(logs, { recursive: true });
+  // The opening with the end is one run among the others, so it is in one part alone.
+  const runs = opens ? [{ line: 1, name: OPENING }, ...todo] : todo;
+  const mine = shareOf(app ? 'app' : 'walk', runs, part, (b) => b.name);
   const page = app ? [path.join(old, 'site/index.html')] : [];
   // The opening and the end, as one run: the walk itself with no block in it. Written beside the walk, where git passes it over.
   const openingFile = path.join(old, 'tools', `_block_opening_${process.pid}.js`);
-  const jobs = todo.map((b) => ({ block: b, args: ['tools/check-block.js', b.first, b.next, ...page], log: path.join(logs, `${b.line}.log`) }));
-  if (opens) {
-    fs.writeFileSync(openingFile, whole.opening + whole.end);
-    jobs.unshift({ block: { line: 1, name: OPENING }, args: [openingFile], log: path.join(logs, '1.log') });
-  }
+  const jobs = mine.map((b) => ({ block: b, args: b.name === OPENING ? [openingFile] : ['tools/check-block.js', b.first, b.next, ...page], log: path.join(logs, `${b.line}.log`) }));
+  const opened = jobs.some((j) => j.block.name === OPENING), ran = jobs.length - (opened ? 1 : 0);
+  if (opened) fs.writeFileSync(openingFile, whole.opening + whole.end);
   console.log(`${jobs.length} runs, ${atOnce} at once. Each one's own words: ${logs}`);
 
   const start = Date.now();
@@ -168,9 +185,9 @@ async function main(args) {
   const office = hasOffice();
   const results = jobs.map((j) => ({ ...j, ...verdict(j.block, j.first, j.again, known) }))
     .map((r) => (r.say === 'green' && !office && asksOffice(r.block.text ?? '') ? { ...r, say: 'skipped, new', red: [NO_OFFICE] } : r));
-  if (resultsAt) fs.writeFileSync(resultsAt, JSON.stringify(results.map((r) => ({ line: r.block.line, name: r.block.name, say: r.say, red: r.red ?? [], beside: r.beside ?? [] })), null, 1));
+  if (resultsAt) fs.writeFileSync(resultsAt, JSON.stringify(results.map((r) => ({ line: r.block.line, name: r.block.name, say: r.say, red: r.red ?? [], beside: r.beside ?? [], seconds: Math.round(r.first.seconds) })), null, 1));
   const of = (say) => results.filter((r) => r.say === say);
-  console.log(`\n${todo.length} of ${all.length} blocks${opens ? ' and the opening with the end' : ''} ran${only ? '. This is not the full walk' : ''}: `
+  console.log(`\n${ran} of ${all.length} blocks${opened ? ' and the opening with the end' : ''} ran${only ? '. This is not the full walk' : part.of > 1 ? `. This is part ${part.part} of ${part.of}` : ''}: `
     + `${results.reduce((n, r) => n + r.first.checks, 0)} checks, ${Math.round((Date.now() - start) / 60000)} minutes.`);
   console.log(`green: ${of('green').length}, red beside others and right alone: ${of('red beside others, right alone').length}, red and known: ${of('red, known').length}, red and new: ${of('red, new').length}, skipped: ${of('skipped, new').length}`);
   for (const r of results.filter((x) => x.say !== 'green')) {

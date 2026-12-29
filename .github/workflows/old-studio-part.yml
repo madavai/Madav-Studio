@@ -1,0 +1,51 @@
+name: part of the old Studio's checks
+
+# One kind of check, or several, split over machines side by side. Called by the two workflows beside it, never started by itself.
+on:
+  workflow_call:
+    inputs:
+      kinds:
+        type: string
+        required: true
+        description: What tools/old-red.mjs calls them, with commas between
+      parts:
+        type: string
+        required: true
+        description: The numbers of the machines, for example [1, 2, 3]
+
+permissions:
+  contents: read
+
+jobs:
+  part:
+    name: ${{ matrix.part }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(inputs.parts) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/old-studio-machine
+      - name: The checks of this part
+        run: node tools/old-red.mjs --kind "$KINDS" --part "$PART" --logs words --results result.json
+        env:
+          KINDS: ${{ inputs.kinds }}
+          PART: ${{ matrix.part }}/${{ strategy.job-total }}
+      - name: The result, for the sum
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: result-${{ inputs.kinds }}-${{ matrix.part }}
+          path: result.json
+          if-no-files-found: error
+          overwrite: true   # "Re-run failed jobs" brings a new one in its place
+      - name: Each check's own words
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: words-${{ inputs.kinds }}-${{ matrix.part }}
+          path: words
+          retention-days: 14
+          overwrite: true
