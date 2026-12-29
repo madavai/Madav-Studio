@@ -87,3 +87,4 @@ A big one, hard to undo or long discussed, has a page with its reasons in `docs/
     Only a brief whose worker starts now, or a handover, goes at once. At the end of stage 2 the coordinator tells him how many merges were papers and how many were work.
 69. 29 December 2026: three workers at once, where their files do not meet: "Up to 3 for now". In stage 2 one worker a joined script, never two in one; the later doors start once step 10 is merged.
     Five were weighed and wait for the seven-day limit, which resets on 30 December 2026: he can raise the number then. Step 289 is looked at early in stage 2: "Yes".
+70. 29 December 2026: two faults of the app found while checks were looked at: "293 now, 292 after the move". Step 293 (the note after a sort) is mended in stage 2, before the doors of the canvas; step 292 (one short click on an arrow counts more) waits for stage 11.

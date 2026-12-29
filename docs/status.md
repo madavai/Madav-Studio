@@ -28,7 +28,7 @@ The second, `session_01R7sWUJM9Pfy2V8BvR8bPLL`, has stopped: it starts, merges a
 - Stage 2: step 9, pull request 63 (29 December 2026, 01:38 UTC). The one list of scripts is `old-studio/engine/scripts.json`; `python3 -m engine.scripts --write` makes the other lists (`how-the-move-goes.md`, "The one list of scripts").
   Its worker and its reviewer are archived. Found by it: `test_ownwords` is red only under load, on `main` too: step 287, Wish, not yet shown to the owner as placed.
 - Stage 2: step 289, pull request 76 (29 December 2026, 03:50 UTC): F348 is red beside others because the check is behind; it is on the list of known red ones.
-  Beside it a rare fault of the app was found: one short click on an arrow counts 2 or more when the browser itself hangs. Step 292, Wish, asked of the owner: after the move (advised) or early.
+  Beside it a rare fault of the app was found: one short click on an arrow counts 2 or more when the browser itself hangs. Step 292: after the move, on the owner's word (decision 70).
 - Stage 2: step 285, pull request 74 (29 December 2026, 02:51 UTC): the guard `tools/old-studio-checks.mjs` runs in the gate and holds the old Studio's checks and the three `tools/old-*` files that run them.
   A step that changes one needs `Check behind: <file>: <the reason>` in its pull request, written after its reviewer decided. Proposed for the template: two `env` lines so the gate reads comments with a key.
 - Stage 1, "Before the move": steps 1 to 8, 245 and 265, pull requests 4, 15, 39, 27, 16, 31, 34, 36, 54 and 48. What each built and what its reviewer tried stands on its step in `docs/plan/`.
@@ -50,7 +50,7 @@ The second, `session_01R7sWUJM9Pfy2V8BvR8bPLL`, has stopped: it starts, merges a
 
 - Step 10, the editing screen gets doors, part 1 of 6: the worker `session_01R7sWUK9GJZJ45p54b5gWNY`, started 29 December 2026, 01:41 UTC, `claude-opus-5-6` at `high`,
   on the branch `claude/step-10-the-editing-screen-gets-doors-part-1`. Built: pull request 72, head `eb3bb40`; its reviewer `session_01R7sWUKbapzXudqZxVzY8Vw` reports by 05:15 UTC. Its brief: `docs/briefs/010-the-editing-screen-gets-doors-part-1-of-6.md`.
-  At 04:03 UTC: four holes of the check its reviewer found are mended, head `ee8e310`. The check found an old fault of the Studio (`apartBy3` in `cells.js`), written down as a new step in the plan and asked of the owner.
+  At 04:03 UTC: four holes of the check its reviewer found are mended, head `ee8e310`. The check found an old fault of the Studio (`apartBy3` in `cells.js`): mended now, on the owner's word (decision 70).
   It sets how a door is written and checked: the later steps of doors wait for it (written on them by the third coordinator), and their briefs are not written.
 - Step 284, the old Studio's unit checks run on GitHub's machine: the worker `session_01R7sWUKqZxsRVuAviAcv8xV`, started 28 December 2026, 22:45 UTC, `claude-opus-5-6` at `high`,
   on the branch `claude/step-284-the-old-studio-s-checks-on-github`. It was told "The locks are on". Draft pull request 62.

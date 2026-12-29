@@ -1,12 +1,11 @@
 # 293. The note after a sort is missing when two figures were typed over a running total
 
-- State: Wish
+- State: Ready
 - When: Now
+- Agreed: 29 December 2026, "293 now, 292 after the move"
 - Stage: 2. The knots are opened
 
 ## What we agreed
-
-(not agreed yet: read back to the owner)
 
 In a sheet, a person types two figures over a running total and then sorts. The function that writes the note under the sheet after a sort stops with an error, because it calls a helper that only another function, further down, holds. With one typed figure it is right.
 
@@ -40,7 +39,7 @@ Anything else of the sheet or the sort.
 
 ### You asked
 
-None. Found by the worker of step 10, when the check of the doors learned to name a name that no file declares.
+29 December 2026: "293 now, 292 after the move". Found by the worker of step 10, when the check of the doors learned to name a name that no file declares.
 
 ### Agent understood
 
@@ -56,7 +55,7 @@ None.
 
 ### Still open
 
-Whether the owner wants it, and when.
+None.
 
 ## Reference
 
