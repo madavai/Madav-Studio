@@ -11,7 +11,8 @@ It is for agents. The owner reads his own page, which takes "In one line" and "W
 ## In one line
 
 Stage 2 is closed: its full walk has passed, after its one unsteady block was mended (the check was behind, the app is right).
-Stage 3, the ground is drawn out, is being built: the program for the routine of a move is merged (step 300), and so is the first real move, "Figures and dates" (step 30 and step 31). "Counting" (step 38) is merged too; "Words" is reviewed and takes the last merge in before it is merged.
+Stage 3, the ground is drawn out, is being built: the program for the routine of a move is merged (step 300), and so is the first real move, "Figures and dates" (step 30 and step 31). "Counting" (step 38) and the first two moves of "Words" (step 32, step 33) are merged too.
+A small safety step for the bridge, step 302, comes before the next moves.
   GitHub tests every change by itself.
 
 ## Which build
@@ -42,11 +43,9 @@ Model: `claude-fable-5-2`. The session has the Madav-Studio repository alone, an
   So stage 2 is closed (decision 80), with the program's step, "Figures and dates" and the mended block FX23 in the walk.
   Counting (96) is merged (19:03). Words (95) takes `main` in, lets the program make the lists anew and pushes once; its reviewer looks at that difference; then it is merged.
 - Step 302, the bridge's safety step (decision 81, the owner: "First"): brief `docs/briefs/302-the-bridge-s-scripts-are-strict-and-held-in-a-downloaded-file.md`, branch `claude/step-302-the-bridge-s-scripts-are-strict-and-held-in-a-downloaded-file`, `claude-opus-5-6` at `xhigh`.
-  Its worker is started when Words (95) is merged and this brief is on `main`; it runs alone, and no move starts beside it. The next parts wait for it; which they are stands under "What comes next".
-- "Words", step 32 and step 33: pull request 95, head `ef29cd9` (19:58 UTC), which holds today's `main` with Counting; worker `session_01R7sWUN6tWvLoji1CeDWmPK`, reviewer `session_01R7sWUMzBC31RtoCg9iL24X` (both `claude-opus-5-6` at `xhigh`).
-  It passed its review at `c18b6a1`; the reviewer now looks at the difference of taking `main` in. When it says "passes" and both required checks are green on `ef29cd9`: merge it, then its papers (the steps Done; "Tried" and the rows that stay stand on them already;
-  the brief `docs/briefs/032-` deleted), archive both sessions.
-  To know: taking `main` in, the worker had to give the bridge's list (`names.json`) the lists of both sides by hand, because `bridge.mjs --write` loses "moved, was" of the other side and `--check` does not see it. It is point 5 of the brief of step 302.
+  Its worker is started when this brief is on `main`, and its session is written here then; it runs alone, and no move starts beside it. The next parts wait for it; which they are stands under "What comes next".
+- Words (95) is merged (20:13 UTC), on top of Counting; its sessions are archived. No move runs.
+  The rule for two moves side by side, kept:
   Their old files do not meet, but both change the same made lists (`names.json`, `scripts.json`, `where-every-file-goes.md`, the lock file). So: whichever is merged second merges `main` first, lets the program make the lists anew, pushes once,
   and its reviewer looks at that difference. Never merge a pull request whose head does not hold today's `main` when another move was merged since: GitHub does not test the two together by itself.
   How a move's older checks go (37 on the first move): the worker names each with its line and changes none; the reviewer decides; the coordinator writes the "Check behind" lines in one comment, one line a file; then the worker changes exactly those and pushes once.
@@ -79,7 +78,7 @@ Model: `claude-fable-5-2`. The session has the Madav-Studio repository alone, an
   A prompt that waits blocks the coordinator: use it only while he is in the chat. He asked not to get the measured time of every step.
 - A papers branch is used once: after its squash it cannot be pushed again without force, which is refused. Take a new name each time (`claude/coordinator-4-papers-2`, `-3`).
 - Papers wait on a branch `claude/coordinator-<number>` and go to `main` with the next merged step; a brief whose worker starts now, or a handover, goes at once (decision 68). Every pull request waits about 14 minutes for the unit checks, papers too (decision 76).
-  Merges since decision 68: work 63, 74, 76, 72, 62, 81, 82, 84; papers 71, 73, 75, 77, 79, 80, 86, 87, 88, 89, 90, 92, 94, 97; work 85, 83, 91, 93, 98, 96. Before it, the third coordinator merged ten of papers one by one, and was corrected.
+  Merges since decision 68: work 63, 74, 76, 72, 62, 81, 82, 84; papers 71, 73, 75, 77, 79, 80, 86, 87, 88, 89, 90, 92, 94, 97; 99; work 85, 83, 91, 93, 98, 96, 95. Before it, the third coordinator merged ten of papers one by one, and was corrected.
 - A worker's start: the guard takes a step that is Ready or Building and wants every step before it Building on `main`. So mark a batch Building in one pull request, then start its workers.
 - The Studio's link is renewed after each stage that has closed, the same artifact: `python3 -m engine build` and `python3 -m engine artifact` in `old-studio/`,
   then the files `index.html` (from `.artifacts/dtc-portal.html`), `example/brenvo.json.gz` (unpacked first: an artifact refuses gz bytes) and `example/brenvo.v`,
@@ -123,6 +122,9 @@ None.
 - Faults found: step 301 (a downloaded presentation sometimes leaves out its strip, an old race, for after the move). The block FX23 was red in both walks that closed stage 2 (step 294).
 
 ## Questions waiting for their step
+
+- `docs/reference/where-every-file-goes.md` says 2,216 rows and git has 2,228 files: new built scripts in `site/js` get no row; it was 9 short on `main` before Words and is 12 short now. For whoever keeps that list.
+- Step 301 measured again by the reviewer of Words: the strip is missing in 38 of 98 openings of `main`'s file on a busy machine; a move does not change it.
 
 - For the program of step 300, with the next papers: one line on "A move with the program" that `remembers` does not see `Object.assign` on a function brought in from another file, nor an object's own `map` that keeps something on what it is given.
 - The program after its first real use: of twelve rows it took three the whole way (2, 8, 9, two with lines given), and served the three hand-cut ones by half (`--only carry,bridge,build,mark`); six rows stayed. The move took about an hour, twenty minutes of it cutting and carrying, the rest proof.

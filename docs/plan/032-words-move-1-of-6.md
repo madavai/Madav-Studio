@@ -1,6 +1,6 @@
 # 32. Words: move 1 of 6
 
-- State: Building
+- State: Done
 - When: Now
 - Agreed: 29 December 2026, "yes"
 - Stage: 3. The ground is drawn out
@@ -116,4 +116,5 @@ Three small gaps were found and mended: the notice's guard, a rule on the moved 
 Eight blocks of the walk were green (FL1, PT1a, FN3, OP1, DA5a, FR-N, Y1, FL2) and eight pressed points (D38, D39, B26, B30, P5, V18, F356, F684).
 GitHub ran the old Studio's unit checks on `c18b6a1`: 208 of 208 files, none new red; four known ones were red beside others and right alone.
 Known limits: nothing holds that the two scripts for the data rules and the filter's days stay out of a downloaded file; a dashboard file grew by 10 KB and a presentation by 17 KB.
-Not tried: the full walk, and a real old browser. The pull request waited for the walk (decision 80).
+`main` with "Counting" was taken in after the review, and that difference was looked at alone: the made lists hold both moves whole, every built script is one side's, letter for letter, and the page says the same beside `main` in three languages.
+Not tried: the full walk on this move, and a real old browser.
