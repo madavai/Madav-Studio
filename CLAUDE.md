@@ -32,7 +32,7 @@ What we build, and in which order: `docs/blueprint.md`. It says where each thing
 
 - Targeted checks for one change: `npm run types`, then `node --test "<part>/test/*.test.ts"`
 - Try it: `npm start`
-- The full walk: (not set)
+- The full walk: GitHub, Actions, "full walk", Run workflow
 - Build: `npm run build`
 - Publish: (not set)
 - The shape check: `node tools/check-shape.mjs`
@@ -55,7 +55,13 @@ The shape check holds the project to it: nothing new at the top, and every part 
 
 ## Project rules
 
-(none yet)
+- Stability comes first: nothing is proposed or built that puts it at risk, and a proposal to the owner names its risk in detail.
+- The plan is followed in its order. A fault found on the way becomes a step for after the move, unless it is highly critical.
+- Every pull request is tested and reviewed at full strength, with no exception.
+- The long checks are GitHub's: no session runs the unit checks or the full walk by hand.
+- One part a brief, never two. A worker's notes go into a file of its own.
+- The owner is written to slowly, in a few plain lines, only when a step is merged or a decision is his.
+- The rules of the move in full: `docs/reference/how-the-move-goes.md`, "The owner's rules for the move".
 
 ## Instruction files
 

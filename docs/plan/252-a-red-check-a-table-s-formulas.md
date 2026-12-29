@@ -1,8 +1,8 @@
 # 252. A red check: A table's formulas
 
 - State: Wish
-- When: Next
-- Stage: 3. The ground is drawn out
+- When: Later
+- Stage: 11. After the move
 
 ## What we agreed
 

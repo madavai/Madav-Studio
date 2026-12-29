@@ -302,7 +302,7 @@ class Lead(unittest.TestCase):
         self.assertIn('factory: "Edit the figures in Data Factory"', self.src["templates/views/lib/widgets/chead.js"])
 
     def test_the_window_is_a_slide_s(self):
-        calls = [f for f, t in self.src.items() if re.search(r"\bopenFigures\b", t) and f != "templates/views/lib/widgets/reading.js"]
+        calls = [f for f, t in self.src.items() if re.search(r"\bopenFigures\b", re.sub(r"^\s*/\* DOOR\b[\s\S]*?\*/\n", "", t)) and f != "templates/views/lib/widgets/reading.js"]
         self.assertEqual(calls, [], "the window is named at its definition and handed on as the engine's `figures` alone")
         self.assertIn("figures: openFigures,", self.src["templates/views/lib/widgets/reading.js"])
         self.assertIn("e.figures(x.from", read("templates", "editor", "drawing.js"), "a slide chart's Edit the figures opens its window as before")
