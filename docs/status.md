@@ -43,7 +43,7 @@ Model: `claude-fable-5-2`. The session has the Madav-Studio repository alone, an
   So stage 2 is closed (decision 80), with the program's step, "Figures and dates" and the mended block FX23 in the walk.
   Counting (96) is merged (19:03). Words (95) takes `main` in, lets the program make the lists anew and pushes once; its reviewer looks at that difference; then it is merged.
 - Step 302, the bridge's safety step (decision 81, the owner: "First"): brief `docs/briefs/302-the-bridge-s-scripts-are-strict-and-held-in-a-downloaded-file.md`, branch `claude/step-302-the-bridge-s-scripts-are-strict-and-held-in-a-downloaded-file`, `claude-opus-5-6` at `xhigh`.
-  Its worker is started when this brief is on `main`, and its session is written here then; it runs alone, and no move starts beside it. The next parts wait for it; which they are stands under "What comes next".
+  Worker `session_01R7sWUMGf6gy6D9ar1jvvxn`, started 20:28 UTC; no pull request yet. It runs alone, and no move starts beside it. Its reviewer: the same model and effort, started the moment it reports built. The next parts wait for it; which they are stands under "What comes next".
 - Words (95) is merged (20:13 UTC), on top of Counting; its sessions are archived. No move runs.
   The rule for two moves side by side, kept:
   Their old files do not meet, but both change the same made lists (`names.json`, `scripts.json`, `where-every-file-goes.md`, the lock file). So: whichever is merged second merges `main` first, lets the program make the lists anew, pushes once,
