@@ -3,7 +3,7 @@
     "The one list of the page's scripts, kept by hand. Every other list of them is made from it: python3 -m engine.scripts --write.",
     "Made from it: the five parts.txt, the /*@include*/ lines of the scripts in shell.html, and PARTS, SCRIPTS, ASKED and REFUSED of engine/build/slice.py.",
     "A row names one file, once, by its path in templates/. A file that moves or gets another name changes here, in one place.",
-    "page: the scripts of shell.html by their id, in the page's order, each with its files in their order. parts: a script kept in parts, its parts in the order they are joined; note: what a part holds; state: the one object every part is handed and keeps things on (engine/doors.py makes the list of what lies on it); through: the shared name the parts speak to each other through, so that their doors say it too; door: the part has a door at its top (engine/doors.py writes this one).",
+    "page: the scripts of shell.html by their id, in the page's order, each with its files in their order. parts: a script kept in parts, its parts in the order they are joined; note: what a part holds; state: the one object every part is handed and keeps things on (engine/doors.py makes the list of what lies on it); stateBy: the other ways by which a part reaches that same object; through: the shared name the parts speak to each other through, so that their doors say it too; door: the part has a door at its top (engine/doors.py writes this one).",
     "What a downloaded dashboard file carries: viewer (a file written into viewer-src, by this place), handed (a script every file gets), asked (a script only some files get; by: what asks), never (refused, whatever is asked).",
     "Those four are places, in tens so that one fits between two: 25 stands between 20 and 30. why: the reason beside a place; it stands at the first of the files it holds for.",
     "beside: what is in none of the page's scripts and is named all the same, with its reason.",
@@ -98,7 +98,7 @@
       { "file": "periods.js", "viewer": 90, "why": "a day's week, month, quarter and year: the app's, a chart's axis and a pivot's in a file (PT1, CP1b)" },
       { "file": "viewlink.js" },
       { "file": "leftas.js" },
-      { "file": "views/lib/widgets.js", "state": "LIVE", "through": "PORTAL", "parts": [
+      { "file": "views/lib/widgets.js", "state": "LIVE", "stateBy": ["PORTAL.kpiLiveOf()", "PORTAL.kpiLive"], "through": "PORTAL", "parts": [
         { "file": "views/lib/widgets/tabs.js", "door": true, "note": "the tabs of a dashboard as values (plan step U1): pure rules, no page", "viewer": 190, "why": "a dashboard's tabs as values (U1): the file's tabs are the app's" },
         { "file": "views/lib/widgets/inserts.js", "door": true, "note": "what a document's insert bar holds, the chart a column makes (plan step U2): pure rules, no page" },
         { "file": "views/lib/widgets/cards.js", "door": true, "note": "which cards a chosen thing shows, a tile's look as values, Copy the look, everything on a dashboard (plan step U3): pure rules, no page", "viewer": 200, "why": "everything on a dashboard: the eye list's rows and its icon (U3, U15d)" },

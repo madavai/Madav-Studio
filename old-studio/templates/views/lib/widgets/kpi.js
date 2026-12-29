@@ -103,8 +103,8 @@
   set by heads.js: mvSt. Why: another saved view is shown, with its own connectors and looks. Taken apart: with `layout`.
   set by heads.js: quick. Why: a chart's options are opened from its dots while the page is read, so that closing them ends the editing too. Taken
     apart: the window of options keeps it, and answers whether it was kept or left.
-  set by heads.js: star. Why: the view a page opens with: starred by a person, moved to a view just saved, or gone with a view removed. Taken apart:
-    with `views`.
+  set by heads.js: star. Why: the view a page opens with: starred by a person, moved to a view just saved, given to the first view that tiles sent
+    here make (`takeIn`), or gone with a view removed. Taken apart: with `views`.
   set by heads.js: stepSt. Why: another saved view is shown, with its own steps. Taken apart: with `layout`.
   set by heads.js: tabOrd. Why: another saved view is shown, with its own tabs. Taken apart: with `layout`.
   set by heads.js: undoSnap. Why: emptied when another view is shown or saved: no Undo is offered there. Taken apart: as for hand.js.
@@ -114,8 +114,8 @@
   set by reading.js: DRY. Why: on while a tile's one figure is read without drawing the tile, then given back. Taken apart: the drawing takes `dry` as
     a value and answers with the figure.
   set by reading.js: EXPORT. Why: the tables behind the tiles are emptied each time the page's standard tiles are read in anew, before a board is
-    drawn. Taken apart: the drawing offers to empty them. Others write into it too (forms.js, cforms.js, goals.js, handon.js), each its own tile's
-    table.
+    drawn. Taken apart: the drawing offers to empty them. Others write into it too, each the table of the tile it draws (forms.js, cforms.js,
+    goals.js, more.js, pivots.js), and handon.js takes out again what it only drew to read.
   set by reading.js: ONEV. Why: emptied before and after a dry drawing, which leaves the tile's one figure in it. Taken apart: the dry drawing answers
     with the figure, and the name goes.
   set by reading.js: ORD. Why: the page's own order of its tiles, read in each time the page hands over its standard tiles (`stdIn`). Taken apart:

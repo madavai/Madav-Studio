@@ -29,8 +29,8 @@ views/lib/widgets.js, most of whose files are functions closed in themselves), a
   uses on PORTAL <file>    the names that file hangs there and this one asks for, or hangs something under
 
   A name is a path under PORTAL, as on the bridge's list (tools/bridge.mjs): `farNode`, and `farNode.dots`, which is hung on its own.
-  What is asked belongs to the longest name that is hung: `PORTAL.exact.add(1, 2)` asks for `exact`. A second name (`var P = PORTAL`) is
-  followed. What other scripts ask of a file, and what it asks of them, is on the bridge's list and not in a door.
+  What is asked belongs to the longest name that is hung: `PORTAL.exact.add(1, 2)` asks for `exact`. A second name is followed, also
+  `var P = (window.PORTAL = window.PORTAL || {})`; a place where PORTAL goes anywhere else is named. What other scripts ask of a file, and what it asks of them, is on the bridge's list and not in a door.
 
     python3 -m engine.doors                       says which files have a door, and every door and every such list that is not true
     python3 -m engine.doors --write [<file> ...]  writes those lists anew, and the doors of the files named (editor/dash.js) as the script
@@ -165,7 +165,7 @@ def _ended(toks):
     return out
 
 
-def true(script, names, texts, state=None, through=None):
+def true(script, names, texts, state=None, through=None, ways=()):
     """What each file of a joined script really offers, uses and sets: ({file: Door}, {name: the files that declare it for others},
     what lies on the object `state` names, None without one, {file: the names no file declares}, {name: the files that hang it on the
     shared name `through`, more than one}, the places where that name cannot be followed)."""
@@ -219,29 +219,34 @@ def true(script, names, texts, state=None, through=None):
     if state and not on:
         raise Unread("engine/scripts.json: %s keeps its state on %s, and no file of it declares that name" % (script, state))
     # a function may have a name of the same letters of its own: the state is the one most files name
-    held = _state(state, toks, own, max(on.values(), key=lambda places: len(set(own[i] for i in places))), texts) if state else None
-    twice, lost = _through(through, toks, own, refs, names, texts, doors) if through else ({}, [])
+    twice, lost, more = _through(through, toks, own, refs, names, texts, doors, ways) if through else ({}, [], [])
+    lost += ["engine/scripts.json: stateBy names %s, and no file of %s goes that way" % (w, script) for w, got in zip(ways, more) if not got]
+    held = _state(state, toks, own, max(on.values(), key=lambda places: len(set(own[i] for i in places))), texts, set().union(*(x or () for x in more))) if state else None
     return doors, many, held, nowhere, twice, lost
 
 
 _OPENS, _SHUTS = ("(", "[", "{"), (")", "]", "}")
 _GLOBAL = ("window", "globalThis", "self", "this")
-# where a value ends, and what may stand between `x =` and the value it takes: a test before it, or the other side of a choice
-_ENDS, _CHOICE = (",", ";", ")", "]", "}", ":", "||", "&&", "?"), ("&&", "||", "?", ":", "(")
+# where a value ends, and what makes it one side of a choice or what a test before it lets through (`!a && PORTAL.x`)
+_ENDS, _CHOICE = (",", ";", ")", "]", "}", ":", "||"), ("&&", "||", "?", ":")
+_ASKS = {"typeof", "instanceof", "in", "new", "void", "delete", "this", "null", "true", "false"}
 
 
-def _through(shared, toks, own, refs, names, texts, doors):
+def _through(shared, toks, own, refs, names, texts, doors, ways=()):
     """What each file hangs on the page's shared name and asks of it, inside this script, written into its door:
-    ({a name hung by several files: those files}, [a sentence on each place that cannot be followed])."""
+    ({a name hung by several files: those files}, [a sentence on each place that cannot be followed], the places where the object
+    the script keeps its state on is reached by one of these `ways`, each as its first and its last token, or None for one no file goes)."""
     def p(i, *signs):
         return 0 <= i < len(toks) and toks[i].k == "p" and toks[i].v in signs
 
     at = dict((id(t), i) for i, t in enumerate(toks))
-    whose, roots = {}, []           # {the place of a name: the scope that declares it}; the places where the shared name begins
+    whose, said, roots = {}, set(), []      # {the place of a name: the scope that declares it}; where a name is declared; where the shared name begins
     for t, s in refs:
         while s is not None and t.v not in s.names:
             s = s.up
         whose[at[id(t)]] = s and (id(s), t.v)
+        if s and any(t is x for x in s.names[t.v]):
+            said.add(at[id(t)])
     for i, t in enumerate(toks):
         if t.k == "id" and t.v == shared:
             if p(i - 1, ".", "?."):
@@ -271,51 +276,70 @@ def _through(shared, toks, own, refs, names, texts, doors):
             depth += 1 if p(i, *_OPENS) else -1 if p(i, *_SHUTS) else 0
         return i
 
-    def goes_to(first, end):
-        """Where the value at this place goes: a name that takes it, "on" where it is handed on whole, None where it is only looked at."""
-        if not (p(end + 1, *_ENDS) or toks[end + 1].k == "end" or toks[end + 1].nl and toks[end + 1].k == "id"):
-            return None
-        if p(end + 1, "&&", "?"):
-            return None             # a test
-        i = first - 1
+    def goes_to(first, end=None):
+        """Where the value goes that begins at `first` and ends at `end`: the name that takes it, "on" where it is handed on whole, None where
+        it is only looked at. Without an end it is a whole giving, `window.PORTAL = window.PORTAL || {}`, whose value goes on as any other."""
+        given = end is None
+        if not (given or p(end + 1, *_ENDS) or toks[end + 1].k == "end" or toks[end + 1].nl and toks[end + 1].k == "id"):
+            return None             # a test (`PORTAL.y ? a : b`), a call, or a field of it
+        i, near = first - 1, True   # near: nothing stands between this sign and the value, so what is done here is done to the value itself
         if toks[i].k == "id" and toks[i].v == "in":      # `for (k in PORTAL.y)` walks over it, `"k" in PORTAL.y` only looks
             i -= 2 if toks[i - 2].k == "id" and toks[i - 2].v == "var" else 1
             return "on" if p(i - 1, "(") and toks[i - 2].k == "id" and toks[i - 2].v == "for" else None
         while i >= 0:
-            if p(i, *_SHUTS):       # over what is bracketed: `f(x) && PORTAL.y`
+            t = toks[i]
+            if p(i, "="):
+                if p(i - 2, ".", "?."):
+                    return None if toks[i - 1].v == shared else "on"      # `window.PORTAL = window.PORTAL || {}`: the giving is followed by itself
+                return whose.get(i - 1) or (None if toks[i - 1].v == shared else "on")
+            if p(i, "("):
+                if toks[i - 1].k == "id" and toks[i - 1].v not in shrink.WORDS or p(i - 1, *_SHUTS):
+                    return "on"     # what a function is handed
+                if toks[i - 1].k == "id" and toks[i - 1].v in ("if", "while"):
+                    return None
+                after = shut(i) + 1
+                if p(after, ".", "?.", "[", "("):
+                    return "on"     # `(PORTAL.y || {}).z`
+                if not (p(after, *_ENDS) or toks[after].k == "end" or toks[after].nl and toks[after].k == "id"):
+                    return None
+                i, near = i - 1, True
+            elif p(i, *_CHOICE):
+                i, near = i - 1, False
+            elif near:
+                if t.k == "id" and t.v in ("return", "throw", "case"):
+                    return "on"
+                if t.k == "p" and t.v not in (",", ";", "[", "{", "}", ")") or t.k == "id" and t.v in _ASKS:
+                    return None     # compared, turned round, reckoned with, asked for its kind
+                return None if given and not p(i, ",", "[") else "on"      # a line of its own
+            elif p(i, *_SHUTS):     # what a test before it holds: `f(x) && PORTAL.y`
+                if toks[i + 1].k == "id" and not toks[i + 1].v in ("in", "instanceof"):
+                    return None if given else "on"
                 depth = 1
                 while depth:
                     i -= 1
                     depth += 1 if p(i, *_SHUTS) else -1 if p(i, *_OPENS) else 0
                 i -= 1
-            elif p(i, "=") and toks[i - 1].v == shared:
-                return None         # `window.PORTAL = window.PORTAL || {}`: the shared name itself
-            elif p(i, "="):
-                return whose.get(i - 1) or "on" if toks[i - 1].k == "id" and not p(i - 2, ".", "?.") else "on"
-            elif p(i, *_CHOICE) or p(i, ".", "?.") or toks[i].k in ("num", "str") or toks[i].k == "id" and toks[i].v not in shrink.WORDS:
-                if p(i, "(") and toks[i - 1].k == "id":
-                    return None if toks[i - 1].v in ("if", "while") else "on"
-                if p(i, "(") and p(shut(i) + 1, ".", "?.", "[", "("):
-                    return "on"     # `(PORTAL.y || {}).z`
-                i -= 1
+            elif p(i, ",", ";", "[", "{") or t.k == "id" and t.v in shrink.WORDS and t.v not in _ASKS:
+                return None if given and not p(i, ",", "[") and t.v not in ("return", "throw", "case") else "on"
             else:
-                return None if p(i, "!", "==", "===", "!=", "!==") or toks[i].k == "id" and toks[i].v in ("typeof", "instanceof") else "on"
+                i -= 1
         return None
 
-    found, stands, todo = [], {}, [(first, end, ()) for first, end in roots]
+    found, starts, stands, todo = [], [], {}, [(first, end, ()) for first, end in roots]
     by = {}                         # {a declared name: the places where it is named}
     for i, w in whose.items():
-        if w:
+        if w and i not in said:
             by.setdefault(w, []).append(i)
     while todo:
-        first, end, base = todo.pop()
-        more, end = steps(end)
+        first, start, base = todo.pop()
+        more, end = steps(start)
         path = base + tuple(more)
-        to = None if _gives(toks, first, end) else goes_to(first, end)
+        to = goes_to(first) if p(end + 1, "=") else None if _gives(toks, first, end) else goes_to(first, end)
         found.append((first, end, path, to))
+        starts.append((first, start, base))
         if isinstance(to, tuple) and path not in stands.setdefault(to, set()):
             stands[to].add(path)
-            todo += [(i, i, path) for i in by[to] if not p(i + 1, "=")]
+            todo += [(i, i, path) for i in by.get(to, ()) if not p(i + 1, "=")]
     hung, lost = {}, set()
     for first, end, path, to in found:
         if path and _gives(toks, first, end):
@@ -340,20 +364,41 @@ def _through(shared, toks, own, refs, names, texts, doors):
             for n in sure:
                 if path and n.startswith(".".join(path) + "."):
                     ask(n, f)
+
+    def reached(way):
+        """Every place where a file is at the state by this way, `PORTAL.kpiLive` or `PORTAL.kpiLiveOf()`, or by a second name for it."""
+        out, call = set(), way.endswith("()")
+        to_it = tuple(way[len(shared) + 1:-2 if call else None].split("."))
+        for (first, end, path, to), (_, at_, base) in zip(found, starts):
+            if path[:len(to_it)] != to_it or len(base) > len(to_it):
+                continue
+            for _ in to_it[len(base):]:
+                at_ += 2 if p(at_ + 1, ".", "?.") else 3
+            if call:
+                if not (p(at_ + 1, "(") and p(at_ + 2, ")")):
+                    continue        # hung there, or asked whether it is there
+                at_ += 2
+                to = goes_to(first, at_)
+                if isinstance(to, tuple):
+                    out.update((i, i) for i in by.get(to, ()))
+            out.add((first, at_))
+        return out or None
     said_ = ["%s, line %d: %s is handed on whole, and what is asked of it there cannot be read" % (own[i], _line(texts[own[i]], toks, own, i), shared) for i in sorted(lost)]
-    return dict((n, files) for n, files in sure.items() if len(files) > 1), said_
+    return dict((n, files) for n, files in sure.items() if len(files) > 1), said_, [reached(w) for w in ways]
 
 
-def _state(name, toks, own, places, texts):
+def _state(name, toks, own, places, texts, more):
+    """`more`: the places where the same object is reached another way, each as its first and its last token."""
     out = State(name)
+    firsts = set(first for first, _ in more)
 
     def p(i, *signs):
         return toks[i].k == "p" and toks[i].v in signs
 
     def note(where, field, f):
         where.setdefault(field, set()).add(f)
-    for i in places:
-        f = own[i]
+    for first, i in sorted(set((i, i) for i in places) | more):
+        f = own[first]
         if p(i + 1, ".", "?."):
             field, end = toks[i + 2].v, i + 2
         elif p(i + 1, "[") and toks[i + 2].k == "str" and p(i + 3, "]"):
@@ -368,10 +413,12 @@ def _state(name, toks, own, places, texts):
             continue
         elif p(i + 1, "&&", "?") or p(i + 1, ";", ",") and toks[i - 1].k == "id" and toks[i - 1].v == "var":
             continue                # asked whether it is there, or only declared
+        elif p(i + 1, "=") and i + 2 in firsts or p(first - 1, "=") and first in firsts and p(i + 1, ",", ";"):
+            continue                # `var LIVE = PORTAL.kpiLiveOf()`: the same object by another way, and both are read
         else:
-            out.unseen.append((f, _line(texts[f], toks, own, i), "a field whose name is put together" if p(i + 1, "[") else "%s handed on or given whole" % name))
+            out.unseen.append((f, _line(texts[f], toks, own, first), "a field whose name is put together" if p(i + 1, "[") else "%s handed on or given whole" % name))
             continue
-        if _gives(toks, i, end):
+        if _gives(toks, first, end):
             note(out.put, field, f)
         if not p(end + 1, "="):     # `+=` and `++` read it too, and to take a field away (`delete`) is to know of it
             note(out.read, field, f)
@@ -409,6 +456,11 @@ _READ = {}
 def states():
     """{a joined script: the object it keeps its state on}, as the one list names it."""
     return dict((r["file"], r["state"]) for r in one.rows(one.load()) if "state" in r)
+
+
+def ways_to():
+    """{a joined script: the other ways by which its files reach the object it keeps its state on}, as the one list names them."""
+    return dict((r["file"], tuple(r["stateBy"])) for r in one.rows(one.load()) if "stateBy" in r)
 
 
 def throughs():
@@ -464,13 +516,14 @@ def look(script, names):
     texts = dict((f, (TEMPLATES / f).read_text(encoding="utf-8")) for f in names)
     state, through, had = states().get(script), throughs().get(script), listed() & set(names)
     old = set(x for x in known() if x[0] in names)
-    key = (state, through, had, old) + tuple(texts.items())
+    ways = ways_to().get(script, ())
+    key = (state, through, ways, had, old) + tuple(texts.items())
     if _READ.get(script, (None,))[0] != key:      # kept for the run: a check builds more than once
-        _READ[script] = (key, _look(script, names, texts, state, through, had, old))
+        _READ[script] = (key, _look(script, names, texts, state, through, ways, had, old))
     return _READ[script][1]
 
 
-def _look(script, names, texts, state, through, had, old):
+def _look(script, names, texts, state, through, ways, had, old):
     short = dict((f, posixpath.relpath(f, one.folder(script))) for f in names)
     out, written = [], {}
     for f in names:
@@ -486,10 +539,12 @@ def _look(script, names, texts, state, through, had, old):
             out.append("%s has a door, and its row in the one list (engine/scripts.json) does not say so: python3 -m engine.doors --write %s" % (f, f))
     if not any(written.values()) and not state and not through and not had and not old:
         return written, None, out
+    if ways and not (state and through):
+        return written, None, out + ["engine/scripts.json: %s has other ways to its state (`stateBy`), and not both `state` and `through`" % script]
     if through not in (None, SHARED):
         return written, None, out + ["engine/scripts.json: %s speaks through %s, and a door knows %s alone" % (script, through, SHARED)]
     try:
-        real, many, held, nowhere, twice, lost = true(script, names, texts, state, through)
+        real, many, held, nowhere, twice, lost = true(script, names, texts, state, through, ways)
     except Unread as e:
         return written, None, out + [str(e)]
     of = dict((s, f) for f, s in short.items())

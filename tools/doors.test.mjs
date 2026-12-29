@@ -302,7 +302,7 @@ test('a door says what its file hangs on PORTAL for the others and what it asks 
     assert.equal(d.written.status, 0, d.written.said);
     assert.deepEqual(lines(d, 'second').slice(1), deep, how);
   }
-  for (const how of ['if (PORTAL.one) paint(2);', 'own = PORTAL.one.size;', 'paint(PORTAL.one === own);', 'own = typeof PORTAL.one;', 'own = !PORTAL.one;', 'own = "deep" in PORTAL.one;', 'PORTAL.one();', 'paint(PORTAL.one && 1);', 'var q = own[0] && PORTAL.one; q();']) {
+  for (const how of ['if (PORTAL.one) paint(2);', 'own = PORTAL.one.size;', 'paint(PORTAL.one === own);', 'own = typeof PORTAL.one;', 'own = !PORTAL.one;', 'own = "deep" in PORTAL.one;', 'PORTAL.one();', 'paint(PORTAL.one && 1);', 'paint(PORTAL.one ? 1 : 2);', 'if (own || PORTAL.one)\n        paint(2);', 'paint(!(own || PORTAL.one));', 'paint((own || PORTAL.one) === own);', 'var q = own[0] && PORTAL.one; q();']) {
     assert.deepEqual(lines(speaks(HANGS, swap(SECOND, 'paint({ word: 1 }.word);', `paint(1); ${how}`)), 'second').slice(1), ['uses on PORTAL first.js: one'], how);
   }
   assert.deepEqual(lines(speaks(HANGS, swap(SECOND, 'paint({ word: 1 }.word);', 'paint(1); PORTAL["one"]["deep"]();')), 'second').slice(1), ['uses on PORTAL first.js: one.deep']);      // what is asked belongs to the longest name
@@ -310,6 +310,21 @@ test('a door says what its file hangs on PORTAL for the others and what it asks 
   assert.deepEqual(lines(e, 'first'), ['offers on PORTAL: one, one.deep', 'uses on PORTAL third.js: two'], e.written.said);
   const f = speaks(HANGS, ASKS, swap(TWO, 'PORTAL.two = PORTAL.two || {};', 'PORTAL.two = 1; PORTAL.one.under = 2;'));
   assert.deepEqual(lines(f, 'third'), ['offers on PORTAL: two', 'uses on PORTAL first.js: one']);      // who hangs a name under another's needs that one
+});
+
+test('every way the old scripts take a second name of PORTAL is followed: what is hung and asked by it is in the doors', () => {
+  for (const how of ['var P = PORTAL;', 'var P = (window.PORTAL = window.PORTAL || {});', 'var P = window.PORTAL = window.PORTAL || {}, own2 = 1;', 'var P = window.PORTAL = {};', 'var P = window.PORTAL || (window.PORTAL = {});',
+    'var P = typeof PORTAL === "object" ? PORTAL : {};', 'var P = !own && PORTAL;', 'var P = own === 1 && word({ a: [1] }) ? null : PORTAL;', 'var P; P = { a: 1 } && PORTAL;', 'var P = PORTAL || {};', 'var P = own ? PORTAL : null;',
+    'var P = (typeof window !== "undefined" ? (window.PORTAL = window.PORTAL || {}) : this.PORTAL || (this.PORTAL = {}));']) {
+    const c = speaks(HANGS, swap(SECOND, 'paint({ word: 1 }.word);', `paint(1); ${how} P.brandNew = 1; P.one.deep();`), swap(TWO, 'return x.draw;', 'return x.draw + PORTAL.brandNew;'));
+    assert.equal(c.written.status, 0, `${how}: ${c.written.said}`);
+    assert.deepEqual(lines(c, 'second'), ['offers on PORTAL: brandNew', 'uses on PORTAL first.js: one.deep'], how);
+    assert.deepEqual(lines(c, 'third').slice(1), ['uses on PORTAL second.js: brandNew'], how);
+  }
+  const own = speaks(HANGS, swap(SECOND, 'var own = "hidden";', 'var own = "hidden"; var PORTAL = window.PORTAL = window.PORTAL || {}; PORTAL.brandNew = 1; PORTAL.one.deep();'), swap(TWO, 'return x.draw;', 'return x.draw + PORTAL.brandNew;'));
+  assert.deepEqual(lines(own, 'second'), ['offers on PORTAL: brandNew', 'uses on PORTAL first.js: one.deep'], own.written.said);
+  const home = speaks(HANGS, swap(SECOND, 'paint({ word: 1 }.word);', 'paint(1); var W = PORTAL.mine = PORTAL.mine || {}; W.deep = 1;'), swap(TWO, 'return x.draw;', 'return x.draw + PORTAL.mine.deep;'));
+  assert.deepEqual(lines(home, 'third').slice(1), ['uses on PORTAL second.js: mine.deep'], home.written.said);
 });
 
 test('a door that is not true of PORTAL is named, on both sides', () => {
@@ -326,13 +341,15 @@ test('a door that is not true of PORTAL is named, on both sides', () => {
 });
 
 test('a place where PORTAL cannot be followed is named with its line, and lines on PORTAL stand only where the one list says that a script speaks through it', () => {
-  for (const how of ['paint(PORTAL);', 'own = PORTAL[own];', 'return PORTAL;', 'var P = PORTAL; paint(P);', 'PORTAL = { one: 1 };', 'for (own in PORTAL) paint(own);', 'Object.keys(PORTAL);']) {
+  for (const how of ['paint(PORTAL);', 'own = PORTAL[own];', 'return PORTAL;', 'var P = PORTAL; paint(P);', 'PORTAL = { one: 1 };', 'for (own in PORTAL) paint(own);', 'Object.keys(PORTAL);', '(window.PORTAL = window.PORTAL || {}).x = 1;', 'paint(window.PORTAL = window.PORTAL || {});', 'return window.PORTAL = window.PORTAL || {};',
+    '(function (Q) { Q.x = 1; })(PORTAL);', 'own = { it: PORTAL };', 'own = [PORTAL];', 'own.it = PORTAL;', 'return own && PORTAL;', 'paint(own || PORTAL);',
+    'own = word()(PORTAL) === 1;', 'return own && (window.PORTAL = window.PORTAL || {});']) {
     const c = speaks(HANGS, swap(SECOND, 'paint({ word: 1 }.word);', `paint(1);\n      ${how}`));
     const line = c.text('small/second.js').split('\n').findIndex((l) => l.includes(how)) + 1;
     assert.equal(c.written.status, 1, how);
     assert.ok(c.written.said.includes(`small/second.js, line ${line}: PORTAL is handed on whole, and what is asked of it there cannot be read`), `${how}: ${c.written.said}`);
   }
-  for (const how of ['own = typeof PORTAL !== "undefined" && PORTAL.one;', 'if (PORTAL && PORTAL.one) paint(1);', 'window.PORTAL = window.PORTAL || {};']) {
+  for (const how of ['own = typeof PORTAL !== "undefined" && PORTAL.one;', 'if (PORTAL && PORTAL.one) paint(1);', 'window.PORTAL = window.PORTAL || {};', 'if (!window.PORTAL) window.PORTAL = {};', 'if (own) { window.PORTAL = window.PORTAL || {}; }', 'own = PORTAL === undefined;', 'if (own || PORTAL) paint(1);']) {
     const c = speaks(HANGS, swap(SECOND, 'paint({ word: 1 }.word);', `paint(1); ${how}`));
     assert.equal(c.written.status, 0, `${how}: ${c.written.said}`);
   }
@@ -342,6 +359,29 @@ test('a place where PORTAL cannot be followed is named with its line, and lines 
   const plain = small(HANGS, ASKS, TWO);      // a script the list says nothing of: its doors come out without a word of PORTAL
   assert.equal(python(plain.dir, '-m', 'engine.doors', '--write', 'small/first.js', 'small/second.js', 'small/third.js').status, 0);
   assert.deepEqual(['first', 'second', 'third'].flatMap((f) => lines(plain, f)), []);
+});
+
+test('the state of a script is read by every way the one list names to it, and a way no file goes is named', () => {
+  const state = (ways, more = {}) => {
+    const c = small(swap(FIRST, 'own = 1;', 'own = 1, S = PORTAL.now();'), swap(SECOND, 'paint({', 'if (S.mode) S.n = 1; paint({'),
+      swap(THIRD, 'function hidden() {}', `PORTAL.now = function () { return PORTAL.kept || (PORTAL.kept = { mode: 1, eng: {} }); };
+    function hidden(k) { var P = PORTAL, was = P.now().waking; P.now().waking = k; if (P.kept && P.kept.list) was = 2; return P.now().eng[k] || was; }
+    function again() { var S = PORTAL.now(), T = PORTAL.kept; S.late = 1; return T.early; }
+    function other() { var S = { mine: 1 }; return S.mine; }`));
+    const list = path.join(c.dir, 'engine/scripts.json');
+    const data = JSON.parse(fs.readFileSync(list, 'utf8'));
+    Object.assign(data.page[0].files[0], { state: 'S', through: 'PORTAL', stateBy: ways }, more);
+    fs.writeFileSync(list, JSON.stringify(data));
+    const r = python(c.dir, '-m', 'engine.doors', '--write');
+    const at = path.join(c.dir, 'engine/state-small.txt');
+    return { ...r, list: fs.existsSync(at) ? fs.readFileSync(at, 'utf8').split('\n').slice(3, -1) : [], line: (w) => c.text('small/third.js').split('\n').findIndex((l) => l.includes(w)) + 1 };
+  };
+  const r = state(['PORTAL.now()', 'PORTAL.kept']);
+  assert.deepEqual(r.list, ['early | put by not seen | read by third.js', 'eng | put by third.js | read by third.js', 'late | put by third.js | read by nobody', 'list | put by not seen | read by third.js',
+    'mode | put by third.js | read by second.js', 'n | put by second.js | read by nobody', 'waking | put by third.js | read by third.js', `not seen: small/third.js, line ${r.line('PORTAL.kept || (')}: S handed on or given whole`], r.said);
+  assert.ok(state(['PORTAL.now()', 'PORTAL.kept', 'PORTAL.gone()']).said.includes('stateBy names PORTAL.gone(), and no file of small.js goes that way'));
+  assert.ok(state(['PORTAL.now()'], { through: undefined }).said.includes('small.js has other ways to its state (`stateBy`), and not both `state` and `through`'));
+  assert.ok(state([]).list.some((l) => l.startsWith('not seen: small/first.js')));      // without its ways the giving is said to be unseen, never passed over
 });
 
 test('the doors of the chart engine say of PORTAL what the reader of the bridge reads there', () => {
