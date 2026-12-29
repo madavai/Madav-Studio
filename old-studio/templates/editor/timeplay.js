@@ -1,3 +1,12 @@
+    /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+    offers: tpOf, tpSec
+    uses head.js: colon, coreOn, E, edit, el, IC, icon, O_DASH, objOf, P, T
+    uses screen.js: say
+    uses steps.js: MENU, menuAt, menuShut
+    uses thennow.js: tnMonths, tnOf
+    uses panel.js: paintPanel
+    uses dashpanel.js: dFresh
+    */
     // ---- play through time (plan step Y4; the owner's observation 95, idea F, "Play through time ... as switches of a chart's card";
     // observation 158, "1 s a month, on Play"): a monthly chart chosen on a slide of one's own or a dashboard shows the card "Play through
     // time": its switch and its speed (about a second a month when none is chosen). Where the chart is read or presented it wears a Play

@@ -1,3 +1,9 @@
+  /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+  offers: seeButtons, seeEnd, seeSlide
+  uses deck.js: el, icon, special
+  uses mode.js: on
+  uses show.js: pzCard, pzShut, slHost
+  */
   // ---- A lens you drag and Dive in while presenting (group FR-O: plan rows F22 with FX2, and F24). The bar's two buttons ask the page
   // that shows (its `_cvGlass` and `_cvDive`: a slide's live charts, a dashboard's tiles): A lens is one press, on and off
   // (PORTAL.glass.press, step BU1), greyed on a page with no year before, and follows the pointer over a chart; Dive in opens the menu of the charts (PORTAL.dive.menu) and the

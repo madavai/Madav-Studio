@@ -1,3 +1,11 @@
+    /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+    offers: tlPaint, tlRow
+    uses head.js: C, colon, E, el, IC, icon, O_DASH, objOf, P, T
+    uses screen.js: layout, say, sayOwn
+    uses drawing.js: nameOf
+    uses gestures.js: choose
+    uses steps.js: stepById, stepColour, stepEdit, stepGroup, stepIds, stepMk, stepObj, stepThings, stripObj
+    */
     // ---- a timeline of the steps (plan step ST3; the owner's observations 174, "S4 timeline", and 235, "A band under the slide": "a fold-up
     // band under the slide on the editing screen, opened from the step strip; rows drag to reorder"). One band for a slide and a dashboard:
     // a row a step (its mark, its name, its things as chips on a track, its seconds), dragged by its grip or moved by Earlier and Later;

@@ -1,3 +1,11 @@
+    /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+    offers: apCan, apHid, apLand, apNow, apPut, apSec, apSteps, apTidy
+    uses head.js: C, chosen, colon, coreOn, cv, E, edit, el, IC, icon, T
+    uses screen.js: say
+    uses gestures.js: members
+    uses steps.js: enterRows, MENU, menuAt, menuShut, pointsRow, showsRow, steppable, stripObj
+    uses stepsby.js: sbByOn
+    */
     // ---- Appears (step PS1; the points P69, P70 and P71 of the deep dive): one card on every thing of a slide of one's own, a chart too
     // (the card `stepsin` of the one card table; a dashboard's tile shows its steps in it).
     // Its row says when the thing comes where the slide is presented: With the slide, On the next press, After the one before; under it

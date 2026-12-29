@@ -1,3 +1,10 @@
+    /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+    offers: cmGet, cmOn, cmOver, cmPut, cmSec
+    uses head.js: C, chosen, colon, coreOn, cv, E, edit, el, look, P, T
+    uses screen.js: say
+    uses steps.js: stepById, stepEdit, stepMk, stepNo, stripObj
+    uses spotstep.js: spStep, spTile
+    */
     // ---- the camera (plan steps FX1 and F1; the owner's observations 163, "the camera flying through one world", and 174, "X1 the
     // camera (a step moves the view)"). A step keeps the view it shows (`cm`, PORTAL.camera's values): none (the whole slide), its things
     // (the box round the things that show in it, wherever they stand), or a place of its own (its middle and its zoom). With a step in

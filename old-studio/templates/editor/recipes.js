@@ -1,3 +1,14 @@
+    /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+    offers: rcAddMenu, rcCan, rcGet, rcLine, rcNow, rcPut, rcRows, rcSig
+    uses head.js: C, colon, E, el, IC, icon, MAXK, MAXW, MO, MO_IC, O_DASH, P, pal, RC_IC, RC_SHORT, RCP (set), T, TOKN
+    uses screen.js: say
+    uses insert.js: isLine
+    uses drawing.js: nameOf
+    uses steps.js: MENU, menuAt, menuShut, trigable, trigTo
+    uses motion.js: ctlName, ctls, easeIc, moColour, moEdit, moObj, moOne, moPeers, moPreview, slideIn, tileQ
+    uses looks.js: lkNow, lkPick
+    uses panel.js: tokName, tokOf
+    */
     // ---- recipes, "When … then …" (plan step L2; the owner's observation 97: "On click grown into On hover, On drag, While playing, When a
     // value changes"; observation 143, "Longer lists", "Kept with the On click there is today"; kept simple: "Don't add more unnecessary
     // screens"). S14c's card grows: its head says "When … then", its first line is On click as it was (what a click shows, hides, toggles,

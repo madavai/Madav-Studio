@@ -1,3 +1,46 @@
+/* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+offers: addPage, all, asSlides, auto, changedOf, close, cols, DE, dkOfRow, el, EN, endCols, endLook, endOf, F, fileData, flowStart, FONT, fontSet,
+  framed, framedIds, here, HOSTED, icon, keepSec, MARK, now, offEnd, open, OWNF, pageList, PAGES, panel, PV, PX, R, retake, RFAM, S, sec, secList, SH,
+  slides, slides0, solo, soloL, special, SW, T, TFAM, TFONT, tidySec, titleOf, upOf, worn, wornFiles, XE
+uses mode.js: on, paint, parts, stage
+uses pages.js: numBase
+uses paging.js: pgAt, pgName, pgNow
+uses show.js: brandGround, drawer, drawRows, nameOf, start, storyOnly
+uses shapes.js: brandOn, capOf, stepsOf, stop
+uses paper.js: written
+uses export.js: asPictures, exportDeck, stoodSaid
+set by mode.js: special. Why: going to a slide (`go`) puts the cover or the closing here when it is the next one, and empties it for any other slide.
+  It says what shows now, so whoever parts the two decides whether the show keeps it and the deck asks.
+set by paging.js: solo. Why: a dashboard presented alone becomes its own pages: once its first slide is laid, and again when the window's size gives
+  other pages. To decide: a way to hand the show another set of slides.
+set by paging.js: soloL. Why: the same pages as `solo`, as the rows of the show's list. The two are always given together there, and move together.
+set by show.js: auto. Why: each start says whether a file of chosen pages opened by itself (true) or somebody pressed Present (false). To decide: it
+  belongs to the running show, and the deck only asks it which slides there are.
+set by show.js: DE. Why: a start keeps the cover and the closing of the presentation it presents, and a pick in the list that leaves a page presented
+  alone lets them go. To decide: it goes with the running show, and `EN` is handed it.
+set by show.js: sec. Why: Reset order in the show's list gives the flow of all pages its first order again. To decide: the deck offers that as an act
+  of its own.
+set by show.js: solo. Why: a start says which pages are presented alone (none: the whole flow), a tick in the show's list takes one in or out, and a
+  pick there lets a single page go for the whole flow. To decide: which slides a show has goes with the running show.
+set by show.js: soloL. Why: a start makes the list's rows of the slides presented alone. It moves with `solo`.
+set by shapes.js: auto. Why: `stop` empties it, and a file that opens as slides says true for the moment it asks for its first slide, just before the
+  start. To decide: that question is asked with a value handed over, not by setting this.
+set by shapes.js: DE. Why: `stop` lets the presentation's own cover and closing go. To decide with `solo`: one end of the show that empties all it was
+  given.
+set by shapes.js: solo. Why: `stop` empties it, so the next show is the whole flow unless it says otherwise. To decide: start and stop stand in two
+  files, and what the one fills the other empties; they belong together.
+set by shapes.js: soloL. Why: `stop` empties it with `solo`.
+set by shapes.js: special. Why: `stop` empties it, and so does an address that is asked for while the cover or the closing shows. To decide with the
+  line of mode.js: who says what shows now.
+set by paper.js: XE. Why: while sheets are drawn for a print, a PDF or pictures, `EN` answers with the cover and closing of what is on paper; emptied
+  when the last sheet is there or one failed. To decide: paper.js and export.js share this one place, so each is better handed its own.
+set by export.js: PV. Why: while a design theme's Preview draws a cover or a closing, that theme stands in the place of the slides' own, and is taken
+  away in the same moment. To decide: the drawing is handed the theme it wears.
+set by export.js: sec. Why: a slide made or removed while the page is open joins or leaves the flow, and Undo of what was done with slides gives the
+  flow back. To decide: the deck offers both as acts of its own.
+set by export.js: XE. Why: while a presentation file is written, `EN` answers with the cover and closing of the presentation in it; emptied when the
+  file is there or failed. To decide with the line of paper.js.
+*/
 // Presenting from the portal, and exporting it. The pages become a deck: the organizer sets which pages are in
 // it and in what order (drag a row, or use its arrows).
 //   Present: each page is shown as a slide in the house's own Main frame (themes/house.json "slides", PORTAL.canvas.frameOf):
