@@ -68,7 +68,7 @@ check(parts.indexOf("figures.js") >= 0 && parts.indexOf("figures.js") < parts.in
 
 // One rule for a small figure (step HF9, point F438): a sum, an average, a cell of a workbook and a share alike
 {
-  const X = {}; new Function("PORTAL", read("templates", "exact.js"))(X); const E = X.exact, L = [0.999, 0.6, 1 / 3, 0.004, -0.004, 0.00002, 0], avg = L.map((v) => F.said(v, E.plain)), W = (f) => read("templates", "views", "lib", "widgets", f);
+  const X = {}; new Function("PORTAL", "window", read("templates", "exact.js"))(X, { PORTAL: X }); const E = X.exact, L = [0.999, 0.6, 1 / 3, 0.004, -0.004, 0.00002, 0], avg = L.map((v) => F.said(v, E.plain)), W = (f) => read("templates", "views", "lib", "widgets", f);
   check(J(avg) === J(L.map(E.plain)) && avg.join(" ") === "0.999 0.6 0.3333 0.004 -0.004 0.00002 0" && [1.6, 12.4, 99.96, 1234.5].map((v) => F.said(v, E.plain)).join(" ") === "1.6 12.4 100 1,235", "an average below one is written as a sum is, never rounded to 1 or 0", avg.join(" "));
   check(J([0.999, 0.004, -0.004, 0, 1.234, null, undefined].map(E.cell)) === J([0.999, 0.004, -0.004, 0, 1.23, "", ""]) && !/\* 100\) \/ 100/.test(W("goals.js") + W("more.js") + W("reading.js")) && /return PORTAL\.exact\.cell\(v\)/.test(W("kpi.js")), "a workbook's cell holds what the tile says, and an empty one where there is no figure", J([0.999, 0.004, 1.234, null].map(E.cell)));
   check([-12.24, 12.24, 0, 0.04, -0.04, 9.96].map(E.pct).join(" ") === "-12% 12% 0% 0.04% -0.04% 10.0%", "a share keeps its sign (point F507), a tiny one its first digit", [-12.24, 0.04, -0.04].map(E.pct).join(" "));

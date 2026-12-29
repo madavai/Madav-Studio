@@ -53,8 +53,8 @@ const CANVAS_TABLES = new Promise((ok, no) => {
 });
 globalThis.window = globalThis; globalThis.PORTAL = { theme: JSON.parse(read("themes", "house.json")) };
 const SRC = read("templates", "cells.js"), code = SRC.replace(/^\s*\/\/.*$/gm, "");
-new Function(script("canvas.js"))(); new Function(read("templates", "morefns.js"))(); new Function(read("templates", "fillfns.js"))(); new Function(read("templates", "fpicks.js"))();      // the later functions' rules (step FN3: held by tools/check-morefns.mjs), the picks and the words of a formula, a file of their own since step FS2
-new Function(read("templates", "exact.js"))(); new Function(read("templates", "names.js"))();
+new Function(script("canvas-model-rounding.js"))(); new Function(script("canvas.js"))(); new Function(read("templates", "morefns.js"))(); new Function(read("templates", "fillfns.js"))(); new Function(read("templates", "fpicks.js"))();      // the later functions' rules (step FN3: held by tools/check-morefns.mjs), the picks and the words of a formula, a file of their own since step FS2
+new Function(read("templates", "exact.js"))(); new Function(read("templates", "exact.for-ground-counting.js"))(); new Function(read("templates", "names.js"))();
 new Function(read("templates", "profile.js"))();
 new Function(read("templates", "grid.js"))();
 new Function(read("templates", "views", "lib", "widgets", "goal.js"))();      // how near a goal is: asked by the colour By goal (step GF1b)

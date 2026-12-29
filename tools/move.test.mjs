@@ -229,7 +229,7 @@ test('a dry run says the same and changes nothing, neither before the piece is w
 
 // Row 1 to 6 of "How a part is put on the bridge", by hand, for the real exact.js; and the same by the program.
 test('a whole file: the same result, byte for byte, as the move by hand that the page describes for exact.js', async () => {
-  const text = real(`${OLD}/exact.js`);
+  const text = real('apps/bridge/test/proof/before/exact.js');
   const part = `// @ts-nocheck\n${text.replace(/^PORTAL\.exact = /m, 'export const exact = ')}`;
   assert.match(part, /\nexport const exact = \(function/);
   const setting = { rows: ['1. Take `old-studio/templates/exact.js`, the whole file (about 78 lines): Adds figures exactly.\n   Put into `packages/ground-small/src/exact.ts`.'], files: { 'exact.js': text, 'asks2.js': 'window.PORTAL.ask = function () { var x = window.PORTAL.exact; return [x.add(0.1, 0.2), x.plain(1234.5), x.pct(12.34)].join(" "); };\n' }, extra: ['exact.js', 'asks2.js'], table: [row('exact.js', 'ground-small')] };
@@ -254,7 +254,7 @@ test('a whole file: the same result, byte for byte, as the move by hand that the
 });
 
 test('a real stretch of homeplan.js, a written figure read, answers as before once it is cut and once it is carried', async () => {
-  const text = real(`${OLD}/homeplan.js`);
+  const text = real('apps/bridge/test/proof/before/homeplan.js');
   const at = text.split('\n').findIndex((l) => l.startsWith('  function count(text)')) + 1;
   const c = project({ rows: [take(1, 'homeplan.js', `lines ${at}-${at + 4}`, 'written-figure.ts')], files: { 'homeplan.js': text }, extra: ['homeplan.js'], table: [row('homeplan.js', 'tool-x', `\`ground-small\`: a written figure read (lines ${at}-${at + 4})`)] });
   const ask = 'JSON.stringify(["1,234.50 kg", "none", "€5", null].map(PORTAL.homeplan.count))';
@@ -344,6 +344,13 @@ test('what a downloaded file carries, it carries with the piece: by the same way
   assert.match(c.text('old-studio/engine/build/slice.py'), /SCRIPTS = \(\n {4}\("shell-cutsumsmidarea", "sums-mid-area\.js"\),\n {4}\("shell-cutsumsheadtwice", "sums-head-twice\.js"\),\n {4}\("sums", "sums\.js"\)/);
   const marked = CLOSED.replace('  function word', '  /*app<*/\n  function word').replace('  function pair', '  /*>app*/\n  function pair');
   await refused(one('closed.js', '4', marked), {}, /it stands between marks that leave it out of a downloaded file/);
+});
+
+test('the files that mark the rules are the same to the program as to the old page builder', () => {
+  const named = (file, start) => [...real(file).split(start)[1].split(')')[0].matchAll(/['"]([\w./-]+\.js)['"]/g)].map((m) => m[1]);
+  const mine = named('tools/move.mjs', 'const RULED = new Set(');
+  assert.ok(mine.includes('exact.js'));
+  assert.deepEqual(mine, named('old-studio/engine/build/portal.py', 'RULED = "/*@rules*/", ('));
 });
 
 test('a name made for a cut file is seen on the bridge\'s list, and only the program makes one', () => {

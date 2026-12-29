@@ -32,8 +32,8 @@ For whoever moves the next part of the ground. What the program and the bridge d
 ## What the next one has to know
 
 - **The adding has not moved.** `exact.ts` has its own copy of `units`, four lines, because `plain` asks it. The step that moves `exact.for-ground-counting.js` makes the two one, and takes the names `exact.S`, `exact.add` and five more with it.
-- **The mark of the rules.** `exact.js` is one of the six files of `RULED`. Its text now holds the bridge's own code and the part's, so a change of either is another mark, and each kept source with a formula is worked out once more when it is opened.
-  Nothing is said where no figure differs (`fmRules` in `shell/documents.js`). The adding is no longer in the mark: a mend of `exact.for-ground-counting.js` would not be seen.
+- **The mark of the rules.** `exact.js` is one of the files of `RULED` (`engine/build/portal.py`). Its text now holds the bridge's own code and the part's, so a change of either is another mark, and each kept source with a formula is worked out once more when it is opened.
+  Nothing is said where no figure differs (`fmRules` in `shell/documents.js`). The adding stands in a file of its own now, so that file's name was added to `RULED`: a mend of it is still seen. Whoever cuts a piece out of one of these files does the same.
 - **A made script is not shortened.** The old page builder renames what nobody outside a script asks for (`engine/build/shrink.py`), and does not follow what the bridge's own code is written in. It leaves such a script as it is, which is safe.
   Each made script brings the bridge's 2 KB with it: the page grew by 5 KB in six scripts, a downloaded file by 10 to 13. `tests/test_shrink.py` is red for it: it expects every script to be renamed.
 - **A made script runs where the old scripts run.** The bridge first asked for `Object.hasOwn`. In a browser without it the home was empty, and nothing here had shown it. `apps/bridge/test/what-a-browser-needs.test.ts` holds it now: every made script runs with the newer functions taken away.
@@ -51,7 +51,7 @@ A check that loads one old script by itself is red as soon as a piece leaves it,
 | `stamp.js` | `stamp.for-object-chart.js` right after it, where it draws the line |
 
 - **This project's own checks do it too.** `tools/move.test.mjs` and `tools/bridge.test.mjs` took the real `exact.js` and `homeplan.js` as their material, and four of them are red once those have moved.
-  What a check needs of an old file it keeps beside itself.
+  What a check needs of an old file it keeps beside itself: the two old texts stand in `apps/bridge/test/proof/before/`.
 - **A check that hands a script its own `PORTAL` as a function's argument** has to hand it `window` too: a made script finds the shared name through `window` alone (`new Function("PORTAL", "window", text)(X, { PORTAL: X })`).
 - To know which are right without touching one: run it with a small file under `NODE_OPTIONS=--require` that adds the made script as `templates/exact.js` is read.
 - `check-totalacts.mjs` and `check-twice.mjs` each start four workers of up to 2 GB. Beside other checks the machine runs out of memory, and a check that was fine is red.

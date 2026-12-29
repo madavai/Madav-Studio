@@ -10,7 +10,7 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 let bad = 0; const check = (ok, name, said) => { console.log((ok ? "  ok    " : "  FAIL  ") + name + (ok || !said ? "" : "  (" + said + ")")); if (!ok) bad++; };
 const read = (...p) => fs.readFileSync(path.join(ROOT, ...p), "utf8"), J = JSON.stringify;
 globalThis.window = globalThis; globalThis.PORTAL = {};
-new Function(read("templates", "exact.js"))();
+new Function(read("templates", "exact.js"))(); new Function(read("templates", "exact.for-ground-counting.js"))();
 const SRC = read("templates", "periods.js") + read("templates", "pivot.js"), code = SRC.replace(/^\s*\/\/.*$/gm, "");
 new Function(SRC)();
 const PV = PORTAL.pivot, PE = PORTAL.periods;

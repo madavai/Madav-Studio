@@ -8,7 +8,7 @@ let bad = 0; const check = (ok, name, extra) => { if (!ok) bad++; console.log((o
 const ctx = { window: {} }; vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(path.join(ROOT, "templates", "watch.js"), "utf8"), ctx);
 vm.runInContext(fs.readFileSync(path.join(ROOT, "templates", "sources.js"), "utf8"), ctx);
-ctx.PORTAL = ctx.window.PORTAL; ["exact.js", "profile.js", path.join("views", "lib", "widgets", "inserts.js")].forEach((f) => vm.runInContext(fs.readFileSync(path.join(ROOT, "templates", f), "utf8"), ctx));      // the one profile and the chart a column makes (step DA3e)
+ctx.PORTAL = ctx.window.PORTAL; ["exact.js", "exact.for-ground-counting.js", "profile.js", path.join("views", "lib", "widgets", "inserts.js")].forEach((f) => vm.runInContext(fs.readFileSync(path.join(ROOT, "templates", f), "utf8"), ctx));      // the one profile and the chart a column makes (step DA3e)
 // what a rule takes up of a list, counted (never timed: a loaded machine is no fault of the rule): `n` how many times, `most` the furthest one
 const tally = (a) => { const t = { n: 0, most: -1 }; t.list = new Proxy(a, { get: (o, k) => { if (typeof k === "string" && /^\d+$/.test(k)) { t.n++; t.most = Math.max(t.most, +k); } return o[k]; } }); return t; };
 const S = ctx.window.PORTAL.sources, W = ctx.window.PORTAL.watch, J = (x) => JSON.stringify(x);
@@ -113,7 +113,7 @@ const baseWas = J(base), dv = S.derive(base);
   check(J([own({}), own({ per: { fc1: 1 } }), own({ per: { fc1: 1 }, tot: { fc1: "sum" } })]) === J(["", "fc1", ""]), "R-Total-2: a calculated column the same, by the one question whether it is averaged", J([own({}), own({ per: { fc1: 1 } })])); }
 // what the act set never outlives it: through a Save, a newer file, a heading typed anew (its column has another key then) and a file without the column, by the two doors a source's rows come in by; the per cent taken off, nothing of it is left
 { const c5 = { TextDecoder, TextEncoder, URL, setTimeout, clearTimeout, PORTAL: { SIGNS: JSON.parse(/PORTAL\.SIGNS = (\{[^;]*\});/.exec(fs.readFileSync(path.join(ROOT, "templates", "shell.html"), "utf8"))[1]) } }; c5.window = c5; vm.createContext(c5);
-  ["exact.js", "names.js", "filters.js", "profile.js", "ingest.js", "sources.js", "formula.js"].forEach((f) => vm.runInContext(fs.readFileSync(path.join(ROOT, "templates", f), "utf8"), c5)); const I5 = c5.PORTAL.ingest, S5 = c5.PORTAL.sources;
+  ["exact.js", "exact.for-ground-counting.js", "names.js", "filters.js", "profile.js", "ingest.js", "sources.js", "formula.js"].forEach((f) => vm.runInContext(fs.readFileSync(path.join(ROOT, "templates", f), "utf8"), c5)); const I5 = c5.PORTAL.ingest, S5 = c5.PORTAL.sources;
   const bytes = (l) => new TextEncoder().encode(l.join("\n") + "\n"), keyOf = (d, n) => d.cols.find((k) => d.labels[k] === n), per = (d, look, names) => { const l = Object.assign({}, look); delete l.per; if (names.length) l.per = Object.fromEntries(names.map((n) => [keyOf(d, n), 1])); return S5.look.clean(l, d.cols); };
   const says5 = (d) => d.cols.slice(1).map((k) => d.labels[k] + " " + (!d.sums.includes(k) ? "dim" : (d.avg || []).includes(k) ? "avg" : "sum")).join(", ") + (d.kinds ? ", kept " + Object.keys(d.kinds).map((k) => k + " " + d.kinds[k]).join(" ") : "");
   const DO = { look: async (d, names) => { const n = Object.assign({}, d); S5.perLaid(n, per(n, d.look, names), true); return n; },

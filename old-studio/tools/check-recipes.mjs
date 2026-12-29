@@ -9,7 +9,7 @@ import { load } from "./check-canvas.mjs";
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 let bad = 0; const check = (ok, name, extra) => { if (!ok) bad++; console.log((ok ? "  ok    " : "  FAIL  ") + name + (extra ? "  (" + extra + ")" : "")); };
 globalThis.PORTAL = globalThis.PORTAL || {};
-new Function("window", fs.readFileSync(path.join(ROOT, "templates", "homeplan.js"), "utf8"))(globalThis);
+for (const f of ["homeplan-written-figure-read.js", "homeplan-number-written-same.js", "homeplan.js"]) new Function("window", fs.readFileSync(path.join(ROOT, "templates", f), "utf8"))(globalThis);
 new Function(fs.readFileSync(path.join(ROOT, "templates", "motion.js"), "utf8"))();
 new Function(fs.readFileSync(path.join(ROOT, "templates", "recipes.js"), "utf8"))();
 const R = globalThis.PORTAL.recipes, C = load(), J = (x) => JSON.stringify(x), near = (a, b, e) => Math.abs(a - b) < (e || 1e-6);
