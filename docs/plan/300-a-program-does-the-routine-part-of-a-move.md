@@ -1,0 +1,75 @@
+# 300. A program does the routine part of a move
+
+- State: Ready
+- When: Next
+- Agreed: 29 December 2026, "yes"
+- Stage: 3. The ground is drawn out
+- Waits for: 28
+
+## What we agreed
+
+Stage 3 moves 192 pieces out of the old folder into thirteen parts, in 35 moves. Every move repeats the same routine around the real work:
+a piece is cut out of its old file, it is deleted from the old place, a note says which new piece answers the old name, the Studio is built again, and the list of where every file went is brought up to date.
+
+A program does that routine, the same way every time. The worker does what needs judgement: it writes the piece as TypeScript, with its types, in its new part.
+
+It is built once, in stage 3, and used in every later stage that moves pieces.
+
+It is tried first on the smallest part, "Figures and dates" (steps 30 and 31, 12 pieces). Only if that goes well is it used for the other twelve parts. If it does not help, the moves are made by hand as planned, and the program is taken out again.
+
+## Why you want it
+
+The doors of stage 2 were slow by hand and fast once a program wrote them. The routine of a move is the same 192 times: by hand, one of them is forgotten some time, and a move breaks without a word.
+
+## Good looks like
+
+- One command does the routine of a move for the rows a step names, and says in plain words what it did and what it could not do.
+- It changes nothing it was not asked to: a file it does not name is the same after it, byte for byte.
+- It refuses, with a sentence that says why, where a piece cannot be cut out cleanly. It never guesses.
+- A move made with it passes the same checks as a move made by hand: the old Studio's checks, the guard of the tiers, the bridge's check, a reviewer who did not build it.
+- Tests hold it, and fail without it.
+- `docs/reference/how-the-move-goes.md` says how a move is made with it.
+
+## Ifs and buts
+
+- It moves nothing of the Studio by itself: this step builds the program and its tests, and tries it on copies. The first real move is step 30.
+- A piece it cannot handle is moved by hand, and the reason is written on that piece's step.
+- Every later move relies on it: it is reviewed as hard as the check of the doors was.
+
+## Not included
+
+Writing a piece as TypeScript: that stays the worker's. Any change to what a person sees.
+
+---
+
+## How we got there
+
+(one short line for each point that mattered, "None." where there was none; nothing is built from this part)
+
+### You asked
+
+29 December 2026: "do it", to a program for the routine part of a move as the first step of stage 3. The same day: "Do not propose anything that puts the entire stability at risk."
+
+### Agent understood
+
+A tool for the 35 moves of stage 3, tried small first, that can be dropped without harm.
+
+### Options and advice
+
+Advised: build it first and try it on the smallest part. Every move still passes the same checks and the same review, so it does not lower what protects the Studio.
+
+### Turned down, and why
+
+Moving all 192 pieces by hand from the start: the routine is the same each time, and a slip in it breaks the Studio.
+
+### Still open
+
+None.
+
+## Reference
+
+`docs/reference/how-the-move-goes.md`, "How one part moves" and "How a part is put on the bridge". The tools that exist: `tools/bridge.mjs`, `old-studio/engine/scripts.py`, `old-studio/engine/doors.py`, `tools/check-tiers.mjs`.
+
+## Tried
+
+None.

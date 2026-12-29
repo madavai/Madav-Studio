@@ -1,6 +1,6 @@
 # 25. The canvas gets doors: part 1 of 2
 
-- State: Building
+- State: Done
 - When: Now
 - Agreed: 28 December 2026, "Agree, start when stage 1 closes"
 - Stage: 2. The knots are opened
@@ -82,4 +82,12 @@ None.
 
 ## Tried
 
-None.
+29 December 2026, by a reviewer who did not build it. Pull request 84, steps 25 and 26 together.
+
+The doors were written by the program. With its door taken off, each of the 20 files of the canvas is `main`'s file, byte for byte, `formula.js` and `cells.js` among them; they are the 10 and 10 rows of the two lists.
+The Studio was built anew from the branch and from `main` and compared file by file, 117 files: the same, and the mark of the rules is the same in both. So no block of the walk and no pressed point was run (decision 71).
+All 20 doors were read against the script by a reader of the reviewer's own: none differs. With one name taken out of a door, the check says so.
+An older check changed by one line, decided by the reviewer: the test "a door is no rule" takes a file's own door off before its trial door. It still turns red when a door changes the mark.
+`cells.js` uses `apartBy3`, which nobody declares: its line stands as it was and the check says "known" (step 293).
+One gap, in words: the page "A door" left out three files that use what others hang on `PORTAL`. The coordinator added them with these papers.
+GitHub ran the old Studio's unit checks: 208 of 208 files, none new red; three known ones were red beside others and right alone. Not tried: the walk and the pressed points.
