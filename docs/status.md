@@ -11,7 +11,7 @@ It is for agents. The owner reads his own page, which takes "In one line" and "W
 ## In one line
 
 Stage 2, the knots are opened, is closed: every file of the five scripts has its door, and the built Studio is the same as before, file for file.
-Stage 3, the ground is drawn out, is being built: the program for the routine of a move is merged (step 300), and the first real move, "Figures and dates", is next. GitHub tests every change by itself.
+Stage 3, the ground is drawn out, is being built: the program for the routine of a move is merged (step 300), and so is the first real move, "Figures and dates" (step 30 and step 31). "Words" and "Counting" are next, side by side. GitHub tests every change by itself.
 
 ## Which build
 
@@ -37,17 +37,14 @@ Model: `claude-fable-5-2`. The session has the Madav-Studio repository alone, an
 
 ## Running
 
-- "Figures and dates", step 30 and step 31, the first real move and the program's first use: brief `docs/briefs/030-figures-and-dates-move-1-of-2.md`, branch `claude/step-30-figures-and-dates-move-1-of-2`, `claude-opus-5-6` at `xhigh`.
-  Worker `session_01R7sWUKL9twVjMDcJ5GNxai`, started 11:39 UTC; pull request 93, reported built at 12:26. Reviewer `session_01R7sWUMHBMV1W6wPkW7Vyig`, the same model and effort, started 12:27. Both were told "The locks are on".
-  Moved: rows 2, 8 and 9 of the first move with the program, row 1 by hand, and both files of the second move (`exact.js`, `stamp.js`). Rows 3, 4, 5, 6, 7 and 10 stay, untouched, each with the program's sentence and the worker's advice in the pull request:
-  the coordinator writes them on the step with the papers. Of the 117 built files 111 are `main`'s byte for byte; `index.html`, `sw.js` and four scripts differ, four made scripts are new.
-  Open: about 30 older checks are red because they load one old script alone or read its text (22 check programs, `test_canvas`, `test_motion`, `test_shrink`, 4 tools tests). None is changed yet: the reviewer decides each,
-  the coordinator writes the "Check behind" lines on the pull request, then the worker changes exactly those lines and pushes once.
-  The mark of the rules changes with `exact.js`: agreed by the coordinator as the safe direction (worked out anew, never stale); a kept source opened with the same figures and nothing said.
-  Three limits of the bridge the reviewer judges: a made script is not shortened; it asks the browser for `Object.hasOwn`; a check that hands a script its own `PORTAL` must hand it `window` too.
-  It changes the built Studio, so it runs the walk blocks and pressed points of its part. Rows the program refuses and that cannot leave yet stay behind and are written on the step.
-  Its notes go to `docs/reference/notes/ground-figures.md`; the coordinator adds the one line on `how-the-move-goes.md` that names it, with these papers' next.
-  The sessions of the program's step are archived.
+- "Words", step 32 and step 33: brief `docs/briefs/032-words-move-1-of-6.md`, branch `claude/step-32-words-move-1-of-6`, part `packages/ground-words`, `claude-opus-5-6` at `xhigh`.
+- "Counting", step 38: brief `docs/briefs/038-counting-move-1-of-5.md`, branch `claude/step-38-counting-move-1-of-5`, part `packages/ground-counting`, `claude-opus-5-6` at `xhigh`.
+  Both workers are started when these briefs are on `main`, and their sessions are written here then. Each reviewer: the same model and effort, started the moment its worker reports built.
+  Their old files do not meet, but both change the same made lists (`names.json`, `scripts.json`, `where-every-file-goes.md`, the lock file). So: whichever is merged second merges `main` first, lets the program make the lists anew, pushes once,
+  and its reviewer looks at that difference. Never merge a pull request whose head does not hold today's `main` when another move was merged since: GitHub does not test the two together by itself.
+  Counting's row `exact.for-ground-counting.js` reaches into `packages/ground-figures`: its worker asks the coordinator before it changes anything there.
+  How a move's older checks go (37 on the first move): the worker names each with its line and changes none; the reviewer decides; the coordinator writes the "Check behind" lines in one comment, one line a file; then the worker changes exactly those and pushes once.
+  The sessions of "Figures and dates" are archived.
 
 - A worker's session cannot stop with a commit that is not pushed: ask a worker to commit only when all is decided, so that it pushes once.
 - Merge each with a message of its own (`commit_title`, `commit_message`): a squash takes the commits' words, and "[skip ci]" in them stops the job on `main` that keeps GitHub's installs.
@@ -82,7 +79,7 @@ Model: `claude-fable-5-2`. The session has the Madav-Studio repository alone, an
   A prompt that waits blocks the coordinator: use it only while he is in the chat. He asked not to get the measured time of every step.
 - A papers branch is used once: after its squash it cannot be pushed again without force, which is refused. Take a new name each time (`claude/coordinator-4-papers-2`, `-3`).
 - Papers wait on a branch `claude/coordinator-<number>` and go to `main` with the next merged step; a brief whose worker starts now, or a handover, goes at once (decision 68). Every pull request waits about 14 minutes for the unit checks, papers too (decision 76).
-  Merges since decision 68: work 63, 74, 76, 72, 62, 81, 82, 84; papers 71, 73, 75, 77, 79, 80, 86, 87, 88, 89, 90, 92; work 85, 83, 91. Before it, the third coordinator merged ten of papers one by one, and was corrected.
+  Merges since decision 68: work 63, 74, 76, 72, 62, 81, 82, 84; papers 71, 73, 75, 77, 79, 80, 86, 87, 88, 89, 90, 92; work 85, 83, 91, 93. Before it, the third coordinator merged ten of papers one by one, and was corrected.
 - A worker's start: the guard takes a step that is Ready or Building and wants every step before it Building on `main`. So mark a batch Building in one pull request, then start its workers.
 - The Studio's link is renewed after each stage that has closed, the same artifact: `python3 -m engine build` and `python3 -m engine artifact` in `old-studio/`,
   then the files `index.html` (from `.artifacts/dtc-portal.html`), `example/brenvo.json.gz` (unpacked first: an artifact refuses gz bytes) and `example/brenvo.v`,
@@ -130,8 +127,10 @@ None.
 ## Questions waiting for their step
 
 - For the program of step 300, with the next papers: one line on "A move with the program" that `remembers` does not see `Object.assign` on a function brought in from another file, nor an object's own `map` that keeps something on what it is given.
-- After "Figures and dates": how much of the routine did the program really take? It cuts 16 of stage 3's 164 stretches as the plan's lines stand. If it does not help, it is taken out again (decision 74), and the owner is told plainly either way.
-
+- The program after its first real use: of twelve rows it took three the whole way (2, 8, 9, two with lines given), and served the three hand-cut ones by half (`--only carry,bridge,build,mark`); six rows stayed. The move took about an hour, twenty minutes of it cutting and carrying, the rest proof.
+  It is kept. The owner was told. Look again after "Words" and "Counting".
+- With the next move's papers: `old-studio/engine/scripts.json`, under `byHand`, still says "the six files whose text marks the rules": seven now. It is a worker's to change, with a move that touches that file.
+- For the page of the red checks: `test_scales` (step 298) and `test_ownwords` (step 287) are red beside others in most runs on GitHub and right alone; both want their entry there, with their steps.
 - Two, for steps 48 and 216 and for the step that takes the old page builder away, stand at the end of `docs/history/handover-the-move-2026-12-28-second.md`.
 - For the brief of the step that builds the shell: the guard of the tiers refuses a name put together as it runs in `apps/` too.
 - For the project template, not for this build: `tools/old-checks.mjs` does not protect `tools/check-tiers.mjs` itself; two `env` lines would let the gate read a pull request's comments with a key; and the learnings of 29 December (GitHub's checks first, required on `main`).

@@ -121,7 +121,7 @@ uses screen.js: say
   Also in the show: `stage` (written by `deck.js` and `pages.js`); `byStep`, which `shapes.js` declares, `mode.js` pushes an address into and `shapes.js` reads, real state shared by two files;
   the rows of the flow and of the show's list (`sec`, `soloL` of `deck.js`), changed in place by `export.js` and `show.js`; and `S` (`PORTAL.shell`, declared in `deck.js`), on which `paper.js`, `shapes.js` and `export.js` hang their own functions.
 - **A door is no rule.** The page carries a mark of seven files that say what a formula answers (`RULED` in `engine/build/portal.py`; `formula.js` and `cells.js` are parts of the canvas), and a kept source is worked out anew when that mark changes.
-  `portal.py` reads the six without their door, so a door there changes neither the mark nor the page. A change below the door still does.
+  `portal.py` reads the seven without their door, so a door there changes neither the mark nor the page. A change below the door still does.
 - **What the doors of the canvas do not say** (steps 25 and 26; whoever takes out one of these files reads it here):
   - `formula.js` and `cells.js` are closed functions of their own, so their doors name nothing. They reach the canvas through `PORTAL.formula`, `PORTAL.cells` and `PORTAL.canvas`.
     `tables.js` reads their rules as it loads, and hands `LIMITS`, `RUNS_ON` and a few cleaners back to both through `reads(...)`.
@@ -138,7 +138,7 @@ uses screen.js: say
 ### What a moving step has to know, beyond the bridge
 
 - **The mark of the rules.** The old page builder marks the rules by the text of seven files (`old-studio/engine/build/portal.py`, `RULED`: `exact.js`, `exact.for-ground-counting.js`, `ingest.js`, `formula.js`, `morefns.js`, `fillfns.js`, `cells.js`).
-  With a made script in the place of one of them the mark (`PORTAL.RULES`) changes, and a kept source is worked out anew when it is opened. The step that moves one of the six decides on it.
+  With a made script in the place of one of them the mark (`PORTAL.RULES`) changes, and a kept source is worked out anew when it is opened. The step that moves one of the seven decides on it.
 - **Asked by the walk alone.** Eight first-level names are asked for by no script but `workspace.js`, which walks over every name for its `keptRules`. They stay hung until it has moved.
 - **Asked by the old checks alone.** `judge`, `masters` and `newer` are asked for by no script of the page. The list does not read the old checks: the step that moves one of them looks there itself.
 - **Written by several scripts.** `kpiNames`, `land`, `recipes` and `phoneSheet.from` are written by more than one script, some while the page runs. The bridge hangs a name once: the step that moves one of them decides how it is kept.
@@ -181,6 +181,8 @@ uses screen.js: say
 - **All is worked out on a copy.** A refused piece leaves everything as it was, and the other rows go on. Where the page cannot be built or the bridge does not hold, everything is put back.
 - **In other files of a joined script only the door changes**, where it names the file a function stands in. The program compares the rest and stops if a letter of it is different. It says every file it changed, those of the built page too.
 - A second run changes nothing. The last line says whether anything is left for the worker.
+- **What a file two made scripts share may hold is judged from its text**, and two contrived forms are not seen: `Object.assign` on a function brought in from another file, and an object's own `map` that keeps something on what it is given.
+- **The notes of each part that has moved**, one file a part, for whoever moves the next: `docs/reference/notes/ground-figures.md` (steps 30 and 31).
 - **A piece mended after it was carried**: `node tools/move.mjs 30 --only bridge,build` makes its script and the page anew. What another program or a hand wrote is asked about first (`--also`).
 
 **What it refuses**, each with a sentence that names the file and the reason. That piece is moved by hand, and the sentence is written on its step:
@@ -205,7 +207,7 @@ uses screen.js: say
   with the made scripts handed to them too, all 13 were right. A check that looks for a moved line in the old text is red as well. Each is named in the pull request, and the reviewer decides (the skill `check-step`).
 - **A function that is handed on outside the piece can still be turned into text** by whoever gets it, under another name or by `[f].join("")`. The text is then the thin line's. The program sees only `String(f)`, `f + ""` and `String(PORTAL.x)`.
 - **`PORTAL.words` stands in `shell.html`**, and `ingest.js` hands its text to a worker (`String(PORTAL.words)`). Who moves it by hand decides how the worker gets it.
-- The mark of the rules, where one of the six files is touched. The program says so.
+- The mark of the rules, where one of the seven files is touched. The program says so.
 - A part of a joined script that was not cut out by the program (`shell/speak.js`) and that its neighbours use: it does not say which file would keep the thin lines.
 
 **How much it does today.** Most stretches are not cut as the plan's lines stand. Of the ten rows of step 30, only 2 (rounding) and 9 (a written figure read, `--lines 9:91-95`) go the whole way. Rows 3, 5 and 6 are cut and cannot be carried yet:
