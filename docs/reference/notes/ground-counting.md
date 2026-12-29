@@ -7,7 +7,7 @@ For whoever moves the next part of the ground, and steps 39 to 42 of this one. O
 | Row | Moved | Stays in the old folder, and why | Goes with |
 |---|---|---|---|
 | **1**, budget, burn-down, break-even | By hand: `runOf`, `burnOf`, `statusOf`, `cardsOf`, `drainOf`, `evenOf`, `snowOf`, `paceOf`, `bucketOf`, with `monthOn` inside | `leverOf`, `zoomOf`, `morphOf`, `storyOf`, `ticksOf`, `queueOf`, `relayOf`, `benchOf`, `spendOf`, `basketOf`, `reviewsOf`, `wpOf`: below | Step 88, `blocks.js` |
-| **2**, records, pace, stock | By hand: `lampOf`, `rateOf`, `stockOf`, with `monthDays` inside | `phrase`, `aim`, `hitOf`, `recordOf`, `fewOf`, `starsOf`, `oneIn`, `lapsOf`: below | Step 88, `blocks.js` |
+| **2**, records, pace, stock | By hand: `lampOf`, `rateOf`, `stockOf`, with `monthDays` inside | `frame`, `phrase`, `aim`, `hitOf`, `recordOf`, `fewOf`, `starsOf`, `oneIn`, `lapsOf`: below | Step 88, `blocks.js` |
 | **3**, forecast, outlier | With the program, `--lines 3:1822-1828,1834-1837`: `apart`, `quads`, `civil` | `series`, `ahead`, `pairs`, `daysTo`, `poly`, `along`: below | Step 88, `blocks.js` |
 | **7**, which grouping comes next | By hand: `start`, `order`, `level`, `trail`, `said`, `txt` | The drawing of the stage, which was never of this row | Step 126, `dive.js` |
 | **4, 5, 6**, series, sort, table as figures | Nothing | They ask the table's rules of `cells.js`: `tnum`, `tdate`, `tdays`, `tfmt`, `roundUp`, `tview`, `tbody`, `tfig`, `TRULES.hundred` | Step 43, `cells.js`, or right after it |
@@ -15,7 +15,7 @@ For whoever moves the next part of the ground, and steps 39 to 42 of this one. O
 | **9**, rows filtered, searched, ordered | Nothing | It asks `PORTAL.filters`, `names`, `ledger`, `sources` and `kpiHost` | Right after step 41, which moves the first three. Of `sources.js` it asks three small rules of days (`monthIn`, `dayWords`, `firstDay`), which move only with step 136: they have to come down first, or be handed in |
 | **10**, which word a total needs | Nothing | It asks the reader's rule of a rate (`PORTAL.ingest.page.rated`) and the language in use | After step 48, `ingest.js`, and step 37, `shell/speak.js` |
 
-**What stays of `blocks.js` hangs on one line.** Its members' words go through `wsay` and `bare` to `PORTAL.exact.cell`, or through `scaled` to `PORTAL.motion`. `parts` asks `wsay`, `series` too, so all that uses one of the two waits.
+**Most of what stays of `blocks.js` hangs on one line.** Its members' words go through `wsay` and `bare` to `PORTAL.exact.cell`, or through `scaled` to `PORTAL.motion`. `parts` asks `wsay`, `series` too, so all that uses one of the two waits. Three wait for something else: `queueOf` asks `deal` and `apportion`, which the drawing asks too; `wpOf` reads `WP0`, a value others use; `frame` reads `FRAMES`, a list that is filled while the script loads.
 It goes when `blocks.js` itself moves (step 88, `packages/object-chart-blocks`): that part can ask `ground-figures`, and this one no longer needs the shared name for it.
 
 ## The refusals, and what answered each
@@ -47,8 +47,17 @@ One script of the page reads it, `views/lib/widgets/lines.js`, whose sums are a 
 | `blocks.js` | `blocks-forecast-outlier.js`, `blocks-records-pace-stock.js`, `blocks-budget-burn-down.js` |
 | `dive.js` | `dive-grouping-comes-next.js` |
 
+| It reads the text alone | It needs too |
+|---|---|
+| `check-blocks.mjs` line 17, `check-dive.mjs` line 10: no page, no clock, no chance | The text of the same made scripts |
+| `tests/test_blocks.py` line 33: no `window.` | The part's four files of blocks (`packages/ground-counting/src/`), for a made script itself says `window.` |
+
+- **A check that only reads the text holds less too, and stays green.** `tests/test_blocks.py` refuses `window.` in the text of `blocks.js`, and the two check programs refuse a page, a clock and chance the same way. A stand-in that throws finds who asks for a piece, never who reads its text.
+  So search the checks for the file's name as well, and look at every "not in" they say of it. Then put the forbidden word into each piece that left, and see the check turn red.
+- **`check-blocks.mjs` ends with exit code 0 when it is red**: only its last line says "1 failed". Read a check's words, not its code alone.
 - **How the old answers were kept**: the old file run in a sandbox of its own, with one line put in before its end that hands out its inner functions. So a function nobody outside could reach is compared too.
-- **How to know that a test holds the piece**: break one rule at a time in a copy of the part, and see that a test is red. Thirty breaks; four were not seen at first, and the old lines were asked for those cases too.
+- **How to know that a test holds the piece**: break one rule at a time in a copy of the part, and see that a test is red. Thirty breaks chosen by hand were not enough: the reviewer found thirteen edges no test saw.
+  So let a program break every comparison, sign and number by itself (507 here, a minute). For each one unseen, look for a small case on which the broken piece answers otherwise, and ask the old lines for it. 45 stay unseen: none of them can change an answer.
 
 ## The time it took
 

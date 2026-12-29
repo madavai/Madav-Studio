@@ -30,7 +30,8 @@ class Blocks(unittest.TestCase):
 
     def test_pure_and_carried_in_a_file(self):
         src = read("templates", "blocks.js")
-        code = re.sub(r"^\s*//.*$", "", src, flags=re.M)
+        moved = "".join(read("..", "packages", "ground-counting", "src", f) for f in ("blocks-figures.ts", "blocks-forecast-outlier.ts", "blocks-records-pace-stock.ts", "blocks-budget-burn-down.ts"))
+        code = re.sub(r"^\s*//.*$", "", src + moved, flags=re.M)
         for word in ("document", "window.", "Date.now", "performance", "setTimeout", "requestAnimationFrame", "querySelector"):
             self.assertNotIn(word, code, word)
         self.assertNotIn("/*app<*/", src)

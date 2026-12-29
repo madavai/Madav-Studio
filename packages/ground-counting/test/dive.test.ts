@@ -11,6 +11,7 @@ test('the levels of a chart dived into are as the old lines made them, value by 
 test('a chart opens at its own grouping, and goes down through the others, the months and every line', () => {
   assert.equal(start({ dims: ['country'] }, page), 'country');
   assert.deepEqual(order({ dims: ['country'] }, page, ['country']), ['region', 'month', '']);
+  assert.deepEqual(order({ dims: ['month'] }, page, ['month']), ['region', 'country', ''], 'the months are no grouping, and are not tried twice');
 });
 test('a level is narrowed by the steps taken, and leaves the chart it came from as it was', () => {
   const d = { form: 'ring', dims: ['country'], f: {}, title: 'Sales', tab: 'Main' }, was = JSON.stringify(d);

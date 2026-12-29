@@ -343,7 +343,8 @@
     [[{"form":"table","dims":[3],"f":null},{"dims":[],"months":["2026-01"]},[]],[""]],
     [[{"form":"table","dims":[3],"f":null},{"dims":[],"months":["2026-01"]},["region"]],[""]],
     [[{"form":"table","dims":[3],"f":null},{"dims":[],"months":["2026-01"]},["region","country","month",""]],[]],
-    [[{"form":"table","dims":[3],"f":null},{"dims":[],"months":["2026-01"]},"no"],[""]]
+    [[{"form":"table","dims":[3],"f":null},{"dims":[],"months":["2026-01"]},"no"],[""]],
+    [[{"form":"map","dims":[],"f":{}},{"dims":[],"months":[]},[""]],[]]
   ],
   "level": [
     [[{},"region",{"is":"undefined"},{"is":"undefined"}],{"d":{"dims":["region"],"split":"","multi":"","drill":false,"slice":"","trend":"","more":[],"title":"","size":"w12","mode":"","rank":false,"calc":"","form":"bars","top":20,"sort":"value","hpx":420,"f":{}},"view":{"months":[],"F":{}}}],
@@ -556,7 +557,8 @@
     [["nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn",[{"k":"region","n":"North"},{"k":"month","n":"2026-02","s":"Feb 2026"},{"k":"country","n":0}]],["nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn","North","Feb 2026","0"]],
     [["nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn",[null,{"k":"","n":"x"},{"k":"a"},{"k":5,"n":1},{"k":"b","n":null}]],["nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn","","x","","1",""]],
     [["nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn",[{"k":"g0","n":0},{"k":"g1","n":1},{"k":"g2","n":2},{"k":"g3","n":3},{"k":"g4","n":4},{"k":"g5","n":5},{"k":"g6","n":6},{"k":"g7","n":7},{"k":"g8","n":8},{"k":"g9","n":9},{"k":"g10","n":10}]],["nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn","0","1","2","3","4","5","6","7","8","9","10"]],
-    [["nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn","no"],["nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"]]
+    [["nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn","no"],["nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"]],
+    [["a",[{"k":"x","n":"nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"}]],["a","nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"]]
   ],
   "txt": [
     [["a  b",{"is":"undefined"}],"a b"],
