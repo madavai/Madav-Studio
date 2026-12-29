@@ -46,7 +46,9 @@ The second, `session_01R7sWUJM9Pfy2V8BvR8bPLL`, has stopped: it starts, merges a
 
 - Step 10, the editing screen gets doors, part 1 of 6: the worker `session_01R7sWUK9GJZJ45p54b5gWNY`, started 29 December 2026, 01:41 UTC, `claude-opus-5-6` at `high`,
   on the branch `claude/step-10-the-editing-screen-gets-doors-part-1`. No pull request yet. Its brief: `docs/briefs/010-the-editing-screen-gets-doors-part-1-of-6.md`.
-  It sets how a door is written and checked: the later steps of doors wait for it (written on them by the third coordinator), and their briefs are not written. Merges since decision 68: one of work (63) and one of papers with it (71).
+  It sets how a door is written and checked: the later steps of doors wait for it (written on them by the third coordinator), and their briefs are not written. Merges since decision 68: work 63; papers 71 (with 63) and 73 (the brief of step 285, started at once).
+- Step 285, the guard of older checks also holds the old Studio's check programs: the worker `session_01R7sWUKHBocPSrSAF1qkKYg`, started 29 December 2026, 02:35 UTC,
+  `claude-opus-5-6` at `medium`, on the branch `claude/step-285-the-guard-holds-the-old-check-programs`. Its brief: `docs/briefs/285-the-guard-of-older-checks-also-holds-the-old-studi.md`.
 - Step 284, the old Studio's unit checks run on GitHub's machine: the worker `session_01R7sWUKqZxsRVuAviAcv8xV`, started 28 December 2026, 22:45 UTC, `claude-opus-5-6` at `high`,
   on the branch `claude/step-284-the-old-studio-s-checks-on-github`. It was told "The locks are on". Draft pull request 62.
   At 23:38 UTC: both workflows run; first times about 15 minutes for the units (8 machines) and over 30 for the walk (20 machines), not balanced. GitHub drew words at other widths: it tests a session's font settings. Its brief: `docs/briefs/284-the-old-studio-s-unit-checks-run-on-github-s-machi.md`.

@@ -1,6 +1,6 @@
 # 285. The guard of older checks also holds the old Studio's check programs
 
-- State: Ready
+- State: Building
 - When: Now
 - Agreed: 28 December 2026, "Agree to both"
 - Stage: 2. The knots are opened
