@@ -1,3 +1,15 @@
+    /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+    offers: lkCtxGet, lkCtxSet, lkName, lkNow, lkPick, lkSig, lkTidy, lookInSec, looksSec, stepLookSec
+    uses head.js: C, colon, coreOn, cv, E, edit, el, IC, icon, O_DASH, objOf, P, pal, PX, refresh, T
+    uses screen.js: say, sayOwn
+    uses insert.js: rejoinAll
+    uses drawing.js: drawAll
+    uses gestures.js: choose
+    uses typing.js: cropEnd, typeEnd
+    uses steps.js: MENU, menuAt, menuShut, stepAt, stepMk, stripObj
+    uses motion.js: easeIc
+    uses dashpanel.js: dFresh, dStepIn
+    */
     // ---- looks (plan step L3; the owner's observations 97 and 145: "the user designs two or more looks of the same things and the app
     // moves between them"; kept simple: "Looks stand beside Steps on the slide"; "each step may pick a look, so walking the steps moves
     // between looks; a click or a controller can also move between looks without steps"). On a slide of one's own alone. No new screen:

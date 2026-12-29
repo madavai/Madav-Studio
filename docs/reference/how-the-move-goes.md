@@ -103,6 +103,8 @@ uses screen.js: say
   - The check is red where a file reads a field no file puts, and where the list is not what the script gives: `python3 -m engine.doors --write` makes it anew, never by hand.
   - A field whose name is put together while the page runs, or `E` handed on whole, stands at the foot of the list as "not seen", with its file and line. There is none today. With one, a field nobody is seen to put is marked in the list and is no fault.
   - Another script with such an object gets its list by the field `state` in its row of `engine/scripts.json`.
+  - One more such place in the editing screen, on neither list nor door: `SL.held`. `head.js` offers `SL` (how a dashboard's screen keeps) and asks for its `held` as it keeps; `dashtable.js` puts `held` there while a tile's own thing is in hand.
+    Whoever takes out one of the two hands `held` over with `SL`.
 - **One such name is known**: `cells.js`, a part of the canvas, uses `apartBy3`, which nobody there declares. It is an old fault, mended after the move (step 293). It stands under `nobodyDeclares` in the one list, with its step.
   The check passes over what stands there, and is red for a line that is no longer true: the line goes out with the mend.
 - **A door is no rule.** The page carries a mark of six files that say what a formula answers (`RULED` in `engine/build/portal.py`; `formula.js` and `cells.js` are parts of the canvas), and a kept source is worked out anew when that mark changes.

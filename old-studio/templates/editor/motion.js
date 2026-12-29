@@ -1,3 +1,21 @@
+    /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+    offers: ctlAdd, ctlCan, ctlCard, ctlName, ctlOwn, ctlPut, ctls, easeIc, mcEdit, mcGet, mcOne, mcPut, moCan, moColour, moDrive, moEdit, moFor,
+      moGet, moObj, moOne, moPeers, moPreview, moPut, moSig, moTidy, motionSec, ownSlide, slideIn, tileQ
+    uses head.js: barKind, BY_IC, BY_W, C, CK_NAMES, CK_SIZE, colon, coreBuilt, coreOn, cv, E, edit, el, flush, histStep, IC, icon, look, MAXK, MAXW,
+      MO, MO_IC, NS, O_DASH, P, pal, preview, SL, T, TOKN
+    uses screen.js: paintStrip, paintTop, say, sayOwn
+    uses dash.js: dashSaid, dashSay
+    uses insert.js: addAt, isLine
+    uses drawing.js: chAbout, isPlace
+    uses gestures.js: inSlide
+    uses typing.js: typeEnd
+    uses steps.js: MENU, menuAt, menuShut
+    uses forks.js: wfRows, wfSync
+    uses looks.js: lkName, lkNow, lkTidy
+    uses panel.js: colourEdit, fv, one1, sizeSec, tokName, tokOf
+    uses dashpanel.js: dAbout, dashPanel, dFresh
+    uses files.js: arrangeSec
+    */
     // ---- things that follow a driver (plan step L1; the owner's observations 97 and 141: "an animation is values, never code: a driver
     // (what makes it move) x a follower (what moves) x a mapping (how one becomes the other)"; kept simple: "Motion is one card of the
     // Properties panel that exists, shut until wanted, with one line per choice... A thing comes alive in one or two clicks from a
