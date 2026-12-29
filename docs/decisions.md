@@ -83,3 +83,5 @@ A big one, hard to undo or long discussed, has a page with its reasons in `docs/
 66. 28 December 2026: the ten steps of stage 1 (1 to 8, 245 and 265) are approved: "Approve all ten". Steps 285 and 286 are agreed: "Agree to both".
     Step 285 gives the guard of older checks the project's own list of files to hold, and the template is not changed by it: "This project's own list".
 67. 28 December 2026: step 244 is approved, "Madav Studio link looks good", and the Studio's link stands in `CLAUDE.md` as the link where the owner tries the app: "yes".
+68. 29 December 2026: papers are not merged one by one: "my answers, status changes and decisions wait on your own branch, and go to main together with the next merged step". For every coordinator: "This approach applies to all coordinators ahead."
+    Only a brief whose worker starts now, or a handover, goes at once. At the end of stage 2 the coordinator tells him how many merges were papers and how many were work.
