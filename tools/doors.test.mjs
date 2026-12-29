@@ -145,6 +145,25 @@ test('a name that no file declares is named, and the browser\'s own are not', ()
   assert.equal(r.status, 0, r.said);
 });
 
+test('a name nobody declares that is a known old fault is passed over, and its line is named once it is no longer true', () => {
+  const knows = (c, file, name) => {
+    const list = path.join(c.dir, 'engine/scripts.json');
+    fs.writeFileSync(list, JSON.stringify({ ...JSON.parse(fs.readFileSync(list, 'utf8')), nobodyDeclares: [{ file, name, why: 'step 293' }] }));
+    return c;
+  };
+  const third = swap(THIRD, 'function hidden() {}', 'function hidden() { return forgotten(1); }');
+  const r = check(knows(small(FIRST, SECOND, third), 'small/third.js', 'forgotten').dir);
+  assert.equal(r.status, 0, r.said);
+  assert.match(r.said, /known: small\/third\.js uses forgotten, which nobody declares \(step 293\)/);
+  red(knows(small(FIRST, SECOND, swap(third, 'forgotten(1)', 'forgotten(lost)')), 'small/third.js', 'forgotten'), 'small/third.js uses lost, which no file of small.js declares');
+  red(knows(small(FIRST, SECOND, third), 'small/second.js', 'forgotten'), 'small/third.js uses forgotten, which no file of small.js declares');      // known in one file is not known in another
+  red(knows(small(), 'small/third.js', 'forgotten'), 'nobodyDeclares names forgotten of small/third.js, and that is so no longer: the line goes out');
+  const none = FIRST.slice(FIRST.indexOf('*/\n') + 3), bare = SECOND.slice(SECOND.indexOf('*/\n') + 3);
+  red(knows(small(none, bare, THIRD), 'small/third.js', 'forgotten'), 'that is so no longer');      // also in a script with no door yet
+  red(knows(small(), 'gone.js', 'forgotten'), 'nobodyDeclares names gone.js, which is no file of a joined script');
+  assert.match(check(old).said, /known: cells\.js uses apartBy3, which nobody declares \(step 293\)/);
+});
+
 test('a door that is taken away or mistyped is named, and is never taken for "no door yet"', () => {
   for (const [what, second] of [['taken away', SECOND.slice(SECOND.indexOf('*/\n') + 3)], ['mistyped', swap(SECOND, '/* DOOR:', '/* DOR:')], ['mistyped', swap(SECOND, '/* DOOR:', '/*DOOR:')],
     ['a line of notes', SECOND.replace('    /* DOOR', '    // DOOR').replace(/\n( +)(offers|uses|\*\/)/g, '\n$1// $2')]]) {

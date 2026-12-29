@@ -29,7 +29,8 @@ list names it, `state`) stands in a list this program makes, engine/state-<scrip
 The build stops with the same sentences (`hold`), so a doorway that is forgotten fails the build, not the user. A file with no door yet
 is counted and fails nothing; from a file that has one, nobody takes a name its door does not offer. Which files have one the one list
 says too (`door`, written there by --write), so a door that is taken away or cannot be read is named, and is never taken for "no door yet".
-In a script with a door a name that no file declares is named as well, unless it is the browser's own (BROWSER, below).
+In a script with a door a name that no file declares is named as well, unless it is the browser's own (BROWSER, below) or an old fault that is
+known: the one list names those (`nobodyDeclares`), each with the step that mends it, and a line there that is no longer true is named too.
 """
 import posixpath
 import re
@@ -270,6 +271,11 @@ def listed():
     return set(r["file"] for r in one.rows(one.load()) if r.get("door"))
 
 
+def known():
+    """The names no file declares that are known old faults: {(file, name): the step that mends it}."""
+    return dict(((r["file"], r["name"]), r["why"]) for r in one.load().get("nobodyDeclares", ()))
+
+
 def list_door(f):
     """Says in the one list that a file has a door."""
     text = one.LIST.read_text(encoding="utf-8")
@@ -305,13 +311,14 @@ def look(script, names):
     """One joined script: ({file: its door as written, None without one}, what lies on its state, the sentences on what does not agree)."""
     texts = dict((f, (TEMPLATES / f).read_text(encoding="utf-8")) for f in names)
     state, had = states().get(script), listed() & set(names)
-    key = (state, had) + tuple(texts.items())
+    old = set(x for x in known() if x[0] in names)
+    key = (state, had, old) + tuple(texts.items())
     if _READ.get(script, (None,))[0] != key:      # kept for the run: a check builds more than once
-        _READ[script] = (key, _look(script, names, texts, state, had))
+        _READ[script] = (key, _look(script, names, texts, state, had, old))
     return _READ[script][1]
 
 
-def _look(script, names, texts, state, had):
+def _look(script, names, texts, state, had, old):
     short = dict((f, posixpath.relpath(f, one.folder(script))) for f in names)
     out, written = [], {}
     for f in names:
@@ -325,7 +332,7 @@ def _look(script, names, texts, state, had):
                        "python3 -m engine.doors --write %s" % (f, f))
         if f not in had and body is not None:
             out.append("%s has a door, and its row in the one list (engine/scripts.json) does not say so: python3 -m engine.doors --write %s" % (f, f))
-    if not any(written.values()) and not state and not had:
+    if not any(written.values()) and not state and not had and not old:
         return written, None, out
     try:
         real, many, held, nowhere = true(script, names, texts, state)
@@ -338,8 +345,11 @@ def _look(script, names, texts, state, had):
     for name, files in sorted(many.items()):
         if any(written[f] for f in files):
             out.append("%s is declared by %s: one name, one file" % (name, " and by ".join(files)))
+    for f, n in sorted(old):
+        if n not in nowhere.get(f, ()):
+            out.append("engine/scripts.json: nobodyDeclares names %s of %s, and that is so no longer: the line goes out" % (n, f))
     for f in names:
-        out += ["%s uses %s, which no file of %s declares and which is not the browser's own (BROWSER in engine/doors.py)" % (f, n, script) for n in sorted(nowhere.get(f, ()))]
+        out += ["%s uses %s, which no file of %s declares and which is not the browser's own (BROWSER in engine/doors.py)" % (f, n, script) for n in sorted(nowhere.get(f, ())) if (f, n) not in old]
         door, is_ = written[f], real[f]
         for there, used in sorted(is_.uses.items(), key=lambda x: names.index(x[0])):
             for name, gives in sorted(used.items()):
@@ -439,8 +449,14 @@ def every():
     return out
 
 
+def left():
+    """The known old faults of files that are no part of a joined script any more: their line has to go or to change."""
+    parts = set(f for names in one.joined().values() for f in names)
+    return ["engine/scripts.json: nobodyDeclares names %s, which is no file of a joined script" % f for f, _ in sorted(known()) if f not in parts]
+
+
 def faults():
-    return [b for _, _, _, bad in every() for b in bad]
+    return [b for _, _, _, bad in every() for b in bad] + left()
 
 
 def hold():
@@ -469,6 +485,10 @@ def main(argv):
         none = [posixpath.relpath(f, one.folder(script)) for f in names if f not in with_door]
         print("%s: %d of %d files have a door" % (script, len(with_door), len(names)) + (", no door yet: " + ", ".join(none) if none else ""))
         bad += wrong
+    if found:
+        bad += left()
+        for (f, n), why in sorted(known().items()):
+            print("known: %s uses %s, which nobody declares (%s)" % (f, n, why))
     print("  " + "\n  ".join(bad) if bad else "Every door says what its file offers and uses.")
     return 1 if bad else 0
 
