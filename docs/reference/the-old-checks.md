@@ -71,10 +71,13 @@ No check was cut to make them fit. What a job of their own needs: `docs/referenc
 
 Every step of the move is proven by these checks, so who builds a step never decides alone that one of them changes. The gate runs `node tools/old-studio-checks.mjs`, which compares the work with `main`.
 
-- **What it holds**: the files named in `tools/old-studio-checks.json`: all of `old-studio/tools/` and `old-studio/tests/`, and two lists in `old-studio/docs/briefs/` that checks read. It holds itself and its list too.
+- **What it holds**: the files named in `tools/old-studio-checks.json`: all of `old-studio/tools/` and `old-studio/tests/`, and two lists in `old-studio/docs/briefs/` that checks read. Also what runs them here: `tools/old-red.mjs`, `tools/old-walk.mjs` and `tools/old-red-known.json`, where one more line makes a red check a known one. It holds itself and its list too.
 - **What it leaves out**: six programs in `old-studio/tools/` that no check starts or reads. The list names each with its reason. A program that a check starts later is taken out of that part of the list.
 - **What it names**: a line changed or removed, a file removed or moved, a line that switches a check off, and a line that is only added ("added"). A new file is free, and is held once it is on `main`.
 - **How a change is decided**: somebody who did not build the work writes a comment in the pull request, one line a file, or a folder that ends with `/`. Then the checks of the pull request are run again.
   `Check behind: old-studio/tools/check-served.js: <the reason, in plain words>`
 - **In a session** it says what would be held and is not red: it does not see the comments. On GitHub it is red until every file is decided.
+- **It reads the comments without a key**, because the gate's step on GitHub is given none. That works while the repository is public, and GitHub allows it a few times an hour; it asks only when something is held.
+  Refused, it is red and says "The comments of the pull request could not be read (403), so no decision is known. They were asked for without a key, which GitHub allows a few times an hour: run the check again later."
+  Two `env` lines that give the step its key are proposed for the project template, whose file `checks.yml` is. The guard uses the key as soon as it is there.
 - It stands beside `tools/old-checks.mjs`, the project template's, which holds the test files of the whole project by their names. A file that both name is freed by the same one comment.

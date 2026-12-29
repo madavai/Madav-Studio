@@ -60,6 +60,14 @@ test('a line only added to an older check is held, and named as added', (t) => {
   assert.match(held(t, { [UNIT]: BEFORE[UNIT].replace('\n', '\n    self.skipTest("later")\n') })[0], /switched off/);
 });
 
+test('the programs that run the old checks here, and their list of known red ones, are held', (t) => {
+  const [RED, KNOWN, RUN] = ['tools/old-red.mjs', 'tools/old-red-known.json', 'tools/old-walk.mjs'];
+  const before = { ...BEFORE, [RED]: 'run("units");\nrun("points");\n', [KNOWN]: '[\n{ "point": "F1", "red": ["a"] }\n]\n', [RUN]: 'const LIMIT = 30;\n' };
+  assert.deepEqual(held(t, { [KNOWN]: before[KNOWN].replace('[\n', '[\n{ "point": "F2", "red": ["b"] },\n') }, before), [`${KNOWN}: added: 1 line, none taken out, first: { "point": "F2", "red": ["b"] },`], 'a red check made a known one');
+  assert.deepEqual(held(t, { [RED]: before[RED].replace('run("points");\n', '') }, before), [`${RED}: 1 line changed or removed, first: run("points");`]);
+  assert.deepEqual(held(t, { [RUN]: 'const LIMIT = 90;\n' }, before), [`${RUN}: 1 line changed or removed, first: const LIMIT = 30;`]);
+});
+
 test('a change git shows no lines of is held too', (t) => {
   assert.deepEqual(held(t, { 'old-studio/tests/a.xlsx': 'b\0' }, { ...BEFORE, 'old-studio/tests/a.xlsx': 'a\0' }), ['old-studio/tests/a.xlsx: changed (it cannot be compared line by line)']);
 });
