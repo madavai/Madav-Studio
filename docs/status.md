@@ -30,7 +30,7 @@ The second, `session_01R7sWUJM9Pfy2V8BvR8bPLL`, has stopped: it starts, merges a
 - Stage 2: steps 27 and 28, pull request 82 (05:36 UTC), and steps 25 and 26, pull request 84 (05:41 UTC): the show's 14 and the canvas's 20 files have their doors.
 - Stage 2: steps 11 to 15, pull request 81 (29 December 2026, 05:20 UTC): all 54 files of the editing screen have a door. The four other scripts are merged in a chain: show, shell, canvas, chart engine, each taking the one before it in.
 - Stage 2: step 284, pull request 62 (29 December 2026, 05:00 UTC): GitHub runs the old Studio's unit checks on every pull request (about 14 minutes) and the full walk by hand (Actions, "full walk", about 20 minutes).
-  The rule of `main` asks for both checks since 05:16 UTC (set by the owner). For him by hand still: "Require approval for all external contributors"; delete the branches `claude/scratch-284-*`.
+  The rule of `main` asks for both checks since 05:16 UTC (set by the owner). The owner also set "Require approval for all external contributors" and deleted the scratch branches (29 December).
 - Stage 2: step 10, pull request 72 (29 December 2026, 04:53 UTC): how a door is written and held (`how-the-move-goes.md`, "A door"); `python3 -m engine.doors --write <files>` writes doors. Ten of 54 files of the editing screen have theirs.
 - Stage 2: step 289, pull request 76 (29 December 2026, 03:50 UTC): F348 is red beside others because the check is behind; it is on the list of known red ones.
   Beside it a rare fault of the app was found: one short click on an arrow counts 2 or more when the browser itself hangs. Steps 292 and 293: after the move (decision 70: the move first, a rare fault last).
@@ -143,7 +143,6 @@ None.
 - Two more, for steps 48 and 216 and for the step that takes the old page builder away, stand at the end of `docs/history/handover-the-move-2026-12-28-second.md`.
 - For the brief of the step that builds the shell: the guard of the tiers refuses a name put together as it runs in `apps/` too.
 - For the project template, not for this build: `tools/old-checks.mjs` does not protect `tools/check-tiers.mjs` itself, and does not name a line that is only added to an older check.
-- For the owner, by hand on GitHub: the branch `claude/scratch-since-the-reading` (a patch for step 4, never merged) could not be deleted from a session.
 - Before step 65, the first of stage 4: may a thing use another thing (the chart's forms and its living blocks use the chart), a tool another tool, a layout another layout?
   The table "The parts, by tier" in `docs/reference/the-project-it-moves-into.md` names none of these, so the guard refuses them. Asked with the details of stage 4.
 - Before each of stages 3 to 11 begins: its details are asked and read back to the owner, as was done for stage 2 (decision 44).
