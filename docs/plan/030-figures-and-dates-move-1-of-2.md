@@ -1,6 +1,6 @@
 # 30. Figures and dates: move 1 of 2
 
-- State: Building
+- State: Done
 - When: Now
 - Agreed: 29 December 2026, "yes"
 - Stage: 3. The ground is drawn out
@@ -82,6 +82,14 @@ One small move: the rows of the list are taken from the copy and put at their ne
 
 None.
 
+### Rows that stay (29 December 2026: untouched, each until the step that moves what it needs)
+
+- Row 3, a file's number format: its values would be there before the whole canvas; it asks the page's currency signs and four names of `cells.js` and `formula.js`. After row 4.
+- Row 4, figures and dates in `cells.js`: `DAY0` and `MON` are values others use; it asks the page's signs and language, the formula engine and the table's cleaner. With the step that moves the rest of `cells.js`.
+- Rows 5 and 6, units of length and the clock's figures: they need the live state `E` of the editing screen. With the editing screen's step; row 6 is more a tool than the ground.
+- Row 7, a figure or a day written by a form: five values others use, one set while the script loads; it asks the formula engine's readers and errors. With the step that moves `formula.js`.
+- Row 10, a period written in words: `PART` is a value others use; it asks `GROUPS`, `key`, `of` and `PARTS`. With the rest of `periods.js`, as one.
+
 ### Turned down, and why
 
 None.
@@ -96,4 +104,17 @@ None.
 
 ## Tried
 
-None.
+29 December 2026, by a reviewer who did not build it, in three looks. Pull request 93, steps 30 and 31 together.
+
+Each piece was read beside the old lines, and over four million answers were compared in four time zones, with empty, negative, very large and very small values, odd types, and figures and dates of other languages: none differs. `exact` has the same 13 names.
+Built fresh: 111 of `main`'s 117 built files are the same byte for byte; `index.html`, `sw.js` and four scripts differ, four made scripts are new. The made scripts are read in the right order on the page, in a downloaded presentation and in a downloaded dashboard.
+Beside `main` in a browser: home, 12 dashboards and 19 slides, 94,031 texts, none different, no error; the home plan, two downloaded dashboards with their "Figures of" line, a downloaded presentation through 46 presses: the same words.
+The editing screen: a figure, money, a date and a formula typed into a table, undo, redo, Done, opened again: the same in both builds, what is kept too.
+The mark of the rules changed with `exact.js`: a source kept under `main` and opened here, with formulas, RAND, RANDBETWEEN, TODAY and NOW, gives the same figures and says nothing. `exact.for-ground-counting.js` joined the mark, so a mend of the adding is still seen.
+Three gaps were found and mended in the same pull request. A made script asked the browser for `Object.hasOwn` and showed an empty home where that is missing: the bridge asks the older way now, held by a test
+(tried with the function taken away, not in a real old browser). Eleven checks stayed green but held less; one red check was not named.
+38 older checks were decided as behind, each with its "Check behind" line: 31 check programs that load one old script alone are handed the made script beside it and give `main`'s count of right answers;
+`test_motion`, `test_shrink` and `test_canvas` in one place each; `tools/bridge.test.mjs`, `tools/move.test.mjs` and one count in `tools/doors.test.mjs`. With the exact adding broken on purpose, `check-profile` and `check-filecut` turn red as on `main`.
+7 blocks of the walk and 6 pressed points (D90, B68, F163, F438, F469, F507): all right. GitHub ran the old Studio's unit checks: 208 of 208 files, none new red; three known ones were red beside others and right alone.
+Known limits: a made script is not shortened (the page grew by 5 KB, a downloaded file by 10 to 13): look at the size at the end of the stage. Three single values the part's tests do not hold, though the pieces answer them as before:
+a share of exactly 10%, a figure of 1e-20, a time that is exactly nought given as a date. Not tried: the full walk, which comes at the end of the stage.
