@@ -94,4 +94,18 @@ None.
 
 ## Tried
 
-None.
+29 December 2026, by a reviewer who did not build it, in three looks. Pull request 96.
+
+Each piece was read beside the old lines, and 1.75 million answers were compared in three time zones, with empty, negative, very large and very small values, odd types and names and figures of other languages.
+One difference: `level`, handed something that is no chart description, threw before and answers now; nothing in the app hands it one. What `PORTAL.blocks` (184 names) and `PORTAL.dive` (14) offer is the same.
+All 134 living blocks were drawn, read and written flat by both builds: over a million comparisons, none different.
+Built fresh: 117 of `main`'s 121 built files are the same byte for byte; `index.html`, `sw.js`, `shell-blocks` and `shell-dive` differ, four made scripts are new, and they come before the script that asks them on the page and in both downloaded files.
+In a browser beside `main`, into the shadow roots: 121,554 elements, none different in words, place, size or path, no error: home, four slides with 36 blocks, the editing screen with a target typed and undone, the presentation,
+a dashboard with 36 blocks, filtered, ten charts dived into and back up, a downloaded presentation and dashboard. "Cards by status" was seen on a slide and a dashboard.
+All 176 old check programs ran with something that notes who asks for a name that left: two do. Three older checks were behind and are changed as decided, each with its "Check behind" line: `check-blocks` (217 right, as on `main`), `check-dive` (10),
+and `test_blocks`, which had stayed green and held less. 29 functions broken one at a time: the changed checks see what `main`'s see.
+Three gaps were found and mended in the same pull request: `test_blocks`; 13 edges the part's tests did not see; two reasons and one name in the papers.
+Six blocks of the walk, five pressed points (B60, F202, F333, F417, F721) and the budget of calls: right. The rows that stay are untouched and their reasons true. All 21 thin lines written as `G.PORTAL` by hand are right.
+GitHub ran the old Studio's unit checks on `2f30438`: 208 of 208 files, none new red; three known ones were red beside others and right alone.
+Known limits: two breaks of the part's tests can change an answer on input the app does not give (a month such as "2026-13" in `paceOf`; a chart with two groupings of its own asked with none used in order); the pieces answer both as before.
+Not tried: the full walk. The pull request waited for it (decision 80).

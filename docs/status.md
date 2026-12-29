@@ -47,8 +47,10 @@ Model: `claude-fable-5-2`. The session has the Madav-Studio repository alone, an
 - "Counting", step 38: brief `docs/briefs/038-counting-move-1-of-5.md`, branch `claude/step-38-counting-move-1-of-5`, part `packages/ground-counting`, `claude-opus-5-6` at `xhigh`; worker `session_01R7sWUJE9Cwg5V8TNzPDq3R`, started 14:07 UTC; pull request 96, head `2f30438`, reported built 15:22;
   reviewer `session_01R7sWULQoUCyofMhdGjKP7i`, started 15:23. All three were told "The locks are on".
   Moved: row 7 whole, rows 1, 2 and 3 in part. Stay: the rest of those, and rows 4, 5, 6, 8, 9, 10; row 8 (`exact.for-ground-counting.js`) by the coordinator's decision, for the live switch `PORTAL.exact.on`; a line for each stands in the pull request, for the step.
-  Its three older checks are decided, written and changed (`check-blocks.mjs`, `check-dive.mjs`, `test_blocks.py`); the reviewer's last report is due after GitHub's run on `2f30438`.
-  The reviewer advises a small step of its own before the next moves: "use strict" inside a made script, so that a wrong write fails loudly. To be read back to the owner.
+  Its three older checks are decided, written and changed (`check-blocks.mjs`, `check-dive.mjs`, `test_blocks.py`); the reviewer says "passes" on `2f30438` (16:23 UTC), and what it tried stands on the step already. It waits for the walk;
+  before its merge it takes `main` in and the reviewer looks at that difference.
+  The reviewer advises two small steps for the bridge, to be read back to the owner: "use strict" inside a made script, so that a wrong write fails loudly (`ledger.js` freezes its figures);
+  and a check in `tools/bridge.mjs` that a made script is handed to a downloaded file wherever the script that asks it is (today nothing quick notices if `handed` is lost).
   Their old files do not meet, but both change the same made lists (`names.json`, `scripts.json`, `where-every-file-goes.md`, the lock file). So: whichever is merged second merges `main` first, lets the program make the lists anew, pushes once,
   and its reviewer looks at that difference. Never merge a pull request whose head does not hold today's `main` when another move was merged since: GitHub does not test the two together by itself.
   Counting's row `exact.for-ground-counting.js` reaches into `packages/ground-figures`: its worker asks the coordinator before it changes anything there.
@@ -131,7 +133,6 @@ None.
 - **The fourth coordinator closed stage 2 on a red walk and was corrected by the owner**: "This is a violation of coordinator responsibility. You cannot close when full walk shows red." Decision 80. Never again: a red walk is asked about, not explained away.
 - Decided for the owner: a piece cut out of a joined script answers under one new name on the bridge (step 300); the mark of the rules may change with `exact.js`; `apps/bridge/src/index.ts` is mended inside pull request 93 (`Object.hasOwn` shut older browsers out).
 - Faults found: step 301 (a downloaded presentation sometimes leaves out its strip, an old race, for after the move). The block FX23 was red in both walks that closed stage 2 (step 294).
-- In this session: one `list_events` cost about 10,000 tokens; a papers branch needs a new name after each squash.
 
 ## Questions waiting for their step
 
