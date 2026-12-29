@@ -51,7 +51,7 @@ class OpenDeck(unittest.TestCase):
     def test_what_is_left_out_speaks_three_languages(self):
         import re
         src = read("templates", "deckread.js")
-        words = re.findall(r'\b\w+: "((?:[^"\\]|\\.)+)"', src[src.index("var LEFT = {"):src.index("};", src.index("var LEFT = {"))])
+        words = re.findall(r'\b\w+: "((?:[^"\\]|\\.)+)"', read("..", "packages", "ground-words", "src", "deckread-sentences-left-out.ts"))
         lang = read("templates", "shell", "languages.js")
         self.assertGreater(len(words), 24)
         for w in words:

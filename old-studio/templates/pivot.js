@@ -530,45 +530,16 @@ PORTAL.pivot = (function () {
     }
     return { group: groupOf, line: line, path: path, column: col, step: stepOf, narrow: own };
   }
-  // what a pivot left out by the largest only, in words, as a pivot always said it: ["the 5 largest of 12, the rest together"]
-  function notes(pv, W) {
-    var out = []; if (pv.cut && W.folded(false, pv.r.length - 1)) out.push("the " + pv.cut + " largest of " + W.was(false, pv.r.length - 1) + ", the rest together");
-    pv.r.forEach(function (e, d) { if (e.top && W.folded(false, d)) out.push((d ? "the " + e.top + " largest of each group" : "the " + e.top + " largest of " + W.was(false, d)) + (e.rest === 0 ? ", the rest not shown" : ", the rest together")); });
-    return out;
-  }
+  // a pivot in words stands in pivot-said-sentences.js (step 33); what is asked of it here goes through the bridge
+  function notes(pv, W) { return P.cutPivotSaidSentences.pivotNotes.apply(this, arguments); }
   // the members of a field in the order a list of them stands in: steps by their figure, days as they run, words by their letters
   function listed(G) { var keys = G.keys.slice(); return G.kind === "day" ? keys.sort() : keys.sort(G.kind === "fig" ? function (a, b) { return a === "" || b === "" ? (a === b ? 0 : a === "" ? 1 : -1) : a - b; } : (P.names && P.names.sorter(keys, G.sheet)) || function (a, b) { return a.localeCompare(b); }); }
 
   // ---- in words
-  function valueName(x, label) {
-    if (x.uname) return x.uname; var ag = x.k ? x.ag || "count" : x.ag || "";
-    var base = ag === "avg" ? "Average " + low(label) : ag === "count" ? "Count of " + low(label) : ag === "diff" ? "Different " + low(label) : ag === "min" ? "Smallest " + low(label) : ag === "max" ? "Largest " + low(label) : ag === "med" ? "Middle " + low(label) : ag === "sd" ? "Spread of " + low(label) : label;
-    return x.as ? base + ", " + low(SH[x.as]) : base;
-  }
-  function fieldName(e, label) { var g = e.g ? P.periods.word(e.g) : ""; return label + (g && g.toLowerCase() !== String(label).toLowerCase() ? ", " + low(g) : "") + (e.w ? ", in steps of " + e.w : ""); }      // "Order date, quarter"; a column named Month by month is "Month"
-  // "Shows Revenue for each Region, then Country, across Quarter, only 2026.": N { field(e) -> its name, value(x) -> its name, only(e) -> what
-  // a filter keeps, in words, or "" where it keeps everything, words(t)? -> the app's own words in the reader's language, num(n)? -> a figure
-  // written, own()? -> the tile's own filters in words, cuts(e)? -> whether a field's largest only can leave anything out (it holds more members) }
-  function says(pv, N) {
-    var out = [], put = function (t, b) { out.push(b ? [t, 1] : [t]); }, join = function (list, name, sep) { list.forEach(function (e, i) { if (i) put(sep); put(name(e), true); }); };
-    if (!pv.v.length) put("Nothing to work out yet"); else { put("Shows "); join(pv.v, N.value, " and "); }
-    if (pv.r.length) { put(" for each "); join(pv.r, N.field, ", then "); }
-    if (pv.c.length) { put(", across "); join(pv.c, N.field, ", then "); }
-    out = out.concat(narrows(pv, N)); put("."); return out;
-  }
-  // all that narrows the figures, the sentence's own words (", only Shop", ", keeping the 5 largest of Product"): under a picture of the table too
-  function narrows(pv, N) {
-    var out = [], put = function (t, b) { out.push(b ? [t, 1] : [t]); };
-    var only = pv.f.concat(pv.r, pv.c).map(function (e) { return N.only ? N.only(e) : ""; }).filter(Boolean);
-    if (only.length) { put(", only "); only.forEach(function (t, i) { if (i) put(" and "); put(t, true); }); }
-    // what else narrows the figures is said too (the reviewer's F81): a field that keeps its largest or those of at least so much, and the tile's own filter
-    pv.r.concat(pv.c).forEach(function (e) {
-      if (e.top && (!N.cuts || N.cuts(e))) { put(", keeping "); put(N.words ? N.words("the " + e.top + " largest") : "the " + e.top + " largest", true); put(" of "); put(N.field(e), true); }
-      if (e.min != null) { put(", keeping "); put(N.field(e), true); put(" of at least "); put(N.num ? N.num(e.min) : String(e.min), true); }
-    });
-    (N.own ? N.own() : []).forEach(function (t) { put(", where "); put(t, true); });
-    return out;
-  }
+  function valueName(x, label) { return P.cutPivotSaidSentences.pivotValue(x, label, low, x.as ? SH[x.as] : ""); }
+  function fieldName(e, label) { return P.cutPivotSaidSentences.pivotField(e, label, e.g ? P.periods.word(e.g) : "", low); }
+  function says(pv, N) { return P.cutPivotSaidSentences.pivotSays.apply(this, arguments); }
+  function narrows(pv, N) { return P.cutPivotSaidSentences.pivotNarrows.apply(this, arguments); }
   // ---- the ready pivots, worked out from the source's own columns: F [{ k, label, kind: "word"|"day"|"fig"|"own", n: its different
   // members, years (a day), place: it names places }] -> [{ id, name, pv }], only those that fit
   var PLACE = /(^|[^a-z])(countr(y|ies)|region|city|cities|state|province|market|territor(y|ies)|site|location|place|area|zone|continent|pays|pa[i\u00ed]s|r[e\u00e9]gi[o\u00f3]n|ville|ciudad)([^a-z]|$)/i;

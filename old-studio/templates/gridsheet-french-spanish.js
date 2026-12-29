@@ -1,0 +1,74 @@
+// Made by tools/bridge.mjs from apps/bridge/src/carried/gridsheet-french-spanish.ts: not written by hand. It hangs what the moved part offers on the old shared name.
+(() => {
+  // apps/bridge/src/index.ts
+  var isHolder = (x) => (typeof x === "object" || typeof x === "function") && x !== null;
+  function carry(shared, offered, list) {
+    if (!isHolder(shared)) throw new Error(`The bridge (${list.from}): the old shared name is not there.`);
+    for (const name of Object.keys(offered)) {
+      if (!list.carried.includes(name) && !list.dropped.includes(name)) {
+        throw new Error(`The bridge (${list.from}): "${name}" is not on the list of what existed. The bridge only carries what existed: nothing new is written against it.`);
+      }
+    }
+    const order = [...list.carried].sort((a, b) => a.split(".").length - b.split(".").length || (a < b ? -1 : a > b ? 1 : 0));
+    hang: for (const name of order) {
+      if (!Object.prototype.hasOwnProperty.call(offered, name) || offered[name] === void 0) {
+        throw new Error(`The bridge (${list.from}): "${name}" is still asked for by an old script, and the moved part does not offer it.`);
+      }
+      const steps = name.split(".");
+      const last = steps.pop();
+      let holder = shared;
+      for (const [i, step] of steps.entries()) {
+        const next = holder[step];
+        if (!isHolder(next) && list.where.includes(name)) continue hang;
+        if (!isHolder(next)) {
+          throw new Error(`The bridge (${list.from}): "${name}" cannot be hung, because "${steps.slice(0, i + 1).join(".")}" is not there yet. What offers it must stand earlier in the page.`);
+        }
+        holder = next;
+      }
+      holder[last] = offered[name];
+    }
+  }
+
+  // packages/ground-words/src/gridsheet-french-spanish.ts
+  var SHEET_WORDS = [
+    // a row of the data that holds a total (step R-Twice)
+    ["Make it the Total row", "En faire la ligne Total", "Convertirlo en la fila Total"],
+    ["Leave it out", "Ne pas la compter", "No contarla"],
+    ["Leave it as it is", "Laisser tel quel", "Dejarlo como est\xE1"],
+    ["The total stands in the Total row now.", "Le total se trouve maintenant dans la ligne Total.", "El total est\xE1 ahora en la fila Total."],
+    ["A row that holds a total is not counted any more.", "Une ligne qui contient un total n\u2019est plus compt\xE9e.", "Una fila que contiene un total ya no se cuenta."],
+    ["Merged cells stand in the way. Press again to take them apart, each row with its word, and sort.", "Des cellules fusionn\xE9es g\xEAnent. Appuyez encore pour les s\xE9parer, chaque ligne avec son mot, et trier.", "Hay celdas combinadas en medio. Pulse otra vez para separarlas, cada fila con su palabra, y ordenar."],
+    ["Newest day", "Dernier jour", "\xDAltimo d\xEDa"],
+    ["The day before", "La veille", "El d\xEDa anterior"],
+    ["This week", "Cette semaine", "Esta semana"],
+    ["Last week", "La semaine derni\xE8re", "La semana pasada"],
+    ["Last 7 days", "7 derniers jours", "\xDAltimos 7 d\xEDas"],
+    ["Last quarter", "Le trimestre dernier", "El trimestre pasado"],
+    ["Today", "Aujourd\u2019hui", "Hoy"],
+    ["Yesterday", "Hier", "Ayer"],
+    ["Put in", "Ins\xE9rer", "Insertar"],
+    ["Take out", "Supprimer", "Quitar"],
+    ["Filters are off. Ctrl+Shift+L brings them back.", "Les filtres sont retir\xE9s. Ctrl+Maj+L les remet.", "Los filtros est\xE1n quitados. Ctrl+May\xFAs+L los devuelve."],
+    ["Filters are on.", "Les filtres sont en place.", "Los filtros est\xE1n puestos."],
+    ["Copied in between.", "Copi\xE9 entre les autres.", "Copiado entre las dem\xE1s."],
+    ["Moved in between.", "D\xE9plac\xE9 entre les autres.", "Movido entre las dem\xE1s."],
+    ["Moved. The formulas that read these cells follow them.", "D\xE9plac\xE9. Les formules qui lisent ces cellules les suivent.", "Movido. Las f\xF3rmulas que leen estas celdas las siguen."],
+    ["Copy cells of this sheet first: their look goes with them.", "Copiez d\u2019abord des cellules de cette feuille : leur aspect les suit.", "Copie antes celdas de esta hoja: su aspecto va con ellas."],
+    ["Copy cells first.", "Copiez d\u2019abord des cellules.", "Copie antes unas celdas."],
+    ["The values are pasted.", "Les valeurs sont coll\xE9es.", "Los valores est\xE1n pegados."],
+    ["The look is pasted.", "L\u2019aspect est coll\xE9.", "El aspecto est\xE1 pegado."],
+    ["Pasted turned.", "Coll\xE9 en tournant.", "Pegado girado."],
+    ["What this line says", "Ce que dit cette ligne", "Lo que dice esta l\xEDnea"],
+    ["Drop them clear of where they stand, or above or below in the same columns.", "D\xE9posez-les hors de leur place, ou plus haut ou plus bas dans les m\xEAmes colonnes.", "Su\xE9ltelas fuera de su sitio, o m\xE1s arriba o m\xE1s abajo en las mismas columnas."]
+  ];
+  var SHEET_FRAMES = [
+    [/^Row ([\d,]+) holds a total of the rows over it and is counted as a row itself\.$/, ["La ligne $1 contient un total des lignes au-dessus et est elle-m\xEAme compt\xE9e comme une ligne.", "La fila $1 contiene un total de las filas de arriba y se cuenta tambi\xE9n como una fila."]],
+    [/^([\d,]+) rows hold a total of the rows over them and are counted as rows themselves: ([\d, \u2026]+)\.$/, ["$1 lignes contiennent un total des lignes au-dessus et sont elles-m\xEAmes compt\xE9es comme des lignes : $2.", "$1 filas contienen un total de las filas de arriba y se cuentan tambi\xE9n como filas: $2."]]
+  ];
+
+  // apps/bridge/src/carried/gridsheet-french-spanish.ts
+  var names = { cutGridsheetFrenchSpanish: { SHEET_WORDS, SHEET_FRAMES } };
+
+  // apps/bridge/src/the-bridge.ts
+  carry(typeof window !== "undefined" ? window.PORTAL = window.PORTAL || {} : globalThis.PORTAL = globalThis.PORTAL || {}, names, { "from": "apps/bridge/src/carried/gridsheet-french-spanish.ts", "carried": ["cutGridsheetFrenchSpanish"], "dropped": [], "where": [] });
+})();

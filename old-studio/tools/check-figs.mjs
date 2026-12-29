@@ -8,7 +8,7 @@ import { fileURLToPath } from "url";
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 let bad = 0; const check = (ok, name, said) => { console.log((ok ? "  ok    " : "  FAIL  ") + name + (ok || !said ? "" : "  (" + said + ")")); if (!ok) bad++; };
 const read = (...p) => fs.readFileSync(path.join(ROOT, ...p), "utf8");
-const W = {}; for (const f of ["phrase.js", "figs.js"]) new Function("window", "globalThis", read("templates", f))(W, W);
+const W = {}; for (const f of ["phrase.js", "figs-dates-clock.js", "figs.js"]) new Function("window", "globalThis", read("templates", f))(W, W);
 const F = W.PORTAL.figs, PH = W.PORTAL.phrase, J = JSON.stringify;
 const SRC = read("templates", "figs.js"), pure = SRC.slice(0, SRC.indexOf("// the one impure rule"));
 check(!/\b(document|localStorage|querySelector|addEventListener|Date|Math\.random)\b/.test(pure.replace(/^\s*\/\/.*$/gm, "")), "the pure rules name no page, no screen, no store, no clock and no chance");

@@ -7,7 +7,7 @@ import { fileURLToPath } from "url";
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 let bad = 0; const check = (ok, name, said) => { console.log((ok ? "  ok    " : "  FAIL  ") + name + (ok || !said ? "" : "  (" + said + ")")); if (!ok) bad++; };
 const read = (f) => fs.readFileSync(path.join(ROOT, "templates", f), "utf8"), W = {}, SRC = read("board.js");
-new Function("window", "globalThis", SRC)(W, W);
+new Function("window", "globalThis", read("board-foot-words-three.js") + SRC)(W, W);
 const B = W.PORTAL.board, J = JSON.stringify;
 check(!/\b(document|localStorage|querySelector|addEventListener|Date|Math\.random|setTimeout)\b/.test(SRC.replace(/^\s*\/\/.*$/gm, "")), "the rule names no page, no screen, no store, no clock and no chance");
 check(J(B.clean(true)) === J({ c: [["Keep", 0], ["Grow", 10], ["Cut", -100]] }) && B.clean(null) === null && J(B.clean({})) === J(B.clean(true)), "clean: none given, Keep 0, Grow 10, Cut -100");

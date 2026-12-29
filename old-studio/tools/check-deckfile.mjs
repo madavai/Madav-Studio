@@ -354,7 +354,7 @@ async function selfTest() {
     && />A note under it</.test(ox) && />Drawn chart</.test(ox) && own.left.join() === "chart" && ox.indexOf("Its words") < ox.indexOf("A note under it") && ox.indexOf("A note under it") < ox.indexOf("Drawn chart"),
     "a slide of one's own (step S10b): its title the layout's title placeholder, its number the presentation format's own field reading \"4 of 8\" from where it starts, a note under its thing, a chart drawn by the caller in its place, a chart it could not draw said", own.left.join() + " | " + tph.slice(0, 160));
   // 2b''. the footer (step PS1): the day it is shown is the format's own date field, a day typed is plain words, and a slide that switched it off has none
-  new Function("window", "globalThis", fs.readFileSync(path.join(ROOT, "templates", "figs.js"), "utf8"))(globalThis, globalThis);      // the one writer of a day
+  ["figs-dates-clock.js", "figs.js"].forEach((f) => new Function("window", "globalThis", fs.readFileSync(path.join(ROOT, "templates", f), "utf8"))(globalThis, globalThis));      // the one writer of a day
   const foot = async (ft, more) => (await P.objects([Object.assign({ id: "ofooter1", k: "text", ft, x: 1.3, y: 5.23, w: 6, h: 0.2, paras: [{ t: "Board meeting" }], f: { pt: 9, c: "grey", an: "m", pad: 0 } }, more)], { theme: T, files, name: "foot" })).xml, f0 = await foot(undefined, { ft: "day" }), f1 = await foot("2026-03-05"), f2 = await foot("none"), f3 = await foot("day", { hide: 1 });
   ok(/Board meeting[\s\S]*<a:fld id="\{[0-9A-F-]{36}\}" type="datetime3">[\s\S]*?<a:t>\d{1,2} \S+ \d{4}<\/a:t><\/a:fld>/.test(f0) && !/<a:fld/.test(f1) && /5 March 2026/.test(f1) && !/<a:fld/.test(f2) && />Board meeting</.test(f2) && !/Board meeting/.test(f3),
     "a footer (step PS1): the day it is shown is the presentation format's own date field, a day typed stands as typed, none has none; switched off it is not written", [f0, f1, f2].map((x) => (x.match(/<a:t>[^<]*<\/a:t>/g) || []).join("")).join(" | "));
@@ -938,7 +938,7 @@ async function selfTest() {
   // 5. a cover of a theme's own file made editable and changed (plan step S8): the file's first slide grafted onto the package as the page
   //    grafts it (templates/brand.js, `graft`), then patched with what the canvas holds (templates/deckfile.js, `patch`): a text retyped, a
   //    drawing moved and turned, a drawing an effect moves removed, a text added; its timeline keeps only what still stands
-  new Function(fs.readFileSync(path.join(ROOT, "templates", "brand.js"), "utf8"))();
+  ["brand-names-words-colours.js", "brand.js"].forEach((f) => new Function(fs.readFileSync(path.join(ROOT, "templates", f), "utf8"))());
   const BR = globalThis.PORTAL.brand, UPS = [], cp = (v) => JSON.parse(JSON.stringify(v));
   for (const rel of ["tests/templates/Animated.pptx", "tests/templates/Forms.pptx", "tests/templates/Focus.pptx", "tests/templates/Beehive.pptx"]) {
     const f = path.join(ROOT, rel), name = path.basename(f); if (!fs.existsSync(f)) continue;

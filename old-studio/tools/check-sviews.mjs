@@ -9,7 +9,7 @@ import { fileURLToPath } from "url";
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 let bad = 0; const check = (ok, name, said) => { console.log((ok ? "  ok    " : "  FAIL  ") + name + (ok || !said ? "" : "  (" + said + ")")); if (!ok) bad++; };
 const SRC = fs.readFileSync(path.join(ROOT, "templates", "views", "lib", "widgets", "sviews.js"), "utf8");
-const P = {}; new Function("PORTAL", fs.readFileSync(path.join(ROOT, "templates", "filters.js"), "utf8"))(P); new Function("PORTAL", SRC)(P);      // a filter that is a rule is cleaned by the one rule (step FL1)
+const P = {}; new Function("PORTAL", "window", fs.readFileSync(path.join(ROOT, "templates", "filters-filter-said-words.js"), "utf8") + fs.readFileSync(path.join(ROOT, "templates", "filters.js"), "utf8"))(P, { PORTAL: P }); new Function("PORTAL", SRC)(P);      // a filter that is a rule is cleaned by the one rule (step FL1)
 const S = P.sviews, J = JSON.stringify;
 check(!/\b(document|window|localStorage|querySelector|addEventListener|getComputedStyle)\b/.test(SRC.replace(/^\s*\/\/.*$/gm, "")), "the part names no page, no screen and no store: values only");
 

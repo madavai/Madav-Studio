@@ -1,0 +1,122 @@
+{
+ "CLOCKS": [
+  5,
+  "5b91848757d4b88f84139b96c659ad2eb3f1067ea0e9a14213cffcda62a6c210"
+ ],
+ "CLOCK_PER": [
+  0,
+  "d183f635734d634e3486687949e1b245271f4aac7bcdd620dedeb21697be7976"
+ ],
+ "FILTER_TIMES": [
+  18,
+  "4240cead2429ba131a03f245898436a5b12e4dbb4383e14c64f48b6b02aa50de"
+ ],
+ "FILTER_READY": [
+  36,
+  "90db020764296d4e8af8a0612d6e54928f72d6e86f7f9c4ec9b172bf65507447"
+ ],
+ "FILTER_OLD": [
+  2,
+  "4066103b3ff8d2bff7013ecd0ca9f5834a9d4c5d220e9aee8155a43cbc41d595"
+ ],
+ "NOTICE_FRAMES": [
+  18,
+  "9610c61fac586c53a1521043831350209acf9d4bba9e72fb018e820c5c767f80"
+ ],
+ "MASTER_LANGS": [
+  3,
+  "990860e76a42be07b2092fd730f02b2f016062aa75b8e153fbe84b922b73aaa7"
+ ],
+ "MASTER_WORDS": [
+  141,
+  "134b7eb418f5dbc203049699845c8051e1bf5dfd1a6bccba67123a1a9a640e02"
+ ],
+ "NEWER_WORDS": [
+  123,
+  "a52ebbb79cc460e87b1801cb235fef85e16d68b8105e61e5b3f01ada9b7ca554"
+ ],
+ "dyeWords()": [
+  114,
+  "9c5933bf5b94aa9bd3775c3cbe2e5c019b8398ddeac2b7f5a8f1354b22f6dc6f"
+ ],
+ "OPS": [
+  4,
+  "8b00138e516a449d2cb1982b882f1a6cdb85632c1cc2023313dddcf3302bc19b"
+ ],
+ "FN_WHY": [
+  10,
+  "2f657ab37a1dd3c0268d4af8ed496998e7384513e6b0ca7886f57c345d7d7be1"
+ ],
+ "FN_ABOUT": [
+  315,
+  "1ae725fa161d02d39b4bb0033b5225941c8da883403933034711a67658581c29"
+ ],
+ "FN_EXAMPLE": [
+  315,
+  "640310c3f40801939389d96c6ba8149a966cf2cd3f5b384e9ab32af087504c1b"
+ ],
+ "FAR_WHY": [
+  9,
+  "f83e43b1165db85bfc84cf234dc16ec7c0cd73c126a070be8bb0270d37f2e0bf"
+ ],
+ "HOW_GROUPS": [
+  49,
+  "18c61e99d0a269fa9f7af07e8e3f61444f692173dbe85e7e0d967eb67fa917ca"
+ ],
+ "HOW_KINDS": [
+  355,
+  "d66fda8b4f71502d18a48f4a02c7a8623b662ee7e4433a81e98947acf4e45767"
+ ],
+ "HOW_CARDS": [
+  425,
+  "690591cd8d40794676f5de0027b95ea944ea564e7abe9be28c2a95254a4e95fa"
+ ],
+ "HOW_TAKES": [
+  1272,
+  "f1b7da83b63746d0bcb5bf73849013afc3245e3eefba9a58bbcfe096baaf1d53"
+ ],
+ "HOW_PARTS": [
+  315,
+  "159a28cdfaaa0b787db9dc0b1188f417826b64cf594271dc36b77ab4e55e5c01"
+ ],
+ "HOW_MEND": [
+  93,
+  "204c1cc551adff9a7cceb7ecfd2cefa24aef8ef5476d4456b85bb3573c1f6b4c"
+ ],
+ "HOW_KIND": [
+  27,
+  "1786bf0db2db4a1d36caa70d6b9e09aaa9d212b18aabefd50a61c71ce3b7a71b"
+ ],
+ "HOW_ASKS": [
+  15,
+  "7bfb3578edad235fb098ac770ccc8a148b8af25feeac56c49dffdb0e4c522b9d"
+ ],
+ "HOW_MORE": [
+  126,
+  "b480357f135bdea45aa719536d3fc850d23293a0dfd7cac3d309a2a3058470a3"
+ ],
+ "LEFT_OUT": [
+  77,
+  "666ddc0d0108ea180f301f49e3ab58a53c3a0ba275da245f540e113d73f0fc2e"
+ ],
+ "JUDGE_WORDS": [
+  165,
+  "99d7db52b9ecc645256f4a0ffb96ea31f0a04b1c8cc09f7dbbc97a138cdcb1ca"
+ ],
+ "FILTERWAY_WORDS": [
+  57,
+  "6f1b4e38d4dee10165da473bf02f11409405641bf9f222f842976d8dbbffa98c"
+ ],
+ "FILTERWAY_FRAMES": [
+  9,
+  "c8aeaae31ead7d66da6a1334f769f96ab28c5f96a04f6a9bcdee4e43b26b8941"
+ ],
+ "SHEET_WORDS": [
+  84,
+  "f5a2a25511f763a89b8895a02c93a31396fa99122de5bfdb8d02ab5dedfc4ca3"
+ ],
+ "SHEET_FRAMES": [
+  4,
+  "0b6bf1de6b45585ed50c19979476e918ebb2a34ddbd3464b433e8583e652ce35"
+ ]
+}

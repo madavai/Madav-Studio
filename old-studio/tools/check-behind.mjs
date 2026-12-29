@@ -6,7 +6,7 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), ".."), read
 let bad = 0; const check = (ok, name, extra) => { if (!ok) bad++; console.log((ok ? "  ok    " : "  FAIL  ") + name + (ok || extra === undefined ? "" : "  (" + J(extra) + ")")); };
 globalThis.window = globalThis; globalThis.PORTAL = { theme: JSON.parse(read("themes", "house.json")) }; if (typeof globalThis.addEventListener !== "function") globalThis.addEventListener = () => {};
 new Function(execFileSync(process.env.PYTHON || "python3", ["-m", "engine.parts", "canvas.js"], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 27 }))();
-["fpicks.js", "ingest.js", "sources.js", "exact.js"].forEach((f) => new Function(read("templates", f))());
+["fpicks-functions-do-examples.js", "fpicks.js", "ingest.js", "sources.js", "exact.js"].forEach((f) => new Function(read("templates", f))());
 const S = PORTAL.sources;
 
 // 1. the names a source keeps
