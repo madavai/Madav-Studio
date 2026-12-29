@@ -10,7 +10,7 @@ It is for agents. The owner reads his own page, which takes "In one line" and "W
 
 ## In one line
 
-Stage 2, the knots are opened, is nearly through: the doors of all five scripts are merged. Its last step, step 29, is read back to the owner before it is built.
+Stage 2, the knots are opened, is nearly through: the doors of all five scripts are merged. Its last step, step 29, has its exact list, and the owner is asked when it is built.
 GitHub now tests every change by itself. Stage 3 is agreed and starts when stage 2 has closed.
 
 ## Which build
@@ -54,7 +54,8 @@ None. No worker and no reviewer runs; all of stage 2's sessions are archived.
 - **Read first:** `docs/reference/how-the-move-goes.md`, "The owner's rules for the move", and "Project rules" in `CLAUDE.md` (decisions 68 to 78). Stability comes first. Every brief names that table to its worker and its reviewer.
 - **To close stage 2**, in this order:
   1. Done: the doors of all five scripts are merged (81, 82, 84, 85, 83).
-  2. Step 29, "a thing says its own kind", waits for step 28, which is Done: its exact list is written and read back to the owner before it is built (it is the last step of stage 2, and it changes scripts).
+  2. Step 29, "a thing says its own kind": its exact list is written (`docs/reference/where-a-kind-is-named.md`) and was read back to the owner, who is asked when it is built ("Waiting for the owner").
+     Nothing of it is built, and the walk of point 3 is not started, before he has answered. On "when each thing moves": the step leaves stage 2 and is cut into one small step a thing, after steps 70, 72, 74, 78, 86, 89 and 91, each read back with its stage.
   3. The full walk on GitHub, on `main`: Actions, "full walk", "Run workflow" (a session starts it with the workflow's dispatch; the button itself was never pressed). Nothing new red: stage 2 is closed. The next stage never starts while a walk runs.
      Red now and then, known and each a step for later: steps 287, 288, 290, 291 and 294 to 299. A walk red for one of those alone is run again.
   4. The Studio's link is renewed (decision 56), as written below, and the owner gets one list of what stage 2 completed, with the count of merges: papers and work (decision 68).
@@ -105,7 +106,13 @@ Handed over by `session_01R7sWUKtjTrxHvv2aTGpWhh`. What this page held before: `
 
 ## Waiting for the owner
 
-None.
+### When is step 29 built?
+
+Its list is written: 168 places and 157 lines, and it changes what runs. The page: "Step 29: now, or when each thing moves".
+
+- **When each thing moves** (recommended). For: nothing that runs is changed twice, and stage 2 ends with the Studio as it is today. Against: its goal holds at the end of stage 4, not now.
+- **A small trial now**. For: we learn early. Against: the first change of this stage to what runs, in every downloaded file, and opened again later.
+- **All of it now**. For: the card is kept. Against: the greatest risk to stability so far, the saved work among it, and all of it is touched twice.
 
 ## Questions waiting for their step
 

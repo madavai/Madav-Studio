@@ -32,6 +32,7 @@ Today the old Studio lies in `old-studio/` as an unchanged copy, and of the new 
 | The red checks of the old Studio | `docs/reference/the-red-checks.md` | When a check of the old Studio is red: an entry for each one that is known, and the one command that gives the list again. |
 | The old Studio's checks | `docs/reference/the-old-checks.md` | To know what checks there are, what a machine needs to run them, and which test the old rule pages. |
 | Where every file goes | `docs/reference/where-every-file-goes.md` | Before a file is moved: one row a file of the old Studio, with its place. Every step that moves something marks its own rows there, and no others. |
+| Where a kind of thing is named | `docs/reference/where-a-kind-is-named.md` | Before step 29, or a step that lets a thing say its own kind: every place that names the kinds one by one or asks "slide or dashboard?". |
 | What this is, and is not | `docs/reference/what-this-is-and-is-not.md` | To know how far to trust these pages. |
 
 The pages were written on 27 December 2026, before anything was moved. They say what is planned, and what the old Studio holds today. Whoever changes how something works corrects its page in the same pull request.

@@ -46,7 +46,8 @@ One step of moving the Studio that exists into the new structure.
 
 ### Options and advice
 
-None.
+29 December 2026, the exact list: `docs/reference/where-a-kind-is-named.md`. 168 places in 50 files name the kinds one by one, and 157 lines in the things ask "slide or dashboard?".
+It is the first step of stage 2 that changes what runs. Advice: not now, but one thing at a time right after each thing has moved (stage 4), because every place is opened again by a later step. The page for the owner: `docs/pages/step-29-when.md`.
 
 ### Turned down, and why
 
@@ -54,7 +55,7 @@ None.
 
 ### Still open
 
-Its exact list: once steps 10 to 28 are done, the places that name every kind of thing are listed, the step is cut into smaller ones if it is big, and it is read back to the owner before it is built (28 December 2026: "List it after the doors").
+When is it built? The list is written and read back to the owner (29 December 2026); his answer is waited for. The three ways stand on the page "Step 29: now, or when each thing moves".
 
 ## Reference
 
