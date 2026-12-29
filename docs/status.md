@@ -40,7 +40,7 @@ The second, `session_01R7sWUJM9Pfy2V8BvR8bPLL`, has stopped: it starts, merges a
 
 - The walkthrough `session_01R7sWUM7cdZ3fNRXMnogQqf`, started 28 December 2026, 19:50 UTC, `claude-opus-5-6` at `medium`: `node tools/old-red.mjs` whole on `main` as it was then, about six and a half hours.
   Nothing waits for it (decision 62). It reports to the third coordinator (told 22:38 UTC). Its copy is `fe26dc0`, older than the two checks mended since: those two may be red there.
-  At 22:38 UTC: block 214 of 559 of the walk, then the app page (240 blocks); its end is expected about 02:15 UTC. Nothing new is red so far; block 17044, not on the page, was red beside others and runs alone yet.
+  At 00:06 UTC of 29 December: block 488 of 559, and the blocks 25562, 37466 and 37680 seen red, not yet said whether known.
   Silent for 30 minutes: ask it, and look that its run is alive. A red check it finds that is not on the page becomes a new one in the plan; a fault of `tools/old-red.mjs` itself goes to whoever puts the checks on GitHub's machines.
 - Step 9, the lists of files become one: the worker `session_01R7sWUMEhnHPo4shF5z5S37`, started 28 December 2026, 22:44 UTC, `claude-opus-5-6` at `high`,
   on the branch `claude/step-9-the-lists-of-files-become-one`. It was told "The locks are on". Its brief: `docs/briefs/009-the-lists-of-files-become-one.md`.
@@ -63,7 +63,6 @@ The second, `session_01R7sWUJM9Pfy2V8BvR8bPLL`, has stopped: it starts, merges a
 
 ## What comes next
 
-- Decision 59 is kept: the third coordinator was told "The locks are on" at its start, and told the owner so before any worker started.
 - **Then stage 2 starts, with no further word of the owner (decision 53).** `node tools/plan.mjs --next` gives the order. Two workers at once (`CLAUDE.md`).
   - The lock starts steps in the order of their numbers. So: write the brief of step 9 (the lists of files become one), start its worker, bring "Building" to `main`, and then start step 284 beside it. Its brief is written: the coordinator's session goes into it first.
     Step 284 puts the old Studio's unit checks on GitHub's machines for every pull request, and the full walk there for the end of a stage.
@@ -95,6 +94,9 @@ The second, `session_01R7sWUJM9Pfy2V8BvR8bPLL`, has stopped: it starts, merges a
   At about 22:15 UTC he switched on that GitHub deletes a merged branch, and at about 22:20 UTC he set a ruleset "Protect main". The older merged branches stay until he deletes them by hand.
   Advised and not known to be set: "Require approval for all external contributors" (Settings, Actions, General).
 - The plan's seven-day limit showed a warning in session records of 28 December 2026. If it is reached, sessions stop until it resets: fewer side by side then.
+- The rules were updated from the template at `26f858c` on the owner's word of 29 December 2026 (pull request 69): his page is larger, full width and has a download.
+  His link declares the capability `downloads` since then. Not tried: the download icon as claude.ai shows it. The template is read from a clone in the scratch folder, never added.
+- The third coordinator's memory was at 60% at 00:39 UTC of 29 December, not compacted. Its one reminder looks in on the sessions about every 45 minutes (`send_later`).
 - The memory check says when to hand over (decision 48): one compaction is allowed; the handover is at 70% of the round after it, and at once after a second.
   After a first compaction the coordinator tells the owner what `node tools/memory-check.mjs --show` says: he asked for it.
 - The coordinator's own changes go on a branch `claude/coordinator-<number>`, a new one after each merge: a forced push is not allowed here. The papers of a merge go to `main` in one pull request (decision 49).
