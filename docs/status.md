@@ -10,12 +10,12 @@ It is for agents. The owner reads his own page, which takes "In one line" and "W
 
 ## In one line
 
-Stage 2, the knots are opened, is nearly through: the doors of all five scripts are merged. Step 29 is built later, with each thing (decision 79). The full walk on GitHub closes the stage.
-GitHub now tests every change by itself. Stage 3 is agreed and starts when stage 2 has closed.
+Stage 2, the knots are opened, is closed: every file of the five scripts has its door, and the built Studio is the same as before, file for file.
+Stage 3, the ground is drawn out, has begun with step 300, the program for the routine of a move. GitHub tests every change by itself.
 
 ## Which build
 
-The move: the Studio that exists is moved into this project, into three tiers, in TypeScript. Stage 2 of 11, "The knots are opened", is being built.
+The move: the Studio that exists is moved into this project, into three tiers, in TypeScript. Stage 3 of 11, "The ground is drawn out", is being built.
 
 ## Who coordinates
 
@@ -37,9 +37,9 @@ Model: `claude-fable-5-2`. The session has the Madav-Studio repository alone, an
 
 ## Running
 
-- Step 300, the program for the routine of a move: its brief is `docs/briefs/300-a-program-does-the-routine-part-of-a-move.md`, branch `claude/step-300-a-program-does-the-routine-part-of-a-move`, `claude-opus-5-6` at `high`.
-  No worker runs yet: its worker is started when the full walk has closed stage 2 (run 52468849575 on `main` at `17a9202`, started 06:59 UTC), and its session is written here then.
-  All of stage 2's sessions are archived.
+- Step 300, the program for the routine of a move: worker `session_01R7sWULg5VLdHGcfphjWhCA` (`claude-opus-5-6` at `high`, started 08:09 UTC), branch `claude/step-300-a-program-does-the-routine-part-of-a-move`,
+  brief `docs/briefs/300-a-program-does-the-routine-part-of-a-move.md`. No pull request yet. When it reports built: start its reviewer at once, `claude-opus-5-6` at `high`, as hard as the doors' check was reviewed.
+  All of stage 2's sessions are archived. "Figures and dates" waits for it: it is the program's first real use, and its brief is written when step 300 is merged.
 
 - A worker's session cannot stop with a commit that is not pushed: ask a worker to commit only when all is decided, so that it pushes once.
 - Merge each with a message of its own (`commit_title`, `commit_message`): a squash takes the commits' words, and "[skip ci]" in them stops the job on `main` that keeps GitHub's installs.
@@ -54,13 +54,14 @@ Model: `claude-fable-5-2`. The session has the Madav-Studio repository alone, an
 ## What comes next
 
 - **Read first:** `docs/reference/how-the-move-goes.md`, "The owner's rules for the move", and "Project rules" in `CLAUDE.md` (decisions 68 to 78). Stability comes first. Every brief names that table to its worker and its reviewer.
-- **To close stage 2**, in this order:
-  1. Done: the doors of all five scripts are merged (81, 82, 84, 85, 83).
-  2. Done: step 29 left stage 2 on the owner's word, "With each thing later" (decision 79). It stands in stage 4, and its cut is read back with that stage's details.
-  3. The full walk on GitHub, on `main`: Actions, "full walk", "Run workflow" (a session starts it with the workflow's dispatch; the button itself was never pressed). Nothing new red: stage 2 is closed. The next stage never starts while a walk runs.
-     Red now and then, known and each a step for later: steps 287, 288, 290, 291 and 294 to 299. A walk red for one of those alone is run again.
-  4. The Studio's link is renewed (decision 56), as written below, and the owner gets one list of what stage 2 completed, with the count of merges: papers and work (decision 68).
-- **Then stage 3** (agreed, decision 73). Step 300 first, alone: the program for the routine of a move (decision 74), reviewed as hard as the doors' check, tried on "Figures and dates" (steps 30 and 31) before any other part.
+- **Stage 2 is closed** (29 December 2026, 08:08 UTC), on these grounds:
+  1. The doors of all five scripts are merged (81, 82, 84, 85, 83), and step 29 left the stage on the owner's word (decision 79).
+  2. The built Studio is the same, byte for byte, as when the full walk was last green (run 52445826778 on `3a1920d`, 04:04 UTC): built anew at `3a1920d` and at `main` `4580e47`, all 117 files of `old-studio/site` compared,
+     one mark over them all: `13ef55a0…e63` for both. The walk's own program did not change between the two. By decision 62 the walk could have been left out.
+  3. The full walk ran twice on GitHub all the same (runs 52468849575 on `17a9202` and 52473800011 on `4580e47`): everything ran exactly once, and the one red called new in both is the block FX23 of the app page, step 294, known as red now and then.
+     It was red in both, with the same two lines ("a tile pasted takes the first hole it fits"). The bytes are the same, so the doors are not its cause; it is written on step 294. It is on no list of known ones yet, so every full walk that meets it says "did not pass".
+  4. Still to do: the Studio's link is renewed (decision 56), as written below, where its files differ from what the link holds; the owner gets one list of what stage 2 completed, with the count of merges (decision 68).
+- **Stage 3** (agreed, decision 73). Step 300 first, alone: the program for the routine of a move (decision 74), reviewed as hard as the doors' check, tried on "Figures and dates" (steps 30 and 31) before any other part.
   Then one part a brief, never two (decision 75); a worker's notes in a file of its own, listed on the main page by the coordinator (decision 77); up to five workers, never two in one part (decision 72).
   Stage 3's order stands on its steps' "Waits for": 30 first; words (32) and counting (38) after it; some parts can run side by side.
 - **How each step is checked** (decision 71): GitHub runs the unit checks; no session runs them or the walk by hand. The same built Studio as `main`, byte for byte: no walk and no pressed point. A step that changes the built Studio runs the walk blocks and points of its part.
@@ -69,8 +70,9 @@ Model: `claude-fable-5-2`. The session has the Madav-Studio repository alone, an
   Written to slowly, a few plain lines, one thing at a time, only when a step is merged or a decision is his. He is no developer: an architect's advice, with the risk named in detail before anything else.
   A fault found on the way is written down as a step for after the move and he is not asked, unless it is highly critical. `CLAUDE.md` and `AGENTS.md` change only on his yes to the exact lines.
   A prompt that waits blocks the coordinator: use it only while he is in the chat. He asked not to get the measured time of every step.
+- A papers branch is used once: after its squash it cannot be pushed again without force, which is refused. Take a new name each time (`claude/coordinator-4-papers-2`, `-3`).
 - Papers wait on a branch `claude/coordinator-<number>` and go to `main` with the next merged step; a brief whose worker starts now, or a handover, goes at once (decision 68). Every pull request waits about 14 minutes for the unit checks, papers too (decision 76).
-  Merges since decision 68: work 63, 74, 76, 72, 62, 81, 82, 84; papers 71, 73, 75, 77, 79, 80, 86, 87, 88, 89 and the papers of steps 16 to 24; work 85, 83. Before it, the third coordinator merged ten of papers one by one, and was corrected.
+  Merges since decision 68: work 63, 74, 76, 72, 62, 81, 82, 84; papers 71, 73, 75, 77, 79, 80, 86, 87, 88, 89, 90; work 85, 83. Before it, the third coordinator merged ten of papers one by one, and was corrected.
 - A worker's start: the guard takes a step that is Ready or Building and wants every step before it Building on `main`. So mark a batch Building in one pull request, then start its workers.
 - The Studio's link is renewed after each stage that has closed, the same artifact: `python3 -m engine build` and `python3 -m engine artifact` in `old-studio/`,
   then the files `index.html` (from `.artifacts/dtc-portal.html`), `example/brenvo.json.gz` (unpacked first: an artifact refuses gz bytes) and `example/brenvo.v`,
