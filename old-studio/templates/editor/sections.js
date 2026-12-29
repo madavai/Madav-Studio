@@ -1,3 +1,18 @@
+    /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+    offers: apartSaid, basicsCtx, basicsLogo, basicsSections, followPics, followSec, isTheme, onBasics, onOv, ovDash, ovData, ovDraw, ovHero, ovLay,
+      pageIn, pageMini, pageName, sectBuild, sectClean, sectCtx, sectFollow, sectKind, sectName, sectOf, sectPaint, sectSections, slidesApart,
+      slidesOwn, themeOrder
+    uses head.js: biWhere, C, copy, E, edit, eff, el, files, fromFile, hold, icon, logosOf, look, P, pal, sectHero, T, TH, titleOf, upNow
+    uses screen.js: drawDoc, layout, paintTop, say, wordsOf
+    uses insert.js: toolSet
+    uses drawing.js: drawAll, sampleTiles
+    uses gestures.js: choose, layersSet
+    uses typing.js: brushSet
+    uses steps.js: menuShut
+    uses ends.js: endIsOff, upMini, upView
+    uses panel.js: colourEdit, fontList, fontStack, fxIc, hardNow, hardRow, house, paintPanel, sizeWords, smpGround, syncMain
+    uses pane.js: paneSecs
+    */
     // ---- A design theme as one place (observation 430, step DT1 of docs/briefs/DT.md; the owner: "the user designs at one place and
     // everything follows from there"): the theme's editing screen has a rail of sections at its left. BASICS holds what every section
     // starts from (the Brand colour, the Title font, the Reading font, the Logo) and shows in the middle an overview of what the theme

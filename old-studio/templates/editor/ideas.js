@@ -1,3 +1,16 @@
+    /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+    offers: idCan, idList, idOver, idSentence, idWear, wordsSec
+    uses head.js: C, CK_SIZE, colon, copy, coreOn, cv, E, edit, el, IC, MAXK, MAXW, MO, O_DASH, objOf, P, pal, T
+    uses screen.js: say, sayOwn
+    uses insert.js: isLine
+    uses drawing.js: chEng, drawAll, drawOver, drawStage, frameBox, isPlace, nameOf
+    uses typing.js: nodeOf
+    uses steps.js: MENU, menuAt, menuShut
+    uses motion.js: ctls, moEdit, moObj, moOne, moPeers, slideIn, tileQ
+    uses phrase.js: phLang
+    uses panel.js: fv
+    uses dashpanel.js: dFresh
+    */
     // ---- ideas on a slide's thing (plan step RG2; the owner's observations 156 and 157: "pick and choose, see the preview, and then
     // cancel it out and continue the regular way"; chosen: "Marker on tile", "Top 3, 'more' for the rest", the preview "On the real
     // tile"; observation 90: on a slide and on a dashboard alike). On a slide of one's own alone. A thing just added carries a quiet

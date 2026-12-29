@@ -1,3 +1,11 @@
+    /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+    offers: cpLit, cpPress
+    uses head.js: E, P
+    uses drawing.js: chOpts
+    uses stepparts.js: ptNode
+    uses panel.js: one1, paintPanel
+    uses dashpanel.js: dAbout
+    */
     // ---- a press on a part of a chart opens that part's card (step CP1a, point C4): its axis, a figure, a column or a slice, the legend, a line, its
     // title. The part under the pointer is said by PORTAL.chartCards.at, for a dashboard's tile and a slide's chart alike; its card opens in the
     // panel, the part is lit, and stays lit while its chart is the one chosen. Only here, where the reader edits: a reader's own press filters

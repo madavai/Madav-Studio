@@ -1,3 +1,6 @@
+  /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+  offers: nothing
+  */
   // ---- the show's own words in French and Spanish (step SW2, the point F429: "No word of the show stays English in French and Spanish"): its bar, its
   // options, its list of slides, its pen, its notes, the presenter's window, what it says at the foot, and their hovers. They stand beside the show and
   // come with it, handed to the one dictionary (PORTAL.shell.lang.more). A person's own words are never translated: a frame that names a slide says so

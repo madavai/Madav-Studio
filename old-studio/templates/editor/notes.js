@@ -1,3 +1,11 @@
+    /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+    offers: noteCan, noteSec
+    uses head.js: coreOn, E, edit, el, IC, O_DASH, objOf, P, T
+    uses screen.js: say
+    uses stepparts.js: ptAt, ptNode
+    uses panel.js: paintPanel
+    uses dashpanel.js: dFresh
+    */
     // ---- callouts on data points (plan step Y2; the owner's observation 95, idea E, placed in the chosen chart's card; observation 158:
     // "Hide, come back"). A chart chosen, on a slide of one's own or a dashboard, shows the card "Callouts": "Add a callout", then a click
     // on one of its points (a column, a month, a slice: a mark that says its part, `data-mb`, named by the canvas's one rule) pins a note

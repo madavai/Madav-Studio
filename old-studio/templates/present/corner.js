@@ -1,3 +1,12 @@
+  /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+  offers: nav, navCorner, navLook, navOn, navSoon, placeNav
+  uses deck.js: F, PX
+  uses mode.js: bar, ctl, on, parts, stage
+  uses show.js: capBox, inkBar, notesBox, slHost, slLooks
+  set by show.js: nav. Why: a start builds the two keys, the list of slides and Home; corner.js only finds their place. To decide: corner.js is handed
+    the keys, or builds them itself.
+  set by shapes.js: nav. Why: `stop` takes the two keys off the page and empties it. To decide with the line of show.js.
+  */
   // ---- the slides' list and Home, the show's two keys at the top (step SW1; the owner's F190: "Clear of the slide's words"). They stand in the
   // slide's top left corner, above the title and in line with it (the owner moved them there from the bar at the foot), and where words stand
   // there, at the nearest place that is free of them: PORTAL.clearSpot (templates/presenting.js) says where; none is free: small, where they lie

@@ -1,3 +1,10 @@
+  /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+  offers: tmButton, tmEnd, tmKey, tmSlide
+  uses deck.js: el, icon, special
+  uses mode.js: on, pzSay
+  uses show.js: pzCard, pzShut, slHost
+  uses see.js: seeSlide
+  */
   // ---- one handle of time and the presenter's remote (group FR-B: plan rows F3 and LO2's remote; Y4 its seed). While presenting, the
   // bar's Time button (and T) opens the handle: the months of what shows, a handle along them, Play (about a second a month, the owner's
   // observation 158), a month back and forward, a list to jump to a month, "Up to" (the months from the first to the one chosen: the

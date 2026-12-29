@@ -1,3 +1,11 @@
+    /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+    offers: faArtRows, faKn, faSaid
+    uses head.js: C, colon, cv, E, edit, el, IC, icon, look, objOf, P, T
+    uses screen.js: say
+    uses steps.js: MENU, menuAt, menuShut
+    uses matter.js: mtPut
+    uses panel.js: paintPanel
+    */
     // ---- art made from the figures and a living miniature (group FR-J: plan rows F13 and F14; the owner's observation 163). Two more
     // kinds of the chart's card With matter, row Drawn as (`mtrSec`, editor/matter.js), one code for a slide and a dashboard, each asked
     // of the core engine's table (rows `art` and `mini`; what was made keeps showing: observation 333):

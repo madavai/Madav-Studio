@@ -1,3 +1,10 @@
+  /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+  offers: mapOn, mpArrive, mpBusy, mpButton, mpCan, mpEnd, mpFileOn, mpKey, mpLeave, mpPaint, mpSet, mpStart, mpStep
+  uses deck.js: el, icon, now, PX, R, S, SH, slides, special, SW
+  uses mode.js: at, go, on, pzSay, root
+  uses pages.js: fitOf
+  uses show.js: calm, lookOf, namedAt, nameOf, show, showKeep, slHost
+  */
   // ---- one endless canvas (plan step AL7; the owner's observation 176: "It should leave the slide", "A7 one endless canvas (the deck as a
   // map of places the show flies between)"). Every slide of the show is a place on one plane (PORTAL.camera.map: sections are districts),
   // drawn there small as the slide itself (the app's one small drawing: HTML, sharp at any zoom). With the map switched on (the show's

@@ -1,3 +1,10 @@
+    /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+    offers: sbByNotes, sbByOn, sbByPut, sbByRows, sbBySet, sbByText, sbByTidy
+    uses head.js: C, coreOn, cv, E, el, O_DASH, P, T
+    uses steps.js: stepEdit, steppable, stepThings, stripObj, tileSteps
+    uses saynotes.js: ntPaint
+    uses steptime.js: stTChartRow, stTMonths, stTSaid
+    */
     // ---- the steps made from the script or from the arrows (plan steps TD2 and TD5; the owner's observation 176, T5 "The script is the
     // steps: write what you will say, a sentence a line. Each sentence is a step, and a thing lights when the sentence names it. Change the
     // words and the steps change" and T4 "The arrows are the steps: no strip and no numbers ... the app walks the arrows"; decisions 3610 to
