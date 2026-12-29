@@ -10,7 +10,7 @@ It is for agents. The owner reads his own page, which takes "In one line" and "W
 
 ## In one line
 
-Stage 2, the knots are opened, is nearly through: the doors of three of the five scripts are merged, the chart engine and the shell are in review.
+Stage 2, the knots are opened, is nearly through: the doors of four of the five scripts are merged, the shell is in review.
 GitHub now tests every change by itself. Stage 3 is agreed and starts when stage 2 has closed.
 
 ## Which build
@@ -32,21 +32,16 @@ Model: `claude-fable-5-2`. The session has the Madav-Studio repository alone, an
   - Step 289 (76): the point F348 is red beside others because the check is behind. Beside it a rare fault of the app: step 292.
   - Step 10 (72): how a door is written and held; `python3 -m engine.doors --write <files>` writes doors.
   - Step 284 (62): GitHub runs the old Studio's unit checks on every pull request (about 14 minutes) and the full walk by hand (Actions, "full walk", about 20 minutes). The rule of `main` asks for both checks, with no way round.
-  - Steps 11 to 15 (81), 27 and 28 (82), 25 and 26 (84): the doors of the editing screen (54 files), the show (14) and the canvas (20).
+  - Steps 11 to 15 (81), 27 and 28 (82), 25 and 26 (84), 16 to 21 (85): the doors of the editing screen (54 files), the show (14), the canvas (20) and the chart engine (52).
+    With 85, `engine/doors.py` says what goes through `PORTAL`, and `check-optrows.mjs` and `test_dashreads.py` take a file's door off before they look.
 
 ## Running
 
-- The doors of the last two scripts. Both workers and both reviewers are `claude-opus-5-6` at `high` and were told "The locks are on".
-  - The chart engine, step 16, step 17, step 18, step 19, step 20 and step 21: worker `session_01R7sWUL2Ge1WoadRfAE8zdp`, branch `claude/step-16-the-chart-engine-gets-doors-part-1`, pull request 85, head `a5a45cf`;
-    reviewer `session_01R7sWUM1G9kHCuxAgxTvfD6`, who said "passes" on the doors at `daa6b9d`. It also changed `engine/doors.py`: a door says what goes through `PORTAL`.
-    Two older checks were red by a door and were decided as behind by the reviewer; each has its "Check behind" line on the pull request and was changed in one line:
-    `old-studio/tools/check-optrows.mjs`, line 14 (`9972bf4`), and `old-studio/tests/test_dashreads.py`, line 305 (`a5a45cf`).
-    Open at 06:15 UTC: GitHub's unit run on `a5a45cf`, started 06:03. The reviewer was asked to look at the difference `daa6b9d..a5a45cf` and at the whole run, part 3 among it:
-    part 3 never ran to its end on an earlier head, so a third older check of that kind is possible. It sends "passes" or "gaps" to the coordinator.
-  - The shell, step 22, step 23 and step 24: worker `session_01R7sWUJmhGBjXPmibjJVsPh`, branch `claude/step-22-the-shell-gets-doors-part-1`, pull request 83, head `762d95d`, which holds the chart engine's branch `daa6b9d`;
+- The doors of the last script. Its worker and its reviewer are `claude-opus-5-6` at `high` and were told "The locks are on".
+  - The shell, step 22, step 23 and step 24: worker `session_01R7sWUJmhGBjXPmibjJVsPh`, branch `claude/step-22-the-shell-gets-doors-part-1`, pull request 83, head `762d95d`, which holds the chart engine's older branch `daa6b9d`;
     reviewer `session_01R7sWUKNCvkckTEdbmFqcnm`, who says the steps pass and that it is not merged yet. Its older check `test_sendto` was decided as behind and its "Check behind" line stands in the pull request.
     GitHub's run on `762d95d` is red in parts 1 and 8, by `test_optrows` and `test_dashreads` alone, which came in with the chart engine's older branch.
-    Step 24's one file is a script of its own and gets no door. It is merged after the chart engine: when the coordinator says that 85 is merged, the worker merges `main` once, pushes once, and its reviewer looks at the difference and at GitHub's run on that commit.
+    Step 24's one file is a script of its own and gets no door. The chart engine is merged (06:29 UTC) and both were told: the worker merges `main` once and pushes once, and its reviewer looks at the difference and at GitHub's run on that commit.
 - A worker's session cannot stop with a commit that is not pushed: ask a worker to commit only when all is decided, so that it pushes once.
 - Merge each with a message of its own (`commit_title`, `commit_message`): a squash takes the commits' words, and "[skip ci]" in them stops the job on `main` that keeps GitHub's installs.
 
@@ -61,7 +56,7 @@ Model: `claude-fable-5-2`. The session has the Madav-Studio repository alone, an
 
 - **Read first:** `docs/reference/how-the-move-goes.md`, "The owner's rules for the move", and "Project rules" in `CLAUDE.md` (decisions 68 to 78). Stability comes first. Every brief names that table to its worker and its reviewer.
 - **To close stage 2**, in this order:
-  1. Merge the chart engine (85), then the shell (83), as above. Their papers: steps 16 to 24 Done with "Tried", the briefs `docs/briefs/016-` and `022-` deleted.
+  1. Merge the shell (83), as above. Its papers: steps 22 to 24 Done with "Tried", the brief `docs/briefs/022-` deleted. The papers of steps 16 to 21 wait on `claude/coordinator-4-papers` and go with them.
   2. Step 29, "a thing says its own kind", waits for step 28, which is Done: its exact list is written and read back to the owner before it is built (it is the last step of stage 2, and it changes scripts).
   3. The full walk on GitHub, on `main`: Actions, "full walk", "Run workflow" (a session starts it with the workflow's dispatch; the button itself was never pressed). Nothing new red: stage 2 is closed. The next stage never starts while a walk runs.
      Red now and then, known and each a step for later: steps 287, 288, 290, 291 and 294 to 299. A walk red for one of those alone is run again.
@@ -76,7 +71,7 @@ Model: `claude-fable-5-2`. The session has the Madav-Studio repository alone, an
   A fault found on the way is written down as a step for after the move and he is not asked, unless it is highly critical. `CLAUDE.md` and `AGENTS.md` change only on his yes to the exact lines.
   A prompt that waits blocks the coordinator: use it only while he is in the chat. He asked not to get the measured time of every step.
 - Papers wait on a branch `claude/coordinator-<number>` and go to `main` with the next merged step; a brief whose worker starts now, or a handover, goes at once (decision 68). Every pull request waits about 14 minutes for the unit checks, papers too (decision 76).
-  Merges since decision 68: work 63, 74, 76, 72, 62, 81, 82, 84; papers 71, 73, 75, 77, 79, 80, 86, 87 and this handover. Before it, the third coordinator merged ten of papers one by one, and was corrected.
+  Merges since decision 68: work 63, 74, 76, 72, 62, 81, 82, 84; papers 71, 73, 75, 77, 79, 80, 86, 87, 88 and 89; work 85. Before it, the third coordinator merged ten of papers one by one, and was corrected.
 - A worker's start: the guard takes a step that is Ready or Building and wants every step before it Building on `main`. So mark a batch Building in one pull request, then start its workers.
 - The Studio's link is renewed after each stage that has closed, the same artifact: `python3 -m engine build` and `python3 -m engine artifact` in `old-studio/`,
   then the files `index.html` (from `.artifacts/dtc-portal.html`), `example/brenvo.json.gz` (unpacked first: an artifact refuses gz bytes) and `example/brenvo.v`,
@@ -95,7 +90,7 @@ Handed over by `session_01R7sWUKtjTrxHvv2aTGpWhh`. What this page held before: `
 - Step 9: the five `parts.txt` stay as files, written by a program from the one list, because about fifty older checks open them by their path. He was told.
 - Step 10: what lies on the shared object `E` is not in the doors but in a list the check makes; the mark of the rules is read without the doors. He was told.
 - The doors of the five scripts were given out as five briefs, one a script, and merged in a chain. Step 24's one file gets no door. Two words-only gaps of reviewers were mended by the coordinator on the reference page.
-- Four older checks were changed on their reviewers' decisions: one line of `tools/doors.test.mjs` (84), three lines of `test_sendto.py` (83, not merged yet), and one line each of `check-optrows.mjs` and `test_dashreads.py` (85, not merged yet).
+- Four older checks were changed on their reviewers' decisions: one line of `tools/doors.test.mjs` (84), three lines of `test_sendto.py` (83, not merged yet), and one line each of `check-optrows.mjs` and `test_dashreads.py` (85).
 - The models: every worker and reviewer of stage 2 on `claude-opus-5-6` at `high`, but step 285 at `medium`.
 
 ### Faults found since the last handover
