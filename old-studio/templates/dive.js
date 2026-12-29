@@ -17,44 +17,14 @@
   "use strict";
   var G = typeof window !== "undefined" ? window : globalThis;
   G.PORTAL = G.PORTAL || {};
-  var KEEP = { columns: 1, bars: 1, pie: 1, ring: 1, treemap: 1, funnel: 1, pareto: 1, table: 1 }, TIME = { line: 1, area: 1, columns: 1 }, TOP = 20, DEEP = 8;
-  var STILL = ["tn", "hd", "sl", "what", "wa", "wb", "shows", "se", "pk", "co", "mo", "rc", "on", "fx", "memo", "sk", "bd", "lit", "tab", "at", "over", "zn", "hide", "win"];
-  function isObj(v) { return !!v && typeof v === "object" && !Array.isArray(v); }
-  function copy(v) { return JSON.parse(JSON.stringify(v)); }
-  function txt(v, n) { return String(v == null ? "" : v).replace(/[\u0000-\u001f<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, n || 120); }
-  function keys(A) { return (isObj(A) && Array.isArray(A.dims) ? A.dims : []).map(function (x) { return Array.isArray(x) ? String(x[0]) : ""; }).filter(function (k) { return k && k !== "month"; }); }
-  function own(d) { return (isObj(d) && Array.isArray(d.dims) ? d.dims : []).map(String).filter(function (k) { return k !== "month"; }); }
-  function hasMonths(A) { return isObj(A) && Array.isArray(A.months) && A.months.length > 1; }
-  function start(d, A) {
-    var o = own(d), ks = keys(A);
-    if (o.length) return ks.length && ks.indexOf(o[0]) < 0 ? ks[0] : o[0];
-    if (ks.length) return ks[0];
-    return hasMonths(A) ? "month" : "";
-  }
-  function order(d, A, used) {
-    used = Array.isArray(used) ? used : []; var ks = keys(A), o = own(d).filter(function (k) { return ks.indexOf(k) >= 0; });
-    var out = o.concat(ks).filter(function (k, i, a) { return used.indexOf(k) < 0 && a.indexOf(k) === i; });
-    if (hasMonths(A) && used.indexOf("month") < 0) out.push("month");
-    if (used.indexOf("") < 0) out.push("");
-    return out;
-  }
-  function apart(d) { return isObj(d) && !!d.ap && isObj(d.f) && Object.keys(d.f).length > 0; }
-  function level(d, g, path, view) {
-    var o = copy(d), v = { months: [], F: {} }; STILL.forEach(function (k) { delete o[k]; });
-    if (isObj(view)) { if (Array.isArray(view.months)) v.months = view.months.map(String); if (isObj(view.F)) Object.keys(view.F).forEach(function (k) { if (Array.isArray(view.F[k])) v.F[k] = view.F[k].map(String); else if (isObj(view.F[k])) v.F[k] = copy(view.F[k]); }); }
-    g = typeof g === "string" ? g : "";
-    o.dims = g ? [g] : []; o.split = ""; o.multi = ""; o.drill = false; o.slice = ""; o.trend = ""; o.more = []; o.title = ""; o.size = "w12"; o.mode = ""; o.rank = false; o.calc = "";
-    o.form = g === "month" ? (TIME[d.form] ? d.form : "line") : g ? (KEEP[d.form] ? d.form : "bars") : "lines";
-    o.top = g && g !== "month" ? TOP : 0; o.sort = g === "month" ? "name" : "value"; o.hpx = g ? 420 : 0;
-    var inF = apart(d); o.f = isObj(d.f) ? copy(d.f) : {};
-    (Array.isArray(path) ? path : []).slice(0, DEEP).forEach(function (p) {
-      if (!isObj(p) || typeof p.k !== "string" || !p.k || p.n == null) return; var n = String(p.n);
-      if (inF || o.f[p.k]) o.f[p.k] = [n]; else if (p.k === "month") { v.months = [n]; delete v.F.month; } else v.F[p.k] = [n];
-    });
-    return { d: o, view: v };
-  }
-  function trail(name, path) { return [txt(name, 80) || "The chart"].concat((Array.isArray(path) ? path : []).map(function (p) { return txt(p && (p.s || p.n), 80); })); }
-  function said(g, more) { return g === "" ? "The finest level: every line behind the figure." : more ? "Click a mark to dive into it." : "Nothing deeper under this: it is the finest the data has."; }
+  var TOP = 20, DEEP = 8;      // the rules have the same two in their own file
+  // dive-grouping-comes-next.js stands in a file of its own (step 38); what is asked of it here goes through the bridge
+  function level(d, g, path, view) { return G.PORTAL.cutDiveGroupingComesNext.level.apply(this, arguments); }
+  function order(d, A, used) { return G.PORTAL.cutDiveGroupingComesNext.order.apply(this, arguments); }
+  function said(g, more) { return G.PORTAL.cutDiveGroupingComesNext.said.apply(this, arguments); }
+  function start(d, A) { return G.PORTAL.cutDiveGroupingComesNext.start.apply(this, arguments); }
+  function trail(name, path) { return G.PORTAL.cutDiveGroupingComesNext.trail.apply(this, arguments); }
+  function txt(v, n) { return G.PORTAL.cutDiveGroupingComesNext.txt.apply(this, arguments); }
   var api = { TOP: TOP, DEEP: DEEP, start: start, order: order, level: level, trail: trail, said: said };
 
   // ---- the drawing: the stage over the page, its trail, the menu of the charts to dive into (asked by the page that shows)

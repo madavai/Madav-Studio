@@ -25,7 +25,7 @@ Read the plan: open `docs/status-report.html`. It shows what is built, in which 
 | `docs/` | What is built and in which order (`blueprint.md`, `plan/`), what was decided, and the owner's page |
 | `docs/reference/` | The details, one page a subject. Its `README.md` lists them |
 | `docs/materials/` | What was found while the old Studio was read |
-| `packages/` | The parts of the Studio, one folder each. Today an example, and `ground-figures`, the first part that is moving: how a figure and a date are written |
+| `packages/` | The parts of the Studio, one folder each. Today an example, and two that are moving: `ground-figures`, how a figure and a date are written, and `ground-counting`, totals, periods and rules |
 | `apps/` | What a person runs. Today an example, and the bridge that lets the old Studio's scripts find a part that has moved |
 | `design/house-theme/` | The Madav House theme: a copy of the one the project `madavai/madav-house-theme` publishes, never edited here |
 | `old-studio/` | The copy of the old Studio. The parts are taken out of it one at a time, and it is removed when it is empty |
