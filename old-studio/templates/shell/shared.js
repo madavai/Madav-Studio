@@ -1,3 +1,20 @@
+  /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+  offers: acSnap, acStamp, arOpen, AS, asPaint, begun, RO, shSoon, trailDrop, trailPage, trails, trailXlsx, viewer, who, wrote
+  uses head.js: current, el, HOSTED, hosts, icon, pagesOnly, ROUTES, SET
+  uses bar.js: asIcon, barMeasure, editors, paintEdit, paintSec, paintUp, say
+  uses views.js: here, offer, route
+  uses settings.js: drawPanel, fontsIn, IN, panel, SEC, SNAP
+  uses documents.js: dashName, dashRename, docInto (set), docKey, docMove, documents, keptWhy, pagesData, pagesIn, PG_KEY, PG_MAX, pgBase, pgBlank,
+    pgData, pgEdit, pgFull, pgList, pgNone, pgQuiet, pgRemove, pgRoom, pgRoute, pgThen, unread
+  uses themes.js: brandIn, coTake, heroIn, thCame, thOpen
+  uses slides.js: cvIn, cvKeep, cvMem, cvRead, cvReady, FILE, SL_MAX, slBoot, slCanvas, slGet, slideList, slName, slOn, slWear, tabWay
+  uses decks.js: decks, DK_MAX, dkNew, dkOf, dkRemove, docName
+  uses archive.js: AC_KEY, acPaint, acTidy, acts (set), shared, slCarry
+  uses speak.js: lang
+  uses templates.js: dkBring, dkItems, dkSlide, G8, thDrop, tpLook, tpLookAPI, tpOpen, tpPrev, tpTake
+  uses mine.js: mineSoon, mineStart
+  uses example.js: exGive
+  */
   // ---- the eye list everywhere (plan step U15d; the owner's observation 133: "Show this icon with an eye icon even on the previous screen
   // ... bring this icon even on the home page ... once you go inside the slides or presentation window, the same button"; chosen: "One
   // icon, one list"): one window for the three places, U3's "Everything on this …": a dashboard as it reads (its tiles), the home (it is

@@ -1,3 +1,14 @@
+  /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+  offers: mdGone, mineSoon, mineStart, wsGive
+  uses head.js: current, HOSTED, ROUTES
+  uses bar.js: say
+  uses settings.js: IN, WS
+  uses documents.js: KP, pagesData, pgApart, pgList, pgRemove, pgRoom, pgRoute, tbEntry
+  uses slides.js: FILE, slRead
+  uses archive.js: pgAway, shared, SHF, shFind, shGone, shMove
+  uses example.js: exMemo, exText
+  uses shared.js: viewer
+  */
   // ---- each person's own work follows them (step SC-store with DM1; the owner's observation 340: "one object per person for their own
   // work, changes only, pushed at once"). Where the shared store answers from its objects (`objects` in its answer, so the host binds
   // them), what a person makes for themselves is kept in their own object too, besides this browser: boards, plans and

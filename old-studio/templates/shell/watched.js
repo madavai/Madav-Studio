@@ -1,3 +1,15 @@
+  /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+  offers: srcConnect, WT, wtAllow, wtCan, wtChosen, wtCoarse, wtFirst, wtFrom, wtGet, wtHandles, wtKeep, wtLine, wtLines, wtMeet, wtMove, wtPut,
+    wtRepaint, wtSay, wtShow, wtTitle, wtTrail, wtWaitPaint
+  uses head.js: el, icon
+  uses bar.js: barAnchor, say
+  uses settings.js: IN
+  uses documents.js: addSaid, newSaid, outSaid, pagesData, pagesIn, pgAsks, pgBase, pgDrawn, pgEdited, pgFail, pgFormulasFile, pgFormulasNew, pgList,
+    pgOne, pgRefresh, pgSaid, pgSave, pgShape, tb, tbAfter, tbAt, tbEntry, tbFresh, tbHas, tbIds, tbKeepAll, tbMeet, tbPut, tbSrc, tbThen, tbWhere,
+    tooBig, turnSaid, turnsSaid
+  uses drive.js: DR, drCheck, drOf, wtWay
+  uses shared.js: wrote
+  */
   // ---- a source watches a folder (plan step U12; the owner's observation 101: "a notification that a new file has been added, and the
   // user confirms it... Also... autopilot"). The rules are values in templates/watch.js (PORTAL.watch: which file is newer, what is told,
   // what autopilot does, Replace or Add, what a browser without folder access is offered); this part only lists the folder with the

@@ -108,6 +108,8 @@ uses screen.js: say
 - **A door is no rule.** The page carries a mark of six files that say what a formula answers (`RULED` in `engine/build/portal.py`; `formula.js` and `cells.js` are parts of the canvas), and a kept source is worked out anew when that mark changes.
   `portal.py` reads the six without their door, so a door there changes neither the mark nor the page. A change below the door still does.
 - **A door adds lines at the top of its file.** The lines a plan's step or `where-every-file-goes.md` names are counted without the door.
+- **The shell.** `shell/languages.js` is no part of the joined script: it is a script of its own (`shell-words`) that shares no name with the 20 files and hands its lists over by one call, `PORTAL.shell.lang.give` (`speak.js`). It has no door.
+  Several files write into the same lists and tables without giving the name another value (`ROUTES`, `VIEWS`, `pagesData`, `slideList`, `decks`): a door shows who uses them, not who fills them. Whoever takes one of these files out looks for that by hand.
 
 ### What a moving step has to know, beyond the bridge
 

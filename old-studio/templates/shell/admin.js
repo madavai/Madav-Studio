@@ -1,3 +1,13 @@
+  /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+  offers: admCan, adminOpen
+  uses head.js: el, icon
+  uses bar.js: gear, say
+  uses documents.js: card
+  uses themes.js: thSend
+  uses slides.js: FILE
+  uses archive.js: shared
+  uses shared.js: viewer, wrote
+  */
   // ---- Settings > Admin Control (plan step OL0 of docs/plan-editor.md, section 17; the owner's observations 249 to 253, the approved
   // mock docs/briefs/mocks/admin-control.html): "For the decision table in settings, call it admin control, where, against a process,
   // you have dashboard and slides. Tomorrow, I may have a new functionality I should be able to select, and it is applicable in that

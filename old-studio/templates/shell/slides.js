@@ -1,3 +1,27 @@
+  /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+  offers: cvGen, cvIn, cvKeep, cvMem, cvRead, cvReady, cvStood, END_WHY, FILE, ONEREC, recRead, recSure, say9, SL_MAX, SL_TITLE, slAnswered, slApply,
+    slAsk, slBoot, slCanvas, slCharts, slCopy, slDash, slDue, slEdKeep, slFiles, slFollow, slFresh, slFromDash, slGet, slHas, slId, slideList, slKeep,
+    slLinks, slMake, slMini, slName, slNames, slNew, slOld, slOn, slPractice, slPut, slRead, slRename, slRoute, slSmall, slStand, slStandOn, slStore,
+    slThDue, slThemeCards, slThemes, slTidy, slToName, slUp, slWait, slWear, slWearOf, tabHold, tabKept, tabMoved, TABS, tabText, tabWay, tabWhere
+  uses head.js: current, el, label, LABELS, labels (set), labelStamp (set), ROUTES, tellLabels, VIEWS
+  uses bar.js: paintEdit, say
+  uses views.js: here, route
+  uses settings.js: accentUse, applyPrefs, drawPanel, IN, panel, prefs (set), SEC
+  uses documents.js: blockOf, card, docInto (set), farAverages, farStill, pagesData, pgList, secOf
+  uses themes.js: applyTheme, bandLay, CO, coRec (set), coSrc, heroUse, TH_STD, thAgain, thOf, thRead, wornOf
+  uses decks.js: ctxKey, ctxOf, decks, DK_ENDS, DK_MAX, dkAdd, dkDue, dkEndAt, dkFilesIn, dkFill, dkGet, dkNew, dkOf, dkOwn, dkOwnIn, dkReady,
+    dkTrail, edGo (set), HIST, histDo, histTell, lookApi, opLand, secHolds, slErase
+  uses speak.js: lang
+  uses templates.js: slLayouts, tpOpen
+  uses shared.js: begun, trails, viewer, wrote
+  set by decks.js: slideList. Why: slideList is the list of a person's slides. decks.js gives a new one when a step is undone or done again (the order
+    of that side) and when copies are put in. Whoever takes one of the two out decides who alone writes the list, and offers a call for each: put in
+    this order, add these.
+  set by archive.js: slideList. Why: slides brought back from Archive or Recently deleted are added, and the list is tidied and kept anew. Whoever
+    takes one of the two out has slides.js offer a call that adds slides and says whether there was room.
+  set by templates.js: slideList. Why: slides made from a file, a template or a description are added here, and a slide that goes is taken out
+    (slGone). Whoever takes one of the two out has slides.js offer both, to add and to take out, or takes these makers along.
+  */
   // ---- a reader's own slides. Each is a page of its own, "#slide-<id>", drawn by views/lib/slide.js; the list
   // (id, title, subtitle) is kept in this browser, what stands on each slide by the KPI engine under the slide's key. A
   // downloaded file carries both (`slides` and `kpis` in the front page's data block), so it shows them as they were.

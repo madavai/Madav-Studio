@@ -1,3 +1,19 @@
+  /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+  offers: accentUse, appChosen, applyPrefs, appName, appWear, closeMenu, closePanel, drawPanel, fontsIn, IN, keptNote, panel, prefs, SEC, SNAP,
+    viewable, WS
+  uses head.js: el, HOSTED, hosts, icon, isPage, ROUTES, SET, VIEWS
+  uses bar.js: barAnchor, editors, gear, installBtn, save, say
+  uses views.js: doc, here, offer, portalHtml, viewHtml
+  uses admin.js: admCan, adminOpen
+  uses documents.js: bkPick, bkSave, card, pgFirst, tb
+  uses themes.js: CO, thDefault, thOpen, thSend
+  uses slides.js: FILE
+  uses archive.js: shared
+  uses templates.js: thDrop
+  uses shared.js: RO, trailDrop, trailPage, trails, trailXlsx, viewer, who, wrote
+  set by slides.js: prefs. Why: another tab changed Settings (text size, font, colour), and slides.js, which joins what the tabs keep, puts the joined
+    choices here and wears the new colour. Whoever takes one of the two out has settings.js hand over its own way to take them.
+  */
   // ---- settings: how the pages read on this computer. Kept in this browser; more settings will join these.
   // Text size enlarges the text of a page (see `sized`); a slide has its own text size. The standard font is the house theme's reading
   // font; the portal also carries Poppins, and Segoe UI (the owner: "just keep Segoe and Poppins") is a font a computer already has;

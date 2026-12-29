@@ -1,3 +1,9 @@
+  /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+  offers: lang
+  uses head.js: hosts
+  uses views.js: I18N_SRC
+  uses slides.js: FILE, tabKept, TABS, tabText
+  */
   // ---- languages (the owner ticked "languages"): English, French and Spanish (the owner removed Portuguese), chosen in Settings and kept in the
   // browser (portal.lang). What is translated is the portal's own interface: the bar, the windows, the names of filters, measures
   // and charts, the months. **One fixed word list, no model**: a text is translated only when it stands in the list word for

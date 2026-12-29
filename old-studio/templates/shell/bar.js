@@ -1,3 +1,15 @@
+  /* DOOR: what this file offers to the other files of its script, and what it uses from them. The build holds it (engine/doors.py).
+  offers: actIcon, asIcon, back, barAnchor, barKind, barMeasure, CAN, crumbs, editors, filtBtn, fullBtn, fwd, gear, installBtn, main, MARK, MOON,
+    NARROW, paintBar, paintEdit, paintSec, paintUp, pencil, save, say, shell, SUN, theme
+  uses head.js: COVER, current (set), el, hosts, icon, isPage, label, LABELS, mounted, ROUTES, SET, VIEWS
+  uses rail.js: railPaint
+  uses basket.js: bkPaint
+  uses views.js: context, here, host, offer, SEGCSS, segs, soften
+  uses settings.js: IN
+  uses slides.js: END_WHY, say9
+  uses decks.js: slEdit
+  uses shared.js: arOpen
+  */
   // ---- the bar
   // what the page that shows can do now, said by each paint below; the plan (`paintBar`) decides what of it the bar shows (plan step U7)
   var CAN = { full: true, actions: true, save: true, present: true, theme: true, settings: true }, barReady = false;
