@@ -144,6 +144,63 @@ uses screen.js: say
 - **Written by several scripts.** `kpiNames`, `land`, `recipes` and `phoneSheet.from` are written by more than one script, some while the page runs. The bridge hangs a name once: the step that moves one of them decides how it is kept.
 - **Inside a carried object.** The list knows the name, not what the object holds: a new function inside it (`exact.brandNew`) is not seen by the bridge. The reviewer of the moving step compares the object with the old one.
 
+## A move with the program
+
+`tools/move.mjs` does the routine round a move, the same way every time (step 300). The worker writes the piece as TypeScript. It is run twice:
+
+| Who | What |
+|---|---|
+| **1. The program** | `node tools/move.mjs 30 --dry` reads the rows of step 30 from the plan and says what it would do. Then the same without `--dry`: every stretch it can cut is cut out, with its doors, and the old page is built. |
+| **2. The worker** | Looks at each cut file and its door, runs the old checks on the cut, and writes the pieces in the part, each offered through `src/index.ts` under its old name. For a new part: `npm install`. |
+| **3. The program** | The same command again: the old script is taken away, the carried file and the bridge are written, the old page is built, the rows of `where-every-file-goes.md` are marked. |
+| **4. The worker** | `npm install` once more where it is asked for, the checks of the part, and all the program names under "Left for the worker". |
+
+| Asked with | What it does |
+|---|---|
+| `--row 2,8` | Only these rows of the step's list. |
+| `--lines 2:81-98` | Where the stretch of row 2 stands today, its door not counted. It has to be said where the file changed after it was read, or another stretch was cut out of it since. |
+| `--only cut` | One part alone: `cut`, `carry`, `bridge`, `build` or `mark`. |
+| `--also docs/notes.md` | A changed file that belongs to this move, though the program did not write it. |
+
+- **A piece of a joined script** stays a part of it after the cut, right beside the file it came from, with a door. When it is carried it is cut free: it is a script by itself, beside the folder and with the folder's name before its own
+  (`canvas/model-rounding.js` becomes `canvas-model-rounding.js`), with its row in the one list and its tag in `shell.html`. An older check allows only parts in such a folder (`tests/test_parts.py`).
+- **What its neighbours ask of it** was never on the shared name. It gets one new name a cut file there, `cutCanvasModelRounding: { fixed, int, n }`, and in the file it came from one thin line a function hands the question on:
+  `function fixed() { return PORTAL.cutCanvasModelRounding.fixed.apply(this, arguments); }`. These lines go when the file they stand in moves. A thin line is only for a function: a value, a list or an object is never wrapped.
+- **The new names begin with `cut`**, and no other name does. So on the bridge's list (`apps/bridge/src/names.json`) they are seen, counted and taken away when the bridge goes: `grep -c '"cut[A-Z]' apps/bridge/src/names.json`.
+  Only the program writes one; `tools/move.test.mjs` is red for one it did not make.
+- **The order of loading is proved, not hoped for.** The thin lines stand inside the script the piece was cut out of, so none can be called before that script begins. The program proves from the one list, and from the rule which scripts wait for the first screen
+  (`engine/build/split.py`), that the made script is read before that script, on the page and in a downloaded file. Where it cannot, it refuses.
+- **A downloaded file carries the new script with the old one**, by the same way (`viewer`, `handed` or `asked`) and before it. A stretch between marks that leave it out of such a file (`/*app<*/`) is refused.
+- **A piece of a closed function** (`homeplan.js`) is a script by itself from the cut on, reached the same way.
+- **All is worked out on a copy.** A refused piece leaves everything as it was, and the other rows go on. Where the page cannot be built or the bridge does not hold, everything is put back.
+- **In other files of a joined script only the door changes**, where it names the file a function stands in. The program compares the rest and stops if a letter of it is different. It says every file it changed.
+- A second run changes nothing. The last line says whether anything is left for the worker.
+
+**What it refuses**, each with a sentence that names the file and the reason. That piece is moved by hand, and the sentence is written on its step:
+
+| Refused | Because |
+|---|---|
+| A stretch that begins or ends inside a statement or a function | It is no whole piece: the lines are wrong. |
+| A name that is declared elsewhere too, or given another value from outside; a value, a list or an object that others use; a function that is set again | It cannot be handed on by a thin line. |
+| A name put together while the page runs (`P[k]`) | Nobody can read which name it asks for. |
+| Something done while the script loads; an order of loading that cannot be proved | In a file of its own it would be done at another moment. |
+| A stretch a downloaded file leaves out by its marks | As a script by itself it would be carried there. |
+| A piece of a closed function that uses what stands beside it | Nothing outside can reach that. |
+| A name the part does not offer, or a carried file that names what neither the door nor the list holds | The old script stays. |
+| A name hung under a name of its script (as `shell.lang` is) that a later file of the script asks for | It would come too late. |
+| Lines that no longer hold; a file that is no script of `old-studio/templates/`; a changed file it did not write | It would be a guess. |
+
+**What stays the worker's:**
+
+- The piece as TypeScript, and what it uses that has not moved: the program names it, with its file. It never writes or changes a function of the Studio.
+- **The old checks that load one old script by itself.** A check that reads `canvas.js` or `homeplan.js` alone does not find a piece that has left it, whoever moved it. On the trial 13 of the 56 check files that read those two scripts were red for this alone:
+  with the made scripts handed to them too, all 13 were right. A check that looks for a moved line in the old text is red as well. Each is named in the pull request, and the reviewer decides (the skill `check-step`).
+- **What a piece remembers.** Each made script brings its own copy of what it needs from the part. A counter or a store that two pieces share would be there twice: the worker looks for one before two pieces of it are carried.
+- The mark of the rules, where one of the six files is touched. The program says so.
+- A part of a joined script that was not cut out by the program (`shell/speak.js`) and that its neighbours use: it does not say which file would keep the thin lines.
+
+**If it does not help**, it is taken out: `tools/move.mjs`, `tools/move-read.py`, `tools/move.test.mjs` and this chapter are deleted. Nothing else leans on them, and what was moved with it stays as it is.
+
 ## The owner's rules for the move
 
 They hold for every coordinator, worker and reviewer, in every stage. Each stands with his words in `docs/decisions.md`.
