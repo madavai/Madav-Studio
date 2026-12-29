@@ -158,7 +158,7 @@ The times are from 28 December 2026, on a machine with 4 cores. They run inside 
 - **What makes it red**: a red check that is not known; a skipped check that is not known; a check that ran in no part or in two; a part that did not come; fewer checks than the totals; a machine that ended badly without saying why.
 - **What does not**: the known red checks, and one that is red beside others and right when the same machine runs it again alone. Both are named. One that is right alone and not yet on `docs/reference/the-red-checks.md` is marked so: the coordinator decides whether it gets an entry.
 - **The split**: each machine works out its own share from the files themselves (`tools/old-split.mjs`), so a new check is taken in by itself. The totals stand in `tools/old-split.json`.
-  **A step that takes an old check away brings its number down there**, in the same pull request. Otherwise the run is red, and that is meant: a check that is lost is never lost quietly.
+  **A step that takes an old check away brings its number down there**, in the same pull request. Otherwise the run is red, and that is meant: a check that is lost is never lost quietly. The guard holds that file, so the reviewer decides on the new number.
 - The times in that file only share the work out evenly. Where a machine is often the last by far, they are written anew from a run's results.
 - **What a check said**: a machine that was red keeps the words of all its checks for 14 days, under "Artifacts" on the run's page.
 - **A check that hangs** is stopped after 35 minutes, red and named (the longest one ever took 26). The log of each machine has a line for every check as it ends.

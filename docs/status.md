@@ -10,7 +10,8 @@ It is for agents. The owner reads his own page, which takes "In one line" and "W
 
 ## In one line
 
-Stage 1 is closed: the old Studio is in the new project, unchanged and proven, and everything is ready to change its inside safely. Stage 2, the knots are opened, has started: step 9, the lists of files become one, and step 284, the old checks on GitHub's machines, are being built side by side.
+Stage 1 is closed: the old Studio is in the new project, unchanged and proven, and everything is ready to change its inside safely. Stage 2, the knots are opened: step 9 is done, the lists of files are one. 
+Step 284, the old checks on GitHub's machines, is being built, and step 10, the first doors of the editing screen, starts beside it.
 
 ## Which build
 
@@ -24,6 +25,8 @@ The second, `session_01R7sWUJM9Pfy2V8BvR8bPLL`, has stopped: it starts, merges a
 
 ## Merged
 
+- Stage 2: step 9, pull request 63 (29 December 2026, 01:38 UTC). The one list of scripts is `old-studio/engine/scripts.json`; `python3 -m engine.scripts --write` makes the other lists (`how-the-move-goes.md`, "The one list of scripts").
+  Its worker and its reviewer are archived. Found by it: `test_ownwords` is red only under load, on `main` too: step 287, Wish, not yet shown to the owner as placed.
 - Stage 1, "Before the move": steps 1 to 8, 245 and 265, pull requests 4, 15, 39, 27, 16, 31, 34, 36, 54 and 48. What each built and what its reviewer tried stands on its step in `docs/plan/`.
 - What stage 1 left for every later step:
   - `old-studio/`: the copy, 2,183 files, the old Studio's state `0bb31357`. Two of its checks were mended since (steps 245 and 265); nothing of the app.
@@ -33,23 +36,17 @@ The second, `session_01R7sWUJM9Pfy2V8BvR8bPLL`, has stopped: it starts, merges a
   - `docs/reference/how-the-move-goes.md`: how one part moves, which checks run when and where, and what a moving step has to know.
 
 - Step 244, a link where the owner sees the Studio: approved by the owner, "Madav Studio link looks good". The link is at the top of this file and, on his yes, in `CLAUDE.md`.
+- The walkthrough of stage 1 ended 29 December 2026, 02:14 UTC, on `main` at `fe26dc0`: stage 1 passes, nothing new is red. `node tools/old-red.mjs` ran whole for the first time, 6 hours 22 minutes.
+  Four checks were red beside others and right alone and not on the page: steps 288 to 291, Wish.
+  Step 289 (the point F348 may be the app) is Ready on the owner's "Yes" of 29 December: looked at early in stage 2, after step 285 in the order. The tool ends with 0 for such a one: it shows only in its list. Its session is archived.
 - Stage 1 closed on 28 December 2026 without waiting for a full walk (decision 62). The two marks compared: the old Studio's built page, `old-studio/site`, is tree `08c3473100d5` on `main` at `fe26dc0`, where every check ran on it in step 3, and the same on `main` after step 245;
   `old-studio/templates` (`d61207fdab6b`) and `old-studio/engine` (`2f33b36214a6`) are the same too. Since then only two checks changed (`old-studio/tests/points.json`, `old-studio/tools/check-served.js`), each proven by its own step.
 
 ## Running
 
-- The walkthrough `session_01R7sWUM7cdZ3fNRXMnogQqf`, started 28 December 2026, 19:50 UTC, `claude-opus-5-6` at `medium`: `node tools/old-red.mjs` whole on `main` as it was then, about six and a half hours.
-  Nothing waits for it (decision 62). It reports to the third coordinator (told 22:38 UTC). Its copy is `fe26dc0`, older than the two checks mended since: those two may be red there.
-  At 00:06 UTC of 29 December: block 488 of 559, and the blocks 25562, 37466 and 37680 seen red, not yet said whether known.
-  Silent for 30 minutes: ask it, and look that its run is alive. A red check it finds that is not on the page becomes a new one in the plan; a fault of `tools/old-red.mjs` itself goes to whoever puts the checks on GitHub's machines.
-- Step 9, the lists of files become one: the worker `session_01R7sWUMEhnHPo4shF5z5S37`, started 28 December 2026, 22:44 UTC, `claude-opus-5-6` at `high`,
-  on the branch `claude/step-9-the-lists-of-files-become-one`. It was told "The locks are on". Its brief: `docs/briefs/009-the-lists-of-files-become-one.md`.
-  Built: pull request 63, head `bdf673b`, reported 23:18 UTC. The one list is `old-studio/templates/scripts.json`; `old-studio/engine/scripts.py` makes the other lists from it.
-  Its reviewer: `session_01R7sWUK42Xcf6vU8BMuWZsF`, `claude-opus-5-6` at `high`, was told "The locks are on". At 00:08 UTC of 29 December it said "gaps", at `bdf673b`:
-  `tests.test_sendto` is red because the one list is a `.json` in `templates/` that names `shell/mine.js`; the list moves to `old-studio/engine/`. And "three stylesheets" are four.
-  The worker was told at 00:09 UTC and mends it in pull request 63; then the reviewer looks again. All else passed: the built page is the same, 206 of 208 unit files green, 15 check programs, 4 walk blocks.
-  Decided for its brief: the five `parts.txt` stay as files, written by a program from the one list, because about fifty older checks open them by their path. The owner is told with the merge.
-
+- Step 10, the editing screen gets doors, part 1 of 6: the worker `session_01R7sWUK9GJZJ45p54b5gWNY`, started 29 December 2026, 01:41 UTC, `claude-opus-5-6` at `high`,
+  on the branch `claude/step-10-the-editing-screen-gets-doors-part-1`. No pull request yet. Its brief: `docs/briefs/010-the-editing-screen-gets-doors-part-1-of-6.md`.
+  It sets how a door is written and checked: the later steps of doors wait for it (written on them by the third coordinator), and their briefs are not written. Merges since decision 68: one of work (63) and one of papers with it (71).
 - Step 284, the old Studio's unit checks run on GitHub's machine: the worker `session_01R7sWUKqZxsRVuAviAcv8xV`, started 28 December 2026, 22:45 UTC, `claude-opus-5-6` at `high`,
   on the branch `claude/step-284-the-old-studio-s-checks-on-github`. It was told "The locks are on". Draft pull request 62.
   At 23:38 UTC: both workflows run; first times about 15 minutes for the units (8 machines) and over 30 for the walk (20 machines), not balanced. GitHub drew words at other widths: it tests a session's font settings. Its brief: `docs/briefs/284-the-old-studio-s-unit-checks-run-on-github-s-machi.md`.
@@ -63,7 +60,7 @@ The second, `session_01R7sWUJM9Pfy2V8BvR8bPLL`, has stopped: it starts, merges a
 
 ## What comes next
 
-- **Then stage 2 starts, with no further word of the owner (decision 53).** `node tools/plan.mjs --next` gives the order. Two workers at once (`CLAUDE.md`).
+- **Then stage 2 starts, with no further word of the owner (decision 53).** `node tools/plan.mjs --next` gives the order. Three workers at once (decision 69): one a joined script, never two in one script, the later doors only once step 10 is merged. He may raise it after 30 December.
   - The lock starts steps in the order of their numbers. So: write the brief of step 9 (the lists of files become one), start its worker, bring "Building" to `main`, and then start step 284 beside it. Its brief is written: the coordinator's session goes into it first.
     Step 284 puts the old Studio's unit checks on GitHub's machines for every pull request, and the full walk there for the end of a stage.
   - The doors, steps 10 to 28, wait for step 9 (written on them by the second coordinator): step 9 changes how the five scripts are joined, and the doors change those same scripts. Their briefs are not written.
@@ -88,6 +85,7 @@ The second, `session_01R7sWUJM9Pfy2V8BvR8bPLL`, has stopped: it starts, merges a
   then the files `index.html` (from `.artifacts/dtc-portal.html`), `example/brenvo.json.gz` (unpacked first: an artifact refuses gz bytes) and `example/brenvo.v`,
   with the abilities of `old-studio/portal.config.json` declared after it. What the two commands write in `old-studio/` is not committed. The old Studio's own link is another artifact and is never touched.
 - How the owner is spoken to (his words of 28 December 2026): only for a decision that is his, and when a step is merged. No other details. Plain words; he asks "why" often, and wants the honest answer with a recommendation.
+  29 December 2026: a point that needs his approval or his clarification is asked at once: "you can ping me".
   A prompt that waits (the tool for selectable prompts) blocks the coordinator until he answers: use it only while he is in the chat. Otherwise ask at the end of a message, and put the question under "Waiting for the owner".
 - `CLAUDE.md` and `AGENTS.md` change only on his yes, each time, for the exact lines shown to him first. Never a command that the gate runs anyway or that stands in `docs/reference/` (decision 54).
 - The repository is public since 28 December 2026 (decision 64). He set: pull requests by collaborators only (a session can still open one: tried), merged branches deleted by GitHub, squash merging alone.
@@ -96,7 +94,6 @@ The second, `session_01R7sWUJM9Pfy2V8BvR8bPLL`, has stopped: it starts, merges a
 - The plan's seven-day limit showed a warning in session records of 28 December 2026. If it is reached, sessions stop until it resets: fewer side by side then.
 - The rules were updated from the template at `26f858c` on the owner's word of 29 December 2026 (pull request 69): his page is larger, full width and has a download.
   His link declares the capability `downloads` since then. Not tried: the download icon as claude.ai shows it. The template is read from a clone in the scratch folder, never added.
-- The third coordinator's memory was at 60% at 00:39 UTC of 29 December, not compacted. Its one reminder looks in on the sessions about every 45 minutes (`send_later`).
 - The memory check says when to hand over (decision 48): one compaction is allowed; the handover is at 70% of the round after it, and at once after a second.
   After a first compaction the coordinator tells the owner what `node tools/memory-check.mjs --show` says: he asked for it.
 - The coordinator's own changes go on a branch `claude/coordinator-<number>`, a new one after each merge: a forced push is not allowed here. The papers of a merge go to `main` in one pull request (decision 49).
@@ -105,7 +102,8 @@ The second, `session_01R7sWUJM9Pfy2V8BvR8bPLL`, has stopped: it starts, merges a
 - A change of the built page needs `node tools/build-page.mjs --write-marks`; two branches that change it meet in `tools/page-marks.txt`.
 - The old Studio is `DTCKit/DTCKit`, paused by the owner at `0bb31357`. Stage 2 needs nothing of it that is not in `old-studio/` (checked 28 December 2026). Its five paused pull requests are done after the move (decision 13). `private/` is never fetched.
 - "Handoff review", `session_01R7sWUJQ9E8hUJX9bCEovBA`, is the owner's own session for the project template and not of the move: it is left alone. The template is public: it is read by cloning, never by adding it.
-- GitHub's check sometimes hangs at fetching the code for ten minutes and then goes on by itself. Twice on 28 December 2026.
+- Owed to the owner at the end of stage 2 (his words of 29 December 2026): how many merges were papers and how many were work. He corrected the third coordinator: too many papers were merged one by one.
+  Until 00:42 UTC of 29 December it merged ten, all papers: 58 (handover), 59 (a brief), 60, 61, 64, 65, 66, 67, 69 (the rules, asked for alone), 70. From then on, for every coordinator (decision 68): papers wait on the branch and go with the next merged step.
 
 ## The short list of the handover
 
@@ -141,7 +139,6 @@ None.
 - For the brief of the step that builds the shell: the guard of the tiers refuses a name put together as it runs in `apps/` too.
 - For the briefs of steps 48 and 216: in the copy, the left-behind stretch of `ingest.js` is lines 1039-1513 and 1594-1683. A step names lines as read on 27 December; `where-every-file-goes.md` has the copy's lines.
 - For the step that takes the old page builder away: `old-studio/themes/house.json` stays behind (decision 50), and `engine/theme.py` reads it until then.
-- For a step for Later: `tests/test_load.py` reads the link in `report.json` and needs another place for it before that file goes. Two possible older faults in `ingest.js` (lines 2606, 3669) stand in `what-the-reading-found.md`, not tried.
 - For the project template, not for this build: `tools/old-checks.mjs` does not protect `tools/check-tiers.mjs` itself, and does not name a line that is only added to an older check.
 - For the owner, by hand on GitHub: the branch `claude/scratch-since-the-reading` (a patch for step 4, never merged) could not be deleted from a session.
 - Before step 65, the first of stage 4: may a thing use another thing (the chart's forms and its living blocks use the chart), a tool another tool, a layout another layout?
