@@ -7,10 +7,10 @@ A file is moved by this list, never by a guess. Made in step 4, on 28 December 2
 
 | What | How many |
 |---|---|
-| Rows, one a file of `git ls-files old-studio` | 2,226: the 2,183 of the copy, two that step 9 made, and two that step 10 made, and 4 that step 30 cut out, and 2 that step 31 cut out, and 4 that step 38 cut out, and 9 that step 32 cut out, and 10 that step 33 cut out, and 10 that step 34 cut out |
-| Files that go to a part of the three tiers or to what runs | 372 |
+| Rows, one a file of `git ls-files old-studio` | 2,227: the 2,183 of the copy, two that step 9 made, and two that step 10 made, and 4 that step 30 cut out, and 2 that step 31 cut out, and 4 that step 38 cut out, and 9 that step 32 cut out, and 10 that step 33 cut out, and 10 that step 34 cut out, and 1 that step 43 cut out |
+| Files that go to a part of the three tiers or to what runs | 373 |
 | Files whose place is asked and not yet answered | 0 |
-| Files that have moved | 44 |
+| Files that have moved | 45 |
 
 ## How to read a row
 
@@ -1376,7 +1376,8 @@ No row says "asked" today. A place that turns out uncertain later is asked, and 
 | `templates/canvas/tabletools.js` | A table’s tools: a chart from it, its files as lines or a spreadsheet, filling it from a data source, cells pasted in, and its filter menu. | `packages/object-table` | `ground-counting`: table as figures (lines 16-37); `tool-hand-on`: files written (lines 55-143); `ground-reading`: pasted cells (lines 225-309); `tool-filter`: filter menu (lines 319-411); `ground-values`: chart cleaner (lines 416-432) | no |
 | `templates/canvas/window.js` | Any shape as a window: which part of a picture or chart is seen, and how it is moved and enlarged behind it. | `packages/object-shape` | none | no |
 | `templates/canvas/wordsin.js` | Reads words copied in another program into clean text values: bold, links, lists, line by line; never runs or shows the copy. | `packages/ground-reading` | none | no |
-| `templates/cells.js` | The rules of every table: how a sheet of any size is held, every change to it, and what a cell says and wears. It now also tells which rows of a data source's sheet add up the rows over them, so that nothing counts them twice, and gives a column that is one division the total of its two totals divided. | `packages/ground-sheet` | `ground-words`: sentences (lines 142-154, 3135-3137); `ground-values`: holding, cleaners (lines 155-415, 2014-2201); `object-table`: styles, drawing (lines 1981-2000, 2636-2637, 2871-2960); `ground-figures`: figures, dates (lines 2228-2593) | no; read again |
+| `templates/cells-table-rules.js` | Cut out of `cells.js`: the rules of a table, its cleaners, figures and dates. | `packages/ground-sheet` | `ground-figures`: figures, dates (moved, step 30, to `packages/ground-figures/src/cells-figures-dates.ts`) | step 43, to `packages/ground-sheet/src/cells-table-rules.ts` and `cells-cleaners.ts` |
+| `templates/cells.js` | The rules of every table: how a sheet of any size is held, every change to it, and what a cell says and wears. It now also tells which rows of a data source's sheet add up the rows over them, so that nothing counts them twice, and gives a column that is one division the total of its two totals divided. | `packages/ground-sheet` | `ground-words`: sentences (lines 142-154, 3135-3137); `ground-values`: holding (lines 155-415), cleaners (lines 2014-2201) (moved, step 43, to `packages/ground-sheet/src/cells-cleaners.ts`); `object-table`: styles, drawing (lines 1981-2000, 2636-2637, 2871-2960); `ground-figures`: figures, dates (lines 2228-2593) (moved, step 30) | in part, step 43: the rules of a table (lines 1955-2868), to `packages/ground-sheet/src/cells-table-rules.ts`; the sheet itself no; read again |
 | `templates/chapters.js` | See the detail: from a chart far from its page, opens that page at exactly the view the chart shows; a Back button returns. | `packages/ground-links` | `apps/studio`: going there, laying the view, the Back button (lines 41-82) | no |
 | `templates/chartcards.js` | The right panel's cards for a chart: its fields, the boxes they are dropped into, the part in hand, the sentence. It also finds which part of a drawn chart was pressed and lights it. | `packages/object-chart` | none | no |
 | `templates/chipf.js` | A filter chip, slider or list on a slide that filters every live chart of one page at once. | `packages/tool-filter` | none | no |

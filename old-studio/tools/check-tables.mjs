@@ -12,7 +12,7 @@ const read = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
 const parts = (dir) => read(path.join(dir, "parts.txt")).split("\n").map((l) => l.trim()).filter((l) => l && !l.startsWith("#")).map((n) => read(path.join(dir, n))).join("\n");
 const SRC = read("templates/views/lib/widgets/tables.js");
 const G = { PORTAL: {} }; G.window = G; G.self = G;
-new Function("PORTAL", "window", "self", parts("templates/canvas"))(G.PORTAL, G, G);
+new Function("PORTAL", "window", "self", read("templates/cells-table-rules.js") + parts("templates/canvas"))(G.PORTAL, G, G);
 new Function("PORTAL", SRC)(G.PORTAL);
 const K = G.PORTAL.tables, C = G.PORTAL.canvas, J = JSON.stringify;
 check(!/\b(document|window|localStorage|querySelector|addEventListener)\b/.test(SRC.replace(/^\s*\/\/.*$/gm, "")), "the part names no page, no screen and no store: values only");

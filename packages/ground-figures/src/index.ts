@@ -5,3 +5,7 @@ export { at, ease, write } from './homeplan-number-written-same.ts';
 export { count, type WrittenFigure } from './homeplan-written-figure-read.ts';
 export { fixed, int, n } from './model-rounding.ts';
 export { stamp, type Brought, type Stamp } from './stamp.ts';
+export {
+  figuresDates, flat, type Adding, type Cell, type Day, type Facts, type Figure, type FigureLike, type FiguresAsk, type Form, type FormulaRules, type Loose, type Raw, type Run, type Said, type SignSaid,
+  type Table, type Total,
+} from './cells-figures-dates.ts';
