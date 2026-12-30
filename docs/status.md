@@ -39,6 +39,8 @@ Model: `claude-fable-5-2`. The session has the Madav-Studio repository alone, an
 
 ## Running
 
+- **The owner (30 December, 00:20 UTC): "After the current worker sessions are completed, I want you to hand off to a new coordinator."** So: the two moves in review below are finished and merged, no new worker is started, and then the build is handed over (the skill `handoff`).
+  The three prepared briefs wait for the fifth coordinator.
 - **The full walk has passed** (run 52587241642 on `main` at `03caa9d`, 29 December, 18:35 to 19:00 UTC): "Nothing new is red, and every check ran exactly once"; 28 red and known, 8 red beside others and right alone, none new.
   So stage 2 is closed (decision 80), with the program's step, "Figures and dates" and the mended block FX23 in the walk.
   Counting (96) is merged (19:03). Words (95) takes `main` in, lets the program make the lists anew and pushes once; its reviewer looks at that difference; then it is merged.
@@ -137,9 +139,7 @@ None.
 ## Questions waiting for their step
 
 - `docs/reference/where-every-file-goes.md` says 2,216 rows and git has 2,228 files: new built scripts in `site/js` get no row; it was 9 short on `main` before Words and is 12 short now. For whoever keeps that list.
-- Step 301 measured again by the reviewer of Words: the strip is missing in 38 of 98 openings of `main`'s file on a busy machine; a move does not change it.
 
-- For the program of step 300, with the next papers: one line on "A move with the program" that `remembers` does not see `Object.assign` on a function brought in from another file, nor an object's own `map` that keeps something on what it is given.
 - For the page of the red checks: `test_scales` (step 298) and `test_ownwords` (step 287) are red beside others in most runs on GitHub and right alone; both want their entry there, with their steps.
 - Two, for steps 48 and 216 and for the step that takes the old page builder away, stand at the end of `docs/history/handover-the-move-2026-12-28-second.md`.
 - For the brief of the step that builds the shell: the guard of the tiers refuses a name put together as it runs in `apps/` too.
