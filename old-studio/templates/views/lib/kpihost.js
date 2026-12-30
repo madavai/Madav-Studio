@@ -1435,12 +1435,7 @@
     return { has: function (s) { return Object.keys(BLOCKS).some(function (k) { var m = BLOCKS[k].o.mine; return !!m && m().has(s); }); } };
   };
   PORTAL.kpiHost.ownData = function (nd, d) { var W = null, D = PORTAL.kpiHost.described; return PORTAL.kpiHost.own(nd, function () { return W || (W = mineOf(Object.assign({ title: d.title, names: function (k) { return d.dims[k]; } }, D(d)), (d.labels || {}).month)); }); };      // a place that shows a data set as it is read from a file
-  function mineOf(o, day) {      // `day`: the column of days by its own name, where a person named it otherwise than Month
-    var W = new Set(), put = function (s) { if (s != null && s !== "") W.add(String(s)); }, lab = function (l) { put(l); put(PORTAL.exact.word(l)); };
-    put(o.title); o.DIMS.forEach(function (d) { lab(d.label); put(d.many); (o.names(d.key) || []).forEach(put); });
-    Object.keys(o.measures).forEach(function (k) { var m = o.measures[k]; if (k === "rows" && !m.things) return; lab(m.label); put(m.one); put(m.many); });
-    if (day && !/^month$/i.test(day)) lab(day); return W;
-  }
+  function mineOf(o, day) { return PORTAL.cutKpihostWords.ownWords(o, day, function (l) { return PORTAL.exact.word(l); }); }      // `day`: the column of days by its own name, where a person named it otherwise than Month
   PORTAL.kpiHost.page = function (o) {
     if (!PORTAL.widgets) return h("div", { cls: "empty", text: "This page cannot be shown here." });
     var D = o.data, C = {};

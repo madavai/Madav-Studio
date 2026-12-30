@@ -110,6 +110,7 @@
       { "file": "periods.js", "viewer": 90, "why": "a day's week, month, quarter and year: the app's, a chart's axis and a pivot's in a file (PT1, CP1b)" },
       { "file": "viewlink.js" },
       { "file": "leftas.js" },
+      { "file": "views/lib/widgets-plot-whether-less-measure.js", "viewer": 119 },
       { "file": "views/lib/widgets.js", "state": "LIVE", "stateBy": ["PORTAL.kpiLiveOf()", "PORTAL.kpiLive"], "through": "PORTAL", "parts": [
         { "file": "views/lib/widgets/tabs.js", "door": true, "note": "the tabs of a dashboard as values (plan step U1): pure rules, no page", "viewer": 190, "why": "a dashboard's tabs as values (U1): the file's tabs are the app's" },
         { "file": "views/lib/widgets/inserts.js", "door": true, "note": "what a document's insert bar holds, the chart a column makes (plan step U2): pure rules, no page" },
@@ -164,6 +165,7 @@
         { "file": "views/lib/widgets/dctl.js", "door": true, "note": "controllers on a dashboard and the what-if cockpit: what a controller tile drives, the page's lines it lets through, the what-if's factor, what a view keeps (plan step CT1): pure rules, no page" },
         { "file": "views/lib/widgets/dmove.js", "door": true, "note": "a dashboard's tiles asked as things: what a tile keeps of motion and recipes, its connectors, a step's stop (plan step OL-3): pure rules, no page" }
       ] },
+      { "file": "views/lib/kpihost-words.js", "never": 329 },
       { "file": "views/lib/kpihost.js", "never": 330 }
     ] },
     { "script": "view-sheet", "files": [ { "file": "views/sheet.js" } ] },
@@ -180,6 +182,7 @@
     { "script": "shell-win", "files": [ { "file": "win.js", "viewer": 210, "why": "the one window (EN6): the eye list stands in it" } ] },
     { "script": "shell-stack", "files": [ { "file": "stack.js", "viewer": 280, "why": "a stacked chart's one rule (U15f)" } ] },
     { "script": "shell-fileplay", "files": [ { "file": "fileplay.js", "viewer": 320, "why": "the what-if's sliders in a file (FD3)" } ] },
+    { "script": "shell-cutregisterjsonsentencepatternsnames", "files": [ { "file": "register-json-sentence-patterns-names.js", "never": 199 } ] },
     { "script": "shell-register", "files": [
       { "file": "register.js", "never": 200, "why": "Admin Control's table, the app's shell" },
       { "file": "register.json", "never": 210 }
@@ -278,23 +281,30 @@
       { "file": "fhow-sentences-parts-remedies.js" },
       { "file": "fhow.js" },
       { "file": "sheettabs.js", "never": 310 },
+      { "file": "sortcard-sentences-three-languages.js" },
       { "file": "sortcard.js" },
       { "file": "sheetviews.js" },
       { "file": "dyes-colour-name-shade.js" },
       { "file": "dyes-sentences-three-languages.js" },
       { "file": "dyes.js" },
+      { "file": "sourceout-sentences-french-spanish.js" },
       { "file": "sourceout.js" },
+      { "file": "sourcepaper-sentences-french-spanish.js" },
       { "file": "sourcepaper.js" },
       { "file": "sheetface.js", "never": 290 },
       { "file": "gridsheet-french-spanish.js", "never": 299 },
       { "file": "gridsheet.js", "never": 300 },
+      { "file": "tcards-french-spanish-words.js" },
       { "file": "tcards.js" },
+      { "file": "quickbar-sentences-three-languages.js" },
       { "file": "quickbar.js" },
+      { "file": "tguide-sentences-search-words.js" },
       { "file": "tguide.js" },
       { "file": "unsaved.js" }
     ] },
     { "script": "shell-versions", "files": [
       { "file": "versions.js" },
+      { "file": "versdiff-sentences-three-languages.js" },
       { "file": "versdiff.js" },
       { "file": "verslist.js" }
     ] },

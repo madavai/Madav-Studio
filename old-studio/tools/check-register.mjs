@@ -33,9 +33,9 @@ let bad = 0; const check = (ok, name, said) => { console.log((ok ? "  ok    " : 
 const read = (...p) => fs.readFileSync(path.join(ROOT, ...p), "utf8");
 const script = (name) => execFileSync(process.env.PYTHON || "python3", ["-m", "engine.parts", name], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 27 });
 const J = JSON.stringify;
-const W = {}; for (const f of ["core.js", "homeplan-written-figure-read.js", "homeplan-number-written-same.js", "homeplan.js", "motion.js", "recipes.js", "looks.js", "blocks.js", "fileplay.js", "decksecs.js", "register.js", "phrase.js", "ideas.js", "spotlight.js", "stickers.js"]) new Function("window", "globalThis", read("templates", f))(W, W);
+const W = {}; for (const f of ["core.js", "homeplan-written-figure-read.js", "homeplan-number-written-same.js", "homeplan.js", "motion.js", "recipes.js", "looks.js", "blocks.js", "fileplay.js", "decksecs.js", "register-json-sentence-patterns-names.js", "register.js", "phrase.js", "ideas.js", "spotlight.js", "stickers.js"]) new Function("window", "globalThis", read("templates", f))(W, W);
 const R = W.PORTAL.register, M = W.PORTAL.motion, RC = W.PORTAL.recipes;
-const SRC = read("templates", "register.js"), RAW = JSON.parse(read("templates", "register.json"));
+const SRC = read("templates", "register.js"), CUT = W.PORTAL.cutRegisterJsonSentencePatternsNames, BARE = JSON.parse(read("templates", "register.json")), RAW = Object.assign({ frames: CUT.REGISTER_FRAMES, data: CUT.REGISTER_DATA, phrase: CUT.REGISTER_PHRASE }, BARE);
 check(!/\b(document|localStorage|querySelector|addEventListener|getComputedStyle|Date|Math\.random)\b/.test(SRC.replace(/^\s*\/\/.*$/gm, "")), "the rules name no page, no screen, no store, no clock and no chance: values only");
 
 // ---- the code's lists, read as the notes above say
@@ -151,7 +151,7 @@ const made = ds.flatMap((d) => (d === "ctl" ? ["ctl"] : d === "ptr" ? ons.map((x
 check(J(made) === J(M.DRIVERS.slice().sort()) && M.DRIVERS.every((k) => M.by(k, "o0000002")), "the drivers listed are the drivers the motion engine accepts, no more and no fewer", J(made));
 
 // ---- the descriptions' shape and the cleaner
-const reg = R.take(RAW);
+const reg = R.take(BARE);
 check(reg.caps.length === RAW.caps.length && RAW.caps.every((d, i) => J(d) === J(reg.caps[i])), "every description in templates/register.json is clean as written: nothing dropped, nothing changed",
   RAW.caps.filter((d, i) => J(d) !== J(reg.caps[i])).map((d) => d.id).slice(0, 5).join(" "));
 check(R.LANGS.every((l) => Object.values(reg.frames[l]).every(Boolean)) && Object.keys(reg.data).every((k) => R.LANGS.every((l) => reg.data[k][l])), "every frame and every data kind in English, French and Spanish");

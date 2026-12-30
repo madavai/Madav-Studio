@@ -50,26 +50,8 @@ offers on PORTAL: plot
 PORTAL.plot = (function () {
   var LATER = { pie: 1, ring: 1, pie2: 1, treemap: 1, sun: 1, map: 1, heat: 1, funnel: 1, slicer: 1, timeline: 1, flow: 1 };
   function mute(form, lab) { return lab === "none" || (lab === "off" && !LATER[form]); }
-  // what is measured is the head of the name, not every word in it: "Profit after tax" is a profit, "Tickets sold" are sold. A name is read up to its
-  // first "after", "per", "by" ..., past an "of" that only counts ("Number of complaints"), and without what only counts or dates it ("Error rate",
-  // "Costs (EUR)"). English says the head last, French and Spanish first. A word that is not known leaves more as better
-  var W = function (s) { var o = {}; s.split(" ").forEach(function (x) { o[x] = 1; }); return o; };
-  var LAST = W("cost costs expense expenses spend spending spent charge charges charged fee fees loss losses debt debts overrun overruns delay delays defect defects error errors fault faults failure failures complaint complaints incident incidents ticket tickets outage outages accident accidents injury injuries churn attrition refund refunds tax taxes waste scrap absence absences absenteeism downtime penalty penalties fine fines overtime backlog risk risks");
-  var FIRST = W("co\u00fbt co\u00fbts d\u00e9pense d\u00e9penses frais charges perte pertes dette dettes retard retards d\u00e9faut d\u00e9fauts erreur erreurs panne pannes r\u00e9clamation r\u00e9clamations plainte plaintes incident incidents remboursement remboursements imp\u00f4t imp\u00f4ts taxe taxes d\u00e9chet d\u00e9chets absence absences p\u00e9nalit\u00e9 p\u00e9nalit\u00e9s amende amendes accident accidents "
-    + "coste costes costo costos gasto gastos p\u00e9rdida p\u00e9rdidas deuda deudas retraso retrasos defecto defectos error errores aver\u00eda aver\u00edas queja quejas reclamaci\u00f3n reclamaciones incidente incidentes incidencia incidencias reembolso reembolsos impuesto impuestos residuo residuos ausencia ausencias multa multas accidente accidentes");
-  var ANY = W("late overdue unpaid lost failed defective missed impay\u00e9 impay\u00e9s impay\u00e9e impay\u00e9es perdu perdus perdue perdues vencido vencidos vencida vencidas impagado impagados impagada impagadas perdido perdidos perdida perdidas");      // these say it of whatever they stand beside
-  var OWN = W("profit profits gain gains earnings b\u00e9n\u00e9fice b\u00e9n\u00e9fices beneficio beneficios ganancia ganancias");      // "Profit and loss" is a profit; a lost one is not
-  var GOOD = W("free sold saved saving savings avoided avoidance solved resolved closed handled processed fixed recovered reduced reduction reductions prevented vendu vendus vendue vendues \u00e9vit\u00e9 \u00e9vit\u00e9s \u00e9vit\u00e9e \u00e9vit\u00e9es \u00e9conomis\u00e9 \u00e9conomis\u00e9s \u00e9conomis\u00e9e \u00e9conomis\u00e9es r\u00e9solu r\u00e9solus r\u00e9solue r\u00e9solues trait\u00e9 trait\u00e9s trait\u00e9e trait\u00e9es r\u00e9cup\u00e9r\u00e9 r\u00e9cup\u00e9r\u00e9s r\u00e9cup\u00e9r\u00e9e r\u00e9cup\u00e9r\u00e9es "
-    + "vendido vendidos vendida vendidas ahorrado ahorrados ahorrada ahorradas evitado evitados evitada evitadas resuelto resueltos resuelta resueltas cerrado cerrados cerrada cerradas recuperado recuperados recuperada recuperadas");
-  var COUNT = W("the a an rate rates ratio count counts number numbers total totals amount amounts sum value values share average mean avg percent percentage pct level levels volume hours hour days day minutes months ytd eur usd gbp chf net gross paid incurred reported open opened back made received raised logged actual forecast budgeted new all nombre taux total totale totaux montant somme valeur part moyenne niveau le la les l nb n\u00famero n\u00b0 tasa cantidad importe suma valor media nivel el los las");
-  var STOP = /\s(?:after|before|per|by|in|from|for|to|with|without|excluding|excl|including|incl|versus|vs|against|net of|apr\u00e8s|avant|par|en|hors|sans|pour|avec|incluant|compris|ttc|despu\u00e9s|antes|por|sin|para|con|incluyendo|incluido|incluida|incluidos|incluidas)(?=\s).*$/, RO = null;
-  function less(name) {
-    var s = " " + String(name || "").toLowerCase().replace(/[(\[].*?[)\]]/g, " ").replace(/[^a-z\u00e0-\u00ff\u00b0]+/g, " ").trim() + " "; s = s.replace(STOP, " ");
-    function words(x) { return x.split(" ").filter(function (w) { return w && !COUNT[w]; }); }
-    var of = /^(.*?)\s(?:of|de|du|des|del|d)\s(.*)$/.exec(s), l = of ? words(of[1]) : words(s); if (of && !l.length) return less(of[2]); if (!l.length) return false;
-    if (l.some(function (w) { return GOOD[w]; })) return false; if (l.some(function (w) { return OWN[w]; })) return l.some(function (w) { return ANY[w]; });
-    return !!(LAST[l[l.length - 1]] || FIRST[l[0]] || l.some(function (w) { return ANY[w]; }));
-  }
+  var RO = null;
+  function less(name) { return PORTAL.cutWidgetsPlotWhetherLessMeasure.lessIsBetter(name); }
   function tone(up, lessGood) { return !!up === !lessGood ? "var(--good)" : "var(--bad)"; }
   function base(lo) { return lo < 0 ? 9 : 0; }
   function at(y, v) { return v < 0 ? "top:calc(" + (100 - y(v)) + "% + 2px)" : "bottom:calc(" + y(Math.max(0, v)) + "% + 2px)"; }

@@ -44,6 +44,72 @@ function D(e,i){var b=j(),h=[],d=null,g=false;return b.tx("readonly",function(j)
 var g="portal.versions";function H(){var a=j(),b={},d=0;return a.tx("readwrite",function(f){var e=f.getAllKeys(IDBKeyRange.bound(c,c+"\uffff"));e.onsuccess=function(){var g=(e.result||[]).map(String).filter(function(b){return b.slice(-a.tail.length)===a.tail&&!/[~#]/.test(b.slice(0,-a.tail.length));}),h=g.length;g.forEach(function(g){var e=f.get(g);e.onsuccess=function(){b[g.slice(c.length,-a.tail.length)]=e.result||[];if(--h)return;var j=0;Object.keys(b).forEach(function(a){j+=Math.max(0,b[a].length-1);});var i={};q(b,Math.ceil(j/4)).forEach(function(a){(i[a[0]]=i[a[0]]||{})[a[1]]=1;d++;});Object.keys(i).forEach(function(c){k(f,a,c,b[c].filter(function(a){return!i[c][a.id];}),b[c].filter(function(a){return i[c][a.id];}));});};});};return null;},true).then(function(){if(d)try{localStorage.setItem(g,"1");}catch(a){}return d;});}
 function L(){var a=false;try{a=!!localStorage.getItem(g);localStorage.removeItem(g);}catch(a){}return a;}
 return{inOrder:p,DAYS:l,WAS:c,dayOf:b,keep:h,oldest:q,marks:i,same:d,recut:s,plan:r,lines:B,days:z,made:E,said:J,match:F,rowKey:I,changed:y,sorted:K,formula:A,put:G,list:C,load:D,room:H,told:L};})();
+(() => {
+"use strict";
+var isHolder = (x) => (typeof x === "object" || typeof x === "function") && x !== null;
+function carry(shared, offered, list) {
+if (!isHolder(shared)) throw new Error(`The bridge (${list.from}): the old shared name is not there.`);
+for (const name of Object.keys(offered)) {
+if (!list.carried.includes(name) && !list.dropped.includes(name)) {
+throw new Error(`The bridge (${list.from}): "${name}" is not on the list of what existed. The bridge only carries what existed: nothing new is written against it.`);
+}
+}
+const order = [...list.carried].sort((a, b) => a.split(".").length - b.split(".").length || (a < b ? -1 : a > b ? 1 : 0));
+hang: for (const name of order) {
+if (!Object.prototype.hasOwnProperty.call(offered, name) || offered[name] === void 0) {
+throw new Error(`The bridge (${list.from}): "${name}" is still asked for by an old script, and the moved part does not offer it.`);
+}
+const steps = name.split(".");
+const last = steps.pop();
+let holder = shared;
+for (const [i, step] of steps.entries()) {
+const next = holder[step];
+if (!isHolder(next) && list.where.includes(name)) continue hang;
+if (!isHolder(next)) {
+throw new Error(`The bridge (${list.from}): "${name}" cannot be hung, because "${steps.slice(0, i + 1).join(".")}" is not there yet. What offers it must stand earlier in the page.`);
+}
+holder = next;
+}
+holder[last] = offered[name];
+}
+}
+var VERSDIFF_WORDS = [
+["Looking for what was changed\u2026", "Recherche de ce qui a chang\xE9\u2026", "Buscando qu\xE9 cambi\xF3\u2026"],
+["Nothing was changed here since the version before.", "Rien n\u2019a chang\xE9 ici depuis la version pr\xE9c\xE9dente.", "Nada cambi\xF3 aqu\xED desde la versi\xF3n anterior."],
+["The first version kept: there is none before it to compare with.", "La premi\xE8re version gard\xE9e : aucune avant elle \xE0 comparer.", "La primera versi\xF3n guardada: no hay otra anterior con la que comparar."],
+["This tab came in with this version.", "Cet onglet est arriv\xE9 avec cette version.", "Esta pesta\xF1a lleg\xF3 con esta versi\xF3n."],
+["Its state before is let go, so nothing can be compared.", "Son \xE9tat d\u2019avant n\u2019est plus gard\xE9 : rien \xE0 comparer.", "Su estado anterior ya no se guarda: no hay nada que comparar."],
+["nothing", "rien", "nada"],
+["Row added", "Ligne ajout\xE9e", "Fila a\xF1adida"],
+["Row moved", "Ligne d\xE9plac\xE9e", "Fila movida"],
+["It stood in row", "Elle \xE9tait \xE0 la ligne", "Estaba en la fila"],
+["Row deleted here", "Ligne supprim\xE9e ici", "Fila eliminada aqu\xED"],
+["Column added", "Colonne ajout\xE9e", "Columna a\xF1adida"],
+["Column deleted here", "Colonne supprim\xE9e ici", "Columna eliminada aqu\xED"],
+["Worked out another way", "Calcul\xE9e autrement", "Calculada de otra forma"],
+["1 column worked out another way", "1 colonne calcul\xE9e autrement", "1 columna calculada de otra forma"],
+["Taken off", "Retir\xE9", "Quitado"],
+["Number format", "Format des nombres", "Formato de los n\xFAmeros"],
+["Words in a cell", "Mots dans une cellule", "Palabras de una celda"],
+["Merged cells", "Cellules fusionn\xE9es", "Celdas combinadas"],
+["Groups", "Groupes", "Grupos"],
+["Column moved", "Colonne d\xE9plac\xE9e", "Columna movida"],
+["Hidden now", "Masqu\xE9 maintenant", "Oculto ahora"],
+["Shown again", "De nouveau affich\xE9", "Mostrado de nuevo"],
+["It is hidden here", "C\u2019est masqu\xE9 ici", "Aqu\xED est\xE1 oculto"],
+["It is not among the rows that show", "Ce n\u2019est pas parmi les lignes affich\xE9es", "No est\xE1 entre las filas que se ven"],
+["Fill colour", "Couleur de fond", "Color de relleno"],
+["Wrap", "Retour \xE0 la ligne", "Ajustar texto"]
+];
+var VERSDIFF_FRAMES = [
+[/^([\d,]+) rows deleted here$/, ["$1 lignes supprim\xE9es ici", "$1 filas eliminadas aqu\xED"]],
+[/^([\d,]+) columns deleted here$/, ["$1 colonnes supprim\xE9es ici", "$1 columnas eliminadas aqu\xED"]],
+[/^([\d,]+) columns worked out another way$/, ["$1 colonnes calcul\xE9es autrement", "$1 columnas calculadas de otra forma"]],
+[/^Change ([\d,]+) of ([\d,]+)$/, ["Changement $1 sur $2", "Cambio $1 de $2"]]
+];
+var names = { cutVersdiffSentencesThreeLanguages: { VERSDIFF_WORDS, VERSDIFF_FRAMES } };
+carry(typeof window !== "undefined" ? window.PORTAL = window.PORTAL || {} : globalThis.PORTAL = globalThis.PORTAL || {}, names, { "from": "apps/bridge/src/carried/versdiff-sentences-three-languages.ts", "carried": ["cutVersdiffSentencesThreeLanguages"], "dropped": [], "where": [] });
+})();
 PORTAL.versdiff=(function(){"use strict";var d=PORTAL,f=d.versions,t={b:"Bold",i:"Italic",u:"Underline",s:"Strikethrough",font:"Font",pt:"Text size",fw:"Weight",c:"Text colour",hl:"Highlight","case":"Case",al:"Align",an:"Align",lh:"Line height",fill:"Fill colour",fill2:"Fill colour",ga:"Fill colour",dir:"Direction",list:"Bullets",wrap:"Wrap",ind:"Indent"};var v={total:"Total row",head:"Header row",band:"Banded rows",bcol:"Banded columns",fcol:"First column",lcol:"Last column",st:"Table style",cv:"Colour by value",fl:"Filters",dv:"In cells",gb:"Groups",og:"Groups",fzr:"Freeze",fzc:"Freeze"},u={hc:1,hr:1,fr:1,ln:1};function j(a){return String(a==null?"":a).replace(/\s+/g," ").trim().toLowerCase();}
 function b(a){return Array.isArray(a)?a:[];}
 function c(a){return a&&typeof a==="object"&&!Array.isArray(a)?"{"+Object.keys(a).sort().map(function(b){return b+":"+c(a[b]);}).join()+"}":JSON.stringify(a===undefined?null:a);}
@@ -77,7 +143,7 @@ function B(c,b){var h=d.formula,f=b.key!==undefined?c.col(b.key):null,g=b.r>=0?c
 function y(i,l,f,h){var b=l>=0?i.row(l):null,c=f!==undefined&&f!==null?i.col(f):null,g=[],d=function(b){if(g.length)g.push(a("\n"));g=g.concat(b);},m=[],j=function(a){if(m.indexOf(a)<0){m.push(a);d(k(a.names,a.off,""));}};if(b&&h!=="col"){if(b.in)d(["Row added"]);if(b.moved)d(["It stood in row",a(" "+b.moved)]);if(b.out&&(h==="row"||!(b.cells&&b.cells[f])))d(o(i,b.out,8));if(h==="row")(b.looks||[]).forEach(j);else{if(b.cells&&b.cells[f])d(r(i,l,f));((b.look||{})[f]||[]).forEach(j);}}
 if(c&&h!=="row"){if(c.in)d(["Column added"]);if(h==="col"||l===0){if(c.out)d([c.out.length===1?"Column deleted here":c.out.length+" columns deleted here",a(e().own+c.out.join(", "))]);if(c.was)d(n(c));}(c.look||[]).forEach(j);}return g;}
 function E(d){var a=d.counts,c=function(a){return f.said({k:"save",n:[a.c||0,a.ro||0,a.ri||0,a.co||0,a.ci||0]});},b=[];if(a.sorted)b.push(["",["Sorted"]]);else if(a.moved)b.push(["mv",f.said({k:"save",n:[0,0,0,0,0],moved:a.moved})]);if(a.cells)b.push(["cell",c({c:a.cells})]);if(a.in.rows)b.push(["in",c({ri:a.in.rows})]);if(a.out.rows)b.push(["out",c({ro:a.out.rows})]);if(a.in.cols)b.push(["in",c({ci:a.in.cols})]);if(a.out.cols)b.push(["out",c({co:a.out.cols})]);if(a.calc)b.push(["cell",[a.calc===1?"1 column worked out another way":l(a.calc)+" columns worked out another way"]]);if(d.looks.length)b.push(["look",q(d.looks.slice(0,3).map(function(a){return[a.names,a.off,a.where];}),Math.max(0,d.looks.length-3))]);return b;}
-return{compare:x,looks:p,told:q,says:B,note:y,sums:E};})();PORTAL.shell&&PORTAL.shell.lang&&PORTAL.shell.lang.more&&PORTAL.shell.lang.more([["Looking for what was changed\u2026","Recherche de ce qui a changé…","Buscando qué cambió…"],["Nothing was changed here since the version before.","Rien n’a changé ici depuis la version précédente.","Nada cambió aquí desde la versión anterior."],["The first version kept: there is none before it to compare with.","La première version gardée : aucune avant elle à comparer.","La primera versión guardada: no hay otra anterior con la que comparar."],["This tab came in with this version.","Cet onglet est arrivé avec cette version.","Esta pestaña llegó con esta versión."],["Its state before is let go, so nothing can be compared.","Son état d’avant n’est plus gardé : rien à comparer.","Su estado anterior ya no se guarda: no hay nada que comparar."],["nothing","rien","nada"],["Row added","Ligne ajoutée","Fila añadida"],["Row moved","Ligne déplacée","Fila movida"],["It stood in row","Elle était à la ligne","Estaba en la fila"],["Row deleted here","Ligne supprimée ici","Fila eliminada aquí"],["Column added","Colonne ajoutée","Columna añadida"],["Column deleted here","Colonne supprimée ici","Columna eliminada aquí"],["Worked out another way","Calculée autrement","Calculada de otra forma"],["1 column worked out another way","1 colonne calculée autrement","1 columna calculada de otra forma"],["Taken off","Retiré","Quitado"],["Number format","Format des nombres","Formato de los números"],["Words in a cell","Mots dans une cellule","Palabras de una celda"],["Merged cells","Cellules fusionnées","Celdas combinadas"],["Groups","Groupes","Grupos"],["Column moved","Colonne déplacée","Columna movida"],["Hidden now","Masqué maintenant","Oculto ahora"],["Shown again","De nouveau affiché","Mostrado de nuevo"],["It is hidden here","C’est masqué ici","Aquí está oculto"],["It is not among the rows that show","Ce n’est pas parmi les lignes affichées","No está entre las filas que se ven"],["Fill colour","Couleur de fond","Color de relleno"],["Wrap","Retour à la ligne","Ajustar texto"]],[[/^([\d,]+) rows deleted here$/,["$1 lignes supprimées ici","$1 filas eliminadas aquí"]],[/^([\d,]+) columns deleted here$/,["$1 colonnes supprimées ici","$1 columnas eliminadas aquí"]],[/^([\d,]+) columns worked out another way$/,["$1 colonnes calculées autrement","$1 columnas calculadas de otra forma"]],[/^Change ([\d,]+) of ([\d,]+)$/,["Changement $1 sur $2","Cambio $1 de $2"]]]);
+return{compare:x,looks:p,told:q,says:B,note:y,sums:E};})();PORTAL.shell&&PORTAL.shell.lang&&PORTAL.shell.lang.more&&PORTAL.shell.lang.more(PORTAL.cutVersdiffSentencesThreeLanguages.VERSDIFF_WORDS,PORTAL.cutVersdiffSentencesThreeLanguages.VERSDIFF_FRAMES);
 PORTAL.verslist=(function(){"use strict";var b=PORTAL,c=b.versions,e=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];function a(d,b,c){var a=document.createElement(d);Object.keys(b||{}).forEach(function(c){if(b[c]==null)return;if(c==="text")a.textContent=b[c];else a.setAttribute(c,b[c]);});(c||[]).forEach(function(b){if(b)a.appendChild(b);});return a;}
 function g(a){return(a<10?"0":"")+a;}
 function n(b){var a=new Date(b);return isNaN(a)?"":g(a.getHours())+":"+g(a.getMinutes());}
