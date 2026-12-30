@@ -37,7 +37,11 @@ Model: `claude-fable-5-2`.
 
 ## Running
 
-Four workers, each `claude-opus-5-6` at `xhigh`, started on 30 December 2026, 02:24 UTC, from `main` at `9985f2c`. No reviewer runs and no pull request is open. Each sends its plan in ten lines before it cuts.
+Four workers, each `claude-opus-5-6` at `xhigh`, started on 30 December 2026, 02:24 UTC, from `main` at `9985f2c`. No reviewer runs and no pull request is open. All four sent their plans, and each plan was answered.
+**Paused on the owner's word, 30 December 2026, 02:30 UTC** ("pause all sessions, including yourself, as credits are about to expire"): all four were interrupted about five minutes in, nothing pushed, no pull request.
+The coordinator restarts them when the owner writes that the credits are reset: a message to each to carry on, or a new worker where a session has lost its work.
+What was decided on the plans: step 39, rows 1 and 9 stay; step 43, the smaller cut (the carried half, `cells.js` 144-1952), the left-out half a third cut; step 57, row 3 moves last, a commit of its own.
+The page has 117 script files and an older check holds 120: each move says how many it adds.
 
 - Step 43, the sheet's own rules, the second cut, worker `session_01R7sWUKEQcdeXdDgTVN5sG4`: branch `claude/step-43-the-sheet-s-own-rules-are-drawn-out-2`, brief `docs/briefs/043-the-sheet-s-own-rules-are-drawn-out.md`.
   Its first cut is merged (pull request 103). It goes into the same made script, so that no older check is touched twice. The step is Done when both cuts are merged. The worker may propose a smaller cut where the whole is not sure.
