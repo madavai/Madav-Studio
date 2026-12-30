@@ -1,2 +1,0 @@
-S=/tmp/claude-0/s/159886046245/scratchpad; W=${1:-mine}; n=0
-for f in $S/old/$W/*.end; do k=$(basename $f .end); m=$S/old/main/$k; [ -f $m.end ] || continue; n=$((n+1)); norm() { grep -vE "^\s*$" $1 | tail -2 | sed -E 's/[0-9.]+ ?(ms|s|seconds)\b/T/g' | cut -c1-110 | tr '\n' ' '; }; a=$(norm $S/old/$W/$k.out); b=$(norm $m.out); if [ "$a" != "$b" ] || [ "$(cat $f)" != "$(cat $m.end)" ]; then echo "$k | $(cat $f) | main $(cat $m.end) ${b: -70}"; fi; done; echo "$n compared"
