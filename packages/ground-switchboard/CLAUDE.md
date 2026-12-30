@@ -1,0 +1,12 @@
+# ground-switchboard
+
+What this part does: the one table of what the app can do and where each capability is switched on, and what every capability says of itself. Values in, values out: no screen, no network, no files, no clock.
+
+- Other parts use it only through `src/index.ts`, its front door.
+- It is the ground (tier 3) and uses no part of a higher tier. What it needs of the others is handed in and asked each time: the company as it shows (the switches in use), the cleaner of a design theme's section, the words of the register's sentences.
+- `switchboard` makes the table's rules (`src/core.ts`), `descriptions` the holder of the descriptions (`src/register.ts`). Nothing stands at the top of a file that remembers something: what is remembered is the table in `tab` and the register in `reg`, each in what was made.
+- The app makes each of them once. A second one would know nothing of the first one's table.
+- Whether a capability is offered is asked of `allowed`, never worked out a second time. A row is one entry, and its switch works by itself.
+- The cleaner of the switches (`clean`) is written in three places that are changed together: here, `old-studio/engine/company.py` (`admin`) and `old-studio/functions/api/store.js`.
+- No capability is on or off anywhere else without the owner: `test/old/` holds what the old Studio answered, value by value, with the stand-ins of `test/handed.ts`.
+- Its checks: `node --test "packages/ground-switchboard/test/*.test.ts"`

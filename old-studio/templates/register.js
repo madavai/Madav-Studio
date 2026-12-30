@@ -37,63 +37,24 @@
 (function () {
   "use strict";
   var G = typeof window !== "undefined" ? window : globalThis, P = (G.PORTAL = G.PORTAL || {});
-  var KINDS = ["controller", "driver", "follower", "ease", "when", "then", "block", "form", "dash", "deck", "look", "living", "phrase", "idea", "enter", "follow", "option", "out", "pace", "sticker"], LANGS = ["en", "fr", "es"];
-  var BEATS = ["show", "hover", "press", "drag", "move", "set", "play", "wait"], ONS = ["slide", "dashboard", "slides"];
-  var PHRASE_KEYS = ["by", "of", "in", "last", "target", "top", "mo", "skip", "num", "shape", "alias"];      // num, shape, alias: the words a shape is described by (plan step SH2; PORTAL.phrase.shape)
-  var FRAME_KEYS = ["mo", "rc", "ctl", "ctl0", "and", "sep", "libMo", "libRc", "libData", "why", "whyOn", "whyHas", "whyData", "tile", "tile0", "blkLead", "blkLead1", "blkFig", "blkFigT", "workSum", "workAvg", "workCount", "workRatio", "workIs", "workRows", "workRow", "workFrom", "workFrom0", "workF", "workF0", "workOwn", "remHalf", "remBig", "remRise", "remFall", "ntSpike", "ntDip", "ntHigh", "ntLow", "ntBreakUp", "ntBreakDown", "ntBd", "ntBw", "ntBm", "ntBq", "ntBy", "ntCd", "ntCw", "ntCm", "ntCq", "ntCy", "ntQ", "ntW"];      // nt…: what a chart notices, said (plan row F21)      // rem…: the remarkable, said (plan row AL4)      // blk…: what a living block says of itself (plan step LO2)
-  var SRC = { controller: "controllers", driver: "drivers", follower: "followers", ease: "eases", when: "whens", then: "thens", block: "blocks", form: "forms", dash: "dash", deck: "deck", look: "looks", living: "livings", phrase: "phrases", idea: "ideas", enter: "enters", follow: "follows", option: "options", out: "outs", pace: "paces", sticker: "stickers" };      // enter, follow: how a thing comes in on its step, how the things of a step follow each other (plan step ST1)
-  // sticker: an operation held and dropped on a chart (plan step TD4; PORTAL.stickers.IDS)
-  // out: what the things outside the step chosen do (plan step ST4: Trail, Build up); pace: a strip's pace (a step's seconds, its note, Play by itself)
-  var ID = /^[a-z]+:[a-z0-9-]{1,30}$/, ACT = /^[a-z]+:([a-z0-9-]{1,30}|\*)$/, STEP = /^[A-Za-z0-9-]{1,12}$/;
-  var THING = { shape: "block:shape", text: "block:text", pic: "block:pic", icon: "block:icon", table: "block:table", chart: "block:chart", ctl: "block:ctl", logo: "block:logo", blk: "block:blk" };
-  var DATA_KINDS = ["controller", "form", "dash", "living"];           // the kinds the library pairs with the data they need, and the suggestions offer (a living block: step L4)
+  // What cleans, holds and guards the descriptions is the part packages/ground-switchboard (src/register.ts). It is made here once, and hung with the rules
+  // below as the one object PORTAL.register. The register's own words (register-json-sentence-patterns-names.js) and the core engine, whose one table stands
+  // beside the descriptions, are asked as a register is taken in.
+  var D = P.cutRegisterDescriptions.descriptions({ words: function () { return P.cutRegisterJsonSentencePatternsNames; }, core: function () { return P.core; } });
+  var LANGS = D.LANGS, THING = D.THING, DATA_KINDS = D.DATA;           // DATA_KINDS: the kinds the library pairs with the data they need, and the suggestions offer
   var SAMPLE_ID = "o0000001", CTL_ID = "o0000002", OTHER_ID = "o0000003";
   function isObj(v) { return !!v && typeof v === "object" && !Array.isArray(v); }
-  function text(t, n) { return typeof t === "string" ? t.replace(/[\u0000-\u001f\u007f<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, n) : ""; }
   function copy(v) { return JSON.parse(JSON.stringify(v)); }
   function up(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
+  function R(reg) { return reg || P.register.reg || D.cleanAll({}); }
+  function byId(reg) { var m = {}; R(reg).caps.forEach(function (c) { m[c.id] = c; }); return m; }
 
-  // ---- the cleaner
-  function clean(d, data) {
-    if (!isObj(d) || typeof d.id !== "string" || !ID.test(d.id)) return null;
-    var kind = d.id.split(":")[0]; if (KINDS.indexOf(kind) < 0 || (d.kind != null && d.kind !== kind)) return null;
-    var out = { id: d.id, kind: kind, words: {} }, w = isObj(d.words) ? d.words : {}, ok = true;
-    LANGS.forEach(function (l) {
-      var x = isObj(w[l]) ? w[l] : {}, name = text(x.name, 80); if (!name) { ok = false; return; }
-      out.words[l] = { name: name, syn: (Array.isArray(x.syn) ? x.syn : []).map(function (s) { return text(s, 40); }).filter(Boolean).slice(0, 12), say: text(x.say, 120) || name.toLowerCase() };
-      if (text(x.sayd, 120)) out.words[l].sayd = text(x.sayd, 120);    // the same clause where the thing is a dashboard's tile (plan step OL-3d: a dashboard opens, a slide comes in)
-      if (text(x.line, 140)) out.words[l].line = text(x.line, 140);    // the line under its name on a gallery's card (plan step SG1)
-    });
-    if (!ok) return null;
-    var dk = isObj(data) ? data : null, isData = function (k) { return typeof k === "string" && (!dk || Object.prototype.hasOwnProperty.call(dk, k)); };
-    if (isObj(d.needs)) {
-      var n = {}, a = (Array.isArray(d.needs.data) ? d.needs.data : []).filter(isData), b = (Array.isArray(d.needs.any) ? d.needs.any : []).filter(isData);
-      var th = (Array.isArray(d.needs.thing) ? d.needs.thing : []).filter(function (t) { return t === "*" || (typeof t === "string" && /^block:[a-z0-9-]+$/.test(t)); });
-      if (a.length) n.data = a.slice(0, 6); if (b.length) n.any = b.slice(0, 6); if (th.length) n.thing = th.slice(0, 12);
-      if (n.data || n.any || n.thing) out.needs = n;
-    }
-    var acts = (Array.isArray(d.acts) ? d.acts : []).filter(function (x) { return typeof x === "string" && ACT.test(x); }).slice(0, 12); if (acts.length) out.acts = acts;
-    var of = Math.round(+d.offer); if (of > 0) out.offer = Math.min(3, of);
-    var pv = isObj(d.preview) ? d.preview : {}, beats = (Array.isArray(pv.beats) ? pv.beats : []).filter(function (x) { return isObj(x) && BEATS.indexOf(x.a) >= 0; }).slice(0, 12).map(function (x) {
-      var o = { t: Math.max(0, Math.min(20000, Math.round(+x.t || 0))), a: x.a };
-      if (typeof x.v === "number" && isFinite(x.v)) o.v = x.v; else if (typeof x.v === "string" && text(x.v, 30)) o.v = text(x.v, 30);
-      return o;
-    });
-    out.preview = { on: ONS.indexOf(pv.on) >= 0 ? pv.on : "slide", beats: beats.length ? beats : [{ t: 0, a: "show" }] };
-    if (typeof d.step === "string" && STEP.test(d.step)) out.step = d.step;
-    if (isObj(d.set)) {                                               // what taking it as an idea sets on a tile's description (plan step RG2): a few plain values
-      var st = {}; Object.keys(d.set).slice(0, 6).forEach(function (k) { var v = d.set[k]; if (!/^[a-z][a-z0-9]{0,11}$/.test(k)) return; if (typeof v === "boolean" || (typeof v === "number" && isFinite(v))) st[k] = v; else if (text(v, 40)) st[k] = text(v, 40); });
-      if (Object.keys(st).length) out.set = st;
-    }
-    if (GALS.indexOf(d.gal) >= 0) out.gal = d.gal;                    // a card of that gallery besides those its kind gives (plan step SG1)
-    return out;
-  }
   // ---- the galleries' cards (plan step SG1; the owner's observation 175: "like Living blocks with the preview, and then you select
   // that"): the Steps window and the Controllers window list their cards from the descriptions alone, so a capability described later
   // is a card with no code changed. A gallery takes the kinds GALLERY names, in that order (a kind's cards in the register's order), then
   // any description that says `gal`.
   //   gallery(reg, which, lang) -> [{ id, kind, key, name, line, syn, preview, step }]
-  var GALS = ["steps", "controllers"], GALLERY = { steps: ["block:steps", "enter", "follow", "out", "pace"], controllers: ["controller"] };
+  var GALLERY = { steps: ["block:steps", "enter", "follow", "out", "pace"], controllers: ["controller"] };
   function gallery(reg, which, lang) {
     var caps = R(reg).caps, want = GALLERY[which] || [], out = [], seen = {}, l = LANGS.indexOf(lang) >= 0 ? lang : "en";
     function put(c) { if (seen[c.id]) return; seen[c.id] = 1; var w = c.words[l] || c.words.en; out.push({ id: c.id, kind: c.kind, key: c.id.slice(c.id.indexOf(":") + 1), name: w.name, line: w.line || up(w.say), syn: w.syn.slice(), preview: copy(c.preview), step: c.step || "" }); }
@@ -101,37 +62,6 @@
     caps.forEach(function (c) { if (c.gal === which) put(c); });
     return out;
   }
-  function cleanAll(raw) {
-    raw = isObj(raw) ? raw : {};
-    var frames = {}, data = {}, caps = [], seen = {};
-    LANGS.forEach(function (l) { var f = isObj(raw.frames) && isObj(raw.frames[l]) ? raw.frames[l] : {}; frames[l] = {}; FRAME_KEYS.forEach(function (k) { frames[l][k] = typeof f[k] === "string" ? f[k].replace(/[\u0000-\u001f<>]/g, "").slice(0, 120) : ""; }); });
-    Object.keys(isObj(raw.data) ? raw.data : {}).forEach(function (k) {
-      var x = raw.data[k]; if (!/^[a-z]{1,20}$/.test(k) || !isObj(x)) return;
-      var o = { w: Math.max(0, Math.min(9, Math.round(+x.w || 0))) }; LANGS.forEach(function (l) { o[l] = text(x[l], 60) || k; }); data[k] = o;
-    });
-    (Array.isArray(raw.caps) ? raw.caps : []).forEach(function (d) { var c = clean(d, data); if (c && !seen[c.id]) { seen[c.id] = 1; caps.push(c); } });
-    var phrase = {};                                                  // the phrase box's small words (plan step L6): lists of plain words per language and role
-    LANGS.forEach(function (l) { var f = isObj(raw.phrase) && isObj(raw.phrase[l]) ? raw.phrase[l] : {}; phrase[l] = {}; PHRASE_KEYS.forEach(function (k) { phrase[l][k] = (Array.isArray(f[k]) ? f[k] : []).map(function (x) { return text(x, 30); }).filter(Boolean).slice(0, 40); }); });
-    return { frames: frames, data: data, caps: caps, phrase: phrase };
-  }
-  // the register's words stand in register-json-sentence-patterns-names.js: the frames of its sentences, the kinds of data, the phrase box's small words. The register is whole again before it is cleaned
-  function whole(raw) { var W = P.cutRegisterJsonSentencePatternsNames; return isObj(raw) ? Object.assign({ frames: W.REGISTER_FRAMES, data: W.REGISTER_DATA, phrase: W.REGISTER_PHRASE }, raw) : raw; }
-  function take(raw) { P.register.reg = cleanAll(whole(raw)); if (P.core && P.core.take) P.core.take(isObj(raw) ? raw.core : null);      // the core engine's one table stands beside the descriptions (plan step OL0)
-    return P.register.reg; }
-  function R(reg) { return reg || P.register.reg || cleanAll({}); }
-  function byId(reg) { var m = {}; R(reg).caps.forEach(function (c) { m[c.id] = c; }); return m; }
-
-  // ---- the guard: the code's lists against the descriptions
-  function expected(src) {
-    src = isObj(src) ? src : {}; var out = [];
-    KINDS.forEach(function (k) { (Array.isArray(src[SRC[k]]) ? src[SRC[k]] : []).forEach(function (x) { var id = k + ":" + x; if (out.indexOf(id) < 0) out.push(id); }); });
-    return out;
-  }
-  function guard(reg, src) {
-    var want = expected(src), have = R(reg).caps.map(function (c) { return c.id; });
-    return { none: want.filter(function (id) { return have.indexOf(id) < 0; }), stray: have.filter(function (id) { return want.indexOf(id) < 0; }) };
-  }
-  function words(id, lang, reg) { var c = byId(reg)[id]; return c ? c.words[LANGS.indexOf(lang) >= 0 ? lang : "en"] : null; }
 
   // ---- what the engines accept (never a rule of the register's own)
   function sample(kind) {
@@ -315,6 +245,6 @@
     return out.map(function (x) { return x.e; });
   }
 
-  P.register = { GALS: GALS, GALLERY: GALLERY, gallery: gallery, KINDS: KINDS, DATA: DATA_KINDS, BEATS: BEATS, SRC: SRC, LANGS: LANGS, THING: THING, reg: null, clean: clean, cleanAll: cleanAll, take: take, expected: expected, guard: guard,
-    words: words, library: library, sentence: sentence, choices: choices, choose: choose, rules: rules, holds: holds, suggest: suggest, find: find };
+  D.GALLERY = GALLERY; D.gallery = gallery; D.library = library; D.sentence = sentence; D.choices = choices; D.choose = choose; D.rules = rules; D.holds = holds; D.suggest = suggest; D.find = find;
+  P.register = D; P.register.reg = null;                              // no register until one is taken in
 })();

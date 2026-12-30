@@ -171,7 +171,7 @@
     { "script": "view-sheet", "files": [ { "file": "views/sheet.js" } ] },
     { "script": "view-data", "files": [ { "file": "views/data.js" } ] },
     { "script": "view-slide", "files": [ { "file": "views/lib/slide.js", "never": 70 } ] },
-    { "script": "shell-core", "files": [ { "file": "core.js", "never": 220 } ] },
+    { "script": "shell-core", "files": [ { "file": "core-switchboard.js", "never": 219 }, { "file": "core.js", "never": 220 } ] },
     { "script": "shell-pictures", "files": [ { "file": "pictures.js", "never": 260 } ] },
     { "script": "shell-bringin", "files": [ { "file": "bringin.js", "never": 250 } ] },
     { "script": "shell-brand", "files": [ { "file": "brand-names-words-colours.js", "never": 159 }, { "file": "brand.js", "never": 160 } ] },
@@ -182,7 +182,7 @@
     { "script": "shell-win", "files": [ { "file": "win.js", "viewer": 210, "why": "the one window (EN6): the eye list stands in it" } ] },
     { "script": "shell-stack", "files": [ { "file": "stack.js", "viewer": 280, "why": "a stacked chart's one rule (U15f)" } ] },
     { "script": "shell-fileplay", "files": [ { "file": "fileplay.js", "viewer": 320, "why": "the what-if's sliders in a file (FD3)" } ] },
-    { "script": "shell-cutregisterjsonsentencepatternsnames", "files": [ { "file": "register-json-sentence-patterns-names.js", "never": 199 } ] },
+    { "script": "shell-cutregisterjsonsentencepatternsnames", "files": [ { "file": "register-json-sentence-patterns-names.js", "never": 199 }, { "file": "register-descriptions.js", "never": 198 } ] },
     { "script": "shell-register", "files": [
       { "file": "register.js", "never": 200, "why": "Admin Control's table, the app's shell" },
       { "file": "register.json", "never": 210 }
