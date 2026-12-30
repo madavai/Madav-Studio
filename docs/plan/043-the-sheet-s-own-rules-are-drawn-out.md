@@ -78,4 +78,20 @@ None.
 
 ## Tried
 
-None.
+30 December 2026, by a reviewer who did not build it, in two looks. Pull request 103: the first cut of this step, the table's rules, with row 4 of step 30. The second cut, the sheet itself, is not built yet.
+
+All 115 old names were compared as a program reads them, each the very same statements; the object the rules answer with has the same 94 names in the same order.
+4.7 million answers of the reviewer's own choosing, in three languages, five time zones and three currencies, with empty, odd, very large and very small values, merges, filters, groups and 26 kinds of change to a sheet: none different.
+Built fresh: 126 of `main`'s 129 built files are the same byte for byte; `index.html`, `sw.js` and `shell-canvas` differ, `shell-cutcellstablerules` is new.
+The page grows by 20 KB: about 11 KB of spaces and line ends and 5 KB of names, which are no longer shortened, 2 KB of the bridge, and the hand-in.
+The rules' script stands before the canvas on the page and in what a downloaded file takes; only the canvas asks for the rules while it loads. Both kinds of download were opened, with tables in them: the same, no error.
+Beside `main` in a browser, into the shadow roots, in English, French and Spanish: 2,680 places, 6.5 million elements, 356,000 cells. A slide's table typed into, every format, colours by value, sorted, rows and columns in and out, hidden,
+undone and redone, kept and opened again; a table on a dashboard; a data source's sheet with its filter windows and formulas; pivots; the Formula card; presenting. What differed was chance figures, the clock, notices that pass and previews that play.
+A source with 30 formulas (RAND, TODAY and NOW among them) kept by `main` and opened by this build, and the other way round: every visible element the same, nothing said. The mark of the rules changes.
+44 older checks were decided as behind, each with its "Check behind" line, with five corrections to the lines proposed: one would have stopped `test_cells`, three would have let a check hold less. 16 forbidden things planted in the moved lines are seen by the same four text checks as on `main`.
+180 old check programs run on both sides: the same answers. 25 blocks of the walk green and 19 pressed points right.
+"Words", move 3 was taken in before the merge: the names' list and the script rows are both sides' changes together and nothing else.
+GitHub ran the old Studio's unit checks on `f37334d`: 208 of 208 files, none new red; five known ones were red beside others and right alone.
+Known limits: of 36 breaks the reviewer planted, the part's tests saw 31; two of the five could show, both at an edge (a table from before per cents had one meaning with a short total; a table of one row with a total).
+The bridge's list names `cells.js` for 121 names it does not ask; it stands in the part's notes. `packages/ground-figures/CLAUDE.md` says "It keeps nothing between two calls", and the new file keeps the list of money signs: the second cut puts that sentence right.
+Not tried: the full walk, a real old browser.
