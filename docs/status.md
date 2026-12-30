@@ -12,7 +12,7 @@ It is for agents. The owner reads his own page, which takes "In one line" and "W
 ## In one line
 
 Stage 3, the ground is drawn out, is being built: 7 of its 35 moves are merged, in four new parts, and nothing a person sees has changed.
-The build is handed over to a fifth coordinator, as the owner asked; three more parts are ready to start.
+A fifth coordinator has taken the build over, as the owner asked; four parts are being moved side by side.
 
 ## Which build
 
@@ -20,10 +20,9 @@ The move: the Studio that exists is moved into this project, into three tiers, i
 
 ## Who coordinates
 
-`session_01R7sWUJKD4cro9jt2mD1big`, the fourth coordinator of the move, until the fifth has taken over: the fifth writes its own session here as its first change.
-The fourth hands over on the owner's word (30 December 2026, 00:20 UTC: "After the current worker sessions are completed, I want you to hand off to a new coordinator"), at 71% of its memory; it was compacted once, while it wrote this handover.
-Once it has said that it has stopped it starts, merges and writes nothing; if the owner writes there, it sends his words on.
-Model: `claude-fable-5-2`. The new coordinator's session has the Madav-Studio repository alone and never adds a second; it tells the owner first whether it was told "The locks are on" (decision 59).
+`session_01R7sWUKkZaWXZGhYbZrJEDz`, the fifth coordinator of the move, since 30 December 2026, 02:05 UTC. It was told at its start "The locks are on"; its session has the Madav-Studio repository alone and never adds a second (decision 59).
+It took over from `session_01R7sWUJKD4cro9jt2mD1big`, the fourth, which has stopped: it starts, merges and writes nothing, and sends the owner's words on if he writes there.
+Model: `claude-fable-5-2`.
 
 ## Merged
 
@@ -38,18 +37,18 @@ Model: `claude-fable-5-2`. The new coordinator's session has the Madav-Studio re
 
 ## Running
 
-No worker and no reviewer runs; every session of this coordinator's is archived. No pull request is open.
+Four workers, each `claude-opus-5-6` at `xhigh`, started once this paper is on `main`; the session of each is written here at its start. No reviewer runs and no pull request is open.
 
-- Step 43, the sheet's own rules, is half built: its first cut is merged, and its second cut, the sheet itself (the other 3,100 lines of `cells.js`, about 615 names, some 40 caches), has no worker yet.
-  It needs a brief of its own, a new worker on the branch `claude/step-43-the-sheet-s-own-rules-are-drawn-out-2`, and goes into the same made script, so that no older check is touched twice. Read `docs/reference/notes/ground-sheet.md` first.
-  The step is Done when both cuts are merged.
+- Step 43, the sheet's own rules, the second cut (the sheet itself: the other 3,100 lines of `cells.js`, about 615 names, some 40 caches): branch `claude/step-43-the-sheet-s-own-rules-are-drawn-out-2`, brief `docs/briefs/043-the-sheet-s-own-rules-are-drawn-out.md`.
+  Its first cut is merged (pull request 103). It goes into the same made script, so that no older check is touched twice. The step is Done when both cuts are merged. The worker may propose a smaller cut where the whole is not sure.
+- Step 35, with step 36 and step 37, the last three moves of Words: branch `claude/step-35-words-move-4-of-6`, brief `docs/briefs/035-words-move-4-of-6.md`.
+- Step 39, the second move of Counting: branch `claude/step-39-counting-move-2-of-5`, brief `docs/briefs/039-counting-move-2-of-5.md`.
+- Step 57, the switchboard: branch `claude/step-57-the-switchboard-moves`, brief `docs/briefs/057-the-switchboard-moves.md`.
 
 ## What comes next
 
 - **Read first:** `docs/reference/how-the-move-goes.md`, "The owner's rules for the move", and "Project rules" in `CLAUDE.md`. Stability comes first. Then decisions 79, 80 and 81 in `docs/decisions.md`.
-- **Three parts are ready to start**, their briefs on `main`, their steps not yet marked as being built: `docs/briefs/035-words-move-4-of-6.md` (the last three moves of Words), `039-counting-move-2-of-5.md` and `057-the-switchboard-moves.md`.
-  Mark their steps Building with "When: Now" in one pull request, then start their workers; each sends its plan in ten lines before it cuts. With the second cut of the sheet that is four side by side.
-  After them, as their "Waits for" allow: the first of Formulas, the third move of Counting, then the rest of stage 3.
+- **After the four that run**, as their "Waits for" allow: the first of Formulas (step 44, after step 39), the third move of Counting (step 40), then the rest of stage 3. Each worker sends its plan in ten lines before it cuts.
 - **A move, as it has gone seven times**: worker and reviewer both `claude-opus-5-6` at `xhigh`. The worker cuts mostly by hand and lets the program carry; it names every older check that turns red with its exact line and changes none.
   The reviewer decides each (so far always "check behind", and it often corrects the worker's lines where a check would hold less); the coordinator writes the "Check behind" lines in one comment on the pull request, one line a file,
   and sends the worker the reviewer's lines word for word; the worker changes exactly those and pushes once.
@@ -76,7 +75,7 @@ No worker and no reviewer runs; every session of this coordinator's is archived.
 
 ## The short list of the handover
 
-Handed over by `session_01R7sWUJKD4cro9jt2mD1big`. What this page held before: `docs/history/handover-the-move-2026-12-30-fourth.md`.
+Handed over by `session_01R7sWUJKD4cro9jt2mD1big` to `session_01R7sWUKkZaWXZGhYbZrJEDz`. What this page held before: `docs/history/handover-the-move-2026-12-30-fourth.md`.
 
 ### Decided for the owner since the last handover
 
@@ -98,6 +97,14 @@ Handed over by `session_01R7sWUJKD4cro9jt2mD1big`. What this page held before: `
   What happened: `docs/history/the-move-2026-12-29-the-close-of-stage-2.md`.
 - Also in this session: it wrote "No news." to the owner far too often; it ran one worker where he had asked for at least three; it let two workers sit for an hour and more before telling them to push; it committed the status file twice while its shape check was red.
 
+### What the fifth coordinator found at its arrival
+
+- Nothing ran and no pull request was open, as the page said. The fourth answered each point and then stopped.
+- Pull request 101 (step 302) has no "Check behind" comment because it changed no older check: its check files are all new. Its reviewer's verdict came by message; what it tried stands on step 302, "Tried".
+- `node tools/report.mjs` on a clean `main` changes one place of `docs/status-report.html` (same size): not looked into, small.
+- About 55 old branches stand on GitHub (`claude/coordinator-*`, the first steps): merged, left alone, not urgent.
+- "Madav Studio coordinator handoff", `session_01R7sWUMReqX6dfR2455aK6p`, is the owner's own session for the old Studio: left alone.
+
 ### For the next coordinator
 
 - Read little: this file, the owner's rules, the skill of the moment. A worker's or reviewer's report costs about 1,000 to 3,000 tokens; archiving a session about 1,500.
@@ -106,7 +113,8 @@ Handed over by `session_01R7sWUJKD4cro9jt2mD1big`. What this page held before: `
 
 ## Waiting for the owner
 
-None.
+- The Studio's link: on 30 December he asked what is new in it (nothing a person sees, by design) and was offered a renewal with today's build, ahead of the rule (decision 56: after a stage has closed).
+  He has not answered, and nothing waits for it. On his yes: renew it as "The Studio's link" above says.
 
 ## Questions waiting for their step
 
