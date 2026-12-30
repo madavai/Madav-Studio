@@ -6,7 +6,7 @@ const HERE = path.join(path.dirname(fileURLToPath(import.meta.url)), ".."), ROOT
 let bad = 0; const check = (ok, name, said) => { console.log((ok ? "  ok    " : "  FAIL  ") + name + (ok || said === undefined ? "" : "  (" + (typeof said === "string" ? said : J(said)) + ")")); if (!ok) bad++; };
 const src = (...p) => fs.readFileSync(path.join(ROOT, ...p), "utf8"), page = src("templates", "shell.html"), signs = JSON.parse(/PORTAL\.SIGNS = (\{[^;]*\});/.exec(page)[1]);
 globalThis.window = globalThis; globalThis.PORTAL = { theme: JSON.parse(src("themes", "house.json")), SIGNS: signs };
-["views/lib/widgets/ledger.js", "exact.js", "names.js", "filters-filter-said-words.js", "filters.js", "profile-findings-facts-said.js", "profile.js", "ingest.js", "sources.js", "formula.js", "cells.js"].forEach((f) => new Function(src("templates", f))());
+["views/lib/widgets/ledger.js", "exact.js", "names.js", "filters-filter-said-words.js", "filters.js", "profile-findings-facts-said.js", "profile.js", "ingest.js", "sources.js", "formula.js", "cells-table-rules.js", "cells.js"].forEach((f) => new Function(src("templates", f))());
 new Function(execFileSync(process.env.PYTHON || "python3", ["-m", "engine.parts", "canvas.js"], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 27 }))();
 const P = globalThis.PORTAL, IN = P.ingest, S = P.sources, X = P.cells, enc = (t) => new TextEncoder().encode(t);
 

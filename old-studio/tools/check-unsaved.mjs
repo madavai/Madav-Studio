@@ -10,7 +10,7 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 let bad = 0, n = 0; const check = (ok, name, said) => { n++; console.log((ok ? "  ok    " : "  FAIL  ") + name + (ok || said === undefined ? "" : "  (" + said + ")")); if (!ok) bad++; };
 const read = (...p) => fs.readFileSync(path.join(ROOT, ...p), "utf8"), J = JSON.stringify;
 globalThis.window = globalThis; globalThis.PORTAL = {}; globalThis.localStorage = { getItem: () => null, setItem() {}, removeItem() {} };
-new Function(execFileSync(process.env.PYTHON || "python3", ["-m", "engine.parts", "canvas.js"], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 27 }))();
+new Function(fs.readFileSync(path.join(ROOT, "templates", "cells-table-rules.js"), "utf8") + execFileSync(process.env.PYTHON || "python3", ["-m", "engine.parts", "canvas.js"], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 27 }))();
 for (const f of [["exact.js"], ["names.js"], ["profile.js"], ["grid.js"], ["views", "lib", "widgets", "ledger.js"], ["ingest.js"], ["sources.js"], ["unsaved.js"]]) new Function(read("templates", ...f))();
 const X = PORTAL.cells, U = PORTAL.unsaved, SRC = read("templates", "unsaved.js");
 check(!/querySelector|createElement|localStorage|indexedDB|hosts|location\b/.test(SRC.replace(/^\s*\/\/.*$/gm, "")), "the rules and the keeper name no page, no element and no database of their own");

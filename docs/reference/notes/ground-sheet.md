@@ -51,6 +51,8 @@ Nothing. `cells.js` said `"use strict"` inside its own closed function, so these
   - "Holding" (lines 158-418) and the rest ask each other: 45 names one way, 11 back. It is the sheet itself, and cannot go to `ground-values` without a circle between two parts.
   - `apartBy3` in `stayed` is asked for and not there (step 293). TypeScript refuses it: the fault has to be kept by a line that throws the same.
 - **`cellsTableRules` gives a set made for one place.** A part that needs `tnum` or `tfmt` of the sheet cannot bring it in ready: it is handed the made set by the old line that has it (`PORTAL.cells.rules`), or makes its own with `figuresDates` and hands in the names of the months.
+- **The bridge's list says too much for `cells.js`.** It names it for 121 names more than it asks (75 under `shell`, 46 under `kpiHost`), because `tableRules` hands both on whole; it asks `shell.lang.now` and `kpiHost.today` alone.
+  For 18 of them, whose last word stands in `cells.js` for something else (for example `kpiHost.page`, `kpiHost.words`, `kpiHost.filters`, `shell.pages`, `shell.kept`, `shell.mine`), `bridge.mjs --check` can be red for a downloaded file without a reason, until `cells.js` has gone. The same kind of thing stands in `the-bridge.md` for `PORTAL.canvas`.
 
 ## What it frees, and what each still needs
 

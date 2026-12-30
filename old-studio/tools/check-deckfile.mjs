@@ -268,7 +268,7 @@ async function selfTest() {
   new Function(fs.readFileSync(path.join(ROOT, "templates", "motion.js"), "utf8"))();        // the motion engine's rules: the file asks its twin
   new Function(fs.readFileSync(path.join(ROOT, "templates", "recipes.js"), "utf8"))();       // the recipes' rules (plan step L2): the file asks their twin
   new Function(fs.readFileSync(path.join(ROOT, "templates", "blocks.js"), "utf8"))();        // the living blocks' rules (plan step SH7: a shape that fills to a figure asks them)
-  new Function(script("canvas-model-rounding.js"))(); new Function(script("canvas.js"))();
+  new Function(script("canvas-model-rounding.js"))(); new Function(script("cells-table-rules.js") + script("canvas.js"))();
   new Function(fs.readFileSync(path.join(ROOT, "templates", "deckfile.js"), "utf8"))();
   new Function(fs.readFileSync(path.join(ROOT, "templates", "icons.js"), "utf8"))();      // the one icon picker's shapes (step S11c), from the package's data
   { const it = fs.readFileSync(path.join(ROOT, "assets", "icons", "madav-icon-picker", "madav-icon-data.js"), "utf8"); globalThis.PORTAL.icons.take(JSON.parse(it.slice(it.indexOf("{"), it.lastIndexOf("}") + 1))); }

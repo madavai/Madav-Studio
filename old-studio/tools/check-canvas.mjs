@@ -13,7 +13,7 @@ export function house() { return JSON.parse(fs.readFileSync(path.join(ROOT, "the
 export function load() {                                          // the page's own file, as the page reads it, with the house theme as PORTAL.theme
   globalThis.PORTAL = globalThis.PORTAL || {};
   if (!globalThis.PORTAL.theme) globalThis.PORTAL.theme = house();
-  new Function(script("canvas-model-rounding.js"))(); new Function(script("canvas.js"))(); new Function(script("canvas-guides-units.js"))(); new Function(fs.readFileSync(path.join(ROOT, "templates", "morefns.js"), "utf8"))(); new Function(fs.readFileSync(path.join(ROOT, "templates", "fillfns.js"), "utf8"))();      // (with the later functions, step FN3)
+  new Function(script("canvas-model-rounding.js"))(); new Function(script("cells-table-rules.js") + script("canvas.js"))(); new Function(script("canvas-guides-units.js"))(); new Function(fs.readFileSync(path.join(ROOT, "templates", "morefns.js"), "utf8"))(); new Function(fs.readFileSync(path.join(ROOT, "templates", "fillfns.js"), "utf8"))();      // (with the later functions, step FN3)
   new Function(fs.readFileSync(path.join(ROOT, "templates", "icons.js"), "utf8"))();      // the one icon picker's rule (step S11c): the cleaner reads its OLD names
   return globalThis.PORTAL.canvas;
 }
@@ -1953,7 +1953,7 @@ async function main() {
   {
     const drop = /function pack\(text\) \{ return text\.replace\(\/(.+?)\/g, ""\); \}/.exec(script("shell.js")), pack = (t) => t.replace(new RegExp(drop[1], "g"), "");
     const all = script("canvas.js"), first = script("formula.js") + script("cells.js"), box = vm.createContext({ PORTAL: { theme: house() } }), hands = [];
-    vm.runInContext(pack(first), box);
+    vm.runInContext(script("cells-table-rules.js") + pack(first), box);
     [box.PORTAL.formula, box.PORTAL.cells.rules].forEach((o) => { const was = o.reads; o.reads = (f) => { hands.push(f); return was(f); }; });
     vm.runInContext(script("canvas-model-rounding.js"), box); vm.runInContext(pack(all.slice(first.length)), box);
     const said = (f) => { try { return f(); } catch (e) { return e.message; } }, D = box.PORTAL.canvas;

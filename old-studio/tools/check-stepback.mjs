@@ -9,7 +9,7 @@ let bad = 0;
 function check(ok, what, got) { if (!ok) bad++; console.log((ok ? "  ok    " : "  FAILS ") + what + (ok || got === undefined ? "" : "  " + JSON.stringify(got))); }
 const read = (f) => fs.readFileSync(path.join(ROOT, "templates", f), "utf8"), parts = (d) => read(d + "/parts.txt").split("\n").filter((l) => l.trim() && l[0] !== "#").map((l) => read(path.join(d, l.trim()))).join("");
 const g = { setTimeout, clearTimeout, console, TextEncoder, TextDecoder }; g.window = g; g.globalThis = g; vm.createContext(g);
-vm.runInContext(read("motion.js"), g, { filename: "motion.js" }); vm.runInContext(parts("canvas"), g, { filename: "canvas.js" });
+vm.runInContext(read("motion.js"), g, { filename: "motion.js" }); vm.runInContext(read("cells-table-rules.js") + parts("canvas"), g, { filename: "canvas.js" });
 const C = g.PORTAL.canvas;
 
 // a surface: `views` what each step keeps; `now` what stands. `one`: a dashboard, whose one filter is replaced whole

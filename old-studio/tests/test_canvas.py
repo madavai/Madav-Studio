@@ -405,11 +405,13 @@ class Canvas(unittest.TestCase):
         self.assertIn("G.PORTAL.canvas.order = orderOf;", canvas)
         # one rule each for a figure as it is read, as it is written and for what a cell shows; they stand outside the app's marks
         # (a downloaded file draws a table with them)
-        for name in ("function tnum(text)", "function tfmt(n, nf, o)", "function tsay(q, o)", "function tbody(q)"):
-            self.assertEqual(canvas.count(name), 1, name)
+        rules = (TEMPLATES / "cells-table-rules.js").read_text(encoding="utf-8")      # where they have moved: a script of its own before the canvas, carried by a downloaded file whole
+        self.assertNotIn("/*app<*/", rules)
+        for name in ("function tnum(", "function tfmt(", "function tsay(", "function tbody("):
+            self.assertEqual((rules + canvas).count(name), 1, name)
             # the canvas's first part, the formula rules, ends with marks of its own since step DA4b (a formula as picks, the app's
             # alone): the canvas's own marks are the first after that part
-            self.assertLess(canvas.index(name), canvas.index("/*app<*/", canvas.index("/*>app*/") if canvas.index("/*app<*/") < canvas.index("G.PORTAL.formula.reads(") else 0), name)
+            self.assertIn(name, rules)
         self.assertIn("tnum: tnum, tfmt: tfmt, tsay: tsay, tbody: tbody", canvas)
         draw = canvas[canvas.index("    function tableOf(n, q) {"):canvas.index("    function chartOf(n, q) {")]
         self.assertIn("SAY = tsay(q)", draw)                                              # the slide as drawn
@@ -420,7 +422,7 @@ class Canvas(unittest.TestCase):
         self.assertIn("cvFacts(q, P)", look)
         self.assertEqual(canvas.count("TRULES.tcv(q)"), 1)
         self.assertIn("TRULES.tcv(q)", canvas.split("  function cvFacts(q, P) {")[1].split("\n  }\n")[0])                                             # colour by value is the look's rule, never the screen's; its facts stand in the rules file (step TE1c)
-        self.assertIn("q.cv", (TEMPLATES / "cells.js").read_text(encoding="utf-8").split("function tcv(q) {")[1].split("\n  }\n")[0])
+        self.assertIn("q.cv", (ROOT.parent / "packages" / "ground-sheet" / "src" / "cells-table-rules.ts").read_text(encoding="utf-8").split("function tcv(q")[1].split("\n  }\n")[0])
         pptx = (TEMPLATES / "deckfile.js").read_text(encoding="utf-8")
         self.assertIn("C.tsay(q)", pptx)                                                 # the presentation file writes what the slide shows
         for name in ('vert="vert270"', 'vert="vert"', "buAutoNum", "buChar", "marL"):   # direction, lists and margins as the presentation format's own
@@ -433,9 +435,10 @@ class Canvas(unittest.TestCase):
         self.assertIn('{ k: "sort", by: [{ c: c, down: !!down }] }', editor)
         self.assertNotRegex(editor, r"function tb(Sum|Total|Format|Series)\(")            # the screen keeps no rule of its own for a total, a format or a series
         # no currency's sign is typed: the app's one rule gives it (a sign that is no currency's stands in where none is given)
-        for text in (canvas, editor, pptx):
+        for text in (canvas, rules, editor, pptx):
             self.assertEqual(re.findall("[\u20ac\u00a3\u00a5]", text), [])
-        self.assertIn("G.PORTAL.sign()", canvas)
+        self.assertIn("ask.page.sign()()", rules)
+        self.assertIn("sign: function () { return G.PORTAL.sign; }", canvas)
         # the store keeps no table (a table stands on slides only), so a cell's format and colour by value have no twin there
         store = (ROOT / "functions" / "api" / "store.js").read_text(encoding="utf-8")
         self.assertNotRegex(store, r"\b(nfOf|cellOf|tsay|tnum)\b")
