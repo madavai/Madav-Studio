@@ -17,6 +17,7 @@ const W = path.join(ROOT, "templates", "views", "lib", "widgets");
 new Function("PORTAL", fs.readFileSync(path.join(W, "tabs.js"), "utf8"))(globalThis.PORTAL);
 new Function("PORTAL", fs.readFileSync(path.join(W, "dsteps.js"), "utf8"))(globalThis.PORTAL);
 new Function(fs.readFileSync(path.join(ROOT, "templates", "deckfile.js"), "utf8"))();
+new Function("window", "globalThis", fs.readFileSync(path.join(ROOT, "templates", "register-json-sentence-patterns-names.js"), "utf8"))(globalThis, globalThis);
 new Function("window", "globalThis", fs.readFileSync(path.join(ROOT, "templates", "register.js"), "utf8"))(globalThis, globalThis);
 const D = globalThis.PORTAL.dsteps, F = globalThis.PORTAL.deckfile, R = globalThis.PORTAL.register;
 

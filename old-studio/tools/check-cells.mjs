@@ -504,7 +504,7 @@ check(J(FM.at("B250000")) === J([249999, 1]) && FM.known("=SUM(B2:B250000)") && 
   const tables = (await CANVAS_TABLES).map((t) => CV.table(t)), calm = (t) => { t = CV.table(JSON.parse(J(t))); t.rows.forEach((r) => r.forEach((c) => { if (c.fm && !c.ff) c.t = ""; })); return t; };
   // what the editing screen's own cards did on a table before step TE4a made the one set of cards theirs: recorded then by its real code
   // (tests/table-acts-before.json, tools/table-acts.mjs), and held here against the one engine's act for the same press
-  const { BEFORE, editor, press, shape, bare } = await import("./table-acts.mjs"); PORTAL.shell = PORTAL.shell || { lang: { more() {}, t: (x) => x } }; PORTAL.menu = PORTAL.menu || { open() {} }; new Function("PORTAL", read("templates", "tcards.js"))(PORTAL);
+  const { BEFORE, editor, press, shape, bare } = await import("./table-acts.mjs"); PORTAL.shell = PORTAL.shell || { lang: { more() {}, t: (x) => x } }; PORTAL.menu = PORTAL.menu || { open() {} }; new Function("window", read("templates", "tcards-french-spanish-words.js"))({ PORTAL }); new Function("PORTAL", read("templates", "tcards.js"))(PORTAL);
   const E = { typing: null, tb: null, panel: null }, ED = editor(E, CV, X, PORTAL), acts = BEFORE.filter((r) => r.act);
   const PAL = CV.palette({ brand: "#2E7D9A", strong: "#1B5E78", ink: "#185369", deep: "#0E2A36" });
   let off = "", ran = {}, tries = 0, kept16 = "";

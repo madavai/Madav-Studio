@@ -9,7 +9,7 @@ import { fileURLToPath } from "url";
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 let bad = 0; const check = (ok, name, said) => { console.log((ok ? "  ok    " : "  FAIL  ") + name + (ok || !said ? "" : "  (" + said + ")")); if (!ok) bad++; };
 const read = (f) => fs.readFileSync(path.join(ROOT, "templates", f), "utf8"), W = {}, SRC = read("sketch.js");
-new Function("window", "globalThis", SRC)(W, W); new Function("window", "globalThis", read("blocks.js"))(W, W); new Function("window", "globalThis", read("register.js"))(W, W);
+new Function("window", "globalThis", SRC)(W, W); new Function("window", "globalThis", read("blocks.js"))(W, W); new Function("window", "globalThis", read("register-json-sentence-patterns-names.js"))(W, W); new Function("window", "globalThis", read("register.js"))(W, W);
 const S = W.PORTAL.sketch, J = JSON.stringify;
 check(!/\b(document|localStorage|querySelector|addEventListener|Date|Math\.random|setTimeout)\b/.test(SRC.replace(/^\s*\/\/.*$/gm, "")), "the rule names no page, no screen, no store, no clock and no chance");
 check(S.KINDS.length === 13 && S.CHARTS.every((k) => S.KINDS.indexOf(k) >= 0) && S.KINDS.every((k) => S.NAMES[k]), "thirteen readings, each with its words; five of them charts");

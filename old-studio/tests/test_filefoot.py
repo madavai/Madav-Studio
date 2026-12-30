@@ -67,7 +67,7 @@ class FileFoot(unittest.TestCase):
         self.assertIn('!document.documentElement.hasAttribute("data-file") && typeof PORTAL.mark', v, "nor in the bar of a file of slides")
         css = read("templates", "shell.css")
         for word in ("File made", "Created by", "ff-mk", "ff-by", "Made with ", "BUILT_FOOT", "PORTAL.foot.mark"):
-            for name, text in (("the shell", v), ("filelook.js", read("templates", "filelook.js")), ("brand.js", read("templates", "brand.js")), ("shell.css", css), ("the register", read("templates", "register.json"))):
+            for name, text in (("the shell", v), ("filelook.js", read("templates", "filelook.js")), ("brand.js", read("templates", "brand.js")), ("shell.css", css), ("the register", read("templates", "register.json")), ("the register's words", read("..", "packages", "ground-words", "src", "register-json-sentence-patterns-names.ts"))):
                 self.assertNotIn(word, text, "%s in %s" % (word, name))
         self.assertFalse(os.path.exists(os.path.join(ROOT, "assets", "app", "mark-full.png")), "the foot's own picture went with it")
 

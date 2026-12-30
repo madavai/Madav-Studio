@@ -112,6 +112,7 @@ Only what is new beside the two moves above.
 | `views/lib/kpihost.js` | Nothing: no check asks for the words of a page's data without the whole app |
 
 - **Read as text, and pointed at their new home**: `tests/test_wordsonce.py`, `tests/test_sourceout.py`, `tests/test_phrase.py`, `tests/test_notice.py`, `tools/help-book.mjs`.
+- **The order of the scripts in `shell.html`** is held by `tests/test_sheetface.py` and `tests/test_versions.py`: they are red for every made script put between, and each is given its line.
 - **Right, and holding less**: `tools/check-fhow.mjs` and `tools/check-newer.mjs` look whether a word is said elsewhere with other words, `tests/test_filefoot.py` for words that are gone. None turns red when a list has left; each is given the new file.
 
 ### The time it took
