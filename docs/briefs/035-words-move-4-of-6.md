@@ -1,7 +1,7 @@
 Steps 35 to 37: Words: moves 4 to 6 of 6
 
 - Build: the move. Its status file: `docs/status.md`.
-- Coordinator: `session_01R7sWUJKD4cro9jt2mD1big`. You report there, and ask there.
+- Coordinator: `session_01R7sWUKkZaWXZGhYbZrJEDz`. You report there, and ask there.
 - Branch: `claude/step-35-words-move-4-of-6`. Pull request: "Step 35: Words: move 4 of 6". It holds steps 35, 36 and 37, the last three moves of one part, 5 rows (decision 75).
 - Model: `claude-opus-5-6` at `xhigh`. More than the least, because a move changes what runs, and the ground is what every later tier stands on.
 

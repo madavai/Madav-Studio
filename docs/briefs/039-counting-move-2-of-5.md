@@ -1,7 +1,7 @@
 Step 39: Counting: move 2 of 5
 
 - Build: the move. Its status file: `docs/status.md`.
-- Coordinator: `session_01R7sWUJKD4cro9jt2mD1big`. You report there, and ask there.
+- Coordinator: `session_01R7sWUKkZaWXZGhYbZrJEDz`. You report there, and ask there.
 - Branch: `claude/step-39-counting-move-2-of-5`. Pull request: "Step 39: Counting: move 2 of 5". It holds step 39 alone, 10 rows.
 - Model: `claude-opus-5-6` at `xhigh`. More than the least, because a move changes what runs, and the ground is what every later tier stands on.
 

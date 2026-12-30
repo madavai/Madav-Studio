@@ -1,7 +1,7 @@
 Step 57: The switchboard moves
 
 - Build: the move. Its status file: `docs/status.md`.
-- Coordinator: `session_01R7sWUJKD4cro9jt2mD1big`. You report there, and ask there.
+- Coordinator: `session_01R7sWUKkZaWXZGhYbZrJEDz`. You report there, and ask there.
 - Branch: `claude/step-57-the-switchboard-moves`. Pull request: "Step 57: The switchboard moves". It holds step 57 alone, 3 files.
 - Model: `claude-opus-5-6` at `xhigh`. More than the least, because a move changes what runs, and the ground is what every later tier stands on.
 
