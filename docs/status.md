@@ -12,7 +12,7 @@ It is for agents. The owner reads his own page, which takes "In one line" and "W
 
 Stage 2 is closed: its full walk has passed, after its one unsteady block was mended (the check was behind, the app is right).
 Stage 3, the ground is drawn out, is being built: the program for the routine of a move is merged (step 300), and so is the first real move, "Figures and dates" (step 30 and step 31). "Counting" (step 38) and the first two moves of "Words" (step 32, step 33) are merged too.
-A small safety step for the bridge, step 302, comes before the next moves.
+The bridge's safety step is merged too. The third move of "Words" is merged too. One move is in review: the first cut of the sheet's own rules. Then the build is handed over to a fifth coordinator, as the owner asked.
   GitHub tests every change by itself.
 
 ## Which build
@@ -39,18 +39,25 @@ Model: `claude-fable-5-2`. The session has the Madav-Studio repository alone, an
 
 ## Running
 
+- **The owner (30 December, 00:20 UTC): "After the current worker sessions are completed, I want you to hand off to a new coordinator."** So: the two moves in review below are finished and merged, no new worker is started, and then the build is handed over (the skill `handoff`).
+  The three prepared briefs wait for the fifth coordinator.
 - **The full walk has passed** (run 52587241642 on `main` at `03caa9d`, 29 December, 18:35 to 19:00 UTC): "Nothing new is red, and every check ran exactly once"; 28 red and known, 8 red beside others and right alone, none new.
   So stage 2 is closed (decision 80), with the program's step, "Figures and dates" and the mended block FX23 in the walk.
   Counting (96) is merged (19:03). Words (95) takes `main` in, lets the program make the lists anew and pushes once; its reviewer looks at that difference; then it is merged.
-- Step 302, the bridge's safety step (decision 81, the owner: "First"): brief `docs/briefs/302-the-bridge-s-scripts-are-strict-and-held-in-a-downloaded-file.md`, branch `claude/step-302-the-bridge-s-scripts-are-strict-and-held-in-a-downloaded-file`, `claude-opus-5-6` at `xhigh`.
-  Worker `session_01R7sWUMGf6gy6D9ar1jvvxn`, started 20:28 UTC; pull request 101, head `45d868b`, reported built 21:44 (told to push at 21:41). Reviewer `session_01R7sWUMooMNhs8VVKoFzSkE`, started 21:44. It runs alone.
-  What it did: every made script is strict (two answers of 361,430 changed, both back to the old lines' error); a new check `tools/bridge-held.mjs` inside `bridge.mjs --check`; `--write --with <the other side's names.json>` for two moves that met.
-  29 made scripts and 22 built files differ; the mark of the rules changes with `exact.js`.
-- The owner (22:00 UTC): "I requested at least three worker sessions if there is room for parallel sessions without putting stability into risk." So, beside step 302, two moves are started now, and they only read, cut and write TypeScript:
-  they carry nothing and push nothing until step 302 is merged, then take `main` in and run all their checks on the strict bridge.
-  - "Words", step 34 alone (10 rows; Counting and the switchboard wait for it): brief `docs/briefs/034-words-move-3-of-6.md`, branch `claude/step-34-words-move-3-of-6`, `claude-opus-5-6` at `xhigh`.
-  - "The sheet's own rules", step 43 (`cells.js`): brief `docs/briefs/043-the-sheet-s-own-rules-are-drawn-out.md`, branch `claude/step-43-the-sheet-s-own-rules-are-drawn-out`, `claude-opus-5-6` at `xhigh`. It sends its plan in ten lines before it cuts.
-  Their workers are started when these briefs are on `main`. A third move has room only when step 34 is merged: then the second move of Counting, the switchboard and the last three moves of Words can run beside the sheet.
+- The bridge's safety step is merged (101, 23:00 UTC), with no gap; its sessions are archived. Every made script is strict; `bridge.mjs --check` holds the downloaded files; `--write --with <the other side's names.json>` when two moves met.
+  Its one limit, accepted: a handed script that asks an old moved name while it loads is not seen by the check. Every brief of a move says: open a downloaded dashboard and a downloaded presentation.
+  Both workers below were told at 23:01 that it is merged: they take `main` in, carry, check and push.
+- The owner (22:00 UTC): "I requested at least three worker sessions if there is room for parallel sessions without putting stability into risk", and (22:02): "Add additional sessions only if there is no risk. Don't put stability at risk."
+  So two moves were started beside the safety step and only read, cut and wrote until it was merged; now they carry and check on the strict bridge:
+  - "Words", move 3, is merged (104, 30 December, 00:32 UTC), with no gap; its sessions are archived. All ten rows moved, one in part.
+  - "The sheet's own rules", step 43 (`cells.js`): brief `docs/briefs/043-the-sheet-s-own-rules-are-drawn-out.md`, branch `claude/step-43-the-sheet-s-own-rules-are-drawn-out`, `claude-opus-5-6` at `xhigh`; worker `session_01R7sWUMZHUu2z1uNKVPrjM7`, started 22:14 UTC.
+    Pull request 103, head `bec6ea0`, reported built 23:58; reviewer `session_01R7sWUJg99GSyRwM4aKKnFk`, started 23:59. About 45 older check files and `tools/doors.test.mjs` line 212 wait for its decision; GitHub's unit checks are red on 53 files until then.
+  Its plan is agreed (22:20): two pull requests: first the table's rules (`tableRules`, lines 1958-2871 of `cells.js`), by this worker; the sheet itself later, by a new worker on a branch ending in `-2`, into the same made script.
+    Agreed with it: the row of figures and dates that stayed from the first move (2231-2596) goes along into `packages/ground-figures`; the cleaners (2017-2204) go along as one file of their own in `packages/ground-sheet`, which the cleaners' own move later lifts whole into `packages/ground-values`;
+    the new made script joins the mark of the rules. About 45 older checks will need the made script handed to them. The rows of Counting that wait for `cells.js` are freed by it and are not its own.
+  Ready, and not started, because the owner wants the handover first; the fifth coordinator marks their steps as being built and starts their workers:
+  the briefs `docs/briefs/035-words-move-4-of-6.md` (the last three moves of Words), `039-counting-move-2-of-5.md` and `057-the-switchboard-moves.md`. Each sends its plan in ten lines before it cuts.
+  then the second move of Counting, the switchboard and the last three moves of Words can run beside the sheet.
 - Words (95) is merged (20:13 UTC), on top of Counting; its sessions are archived. No move runs.
   The rule for two moves side by side, kept:
   Their old files do not meet, but both change the same made lists (`names.json`, `scripts.json`, `where-every-file-goes.md`, the lock file). So: whichever is merged second merges `main` first, lets the program make the lists anew, pushes once,
@@ -85,7 +92,7 @@ Model: `claude-fable-5-2`. The session has the Madav-Studio repository alone, an
   A prompt that waits blocks the coordinator: use it only while he is in the chat. He asked not to get the measured time of every step.
 - A papers branch is used once: after its squash it cannot be pushed again without force, which is refused. Take a new name each time (`claude/coordinator-4-papers-2`, `-3`).
 - Papers wait on a branch `claude/coordinator-<number>` and go to `main` with the next merged step; a brief whose worker starts now, or a handover, goes at once (decision 68). Every pull request waits about 14 minutes for the unit checks, papers too (decision 76).
-  Merges since decision 68: work 63, 74, 76, 72, 62, 81, 82, 84; papers 71, 73, 75, 77, 79, 80, 86, 87, 88, 89, 90, 92, 94, 97; 99; work 85, 83, 91, 93, 98, 96, 95. Before it, the third coordinator merged ten of papers one by one, and was corrected.
+  Merges since decision 68: work 63, 74, 76, 72, 62, 81, 82, 84; papers 71, 73, 75, 77, 79, 80, 86, 87, 88, 89, 90, 92, 94, 97; 99; work 85, 83, 91, 93, 98, 96, 95, 101, 104. Before it, the third coordinator merged ten of papers one by one, and was corrected.
 - A worker's start: the guard takes a step that is Ready or Building and wants every step before it Building on `main`. So mark a batch Building in one pull request, then start its workers.
 - The Studio's link is renewed after each stage that has closed, the same artifact: `python3 -m engine build` and `python3 -m engine artifact` in `old-studio/`,
   then the files `index.html` (from `.artifacts/dtc-portal.html`), `example/brenvo.json.gz` (unpacked first: an artifact refuses gz bytes) and `example/brenvo.v`,
@@ -131,12 +138,7 @@ None.
 ## Questions waiting for their step
 
 - `docs/reference/where-every-file-goes.md` says 2,216 rows and git has 2,228 files: new built scripts in `site/js` get no row; it was 9 short on `main` before Words and is 12 short now. For whoever keeps that list.
-- Step 301 measured again by the reviewer of Words: the strip is missing in 38 of 98 openings of `main`'s file on a busy machine; a move does not change it.
 
-- For the program of step 300, with the next papers: one line on "A move with the program" that `remembers` does not see `Object.assign` on a function brought in from another file, nor an object's own `map` that keeps something on what it is given.
-- The program after its first real use: of twelve rows it took three the whole way (2, 8, 9, two with lines given), and served the three hand-cut ones by half (`--only carry,bridge,build,mark`); six rows stayed. The move took about an hour, twenty minutes of it cutting and carrying, the rest proof.
-  It is kept. The owner was told. Look again after "Words" and "Counting".
-- With the next move's papers: `old-studio/engine/scripts.json`, under `byHand`, still says "the six files whose text marks the rules": seven now. It is a worker's to change, with a move that touches that file.
 - For the page of the red checks: `test_scales` (step 298) and `test_ownwords` (step 287) are red beside others in most runs on GitHub and right alone; both want their entry there, with their steps.
 - Two, for steps 48 and 216 and for the step that takes the old page builder away, stand at the end of `docs/history/handover-the-move-2026-12-28-second.md`.
 - For the brief of the step that builds the shell: the guard of the tiers refuses a name put together as it runs in `apps/` too.
