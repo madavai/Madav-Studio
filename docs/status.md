@@ -52,6 +52,8 @@ The page has 117 script files and an older check holds 120: each move says how m
 ## What comes next
 
 - **Read first:** `docs/reference/how-the-move-goes.md`, "The owner's rules for the move", and "Project rules" in `CLAUDE.md`. Stability comes first. Then decisions 79, 80 and 81 in `docs/decisions.md`.
+- **The owner's five observations of 30 December** (rows that stayed, checks that hold less, the helpers' count, a signature a step, a forecast): his words in `docs/materials/2026-12-30-five-observations.md`.
+  First thing at the restart: write them as steps, and work them in with the next merge. Nothing that runs is changed for them.
 - **After the four that run**, as their "Waits for" allow: the first of Formulas (step 44, after step 39), the third move of Counting (step 40), then the rest of stage 3. Each worker sends its plan in ten lines before it cuts.
 - **A move, as it has gone seven times**: worker and reviewer both `claude-opus-5-6` at `xhigh`. The worker cuts mostly by hand and lets the program carry; it names every older check that turns red with its exact line and changes none.
   The reviewer decides each (so far always "check behind", and it often corrects the worker's lines where a check would hold less); the coordinator writes the "Check behind" lines in one comment on the pull request, one line a file,
