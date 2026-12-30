@@ -1,0 +1,540 @@
+diff -ru '--unified=0' tools/check-behind.mjs /tmp/claude-0/s/159886046245/scratchpad/pat2/old-studio/tools/check-behind.mjs
+--- tools/check-behind.mjs	2026-12-30 02:03:50.936078039 +0000
++++ /tmp/claude-0/s/159886046245/scratchpad/pat2/old-studio/tools/check-behind.mjs	2026-12-30 03:00:08.907297331 +0000
+@@ -6,7 +6,7 @@
+ let bad = 0; const check = (ok, name, extra) => { if (!ok) bad++; console.log((ok ? "  ok    " : "  FAIL  ") + name + (ok || extra === undefined ? "" : "  (" + J(extra) + ")")); };
+ globalThis.window = globalThis; globalThis.PORTAL = { theme: JSON.parse(read("themes", "house.json")) }; if (typeof globalThis.addEventListener !== "function") globalThis.addEventListener = () => {};
+ new Function(fs.readFileSync(path.join(ROOT, "templates", "cells-table-rules.js"), "utf8") + execFileSync(process.env.PYTHON || "python3", ["-m", "engine.parts", "canvas.js"], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 27 }))();
+-["fpicks-functions-do-examples.js", "fpicks.js", "ingest.js", "sources.js", "exact.js"].forEach((f) => new Function(read("templates", f))());
++["fpicks-functions-do-examples.js", "fpicks.js", "ingest.js", "sources-columns-changes-headings.js", "sources.js", "exact.js"].forEach((f) => new Function(read("templates", f))());
+ const S = PORTAL.sources;
+ 
+ // 1. the names a source keeps
+diff -ru '--unified=0' tools/check-beside.mjs /tmp/claude-0/s/159886046245/scratchpad/pat2/old-studio/tools/check-beside.mjs
+--- tools/check-beside.mjs	2026-12-30 02:03:50.936078039 +0000
++++ /tmp/claude-0/s/159886046245/scratchpad/pat2/old-studio/tools/check-beside.mjs	2026-12-30 03:00:08.991382564 +0000
+@@ -6,7 +6,7 @@
+ import { fileURLToPath } from "url";
+ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), ".."), read = (f) => fs.readFileSync(path.join(ROOT, "templates", f), "utf8"), J = JSON.stringify;
+ let bad = 0; const check = (ok, name, said) => { console.log((ok ? "  ok    " : "  FAIL  ") + name + (ok || said == null ? "" : "  (" + J(said) + ")")); if (!ok) bad++; };
+-const SRC = read("views/lib/widgets/beside.js"), bare = SRC.replace(/\/\/.*$/gm, ""), P = { exact: { add: (a, b) => Math.round(((a || 0) + b) * 1e4) / 1e4 } }; new Function("PORTAL", "document", SRC)(P, {}); const B = P.beside;
++const SRC = read("views/lib/widgets/beside.js"), bare = SRC.replace(/\/\/.*$/gm, ""), P = { exact: { add: (a, b) => Math.round(((a || 0) + b) * 1e4) / 1e4 } }; new Function("PORTAL", "window", "document", read("views/lib/widgets-beside-figures-several-measures.js") + SRC)(P, { PORTAL: P }, {}); const B = P.beside;
+ check(!/window|localStorage|innerHTML|Date\b|env\.|LIVE/.test(bare), "it names no window, no store, no clock and no engine");
+ const has = (k) => /^m\d$/.test(k), d = (x) => Object.assign({ form: "columns", m: "m0", split: "", xm: ["m1"] }, x);
+ check(J(B.keep(["m1", "m0", "m1", "zz", "m2", "m3"], "m0", has)) === J(["m1", "m2"]) && J(B.keep("m1", "m0", has)) === "[]", "the further measures: known ones, none twice, never the first, two at most");
+diff -ru '--unified=0' tools/check-cells.mjs /tmp/claude-0/s/159886046245/scratchpad/pat2/old-studio/tools/check-cells.mjs
+--- tools/check-cells.mjs	2026-12-30 02:03:50.940198796 +0000
++++ /tmp/claude-0/s/159886046245/scratchpad/pat2/old-studio/tools/check-cells.mjs	2026-12-30 03:00:08.923905549 +0000
+@@ -350,7 +350,7 @@
+ 
+ // ---- Part 14 (step DA4g2): a sheet downloaded with its formulas
+ {
+-  new Function(read("templates", "sources.js"))();
++  new Function(read("templates", "sources-columns-changes-headings.js") + read("templates", "sources.js"))();
+   if (typeof globalThis.addEventListener !== "function") globalThis.addEventListener = () => {};      // the engine's host listens to the address; nothing here moves it
+   new Function(read("templates", "views", "lib", "kpihost.js"))();
+   const O = FM.out;
+@@ -446,7 +446,7 @@
+   const mo = X.more(fs1), inOrder = (m) => J(Object.keys(m).sort().map((k) => [k, Array.isArray(m[k]) ? m[k].slice().sort((p, q) => p[0] - q[0] || p[1] - q[1] || p - q || 0) : m[k]]));
+   check(inOrder(join(fs1, 2)) === inOrder(mo) && inOrder(join(fs1, 99)) === inOrder(mo) && calm(T(kept(fs1, mo))) === calm(full) && inOrder(X.more(kept(fs1, mo))) === inOrder(mo) && J(mo.mg) === J([[0, 1, 1, 2], [1, 0, 2, 1]]) && J(mo.hr) === "[3]" && J(mo.fm[1]) === J([2, 2, "=NPV(0.1,B2:B3)", 1]) && !("hr" in mo.tb) && J(X.more(X.sheet({ rows: [["a"]] }))) === J({ fm: [], f: [] }),
+     "TE1b: what a sheet holds is kept as short lists and read back the same, asked whole or in slices; a sheet with nothing new keeps the lists it kept before", J(mo));
+-  new Function(read("templates", "sources.js"))();
++  new Function(read("templates", "sources-columns-changes-headings.js") + read("templates", "sources.js"))();
+   const SR = PORTAL.sources, N = 30000, NFX = { k: "num", d: 1 }, long = { v: 2, n: N, cw: [0, 0, 0, 0], rh: {}, fm: [], f: [], nf: [], bd: [], runs: [], r: [], mg: [], hr: [], tb: { head: 1, fr: 1, fl: [{ c: 1, k: "gt", a: 5 }] } };
+   const words = Array.from({ length: N }, (x, i) => { long.nf.push([i, 0, NFX]); long.bd.push([i, 1, { t: 0 }]); long.runs.push([i, 1, [{ t: "a", b: 1 }, { t: "b" }]]); long.r.push([i, 0, "v"]); long.mg.push([i, 2, 1, 2]); if (i) long.hr.push(i); return [String(i), "ab", "m", ""]; });
+   const big1 = kept(X.sheet({ rows: words }), long), rec = { name: "o", data: { cols: ["d0"], dims: {}, rows: [[0]], typed: words, sheet: Object.assign({}, long, X.more(big1)) } }, wasRec = J(rec), cutR = SR.parts(rec), whole2 = SR.whole(cutR.head, cutR.parts), hs = cutR.head.data.sheet;
+@@ -779,7 +779,7 @@
+ 
+ // ---- Part 18 (step TL1): tidying a sheet (the owner, D-29: "a capability to remove duplicates, things like that ... Make that easy")
+ {
+-  if (!PORTAL.ledger) new Function(read("templates", "views", "lib", "widgets", "ledger.js"))(); if (!PORTAL.sources) new Function(read("templates", "sources.js"))();
++  if (!PORTAL.ledger) new Function(read("templates", "views", "lib", "widgets", "ledger.js"))(); if (!PORTAL.sources) new Function(read("templates", "sources-columns-changes-headings.js") + read("templates", "sources.js"))();
+   const go = (s, a, step) => { const w = X.ahead(s, a); let k = 0; while (!w.more(step || 1e9)) k++; return Object.assign({ runs: k }, w.sum()); }, col = (s, c) => W(s).map((r) => r[c]), H = 1;
+   // remove duplicates
+   const d = S([["ID", "Region", "Units"], ["A1", "North", "5"], ["A2", "South", "7"], ["A1", "North", "5"], ["A3", " North ", "5"], ["", "", ""], ["A1", "North", "9"], ["", "", ""], ["A2", "South", "7"], ["A1", "North", "5"], ["n/a", "", ""], ["n/a", "", ""]]), all = { k: "once", cols: [0, 1, 2], head: H };
+@@ -936,7 +936,7 @@
+ // ---- Part 21 (step TE2c): what is done while a filter is on is done to the rows that show and to them alone: each act beside the same act on a sheet of those
+ // rows alone; the rows left out keep every cell; a filter stands until it is pressed again; a heading's list and arrow; the two forms of a filter; volume
+ {
+-  if (!PORTAL.ledger) new Function(read("templates", "views", "lib", "widgets", "ledger.js"))(); if (!PORTAL.sources) new Function(read("templates", "sources.js"))();
++  if (!PORTAL.ledger) new Function(read("templates", "views", "lib", "widgets", "ledger.js"))(); if (!PORTAL.sources) new Function(read("templates", "sources-columns-changes-headings.js") + read("templates", "sources.js"))();
+   const readBack = (s) => X.sheet(Object.assign({ rows: X.said(s), n: X.rows(s), m: X.cols(s), cw: Array.from({ length: X.cols(s) }, (x, c) => X.width(s, c)), rh: Object.fromEntries(X.heights(s)) }, X.more(s)));
+   let sd = 4242; const rnd = (k) => { sd = (Math.imul(sd, 1103515245) + 12345) >>> 0; return (sd >>> 8) % k; }, pick = (l) => l[rnd(l.length)], M = 5;
+   const own = (fm, r) => fm.replace(/([A-Z])(\d+)/g, (x, l, n) => (+n === r + 1 ? l + "@" : x)), cellsOf = (t, r) => J(t.rows[r].map((c) => (c.fm ? Object.assign({}, c, { fm: own(c.fm, r), t: "" }) : c)));
+@@ -1503,7 +1503,7 @@
+   const f = X.act(both, { k: "put", at: [20, 7], t: "=SUM(B2:B20)+SUBTOTAL(9,B2:B20)" }), sum = 190 * 2, eye = X.act(X.act(both, { k: "put", at: [20, 7], t: "=SUBTOTAL(109,B2:B20)" }), { k: "fold", what: "row", at: [5, 9], shut: 0 }); check(X.shows(X.act(eye, { k: "fold", what: "row", at: [5, 9], shut: 1 }), 20, 7) === "155" && X.shows(eye, 20, 7) === "190", "GR1: SUBTOTAL with 101 to 111 leaves a folded group out, as it leaves hidden rows, and counts it again when it opens (F63)", X.shows(eye, 20, 7)); check(X.shows(f, 20, 7) === String(sum) && ((t) => { while (!t.more(1e6)); return t.sum().sum; })(X.totals(both, [{ r0: 1, r1: 20, c0: 1, c1: 1 }])) === 210, "GR1: folded or not, every row is counted", X.shows(f, 20, 7));
+   check(/ungroup them first/.test(why(g, { k: "sort", by: [{ c: 1, down: 1 }] })) && X.act(g, { k: "sort", by: [{ c: 1, down: 1 }] }) === g && /ungroup them first/.test(why(g, { k: "group", by: 0 })) && /take that off/.test(why(X.act(s0, { k: "group", by: 0 }), { k: "tie", what: "row", box: box(5, 9) })) && R(X.act(s, { k: "untie", what: "row", box: box(6, 6) })) === "[[5,9,0,1]]" && R(X.act(s, { k: "untie", what: "row", box: box(1, 20) })) === "[[6,7,0,1]]" && /No group/.test(why(s0, { k: "untie", what: "row", box: box(3, 3) })) && X.unfolds(fold(s, {}), 6, 0).length === 2, "GR1: a sort and a grouping by a column wait until the rows are ungrouped; Ungroup takes the innermost round what is chosen; the way back to a folded row is known", J([why(g, { k: "group", by: 0 }), R(X.act(s, { k: "untie", what: "row", box: box(1, 20) }))]));
+   // volume: 250,000 rows, 5,000 groups in three depths
+-  { if (!PORTAL.sources) new Function(read("templates", "sources.js"))(); const f = X.act(T(s0, 5, 9), { k: "put", at: [20, 7], t: "=SUBTOTAL(109,B2:B20)" }), w = (s) => { const o = PORTAL.sources.sheet(null, { sheet: s }); return [o.rows[19][7], o.said.results]; }, a = w(f), b = w(fold(f, {})); check(a[0] && a[0].f && a[0].v === 190 && b[0] === 155 && b[1] === a[1] + 1, "GR1: a workbook downloaded with a group folded holds the figure the sheet shows: a SUBTOTAL goes as its result, for every row shows there", J([a, b])); }
++  { if (!PORTAL.sources) new Function(read("templates", "sources-columns-changes-headings.js") + read("templates", "sources.js"))(); const f = X.act(T(s0, 5, 9), { k: "put", at: [20, 7], t: "=SUBTOTAL(109,B2:B20)" }), w = (s) => { const o = PORTAL.sources.sheet(null, { sheet: s }); return [o.rows[19][7], o.said.results]; }, a = w(f), b = w(fold(f, {})); check(a[0] && a[0].f && a[0].v === 190 && b[0] === 155 && b[1] === a[1] + 1, "GR1: a workbook downloaded with a group folded holds the figure the sheet shows: a SUBTOTAL goes as its result, for every row shows there", J([a, b])); }
+   { const q = fold(T(s0, 5, 9), { what: "row", at: [5, 9] }), h = X.act(q, { k: "hide", what: "row", box: { r0: 11, r1: 12, c0: 0, c1: 0 } }), cq = fold(C(s0, 2, 4), { what: "col", at: [2, 4] }), S = X.stepTo; check(S(q, "row", 4, 4, true) === 10 && S(q, "row", 10, 10, false) === 5 && S(h, "row", 10, 10, true) === 14 && S(h, "row", 13, 13, false) === 10 && S(q, "row", 2, 2, true) === 4 && S(q, "row", 20, 20, true) === -1 && S(cq, "col", 5, 5, false) === 2 && S(cq, "col", 1, 1, true) === 5 && R(mv(q, 4, 4, S(q, "row", 4, 4, true))) === "[[4,8,1,1]]", "GR1: a line moved one step goes past a closed group and past what is hidden, never into it (F58)", J([S(q, "row", 4, 4, true), S(q, "row", 10, 10, false), S(h, "row", 10, 10, true), S(h, "row", 13, 13, false), S(cq, "col", 5, 5, false), S(cq, "col", 1, 1, true)]));
+     const all = fold(C(s0, 0, X.cols(s0) - 2), { what: "col", at: [0, X.cols(s0) - 2] }), z = X.cols(s0) - 1, hid = X.act(C(s0, 0, z - 1), { k: "hide", what: "col", box: { r0: 0, r1: 0, c0: z, c1: z } }); check(X.columns(all).join() === String(z) && /open a group first/.test(X.why(all, { k: "hide", what: "col", box: { r0: 0, r1: 0, c0: z, c1: z } })) && /every column that shows/.test(X.why(hid, { k: "fold", what: "col", at: [0, z - 1], shut: 1 })) && X.act(hid, { k: "fold", what: "col", at: [0, z - 1], shut: 1 }) === hid, "GR1: one column always shows: the last beside a closed group is not hidden, a group of all that show does not close (F64)", J([X.columns(all), X.why(all, { k: "hide", what: "col", box: { r0: 0, r1: 0, c0: z, c1: z } })])); }
+   let big = X.sheet({ pc: 1, rows: Array.from({ length: 250001 }, (x, i) => [i ? String(i) : "N", "a"]), tb: { og: { r: Array.from({ length: 1250 }, (x, i) => { const a = i * 200 + 1; return [[a, a + 180], [a + 2, a + 60], [a + 4, a + 20], [a + 70, a + 100]]; }).flat() } } }); const n0 = X.ties(big).r.length; let v = X.visits(); const w = fold(big, { what: "row", level: 1 }), p = X.plan(w); const v1 = X.visits() - v; v = X.visits(); X.plan(X.act(w, { k: "put", at: [250000, 1], t: "b" })); const v2 = X.visits() - v;
+@@ -1691,7 +1691,7 @@
+   check(X.raw(lone, 8, 2) === "=B9-B8" && X.shows(lone, 8, 2) === "-20" && X.shows(lone, 8, 0) === "h" && col(lone, 1).startsWith("a200") && /among typed cells/.test(X.why(typed, { k: "sort", by: [{ c: 0 }], head: 1 })) && by(typed) === typed && !X.why(rate, { k: "sort", by: [{ c: 0 }], head: 1 }) && X.raw(by(rate), 6, 2) === "=B7*2", "RF1: one formula alone in its column keeps its place; among typed cells it says why the rows are not sorted; one of its own row goes along", J([X.raw(lone, 8, 2), X.shows(lone, 8, 2), X.why(typed, { k: "sort", by: [{ c: 0 }], head: 1 }), X.raw(by(rate), 6, 2)]));
+ }
+ 
+-{ if (!PORTAL.sources) new Function(read("templates", "sources.js"))(); const S = PORTAL.sources;      // F242 (step MN1b): figures whose cells wear a form of their own go in it; one beside them that wears none goes plain in a column that wears one; a word stays a word; the rows by the place they stand in
++{ if (!PORTAL.sources) new Function(read("templates", "sources-columns-changes-headings.js") + read("templates", "sources.js"))(); const S = PORTAL.sources;      // F242 (step MN1b): figures whose cells wear a form of their own go in it; one beside them that wears none goes plain in a column that wears one; a word stays a word; the rows by the place they stand in
+   const T = [["Item", "Units", "Price"], ["Pens", "10", "1.5"], ["Ink", "-7", "2"], ["Nibs", "n/a", "4"], ["Caps", "1200", "5"]], sh = [[1, 2, { k: "num", d: 2 }], [4, 4, { k: "cur", cur: "EUR", d: 2 }]].reduce((s, q) => X.act(s, { k: "nf", box: { r0: q[0], r1: q[1], c0: 1, c1: 1 }, nf: q[2] }), X.sheet({ rows: T, plain: 1 }));
+   const m = X.more(sh), out = (o) => S.sheet(null, Object.assign({ sheet: sh, values: true }, o)).rows.map((r) => r[1]);
+   check(J(out({})) === J([{ v: 10, nf: { k: "num", d: 2 } }, { v: -7, nf: { k: "num", d: 2 } }, "n/a", { v: 1200, nf: { k: "cur", d: 2, cur: "EUR" } }]) && J(out({ rows: [0, 4, 1] })) === J([{ v: 1200, nf: { k: "cur", d: 2, cur: "EUR" } }, { v: 10, nf: { k: "num", d: 2 } }]) && J(S.sheet(null, { sheet: sh, values: true }).rows[0]) === J(["Pens", { v: 10, nf: { k: "num", d: 2 } }, 1.5]),
+diff -ru '--unified=0' tools/check-daycases.mjs /tmp/claude-0/s/159886046245/scratchpad/pat2/old-studio/tools/check-daycases.mjs
+--- tools/check-daycases.mjs	2026-12-30 02:03:50.940198796 +0000
++++ /tmp/claude-0/s/159886046245/scratchpad/pat2/old-studio/tools/check-daycases.mjs	2026-12-30 03:00:09.003736375 +0000
+@@ -10,7 +10,7 @@
+ let bad = 0; const check = (ok, name, said) => { console.log((ok ? "  ok    " : "  FAIL  ") + name + (ok || !said ? "" : "  (" + String(said).slice(0, 1800) + ")")); if (!ok) bad++; };
+ globalThis.window = globalThis; globalThis.PORTAL = { theme: JSON.parse(read("themes", "house.json")), SIGNS: { EUR: "\u20ac" } };
+ new Function(fs.readFileSync(path.join(ROOT, "templates", "cells-table-rules.js"), "utf8") + execFileSync(process.env.PYTHON || "python3", ["-m", "engine.parts", "canvas.js"], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 27 }))();
+-["exact", "grid", "morefns", "fillfns", "fpicks-functions-do-examples", "fpicks", "sources"].forEach((f) => new Function(read("templates", f + ".js"))());
++["exact", "grid", "morefns", "fillfns", "fpicks-functions-do-examples", "fpicks", "sources-columns-changes-headings", "sources"].forEach((f) => new Function(read("templates", f + ".js"))());
+ const X = PORTAL.cells, F = PORTAL.formula, CV = PORTAL.canvas, S = PORTAL.sources, C = JSON.parse(read("tests", "day_cases.json"));
+ const cell = (t, was) => (/^=./.test(t) ? (was ? { t: "", fm: t } : { t: "", fm: t, fa: 1 }) : { t }), rowsOf = (g, was) => g.map((r) => r.map((t) => cell(t, was)));
+ // what a formula put beside a list says there: on a sheet and on a page's table, typed now and kept from before (`form`: what a cell wears)
+diff -ru '--unified=0' tools/check-divided.mjs /tmp/claude-0/s/159886046245/scratchpad/pat2/old-studio/tools/check-divided.mjs
+--- tools/check-divided.mjs	2026-12-30 02:03:50.940198796 +0000
++++ /tmp/claude-0/s/159886046245/scratchpad/pat2/old-studio/tools/check-divided.mjs	2026-12-30 03:00:08.932450711 +0000
+@@ -13,7 +13,7 @@
+ box.HOUSE = src("themes", "house.json"); box.SG = /PORTAL\.SIGNS = (\{[^;]*\});/.exec(src("templates", "shell.html"))[1]; vm.runInContext("PORTAL = { theme: JSON.parse(HOUSE), SIGNS: JSON.parse(SG) };", box);
+ vm.runInContext(fs.readFileSync(path.join(ROOT, "templates", "cells-table-rules.js"), "utf8") + execFileSync(process.env.PYTHON || "python3", ["-m", "engine.parts", "canvas.js"], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 27 }), box, { filename: "canvas.js" });
+ const HOST = src("templates", "views", "lib", "kpihost.js"), rule = (name) => { const a = HOST.indexOf("  PORTAL.kpiHost." + name + " = "), b = HOST.indexOf("\n  };\n", a), one = HOST.slice(a, HOST.indexOf("\n", a)); return /\};$/.test(one) ? one : HOST.slice(a, b + 5); };
+-["exact.js", "exact.for-ground-counting.js", "names.js", "filters-filter-said-words.js", "filters.js", "profile-findings-facts-said.js", "profile.js", "grid.js", "views/lib/widgets/ledger.js", "ingest.js", "sources.js", "sheetface.js", "howmade.js", "fpicks-functions-do-examples.js", "fpicks.js", "views/lib/widgets/figures.js", "periods.js", "pivot-said-sentences.js", "pivot.js", "filecut.js"].forEach((f) => { vm.runInContext("(function () {" + src("templates", f) + "\n})();", box, { filename: f }); });
++["exact.js", "exact.for-ground-counting.js", "names.js", "filters-filter-said-words.js", "filters.js", "profile-findings-facts-said.js", "profile.js", "grid.js", "views/lib/widgets/ledger.js", "ingest.js", "sources-columns-changes-headings.js", "sources.js", "sheetface.js", "howmade.js", "fpicks-functions-do-examples.js", "fpicks.js", "views/lib/widgets/figures.js", "periods.js", "pivot-said-sentences.js", "pivot.js", "filecut.js"].forEach((f) => { vm.runInContext("(function () {" + src("templates", f) + "\n})();", box, { filename: f }); });
+ vm.runInContext("(function () { PORTAL.kpiHost = {}; " + ["saysOf", "percent", "hundred", "things", "described"].map(rule).join("\n") + "\n})();", box, { filename: "kpihost.js" });      // what a chart is handed of a source, the app's own lines
+ const P = box.PORTAL, X = P.cells, S = P.sources, IN = P.ingest, H = P.kpiHost, FG = P.figures, ID = "ab12cd34", KEPT = "Its look alone is changed here.";
+ 
+diff -ru '--unified=0' tools/check-figures.mjs /tmp/claude-0/s/159886046245/scratchpad/pat2/old-studio/tools/check-figures.mjs
+--- tools/check-figures.mjs	2026-12-30 02:03:50.940198796 +0000
++++ /tmp/claude-0/s/159886046245/scratchpad/pat2/old-studio/tools/check-figures.mjs	2026-12-30 03:00:08.991745516 +0000
+@@ -43,7 +43,7 @@
+ check(/PORTAL\.figures\.mean\(a, now\(\)\.of\(r\[REC\]\)\)/.test(kh) && /val: PORTAL\.figures\.meanOf/.test(kh) && !/a\[1\]\+\+/.test(kh), "an averaged measure asks the averaging rule");
+ check(/row\.push\(x === null \? null : entire\(x\)\)/.test(ing) && /typeof o\[k\] === "number" \? o\[k\] : null/.test(ing), "a file's reader keeps a blank as null, also for a newer file");
+ // step DA3c1 moved `derive` from views/sheet.js to the one rule PORTAL.sources.derive (templates/sources.js): read there, and the view asks it
+-check(/out\.avg = d\.avg\.slice\(\)/.test(read("templates", "sources.js")) && /out\.filters = d\.filters\.slice\(\)/.test(read("templates", "sources.js")) && /PORTAL\.sources\.derive\(base\)/.test(sh) && !/function derive\(/.test(sh), "a column of one's own keeps the averaged measures and the filters switched off");
++check(/out\.avg = d\.avg\.slice\(\)/.test(read("..", "packages", "ground-counting", "src", "sources-columns-changes-headings.ts")) && /out\.filters = d\.filters\.slice\(\)/.test(read("..", "packages", "ground-counting", "src", "sources-columns-changes-headings.ts")) && /PORTAL\.sources\.derive\(base\)/.test(sh) && !/function derive\(/.test(sh), "a column of one's own keeps the averaged measures and the filters switched off");
+ const parts = read("templates", "views", "lib", "widgets", "parts.txt").split("\n").filter((l) => l && l[0] !== "#");
+ check(parts.indexOf("figures.js") >= 0 && parts.indexOf("figures.js") < parts.indexOf("model.js"), "the part is joined before the engine's head");
+ 
+diff -ru '--unified=0' tools/check-fillfns.mjs /tmp/claude-0/s/159886046245/scratchpad/pat2/old-studio/tools/check-fillfns.mjs
+--- tools/check-fillfns.mjs	2026-12-30 02:03:50.940198796 +0000
++++ /tmp/claude-0/s/159886046245/scratchpad/pat2/old-studio/tools/check-fillfns.mjs	2026-12-30 03:00:08.935678094 +0000
+@@ -13,7 +13,7 @@
+ globalThis.window = globalThis; globalThis.PORTAL = { theme: JSON.parse(read("themes", "house.json")) };
+ new Function(fs.readFileSync(path.join(ROOT, "templates", "cells-table-rules.js"), "utf8") + execFileSync(process.env.PYTHON || "python3", ["-m", "engine.parts", "canvas.js"], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 27 }))();
+ ["exact", "grid", "morefns", "fillfns", "fpicks-functions-do-examples", "fpicks"].forEach((f) => new Function(read("templates", f + ".js"))());
+-const handed = [], turned = []; PORTAL.shell = { lang: { more: (l, p) => { handed.push(...l); turned.push(...(p || [])); } } }; new Function(read("templates", "fwords.js"))(); new Function(read("templates", "fhow-sentences-parts-remedies.js") + read("templates", "fhow.js"))(); new Function(read("templates", "sources.js"))(); delete PORTAL.shell;
++const handed = [], turned = []; PORTAL.shell = { lang: { more: (l, p) => { handed.push(...l); turned.push(...(p || [])); } } }; new Function(read("templates", "fwords.js"))(); new Function(read("templates", "fhow-sentences-parts-remedies.js") + read("templates", "fhow.js"))(); new Function(read("templates", "sources-columns-changes-headings.js") + read("templates", "sources.js"))(); delete PORTAL.shell;
+ const X = PORTAL.cells, F = PORTAL.formula, CV = PORTAL.canvas, S = PORTAL.sources, SRC = read("templates", "fillfns.js"), CASES = JSON.parse(read("tests", "fill_cases.json")), NAMES = Object.keys(CASES.cases);
+ const cell = (t, own) => (/^=./.test(t) ? (own ? { t: "", fm: t } : { t: "", fm: t, fa: 1 }) : { t }), sheet = (g, o, own) => X.sheet(Object.assign({ pc: 1, rows: g.map((r) => r.map((t) => cell(t, own))) }, o || {}));
+ const put = (s, a, t, o) => { const m = /^([A-Z])(\d+)$/.exec(a); return X.act(s, Object.assign({ k: "put", at: [m[2] - 1, m[1].charCodeAt(0) - 65], t }, o)); }, at = (s, a) => { const m = /^([A-Z])(\d+)$/.exec(a); return X.shows(s, m[2] - 1, m[1].charCodeAt(0) - 65); }, B = (a, b) => ({ r0: a[1] - 1, r1: (b || a).slice(1) - 1, c0: a.charCodeAt(0) - 65, c1: (b || a).charCodeAt(0) - 65 });
+diff -ru '--unified=0' tools/check-formfollow.mjs /tmp/claude-0/s/159886046245/scratchpad/pat2/old-studio/tools/check-formfollow.mjs
+--- tools/check-formfollow.mjs	2026-12-30 02:03:50.944198796 +0000
++++ /tmp/claude-0/s/159886046245/scratchpad/pat2/old-studio/tools/check-formfollow.mjs	2026-12-30 03:00:08.938644811 +0000
+@@ -9,7 +9,7 @@
+ const read = (...p) => fs.readFileSync(path.join(ROOT, ...p), "utf8"), J = JSON.stringify, script = (name) => execFileSync(process.env.PYTHON || "python3", ["-m", "engine.parts", name], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 27 });
+ globalThis.window = globalThis; globalThis.PORTAL = { theme: JSON.parse(read("themes", "house.json")) };
+ new Function(script("cells-table-rules.js") + script("canvas.js"))(); for (const f of ["morefns.js", "fillfns.js", "fpicks-functions-do-examples.js", "fpicks.js", "exact.js", "names.js", "profile-findings-facts-said.js", "profile.js", "grid.js"]) new Function(read("templates", f))();
+-for (const f of ["filters-filter-said-words.js", "filters.js", "ledger.js", "ingest.js", "sources.js"]) if (fs.existsSync(path.join(ROOT, "templates", f))) new Function(read("templates", f))();
++for (const f of ["filters-filter-said-words.js", "filters.js", "ledger.js", "ingest.js", "sources-columns-changes-headings.js", "sources.js"]) if (fs.existsSync(path.join(ROOT, "templates", f))) new Function(read("templates", f))();
+ const X = PORTAL.cells, F = PORTAL.formula, OWN = "follow01";
+ // a column typed here is figures where half of what it holds are, a figure with its power of ten among them, by the reader's own rule of a kind: as the page says it (`kindIn` of templates/views/data.js)
+ const kind = (label, words) => PORTAL.ingest.page.kindOf(label, words, true);
+diff -ru '--unified=0' tools/check-grid.mjs /tmp/claude-0/s/159886046245/scratchpad/pat2/old-studio/tools/check-grid.mjs
+--- tools/check-grid.mjs	2026-12-30 02:03:50.944198796 +0000
++++ /tmp/claude-0/s/159886046245/scratchpad/pat2/old-studio/tools/check-grid.mjs	2026-12-30 03:00:08.939357099 +0000
+@@ -18,7 +18,7 @@
+ new Function(read("templates", "exact.js"))(); new Function(read("templates", "exact.for-ground-counting.js"))(); new Function(read("templates", "names.js"))();
+ new Function(read("templates", "ingest.js"))();
+ new Function(read("templates", "profile.js"))();
+-new Function(read("templates", "sources.js"))();
++new Function(read("templates", "sources-columns-changes-headings.js") + read("templates", "sources.js"))();
+ new Function(SRC)();
+ const G = PORTAL.grid, P = PORTAL.profile, IN = PORTAL.ingest;
+ check(SRC.split("// ---- the drawing").length === 2 && !/\b(document|localStorage|querySelector|addEventListener|Date|performance|setTimeout|requestAnimationFrame|fetch)\b/.test(pure), "the pure part names no page, no screen, no store and no clock");
+diff -ru '--unified=0' tools/check-hourcases.mjs /tmp/claude-0/s/159886046245/scratchpad/pat2/old-studio/tools/check-hourcases.mjs
+--- tools/check-hourcases.mjs	2026-12-30 02:03:50.944198796 +0000
++++ /tmp/claude-0/s/159886046245/scratchpad/pat2/old-studio/tools/check-hourcases.mjs	2026-12-30 03:00:09.008513596 +0000
+@@ -9,7 +9,7 @@
+ let bad = 0; const check = (ok, name, said) => { console.log((ok ? "  ok    " : "  FAIL  ") + name + (ok || !said ? "" : "  (" + String(said).slice(0, 1800) + ")")); if (!ok) bad++; };
+ globalThis.window = globalThis; globalThis.PORTAL = { theme: JSON.parse(read("themes", "house.json")), SIGNS: { EUR: "\u20ac" } };
+ new Function(fs.readFileSync(path.join(ROOT, "templates", "cells-table-rules.js"), "utf8") + execFileSync(process.env.PYTHON || "python3", ["-m", "engine.parts", "canvas.js"], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 27 }))();
+-["exact", "grid", "morefns", "fillfns", "fpicks-functions-do-examples", "fpicks", "sources"].forEach((f) => new Function(read("templates", f + ".js"))());
++["exact", "grid", "morefns", "fillfns", "fpicks-functions-do-examples", "fpicks", "sources-columns-changes-headings", "sources"].forEach((f) => new Function(read("templates", f + ".js"))());
+ const X = PORTAL.cells, F = PORTAL.formula, CV = PORTAL.canvas, S = PORTAL.sources, C = JSON.parse(read("tests", "day_cases.json")), H = JSON.parse(read("tests", "hour_cases.json"));
+ const cell = (t, was) => (/^=./.test(t) ? (was ? { t: "", fm: t } : { t: "", fm: t, fa: 1 }) : { t }), rowsOf = (g, was) => g.map((r) => r.map((t) => cell(t, was)));
+ // what a formula put beside a list says there: on a sheet and on a page's table, typed now and kept from before (`form`: what a cell wears)
+diff -ru '--unified=0' tools/check-judge.mjs /tmp/claude-0/s/159886046245/scratchpad/pat2/old-studio/tools/check-judge.mjs
+--- tools/check-judge.mjs	2026-12-30 02:03:50.944198796 +0000
++++ /tmp/claude-0/s/159886046245/scratchpad/pat2/old-studio/tools/check-judge.mjs	2026-12-30 03:00:08.943417380 +0000
+@@ -16,7 +16,7 @@
+ const read = (...p) => fs.readFileSync(path.join(ROOT, ...p), "utf8"), S = JSON.stringify;
+ globalThis.window = globalThis; globalThis.PORTAL = {};
+ const SRC = read("templates", "judge.js"), code = SRC.replace(/^\s*\/\/.*$/gm, "").replace(/\s+\/\/ .*$/gm, "");
+-for (const f of ["exact.js", "exact.for-ground-counting.js", "ingest.js", "profile-findings-facts-said.js", "profile.js", "watch.js", "sources.js", "phrase.js"]) new Function(read("templates", f))();
++for (const f of ["exact.js", "exact.for-ground-counting.js", "ingest.js", "profile-findings-facts-said.js", "profile.js", "watch.js", "sources-columns-changes-headings.js", "sources.js", "phrase.js"]) new Function(read("templates", f))();
+ new Function(read("templates", "judge-rule-sentence-read.js") + SRC)();
+ const J = PORTAL.judge, PR = PORTAL.profile, IN = PORTAL.ingest, SO = PORTAL.sources;
+ check(!/\b(document|localStorage|querySelector|addEventListener|Date|performance|setTimeout|fetch|Math\.random)\b/.test(code), "the part names no page, no screen, no store, no clock and no chance");
+diff -ru '--unified=0' tools/check-keptorder.mjs /tmp/claude-0/s/159886046245/scratchpad/pat2/old-studio/tools/check-keptorder.mjs
+--- tools/check-keptorder.mjs	2026-12-30 02:03:50.944198796 +0000
++++ /tmp/claude-0/s/159886046245/scratchpad/pat2/old-studio/tools/check-keptorder.mjs	2026-12-30 03:00:09.009496816 +0000
+@@ -9,7 +9,7 @@
+ let bad = 0; const check = (ok, name, said) => { console.log((ok ? "  ok    " : "  FAIL  ") + name + (ok || !said ? "" : "  (" + String(said).slice(0, 1800) + ")")); if (!ok) bad++; };
+ globalThis.window = globalThis; globalThis.PORTAL = { theme: JSON.parse(read("themes", "house.json")), SIGNS: { EUR: "\u20ac" } };
+ new Function(fs.readFileSync(path.join(ROOT, "templates", "cells-table-rules.js"), "utf8") + execFileSync(process.env.PYTHON || "python3", ["-m", "engine.parts", "canvas.js"], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 27 }))();
+-["exact", "grid", "morefns", "fillfns", "fpicks-functions-do-examples", "fpicks", "sources"].forEach((f) => new Function(read("templates", f + ".js"))());
++["exact", "grid", "morefns", "fillfns", "fpicks-functions-do-examples", "fpicks", "sources-columns-changes-headings", "sources"].forEach((f) => new Function(read("templates", f + ".js"))());
+ const X = PORTAL.cells, F = PORTAL.formula, C = JSON.parse(read("tests", "order_cases.json")), BASE = [0, 1, 2, 3, 4, 5], G = C.grid;
+ const cell = (t, was) => (/^=./.test(t) ? (was ? { t: "", fm: t } : { t: "", fm: t, fa: 1 }) : { t }), sheet = (g, was) => X.sheet({ pc: 1, own: "abcd1234", rows: g.map((r) => r.map((t) => cell(t, was))) });
+ const withE = (f) => G.map((r, i) => (i === 1 ? r.map((t, j) => (j === 4 ? f : t)) : r)), lay = (s, order) => X.laid(s, { order }), slots = (s) => Array.from({ length: X.cols(s) }, (_, c) => X.colId(s, c)), place = (s, slot) => slots(s).indexOf(slot);
+diff -ru '--unified=0' tools/check-kindfamily.mjs /tmp/claude-0/s/159886046245/scratchpad/pat2/old-studio/tools/check-kindfamily.mjs
+--- tools/check-kindfamily.mjs	2026-12-30 02:03:50.944198796 +0000
++++ /tmp/claude-0/s/159886046245/scratchpad/pat2/old-studio/tools/check-kindfamily.mjs	2026-12-30 03:00:08.946862392 +0000
+@@ -15,7 +15,7 @@
+ function load(root) {
+   const src = (...p) => fs.readFileSync(path.join(root, ...p), "utf8"), box = vm.createContext({ console, TextEncoder, TextDecoder, setTimeout, clearTimeout, performance, Blob }); box.window = box; box.G = box;
+   box.HOUSE = src("themes", "house.json"); box.SG = /PORTAL\.SIGNS = (\{[^;]*\});/.exec(src("templates", "shell.html"))[1]; vm.runInContext("PORTAL = { theme: JSON.parse(HOUSE), SIGNS: JSON.parse(SG) };", box);
+-  ["exact.js", "names.js", "filters-filter-said-words.js", "filters.js", "profile-findings-facts-said.js", "profile.js", "ingest.js", "sources.js", "formula.js", "cells-table-rules.js", "cells.js"].forEach((f) => vm.runInContext("(function () {" + src("templates", f) + "\n})();", box, { filename: f }));
++  ["exact.js", "names.js", "filters-filter-said-words.js", "filters.js", "profile-findings-facts-said.js", "profile.js", "ingest.js", "sources-columns-changes-headings.js", "sources.js", "formula.js", "cells-table-rules.js", "cells.js"].forEach((f) => vm.runInContext("(function () {" + src("templates", f) + "\n})();", box, { filename: f }));
+   vm.runInContext(execFileSync(process.env.PYTHON || "python3", ["-m", "engine.parts", "canvas.js"], { cwd: root, encoding: "utf8", maxBuffer: 1 << 27 }), box, { filename: "canvas.js" }); return box.PORTAL;      // (the canvas last: it hands the sheet's rules what they read from)
+ }
+ const csv = (g) => new TextEncoder().encode(g.map((r) => r.map((t) => '"' + String(t == null ? "" : t).replace(/"/g, '""') + '"').join(",")).join("\n") + "\n");
+diff -ru '--unified=0' tools/check-kinds.mjs /tmp/claude-0/s/159886046245/scratchpad/pat2/old-studio/tools/check-kinds.mjs
+--- tools/check-kinds.mjs	2026-12-30 02:03:50.944198796 +0000
++++ /tmp/claude-0/s/159886046245/scratchpad/pat2/old-studio/tools/check-kinds.mjs	2026-12-30 03:00:08.948052647 +0000
+@@ -10,7 +10,7 @@
+ const src = (...p) => fs.readFileSync(path.join(ROOT, ...p), "utf8"), page = src("templates", "shell.html"), signs = JSON.parse(/PORTAL\.SIGNS = (\{[^;]*\});/.exec(page)[1]);      // the app's one table of money signs, as the page hands it
+ // the reader, the sources' rules and the sheet's own (how a figure is written in its form, how hours are read), as the page has them: the canvas last, which hands the sheet's rules what they read from
+ globalThis.window = globalThis; globalThis.PORTAL = { theme: JSON.parse(src("themes", "house.json")), SIGNS: signs };
+-["exact.js", "names.js", "filters-filter-said-words.js", "filters.js", "profile-findings-facts-said.js", "profile.js", "ingest.js", "sources.js", "formula.js", "cells-table-rules.js", "cells.js"].forEach((f) => new Function(src("templates", f))());
++["exact.js", "names.js", "filters-filter-said-words.js", "filters.js", "profile-findings-facts-said.js", "profile.js", "ingest.js", "sources-columns-changes-headings.js", "sources.js", "formula.js", "cells-table-rules.js", "cells.js"].forEach((f) => new Function(src("templates", f))());
+ new Function(execFileSync(process.env.PYTHON || "python3", ["-m", "engine.parts", "canvas.js"], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 27 }))();
+ const P = globalThis.PORTAL, IN = P.ingest, S = P.sources;
+ // a case's file as bytes: a text file's lines, or a workbook written from its rows
+diff -ru '--unified=0' tools/check-kindstay.mjs /tmp/claude-0/s/159886046245/scratchpad/pat2/old-studio/tools/check-kindstay.mjs
+--- tools/check-kindstay.mjs	2026-12-30 02:03:50.944198796 +0000
++++ /tmp/claude-0/s/159886046245/scratchpad/pat2/old-studio/tools/check-kindstay.mjs	2026-12-30 03:00:08.948439179 +0000
+@@ -5,7 +5,7 @@
+ import fs from "node:fs"; import path from "node:path"; import { fileURLToPath } from "node:url";
+ const HERE = path.join(path.dirname(fileURLToPath(import.meta.url)), ".."), ROOT = process.argv[2] || HERE, src = (...p) => fs.readFileSync(path.join(ROOT, ...p), "utf8");
+ globalThis.window = globalThis; globalThis.PORTAL = { theme: JSON.parse(src("themes", "house.json")), SIGNS: JSON.parse(/PORTAL\.SIGNS = (\{[^;]*\});/.exec(src("templates", "shell.html"))[1]) };
+-["exact.js", "names.js", "filters-filter-said-words.js", "filters.js", "profile-findings-facts-said.js", "profile.js", "ingest.js", "sources.js", "formula.js", "versions.js"].forEach((f) => new Function(src("templates", f))());
++["exact.js", "names.js", "filters-filter-said-words.js", "filters.js", "profile-findings-facts-said.js", "profile.js", "ingest.js", "sources-columns-changes-headings.js", "sources.js", "formula.js", "versions-rows-columns-two.js", "versions.js"].forEach((f) => new Function(src("templates", f))());
+ const IN = PORTAL.ingest, S = PORTAL.sources, bytes = (l) => new TextEncoder().encode(l.join("\n") + "\n"); let bad = 0;
+ const key = (d, n) => d.cols.find((k) => d.labels[k] === n), kindOf = (d, k) => (k === "month" ? "month" : d.sums.includes(k) ? ((d.avg || []).includes(k) ? "avg" : "sum") : "dim"), says = (d) => d.cols.slice(1).map((k) => d.labels[k] + "=" + kindOf(d, k)).join(" ") + (d.kinds ? " chosen " + Object.keys(d.kinds).sort().map((k) => k + "=" + d.kinds[k]).join(" ") : "") + (d.waits ? " waits " + Object.keys(d.waits).sort().map((k) => k + "=" + d.waits[k]).join(" ") : "");
+ // what a source says of itself to the reader of its next file, as the window Upload and a folder do (`mapOf` of templates/shell/documents.js, `wtReadOwn` of watched.js)
+diff -ru '--unified=0' tools/check-masters.mjs /tmp/claude-0/s/159886046245/scratchpad/pat2/old-studio/tools/check-masters.mjs
+--- tools/check-masters.mjs	2026-12-30 02:03:50.944198796 +0000
++++ /tmp/claude-0/s/159886046245/scratchpad/pat2/old-studio/tools/check-masters.mjs	2026-12-30 03:00:08.950141453 +0000
+@@ -14,7 +14,7 @@
+ const read = (...p) => fs.readFileSync(path.join(ROOT, ...p), "utf8"), J = JSON.stringify;
+ globalThis.window = globalThis; globalThis.PORTAL = {};
+ const SRC = read("templates", "masters.js"), code = SRC.replace(/^\s*\/\/.*$/gm, "").replace(/\s+\/\/ .*$/gm, "");
+-for (const f of ["exact.js", "exact.for-ground-counting.js", "ingest.js", "profile-findings-facts-said.js", "profile.js", "sources.js"]) new Function(read("templates", f))();
++for (const f of ["exact.js", "exact.for-ground-counting.js", "ingest.js", "profile-findings-facts-said.js", "profile.js", "sources-columns-changes-headings.js", "sources.js"]) new Function(read("templates", f))();
+ new Function(read("templates", "masters-sentences-three-languages.js") + SRC)();
+ const M = PORTAL.masters, PR = PORTAL.profile, S = PORTAL.sources;
+ const rows = (p) => p.rows.map((r) => [r.name, r.state, r.how, r.to].concat(r.others.length ? [r.others] : [])), one = (v, list, kept) => rows(M.propose([v], list, kept))[0].slice(1);
+diff -ru '--unified=0' tools/check-membernames.mjs /tmp/claude-0/s/159886046245/scratchpad/pat2/old-studio/tools/check-membernames.mjs
+--- tools/check-membernames.mjs	2026-12-30 02:03:50.944198796 +0000
++++ /tmp/claude-0/s/159886046245/scratchpad/pat2/old-studio/tools/check-membernames.mjs	2026-12-30 03:00:08.951994931 +0000
+@@ -6,7 +6,7 @@
+ const HERE = path.join(path.dirname(fileURLToPath(import.meta.url)), ".."), ARG = process.argv, OLD = path.join(HERE, "tests", "names_older.json"), ROOT = ARG[2] === "--main" ? ARG[3] : HERE, J = JSON.stringify, src = (...p) => fs.readFileSync(path.join(ROOT, ...p), "utf8");
+ if (ARG[2] === "--write") { const t = execFileSync(process.execPath, [fileURLToPath(import.meta.url), "--main", path.resolve(ARG[3])], { encoding: "utf8", maxBuffer: 1 << 28 }); fs.writeFileSync(OLD, t); console.log("written: " + J(Object.keys(JSON.parse(t).cases).length) + " cases"); process.exit(0); }
+ globalThis.window = globalThis; globalThis.PORTAL = { theme: JSON.parse(src("themes", "house.json")), SIGNS: JSON.parse(/PORTAL\.SIGNS = (\{[^;]*\});/.exec(src("templates", "shell.html"))[1]) };
+-["exact.js", "names.js", "filters-filter-said-words.js", "filters.js", "profile-findings-facts-said.js", "profile.js", "ingest.js", "sources.js", "formula.js", "cells-table-rules.js", "cells.js", "grid.js", "views/lib/widgets/ledger.js", "sheetface.js"].forEach((f) => { if (fs.existsSync(path.join(ROOT, "templates", ...f.split("/")))) new Function(src("templates", ...f.split("/")))(); });
++["exact.js", "names.js", "filters-filter-said-words.js", "filters.js", "profile-findings-facts-said.js", "profile.js", "ingest.js", "sources-columns-changes-headings.js", "sources.js", "formula.js", "cells-table-rules.js", "cells.js", "grid.js", "views/lib/widgets/ledger.js", "sheetface.js"].forEach((f) => { if (fs.existsSync(path.join(ROOT, "templates", ...f.split("/")))) new Function(src("templates", ...f.split("/")))(); });
+ new Function(execFileSync(process.env.PYTHON || "python3", ["-m", "engine.parts", "canvas.js"], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 27 }))();
+ const P = globalThis.PORTAL, N = P.names, IN = P.ingest, S = P.sources, copy = (v) => JSON.parse(J(v)), p = (v) => ({ v, s: "pct" }), m = (v) => ({ v, s: "money" }), h = (v) => ({ v, s: "hours" });
+ const DIM = { Name: "dim", Rate: "dim", Fee: "dim", Hours: "dim", Sales: "sum" }, HEAD = ["Name", "Rate", "Fee", "Hours", "Sales"], key = (d, n) => d.cols.find((k) => d.labels[k] === n), names = (d, n) => d.rows.map((r) => d.dims[key(d, n)][r[d.cols.indexOf(key(d, n))]]);
+diff -ru '--unified=0' tools/check-merged.mjs /tmp/claude-0/s/159886046245/scratchpad/pat2/old-studio/tools/check-merged.mjs
+--- tools/check-merged.mjs	2026-12-30 02:03:50.948198797 +0000
++++ /tmp/claude-0/s/159886046245/scratchpad/pat2/old-studio/tools/check-merged.mjs	2026-12-30 03:00:08.952948443 +0000
+@@ -6,7 +6,7 @@
+ let bad = 0; const check = (ok, name, said) => { console.log((ok ? "  ok    " : "  FAIL  ") + name + (ok || said === undefined ? "" : "  (" + (typeof said === "string" ? said : J(said)) + ")")); if (!ok) bad++; };
+ const src = (...p) => fs.readFileSync(path.join(ROOT, ...p), "utf8"), page = src("templates", "shell.html"), signs = JSON.parse(/PORTAL\.SIGNS = (\{[^;]*\});/.exec(page)[1]);
+ globalThis.window = globalThis; globalThis.PORTAL = { theme: JSON.parse(src("themes", "house.json")), SIGNS: signs };
+-["views/lib/widgets/ledger.js", "exact.js", "names.js", "filters-filter-said-words.js", "filters.js", "profile-findings-facts-said.js", "profile.js", "ingest.js", "sources.js", "formula.js", "cells-table-rules.js", "cells.js"].forEach((f) => new Function(src("templates", f))());
++["views/lib/widgets/ledger.js", "exact.js", "names.js", "filters-filter-said-words.js", "filters.js", "profile-findings-facts-said.js", "profile.js", "ingest.js", "sources-columns-changes-headings.js", "sources.js", "formula.js", "cells-table-rules.js", "cells.js"].forEach((f) => new Function(src("templates", f))());
+ new Function(execFileSync(process.env.PYTHON || "python3", ["-m", "engine.parts", "canvas.js"], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 27 }))();
+ const P = globalThis.PORTAL, IN = P.ingest, S = P.sources, X = P.cells, enc = (t) => new TextEncoder().encode(t);
+ 
+diff -ru '--unified=0' tools/check-morefns.mjs /tmp/claude-0/s/159886046245/scratchpad/pat2/old-studio/tools/check-morefns.mjs
+--- tools/check-morefns.mjs	2026-12-30 02:03:50.948198797 +0000
++++ /tmp/claude-0/s/159886046245/scratchpad/pat2/old-studio/tools/check-morefns.mjs	2026-12-30 03:00:08.954727560 +0000
+@@ -22,7 +22,7 @@
+   check(new1 === "rules:,rules:,rules:" && try1 === "rules" && at(fresh, 0, 1) === "1" && at(fresh, 0, 2) === "2" && at(fresh, 0, 3) === "4", "one just typed says it waits, and so does whatever may read it (a sum over it too): never a figure worked out of an empty cell; right once they are there", J([new1, try1, at(fresh, 0, 2), at(fresh, 0, 3)]));
+   check(J(was) === J(["7", "8", "7", "rules", true, true]) && at(kept, 0, 1) === "1" && at(kept, 0, 2) === "2", "before their rules have come a cell keeps the words it had and says it waits, never #NAME?; once they are there it is worked out, and what reads it", J([was, at(kept, 0, 1), at(kept, 0, 2)]));
+ }
+-new Function(read("templates", "fpicks-functions-do-examples.js") + read("templates", "fpicks.js"))(); const handed = []; PORTAL.shell = { lang: { more: (l) => handed.push(...l) } }; new Function(read("templates", "fwords.js"))(); new Function(read("templates", "fhow-sentences-parts-remedies.js") + read("templates", "fhow.js"))(); new Function(read("templates", "sources.js"))();
++new Function(read("templates", "fpicks-functions-do-examples.js") + read("templates", "fpicks.js"))(); const handed = []; PORTAL.shell = { lang: { more: (l) => handed.push(...l) } }; new Function(read("templates", "fwords.js"))(); new Function(read("templates", "fhow-sentences-parts-remedies.js") + read("templates", "fhow.js"))(); new Function(read("templates", "sources-columns-changes-headings.js") + read("templates", "sources.js"))();
+ const FNS = F.inner.FNS, LATER = F.after.filter((k) => !FILLS.includes(k));      // (what fills several cells, templates/fillfns.js in the same script, has a check of its own: tools/check-fillfns.mjs)
+ check(!/\b(document|localStorage|querySelector|addEventListener|setTimeout|fetch|eval|Date\.now)\b|new Date\(\s*\)|Math\.random/.test(SRC.replace(/^\s*\/\/.*$/gm, "")), "the rules name no page, no store, no clock and no chance of their own");
+ check(LATER.every((k) => typeof FNS[k][6] !== "string") && new Set(F.all).size === F.all.length, "every name the engine knows beforehand has its rule in the file", J(LATER.filter((k) => FNS[k][6] === "later")));
+diff -ru '--unified=0' tools/check-namesdoors.mjs /tmp/claude-0/s/159886046245/scratchpad/pat2/old-studio/tools/check-namesdoors.mjs
+--- tools/check-namesdoors.mjs	2026-12-30 02:03:50.948198797 +0000
++++ /tmp/claude-0/s/159886046245/scratchpad/pat2/old-studio/tools/check-namesdoors.mjs	2026-12-30 03:00:08.956959828 +0000
+@@ -6,7 +6,7 @@
+ const HERE = path.join(path.dirname(fileURLToPath(import.meta.url)), ".."), ARG = process.argv, HELD = path.join(HERE, "tests", "names_doors.json"), MAIN = ARG[2] === "--main", ROOT = MAIN ? ARG[3] : HERE, J = JSON.stringify, src = (...p) => fs.readFileSync(path.join(ROOT, ...p), "utf8");
+ if (ARG[2] === "--write") { fs.writeFileSync(HELD, execFileSync(process.execPath, [fileURLToPath(import.meta.url), "--main", path.resolve(ARG[3])], { encoding: "utf8", maxBuffer: 1 << 28 })); console.log("written"); process.exit(0); }
+ globalThis.window = globalThis; globalThis.PORTAL = { theme: JSON.parse(src("themes", "house.json")), SIGNS: JSON.parse(/PORTAL\.SIGNS = (\{[^;]*\});/.exec(src("templates", "shell.html"))[1]) };
+-["exact.js", "exact.for-ground-counting.js", "names.js", "filters-filter-said-words.js", "filters.js", "profile-findings-facts-said.js", "profile.js", "datarules-check-result-said.js", "datarules.js", "ingest.js", "sources.js", "formula.js", "cells-table-rules.js", "cells.js", "grid.js", "views/lib/widgets/ledger.js", "sheetface.js"].forEach((f) => { if (fs.existsSync(path.join(ROOT, "templates", ...f.split("/")))) new Function(src("templates", ...f.split("/")))(); });
++["exact.js", "exact.for-ground-counting.js", "names.js", "filters-filter-said-words.js", "filters.js", "profile-findings-facts-said.js", "profile.js", "datarules-check-result-said.js", "datarules.js", "ingest.js", "sources-columns-changes-headings.js", "sources.js", "formula.js", "cells-table-rules.js", "cells.js", "grid.js", "views/lib/widgets/ledger.js", "sheetface.js"].forEach((f) => { if (fs.existsSync(path.join(ROOT, "templates", ...f.split("/")))) new Function(src("templates", ...f.split("/")))(); });
+ const P = globalThis.PORTAL, IN = P.ingest, S = P.sources, copy = (v) => JSON.parse(J(v)), KINDS = { Name: "dim", Look: "dim", Sales: "sum" };
+ 
+ // ---- the files: the amount held (`a`), another (`b`), words; each as a workbook writes it, as a workbook's plain cell, as a list's bare figure, as a list's figure with its sign, as a list's own way (10.50, 25.0%)
+diff -ru '--unified=0' tools/check-newer.mjs /tmp/claude-0/s/159886046245/scratchpad/pat2/old-studio/tools/check-newer.mjs
+--- tools/check-newer.mjs	2026-12-30 02:03:50.948198797 +0000
++++ /tmp/claude-0/s/159886046245/scratchpad/pat2/old-studio/tools/check-newer.mjs	2026-12-30 03:00:08.958201639 +0000
+@@ -12,7 +12,7 @@
+ const read = (...p) => fs.readFileSync(path.join(ROOT, ...p), "utf8"), J = JSON.stringify;
+ globalThis.window = globalThis; globalThis.PORTAL = {};
+ const SRC = read("templates", "newer.js"), code = SRC.replace(/^\s*\/\/.*$/gm, "");
+-for (const f of ["exact.js", "exact.for-ground-counting.js", "ingest.js", "profile-findings-facts-said.js", "profile.js", "sources.js", "versions.js"]) new Function(read("templates", f))();
++for (const f of ["exact.js", "exact.for-ground-counting.js", "ingest.js", "profile-findings-facts-said.js", "profile.js", "sources-columns-changes-headings.js", "sources.js", "versions-rows-columns-two.js", "versions.js"]) new Function(read("templates", f))();
+ new Function("PORTAL", read("templates", "views", "lib", "widgets", "ledger.js"))(PORTAL);
+ new Function(read("templates", "newer-sentences-three-languages.js") + SRC)();
+ const N = PORTAL.newer, F = PORTAL.profile, S = PORTAL.sources, V = PORTAL.versions, IN = PORTAL.ingest, LG = PORTAL.ledger;
+diff -ru '--unified=0' tools/check-notice.mjs /tmp/claude-0/s/159886046245/scratchpad/pat2/old-studio/tools/check-notice.mjs
+--- tools/check-notice.mjs	2026-12-30 02:03:50.948198797 +0000
++++ /tmp/claude-0/s/159886046245/scratchpad/pat2/old-studio/tools/check-notice.mjs	2026-12-30 03:00:08.991475660 +0000
+@@ -8,8 +8,8 @@
+ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
+ let bad = 0; const check = (ok, name, said) => { console.log((ok ? "  ok    " : "  FAIL  ") + name + (ok || !said ? "" : "  (" + said + ")")); if (!ok) bad++; };
+ const SRC = fs.readFileSync(path.join(ROOT, "templates", "notice.js"), "utf8"), W = {};
+-new Function("window", "globalThis", fs.readFileSync(path.join(ROOT, "templates", "notice-sentence-language.js"), "utf8") + SRC)(W, W);
+-const N = W.PORTAL.notice, J = JSON.stringify, pure = SRC.slice(0, SRC.indexOf("// ---- the drawing"));
++new Function("window", "globalThis", fs.readFileSync(path.join(ROOT, "templates", "notice-sentence-language.js"), "utf8") + fs.readFileSync(path.join(ROOT, "templates", "notice-counts-spike-record.js"), "utf8") + SRC)(W, W);
++const N = W.PORTAL.notice, J = JSON.stringify, pure = fs.readFileSync(path.join(ROOT, "..", "packages", "ground-counting", "src", "notice-counts-spike-record.ts"), "utf8") + SRC.slice(0, SRC.indexOf("// ---- the drawing"));
+ new Function("window", "globalThis", fs.readFileSync(path.join(ROOT, "templates", "register-json-sentence-patterns-names.js"), "utf8"))(W, W);
+ const REG = { frames: W.PORTAL.cutRegisterJsonSentencePatternsNames.REGISTER_FRAMES };
+ const months = (n) => Array.from({ length: n }, (_, i) => "2026-" + String(i + 1).padStart(2, "0"));
+diff -ru '--unified=0' tools/check-profile.mjs /tmp/claude-0/s/159886046245/scratchpad/pat2/old-studio/tools/check-profile.mjs
+--- tools/check-profile.mjs	2026-12-30 02:03:50.952198797 +0000
++++ /tmp/claude-0/s/159886046245/scratchpad/pat2/old-studio/tools/check-profile.mjs	2026-12-30 03:00:08.961986339 +0000
+@@ -18,7 +18,7 @@
+ new Function(read("templates", "exact.js"))(); new Function(read("templates", "exact.for-ground-counting.js"))();
+ new Function(read("templates", "ingest.js"))();
+ new Function(read("templates", "profile-findings-facts-said.js") + SRC)();
+-new Function(read("templates", "sources.js"))();
++new Function(read("templates", "sources-columns-changes-headings.js") + read("templates", "sources.js"))();
+ const P = PORTAL.profile, IN = PORTAL.ingest;
+ check(!/\b(document|localStorage|querySelector|addEventListener|Date|performance|setTimeout|fetch)\b/.test(code), "the part names no page, no screen, no store and no clock");
+ 
+diff -ru '--unified=0' tools/check-rowsadded.mjs /tmp/claude-0/s/159886046245/scratchpad/pat2/old-studio/tools/check-rowsadded.mjs
+--- tools/check-rowsadded.mjs	2026-12-30 02:03:50.952198797 +0000
++++ /tmp/claude-0/s/159886046245/scratchpad/pat2/old-studio/tools/check-rowsadded.mjs	2026-12-30 03:00:08.963274750 +0000
+@@ -4,7 +4,7 @@
+ import fs from "node:fs"; import path from "node:path"; import { execFileSync } from "node:child_process"; import { fileURLToPath } from "node:url"; import { write as bookOf, put } from "./workbooks.mjs";
+ const HERE = path.join(path.dirname(fileURLToPath(import.meta.url)), ".."), src = (...p) => fs.readFileSync(path.join(HERE, ...p), "utf8"), J = JSON.stringify;
+ globalThis.window = globalThis; globalThis.PORTAL = { theme: JSON.parse(src("themes", "house.json")), SIGNS: JSON.parse(/PORTAL\.SIGNS = (\{[^;]*\});/.exec(src("templates", "shell.html"))[1]) };
+-["exact.js", "names.js", "filters-filter-said-words.js", "filters.js", "profile-findings-facts-said.js", "profile.js", "ingest.js", "sources.js", "formula.js", "cells-table-rules.js", "cells.js", "grid.js", "views/lib/widgets/ledger.js", "sheetface.js"].forEach((f) => new Function(src("templates", ...f.split("/")))());
++["exact.js", "names.js", "filters-filter-said-words.js", "filters.js", "profile-findings-facts-said.js", "profile.js", "ingest.js", "sources-columns-changes-headings.js", "sources.js", "formula.js", "cells-table-rules.js", "cells.js", "grid.js", "views/lib/widgets/ledger.js", "sheetface.js"].forEach((f) => new Function(src("templates", ...f.split("/")))());
+ new Function(execFileSync(process.env.PYTHON || "python3", ["-m", "engine.parts", "canvas.js"], { cwd: HERE, encoding: "utf8", maxBuffer: 1 << 27 }))();
+ const P = globalThis.PORTAL, IN = P.ingest, S = P.sources, PG = IN.page, money = (v) => ({ v, s: "money" }), pct = (v) => ({ v, s: "pct" }), hour = (v) => ({ v, s: "hours" });
+ // a newer file is read by what the source has, as the app reads it (`tbMeet` of templates/shell/documents.js)
+diff -ru '--unified=0' tools/check-sheetface.mjs /tmp/claude-0/s/159886046245/scratchpad/pat2/old-studio/tools/check-sheetface.mjs
+--- tools/check-sheetface.mjs	2026-12-30 02:03:50.992198799 +0000
++++ /tmp/claude-0/s/159886046245/scratchpad/pat2/old-studio/tools/check-sheetface.mjs	2026-12-30 03:00:08.965694911 +0000
+@@ -12,7 +12,7 @@
+ const read = (...p) => fs.readFileSync(path.join(ROOT, ...p), "utf8"), J = JSON.stringify;
+ globalThis.window = globalThis; globalThis.PORTAL = {}; globalThis.localStorage = { getItem: () => null, setItem() {}, removeItem() {} };
+ new Function(fs.readFileSync(path.join(ROOT, "templates", "cells-table-rules.js"), "utf8") + execFileSync(process.env.PYTHON || "python3", ["-m", "engine.parts", "canvas.js"], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 27 }))();
+-for (const f of [["exact.js"], ["exact.for-ground-counting.js"], ["names.js"], ["profile.js"], ["grid.js"], ["views", "lib", "widgets", "ledger.js"], ["ingest.js"], ["sources.js"], ["sheetface.js"]]) new Function(read("templates", ...f))();
++for (const f of [["exact.js"], ["exact.for-ground-counting.js"], ["names.js"], ["profile.js"], ["grid.js"], ["views", "lib", "widgets", "ledger.js"], ["ingest.js"], ["sources-columns-changes-headings.js"], ["sources.js"], ["sheetface.js"]]) new Function(read("templates", ...f))();
+ const P = PORTAL, X = P.cells, G = P.grid, S = P.sources, IN = P.ingest, SRC = read("templates", "sheetface.js");
+ check(!/document\.|querySelector|localStorage|Date\.now|setTimeout|addEventListener/.test(SRC.replace(/^\s*\/\/.*$/gm, "")), "the rules name no screen, no store and no clock");
+ 
+diff -ru '--unified=0' tools/check-sheetorder.mjs /tmp/claude-0/s/159886046245/scratchpad/pat2/old-studio/tools/check-sheetorder.mjs
+--- tools/check-sheetorder.mjs	2026-12-30 02:03:50.992198799 +0000
++++ /tmp/claude-0/s/159886046245/scratchpad/pat2/old-studio/tools/check-sheetorder.mjs	2026-12-30 03:00:08.966229393 +0000
+@@ -9,7 +9,7 @@
+ let bad = 0, n = 0; const check = (ok, name, said) => { n++; console.log((ok ? "  ok    " : "  FAIL  ") + name + (ok || said === undefined ? "" : "  (" + said + ")")); if (!ok) bad++; }, J = JSON.stringify, read = (...p) => fs.readFileSync(path.join(ROOT, ...p), "utf8");
+ const BOX = {}; globalThis.window = globalThis; globalThis.PORTAL = {}; globalThis.localStorage = { getItem: (k) => (k in BOX ? BOX[k] : null), setItem(k, v) { BOX[k] = String(v); }, removeItem(k) { delete BOX[k]; } };
+ new Function(fs.readFileSync(path.join(ROOT, "templates", "cells-table-rules.js"), "utf8") + execFileSync(process.env.PYTHON || "python3", ["-m", "engine.parts", "canvas.js"], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 27 }))();
+-for (const f of [["exact.js"], ["exact.for-ground-counting.js"], ["names.js"], ["filters-filter-said-words.js"], ["filters.js"], ["profile-findings-facts-said.js"], ["profile.js"], ["grid.js"], ["views", "lib", "widgets", "ledger.js"], ["views", "lib", "widgets", "sviews.js"], ["ingest.js"], ["sources.js"], ["sheetface.js"], ["sortcard.js"], ["sheetviews.js"], ["dyes-colour-name-shade.js"], ["dyes-sentences-three-languages.js"], ["dyes.js"]]) new Function(read("templates", ...f))();
++for (const f of [["exact.js"], ["exact.for-ground-counting.js"], ["names.js"], ["filters-filter-said-words.js"], ["filters.js"], ["profile-findings-facts-said.js"], ["profile.js"], ["grid.js"], ["views", "lib", "widgets", "ledger.js"], ["views", "lib", "widgets", "sviews.js"], ["ingest.js"], ["sources-columns-changes-headings.js"], ["sources.js"], ["sheetface.js"], ["sortcard-order-begun-laid.js"], ["sortcard.js"], ["sheetviews.js"], ["dyes-colour-name-shade.js"], ["dyes-sentences-three-languages.js"], ["dyes.js"]]) new Function(read("templates", ...f))();
+ const P = PORTAL, X = P.cells, S = P.sources, IN = P.ingest, SC = P.sortcard, SV = P.sheetviews;
+ const LEV = [["No", "Priority", "Region", "Amount"], ["1", "Low", "North", "5"], ["2", "High", "South", "7"], ["3", "", "North", "9"], ["4", "Medium", "North", ""], ["5", "High", "North", "7"], ["6", "Low", "North", "8"], ["7", "High", "North", "2"]];
+ const csv = (rows) => new TextEncoder().encode(rows.map((r) => r.join(",")).join("\n") + "\n");
+diff -ru '--unified=0' tools/check-sources.mjs /tmp/claude-0/s/159886046245/scratchpad/pat2/old-studio/tools/check-sources.mjs
+--- tools/check-sources.mjs	2026-12-30 02:03:50.996198799 +0000
++++ /tmp/claude-0/s/159886046245/scratchpad/pat2/old-studio/tools/check-sources.mjs	2026-12-30 03:00:08.995167922 +0000
+@@ -7,7 +7,7 @@
+ let bad = 0; const check = (ok, name, extra) => { if (!ok) bad++; console.log((ok ? "  ok    " : "  FAIL  ") + name + (extra ? "  (" + extra + ")" : "")); };
+ const ctx = { window: {} }; vm.createContext(ctx);
+ vm.runInContext(fs.readFileSync(path.join(ROOT, "templates", "watch.js"), "utf8"), ctx);
+-vm.runInContext(fs.readFileSync(path.join(ROOT, "templates", "sources.js"), "utf8"), ctx);
++["sources-columns-changes-headings.js", "sources.js"].forEach((f) => vm.runInContext(fs.readFileSync(path.join(ROOT, "templates", f), "utf8"), ctx));
+ ctx.PORTAL = ctx.window.PORTAL; ["exact.js", "exact.for-ground-counting.js", "profile-findings-facts-said.js", "profile.js", path.join("views", "lib", "widgets", "inserts.js")].forEach((f) => vm.runInContext(fs.readFileSync(path.join(ROOT, "templates", f), "utf8"), ctx));      // the one profile and the chart a column makes (step DA3e)
+ // what a rule takes up of a list, counted (never timed: a loaded machine is no fault of the rule): `n` how many times, `most` the furthest one
+ const tally = (a) => { const t = { n: 0, most: -1 }; t.list = new Proxy(a, { get: (o, k) => { if (typeof k === "string" && /^\d+$/.test(k)) { t.n++; t.most = Math.max(t.most, +k); } return o[k]; } }); return t; };
+@@ -75,7 +75,7 @@
+     { id: "c4", name: "Lost", kind: "group", of: "nowhere" }, { id: "c5", name: "Twice", kind: "calc", a: "sales", num: 2, op: "*" }, { id: "", name: "x", kind: "group", of: "region" }] };
+ const baseWas = J(base), dv = S.derive(base);
+ // (step RF2, points F317 and F319) a calculated column named as a rate is averaged by the reader's own rule, what it is made of asked first; any other adds up as before; a division by nothing has no value
+-{ const c2 = { TextDecoder, PORTAL: {} }; c2.window = c2; vm.createContext(c2); ["ingest.js", "sources.js"].forEach((f) => vm.runInContext(fs.readFileSync(path.join(ROOT, "templates", f), "utf8"), c2)); const D = c2.window.PORTAL.sources.derive;
++{ const c2 = { TextDecoder, PORTAL: {} }; c2.window = c2; vm.createContext(c2); ["ingest.js", "sources-columns-changes-headings.js", "sources.js"].forEach((f) => vm.runInContext(fs.readFileSync(path.join(ROOT, "templates", f), "utf8"), c2)); const D = c2.window.PORTAL.sources.derive;
+   const src = () => ({ title: "T", cols: ["m0", "m1", "m2", "m3"], dims: {}, sums: ["m0", "m1", "m2", "m3"], avg: ["m1", "m3"], labels: { m0: "Sales", m1: "Price", m2: "Cost", m3: "Score" }, month: "", rows: [[10, 2, 4, 1], [null, 4, 1, 2], [6, 0, 0, 0], [0, 5, 5, 5], [-8, 4, 2, 0]] });
+   const K = (name, op, b, a) => { const d = Object.assign(src(), { calc: [{ id: "c1", name, kind: "calc", a: a || "m0", op, b, num: 2 }] }), was = J(d), o = D(d); return (o.avg.includes("fc1") ? "avg" : o.sums.includes("fc1") ? "sum" : "none") + (J(d) === was ? "" : " changed"); };
+   const got = [K("Margin %", "/", "m2"), K("Conversion rate", "/", ""), K("Worth", "*", "m1"), K("Price times Units", "*", "m0", "m1"), K("Price fois Units", "*", "m0", "m1"), K("Price por Units", "*", "m0", "m1"), K("Price times 1.2", "*", "", "m1"), K("Margin", "-", "m2"), K("Margin", "+", "m2"), K("Margin %", "-", "m2"), K("Margin in percent", "-", "m2"), K("Price minus Score", "-", "m3", "m1"), K("Margin", "/", "m2"), K("Left", "-", "m2"), K("Share %", "/", "m2"), K("Weight %", "/", ""), K("Growth %", "/", "")];
+@@ -89,7 +89,7 @@
+   const by = D(Object.assign(src(), { calc: [{ id: "c1", name: "Ratio", kind: "calc", a: "m0", op: "/", b: "m1", num: null }] })).rows.map((r) => r[4]);
+   check(J(by) === J([5, null, null, 0, -2]), "RF2: a column of one's own that divides by 0 has no value there, an empty cell none either; 0 divided by 5 stays 0 (F319)", J(by)); }
+ // (step R-Total-1, points F458 and F444, decision 10205) a figure of one's own is what a person chose for it: before the reader's rule, never instead of it where nobody chose
+-{ const c3 = { TextDecoder, PORTAL: {} }; c3.window = c3; vm.createContext(c3); ["ingest.js", "sources.js"].forEach((f) => vm.runInContext(fs.readFileSync(path.join(ROOT, "templates", f), "utf8"), c3)); const S3 = c3.window.PORTAL.sources;
++{ const c3 = { TextDecoder, PORTAL: {} }; c3.window = c3; vm.createContext(c3); ["ingest.js", "sources-columns-changes-headings.js", "sources.js"].forEach((f) => vm.runInContext(fs.readFileSync(path.join(ROOT, "templates", f), "utf8"), c3)); const S3 = c3.window.PORTAL.sources;
+   const src = (calc, tot, more) => Object.assign({ title: "T", cols: ["d0", "m0", "m1"], dims: { d0: ["N", "S"] }, sums: ["m0", "m1"], labels: { d0: "Region", m0: "Part", m1: "Half" }, month: "", rows: [[0, 100, 2], [0, 60, 2], [1, 40, 2]], calc, made: { c1: [50, 30, 20], c2: [5, 3, 2] } }, tot ? { look: { tot } } : {}, more);
+   const is = (d) => { const o = S3.derive(d); return (o.sums.filter((k) => /^f/.test(k)).map((k) => k + ":" + ((o.avg || []).includes(k) ? "avg" : "sum")).join(" ")) + ((o.filed || {}).fc1 ? " %" : ""); };
+   const fm = (is, name) => [{ id: "c1", name: name || "Share %", kind: "fm", fm: "={m0}/{m1}", is: is || "sum" }], old = [{ id: "c1", name: "Share %", kind: "calc", a: "m0", op: "/", b: "m1", num: null }], two = fm().concat([{ id: "c2", name: "Margin", kind: "fm", fm: "={m0}-{fc1}", is: "sum" }]);
+@@ -101,7 +101,7 @@
+   check(kd("fc1") === "sum*,avg,div" && kd("gc5") === null && kd("m0") === "month,dim,sum*,avg,off", "R-Total-1: the card of a figure of one's own offers the two kinds of a figure and, as a division, the third, a grouping of one's own none, a file's column all five", J([kd("fc1"), kd("gc5"), kd("m0")])); }
+ // (step R-Total-2, point F459, decision 10235) a column made a per cent by an act on its whole form is averaged: the look notes the act (`per`), the record's `avg` says it to whoever asks, and it is written nowhere else.
+ // Every order of four acts is counted through by tools/check-totalacts.mjs; here the rule alone, a value at a time
+-{ const c4 = { TextDecoder, PORTAL: {} }; c4.window = c4; vm.createContext(c4); ["ingest.js", "sources.js"].forEach((f) => vm.runInContext(fs.readFileSync(path.join(ROOT, "templates", f), "utf8"), c4)); const S4 = c4.window.PORTAL.sources, I4 = c4.window.PORTAL.ingest.page, PC = { nf: { k: "pct", d: 0 } };
++{ const c4 = { TextDecoder, PORTAL: {} }; c4.window = c4; vm.createContext(c4); ["ingest.js", "sources-columns-changes-headings.js", "sources.js"].forEach((f) => vm.runInContext(fs.readFileSync(path.join(ROOT, "templates", f), "utf8"), c4)); const S4 = c4.window.PORTAL.sources, I4 = c4.window.PORTAL.ingest.page, PC = { nf: { k: "pct", d: 0 } };
+   const rec = (look, more) => Object.assign({ cols: ["d0", "m0", "m1", "m2"], dims: { d0: ["N"] }, sums: ["m0", "m1", "m2"], labels: { d0: "Region", m0: "Growth", m1: "Price", m2: "Units" }, avg: ["m1"], look, rows: [[0, 0.1, 2, 3]] }, more), said = (d) => [(d.avg || []).slice().sort().join(), J(d.kinds || 0), J((d.look || {}).per || 0)].join(" ").replace(/"/g, ""), go = (d, look, same) => S4.perLaid(d, look, same) + " " + said(d);
+   const got = [go(rec({}), { per: { m0: 1 }, wear: { m0: PC } }, true), go(rec({ per: { m0: 1 } }, { avg: ["m0", "m1"] }), {}, true), go(rec({ per: { m0: 1 } }, { avg: ["m0", "m1"] }), { per: { m0: 1 } }, true), go(rec({}), { wear: { m0: PC } }, true), go(rec({}), { per: { m1: 1, d0: 1, m9: 1 } }, true), go(rec({}, { kinds: { Growth: "sum" } }), { per: { m0: 1 } }, true), go(rec({ per: { m0: 2 } }, { kinds: { Growth: "sum" } }), { per: { m0: 1 } }, true), go(rec({}, { kinds: { Growth: "sum" } }), { per: { m0: 3 } }, true), go(rec({}), { per: { m0: 2 } }), go(rec({}), { per: { fc1: 1 } }, true), go(rec({}), { per: { fc1: 1 }, tot: { fc1: "sum" } }, true)];
+   check(J(got) === J(["true m0,m1 0 {m0:1}", "true m1 0 0", "false m0,m1 0 {m0:1}", "false m1 0 0", "false m1 0 0", "false m1 {Growth:sum} 0", "true m0,m1 {Growth:sum} {m0:3}", "false m1 {Growth:sum} 0", "false m1 0 0", "true m1 0 {fc1:1}", "false m1 0 0"]), "R-Total-2: the act laid on and taken off; a per cent kept before it, a column averaged by itself and one that is no figure need none; a kind chosen by hand stands over it, what Add wrote down does not", J(got));
+@@ -113,7 +113,7 @@
+   check(J([own({}), own({ per: { fc1: 1 } }), own({ per: { fc1: 1 }, tot: { fc1: "sum" } })]) === J(["", "fc1", ""]), "R-Total-2: a calculated column the same, by the one question whether it is averaged", J([own({}), own({ per: { fc1: 1 } })])); }
+ // what the act set never outlives it: through a Save, a newer file, a heading typed anew (its column has another key then) and a file without the column, by the two doors a source's rows come in by; the per cent taken off, nothing of it is left
+ { const c5 = { TextDecoder, TextEncoder, URL, setTimeout, clearTimeout, PORTAL: { SIGNS: JSON.parse(/PORTAL\.SIGNS = (\{[^;]*\});/.exec(fs.readFileSync(path.join(ROOT, "templates", "shell.html"), "utf8"))[1]) } }; c5.window = c5; vm.createContext(c5);
+-  ["exact.js", "exact.for-ground-counting.js", "names.js", "filters-filter-said-words.js", "filters.js", "profile-findings-facts-said.js", "profile.js", "ingest.js", "sources.js", "formula.js"].forEach((f) => vm.runInContext(fs.readFileSync(path.join(ROOT, "templates", f), "utf8"), c5)); const I5 = c5.PORTAL.ingest, S5 = c5.PORTAL.sources;
++  ["exact.js", "exact.for-ground-counting.js", "names.js", "filters-filter-said-words.js", "filters.js", "profile-findings-facts-said.js", "profile.js", "ingest.js", "sources-columns-changes-headings.js", "sources.js", "formula.js"].forEach((f) => vm.runInContext(fs.readFileSync(path.join(ROOT, "templates", f), "utf8"), c5)); const I5 = c5.PORTAL.ingest, S5 = c5.PORTAL.sources;
+   const bytes = (l) => new TextEncoder().encode(l.join("\n") + "\n"), keyOf = (d, n) => d.cols.find((k) => d.labels[k] === n), per = (d, look, names) => { const l = Object.assign({}, look); delete l.per; if (names.length) l.per = Object.fromEntries(names.map((n) => [keyOf(d, n), 1])); return S5.look.clean(l, d.cols); };
+   const says5 = (d) => d.cols.slice(1).map((k) => d.labels[k] + " " + (!d.sums.includes(k) ? "dim" : (d.avg || []).includes(k) ? "avg" : "sum")).join(", ") + (d.kinds ? ", kept " + Object.keys(d.kinds).map((k) => k + " " + d.kinds[k]).join(" ") : "");
+   const DO = { look: async (d, names) => { const n = Object.assign({}, d); S5.perLaid(n, per(n, d.look, names), true); return n; },
+@@ -827,6 +827,6 @@
+ }
+ 
+ // 5. pure: no page, no screen
+-const src = fs.readFileSync(path.join(ROOT, "templates", "sources.js"), "utf8");
++const src = fs.readFileSync(path.join(ROOT, "..", "packages", "ground-counting", "src", "sources-columns-changes-headings.ts"), "utf8") + fs.readFileSync(path.join(ROOT, "templates", "sources.js"), "utf8");
+ check(!/document\.|querySelector|localStorage|addEventListener|location\./.test(src), "the rules name no screen and touch no browser");
+ console.log(bad ? bad + " check(s) failed" : "All checks passed"); process.exit(bad ? 1 : 0);
+diff -ru '--unified=0' tools/check-srctabs.mjs /tmp/claude-0/s/159886046245/scratchpad/pat2/old-studio/tools/check-srctabs.mjs
+--- tools/check-srctabs.mjs	2026-12-30 02:03:50.996198799 +0000
++++ /tmp/claude-0/s/159886046245/scratchpad/pat2/old-studio/tools/check-srctabs.mjs	2026-12-30 03:00:08.977748955 +0000
+@@ -13,7 +13,7 @@
+ globalThis.window = globalThis; globalThis.PORTAL = { theme: JSON.parse(read("themes", "house.json")) }; if (typeof globalThis.addEventListener !== "function") globalThis.addEventListener = () => {};
+ // the canvas, whose first part is the one formula engine (step MS1b: a workbook's formulas become the app's own by its rule), read as the page reads it
+ new Function(fs.readFileSync(path.join(ROOT, "templates", "cells-table-rules.js"), "utf8") + execFileSync(process.env.PYTHON || "python3", ["-m", "engine.parts", "canvas.js"], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 27 }))();
+-["fpicks-functions-do-examples.js", "fpicks.js", "ingest.js", "sources.js", "datarules-check-result-said.js", "datarules.js", "views/lib/kpihost.js"].forEach((f) => new Function(read("templates", ...f.split("/")))());
++["fpicks-functions-do-examples.js", "fpicks.js", "ingest.js", "sources-columns-changes-headings.js", "sources.js", "datarules-check-result-said.js", "datarules.js", "views/lib/kpihost.js"].forEach((f) => new Function(read("templates", ...f.split("/")))());
+ const IN = PORTAL.ingest, S = PORTAL.sources, T = S.tabs, C = JSON.parse(read("tests", "sheets_cases.json")), by = {}; C.cases.forEach((c) => { by[c.id] = c; });
+ const bytes = (list) => book(sheetsOf(list), C.tables), sheets = async (list, map) => IN.sheets("book.xlsx", bytes(list), map);
+ const headsOf = (d) => d.cols.map((k) => d.labels[k]);
+diff -ru '--unified=0' tools/check-thennow.mjs /tmp/claude-0/s/159886046245/scratchpad/pat2/old-studio/tools/check-thennow.mjs
+--- tools/check-thennow.mjs	2026-12-30 02:03:50.996198799 +0000
++++ /tmp/claude-0/s/159886046245/scratchpad/pat2/old-studio/tools/check-thennow.mjs	2026-12-30 03:00:08.991553624 +0000
+@@ -7,8 +7,8 @@
+ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
+ let bad = 0; const check = (ok, name, said) => { console.log((ok ? "  ok    " : "  FAIL  ") + name + (ok || !said ? "" : "  (" + said + ")")); if (!ok) bad++; };
+ const SRC = fs.readFileSync(path.join(ROOT, "templates", "thennow.js"), "utf8"), W = {};
+-new Function("window", "globalThis", SRC)(W, W);
+-const T = W.PORTAL.thenNow, J = JSON.stringify, pure = SRC.slice(0, SRC.indexOf("// ---- the drawing"));
++new Function("window", "globalThis", fs.readFileSync(path.join(ROOT, "templates", "thennow-years-months-may.js"), "utf8") + SRC)(W, W);
++const T = W.PORTAL.thenNow, J = JSON.stringify, pure = fs.readFileSync(path.join(ROOT, "..", "packages", "ground-counting", "src", "thennow-years-months-may.ts"), "utf8") + SRC.slice(0, SRC.indexOf("// ---- the drawing"));
+ check(!/\b(document|localStorage|querySelector|addEventListener|Date|Math\.random)\b/.test(pure.replace(/^\s*\/\/.*$/gm, "")), "the pure rules name no page, no screen, no store, no clock and no chance");
+ check(J(T.clean({ a: "2025", b: "2026-03", c: 1 })) === J({ a: "2025", b: "2026-03" }) && J(T.clean({ a: "x", b: "2025" })) === J({ b: "2025" }) && J(T.clean(1)) === "{}" && T.clean("x") === null && J(T.clean({ a: "2025", b: "2025" })) === J({ a: "2025" }), "clean: a month or a year each; anything else dropped; the same period twice once");
+ const M2 = ["2025-01", "2025-02", "2026-01", "2026-03"], M1 = ["2026-03", "2026-01", "2026-02"];
+diff -ru '--unified=0' tools/check-timeplay.mjs /tmp/claude-0/s/159886046245/scratchpad/pat2/old-studio/tools/check-timeplay.mjs
+--- tools/check-timeplay.mjs	2026-12-30 02:03:50.996198799 +0000
++++ /tmp/claude-0/s/159886046245/scratchpad/pat2/old-studio/tools/check-timeplay.mjs	2026-12-30 03:00:08.991632444 +0000
+@@ -7,8 +7,8 @@
+ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
+ let bad = 0; const check = (ok, name, said) => { console.log((ok ? "  ok    " : "  FAIL  ") + name + (ok || !said ? "" : "  (" + said + ")")); if (!ok) bad++; };
+ const SRC = fs.readFileSync(path.join(ROOT, "templates", "timeplay.js"), "utf8"), W = {};
+-new Function("window", "globalThis", SRC)(W, W);
+-const T = W.PORTAL.timePlay, J = JSON.stringify, pure = SRC.slice(0, SRC.indexOf("// ---- the drawing"));
++new Function("window", "globalThis", fs.readFileSync(path.join(ROOT, "templates", "timeplay-months-frame-shows.js"), "utf8") + SRC)(W, W);
++const T = W.PORTAL.timePlay, J = JSON.stringify, pure = fs.readFileSync(path.join(ROOT, "..", "packages", "ground-counting", "src", "timeplay-months-frame-shows.ts"), "utf8") + SRC.slice(0, SRC.indexOf("// ---- the drawing"));
+ check(!/\b(document|localStorage|querySelector|addEventListener|Date|setTimeout|Math\.random)\b/.test(pure.replace(/^\s*\/\/.*$/gm, "")), "the pure rules name no page, no screen, no store, no clock and no chance");
+ check(J(T.clean(1)) === "{}" && J(T.clean({ s: 2, x: 1 })) === J({ s: 2 }) && J(T.clean({ s: 1 })) === "{}" && J(T.clean({ s: 7 })) === "{}" && T.clean("x") === null && T.clean(null) === null, "clean: a speed offered kept (the one used when none is said dropped); anything else dropped");
+ check(T.S0 === 1 && T.secs({}) === 1 && T.secs({ s: 0.5 }) === 0.5 && T.secs(null) === 1, "secs: about one second a month when none is said (the owner's choice, observation 158)");
+diff -ru '--unified=0' tools/check-totalacts.mjs /tmp/claude-0/s/159886046245/scratchpad/pat2/old-studio/tools/check-totalacts.mjs
+--- tools/check-totalacts.mjs	2026-12-30 02:03:50.996198799 +0000
++++ /tmp/claude-0/s/159886046245/scratchpad/pat2/old-studio/tools/check-totalacts.mjs	2026-12-30 03:00:08.982535606 +0000
+@@ -12,7 +12,7 @@
+ const src = (...p) => fs.readFileSync(path.join(ROOT, ...p), "utf8"), box = vm.createContext({ console, TextEncoder, TextDecoder, setTimeout, clearTimeout, performance, Blob }); box.window = box; box.localStorage = { getItem: () => null, setItem() {}, removeItem() {} }; box.addEventListener = () => {}; box.document = { addEventListener() {}, hidden: false };
+ box.HOUSE = src("themes", "house.json"); box.SG = /PORTAL\.SIGNS = (\{[^;]*\});/.exec(src("templates", "shell.html"))[1]; vm.runInContext("PORTAL = { theme: JSON.parse(HOUSE), SIGNS: JSON.parse(SG) };", box);
+ vm.runInContext(fs.readFileSync(path.join(ROOT, "templates", "cells-table-rules.js"), "utf8") + execFileSync(process.env.PYTHON || "python3", ["-m", "engine.parts", "canvas.js"], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 27 }), box, { filename: "canvas.js" });
+-["exact.js", "names.js", "filters-filter-said-words.js", "filters.js", "profile-findings-facts-said.js", "profile.js", "grid.js", "views/lib/widgets/ledger.js", "ingest.js", "sources.js", "sheetface.js", "unsaved.js", "howmade.js"].forEach((f) => { if (fs.existsSync(path.join(ROOT, "templates", f))) vm.runInContext("(function () {" + src("templates", f) + "\n})();", box, { filename: f }); });
++["exact.js", "names.js", "filters-filter-said-words.js", "filters.js", "profile-findings-facts-said.js", "profile.js", "grid.js", "views/lib/widgets/ledger.js", "ingest.js", "sources-columns-changes-headings.js", "sources.js", "sheetface.js", "unsaved.js", "howmade.js"].forEach((f) => { if (fs.existsSync(path.join(ROOT, "templates", f))) vm.runInContext("(function () {" + src("templates", f) + "\n})();", box, { filename: f }); });
+ const P = box.PORTAL, X = P.cells, S = P.sources, IN = P.ingest, U = P.unsaved, ID = "ab12cd34", DATA = src("templates", "views", "data.js"), part = (re) => (re.exec(DATA) || [""])[0], inBox = (args, body) => vm.runInContext("(function (" + args + ") {" + body + "})", box);
+ const laidOf = inBox("S", part(/ {2}function looksLaid\([\s\S]*?\n {2}}/) + part(/ {2}function looksOf\(.*/) + "; return { laid: looksLaid, of: looksOf };")(S), older = inBox("F, S, raw, cols", part(/var KO = new WeakMap\(\)[\s\S]*?(?=\n {4}PORTAL\.cells\.averages\()/) + "; return kindIn;");      // (a checkout whose page still says itself what a column is)
+ 
+diff -ru '--unified=0' tools/check-twice.mjs /tmp/claude-0/s/159886046245/scratchpad/pat2/old-studio/tools/check-twice.mjs
+--- tools/check-twice.mjs	2026-12-30 02:03:50.996198799 +0000
++++ /tmp/claude-0/s/159886046245/scratchpad/pat2/old-studio/tools/check-twice.mjs	2026-12-30 03:00:08.984110298 +0000
+@@ -12,7 +12,7 @@
+ const src = (...p) => fs.readFileSync(path.join(ROOT, ...p), "utf8"), box = vm.createContext({ console, TextEncoder, TextDecoder, setTimeout, clearTimeout, performance, Blob, Response, DecompressionStream, DOMParser: undefined }); box.window = box; box.localStorage = { getItem: () => null, setItem() {}, removeItem() {} }; box.addEventListener = () => {}; box.document = { addEventListener() {}, hidden: false };
+ box.HOUSE = src("themes", "house.json"); box.SG = /PORTAL\.SIGNS = (\{[^;]*\});/.exec(src("templates", "shell.html"))[1]; vm.runInContext("PORTAL = { theme: JSON.parse(HOUSE), SIGNS: JSON.parse(SG) };", box);
+ vm.runInContext(fs.readFileSync(path.join(ROOT, "templates", "cells-table-rules.js"), "utf8") + execFileSync(process.env.PYTHON || "python3", ["-m", "engine.parts", "canvas.js"], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 27 }), box, { filename: "canvas.js" });
+-["exact.js", "exact.for-ground-counting.js", "names.js", "filters-filter-said-words.js", "filters.js", "profile-findings-facts-said.js", "profile.js", "grid.js", "views/lib/widgets/ledger.js", "morefns.js", "fillfns.js", "ingest.js", "sources.js", "sheetface.js", "fpicks-functions-do-examples.js", "fpicks.js"].forEach((f) => vm.runInContext("(function () {" + src("templates", f) + "\n})();", box, { filename: f }));
++["exact.js", "exact.for-ground-counting.js", "names.js", "filters-filter-said-words.js", "filters.js", "profile-findings-facts-said.js", "profile.js", "grid.js", "views/lib/widgets/ledger.js", "morefns.js", "fillfns.js", "ingest.js", "sources-columns-changes-headings.js", "sources.js", "sheetface.js", "fpicks-functions-do-examples.js", "fpicks.js"].forEach((f) => vm.runInContext("(function () {" + src("templates", f) + "\n})();", box, { filename: f }));
+ const P = box.PORTAL, X = P.cells, S = P.sources, IN = P.ingest, A1 = P.formula.addr, ID = "ab12cd34";
+ 
+ // ---- a source as its page opens it, and what is kept of it
+diff -ru '--unified=0' tools/check-unsaved.mjs /tmp/claude-0/s/159886046245/scratchpad/pat2/old-studio/tools/check-unsaved.mjs
+--- tools/check-unsaved.mjs	2026-12-30 02:03:50.996198799 +0000
++++ /tmp/claude-0/s/159886046245/scratchpad/pat2/old-studio/tools/check-unsaved.mjs	2026-12-30 03:00:08.985070294 +0000
+@@ -11,7 +11,7 @@
+ const read = (...p) => fs.readFileSync(path.join(ROOT, ...p), "utf8"), J = JSON.stringify;
+ globalThis.window = globalThis; globalThis.PORTAL = {}; globalThis.localStorage = { getItem: () => null, setItem() {}, removeItem() {} };
+ new Function(fs.readFileSync(path.join(ROOT, "templates", "cells-table-rules.js"), "utf8") + execFileSync(process.env.PYTHON || "python3", ["-m", "engine.parts", "canvas.js"], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 27 }))();
+-for (const f of [["exact.js"], ["names.js"], ["profile.js"], ["grid.js"], ["views", "lib", "widgets", "ledger.js"], ["ingest.js"], ["sources.js"], ["unsaved.js"]]) new Function(read("templates", ...f))();
++for (const f of [["exact.js"], ["names.js"], ["profile.js"], ["grid.js"], ["views", "lib", "widgets", "ledger.js"], ["ingest.js"], ["sources-columns-changes-headings.js"], ["sources.js"], ["unsaved.js"]]) new Function(read("templates", ...f))();
+ const X = PORTAL.cells, U = PORTAL.unsaved, SRC = read("templates", "unsaved.js");
+ check(!/querySelector|createElement|localStorage|indexedDB|hosts|location\b/.test(SRC.replace(/^\s*\/\/.*$/gm, "")), "the rules and the keeper name no page, no element and no database of their own");
+ const ROWS = [["City", "Units", "Day"], ["Lyon", "4", "15 Mar 2026"], ["Oslo", "6", "16 Mar 2026"], ["Rome", "9", "17 Mar 2026"], ["Bern", "2", "18 Mar 2026"]], sheet = () => X.sheet({ rows: ROWS.map((r) => r.slice()), plain: 1 });
+diff -ru '--unified=0' tools/check-versions.mjs /tmp/claude-0/s/159886046245/scratchpad/pat2/old-studio/tools/check-versions.mjs
+--- tools/check-versions.mjs	2026-12-30 02:03:51.000198800 +0000
++++ /tmp/claude-0/s/159886046245/scratchpad/pat2/old-studio/tools/check-versions.mjs	2026-12-30 03:00:08.991227007 +0000
+@@ -4,8 +4,8 @@
+ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), ".."), read = (f) => fs.readFileSync(path.join(ROOT, "templates", f), "utf8"), J = JSON.stringify;
+ let bad = 0, n = 0; const check = (ok, what) => { n++; if (!ok) { bad++; console.log("NOT SO: " + what); } };
+ const local = {}, box = { console, setTimeout, Date, Math, JSON, IDBKeyRange: { bound: (a, b) => [a, b] }, localStorage: { getItem: (k) => local[k] ?? null, setItem: (k, v) => { local[k] = v; }, removeItem: (k) => { delete local[k]; } } };
+-box.window = box; box.PORTAL = {}; vm.createContext(box); vm.runInContext(read("sources.js"), box); box.PORTAL.formula = { addr: (r, c) => String.fromCharCode(65 + c) + (r + 1), spoken: (t) => t };      // (a cell's letters; what a formula says as it is typed)
+-vm.runInContext(read("versions.js"), box); vm.runInContext(read("versdiff.js"), box);
++box.window = box; box.PORTAL = {}; vm.createContext(box); vm.runInContext(read("sources-columns-changes-headings.js"), box); vm.runInContext(read("sources.js"), box); box.PORTAL.formula = { addr: (r, c) => String.fromCharCode(65 + c) + (r + 1), spoken: (t) => t };      // (a cell's letters; what a formula says as it is typed)
++vm.runInContext(read("versions-rows-columns-two.js"), box); vm.runInContext(read("versions.js"), box); vm.runInContext(read("versdiff-two-states-sheet.js"), box); vm.runInContext(read("versdiff.js"), box);
+ const P = box.PORTAL, V = P.versions, S = P.sources, at = (d, h) => new Date(2026, 11, d, h || 12).toISOString();
+ 
+ // ---- how many are kept
+diff -ru '--unified=0' tools/make-namesdoc.mjs /tmp/claude-0/s/159886046245/scratchpad/pat2/old-studio/tools/make-namesdoc.mjs
+--- tools/make-namesdoc.mjs	2026-12-30 02:03:51.002831961 +0000
++++ /tmp/claude-0/s/159886046245/scratchpad/pat2/old-studio/tools/make-namesdoc.mjs	2026-12-30 03:00:08.987356846 +0000
+@@ -5,7 +5,7 @@
+ import fs from "node:fs"; import path from "node:path"; import { execFileSync } from "node:child_process"; import { fileURLToPath } from "node:url"; import { write as bookOf, put } from "./workbooks.mjs";
+ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), ".."), src = (...p) => fs.readFileSync(path.join(ROOT, ...p), "utf8"), OUT = path.join(ROOT, "tests", "names_doc.json");
+ globalThis.window = globalThis; globalThis.PORTAL = { theme: JSON.parse(src("themes", "house.json")), SIGNS: JSON.parse(/PORTAL\.SIGNS = (\{[^;]*\});/.exec(src("templates", "shell.html"))[1]) };
+-["exact.js", "names.js", "filters-filter-said-words.js", "filters.js", "profile-findings-facts-said.js", "profile.js", "ingest.js", "sources.js", "formula.js", "cells-table-rules.js", "cells.js"].forEach((f) => new Function(src("templates", f))()); new Function(execFileSync(process.env.PYTHON || "python3", ["-m", "engine.parts", "canvas.js"], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 27 }))();
++["exact.js", "names.js", "filters-filter-said-words.js", "filters.js", "profile-findings-facts-said.js", "profile.js", "ingest.js", "sources-columns-changes-headings.js", "sources.js", "formula.js", "cells-table-rules.js", "cells.js"].forEach((f) => new Function(src("templates", f))()); new Function(execFileSync(process.env.PYTHON || "python3", ["-m", "engine.parts", "canvas.js"], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 27 }))();
+ const N = PORTAL.names, IN = PORTAL.ingest, WHEN = "2026-11-02T08:00:00.000Z", PG = "page-namefees", p = (v) => ({ v, s: "pct" }), m = (v) => ({ v, s: "money" }), h = (v) => ({ v, s: "hours" });
+ // per cents with a decimal, so that no share a tile says reads like one; $7.00 beside a plain 7, and $10.504 beside $10.50, in Fee
+ const ROWS = [["Shop", "Rate", "Fee", "Spent", "Way", "Month", "Sales", "Units"],
+diff -ru '--unified=0' tools/sourcekit.mjs /tmp/claude-0/s/159886046245/scratchpad/pat2/old-studio/tools/sourcekit.mjs
+--- tools/sourcekit.mjs	2026-12-30 02:03:51.005892257 +0000
++++ /tmp/claude-0/s/159886046245/scratchpad/pat2/old-studio/tools/sourcekit.mjs	2026-12-30 03:00:08.988748447 +0000
+@@ -4,7 +4,7 @@
+ export function kit(o) {
+   const ROOT = o.root, src = (...p) => fs.readFileSync(path.join(ROOT, "templates", ...p), "utf8");
+   globalThis.window = globalThis; const MINE = globalThis.PORTAL = { theme: JSON.parse(fs.readFileSync(path.join(ROOT, "themes", "house.json"), "utf8")), SIGNS: JSON.parse(/PORTAL\.SIGNS = (\{[^;]*\});/.exec(src("shell.html"))[1]) };
+-  ["exact.js", "names.js", "filters-filter-said-words.js", "filters.js", "profile-findings-facts-said.js", "profile.js", "datarules-check-result-said.js", "datarules.js", "ingest.js", "sources.js", "formula.js", "cells-table-rules.js", "cells.js", "grid.js", "views/lib/widgets/ledger.js", "sheetface.js"].forEach((f) => new Function((o[f.replace(/\.js$/, "")] || ((t) => t))(src(...f.split("/"))))());
++  ["exact.js", "names.js", "filters-filter-said-words.js", "filters.js", "profile-findings-facts-said.js", "profile.js", "datarules-check-result-said.js", "datarules.js", "ingest.js", "sources-columns-changes-headings.js", "sources.js", "formula.js", "cells-table-rules.js", "cells.js", "grid.js", "views/lib/widgets/ledger.js", "sheetface.js"].forEach((f) => new Function((o[f.replace(/\.js$/, "")] || ((t) => t))(src(...f.split("/"))))());
+   new Function(execFileSync(process.env.PYTHON || "python3", ["-m", "engine.parts", "canvas.js"], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 27 }))();
+   const IN = PORTAL.ingest, P = IN.page, S = PORTAL.sources, X = PORTAL.cells;
+   // ---- the app's own steps round the reader, each as shell/documents.js takes it: what is kept of a file (`pgFormulas`, `pgAsks`), a newer file, a Save, the button
+--- tests/test_versions.py	2026-12-30 02:03:50.932198796 +0000
++++ /tmp/claude-0/s/159886046245/scratchpad/pat2/old-studio/tests/test_versions.py	2026-12-30 03:00:09.024451091 +0000
+@@ -25,7 +25,7 @@
+ 
+     def test_read_after_the_shell_and_in_no_downloaded_file(self):
+         shell = text("templates", "shell.html")
+-        self.assertIn('<script id="shell-versions">\n/*@include versions.js*/\n/*@include versdiff-sentences-three-languages.js*/\n/*@include versdiff.js*/\n/*@include verslist.js*/\n</script>', shell)
++        self.assertIn('<script id="shell-versions">\n/*@include versions-rows-columns-two.js*/\n/*@include versions.js*/\n/*@include versdiff-sentences-three-languages.js*/\n/*@include versdiff-two-states-sheet.js*/\n/*@include versdiff.js*/\n/*@include verslist.js*/\n</script>', shell)
+         self.assertGreater(shell.index('id="shell-versions"'), shell.index('id="shell-app"'))
+ 
+     def test_no_write_goes_past_the_versions(self):
