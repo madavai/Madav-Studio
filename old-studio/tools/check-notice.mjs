@@ -10,7 +10,8 @@ let bad = 0; const check = (ok, name, said) => { console.log((ok ? "  ok    " : 
 const SRC = fs.readFileSync(path.join(ROOT, "templates", "notice.js"), "utf8"), W = {};
 new Function("window", "globalThis", fs.readFileSync(path.join(ROOT, "templates", "notice-sentence-language.js"), "utf8") + SRC)(W, W);
 const N = W.PORTAL.notice, J = JSON.stringify, pure = SRC.slice(0, SRC.indexOf("// ---- the drawing"));
-const REG = JSON.parse(fs.readFileSync(path.join(ROOT, "templates", "register.json"), "utf8"));
+new Function("window", "globalThis", fs.readFileSync(path.join(ROOT, "templates", "register-json-sentence-patterns-names.js"), "utf8"))(W, W);
+const REG = { frames: W.PORTAL.cutRegisterJsonSentencePatternsNames.REGISTER_FRAMES };
 const months = (n) => Array.from({ length: n }, (_, i) => "2026-" + String(i + 1).padStart(2, "0"));
 const F = (v) => ({ m: "Spend", months: months(v.length), names: months(v.length).map((k) => "M" + +k.slice(5)), tot: { v, s: v.map((x) => (x == null ? "" : "$" + x)) } });
 

@@ -25,7 +25,7 @@ class Versions(unittest.TestCase):
 
     def test_read_after_the_shell_and_in_no_downloaded_file(self):
         shell = text("templates", "shell.html")
-        self.assertIn('<script id="shell-versions">\n/*@include versions.js*/\n/*@include versdiff.js*/\n/*@include verslist.js*/\n</script>', shell)
+        self.assertIn('<script id="shell-versions">\n/*@include versions.js*/\n/*@include versdiff-sentences-three-languages.js*/\n/*@include versdiff.js*/\n/*@include verslist.js*/\n</script>', shell)
         self.assertGreater(shell.index('id="shell-versions"'), shell.index('id="shell-app"'))
 
     def test_no_write_goes_past_the_versions(self):

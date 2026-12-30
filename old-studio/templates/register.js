@@ -114,7 +114,9 @@
     LANGS.forEach(function (l) { var f = isObj(raw.phrase) && isObj(raw.phrase[l]) ? raw.phrase[l] : {}; phrase[l] = {}; PHRASE_KEYS.forEach(function (k) { phrase[l][k] = (Array.isArray(f[k]) ? f[k] : []).map(function (x) { return text(x, 30); }).filter(Boolean).slice(0, 40); }); });
     return { frames: frames, data: data, caps: caps, phrase: phrase };
   }
-  function take(raw) { P.register.reg = cleanAll(raw); if (P.core && P.core.take) P.core.take(isObj(raw) ? raw.core : null);      // the core engine's one table stands beside the descriptions (plan step OL0)
+  // the register's words stand in register-json-sentence-patterns-names.js: the frames of its sentences, the kinds of data, the phrase box's small words. The register is whole again before it is cleaned
+  function whole(raw) { var W = P.cutRegisterJsonSentencePatternsNames; return isObj(raw) ? Object.assign({ frames: W.REGISTER_FRAMES, data: W.REGISTER_DATA, phrase: W.REGISTER_PHRASE }, raw) : raw; }
+  function take(raw) { P.register.reg = cleanAll(whole(raw)); if (P.core && P.core.take) P.core.take(isObj(raw) ? raw.core : null);      // the core engine's one table stands beside the descriptions (plan step OL0)
     return P.register.reg; }
   function R(reg) { return reg || P.register.reg || cleanAll({}); }
   function byId(reg) { var m = {}; R(reg).caps.forEach(function (c) { m[c.id] = c; }); return m; }

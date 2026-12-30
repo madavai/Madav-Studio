@@ -69,3 +69,52 @@ Counting (step 38) was merged while this one waited. Both had written the same e
 
 A little over an hour in one session, 29 December 2026. The two steps were cut, written as TypeScript and carried in the first half of it. The rest was proof, most of it running beside the work, and a second, clean build after row 3 was decided.
 What would have been quicker: to count, before the first cut, which old checks load the file a row is cut out of. That count decided `cells.js`.
+
+## Move 3 of 6 (step 34)
+
+Only what is new beside the two moves above.
+
+### How the ten rows went
+
+| Rows | What was done |
+|---|---|
+| **1, 3 to 8**, the lists handed to the dictionary | By hand, as in the first two moves: the list has moved, the line `lang.more(…)` stays at its moment. The program refuses all seven for that line. |
+| **2**, `register.json` lines 2-4 | By hand. It is no script, so the program refuses it whole. Its frames, its kinds of data and the words a typed sentence is read by are a part's tables now; `take` in `register.js` puts them back into the register before it cleans it. |
+| **9**, `kpihost.js` | By hand, in part: `mineOf`, which gathers the words, has moved as `ownWords`. `own`, `ownTitle`, `words` and `ownData` stay: they ask the page's elements and the list of open pages (`BLOCKS`). They go with `kpihost.js`. |
+| **10**, `plot.js` | By hand: `less` and its six lists of words. `LATER`, `mute` and `RO` stood in the same lines and stay: they say nothing about a name. |
+
+### What the next one has to know
+
+- **A value file (`.json`) can give up a part of itself** where the one line that takes it in is in a script the bridge reads. A line written straight into `shell.html` is not read, so a name asked for only there counts as asked by nobody and is not hung.
+- **A script whose lines on the page an old check reads** (`shell-register`) is left as it is: the made script gets a tag of its own right before it.
+- **The program carries only what was cut out of a script.** For the piece of `register.json` three things are done by hand: its carried file is written, the cut file is deleted, then `node tools/bridge.mjs --write`; and its two rows in `where-every-file-goes.md` with the three counts at its top.
+- **A hand-cut piece needs `--only carry,bridge,build,mark` twice.** The first time it is refused: the bridge does not know the new name yet ("is carried, and the list does not know that it has moved"). That run writes the name on the list, and the second one carries. Nothing is to be laid beside with `--with`, whatever the sentence says.
+- **`--only mark` writes "(moved, step 34)" behind the row of `kpihost.js`**, of which a part stays. Who runs it again puts the words "in part" back, as for `brand.js` and `judge.js`.
+- **Two holes stood in the list of `sortcard.js`** (`, ,` between two sentences). The dictionary passes over a hole (`forEach`), and TypeScript refuses one: they are left out.
+- **The third place of a frame** is "m" or "own" (`src/languages.ts`): "own" says that what stands in it is a name a person gave.
+- **A test that keeps old answers can miss a word.** Of 408 breaks made one at a time in the lists of `less`, 170 were not seen by the first 817 questions. One question for each word, beside a word it changes the answer of, found them all.
+
+### What steps 35 to 37 will need
+
+- `shell/languages.js` (`shell-words`) hands over the largest list. `tests/test_wordsonce.py`, `tools/help-book.mjs`, `tools/check-fhow.mjs` and `tools/check-newer.mjs` read it as text, each by its own pattern, and look at a list under its new home only when they are given its name.
+- `shell/speak.js` holds the dictionary itself: what `more` does with a list (it keeps each entry as it is handed, and speaks it at once) is what every table of this part leans on.
+- `fwords.js` and `present/words.js` are lists like the seven here.
+- `working.js` (step 35) says its sentences by the register's frames (`work…`), which stand in `REGISTER_FRAMES` here now.
+
+### Which old checks need what
+
+| It loads | It needs too, before it |
+|---|---|
+| `register.js` and hands it `register.json` | `register-json-sentence-patterns-names.js` |
+| `register.json` alone, for its `frames` or its `phrase` | The same made script, or the part's own file |
+| `tcards.js`, `sourceout.js`, `sourcepaper.js` with a dictionary (`shell.lang.more`) | Their made scripts. `sortcard.js` and `versdiff.js` hand their words over only where a dictionary stands, so no check needed theirs |
+| `views/lib/widgets/plot.js` and asks whether less is better | `views/lib/widgets-plot-whether-less-measure.js` |
+| `views/lib/kpihost.js` | Nothing: no check asks for the words of a page's data without the whole app |
+
+- **Read as text, and pointed at their new home**: `tests/test_wordsonce.py`, `tests/test_sourceout.py`, `tests/test_phrase.py`, `tests/test_notice.py`, `tools/help-book.mjs`.
+- **The order of the scripts in `shell.html`** is held by `tests/test_sheetface.py` and `tests/test_versions.py`: they are red for every made script put between, and each is given its line.
+- **Right, and holding less**: `tools/check-fhow.mjs` and `tools/check-newer.mjs` look whether a word is said elsewhere with other words, `tests/test_filefoot.py` for words that are gone. None turns red when a list has left; each is given the new file.
+
+### The time it took
+
+About an hour and a quarter in one session, 29 December 2026, part of it beside step 302. The pieces were written and compared in the first quarter of it. The rest was proof.

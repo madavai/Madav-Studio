@@ -51,6 +51,7 @@ class Notice(unittest.TestCase):
             caps = [c for c in reg["caps"] if c["id"] in ("deck:" + k, "dash:" + k)]
             self.assertEqual(len(caps), 2)
             self.assertTrue(all(c["step"] == step for c in caps))
+        reg["frames"] = json.loads(subprocess.run(["node", "-e", "import('../packages/ground-words/src/register-json-sentence-patterns-names.ts').then((m) => console.log(JSON.stringify(m.REGISTER_FRAMES)))"], cwd=ROOT, capture_output=True, text=True, encoding="utf-8").stdout)
         for lang in ("en", "fr", "es"):
             for key in ("ntSpike", "ntDip", "ntHigh", "ntLow", "ntBreakUp", "ntBreakDown"):
                 self.assertTrue(reg["frames"][lang][key], lang + " " + key)

@@ -7,7 +7,7 @@ import fs from "node:fs"; import path from "node:path"; import { fileURLToPath }
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 let bad = 0; const check = (ok, name, said) => { console.log((ok ? "  ok    " : "  FAIL  ") + name + (ok || !said ? "" : "  (" + said + ")")); if (!ok) bad++; };
 const read = (...p) => fs.readFileSync(path.join(ROOT, ...p), "utf8"), J = JSON.stringify;
-const W = {}; for (const f of ["core.js", "register.js", "pictures.js", "bringin.js"]) new Function("window", "globalThis", read("templates", f))(W, W);
+const W = {}; for (const f of ["core.js", "register-json-sentence-patterns-names.js", "register.js", "pictures.js", "bringin.js"]) new Function("window", "globalThis", read("templates", f))(W, W);
 const B = W.PORTAL.bringin, C = W.PORTAL.core, SRC = read("templates", "bringin.js"); W.PORTAL.register.take(JSON.parse(read("templates", "register.json")));
 
 // 1. what a place accepts
