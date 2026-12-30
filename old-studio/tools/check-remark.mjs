@@ -13,8 +13,8 @@ const parts = (dir) => read(path.join(dir, "parts.txt")).split("\n").map((l) => 
 const G = { PORTAL: {} }; G.window = G; G.self = G; G.globalThis = G;
 new Function("PORTAL", "window", "self", parts("templates/canvas"))(G.PORTAL, G, G);
 new Function("window", "globalThis", read("templates/stepby.js"))(G, G);
-new Function("window", "globalThis", read("templates/remark.js"))(G, G);
-const R = G.PORTAL.remark, C = G.PORTAL.canvas, J = JSON.stringify, REG = JSON.parse(read("templates/register.json"));
+new Function("window", "globalThis", read("templates/remark.js"))(G, G); new Function("window", "globalThis", read("templates/register-json-sentence-patterns-names.js"))(G, G);
+const R = G.PORTAL.remark, C = G.PORTAL.canvas, J = JSON.stringify, REG = { frames: G.PORTAL.cutRegisterJsonSentencePatternsNames.REGISTER_FRAMES };
 const SRC = read("templates/remark.js");
 check(!/\b(document|localStorage|querySelector|addEventListener|Date|Math\.random|fetch)\b/.test(SRC.replace(/^\s*\/\/.*$/gm, "")), "pure: no page, no screen, no store, no clock, no chance");
 check(J(R.KINDS) === J(["half", "big", "rise", "fall"]), "four kinds, in their order");

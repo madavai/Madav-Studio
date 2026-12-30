@@ -4,7 +4,7 @@ import fs from "node:fs"; import vm from "node:vm"; import path from "node:path"
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), ".."), read = (f) => fs.readFileSync(path.join(ROOT, "templates", f), "utf8"), J = JSON.stringify;
 let bad = 0, n = 0; const check = (ok, what, got) => { n++; if (!ok) { bad++; console.log("FAIL " + what + (got === undefined ? "" : "  (" + J(got) + ")")); } };
 const G = { console, setTimeout, Promise, TextEncoder }; G.window = G; G.PORTAL = { shell: { lang: { more() {}, t: (x) => x, day: () => "1 January 2026" } }, company: { colours: {} } }; G.document = { documentElement: { lang: "en" }, getElementById: () => ({ textContent: "" }) }; vm.createContext(G);
-for (const f of ["sourceout.js", "sourcepaper.js"]) vm.runInContext(read(f), G, { filename: f });
+for (const f of ["sourceout-sentences-french-spanish.js", "sourceout.js", "sourcepaper-sentences-french-spanish.js", "sourcepaper.js"]) vm.runInContext(read(f), G, { filename: f });
 const P = G.PORTAL, wait = (fn) => setTimeout(fn, 0);
 
 // ---- 1. hidden and filtered are one rule: a sheet of five rows and a total, six lines with its headings; what is asked of it is `showing`, `order` and `chosen` alone

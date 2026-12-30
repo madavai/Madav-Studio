@@ -1,0 +1,101 @@
+// The words of the app's one list of what it can do: the patterns its sentences are made by, how each kind of data is called, and the small words
+// a sentence typed by a person is read by. Each in three languages.
+import type { Lang } from './languages.ts';
+
+// A sentence's pattern by its name. What stands in braces is put in by whoever says it.
+export const REGISTER_FRAMES: Readonly<Record<Lang, Readonly<Record<string, string>>>> = {
+  en: {
+    mo: "{thing} {does} {ease} when {by}.", rc: "When {when}, {thing} {then}.", ctl: "{ctl} “{nm}” moves", ctl0: "{ctl} moves", and: " and ", sep: ", ",
+    libMo: "{does} when {by}", libRc: "When {when}: {then}", libData: "{block}, with {data}", why: "Your data has {data}: {name}.", whyOn: "A ready effect for {thing}.",
+    whyHas: "{thing} has {data}.", whyData: "Your data has {data}.", tile: "{form}: {m} by {by}.", tile0: "{form}: {m}.",
+    blkLead: "{top} leads {m} with {v}, {p} of the whole.", blkLead1: "{top} leads {m} with {v}.", blkFig: "{m} stands at {v}.",
+    blkFigT: "{m} stands at {v}, {p} of its target.", blkRise: "{m} rose {p} from {a} to {b}.", blkFall: "{m} fell {p} from {a} to {b}.",
+    blkHeld: "{m} held at {v} from {a} to {b}.", workSum: "{v} = the sum of {m} over {rows}.", workAvg: "{v} = the average of {m} over {rows}.",
+    workCount: "{v} = {m}, each counted once, in {rows}.", workRatio: "{v} = {m}, worked out from the totals of {rows}.", workIs: "{v} = {m}, read from {rows}.",
+    workRows: "{n} rows", workRow: "one row", workFrom: "From {file}, {when}.", workFrom0: "From {file}.", workF: "Filters in force: {f}.",
+    workF0: "Filters in force: none.", workOwn: "Its own filters, whatever the page says: {f}.", remHalf: "{n} alone is more than half of {t}: {p}.",
+    remBig: "{n} is the largest of {t}: {v}, {p} of the whole.", remRise: "{n} rose fastest in {t}: up {p} in {m}, from {a} to {b}.",
+    remFall: "{n} fell the most in {t}: down {p} in {m}, from {a} to {b}.", ntSpike: "{t}: {m} jumped to {v}, {p} above the average of {b}.",
+    ntDip: "{t}: {m} dropped to {v}, {p} below the average of {b}.", ntHigh: "{t}: {m} is a record, {v}, the highest of {c}.",
+    ntLow: "{t}: {m} is a record low, {v}, the lowest of {c}.", ntBreakUp: "{t}: a rise of {c} broke in {m}, down to {v}.",
+    ntBreakDown: "{t}: a fall of {c} broke in {m}, up to {v}.", ntBd: "the {n} days before", ntBw: "the {n} weeks before", ntBm: "the {n} months before",
+    ntBq: "the {n} quarters before", ntBy: "the {n} years before", ntCd: "{n} days", ntCw: "{n} weeks", ntCm: "{n} months", ntCq: "{n} quarters", ntCy: "{n} years",
+    ntQ: "Q", ntW: "W",
+  },
+  fr: {
+    mo: "{thing} {does} {ease} quand {by}.", rc: "Quand {when}, {thing} {then}.", ctl: "{ctl} « {nm} » bouge", ctl0: "{ctl} bouge", and: " et ", sep: ", ",
+    libMo: "{does} quand {by}", libRc: "Quand {when} : {then}", libData: "{block}, avec {data}", why: "Vos données ont {data} : {name}.",
+    whyOn: "Un effet prêt pour {thing}.", whyHas: "{thing} contient {data}.", whyData: "Vos données ont {data}.", tile: "{form} : {m} par {by}.", tile0: "{form} : {m}.",
+    blkLead: "{top} mène {m} avec {v}, {p} du total.", blkLead1: "{top} mène {m} avec {v}.", blkFig: "{m} s’établit à {v}.",
+    blkFigT: "{m} s’établit à {v}, {p} de son objectif.", blkRise: "{m} a augmenté de {p} de {a} à {b}.", blkFall: "{m} a baissé de {p} de {a} à {b}.",
+    blkHeld: "{m} est resté à {v} de {a} à {b}.", workSum: "{v} = la somme de {m} sur {rows}.", workAvg: "{v} = la moyenne de {m} sur {rows}.",
+    workCount: "{v} = {m}, chacun compté une fois, dans {rows}.", workRatio: "{v} = {m}, calculé à partir des totaux de {rows}.", workIs: "{v} = {m}, lu dans {rows}.",
+    workRows: "{n} lignes", workRow: "une ligne", workFrom: "De {file}, {when}.", workFrom0: "De {file}.", workF: "Filtres en vigueur : {f}.",
+    workF0: "Filtres en vigueur : aucun.", workOwn: "Ses propres filtres, quoi que dise la page : {f}.", remHalf: "{n} fait à lui seul plus de la moitié de {t} : {p}.",
+    remBig: "{n} est le plus grand de {t} : {v}, {p} du total.", remRise: "{n} a le plus progressé dans {t} : en hausse de {p} en {m}, de {a} à {b}.",
+    remFall: "{n} a le plus reculé dans {t} : en baisse de {p} en {m}, de {a} à {b}.", ntSpike: "{t} : {m} a bondi à {v}, {p} au-dessus de la moyenne des {b}.",
+    ntDip: "{t} : {m} est tombé à {v}, {p} sous la moyenne des {b}.", ntHigh: "{t} : {m} est un record, {v}, le plus haut de {c}.",
+    ntLow: "{t} : {m} est un record à la baisse, {v}, le plus bas de {c}.", ntBreakUp: "{t} : une hausse de {c} s’est rompue en {m}, à {v}.",
+    ntBreakDown: "{t} : une baisse de {c} s’est rompue en {m}, à {v}.", ntBd: "{n} jours précédents", ntBw: "{n} semaines précédentes", ntBm: "{n} mois précédents",
+    ntBq: "{n} trimestres précédents", ntBy: "{n} années précédentes", ntCd: "{n} jours", ntCw: "{n} semaines", ntCm: "{n} mois", ntCq: "{n} trimestres",
+    ntCy: "{n} années", ntQ: "T", ntW: "S",
+  },
+  es: {
+    mo: "{thing} {does} {ease} cuando {by}.", rc: "Cuando {when}, {thing} {then}.", ctl: "{ctl} «{nm}» se mueve", ctl0: "{ctl} se mueve", and: " y ", sep: ", ",
+    libMo: "{does} cuando {by}", libRc: "Cuando {when}: {then}", libData: "{block}, con {data}", why: "Sus datos tienen {data}: {name}.",
+    whyOn: "Un efecto listo para {thing}.", whyHas: "{thing} tiene {data}.", whyData: "Sus datos tienen {data}.", tile: "{form}: {m} por {by}.", tile0: "{form}: {m}.",
+    blkLead: "{top} lidera {m} con {v}, {p} del total.", blkLead1: "{top} lidera {m} con {v}.", blkFig: "{m} se sitúa en {v}.",
+    blkFigT: "{m} se sitúa en {v}, {p} de su objetivo.", blkRise: "{m} subió un {p} de {a} a {b}.", blkFall: "{m} bajó un {p} de {a} a {b}.",
+    blkHeld: "{m} se mantuvo en {v} de {a} a {b}.", workSum: "{v} = la suma de {m} en {rows}.", workAvg: "{v} = el promedio de {m} en {rows}.",
+    workCount: "{v} = {m}, cada uno contado una vez, en {rows}.", workRatio: "{v} = {m}, calculado a partir de los totales de {rows}.",
+    workIs: "{v} = {m}, leído en {rows}.", workRows: "{n} filas", workRow: "una fila", workFrom: "De {file}, {when}.", workFrom0: "De {file}.",
+    workF: "Filtros vigentes: {f}.", workF0: "Filtros vigentes: ninguno.", workOwn: "Sus propios filtros, diga lo que diga la página: {f}.",
+    remHalf: "{n} es por sí solo más de la mitad de {t}: {p}.", remBig: "{n} es el mayor de {t}: {v}, {p} del total.",
+    remRise: "{n} fue lo que más subió en {t}: {p} más en {m}, de {a} a {b}.", remFall: "{n} fue lo que más bajó en {t}: {p} menos en {m}, de {a} a {b}.",
+    ntSpike: "{t}: {m} saltó a {v}, {p} por encima de la media de {b}.", ntDip: "{t}: {m} cayó a {v}, {p} por debajo de la media de {b}.",
+    ntHigh: "{t}: {m} es un récord, {v}, el más alto de {c}.", ntLow: "{t}: {m} es un récord a la baja, {v}, el más bajo de {c}.",
+    ntBreakUp: "{t}: una subida de {c} se rompió en {m}, hasta {v}.", ntBreakDown: "{t}: una bajada de {c} se rompió en {m}, hasta {v}.", ntBd: "los {n} días anteriores",
+    ntBw: "las {n} semanas anteriores", ntBm: "los {n} meses anteriores", ntBq: "los {n} trimestres anteriores", ntBy: "los {n} años anteriores", ntCd: "{n} días",
+    ntCw: "{n} semanas", ntCm: "{n} meses", ntCq: "{n} trimestres", ntCy: "{n} años", ntQ: "T", ntW: "S",
+  },
+};
+// A kind of data in words, and `w`: how telling it is when an idea is chosen.
+export const REGISTER_DATA: Readonly<Record<string, Readonly<Record<Lang, string>> & { readonly w: number }>> = {
+  measure: { en: "a measure", fr: "une mesure", es: "una medida", w: 0 },
+  two: { en: "a second measure", fr: "une deuxième mesure", es: "una segunda medida", w: 3 },
+  month: { en: "months", fr: "des mois", es: "meses", w: 2 },
+  grouping: { en: "a grouping", fr: "un regroupement", es: "una agrupación", w: 1 },
+  countries: { en: "countries", fr: "des pays", es: "países", w: 5 },
+  target: { en: "a target", fr: "un objectif", es: "un objetivo", w: 4 },
+  range: { en: "a range of figures", fr: "une plage de chiffres", es: "un intervalo de cifras", w: 1 },
+  figure: { en: "a figure in words", fr: "un chiffre dans le texte", es: "una cifra en el texto", w: 1 },
+  stages: { en: "stages in order", fr: "des étapes dans l’ordre", es: "etapas en orden", w: 3 },
+  levels: { en: "a hierarchy of groupings", fr: "une hiérarchie de regroupements", es: "una jerarquía de agrupaciones", w: 4 },
+};
+// The words a typed sentence is read by, each list by what it says there (`skip`: says nothing; `alias`: another name of a shape).
+export const REGISTER_PHRASE: Readonly<Record<Lang, Readonly<Record<string, readonly string[]>>>> = {
+  en: {
+    by: ["by", "per", "over", "across"], of: ["of", "on", "about"], in: ["in", "for", "during", "at"], last: ["last", "past", "latest"], target: ["target", "goal", "to"],
+    top: ["top", "first"], mo: ["monthly", "month by month", "over time"],
+    skip: ["a", "an", "the", "and", "that", "which", "its", "show", "me", "make", "it", "with", "like", "please", "i", "want", "see", "give", "chart", "graph"],
+    num: ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"],
+    shape: ["shape", "shapes", "form", "pointing", "pointed", "facing", "towards", "toward", "going", "goes", "to", "sided", "side", "sides"],
+    alias: ["3: triangle", "5: pentagon", "6: hexagon", "7: heptagon", "8: octagon", "10: decagon", "12: dodecagon", "circle: oval", "ellipse: oval", "round: oval", "square: rectangle", "box: rectangle", "rhombus: diamond", "cylinder: can", "bubble: callout", "speech: callout", "burst: explosion", "seal: explosion", "donut: ring", "doughnut: ring", "bolt: lightning", "smiley: smiling", "banner: ribbon"],
+  },
+  fr: {
+    by: ["par", "selon"], of: ["de", "du", "des", "d", "sur"], in: ["en", "pour", "dans", "pendant", "au"], last: ["dernier", "derniers", "dernière", "dernières"],
+    target: ["objectif", "cible", "jusqu"], top: ["premiers", "top"], mo: ["mensuel", "mois par mois", "dans le temps"],
+    skip: ["le", "la", "les", "l", "un", "une", "et", "qui", "que", "se", "s", "montre", "moi", "montrez", "fais", "faire", "avec", "comme", "je", "veux", "voir", "graphique"],
+    num: ["un", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf", "dix", "onze", "douze"],
+    shape: ["forme", "formes", "pointant", "pointée", "pointé", "orientée", "orienté", "vers", "qui", "va", "côté", "côtés", "à", "au", "aux"],
+    alias: ["cercle: ovale", "ellipse: ovale", "rond: ovale", "carré: rectangle", "boîte: rectangle", "pointe: branche", "pointes: branches", "beignet: anneau", "bannière: ruban"],
+  },
+  es: {
+    by: ["por", "según"], of: ["de", "del", "sobre"], in: ["en", "para", "durante"], last: ["último", "últimos", "última", "últimas"],
+    target: ["objetivo", "meta", "hasta"], top: ["primeros", "top"], mo: ["mensual", "mes a mes", "en el tiempo"],
+    skip: ["el", "la", "los", "las", "un", "una", "y", "que", "se", "muestra", "muéstrame", "me", "haz", "hacer", "con", "como", "quiero", "ver", "gráfico", "a"],
+    num: ["uno", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve", "diez", "once", "doce"],
+    shape: ["forma", "formas", "apuntando", "apunta", "orientada", "orientado", "hacia", "va", "lado", "lados", "al"],
+    alias: ["círculo: óvalo", "elipse: óvalo", "redondo: óvalo", "cuadrado: rectángulo", "caja: rectángulo", "bocadillo: llamada", "dona: anillo", "pancarta: cinta"],
+  },
+};

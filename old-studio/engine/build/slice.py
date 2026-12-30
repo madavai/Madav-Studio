@@ -29,6 +29,7 @@ PARTS = (
     "periods.js",                      # a day's week, month, quarter and year: the app's, a chart's axis and a pivot's in a file (PT1, CP1b)
     "views/lib/widgets/chead.js",      # a chart's head and its three dots, one rule for the app and a file (U11)
     "views/lib/widgets/headdraw.js",   # the head drawn: its icons, Measure and By, the three dots, the app's and a file's one drawer (HD1)
+    "views/lib/widgets-plot-whether-less-measure.js",
     "views/lib/widgets/plot.js",       # what every drawn chart asks: room for its figures, a rise's colour, the whole (CP1f)
     "views/lib/widgets/figures.js",
     "views/lib/widgets/order.js",      # the order a chart's members stand in: by another figure, by hand, turned round (CP1b)
@@ -119,6 +120,7 @@ REFUSED = (
     "help",                            # the Help
     "help.js",
     "helpview.js",
+    "register-json-sentence-patterns-names.js",
     "register.js",                     # Admin Control's table, the app's shell
     "register.json",
     "core.js",
@@ -133,6 +135,7 @@ REFUSED = (
     "gridsheet.js",
     "sheettabs.js",
     "watch.js",
+    "views/lib/kpihost-words.js",
     "views/lib/kpihost.js",
     "workspace.js",                    # the shared store, a drive, what is kept
     "drive.js",

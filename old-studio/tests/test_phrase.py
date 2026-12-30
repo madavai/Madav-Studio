@@ -41,6 +41,7 @@ class Phrase(unittest.TestCase):
 
     def test_the_register_holds_its_words(self):
         reg = json.loads(read("templates", "register.json"))
+        reg["phrase"] = json.loads(subprocess.run(["node", "-e", "import('../packages/ground-words/src/register-json-sentence-patterns-names.ts').then((m) => console.log(JSON.stringify(m.REGISTER_PHRASE)))"], cwd=ROOT, capture_output=True, text=True, encoding="utf-8").stdout)
         for lang in ("en", "fr", "es"):
             for k in ("by", "of", "in", "last", "target", "top", "mo", "skip"):
                 self.assertTrue(reg["phrase"][lang][k], lang + " " + k)

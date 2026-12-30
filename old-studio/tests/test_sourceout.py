@@ -34,8 +34,9 @@ class SourceOut(unittest.TestCase):
         """Every sentence the window and the preview can say stands in the lists their files hand in."""
         app = read("shell", "languages.js")      # a sentence the app says elsewhere too stands there
         for f in ("sourceout.js", "sourcepaper.js"):
-            t = read(f)
-            code, words = t.split("PORTAL.shell.lang.more([", 1)
+            code, handed = read(f).split("PORTAL.shell.lang.more(PORTAL.", 1)
+            self.assertTrue(handed.startswith("cut%sSentencesFrenchSpanish." % f[:-3].capitalize()), "%s hands its own list to the dictionary" % f)
+            words = (ROOT.parent / "packages" / "ground-words" / "src" / (f[:-3] + "-sentences-french-spanish.ts")).read_text(encoding="utf-8")
             said = set(re.findall(r'(?:\bt: |\? )"([A-Z][^"]{14,})"', code))
             said = {s for s in said if not s.startswith("One ") and s[-1:] in ".:"}
             self.assertTrue(said)

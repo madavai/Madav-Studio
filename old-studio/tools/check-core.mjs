@@ -16,7 +16,7 @@ let bad = 0; const check = (ok, name, said) => { console.log((ok ? "  ok    " : 
 const read = (...p) => fs.readFileSync(path.join(ROOT, ...p), "utf8");
 const script = (name) => execFileSync(process.env.PYTHON || "python3", ["-m", "engine.parts", name], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 27 });
 const J = JSON.stringify;
-const W = {}; for (const f of ["core.js", "register.js"]) new Function("window", "globalThis", read("templates", f))(W, W);
+const W = {}; for (const f of ["core.js", "register-json-sentence-patterns-names.js", "register.js"]) new Function("window", "globalThis", read("templates", f))(W, W);
 const C = W.PORTAL.core, R = W.PORTAL.register, SRC = read("templates", "core.js"), RAW = JSON.parse(read("templates", "register.json"));
 const REG = R.take(RAW), TAB = C.tab;
 
