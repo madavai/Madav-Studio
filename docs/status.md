@@ -39,7 +39,7 @@ Model: `claude-fable-5-2`.
 
 Four workers, each `claude-opus-5-6` at `xhigh`, started on 30 December 2026, 02:24 UTC, from `main` at `9985f2c`. No reviewer runs and no pull request is open. Each sends its plan in ten lines before it cuts.
 
-- Step 43, the sheet's own rules, the second cut, worker `session_01R7sWUKEQcdeXdDgTVN5sG4` (the sheet itself: the other 3,100 lines of `cells.js`, about 615 names, some 40 caches): branch `claude/step-43-the-sheet-s-own-rules-are-drawn-out-2`, brief `docs/briefs/043-the-sheet-s-own-rules-are-drawn-out.md`.
+- Step 43, the sheet's own rules, the second cut, worker `session_01R7sWUKEQcdeXdDgTVN5sG4`: branch `claude/step-43-the-sheet-s-own-rules-are-drawn-out-2`, brief `docs/briefs/043-the-sheet-s-own-rules-are-drawn-out.md`.
   Its first cut is merged (pull request 103). It goes into the same made script, so that no older check is touched twice. The step is Done when both cuts are merged. The worker may propose a smaller cut where the whole is not sure.
 - Step 35, with step 36 and step 37, the last three moves of Words, worker `session_01R7sWUKaXLDPjutVYBDmH3v`: branch `claude/step-35-words-move-4-of-6`, brief `docs/briefs/035-words-move-4-of-6.md`.
 - Step 39, the second move of Counting, worker `session_01R7sWUNQNjN7GEsr2LUM7kn`: branch `claude/step-39-counting-move-2-of-5`, brief `docs/briefs/039-counting-move-2-of-5.md`.
