@@ -1,0 +1,25 @@
+{
+  "besideOn": [
+    [[null],false],
+    [[{"form":"columns","xm":["m"],"split":{"is":"undefined"}}],true],
+    [[{"form":"bars","xm":["m"],"split":{"is":"undefined"}}],true],
+    [[{"form":"line","xm":["m"],"split":{"is":"undefined"}}],true],
+    [[{"form":"area","xm":["m"],"split":{"is":"undefined"}}],true],
+    [[{"form":"radar","xm":["m"],"split":{"is":"undefined"}}],true]
+  ],
+  "besideKeep": [
+    [[["a"],"a",[]],[]],
+    [[["a"],"a",["a","c","d"]],[]],
+    [[["b","a","b","c","d"],"m",["a","b","c","d","m","1"]],["b","a"]]
+  ],
+  "besideCube": [
+    [[{"m":{"label":"Sales"},"v1":{"b":1},"keys1":["a","b","c"],"keys2":["x"],"total":5,"cell":{"a|x":1}},[{"m":{"label":"Cost"},"v1":{"a":7,"b":null,"c":-3.5}}]],[{"m":{"label":"Sales"},"v1":{"b":1},"keys1":["a","b","c"],"keys2":["=0","=1"],"total":5,"cell":{"b|=0":1,"a|=1":7,"b|=1":null,"c|=1":-3.5},"ms":{"=0":{"label":"Sales"},"=1":{"label":"Cost"}}},{"=0":"Sales","=1":"Cost"},{"m":{"label":"Sales"},"v1":{"b":1},"keys1":["a","b","c"],"keys2":["x"],"total":5,"cell":{"a|x":1}}]]
+  ],
+  "besideYears": [
+    [[{"m":{"label":"Sales"},"v1":{"a":1,"b":7},"keys1":["a","b","c"],"keys2":["x"],"total":5,"cell":{"a|x":1}},["z","a"],{"label":"Cost"}],{"m":{"label":"Sales"},"v1":{"a":1,"b":7},"keys1":["z","a","b","c"],"keys2":["x"],"total":5,"cell":{"a|x":1},"ms":{"x":{"label":"Cost"}}}],
+    [[{"m":{"label":"Sales"},"v1":{"a":-3.5,"~":0},"keys1":["a","~"],"keys2":["x"],"total":5,"cell":{"a|x":1}},["a"],{"label":"Cost"}],{"m":{"label":"Sales"},"v1":{"a":-3.5,"~":0},"keys1":["a","~"],"keys2":["x"],"total":5,"cell":{"a|x":1},"ms":{"x":{"label":"Cost"}}}]
+  ],
+  "besideRest": [
+    [[{"m":{"label":"Sales"},"v1":{"a":7,"~":7},"keys1":["a","~"],"keys2":["2025","2026"],"total":5,"cell":{"a|x":1}},["a","b","z","~","2025-01"]],["a","~","~","~","~"]]
+  ]
+}

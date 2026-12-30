@@ -402,6 +402,95 @@ return !!(LAST[l[l.length - 1]] || FIRST[l[0]] || l.some((w) => ANY[w]));
 var names = { cutWidgetsPlotWhetherLessMeasure: { lessIsBetter } };
 carry(typeof window !== "undefined" ? window.PORTAL = window.PORTAL || {} : globalThis.PORTAL = globalThis.PORTAL || {}, names, { "from": "apps/bridge/src/carried/views/lib/widgets-plot-whether-less-measure.ts", "carried": ["cutWidgetsPlotWhetherLessMeasure"], "dropped": [], "where": [] });
 })();
+(() => {
+"use strict";
+var isHolder = (x) => (typeof x === "object" || typeof x === "function") && x !== null;
+function carry(shared, offered, list) {
+if (!isHolder(shared)) throw new Error(`The bridge (${list.from}): the old shared name is not there.`);
+for (const name of Object.keys(offered)) {
+if (!list.carried.includes(name) && !list.dropped.includes(name)) {
+throw new Error(`The bridge (${list.from}): "${name}" is not on the list of what existed. The bridge only carries what existed: nothing new is written against it.`);
+}
+}
+const order2 = [...list.carried].sort((a, b) => a.split(".").length - b.split(".").length || (a < b ? -1 : a > b ? 1 : 0));
+hang: for (const name of order2) {
+if (!Object.prototype.hasOwnProperty.call(offered, name) || offered[name] === void 0) {
+throw new Error(`The bridge (${list.from}): "${name}" is still asked for by an old script, and the moved part does not offer it.`);
+}
+const steps = name.split(".");
+const last = steps.pop();
+let holder = shared;
+for (const [i, step] of steps.entries()) {
+const next = holder[step];
+if (!isHolder(next) && list.where.includes(name)) continue hang;
+if (!isHolder(next)) {
+throw new Error(`The bridge (${list.from}): "${name}" cannot be hung, because "${steps.slice(0, i + 1).join(".")}" is not there yet. What offers it must stand earlier in the page.`);
+}
+holder = next;
+}
+holder[last] = offered[name];
+}
+}
+var BESIDE_FORMS = { columns: 1, bars: 1, line: 1, area: 1, radar: 1 };
+var BESIDE_MORE = 2;
+function besideOn(d) {
+return !!(d && BESIDE_FORMS[d.form] && Array.isArray(d.xm) && d.xm.length && !d.split);
+}
+function besideKeep(list, m, has) {
+return (Array.isArray(list) ? list : []).map(String).filter(function(k, i, a) {
+return k !== m && has(k) && a.indexOf(k) === i;
+}).slice(0, BESIDE_MORE);
+}
+function besideCube(q, L, named) {
+var o = {}, all = [{ m: q.m, v1: q.v1 }].concat(L);
+Object.keys(q).forEach(function(k) {
+o[k] = q[k];
+});
+o.keys2 = [];
+o.cell = {};
+o.ms = {};
+var NAMES = {};
+named(NAMES);
+all.forEach(function(x, i) {
+var k = "=" + i;
+o.keys2.push(k);
+o.ms[k] = x.m;
+NAMES[k] = x.m.label;
+q.keys1.forEach(function(a) {
+if (x.v1[a] !== void 0) o.cell[a + "|" + k] = x.v1[a];
+});
+});
+return o;
+}
+function besideYears(q, all, m) {
+var o = {};
+Object.keys(q).forEach(function(k) {
+o[k] = q[k];
+});
+if (all.length) o.keys1 = all.concat(q.keys1.filter(function(k) {
+return all.indexOf(k) < 0;
+}));
+o.ms = {};
+q.keys2.forEach(function(b) {
+o.ms[b] = m;
+});
+return o;
+}
+function besideRest(q) {
+if (q.keys1.indexOf("~") < 0) return null;
+var t = {};
+q.keys1.forEach(function(k) {
+t[k] = 1;
+});
+return function(k) {
+return t[k] ? k : "~";
+};
+}
+var names = {
+cutWidgetsBesideFiguresSeveralMeasures: { BESIDE_FORMS, BESIDE_MORE, besideOn, besideKeep, besideCube, besideYears, besideRest }
+};
+carry(typeof window !== "undefined" ? window.PORTAL = window.PORTAL || {} : globalThis.PORTAL = globalThis.PORTAL || {}, names, { "from": "apps/bridge/src/carried/views/lib/widgets-beside-figures-several-measures.ts", "carried": ["cutWidgetsBesideFiguresSeveralMeasures"], "dropped": [], "where": [] });
+})();
 PORTAL.tabs=(function(){var e=12;function name(a){return String(a==null?"":a).replace(/\s+/g," ").trim().slice(0,24);}
 function g(a){return name(a).toLowerCase()==="main";}
 function c(c){var a=[],b={};(Array.isArray(c)?c:[]).forEach(function(f){if(typeof f!=="string")return;var d=name(f),c=d.toLowerCase();if(!d||c==="main"||b[c]||a.length>=e)return;b[c]=1;a.push(d);});return a.length?a:null;}
@@ -847,11 +936,11 @@ function a(a,b){if(a.ownerSVGElement||a.namespaceURI==="http://www.w3.org/2000/s
 function g(a){var b;return a.matches(".col")?((b=a.querySelectorAll(".sg:not(.ghost)")).length?b:a.querySelectorAll(".wg-pt")):a.matches(".rk")?a.querySelectorAll(".track i"):a.matches(".wg-fn")?a.querySelectorAll(".wg-fnt i"):a.matches(".wg-hub")?a.querySelectorAll("circle"):[a];}
 function i(h,b){if(!h||!b||(!b.pc&&!b.tones))return h;var e=b.tones||{},f=function(b,a){[].forEach.call(h.querySelectorAll(b),a);};["up","dn","at"].forEach(function(b){if(e[b])f('[data-t="'+b+'"]',function(c){a(c,e[b]);});});if(e.neg&&!b.split)f(".sg.neg:not([data-t]),.rk .neg",function(b){a(b,e.neg);});if(b.pc&&!b.split)f(d,function(f){var d=f._says&&c(f._says[0]),e=d&&Object.prototype.hasOwnProperty.call(b.pc,d)&&b.pc[d];if(e)[].forEach.call(g(f),function(b){a(b,e);});});return h;}
 function h(a,name){return a&&a.pc&&a.pc["="+name]||"";}
-return{clean:f,paint:i,who:j,of:h};})();PORTAL.beside=(function(){var b={columns:1,bars:1,line:1,area:1,radar:1},c=2,a={};function k(a){return!!(a&&b[a.form]&&Array.isArray(a.xm)&&a.xm.length&&!a.split);}
-function h(a,d,b){return(Array.isArray(a)?a:[]).map(String).filter(function(a,e,c){return a!==d&&b(a)&&c.indexOf(a)===e;}).slice(0,c);}
-function e(c,e){var b={},d=[{m:c.m,v1:c.v1}].concat(e);Object.keys(c).forEach(function(a){b[a]=c[a];});b.keys2=[];b.cell={};b.ms={};a={};d.forEach(function(e,f){var d="="+f;b.keys2.push(d);b.ms[d]=e.m;a[d]=e.m.label;c.keys1.forEach(function(a){if(e.v1[a]!==undefined)b.cell[a+"|"+d]=e.v1[a];});});return b;}
-function m(b,c,d){var a={};Object.keys(b).forEach(function(c){a[c]=b[c];});if(c.length)a.keys1=c.concat(b.keys1.filter(function(a){return c.indexOf(a)<0;}));a.ms={};b.keys2.forEach(function(b){a.ms[b]=d;});return a;}
-function l(b){if(b.keys1.indexOf("~")<0)return null;var a={};b.keys1.forEach(function(b){a[b]=1;});return function(b){return a[b]?b:"~";};}
+return{clean:f,paint:i,who:j,of:h};})();PORTAL.beside=(function(){var b=PORTAL.cutWidgetsBesideFiguresSeveralMeasures.BESIDE_FORMS,c=PORTAL.cutWidgetsBesideFiguresSeveralMeasures.BESIDE_MORE,a={};function k(a){return PORTAL.cutWidgetsBesideFiguresSeveralMeasures.besideOn.apply(this,arguments);}
+function h(b,c,a){return PORTAL.cutWidgetsBesideFiguresSeveralMeasures.besideKeep.apply(this,arguments);}
+function e(c,b){return PORTAL.cutWidgetsBesideFiguresSeveralMeasures.besideCube(c,b,function(b){a=b;});}
+function m(c,a,b){return PORTAL.cutWidgetsBesideFiguresSeveralMeasures.besideYears.apply(this,arguments);}
+function l(a){return PORTAL.cutWidgetsBesideFiguresSeveralMeasures.besideRest.apply(this,arguments);}
 function d(b){var c=b.q,d=b.h,g=[0];Object.keys(c.cell).forEach(function(a){g.push(c.cell[a]);});var e=Math.min.apply(null,g),f=Math.max.apply(null,g)||(e<0?0:1);if(b.sc){e=b.sc.lo;f=b.sc.hi;}var h=PORTAL.plot.along(e,f),i=b.keys.map(function(g){var f=c.keys2.map(function(b){var a=c.cell[g+"|"+b];return a==null?null:a;}),j=c.keys2.map(function(d,e){return[b.of?b.of(d):a[d]," ",f[e]==null?"No figure":c.ms[d].full(f[e])];});var i=d("button",{cls:"rk wg-bes"+(b.cls?b.cls(g):""),type:"button"},[d("span",{cls:"lab",text:b.name(g)}),d("span",{cls:"wg-bet"},c.keys2.map(function(a,c){return d("span",{cls:"track"+(e<0?" wg-both":""),style:e<0?"--z:"+h.zero+"%":null},[d("i",{cls:f[c]<0?"neg":null,style:h.bar(f[c]||0)+";--c:"+b.colour[a]+";background-color:"+b.colour[a]})]);})),d("span",{cls:"wg-bev"},c.keys2.map(function(b,a){return d("span",{cls:"val",text:f[a]==null?"\u2013":c.ms[b].fmt(f[a])});}))]);if(b.press(i,g))j.push("Click to show only this");else i.disabled=true;b.tip(i,b.long(g),j);return i;});i.sc={k:"bars",lo:e,hi:f};return i;}
 function f(b,f,e){var a={},c=b.keys2.filter(function(a){return!(f&&f[a]);});Object.keys(b).forEach(function(c){a[c]=b[c];});a.all2=b.keys2;a.off=c.length>0&&c.length<b.keys2.length;if(!a.off)return a;a.keys2=c;if(b.ms)return a;var d=e?e(c):null;if(d){a.v1=d.v1;a.total=d.total;return a;}
 a.v1={};a.total=null;b.keys1.forEach(function(e){var d=null;c.forEach(function(c){var a=b.cell[e+"|"+c];if(a!=null)d=PORTAL.exact.add(d||0,a);});a.v1[e]=d;if(d!=null)a.total=PORTAL.exact.add(a.total||0,d);});return a;}
