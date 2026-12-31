@@ -37,14 +37,16 @@ Model: `claude-fable-5-2`.
 
 ## Running
 
-Five workers, started once this paper is on `main`; the session of each is written here at its start. No pull request of a step is open.
+Five workers, started on 31 December 2026, 05:08 UTC, from `main` at `3034b7c`. No pull request of a step is open, and no reviewer runs. The owner's page is at version `1798692356-5b30`.
 
-- Step 43, the sheet's own rules, the third and last cut (the half of `cells.js` a downloaded file leaves out, with `stayed`): branch `claude/step-43-the-sheet-s-own-rules-are-drawn-out-3`, brief `docs/briefs/043-the-sheet-s-own-rules-are-drawn-out.md`, `claude-opus-5-6` at `xhigh`.
+- Step 43, the sheet's own rules, the third and last cut (the half of `cells.js` a downloaded file leaves out, with `stayed`): branch `claude/step-43-the-sheet-s-own-rules-are-drawn-out-3`, brief `docs/briefs/043-the-sheet-s-own-rules-are-drawn-out.md`,
+  `claude-opus-5-6` at `xhigh`, worker `session_01R7sWUKobQJgTHZDWE1DygY`.
   Its second cut is merged (pull request 116, `ad593fb`). It sends its plan and waits for the coordinator's word; it also says whether the two tables of sentences can move with it (decision 82).
-- Step 40, the third move of Counting: branch `claude/step-40-counting-move-3-of-5`, brief `docs/briefs/040-counting-move-3-of-5.md`, `xhigh`.
-- Step 44, the first move of Formulas, a new part: branch `claude/step-44-formulas-move-1-of-3`, brief `docs/briefs/044-formulas-move-1-of-3.md`, `xhigh`.
-- Step 306, the reading of every changed old check and the list of those that hold less: branch `claude/step-306-every-old-check-that-holds-less`, brief `docs/briefs/306-every-old-check-that-holds-less-stands-on-one-list.md`, `xhigh`.
-- Step 307, the mend of the helpers' count (it must go down and reach zero, and no stale number may reach `main`): branch `claude/step-307-the-move-s-temporary-helpers-2`, brief `docs/briefs/307-the-move-s-temporary-helpers-are-counted-on-the-st.md`, `high`.
+- Step 40, the third move of Counting: branch `claude/step-40-counting-move-3-of-5`, brief `docs/briefs/040-counting-move-3-of-5.md`, `xhigh`, worker `session_01R7sWUJ56FMZyeudpH4Uy7e`.
+- Step 44, the first move of Formulas, a new part: branch `claude/step-44-formulas-move-1-of-3`, brief `docs/briefs/044-formulas-move-1-of-3.md`, `xhigh`, worker `session_01R7sWULaD1yuk2fQjt1UCXE`.
+- Step 306, the reading of every changed old check and the list of those that hold less: branch `claude/step-306-every-old-check-that-holds-less`, brief `docs/briefs/306-every-old-check-that-holds-less-stands-on-one-list.md`, `xhigh`, worker `session_01R7sWUMH8drZairBt7D1vbd`.
+- Step 307, the mend of the helpers' count (it must go down and reach zero, and no stale number may reach `main`): branch `claude/step-307-the-move-s-temporary-helpers-2`, brief `docs/briefs/307-the-move-s-temporary-helpers-are-counted-on-the-st.md`, `high`,
+  worker `session_01R7sWUN3BmTcwA5peyqNWdE`.
 - Merged on 31 December: the second move of Counting (pull request 113), the rows that stayed and the helpers' counts (111), the switchboard (110), the last three moves of Words (115), the second cut of the sheet (116). Their workers and reviewers are archived, those of 116 with these papers.
 - One nudge of a slide counts 29,773 on `main`; an older check holds 30,000. A scroll through data counts 83,392 since the sheet's second cut. Every move says what it adds.
 - The rows of `shell/speak.js` and `shell-words.js` in `where-every-file-goes.md` name `apps/studio` as their home: a reviewer's advice, in no decision; the coordinator confirms it against the plan's rows of the shell, or asks the owner.
