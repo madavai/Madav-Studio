@@ -30,6 +30,7 @@ This project moves it into a clean structure of three tiers, in TypeScript, with
 - You download a dashboard as a file and open it by itself. A file you downloaded from the old Studio still opens too.
 - You open the project and see every part in its own folder, named by its tier. The folder of the old Studio is gone, and no file is in another language than TypeScript.
 - You open your status report: every check of the old Studio passes in the new one, and the full walk found nothing.
+- On your status report the move's temporary helpers stand at zero: no name that begins with "cut", and no thin line that hands a question on.
 
 ### Not in this version
 
