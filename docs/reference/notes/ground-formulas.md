@@ -157,3 +157,4 @@ Only what is new beside the two chapters above.
 - **They load `formula.js` before `cells-table-rules.js`**: the order turns, for `formula.js` makes the engine as it loads. Nine check programs, `sourcekit.mjs` (which four more use) and `make-namesdoc.mjs`. Whoever reads the canvas itself has the made script before it already.
 - **They look for the engine in the text of the sheet's made script, and must not find it**: `check-cells` line 63 and `test_no_second_formula_engine` read the sheet's own files instead.
 - **They look for a line of the engine in the old file**: `test_cells`, `test_daycases`, `test_morefns`, `test_srctabs` read `formula.ts` too.
+- **A helper of the tests counts as an older check** (`tools/old-checks.mjs` holds every file in a folder `test/`): `engine-stands-in.ts` had to change with the engine, and that is named and decided before it is changed, as a test is. Ask the program first: `node tools/old-checks.mjs`.
