@@ -62,6 +62,11 @@ One small move: the rows of the list are taken from the copy and put at their ne
 
 None.
 
+### Rows that stay (31 December 2026: none for the work on checks; each reason read by the reviewer)
+
+- Row 1 (`shell/languages.js`), in part: its lists have moved; the one call that hands them to the app's languages, now in `shell-words.js`, runs while the script loads and asks the old shared name, which the ground never does.
+  With step 145, beside the rest of `shell/speak.js`.
+
 ### Turned down, and why
 
 None.
@@ -77,3 +82,7 @@ None.
 ## Tried
 
 None.
+
+- 31 December 2026, the reviewer of pull request 115 (`session_01R7sWUMspTSyYnwMvzTVLxV`), who did not build it: **step 36 signed** on `4b72aae`, for the moved work.
+  Old and new asked for their lists with three companies, one with pattern signs in its name: 7,363 words, 1,341 frames, 19 places and the count of notes are the same, entry by entry, but for the two empty places.
+  With the lines, each check that reads the words gets exactly `main`'s rows. Walk green: the languages on a dashboard, the compact tools in French, more French and Spanish, the names sweep. Points F356 and F566 right.

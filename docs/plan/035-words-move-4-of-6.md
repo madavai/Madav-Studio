@@ -77,3 +77,7 @@ None.
 ## Tried
 
 None.
+
+- 31 December 2026, the reviewer of pull request 115 (`session_01R7sWUMspTSyYnwMvzTVLxV`), who did not build it: **step 35 signed** on `4b72aae`, for the moved work; the push that brings the decided lines is signed apart.
+  Lines 17-35 read beside the new piece. 919,842 questions to both, odd values and wrong types in three languages: none different. W held on three dashboards and in a downloaded dashboard, in English, French and Spanish: the same cards.
+  `check-working` 12 of 12 with its lines; a clock and a page planted in the moved rules are both seen. Walk block TD2, TD5, TD7 green. No row stays.

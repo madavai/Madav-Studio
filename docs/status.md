@@ -48,7 +48,10 @@ Step 307 stays Building after its merge: its count of "cut" names cannot go down
 `main` is at `54341e1` (pull request 114, papers). The owner's page is at version `1798684314-3ac3`. No papers pull request is open; this branch, `claude/papers-after-39`, waits for the next merged step.
 - Pull request 110, step 57: the worker (`session_01R7sWUNZHFconBXerpm41kA`) mends the nudge (it must count `main`'s 29,765), applies the decided lines (the "Check behind" comment stands, 49 files),
   takes `main` in with `--write --with`, pushes once and sends the head; then its reviewer looks at the difference, signs, and it is merged when GitHub is green.
-- Pull request 115, step 35 to step 37: head `4b72aae`, `main` in; the nudge counts 29,773. Its reviewer decides the older checks, posts the "Check behind" comment itself, signs each step by its number, decides the walk's block SF2, and sends the text for "Rows that stay" of step 37.
+- Pull request 115, step 35 to step 37: each step signed on `4b72aae` for the moved work (written on the steps, with "Rows that stay"), not passed yet for four gaps.
+  The reviewer posts the "Check behind" comment (20 files, `check-served.js` for the walk's block SF2 among them) and sends the worker its lines; the worker pushes once and sends the head; the reviewer signs that push.
+  At its merge: the three steps become Done. One nudge counts 29,773 on it, 227 under the ceiling. It and pull request 110 both change `check-core.mjs`, `check-register.mjs` and `check-working.mjs`: whichever merges second joins them by hand.
+  For the coordinator after it: no step takes what is left of `shell/speak.js` nor the new `shell-words.js` (the reviewer advises two rows on the last move of the shell); `how-the-move-goes.md`, lines 141, 217 and 219, still describe `languages.js` and `speak.js` as they were.
 - Pull request 116, step 43's second cut: passed and signed on `b87775b` (its step, "Tried"). The reviewer posts the "Check behind" comment and sends the worker (`session_01R7sWUNKmALsXTPbLFcXor9`) its lines;
   the worker applies them, pushes once and sends the head; the reviewer looks at the difference; merge when GitHub is green.
   The step stays Building after it: a third cut (the left-out half of `cells.js`, with `stayed`) needs a brief.
