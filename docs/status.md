@@ -11,8 +11,8 @@ It is for agents. The owner reads his own page, which takes "In one line" and "W
 
 ## In one line
 
-Stage 3, the ground is drawn out, is being built: 13 of its 35 moves are merged, six of them on 31 December, with two cuts of the sheet; nothing a person sees has changed.
-Two more moves have passed their reviews and merge next. Your list of checks that hold less is on your page, and the step that makes them whole is being built.
+Stage 3, the ground is drawn out, is being built: 14 of its 35 moves are merged, seven of them on 31 December, with two cuts of the sheet; nothing a person sees has changed.
+The sheet's last cut is in review. Your list of checks that hold less is on your page, and the step that makes them whole is being built.
 
 ## Which build
 
@@ -37,17 +37,18 @@ Model: `claude-fable-5-2`.
 
 ## Running
 
-One worker builds and two moves are in review; each `claude-opus-5-6` at `xhigh`. `main` is at `0f5ba2e` and these papers.
+Three workers build and one move is in review; each `claude-opus-5-6` at `xhigh`. `main` is at `9ba9b29` and these papers.
 
 - Step 309, the checks that hold less are made whole: branch `claude/step-309-the-old-checks-that-hold-less`, brief `docs/briefs/309-the-old-checks-that-hold-less-are-made-whole-again.md`, worker `session_01R7sWUM8UUvzJyb8T2QR1BW` since 31 December, 08:21 UTC.
   It names and tries the lines first and changes none before its reviewer has decided. A check made whole that turns red on the code as it is goes to the owner. It also takes the eleven checks of the first move of Formulas, written into the list with these papers.
-- Step 40, the third move of Counting, pull request 123: passed and signed on `bdeef86` by its reviewer (`session_01R7sWUJcnEqbMHcrWNHMNvm`); its worker (`session_01R7sWUJ56FMZyeudpH4Uy7e`) joins Formulas in (`--write --with`, shared checks by hand), the reviewer looks at the join, merge on green.
-  At its merge, for the papers: the signature (11,058 charts drawn on ten dashboards, none different; the new line of `yearPut` is the same as the old script but for a table only partly writable, which nothing in the Studio makes; 3,939 charts a year back the same;
-  without the line 536 charts could not be drawn);
-  "Rows that stay": rows 5, 6 and 7 in part, each with the later move the reviewer named (the rest of `lines.js`, of `noted.js`, and `figures.js`); 17 of 408 counts of `test_budgets.py` rise a little, none a reason to wait (a dashboard opened 612,729 to 612,908);
-  and eleven rows for the list, kept until then in the coordinator's scratch file and in the reviewer's report: they replace the rows of the same checks that name two earlier moves.
-- Step 43, the sheet's third and last cut, pull request 125: built (`cells.js` 1,364 to 116 lines; the two tables of sentences in a commit of their own; 119 script files with Formulas in); reviewer `session_01R7sWULHQyBWy5LdeWb8hbx`, two signatures: the cut,
-  and the third row of the first move of Words. Its worker (`session_01R7sWUKobQJgTHZDWE1DygY`) joins Formulas in.
+- Step 41, the fourth move of Counting (ten whole files, about 2,300 lines): branch `claude/step-41-counting-move-4-of-5`, brief `docs/briefs/041-counting-move-4-of-5.md`; started once this paper is on `main`. It sends its plan and may propose two pull requests.
+- Step 45, the second move of Formulas (the formula engine itself, with four files beside it, about 2,900 lines; three of them files of the mark of the rules): branch `claude/step-45-formulas-move-2-of-3`, brief `docs/briefs/045-formulas-move-2-of-3.md`; started once this paper is on `main`.
+  It sends its plan and waits for the coordinator's word; a smaller cut that is sure is wanted more than the whole.
+- Step 43, the sheet's third and last cut, pull request 125: passed, both signatures given (the cut, and the third row of the first move of Words) by its reviewer `session_01R7sWULHQyBWy5LdeWb8hbx`; the comment stands with 50 files.
+  Its worker (`session_01R7sWUKobQJgTHZDWE1DygY`) pushes once: the decided lines, a story for each of two refusals, Formulas and Counting joined in; then the reviewer's one line, GitHub green, merge.
+  At its merge, for the papers: the review is kept in the coordinator's scratch file `review-125.md` and in the reviewer's report; five rows of the list come off (`test_canvas.py` icons, `test_cells.py` 125, `test_keptorder.py`, `test_merged.py`, `test_twice.py`),
+  and the worker of the checks' step leaves those five alone;
+  the old fault with `apartBy3` now stands in `packages/ground-sheet/src/cells-app-alone.ts`, lines 45 and 50, to be written on its step; the page of the move says eight files of the mark where there are nine, and still names that fault under `nobodyDeclares`.
   The step is Done when this cut is merged.
 - After each merge of a move the other open move joins `names.json` with `--write --with`; at each merge: the step's papers, the rows its reviewer handed over into `docs/reference/checks-that-hold-less.md`, the report from a branch that holds all of `main`, the owner's link,
   archive worker and reviewer.
