@@ -12,6 +12,7 @@ import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
 import { heldIn } from './bridge-held.mjs';
 import { MADE, readNames, SHARED, words } from './bridge-names.mjs';
+import { OLDER, plain } from './bridge-older.mjs';
 
 export const OLD = 'old-studio/templates';                             // where the old scripts are, and where a made script stands
 export const LIST = 'apps/bridge/src/names.json';                      // the list of what existed
@@ -199,14 +200,15 @@ export const droppedOf = (list, c) => c.names.filter((n) => list.names[n] && !as
 
 // A made script is strict, as the old scripts are: what may not be written stops it with an error, and is never passed over without a word. It says so inside
 // its own function, so nothing beside it becomes strict: one script of the page holds several files. (The builder's own switch says it outside.)
-const OPENS = '(() => {\n';
+const OPENS = '(function() {\n';
 function strictly(text, file) {
   if (!text.startsWith(OPENS)) throw new Error(`${file}: the builder no longer begins a script with a function of its own (${JSON.stringify(text.slice(0, 40))}), so it cannot be made strict there.`);
   return `${OPENS}  "use strict";\n${text.slice(OPENS.length)}`;
 }
 
-// Every made script: its place under the old scripts → its text. Nothing is written.
-export async function buildBridge(root, list, carried) {
+// Every made script: its place under the old scripts → its text. Nothing is written. It is written in the older words, for the old page builder to shorten
+// (tools/bridge-older.mjs); `tell` is told of one that stays long, and why.
+export async function buildBridge(root, list, carried, tell = () => {}) {
   const made = new Map();
   for (const c of carried) {
     const dropped = droppedOf(list, c);
@@ -223,12 +225,15 @@ carry(typeof window !== "undefined" ? (window.${SHARED} = window.${SHARED} || {}
       format: 'iife',
       platform: 'browser',
       target: 'es2023',
+      supported: OLDER,
       write: false,
       logLevel: 'silent',
     });
     // What the build only warns of is refused here: a name brought in that the moved part does not offer would be hung as nothing.
     if (warnings.length) throw new Error(warnings.map((x) => `${c.file}: ${x.text}`).join('\n'));
-    made.set(c.stands, `${MADE} ${c.file}: not written by hand. It hangs what the moved part offers on the old shared name.\n${strictly(outputFiles[0].text, c.file)}`);
+    const { text, why } = plain(`${MADE} ${c.file}: not written by hand. It hangs what the moved part offers on the old shared name.\n${strictly(outputFiles[0].text, c.file)}`);
+    if (why) tell(`${OLD}/${c.stands} stays long in the page: ${why}. It belongs on the short list in apps/bridge/test/shortened.test.ts, with its reason.`);
+    made.set(c.stands, text);
   }
   return made;
 }
@@ -293,7 +298,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
         fs.writeFileSync(path.join(root, LIST), listText(list));
         fs.writeFileSync(path.join(root, PAGE), pageText(list));
       }
-      const made = await buildBridge(root, list, carried);
+      const made = await buildBridge(root, list, carried, console.log);
       writeBridge(root, made);
       for (const c of carried) for (const n of droppedOf(list, c)) console.log(`"${n}" is asked for by no old script any more: the bridge no longer carries it. It can go from ${c.file}.`);
       const c = countOf(list);

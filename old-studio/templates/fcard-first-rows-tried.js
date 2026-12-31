@@ -1,33 +1,40 @@
 // Made by tools/bridge.mjs from apps/bridge/src/carried/fcard-first-rows-tried.ts: not written by hand. It hangs what the moved part offers on the old shared name.
-(() => {
+(function() {
   "use strict";
   // apps/bridge/src/index.ts
-  var isHolder = (x) => (typeof x === "object" || typeof x === "function") && x !== null;
+  var isHolder = function(x) {
+    return (typeof x === "object" || typeof x === "function") && x !== null;
+  };
   function carry(shared, offered, list) {
-    if (!isHolder(shared)) throw new Error(`The bridge (${list.from}): the old shared name is not there.`);
-    for (const name of Object.keys(offered)) {
+    if (!isHolder(shared)) throw new Error("The bridge (".concat(list.from, "): the old shared name is not there."));
+    var offers = Object.keys(offered);
+    for (var i = 0; i < offers.length; i += 1) {
+      var name = offers[i];
       if (!list.carried.includes(name) && !list.dropped.includes(name)) {
-        throw new Error(`The bridge (${list.from}): "${name}" is not on the list of what existed. The bridge only carries what existed: nothing new is written against it.`);
+        throw new Error("The bridge (".concat(list.from, '): "').concat(name, '" is not on the list of what existed. The bridge only carries what existed: nothing new is written against it.'));
       }
     }
-    const order = [...list.carried].sort((a, b) => a.split(".").length - b.split(".").length || (a < b ? -1 : a > b ? 1 : 0));
-    hang: for (const name of order) {
-      if (!Object.prototype.hasOwnProperty.call(offered, name) || offered[name] === void 0) {
-        throw new Error(`The bridge (${list.from}): "${name}" is still asked for by an old script, and the moved part does not offer it.`);
-      }
-      const steps = name.split(".");
-      const last = steps.pop();
-      let holder = shared;
-      for (const [i, step] of steps.entries()) {
-        const next = holder[step];
-        if (!isHolder(next) && list.where.includes(name)) continue hang;
-        if (!isHolder(next)) {
-          throw new Error(`The bridge (${list.from}): "${name}" cannot be hung, because "${steps.slice(0, i + 1).join(".")}" is not there yet. What offers it must stand earlier in the page.`);
-        }
-        holder = next;
-      }
-      holder[last] = offered[name];
+    var order = list.carried.slice().sort(function(a, b) {
+      return a.split(".").length - b.split(".").length || (a < b ? -1 : a > b ? 1 : 0);
+    });
+    for (var i = 0; i < order.length; i += 1) hang(shared, offered, list, order[i]);
+  }
+  function hang(shared, offered, list, name) {
+    if (!Object.prototype.hasOwnProperty.call(offered, name) || offered[name] === void 0) {
+      throw new Error("The bridge (".concat(list.from, '): "').concat(name, '" is still asked for by an old script, and the moved part does not offer it.'));
     }
+    var steps = name.split(".");
+    var last = steps.pop();
+    var holder = shared;
+    for (var i = 0; i < steps.length; i += 1) {
+      var next = holder[steps[i]];
+      if (!isHolder(next) && list.where.includes(name)) return;
+      if (!isHolder(next)) {
+        throw new Error("The bridge (".concat(list.from, '): "').concat(name, '" cannot be hung, because "').concat(steps.slice(0, i + 1).join("."), '" is not there yet. What offers it must stand earlier in the page.'));
+      }
+      holder = next;
+    }
+    holder[last] = offered[name];
   }
 
   // packages/ground-formulas/src/fcard-first-rows-tried.ts
@@ -42,9 +49,9 @@
       if (FC.prev && FC.prev.s === A.s && FC.prev.k === k && FC.prev.fs.every(function(x2, i) {
         return x2 === fs[i];
       })) return FC.prev;
-      var o = FC.prev = { s: A.s, k, fs, away: fs.filter(function(x2) {
+      var o = FC.prev = { s: A.s, k: k, fs: fs, away: fs.filter(function(x2) {
         return typeof x2 === "string";
-      })[0] || "", A, rows: [], fills: false, same: F.shift(t, 1, 0) === t || c.parts.some(function(q) {
+      })[0] || "", A: A, rows: [], fills: false, same: F.shift(t, 1, 0) === t || c.parts.some(function(q) {
         return q.k === "cells";
       }), whole: "", cell: "", over: false }, at0 = T ? fsFirst(A) : 0, from = T ? F.shift(V ? t : F.write({ k: c.k, vals: FC.vals.map(function(v, i) {
         return c.parts[i].k === "col" && v ? F.fixed(v) : v;
@@ -79,7 +86,7 @@
       by = key && key.mine ? key.c : T.c0 === A.c ? Math.min(T.c1, T.c0 + 1) : T.c0;
       for (r = at0; r >= 0 && r <= T.b && o.rows.length < 3; r = fsNext(A, r + 1)) {
         var x = X.trial(A.s, F.shift(from, r - at0, 0), r, A.c, X.cell(A.s, r, A.c).nf || (V ? null : form(from)));
-        o.rows.push({ r, name: String(X.shows(A.s, r, by)), t: String(x.t), e: x.v && x.v.e ? x.v : "" });
+        o.rows.push({ r: r, name: String(X.shows(A.s, r, by)), t: String(x.t), e: x.v && x.v.e ? x.v : "" });
       }
       if (key && key.mine && fs[1]) o.look = [{ c: key.c, r0: T.a, r1: T.b }, { far: { s: A.T[fsHead(A, 1).tab].far, c: A.T[fsHead(A, 1).tab].keys[fsHead(A, 1).c] }, n: fs[1].vals.length }];
       else if (key && key.mine && fcBox(FC.vals[1])) o.look = [{ c: key.c, r0: T.a, r1: T.b }, fcBox(FC.vals[1])];
@@ -100,7 +107,7 @@
     function fsRises(A, t, r0) {
       var F = ask.formula(), X = ask.cells(), T = A.own, bare = fsBare(A), title = bare ? fsTitle(A) : "", words = function(r, c) {
         return bare && r === T.r && c === A.c ? title : c < X.cols(A.s) ? X.shows(A.s, r, c) : "";
-      }, q = F.rise(t, A.r, r0, T.b, T.a, { own: A.s.own, words, next: function(r) {
+      }, q = F.rise(t, A.r, r0, T.b, T.a, { own: A.s.own, words: words, next: function(r) {
         return fsNext(A, r);
       }, figure: function(w) {
         return !!X.tnum(w) || F.day(w) || /^\s*(TRUE|FALSE)\s*$/i.test(w);
@@ -159,7 +166,7 @@
   }
 
   // apps/bridge/src/carried/fcard-first-rows-tried.ts
-  var names = { cutFcardFirstRowsTried: { cardFirstRows } };
+  var names = { cutFcardFirstRowsTried: { cardFirstRows: cardFirstRows } };
 
   // apps/bridge/src/the-bridge.ts
   carry(typeof window !== "undefined" ? window.PORTAL = window.PORTAL || {} : globalThis.PORTAL = globalThis.PORTAL || {}, names, { "from": "apps/bridge/src/carried/fcard-first-rows-tried.ts", "carried": ["cutFcardFirstRowsTried"], "dropped": [], "where": [] });

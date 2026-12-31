@@ -1,0 +1,129 @@
+// A made script written in the older words (tools/bridge-older.mjs): what is rewritten answers as before, and what may not be is refused, never guessed.
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import vm from 'node:vm';
+import { plain, program } from './bridge-older.mjs';
+
+const answer = (text) => JSON.stringify(vm.runInNewContext(text));
+const whole = (body) => `(function() {\n  "use strict";\n${body}\n})()`;
+// The rewriting nobody may do: `var` for each of them, whatever it means.
+const blindly = (text) => text.replace(/\b(?:const|let)\b/g, 'var');
+const refused = (body, why) => {
+  const text = whole(body), got = plain(text);
+  assert.match(got.why ?? 'nothing was refused', why);
+  assert.equal(got.text, text, 'the script stays as it came, all of it');
+};
+
+test('const and let are written as var, and the script answers as before', () => {
+  const text = whole(`  const add = function(a, b) { const both = a + b; return both; };
+  let all = [], last;
+  for (let i = 0; i < 3; i += 1) { const twice = i * 2; all.push(add(twice, i)); }
+  for (let i = 5; i > 3; i -= 1) all.push(i);
+  if (all.length) { const n = all.length; all.push(n); } else { const n = 0; all.push(n); }
+  for (const k in { x: 1, y: 2 }) all.push(k);
+  try { throw new Error("no"); } catch (e) { const said = e.message; last = said; }
+  { const kept = 7; all.push([1, 2].map(function(x) { return x + kept; })); }
+  return { all: all, last: last, more: { get two() { const n = 2; return n; } }.two };`);
+  const got = plain(text);
+  assert.equal(got.why, null);
+  assert.doesNotMatch(got.text, /\b(?:const|let)\b/);
+  assert.equal(answer(got.text), answer(text));
+  assert.equal(answer(text), '{"all":[0,3,6,5,4,5,"x","y",[8,9]],"last":"no","more":2}');
+  assert.equal(got.text.split('\n').length, text.split('\n').length, 'and every line stays where it stood');
+});
+
+test('a name with nothing in it, made anew in each round or in another block, holds nothing again', () => {
+  const text = whole('  const out = [];\n  for (const n in { a: 1, b: 2, c: 3 }) { let seen; out.push(seen === undefined); seen = n; }\n  { let x = 1; out.push(x); }\n  { let x; out.push(x === undefined); }\n  return out;');
+  const got = plain(text);
+  assert.equal(got.why, null);
+  assert.equal(answer(got.text), '[true,true,true,1,true]');
+  assert.equal(answer(blindly(text)), '[true,false,false,1,false]', 'the blind rewriting is wrong here');
+});
+
+test('names taken out of a plain name: one by one, in their order, and only where that name keeps its value', () => {
+  const text = whole('  const asked = [], source = { get b() { asked.push("b"); return 2; }, get a() { asked.push("a"); return 1; }, c: 3 };\n  function of(from) {\n    const {\n      b,\n      a: first,\n      c\n    } = from;\n    return [b, first, c, asked];\n  }\n  return of(source);');
+  const got = plain(text);
+  assert.equal(got.why, null);
+  assert.match(got.text, /var b = from\.b,\n {6}first = from\.a,\n {6}c = from\.c;/);
+  assert.equal(answer(got.text), answer(text));
+  assert.equal(answer(text), '[2,1,3,["b","a"]]');
+  refused('  let from = { a: 1 };\n  const { a } = from;\n  from = null;\n  return a;', /"a" is taken out of "from", which may be given another value/);
+  refused('  const { a } = elsewhere;\n  return a;', /"a" is taken out of "elsewhere", which may be given another value/);
+  refused('  const { a } = make();\n  return a;', /taken out of a value that is no plain name/);
+  refused('  const from = {};\n  const { a = 1 } = from;\n  return a;', /another way than by its own name/);
+  refused('  const from = {};\n  const { a, ...rest } = from;\n  return rest;', /another way than by its own name/);
+  refused('  const from = [1];\n  const [a] = from;\n  return a;', /taken out of a value that is no plain name/);
+});
+
+test('a name made in a loop and kept by a function is refused: a var would give every function the last one', () => {
+  const body = '  const kept = [];\n  for (let i = 0; i < 3; i += 1) kept.push(function() { return i; });\n  return kept.map(function(f) { return f(); });';
+  assert.equal(answer(whole(body)), '[0,1,2]');
+  assert.equal(answer(blindly(whole(body))), '[3,3,3]', 'the wrong rewriting, planted: it answers something else');
+  refused(body, /^line 4: "i" is made anew in each round of a loop, and a function made there keeps it$/);
+  refused('  const kept = [];\n  while (kept.length < 3) { const n = kept.length; kept.push({ get now() { return n; } }); }\n  return kept;', /"n" is made anew in each round of a loop/);
+});
+
+test('a name made in two blocks side by side and kept by a function is refused', () => {
+  const body = '  let one, two;\n  { const n = 1; one = function() { return n; }; }\n  { const n = 2; two = function() { return n; }; }\n  return [one(), two()];';
+  assert.equal(answer(whole(body)), '[1,2]');
+  assert.equal(answer(blindly(whole(body))), '[2,2]');
+  refused(body, /"n" is made anew in another block, and a function made there keeps it/);
+});
+
+test('a name that would meet another of its name in the function it lands in is refused: a const, a var, a function, what it is handed, what is caught', () => {
+  const cases = [
+    ['  const n = 1;\n  { const n = 2; }\n  return n;', '1', '2'],
+    ['  var n = 1;\n  { const n = 2; }\n  return n;', '1', '2'],
+    ['  function n() { return 1; }\n  { const n = 2; }\n  return typeof n;', '"function"', '"number"'],
+    ['  return (function(n) { { const n = 2; } return n; })(1);', '1', '2'],
+    ['  return (function n() { { const n = 2; } return typeof n; })();', '"function"', '"number"'],
+  ];
+  for (const [body, right, wrong] of cases) {
+    assert.equal(answer(whole(body)), right);
+    assert.equal(answer(blindly(whole(body))), wrong);
+    refused(body, /"n" is made twice in one function/);
+  }
+  refused('  try { throw 1; } catch (n) { { const n = 2; } return n; }', /"n" is made twice in one function/);
+});
+
+test('a name that is another one outside its block is refused', () => {
+  const body = '  const n = 1;\n  return (function() { { const n = 2; } return n; })();';
+  assert.equal(answer(whole(body)), '1');
+  assert.equal(answer(blindly(whole(body))), '2');
+  refused(body, /"n" is another name elsewhere in the same function/);
+  refused('  { const n = 2; }\n  return typeof n;', /"n" is another name elsewhere in the same function/);
+});
+
+test('a name read before it is made is refused: it stopped with an error, and would be nothing', () => {
+  const body = '  const out = [n];\n  const n = 2;\n  return out;';
+  assert.throws(() => answer(whole(body)), /before initialization/);
+  assert.equal(answer(blindly(whole(body))), '[null]');
+  refused(body, /"n" is read before it is made/);
+  refused('  const n = n + 1;\n  return n;', /"n" is read before it is made/);
+  refused('  const from = {};\n  { const { from } = from; }', /is made twice|is read before/);
+});
+
+test('a name made in the middle of a switch, and a labelled block, are refused', () => {
+  refused('  switch (1) { case 0: const n = 1; break; default: return typeof n; }', /"n" is made in the middle of a switch/);
+  refused('  out: { const n = 1; break out; }', /has no rule here/);
+  refused('  const n = 1;\n  out: for (;;) { for (;;) break out; }\n  return n;', /has no rule here/);
+});
+
+test('whatever there is no rule for is refused: nothing is passed over', () => {
+  for (const body of ['  const f = (a) => a;', '  const t = `a${1}`;', '  const t = `a`;', '  const a = 1, o = { a };', '  const o = { f() {} };', '  const k = "a", o = { [k]: 1 };', '  const f = function*() {};', '  const f = async function() {};',
+    '  const f = async function() { for await (const x of []) x; };', '  for (const x of [1]) x;', '  const a = [...[1]];', '  class A {}', '  const A = class {};', '  const f = function(a = 1) {};', '  const f = function(...a) {};', '  const f = function({ a }) {};',
+    '  let a, b;\n  [a, b] = [1, 2];', '  let a;\n  ({ a } = { a: 1 });', '  const a = null;\n  return a?.b;', '  const a = null ?? 1;', '  const a = 2 ** 3;', '  let a = null;\n  a ||= 1;', '  const a = 1n;', '  let o = {};\n  for (o.k in { a: 1 });', '  debugger;', '  try { } catch ({ message }) { }']) {
+    vm.runInNewContext(`(function() { ${whole(body.replace(/^ {2}debugger/, '  if (0) debugger'))} })`);      // each is a script a browser reads
+    refused(body, /no rule here|no plain name|more than a plain name|waits/);
+  }
+});
+
+test('two texts are one program whatever their inner names are, and a wrong shortening is seen', () => {
+  const long = whole('  var first = 1, second = 2;\n  function add(one, other) { return one + other + second; }\n  return { add: add, sum: add(first, second), page: window };');
+  const short = '(function(){"use strict";var a=1,b=2;function c(a,d){return a+d+b}return{add:c,sum:c(a,b),page:window}})()';
+  assert.equal(program(short), program(long));
+  for (const [why, from, to] of [['one name for two', 'c(a,d){return a+d+b}', 'c(a,b){return a+b+b}'], ['two names crossed', 'c(a,b),', 'c(b,a),'], ['a property renamed', 'add:c', 'a:c'], ['a name of the page renamed', 'window', 'w'], ['a sign lost', 'a+d+b', 'a-d+b'], ['a figure changed', 'a=1', 'a=3'], ['a line left out', '"use strict";', '']]) {
+    assert.ok(short.includes(from));
+    assert.notEqual(program(short.replace(from, to)), program(long), why);
+  }
+});

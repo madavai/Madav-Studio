@@ -1,38 +1,45 @@
 // Made by tools/bridge.mjs from apps/bridge/src/carried/shell/languages.ts: not written by hand. It hangs what the moved part offers on the old shared name.
-(() => {
+(function() {
   "use strict";
   // apps/bridge/src/index.ts
-  var isHolder = (x) => (typeof x === "object" || typeof x === "function") && x !== null;
+  var isHolder = function(x) {
+    return (typeof x === "object" || typeof x === "function") && x !== null;
+  };
   function carry(shared, offered, list) {
-    if (!isHolder(shared)) throw new Error(`The bridge (${list.from}): the old shared name is not there.`);
-    for (const name of Object.keys(offered)) {
+    if (!isHolder(shared)) throw new Error("The bridge (".concat(list.from, "): the old shared name is not there."));
+    var offers = Object.keys(offered);
+    for (var i = 0; i < offers.length; i += 1) {
+      var name = offers[i];
       if (!list.carried.includes(name) && !list.dropped.includes(name)) {
-        throw new Error(`The bridge (${list.from}): "${name}" is not on the list of what existed. The bridge only carries what existed: nothing new is written against it.`);
+        throw new Error("The bridge (".concat(list.from, '): "').concat(name, '" is not on the list of what existed. The bridge only carries what existed: nothing new is written against it.'));
       }
     }
-    const order = [...list.carried].sort((a, b) => a.split(".").length - b.split(".").length || (a < b ? -1 : a > b ? 1 : 0));
-    hang: for (const name of order) {
-      if (!Object.prototype.hasOwnProperty.call(offered, name) || offered[name] === void 0) {
-        throw new Error(`The bridge (${list.from}): "${name}" is still asked for by an old script, and the moved part does not offer it.`);
-      }
-      const steps = name.split(".");
-      const last = steps.pop();
-      let holder = shared;
-      for (const [i, step] of steps.entries()) {
-        const next = holder[step];
-        if (!isHolder(next) && list.where.includes(name)) continue hang;
-        if (!isHolder(next)) {
-          throw new Error(`The bridge (${list.from}): "${name}" cannot be hung, because "${steps.slice(0, i + 1).join(".")}" is not there yet. What offers it must stand earlier in the page.`);
-        }
-        holder = next;
-      }
-      holder[last] = offered[name];
+    var order = list.carried.slice().sort(function(a, b) {
+      return a.split(".").length - b.split(".").length || (a < b ? -1 : a > b ? 1 : 0);
+    });
+    for (var i = 0; i < order.length; i += 1) hang(shared, offered, list, order[i]);
+  }
+  function hang(shared, offered, list, name) {
+    if (!Object.prototype.hasOwnProperty.call(offered, name) || offered[name] === void 0) {
+      throw new Error("The bridge (".concat(list.from, '): "').concat(name, '" is still asked for by an old script, and the moved part does not offer it.'));
     }
+    var steps = name.split(".");
+    var last = steps.pop();
+    var holder = shared;
+    for (var i = 0; i < steps.length; i += 1) {
+      var next = holder[steps[i]];
+      if (!isHolder(next) && list.where.includes(name)) return;
+      if (!isHolder(next)) {
+        throw new Error("The bridge (".concat(list.from, '): "').concat(name, '" cannot be hung, because "').concat(steps.slice(0, i + 1).join("."), '" is not there yet. What offers it must stand earlier in the page.'));
+      }
+      holder = next;
+    }
+    holder[last] = offered[name];
   }
 
   // packages/ground-words/src/languages.ts
   function appWords(company) {
-    let WORDS = [
+    var WORDS = [
       // a filter's ways (step FL1)
       ["This month", "Ce mois-ci", "Este mes"],
       ["Last 3 months", "3 derniers mois", "\xDAltimos 3 meses"],
@@ -7590,14 +7597,14 @@
       ["The last change made here with the app's tools", "La derni\xE8re modification faite ici avec les outils de l\u2019application", "El \xFAltimo cambio hecho aqu\xED con las herramientas de la aplicaci\xF3n"],
       ["Any shape as a window: the chart shows through it, moved and drawn larger as you set; the tile stays a tile.", "Une forme quelconque en guise de fen\xEAtre : le graphique se voit au travers, d\xE9plac\xE9 et agrandi comme vous le r\xE9glez ; la tuile reste une tuile.", "Cualquier forma como ventana: el gr\xE1fico se ve a trav\xE9s de ella, movido y ampliado como usted lo ajuste; el mosaico sigue siendo un mosaico."]
     ];
-    const M3 = "(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)", MF = "(?:January|February|March|April|May|June|July|August|September|October|November|December)";
+    var M3 = "(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)", MF = "(?:January|February|March|April|May|June|July|August|September|October|November|December)";
     function R(src) {
       return new RegExp("^" + src.replace(/<m>/g, M3).replace(/<M>/g, MF) + "$");
     }
-    const WEEK = [["Mon", "lun.", "lun"], ["Tue", "mar.", "mar"], ["Wed", "mer.", "mi\xE9"], ["Thu", "jeu.", "jue"], ["Fri", "ven.", "vie"], ["Sat", "sam.", "s\xE1b"], ["Sun", "dim.", "dom"]].map(function(d) {
+    var WEEK = [["Mon", "lun.", "lun"], ["Tue", "mar.", "mar"], ["Wed", "mer.", "mi\xE9"], ["Thu", "jeu.", "jue"], ["Fri", "ven.", "vie"], ["Sat", "sam.", "s\xE1b"], ["Sun", "dim.", "dom"]].map(function(d) {
       return [R(d[0] + " (\\d{1,2}) (<m>) (\\d{4})"), [d[1] + " $1 m2 $3", d[2] + " $1 m2 $3"], "m"];
     });
-    let PATS = WEEK.concat([
+    var PATS = WEEK.concat([
       // a chart's title and its head, a figure's line, a tile of the home (step LN1). "all": only where each part is a word of the app or a name of the data that stands there
       [R("(.+), (running total|share of the total|change on the previous month(?:, in percent)?|change on the same month last year(?:, in percent)?|average per month|moving average of [36] months|year to date(?: on the year before)?|latest month on the one before(?:, in percent)?|year to date on last year(?:, in percent)?)"), ["$1, $2", "$1, $2"], "all"],
       [R("(.+) minus (.+) by (.+)"), ["$1 moins $2 par $3", "$1 menos $2 por $3"], "all"],
@@ -8908,7 +8915,7 @@
       ["Size:", "Taille\xA0:", "Tama\xF1o:"],
       ["Total of those shown", "Total de ce qui est montr\xE9", "Total de lo que se muestra"]
     ]);
-    const FORM11 = ["Columns", "Bars", "Pivot table", "Line", "Area", "Pie", "Ring", "Tree map", "Table", "Map", "Filled map", "Heat map", "Scatter", "Columns and line", "Waterfall", "Gauge", "Figure and trend", "Combined", "Funnel", "Pareto", "Bullet", "Radar", "Histogram", "Box and whisker", "Big figure"];
+    var FORM11 = ["Columns", "Bars", "Pivot table", "Line", "Area", "Pie", "Ring", "Tree map", "Table", "Map", "Filled map", "Heat map", "Scatter", "Columns and line", "Waterfall", "Gauge", "Figure and trend", "Combined", "Funnel", "Pareto", "Bullet", "Radar", "Histogram", "Box and whisker", "Big figure"];
     PATS = [
       [/^“(.+)” was removed\.$/, ["\xAB $1 \xBB a \xE9t\xE9 retir\xE9.", "Se quit\xF3 \xAB$1\xBB."]],
       [/^“(.+)” was removed\. Undo puts it back\.$/, ["\xAB $1 \xBB a \xE9t\xE9 retir\xE9. Annuler le remet.", "Se quit\xF3 \xAB$1\xBB. Deshacer lo repone."]],
@@ -8951,7 +8958,7 @@
       }).filter(Boolean),
       PATS
     );
-    const NT = PATS.length;
+    var NT = PATS.length;
     PATS = PATS.concat([
       [/^Only (.+)\.$/, ["Seulement $1.", "Solo $1."], true],
       [/^(\d+) values? it leaves out (?:is|are) not in this data\.$/, ["$1 valeur(s) laiss\xE9e(s) de c\xF4t\xE9 absente(s) de ces donn\xE9es.", "$1 valor(es) que deja fuera no est\xE1(n) en estos datos."]],
@@ -9061,7 +9068,7 @@
       [/^One chart per (.+), the (\d+) largest(?: of (\d+))?, all on one scale\.$/, ["Un graphique par $1, les $2 plus grands, tous \xE0 la m\xEAme \xE9chelle.", "Un gr\xE1fico por $1, los $2 mayores, todos a la misma escala."]],
       [/^([\d,]+) combinations$/, ["$1 combinaisons", "$1 combinaciones"]]
     ]);
-    const PLACED = [
+    var PLACED = [
       [/^W(\d{1,2}(?: \d\d)?)$/, ["S$1", "S$1"], ".axis.ax-m > span"],
       [/^Q([1-4](?: \d\d)?)$/, ["T$1", "T$1"], ".axis.ax-m > span"],
       // a week's and a quarter's short name on an axis of time (step CP1b, point C2)
@@ -9088,7 +9095,7 @@
   }
 
   // apps/bridge/src/carried/shell/languages.ts
-  var names = { cutLanguages: { appWords } };
+  var names = { cutLanguages: { appWords: appWords } };
 
   // apps/bridge/src/the-bridge.ts
   carry(typeof window !== "undefined" ? window.PORTAL = window.PORTAL || {} : globalThis.PORTAL = globalThis.PORTAL || {}, names, { "from": "apps/bridge/src/carried/shell/languages.ts", "carried": ["cutLanguages"], "dropped": [], "where": [] });

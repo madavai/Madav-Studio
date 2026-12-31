@@ -1,33 +1,40 @@
 // Made by tools/bridge.mjs from apps/bridge/src/carried/cells-table-rules.ts: not written by hand. It hangs what the moved part offers on the old shared name.
-(() => {
+(function() {
   "use strict";
   // apps/bridge/src/index.ts
-  var isHolder = (x) => (typeof x === "object" || typeof x === "function") && x !== null;
+  var isHolder = function(x) {
+    return (typeof x === "object" || typeof x === "function") && x !== null;
+  };
   function carry(shared, offered, list) {
-    if (!isHolder(shared)) throw new Error(`The bridge (${list.from}): the old shared name is not there.`);
-    for (const name of Object.keys(offered)) {
+    if (!isHolder(shared)) throw new Error("The bridge (".concat(list.from, "): the old shared name is not there."));
+    var offers = Object.keys(offered);
+    for (var i = 0; i < offers.length; i += 1) {
+      var name = offers[i];
       if (!list.carried.includes(name) && !list.dropped.includes(name)) {
-        throw new Error(`The bridge (${list.from}): "${name}" is not on the list of what existed. The bridge only carries what existed: nothing new is written against it.`);
+        throw new Error("The bridge (".concat(list.from, '): "').concat(name, '" is not on the list of what existed. The bridge only carries what existed: nothing new is written against it.'));
       }
     }
-    const order = [...list.carried].sort((a, b) => a.split(".").length - b.split(".").length || (a < b ? -1 : a > b ? 1 : 0));
-    hang: for (const name of order) {
-      if (!Object.prototype.hasOwnProperty.call(offered, name) || offered[name] === void 0) {
-        throw new Error(`The bridge (${list.from}): "${name}" is still asked for by an old script, and the moved part does not offer it.`);
-      }
-      const steps = name.split(".");
-      const last = steps.pop();
-      let holder = shared;
-      for (const [i, step] of steps.entries()) {
-        const next = holder[step];
-        if (!isHolder(next) && list.where.includes(name)) continue hang;
-        if (!isHolder(next)) {
-          throw new Error(`The bridge (${list.from}): "${name}" cannot be hung, because "${steps.slice(0, i + 1).join(".")}" is not there yet. What offers it must stand earlier in the page.`);
-        }
-        holder = next;
-      }
-      holder[last] = offered[name];
+    var order = list.carried.slice().sort(function(a, b) {
+      return a.split(".").length - b.split(".").length || (a < b ? -1 : a > b ? 1 : 0);
+    });
+    for (var i = 0; i < order.length; i += 1) hang(shared, offered, list, order[i]);
+  }
+  function hang(shared, offered, list, name) {
+    if (!Object.prototype.hasOwnProperty.call(offered, name) || offered[name] === void 0) {
+      throw new Error("The bridge (".concat(list.from, '): "').concat(name, '" is still asked for by an old script, and the moved part does not offer it.'));
     }
+    var steps = name.split(".");
+    var last = steps.pop();
+    var holder = shared;
+    for (var i = 0; i < steps.length; i += 1) {
+      var next = holder[steps[i]];
+      if (!isHolder(next) && list.where.includes(name)) return;
+      if (!isHolder(next)) {
+        throw new Error("The bridge (".concat(list.from, '): "').concat(name, '" cannot be hung, because "').concat(steps.slice(0, i + 1).join("."), '" is not there yet. What offers it must stand earlier in the page.'));
+      }
+      holder = next;
+    }
+    holder[last] = offered[name];
   }
 
   // packages/ground-sheet/src/cells-cleaners.ts
@@ -120,7 +127,7 @@
       if (!ask.isObj(e)) return void 0;
       var c = ask.colour(e.c);
       if (!c) return void 0;
-      var o = { c }, w = ask.num(e.w, 0.25, 6);
+      var o = { c: c }, w = ask.num(e.w, 0.25, 6);
       if (w !== void 0 && w !== 1) o.w = w;
       if (e.d === "dash" || e.d === "dot") o.d = e.d;
       return o;
@@ -128,7 +135,7 @@
     function cellOf(c, L) {
       if (!ask.isObj(c)) return { t: "" };
       L = ask.isObj(L) ? L : ask.LIMITS;
-      var full = ask.words(c.t, 1e5), t = full.slice(0, L.cell || ask.LIMITS.cell), q = { t }, rn = ask.runs(c.runs, full, t.length);
+      var full = ask.words(c.t, 1e5), t = full.slice(0, L.cell || ask.LIMITS.cell), q = { t: t }, rn = ask.runs(c.runs, full, t.length);
       if (rn) q.runs = rn;
       if (ask.CELLS.indexOf(c.r) >= 0) q.r = c.r;
       var cs = ask.whole(c.cs, 1, L.cols), rs = ask.whole(c.rs, 1, L.rows);
@@ -437,7 +444,7 @@
       if (b !== void 0) x.b = b;
       return x;
     }
-    return { NFS, CVS, NF_P, NF_NG, NF_FR, CV_OP, HOUR, FLS, MO, nfOf, cvOf, edgeOf, cellOf, table, tidy, tkeys, dvOf, dayAlone, monthKey, flOf };
+    return { NFS: NFS, CVS: CVS, NF_P: NF_P, NF_NG: NF_NG, NF_FR: NF_FR, CV_OP: CV_OP, HOUR: HOUR, FLS: FLS, MO: MO, nfOf: nfOf, cvOf: cvOf, edgeOf: edgeOf, cellOf: cellOf, table: table, tidy: tidy, tkeys: tkeys, dvOf: dvOf, dayAlone: dayAlone, monthKey: monthKey, flOf: flOf };
   }
 
   // packages/ground-figures/src/cells-figures-dates.ts
@@ -523,7 +530,7 @@
       var v = parseFloat((head.replace(/[.,]/g, "") || "0") + (tail ? "." + tail : "")) * mul;
       if (!isFinite(v)) return null;
       if (pct) v /= 100;
-      return { v: neg ? -v : v, d: mul > 1 ? 0 : Math.min(6, tail.length), pre, suf, pct, grp: apart || /[.,]/.test(head) };
+      return { v: neg ? -v : v, d: mul > 1 ? 0 : Math.min(6, tail.length), pre: pre, suf: suf, pct: pct, grp: apart || /[.,]/.test(head) };
     }
     function fieldEn() {
       var L = ask.page.shell() && ask.page.shell().lang;
@@ -787,7 +794,7 @@
       if (mo < 0) return null;
       var n2 = dayNo(y, mo, d);
       if (n2 === null) return null;
-      return { v: n2 + tm, day: !v, time };
+      return { v: n2 + tm, day: !v, time: time };
     }
     function tdfmt(v, p) {
       if (typeof v !== "number" || !isFinite(v)) return "";
@@ -919,7 +926,7 @@
       }
       S.v += x.v;
       S.any = true;
-      if (!S.like) S.like = { x, nf: c.nf || null };
+      if (!S.like) S.like = { x: x, nf: c.nf || null };
       S.d = Math.max(S.d, c.nf && c.nf.d != null ? c.nf.d : tdec(x, isPer(S.like.x, S.like.nf)));
       if (x.grp) S.grp = true;
     }
@@ -960,7 +967,7 @@
         }
       } else if (sum) {
         var nf = cell.nf || sum.like.nf, lx = sum.like.x, of = isPer(lx, sum.like.nf) || lx.pct, v = !nf || !nf.h || of === (nf.k === "pct") ? sum.v : of ? hundred(sum.v) : sum.v / 100;
-        s.t = tfmt({ v, d: sum.d, pre: lx.pre, suf: lx.suf, pct: lx.pct, grp: sum.grp }, nf && nf.k !== "date" ? Object.assign({}, nf, { d: nf.d != null ? nf.d : /^(short|sci|acc)$/.test(nf.k) ? void 0 : v !== sum.v ? sum.d : tdec({ d: sum.d, pct: isPer(lx, sum.like.nf) }, nf.k === "pct") }) : null, o);
+        s.t = tfmt({ v: v, d: sum.d, pre: lx.pre, suf: lx.suf, pct: lx.pct, grp: sum.grp }, nf && nf.k !== "date" ? Object.assign({}, nf, { d: nf.d != null ? nf.d : /^(short|sci|acc)$/.test(nf.k) ? void 0 : v !== sum.v ? sum.d : tdec({ d: sum.d, pct: isPer(lx, sum.like.nf) }, nf.k === "pct") }) : null, o);
         s.fig = v;
         s.total = true;
         if (sum.sa) s.avg = true;
@@ -995,48 +1002,48 @@
       return /^\s*=\s*SUBTOTAL/i.test(text) ? text.replace(/(\()\s*\d+/, "$1" + (k === "avg" ? 1 : 9)) : text.replace(/SUM|AVERAGE/i, k === "avg" ? "AVERAGE" : "SUM");
     }
     return {
-      MON,
-      DAY0,
-      figWords,
-      hundred,
-      isPer,
-      tdec,
-      tper,
-      tperIn,
-      signed,
-      respell,
-      isPerCol,
-      moneySigns,
-      tnum,
-      figTyped,
-      figField,
-      tfig,
-      tkey,
-      roundUp,
-      apartBy3,
-      curSign,
-      tfmt,
-      nfShown,
-      monthOf,
-      dayNo,
-      tdate,
-      tdays,
-      tunticked,
-      tdfmt,
-      tdOf,
-      tbody,
-      ttick,
-      said1,
-      tsum0,
-      tadd,
-      tfact0,
-      tfact,
-      tsumOf,
-      tword,
-      footOf,
-      footAs,
-      thow,
-      FORMULA
+      MON: MON,
+      DAY0: DAY0,
+      figWords: figWords,
+      hundred: hundred,
+      isPer: isPer,
+      tdec: tdec,
+      tper: tper,
+      tperIn: tperIn,
+      signed: signed,
+      respell: respell,
+      isPerCol: isPerCol,
+      moneySigns: moneySigns,
+      tnum: tnum,
+      figTyped: figTyped,
+      figField: figField,
+      tfig: tfig,
+      tkey: tkey,
+      roundUp: roundUp,
+      apartBy3: apartBy3,
+      curSign: curSign,
+      tfmt: tfmt,
+      nfShown: nfShown,
+      monthOf: monthOf,
+      dayNo: dayNo,
+      tdate: tdate,
+      tdays: tdays,
+      tunticked: tunticked,
+      tdfmt: tdfmt,
+      tdOf: tdOf,
+      tbody: tbody,
+      ttick: ttick,
+      said1: said1,
+      tsum0: tsum0,
+      tadd: tadd,
+      tfact0: tfact0,
+      tfact: tfact,
+      tsumOf: tsumOf,
+      tword: tword,
+      footOf: footOf,
+      footAs: footAs,
+      thow: thow,
+      FORMULA: FORMULA
     };
   }
 
@@ -1127,7 +1134,7 @@
       var was = given.tres(q).rows.map(function(r) {
         return r.map(function(c2) {
           var t = String(c2.t || ""), x2 = tnum(t);
-          return { t, x: x2, v: !x2 ? null : x2.pct ? hundred(x2.v) : x2.v };
+          return { t: t, x: x2, v: !x2 ? null : x2.pct ? hundred(x2.v) : x2.v };
         });
       });
       for (j = 0; j < m; j++) {
@@ -1359,7 +1366,7 @@
       }
       if (r.k === "top") return F.thr !== null ? r.low ? x.v <= F.thr : x.v >= F.thr : void 0;
       var w3 = F.hi > F.lo ? (x.v - F.lo) / (F.hi - F.lo) : 0.5, lv = w3 >= 2 / 3 - 1e-9 ? "up" : w3 <= 1 / 3 + 1e-9 ? "down" : "flat";
-      return { s: r.s === "dots" ? "dot" : lv, lv };
+      return { s: r.s === "dots" ? "dot" : lv, lv: lv };
     }
     function tcv(q) {
       q = given.tres(q);
@@ -1369,7 +1376,7 @@
       };
       (Array.isArray(q.cv) ? q.cv : []).forEach(function(r) {
         if (!given.isObj(r) || CVS.indexOf(r.k) < 0 || !(r.c >= 0 && r.c < m) || out[r.c]) return;
-        var F = out[r.c] = { r, k: r.k, vals: [], lo: Infinity, hi: -Infinity, big: 0, on: [] }, fs = [], cnt = {}, i, j;
+        var F = out[r.c] = { r: r, k: r.k, vals: [], lo: Infinity, hi: -Infinity, big: 0, on: [] }, fs = [], cnt = {}, i, j;
         for (i = B[0]; i < B[1]; i++) {
           var x = own(i, r.c) ? cvFig(R[i][r.c]) : null;
           F.vals[i] = x;
@@ -1414,7 +1421,7 @@
           return String(t).trim();
         },
         val: function(t) {
-          var x = tnum(String(nf ? tkey({ t: String(t), nf }) : t).trim());
+          var x = tnum(String(nf ? tkey({ t: String(t), nf: nf }) : t).trim());
           return x ? x.v : null;
         },
         day: function(t) {
@@ -1719,7 +1726,7 @@
           seen["~" + t].n++;
           continue;
         }
-        seen["~" + t] = { t, say: String(SAY[a[0]][a[1]].t || "").trim(), n: 1, k: tkey(R[a[0]][a[1]]) };
+        seen["~" + t] = { t: t, say: String(SAY[a[0]][a[1]].t || "").trim(), n: 1, k: tkey(R[a[0]][a[1]]) };
         out.push(seen["~" + t]);
       }
       return given.orderOf({ keys: out.map(function(x) {
@@ -1885,7 +1892,7 @@
         if (!Array.isArray(q[k])) return;
         q[k] = q[k].map(function(r) {
           var c = cm[r.c];
-          return c >= 0 ? Object.assign({}, r, { c }) : null;
+          return c >= 0 ? Object.assign({}, r, { c: c }) : null;
         }).filter(Boolean);
         if (!q[k].length) delete q[k];
       });
@@ -1910,16 +1917,16 @@
         from = fn;
         got = false;
       },
-      TMIN,
-      TPAD,
+      TMIN: TMIN,
+      TPAD: TPAD,
       HAIR: ask.HAIR,
       FIRM: ask.FIRM,
       RULE: ask.RULE,
       TSTYLES: ask.TSTYLES,
       TSTYLE: ask.TSTYLE,
-      TPARTS,
-      CELL_F,
-      SIDES,
+      TPARTS: TPARTS,
+      CELL_F: CELL_F,
+      SIDES: SIDES,
       NFS: cleaners.NFS,
       CVS: cleaners.CVS,
       signOf: ask.signOf,
@@ -1954,7 +1961,7 @@
       figField: figures.figField,
       tfig: on(figures.tfig),
       tkey: on(figures.tkey),
-      slant,
+      slant: slant,
       roundUp: on(figures.roundUp),
       apartBy3: on(figures.apartBy3),
       curSign: on(figures.curSign),
@@ -1975,13 +1982,13 @@
       tsumOf: figures.tsumOf,
       tword: on(figures.tword),
       sparkCols: on(sparkCols),
-      sparkAt,
+      sparkAt: sparkAt,
       cvFig: on(cvFig),
-      cvKey,
-      cvThr,
+      cvKey: cvKey,
+      cvThr: cvThr,
       cvLit: on(cvLit),
       tcv: on(tcv),
-      flTop,
+      flTop: flTop,
       flTest: on(flTest),
       monthKey: on(cleaners.monthKey),
       dayAlone: cleaners.dayAlone,
@@ -2221,7 +2228,7 @@
           }
           if (arr) c[j] = arr;
         }
-        bands.push(h ? { n: len, c, h } : { n: len, c });
+        bands.push(h ? { n: len, c: c, h: h } : { n: len, c: c });
         see(len * m);
       }
       var poke = function(r, j2, fn) {
@@ -2321,7 +2328,7 @@
         }
         if (!Object.keys(tv).length) tv = null;
       }
-      var to = make({ m, bands, co: places(m), free: m, cw: sizes(o.cw, m), rh: heights(o.rh, n2), ct, mg: mg.length ? { l: mg, g: 0 } : null, hr, tv, wr, tr: [] });
+      var to = make({ m: m, bands: bands, co: places(m), free: m, cw: sizes(o.cw, m), rh: heights(o.rh, n2), ct: ct, mg: mg.length ? { l: mg, g: 0 } : null, hr: hr, tv: tv, wr: wr, tr: [] });
       if (o.tb && o.tb.og && typeof app.tieRead === "function") to = app.tieRead(to, o.tb.og);
       return to;
     }
@@ -2442,7 +2449,7 @@
       n2 = whole(n2, 1, ANY);
       m = whole(m, 1, ANY);
       see(Math.ceil(n2 / BAND) + m);
-      return make({ m, bands: blankBands(n2), co: places(m), free: m, cw: noughts(m), rh: {}, ct: counts(m), mg: null, hr: null, tv: null, wr: null, tr: [] });
+      return make({ m: m, bands: blankBands(n2), co: places(m), free: m, cw: noughts(m), rh: {}, ct: counts(m), mg: null, hr: null, tv: null, wr: null, tr: [] });
     }
     var lastS = null, lastK = 0;
     function bandOf(s, r) {
@@ -2562,7 +2569,7 @@
         if (i >= len) break;
         text2 = stepped(text2, s.tr[i]);
       }
-      NOW.set(v, { len, last: len ? s.tr[len - 1] : null, fm: text2 });
+      NOW.set(v, { len: len, last: len ? s.tr[len - 1] : null, fm: text2 });
       see(1);
       return text2;
     }
@@ -2698,7 +2705,7 @@
       return false;
     }
     function has(s, c) {
-      return holds(s, "fm", { c });
+      return holds(s, "fm", { c: c });
     }
     function colId(s, c) {
       return s.co[c];
@@ -2724,7 +2731,7 @@
         l = go(l, s.tr[i]);
         see(l.length);
       }
-      had = { len, last: len ? s.tr[len - 1] : null, l };
+      had = { len: len, last: len ? s.tr[len - 1] : null, l: l };
       WENT.set(held, had);
       return had;
     }
@@ -2865,7 +2872,7 @@
       if (FILLS && FILLS.P.length === P.length && FILLS.P.every(function(x, j) {
         return x === P[j];
       })) out = FILLS.l;
-      else FILLS = { P, l: out };
+      else FILLS = { P: P, l: out };
       FILLED.set(s, out);
       return out;
     }
@@ -2907,7 +2914,7 @@
       });
       to = next(s, { bands: app.bandsOf0(s, P, s.free) });
       TWIN.set(to, s);
-      ASSHOWN.set(s, { mark, to });
+      ASSHOWN.set(s, { mark: mark, to: to });
       return to;
     }
     function takenIn(s, r0, r1, c0, c1, at2) {
@@ -3042,11 +3049,11 @@
         q = q.slice();
         q[2] = at2[q[2]] === void 0 ? q[2] : at2[q[2]];
         if (q[0] === "lies") q[4] = at2[q[4]];
-        return Object.assign({}, v, { q });
+        return Object.assign({}, v, { q: q });
       };
       var out = function(x) {
         var v = x && err(x.v), no = x && err(x.no);
-        return !x || v === x.v && no === x.no ? x : Object.assign({}, x, { v }, no ? { no } : null);
+        return !x || v === x.v && no === x.no ? x : Object.assign({}, x, { v: v }, no ? { no: no } : null);
       };
       var by = {
         at: function(r, c) {
@@ -3092,7 +3099,7 @@
           return K.found(Object.assign({}, key, { c: to[key.c] }), look2.far ? look2 : Object.assign({}, look2, { c: to[look2.c] }));
         }
       };
-      ASKED.set(s, { K, by });
+      ASKED.set(s, { K: K, by: by });
       return by;
     }
     function worker(s) {
@@ -3131,7 +3138,7 @@
         c = +c;
         if (hit2 && (hit2.some(function(b) {
           return b.c0 <= c && b.c1 >= c;
-        }) || holds(to, "fm", { c }))) {
+        }) || holds(to, "fm", { c: c }))) {
           if (wayCol(to, c) !== A.y[c]) l.push({ r0: 0, r1: to.n - 1, c0: c, c1: c });
           return;
         }
@@ -3185,7 +3192,7 @@
     function reaches(s) {
       var out = [], c, k, a, i, had, seen2;
       for (c = 0; c < s.m; c++) {
-        if (!holds(s, "fm", { c })) continue;
+        if (!holds(s, "fm", { c: c })) continue;
         had = {};
         seen2 = {};
         for (k = 0; k < s.bands.length; k++) {
@@ -3198,7 +3205,7 @@
               var id = x.join("|");
               if (!had[id]) {
                 had[id] = 1;
-                out.push({ c, to: x[0], key: x[1] });
+                out.push({ c: c, to: x[0], key: x[1] });
               }
             });
           }
@@ -3221,7 +3228,7 @@
         rh.push(s.rh[r] || 0);
       }
       see(s.n * s.m);
-      out = TR().tkeys(Object.assign(placed(s), { cw: s.cw, rh }), { rows: out }, s.n, s.m, ANYS);
+      out = TR().tkeys(Object.assign(placed(s), { cw: s.cw, rh: rh }), { rows: out }, s.n, s.m, ANYS);
       out.pc = 1;
       if (s.tg) out.tg = s.tg;
       return out;
@@ -3297,7 +3304,7 @@
       return { kcols: runsTo(to), put: { shown: seat(s).shown, at: at2, n: n2, k: ko.indexOf(s.free) } };
     }
     function trOf(s, rowsP, colsP, look2, kcols) {
-      return has(s) || s.mg || s.hr || s.og || s.rd ? s.tr.concat([Object.assign({ rows: rowsP, cols: colsP, n: s.n, m: s.m }, look2 ? { look: 1 } : null, kcols ? kcols.kcols ? kcols : { kcols } : null)]) : s.tr;
+      return has(s) || s.mg || s.hr || s.og || s.rd ? s.tr.concat([Object.assign({ rows: rowsP, cols: colsP, n: s.n, m: s.m }, look2 ? { look: 1 } : null, kcols ? kcols.kcols ? kcols : { kcols: kcols } : null)]) : s.tr;
     }
     function cutAt(bands, r) {
       var k = 0, at2 = 0;
@@ -3345,7 +3352,7 @@
         c[slot] = (a.c[slot] || blanks(a.n)).concat(b.c[slot] || blanks(b.n));
         see(a.n + b.n);
       }
-      var one = { n: a.n + b.n, c };
+      var one = { n: a.n + b.n, c: c };
       if (a.h || b.h) {
         one.h = (a.h || []).slice();
         (b.h || []).forEach(function(hs, slot2) {
@@ -3369,13 +3376,13 @@
         if (to >= 0) rh[to] = s.rh[k];
       });
       see(bands.length);
-      return next(s, { bands, rh, ct: ct || s.ct, tr: trOf(s, P, null), mv: gave(s, P, s.n, 1) });
+      return next(s, { bands: bands, rh: rh, ct: ct || s.ct, tr: trOf(s, P, null), mv: gave(s, P, s.n, 1) });
     }
     function colsDone(s, co, cw, P, more2, look2, ko) {
       var kept12 = s.ko && ko && !look2 ? runsTo(whereTo(s.ko, ko)) : null;
       if (kept12 && more2) kept12 = Object.assign({ kcols: kept12 }, putAt(s, P[0][1] + 1, more2, ko, co));
       see(co.length);
-      return next(s, { ko: koOf(ko, co), m: co.length, co, free: s.free + (more2 || 0), cw, ct: wider(s.ct, more2 || 0), tr: trOf(s, null, P, look2, kept12), mv: gave(s, P, s.m, 2) });
+      return next(s, { ko: koOf(ko, co), m: co.length, co: co, free: s.free + (more2 || 0), cw: cw, ct: wider(s.ct, more2 || 0), tr: trOf(s, null, P, look2, kept12), mv: gave(s, P, s.m, 2) });
     }
     function wider(ct, k) {
       return k ? ct.map(function(a) {
@@ -3520,10 +3527,10 @@
       }
       see(bands.length + M);
       var ko = M > s.m ? koWith(s, s.co[s.m - 1], M - s.m) : s.ko || null;
-      return next(s, { m: M, bands, co, ko: koOf(ko, co), free, cw, ct: wider(s.ct, M - s.m), tr: ko && M > s.m && (has(s) || s.rd) ? s.tr.concat([Object.assign({ rows: null, cols: null, kcols: runsTo(whereTo(s.ko, ko)), n: s.n, m: s.m }, putAt(s, s.m, M - s.m, ko, co))]) : s.tr });
+      return next(s, { m: M, bands: bands, co: co, ko: koOf(ko, co), free: free, cw: cw, ct: wider(s.ct, M - s.m), tr: ko && M > s.m && (has(s) || s.rd) ? s.tr.concat([Object.assign({ rows: null, cols: null, kcols: runsTo(whereTo(s.ko, ko)), n: s.n, m: s.m }, putAt(s, s.m, M - s.m, ko, co))]) : s.tr });
     }
     function open(s) {
-      return { s, bands: null, mine: {}, ct: null };
+      return { s: s, bands: null, mine: {}, ct: null };
     }
     function mine(g, k) {
       if (!g.bands) {
@@ -3642,7 +3649,7 @@
     function seriesOf(src, n2, copy, back) {
       var out = [], cur = src;
       while (out.length < n2) {
-        var part = C().series({ src: cur, n: Math.min(1e3, n2 - out.length), copy, back });
+        var part = C().series({ src: cur, n: Math.min(1e3, n2 - out.length), copy: copy, back: back });
         for (var i = 0; i < part.length; i++) out.push(part[i]);
         cur = back ? part.slice(-src.length).reverse() : part.slice(-src.length);
       }
@@ -3862,7 +3869,7 @@
       see(on ? s.n : bands.length);
       if (!moved2) return s;
       if (SRC.get(s.bands)) SRC.set(bands, SRC.get(s.bands));
-      return next(s, { bands });
+      return next(s, { bands: bands });
     }
     function partOf(s, V, r, c, role, F2) {
       return V.head && r === 0 || role === "h" ? "head" : V.total && s.n > 1 && r === s.n - 1 ? "total" : V.fcol && c === F2[0] ? "fcol" : V.lcol && F2[1] > F2[0] && c === F2[1] ? "lcol" : "";
@@ -3952,7 +3959,7 @@
             if (k === "fill2" && (!f.fill || f.fill === "none")) f.fill = lead2 && lead2 !== "none" ? lead2 : "white";
           }
         });
-        return Object.assign({}, w, { f });
+        return Object.assign({}, w, { f: f });
       });
     }
     function format(s, a) {
@@ -4204,7 +4211,7 @@
       });
       var hr = v.hr ? { l: v.hr, g: s.tr.length } : null;
       delete v.hr;
-      return next(s, { tv: Object.keys(v).length ? v : null, hr });
+      return next(s, { tv: Object.keys(v).length ? v : null, hr: hr });
     }
     function setting(s, a) {
       if (s.lk && a.v && a.v.total !== void 0) s = byTotal(s, a.v.total, a.sums, a.divs);
@@ -4273,7 +4280,7 @@
         if (x) cols2.forEach(function(c) {
           var was = ruleAt(v.cv, c), k = x.k || was && was.k;
           if (!k) return;
-          var r = was && was.k === k ? Object.assign({}, was) : Object.assign({ c, k }, k === "hi" ? { op: "gt", a: 0 } : k === "goal" && v.head && ask.page.plot() && ask.page.plot().less(shows(s, 0, c)) ? { low: 1 } : {}, was && was.col ? { col: was.col } : {}), op = r.op;
+          var r = was && was.k === k ? Object.assign({}, was) : Object.assign({ c: c, k: k }, k === "hi" ? { op: "gt", a: 0 } : k === "goal" && v.head && ask.page.plot() && ask.page.plot().less(shows(s, 0, c)) ? { low: 1 } : {}, was && was.col ? { col: was.col } : {}), op = r.op;
           Object.keys(x).forEach(function(j) {
             if (j === "c") return;
             if (x[j] == null || j === "low" && !x[j] || j === "col" && x[j] === "brand") delete r[j];
@@ -4303,7 +4310,7 @@
           return cols2.indexOf(r.c) < 0;
         });
         if (x) cols2.forEach(function(c) {
-          var r = { c, k: x.k }, seen2 = {};
+          var r = { c: c, k: x.k }, seen2 = {};
           if (x.k === "list") r.v = x.v || [];
           if (x.k === "list" && !x.v) {
             for (var i = B[0]; i < B[1] && r.v.length < 30; i++) {
@@ -4328,7 +4335,7 @@
         v.kd = (v.kd || []).filter(function(r) {
           return cols2.indexOf(r.c) < 0;
         }).concat(a.kind ? cols2.map(function(c) {
-          return { c, k: a.kind };
+          return { c: c, k: a.kind };
         }) : []);
       });
     }
@@ -4444,7 +4451,7 @@
             return T9.has(r) ? "0" : "1";
           });
         } else if (hand) keys = ownPlaces(keys, hand);
-        rows2 = C().order({ keys, down: !!by[i].down }).map(function(k) {
+        rows2 = C().order({ keys: keys, down: !!by[i].down }).map(function(k) {
           return was[k];
         });
       }
@@ -4474,7 +4481,7 @@
       M = m[k] = /* @__PURE__ */ new Map();
       V = values(s);
       w = wornBy(s, k).f;
-      if (!(V.cv && ruleAt(V.cv, c)) && !holds(s, "f", { c }) && !(w && (w.fill || w.c))) return M;
+      if (!(V.cv && ruleAt(V.cv, c)) && !holds(s, "f", { c: c }) && !(w && (w.fill || w.c))) return M;
       B = body(s, 1);
       for (r = B[0]; r < B[1]; r++) dyes(s, r, c).forEach(function(x) {
         var l = M.get(x);
@@ -4538,7 +4545,7 @@
     }
     var TAKESAPART = { sort: 1, group: 1, once: 1 };
     function figured1(s, mf, h) {
-      return next(s, { mf, mh: h || 0 });
+      return next(s, { mf: mf, mh: h || 0 });
     }
     function joins(s, rows2, cols2, apart) {
       var out = { merges: [], words: [] }, M = merges(s).filter(function(q) {
@@ -4732,7 +4739,7 @@
         return a2 - b;
       }) : null;
       hit = null;
-      var res = next(s, { bands, rh, mg: M.length ? { l: M, g: len } : null, hr: H && H.length ? { l: H, g: len } : null });
+      var res = next(s, { bands: bands, rh: rh, mg: M.length ? { l: M, g: len } : null, hr: H && H.length ? { l: H, g: len } : null });
       if (s.own && !s.all && !s.lead && typeof addsKnown === "function") {
         var A = addsUp(s), bare2 = new Set(A.bare);
         addsKnown(res, A.rows.filter(function(r2) {
@@ -4847,7 +4854,7 @@
       if (!arr) return null;
       var nf = wornBy(s, slot).nf, K = B.h && B.h[slot] && B.h[slot][0] ? calc(s) : null, turn = K ? K.turn(c) : "", e = book.get(arr);
       if (!e || e.a !== a || e.b !== b || e.nf !== nf || e.K !== K || e.turn !== turn) {
-        e = { a, b, nf, K, turn };
+        e = { a: a, b: b, nf: nf, K: K, turn: turn };
         book.set(arr, e);
       }
       return e;
@@ -5054,7 +5061,7 @@
     }
     function lead(s, c) {
       var nf = wornBy(s, s.co[c]).nf || null, r, n2 = Math.min(s.n, 1e3);
-      if (!nf && holds(s, "nf", { c })) for (r = 1; r < n2 && !nf; r++) nf = eff(val(s, r, c), BARE).nf || null;
+      if (!nf && holds(s, "nf", { c: c })) for (r = 1; r < n2 && !nf; r++) nf = eff(val(s, r, c), BARE).nf || null;
       return nf;
     }
     function readAs(s, c) {
@@ -5075,7 +5082,7 @@
       var nf = lead(s, c), k = nf && nf.k, W = wornBy(s, s.co[c]), r, n2 = Math.min(s.n, 1e3), v;
       if (/^(dur|frac|sci)$/.test(k)) {
         v = function(t) {
-          return TR().tkey({ t, nf });
+          return TR().tkey({ t: t, nf: nf });
         };
         v.form = k;
         return v;
@@ -5090,7 +5097,7 @@
     function writes(s, c) {
       var nf = lead(s, c);
       return function(t) {
-        return nf ? TR().tword({ t, nf }).t : t;
+        return nf ? TR().tword({ t: t, nf: nf }).t : t;
       };
     }
     var TAILED = /* @__PURE__ */ new WeakMap();
@@ -5111,10 +5118,10 @@
     }
     function filterOf(c, x) {
       x = x || {};
-      if (x.dye) return x.dye.length ? { c, k: "dye", v: x.dye.slice() } : null;
-      if (x.r) return { c, k: "r", r: x.r };
-      if (Array.isArray(x.in)) return x.in.length ? { c, k: "v", v: x.in.map(String) } : null;
-      var f = { c, k: "min" in x || "max" in x ? "bt" : "mo" }, a = f.k === "bt" ? x.min : x.from, b = f.k === "bt" ? x.max : x.to, none = function(v) {
+      if (x.dye) return x.dye.length ? { c: c, k: "dye", v: x.dye.slice() } : null;
+      if (x.r) return { c: c, k: "r", r: x.r };
+      if (Array.isArray(x.in)) return x.in.length ? { c: c, k: "v", v: x.in.map(String) } : null;
+      var f = { c: c, k: "min" in x || "max" in x ? "bt" : "mo" }, a = f.k === "bt" ? x.min : x.from, b = f.k === "bt" ? x.max : x.to, none = function(v) {
         return v === void 0 || v === null || v === "";
       };
       if (none(a) && none(b)) return null;
@@ -5216,7 +5223,7 @@
     }
     var SUBS = /* @__PURE__ */ new WeakMap();
     function subcells(s, p, c) {
-      var book = SUBS.get(p), slot = s.co[c], F2 = c === values(s).gb.c ? null : facts(s, c), K = has(s, c) ? calc(s) : null, now = { on: !!F2 && F2.fig && !F2.dt, av: averaged(s, c), dv: JSON.stringify(dividedIn(s, c)), nf: wornBy(s, slot).nf, K, turn: K ? K.turn(c) : "", arr: s.bands.map(function(b) {
+      var book = SUBS.get(p), slot = s.co[c], F2 = c === values(s).gb.c ? null : facts(s, c), K = has(s, c) ? calc(s) : null, now = { on: !!F2 && F2.fig && !F2.dt, av: averaged(s, c), dv: JSON.stringify(dividedIn(s, c)), nf: wornBy(s, slot).nf, K: K, turn: K ? K.turn(c) : "", arr: s.bands.map(function(b) {
         return b.c[slot];
       }) }, e, off = [];
       if (!book) SUBS.set(p, book = {});
@@ -5258,7 +5265,7 @@
         for (c = 0; c < s.m; c++) if (!H[c]) out.push(c);
       }
       see(s.m);
-      SHOWN.set(s, { V, og: s.og, l: out });
+      SHOWN.set(s, { V: V, og: s.og, l: out });
       return out;
     }
     function totalIn(s, c, F2, rows2) {
@@ -5298,7 +5305,7 @@
     function filed(s, c) {
       if (!s.way) return false;
       if (s.way[s.co[c]]) return true;
-      if (!holds(s, "fm", { c })) return false;
+      if (!holds(s, "fm", { c: c })) return false;
       var had = WAYS.get(s), m;
       if (!had) WAYS.set(s, had = {});
       if (had[c] !== void 0) return had[c];
@@ -5423,7 +5430,7 @@
       out.forEach(function(g2) {
         g2.shut = sh["~" + g2.key] === 1;
       });
-      GROUPS.set(s, { V, rows: rows2, l: out });
+      GROUPS.set(s, { V: V, rows: rows2, l: out });
       return out;
     }
     function isGroup(r) {
@@ -5589,12 +5596,12 @@
         return { label: "", get asks() {
           return A || (A = TR().flAsks(lead(s, c)));
         }, keeps: function(f) {
-          f = TR().flOf(Object.assign({}, f, { c }), s.m, ANYS);
+          f = TR().flOf(Object.assign({}, f, { c: c }), s.m, ANYS);
           if (!f) return null;
           var ok = TR().flTest(f, f.k === "top" ? TR().flTop(f, facts(s, c).figs(f.n)) : Infinity);
           var nf = f.k === "v" || f.k === "mo" ? null : lead(s, c);
           return function(v) {
-            return ok(String(nf ? TR().tkey({ t: v, nf }) : v).trim());
+            return ok(String(nf ? TR().tkey({ t: v, nf: nf }) : v).trim());
           };
         } };
       }) };
@@ -5671,7 +5678,7 @@
         });
         see(a.by.length);
         hit = false;
-        return next(s, { cw });
+        return next(s, { cw: cw });
       }
       v = isFinite(v) && v > 0 ? Math.min(60, Math.round(v * 100) / 100) : 0;
       if (a.what !== "col" && s.lk) {
@@ -5682,7 +5689,7 @@
         }
         see(1);
         hit = false;
-        return next(s, p[1] ? { rh, ra: v } : { rh });
+        return next(s, p[1] ? { rh: rh, ra: v } : { rh: rh });
       }
       if (a.what === "col") {
         cw = cw.slice();
@@ -5698,7 +5705,7 @@
       }
       see(p[1] - p[0] + 1);
       hit = false;
-      return next(s, { cw, rh });
+      return next(s, { cw: cw, rh: rh });
     }
     function said(s, r0, r1) {
       s = shown(s);
@@ -5738,7 +5745,7 @@
       s = shown(s);
       var m = 0, a = r0 == null ? 0 : whole(r0, 0, s.n - 1), b = r1 == null ? s.n - 1 : whole(r1, 0, s.n - 1), r = a, nf;
       c = whole(c, 0, s.m - 1);
-      nf = holds(s, "nf", { c });
+      nf = holds(s, "nf", { c: c });
       var way = !nf && filed(s, c);
       while (r <= b) {
         var k = bandOf(s, r), band = s.bands[k], o = r - s.at[k], len = Math.min(band.n - o, b - r + 1), arr = band.c[s.co[c]], i, v;
@@ -5760,32 +5767,32 @@
       return Math.max(0.5, Math.min(6, Math.round((0.3 + Math.max(0, +n2 || 0) * 0.085) * 100) / 100));
     }
     var ACTS = {
-      put,
+      put: put,
       look: lookOf,
-      size,
-      insert,
+      size: size,
+      insert: insert,
       "delete": remove,
-      move,
-      fill,
-      paste,
-      edit,
-      colour,
+      move: move,
+      fill: fill,
+      paste: paste,
+      edit: edit,
+      colour: colour,
       nf: format,
-      border,
-      clear,
-      merge,
-      split,
+      border: border,
+      clear: clear,
+      merge: merge,
+      split: split,
       set: setting,
       cv: byValue,
       dv: listed,
       kd: kinded,
-      hide,
-      show,
-      group,
-      filter,
-      sort,
-      replace,
-      anew
+      hide: hide,
+      show: show,
+      group: group,
+      filter: filter,
+      sort: sort,
+      replace: replace,
+      anew: anew
     };
     var STEPS = /* @__PURE__ */ new WeakMap();
     function follow(s) {
@@ -5809,7 +5816,7 @@
     }
     function act(s, a) {
       var to = act0(s, a), up = to !== s && STEPS.get(s);
-      if (up && !STEPS.has(to)) STEPS.set(to, { up, a, of: a.of ? STEPS.get(a.of) : null, n: up.n + 1 });
+      if (up && !STEPS.has(to)) STEPS.set(to, { up: up, a: a, of: a.of ? STEPS.get(a.of) : null, n: up.n + 1 });
       return to;
     }
     function crosses(q, b) {
@@ -6017,20 +6024,20 @@
         r = whole(a.at, 0, s.n);
         if (r < z) return null;
         n2 = whole(a.n == null ? 1 : a.n, 1, ANY);
-        return { s, a: Object.assign({}, a, { at: z }), grew: [z, n2] };
+        return { s: s, a: Object.assign({}, a, { at: z }), grew: [z, n2] };
       }
       if (a.k === "move" && row) {
         p = span(s, a);
-        return p[1] === z ? { s, a: null } : whole(a.at, 0, s.n) > z ? { s, a: Object.assign({}, a, { at: z }) } : null;
+        return p[1] === z ? { s: s, a: null } : whole(a.at, 0, s.n) > z ? { s: s, a: Object.assign({}, a, { at: z }) } : null;
       }
       if (a.k === "delete" && row) {
         p = span(s, a);
-        return p[1] === z && p[0] > 0 ? { s, a, off: 1 } : null;
+        return p[1] === z && p[0] > 0 ? { s: s, a: a, off: 1 } : null;
       }
       if (a.k === "fill") {
         b = boxOf(s, a.from);
         if (!a.to || !(+a.to.r1 > b.r1) || +a.to.r1 < z) return null;
-        return b.r1 >= z - 1 ? { s, a: null } : { s, a: Object.assign({}, a, { to: Object.assign({}, a.to, { r1: z - 1 }) }) };
+        return b.r1 >= z - 1 ? { s: s, a: null } : { s: s, a: Object.assign({}, a, { to: Object.assign({}, a.to, { r1: z - 1 }) }) };
       }
       if (a.k === "paste") {
         p = ask.page.grid().paste([], 0, 0, a.text, { rows: ANY, cols: ANY });
@@ -6049,17 +6056,17 @@
         h = p.Hn;
         r = p.r;
         b = p.D;
-        if (a.only === "look") return (b ? b[h - 1] : r + h - 1) > z ? { s, a: null } : null;
+        if (a.only === "look") return (b ? b[h - 1] : r + h - 1) > z ? { s: s, a: null } : null;
       } else if (a.k === "slide" && row) {
         n2 = a.n > 0 ? whole(a.n, 1, ANY) : 0;
-        return { s: n2 ? taking(insert(s, { what: "row", at: z, n: n2 }), [z, n2]) : s, a, foot: 1 };
+        return { s: n2 ? taking(insert(s, { what: "row", at: z, n: n2 }), [z, n2]) : s, a: a, foot: 1 };
       } else return null;
       if (h < 2 || (b ? b[h - 1] : r + h - 1) < z) return null;
       n2 = b ? b.filter(function(y) {
         return y >= z;
       }).length : r + h - z;
       p = insert(s, { what: "row", at: z, n: n2 });
-      return { s: taking(p, [z, n2]), a };
+      return { s: taking(p, [z, n2]), a: a };
     }
     function footRow(s) {
       return s.own && s.n > 1 && values(s).total ? s.n - 1 : -1;
@@ -6124,14 +6131,14 @@
         return x.rows && !x.cols && !x.kcols;
       });
       s.co.forEach(function(slot, c) {
-        if (s.ro && s.ro[slot] || !holds(s, "fm", { c })) return;
+        if (s.ro && s.ro[slot] || !holds(s, "fm", { c: c })) return;
         var me = F().colAZ(c);
         s.bands.forEach(function(b, k) {
           var a = b.c[slot], at2 = s.at[k], e, i, v, q;
           if (!a) return;
           e = ADDF.get(a);
           if (!e || e.at !== at2 || e.c !== c || e.mark !== mark || e.ko !== s.ko) {
-            e = { at: at2, c, mark, ko: s.ko, l: [] };
+            e = { at: at2, c: c, mark: mark, ko: s.ko, l: [] };
             see(a.length);
             for (i = 0; i < a.length; i++) {
               v = a[i];
@@ -6279,7 +6286,7 @@
         return ADDNO;
       }
       see(out.length);
-      ADDS.set(s, out = { rows: out, bare: bare1, held, has: function(r) {
+      ADDS.set(s, out = { rows: out, bare: bare1, held: held, has: function(r) {
         return on[r] === 1;
       } });
       return out;
@@ -6305,7 +6312,7 @@
     function addsHeld(s) {
       if (!s.own || s.all || !has(s) || !Object.keys(addSums(s)).length) return [];
       return addsUp(s).held.map(function(r) {
-        return { r, own: !addAlone(s, r, addSums(s)[r]) };
+        return { r: r, own: !addAlone(s, r, addSums(s)[r]) };
       });
     }
     function addsKnown(s, rows2) {
@@ -6438,7 +6445,7 @@
           for (n2 = 0; n2 < to.m; n2++) if (n2 > q.c1 && n2 <= +(a.to || {}).c1 || n2 < q.c0 && n2 >= +(a.to || {}).c0) put1(n2, allPer(to, n2));
         }
       }
-      return tn ? next(to, { tn }) : to;
+      return tn ? next(to, { tn: tn }) : to;
     }
     function turning(s, to) {
       var z = footRow(to), z0 = footRow(s), g = null, hits = [], c, c0, t, k;
@@ -6461,7 +6468,7 @@
         if (v === 0 || v === 1) (tn = tn || Object.assign({}, s.tn))[x] = v;
       });
       if (!tn) return s;
-      var to = next(s, { tn }), T = turning(s, to);
+      var to = next(s, { tn: tn }), T = turning(s, to);
       return T ? T.s : to;
     }
     function sumsUnits(s, t) {
@@ -6594,224 +6601,224 @@
       if (a.k === "paste") return pastesUnder(s, a) ? SAY.under : "";
       if (a.k === "carry" && ACTS.carry) return app.whyCarry(s, a);
       if (a.k === "lay") return app.whyLay(s, a);
-      if (a.k === "slide") return app.whySlide((footed(s, a) || { s }).s, a);
+      if (a.k === "slide") return app.whySlide((footed(s, a) || { s: s }).s, a);
       if (TIDIES[a.k]) return app.whyTidy(s, a);
       return "";
     }
     return {
-      BAND,
-      ANY,
-      ANYS,
-      SRC,
-      see,
-      whole,
+      BAND: BAND,
+      ANY: ANY,
+      ANYS: ANYS,
+      SRC: SRC,
+      see: see,
+      whole: whole,
       flat: flat2,
-      words,
-      isFm,
-      kinds,
-      tally,
-      counts,
-      kept,
-      wears,
-      BARE,
-      MOST,
-      wornBy,
-      eff,
-      same,
-      clad,
-      typed,
-      plain,
-      inches,
-      places,
-      noughts,
-      isSheet,
-      make,
-      next,
-      sheet,
-      inOrder,
-      more,
-      spelled,
-      blank,
-      bandOf,
-      val,
-      runsTo,
-      whereTo,
-      koOf,
-      toKept,
-      fmSeen,
-      fmOf,
-      moved,
-      reread,
-      rows,
-      cols,
-      powered,
-      figuresOf,
-      waysSaid,
-      cell,
-      raw,
-      look,
-      width,
-      height,
-      heightsOf,
-      holds,
-      has,
-      colId,
-      rich,
-      through,
-      reach,
-      hiddenGo,
-      merges,
-      under,
-      values,
-      CALC,
-      TWIN,
-      fillsOf,
-      lies,
-      spill,
-      lying,
-      shown,
-      source,
-      footOver,
-      leftOut,
-      calc,
-      thrown,
+      words: words,
+      isFm: isFm,
+      kinds: kinds,
+      tally: tally,
+      counts: counts,
+      kept: kept,
+      wears: wears,
+      BARE: BARE,
+      MOST: MOST,
+      wornBy: wornBy,
+      eff: eff,
+      same: same,
+      clad: clad,
+      typed: typed,
+      plain: plain,
+      inches: inches,
+      places: places,
+      noughts: noughts,
+      isSheet: isSheet,
+      make: make,
+      next: next,
+      sheet: sheet,
+      inOrder: inOrder,
+      more: more,
+      spelled: spelled,
+      blank: blank,
+      bandOf: bandOf,
+      val: val,
+      runsTo: runsTo,
+      whereTo: whereTo,
+      koOf: koOf,
+      toKept: toKept,
+      fmSeen: fmSeen,
+      fmOf: fmOf,
+      moved: moved,
+      reread: reread,
+      rows: rows,
+      cols: cols,
+      powered: powered,
+      figuresOf: figuresOf,
+      waysSaid: waysSaid,
+      cell: cell,
+      raw: raw,
+      look: look,
+      width: width,
+      height: height,
+      heightsOf: heightsOf,
+      holds: holds,
+      has: has,
+      colId: colId,
+      rich: rich,
+      through: through,
+      reach: reach,
+      hiddenGo: hiddenGo,
+      merges: merges,
+      under: under,
+      values: values,
+      CALC: CALC,
+      TWIN: TWIN,
+      fillsOf: fillsOf,
+      lies: lies,
+      spill: spill,
+      lying: lying,
+      shown: shown,
+      source: source,
+      footOver: footOver,
+      leftOut: leftOut,
+      calc: calc,
+      thrown: thrown,
       carry: carry2,
-      result,
-      area,
-      otherwise,
-      shows,
-      reaches,
-      table,
-      select,
-      box,
-      pIns,
-      pDel,
-      pMov,
-      went,
-      shifts,
-      rowNow,
-      among,
-      trOf,
-      knit,
-      rowsDone,
-      wider,
-      settled,
-      insert,
-      span,
-      remove,
-      move,
-      grown,
-      open,
-      set,
-      done,
-      boxOf,
-      meets,
-      boxesOf,
-      boxes0,
-      body,
-      runs,
-      over,
-      places1,
-      apartBy,
-      marked,
-      partOf,
-      styleOf,
-      inside,
-      byTotal,
-      ruleAt,
-      tall,
-      ordered,
-      dyes,
-      dyesIn,
-      dyed,
-      under1,
-      says1,
-      asunder,
-      aparts,
-      TAKESAPART,
-      figured1,
-      joins,
-      whySort,
-      liesSaid,
-      inOrder1,
-      find,
-      full,
-      WORKS,
-      bandOfFacts,
-      inBand,
-      CUTS,
-      pieces,
-      wordy,
-      offer,
-      readAs,
-      writes,
-      stood,
-      filterOf,
-      filterAs,
-      figd,
-      sparks,
-      facts,
-      columns,
-      tells,
-      gsaid,
-      filed,
-      asFigures,
-      figured,
-      reads,
-      isUnder,
-      tone,
-      edges,
-      groups,
-      isGroup,
-      subtotal,
-      averages,
-      divides,
-      dividedIn,
-      divSay,
-      divAt,
-      divTotals,
-      divHeld,
-      averaged,
-      averagedIn,
-      addedOf,
-      averagesOf,
-      subcell,
-      asks,
-      kept9,
-      sorts,
-      order,
-      said,
-      text,
-      letters,
-      fit,
-      wide,
-      ACTS,
-      follow,
-      asOne,
-      steps,
-      act,
-      crosses,
-      within,
-      owner,
-      copied,
-      roomed,
-      footRow,
-      ADDNO,
-      addText,
-      addSums,
-      addAlone,
-      addsUp,
-      addsAlike,
-      addsHeld,
-      addsKnown,
-      addsKept,
-      addsSaid,
-      addsTo,
-      perNoted,
-      sumsUnits,
-      footTyped,
-      looks,
-      why,
+      result: result,
+      area: area,
+      otherwise: otherwise,
+      shows: shows,
+      reaches: reaches,
+      table: table,
+      select: select,
+      box: box,
+      pIns: pIns,
+      pDel: pDel,
+      pMov: pMov,
+      went: went,
+      shifts: shifts,
+      rowNow: rowNow,
+      among: among,
+      trOf: trOf,
+      knit: knit,
+      rowsDone: rowsDone,
+      wider: wider,
+      settled: settled,
+      insert: insert,
+      span: span,
+      remove: remove,
+      move: move,
+      grown: grown,
+      open: open,
+      set: set,
+      done: done,
+      boxOf: boxOf,
+      meets: meets,
+      boxesOf: boxesOf,
+      boxes0: boxes0,
+      body: body,
+      runs: runs,
+      over: over,
+      places1: places1,
+      apartBy: apartBy,
+      marked: marked,
+      partOf: partOf,
+      styleOf: styleOf,
+      inside: inside,
+      byTotal: byTotal,
+      ruleAt: ruleAt,
+      tall: tall,
+      ordered: ordered,
+      dyes: dyes,
+      dyesIn: dyesIn,
+      dyed: dyed,
+      under1: under1,
+      says1: says1,
+      asunder: asunder,
+      aparts: aparts,
+      TAKESAPART: TAKESAPART,
+      figured1: figured1,
+      joins: joins,
+      whySort: whySort,
+      liesSaid: liesSaid,
+      inOrder1: inOrder1,
+      find: find,
+      full: full,
+      WORKS: WORKS,
+      bandOfFacts: bandOfFacts,
+      inBand: inBand,
+      CUTS: CUTS,
+      pieces: pieces,
+      wordy: wordy,
+      offer: offer,
+      readAs: readAs,
+      writes: writes,
+      stood: stood,
+      filterOf: filterOf,
+      filterAs: filterAs,
+      figd: figd,
+      sparks: sparks,
+      facts: facts,
+      columns: columns,
+      tells: tells,
+      gsaid: gsaid,
+      filed: filed,
+      asFigures: asFigures,
+      figured: figured,
+      reads: reads,
+      isUnder: isUnder,
+      tone: tone,
+      edges: edges,
+      groups: groups,
+      isGroup: isGroup,
+      subtotal: subtotal,
+      averages: averages,
+      divides: divides,
+      dividedIn: dividedIn,
+      divSay: divSay,
+      divAt: divAt,
+      divTotals: divTotals,
+      divHeld: divHeld,
+      averaged: averaged,
+      averagedIn: averagedIn,
+      addedOf: addedOf,
+      averagesOf: averagesOf,
+      subcell: subcell,
+      asks: asks,
+      kept9: kept9,
+      sorts: sorts,
+      order: order,
+      said: said,
+      text: text,
+      letters: letters,
+      fit: fit,
+      wide: wide,
+      ACTS: ACTS,
+      follow: follow,
+      asOne: asOne,
+      steps: steps,
+      act: act,
+      crosses: crosses,
+      within: within,
+      owner: owner,
+      copied: copied,
+      roomed: roomed,
+      footRow: footRow,
+      ADDNO: ADDNO,
+      addText: addText,
+      addSums: addSums,
+      addAlone: addAlone,
+      addsUp: addsUp,
+      addsAlike: addsAlike,
+      addsHeld: addsHeld,
+      addsKnown: addsKnown,
+      addsKept: addsKept,
+      addsSaid: addsSaid,
+      addsTo: addsTo,
+      perNoted: perNoted,
+      sumsUnits: sumsUnits,
+      footTyped: footTyped,
+      looks: looks,
+      why: why,
       visits: function() {
         return seen;
       },
@@ -6834,7 +6841,7 @@
   }
 
   // apps/bridge/src/carried/cells-table-rules.ts
-  var names = { cutCellsTableRules: { cellsSheet, cellsTableRules } };
+  var names = { cutCellsTableRules: { cellsSheet: cellsSheet, cellsTableRules: cellsTableRules } };
 
   // apps/bridge/src/the-bridge.ts
   carry(typeof window !== "undefined" ? window.PORTAL = window.PORTAL || {} : globalThis.PORTAL = globalThis.PORTAL || {}, names, { "from": "apps/bridge/src/carried/cells-table-rules.ts", "carried": ["cutCellsTableRules"], "dropped": [], "where": [] });

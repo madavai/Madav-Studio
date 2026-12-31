@@ -1,0 +1,9 @@
+
+(function(){"use strict";var a=function(a){return(typeof a==="object"||typeof a==="function")&&a!==null;};function b(h,g,c){if(!a(h))throw new Error("The bridge (".concat(c.from,"): the old shared name is not there."));var e=Object.keys(g);for(var b=0;b<e.length;b+=1){var name=e[b];if(!c.carried.includes(name)&&!c.dropped.includes(name)){throw new Error("The bridge (".concat(c.from,'): "').concat(name,'" is not on the list of what existed. The bridge only carries what existed: nothing new is written against it.'));}}
+var f=c.carried.slice().sort(function(a,b){return a.split(".").length-b.split(".").length||(a<b?-1:a>b?1:0);});for(var b=0;b<f.length;b+=1)d(h,g,c,f[b]);}
+function d(i,g,f,name){if(!Object.prototype.hasOwnProperty.call(g,name)||g[name]===void 0){throw new Error("The bridge (".concat(f.from,'): "').concat(name,'" is still asked for by an old script, and the moved part does not offer it.'));}
+var c=name.split(".");var h=c.pop();var d=i;for(var b=0;b<c.length;b+=1){var e=d[c[b]];if(!a(e)&&f.where.includes(name))return;if(!a(e)){throw new Error("The bridge (".concat(f.from,'): "').concat(name,'" cannot be hung, because "').concat(c.slice(0,b+1).join("."),'" is not there yet. What offers it must stand earlier in the page.'));}
+d=e;}
+d[h]=g[name];}
+function c(c){var a=/^(\D*?)(\d[\d,]*\.?\d*)([\s\S]*)$/.exec(String(c==null?"":c));if(!a)return null;var b=parseFloat(a[2].replace(/,/g,""));if(!isFinite(b))return null;return{pre:a[1],end:b,dec:(a[2].split(".")[1]||"").length,sep:a[2].indexOf(",")>=0,post:a[3],text:String(c)};}
+var e={cutHomeplanWrittenFigureRead:{count:c}};b(typeof window!=="undefined"?window.PORTAL=window.PORTAL||{}:globalThis.PORTAL=globalThis.PORTAL||{},e,{"from":"apps/bridge/src/carried/homeplan-written-figure-read.ts","carried":["cutHomeplanWrittenFigureRead"],"dropped":[],"where":[]});})();

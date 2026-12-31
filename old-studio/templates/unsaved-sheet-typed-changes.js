@@ -1,33 +1,40 @@
 // Made by tools/bridge.mjs from apps/bridge/src/carried/unsaved-sheet-typed-changes.ts: not written by hand. It hangs what the moved part offers on the old shared name.
-(() => {
+(function() {
   "use strict";
   // apps/bridge/src/index.ts
-  var isHolder = (x) => (typeof x === "object" || typeof x === "function") && x !== null;
+  var isHolder = function(x) {
+    return (typeof x === "object" || typeof x === "function") && x !== null;
+  };
   function carry(shared, offered, list) {
-    if (!isHolder(shared)) throw new Error(`The bridge (${list.from}): the old shared name is not there.`);
-    for (const name of Object.keys(offered)) {
+    if (!isHolder(shared)) throw new Error("The bridge (".concat(list.from, "): the old shared name is not there."));
+    var offers = Object.keys(offered);
+    for (var i = 0; i < offers.length; i += 1) {
+      var name = offers[i];
       if (!list.carried.includes(name) && !list.dropped.includes(name)) {
-        throw new Error(`The bridge (${list.from}): "${name}" is not on the list of what existed. The bridge only carries what existed: nothing new is written against it.`);
+        throw new Error("The bridge (".concat(list.from, '): "').concat(name, '" is not on the list of what existed. The bridge only carries what existed: nothing new is written against it.'));
       }
     }
-    const order = [...list.carried].sort((a, b) => a.split(".").length - b.split(".").length || (a < b ? -1 : a > b ? 1 : 0));
-    hang: for (const name of order) {
-      if (!Object.prototype.hasOwnProperty.call(offered, name) || offered[name] === void 0) {
-        throw new Error(`The bridge (${list.from}): "${name}" is still asked for by an old script, and the moved part does not offer it.`);
-      }
-      const steps = name.split(".");
-      const last = steps.pop();
-      let holder = shared;
-      for (const [i, step] of steps.entries()) {
-        const next = holder[step];
-        if (!isHolder(next) && list.where.includes(name)) continue hang;
-        if (!isHolder(next)) {
-          throw new Error(`The bridge (${list.from}): "${name}" cannot be hung, because "${steps.slice(0, i + 1).join(".")}" is not there yet. What offers it must stand earlier in the page.`);
-        }
-        holder = next;
-      }
-      holder[last] = offered[name];
+    var order = list.carried.slice().sort(function(a, b) {
+      return a.split(".").length - b.split(".").length || (a < b ? -1 : a > b ? 1 : 0);
+    });
+    for (var i = 0; i < order.length; i += 1) hang(shared, offered, list, order[i]);
+  }
+  function hang(shared, offered, list, name) {
+    if (!Object.prototype.hasOwnProperty.call(offered, name) || offered[name] === void 0) {
+      throw new Error("The bridge (".concat(list.from, '): "').concat(name, '" is still asked for by an old script, and the moved part does not offer it.'));
     }
+    var steps = name.split(".");
+    var last = steps.pop();
+    var holder = shared;
+    for (var i = 0; i < steps.length; i += 1) {
+      var next = holder[steps[i]];
+      if (!isHolder(next) && list.where.includes(name)) return;
+      if (!isHolder(next)) {
+        throw new Error("The bridge (".concat(list.from, '): "').concat(name, '" cannot be hung, because "').concat(steps.slice(0, i + 1).join("."), '" is not there yet. What offers it must stand earlier in the page.'));
+      }
+      holder = next;
+    }
+    holder[last] = offered[name];
   }
 
   // packages/ground-formulas/src/unsaved-sheet-typed-changes.ts
@@ -101,7 +108,7 @@
         else out.push(a);
         AT.set(nodes[i], n + out.length);
       }
-      return { keep, acts: out, end: nodes[i - 1] || null, n: n + out.length, whole };
+      return { keep: keep, acts: out, end: nodes[i - 1] || null, n: n + out.length, whole: whole };
     }
     function replay(parts, sheet) {
       var s = sheet, all = [], need = {}, held = {}, i = 0, ends = [], trail = [];
@@ -116,7 +123,7 @@
         var l = X.steps(s);
         ends[k] = { end: l[l.length - 1] || null, n: i };
       };
-      return { ends, parts: ends, trail, sheet: function() {
+      return { ends: ends, parts: ends, trail: trail, sheet: function() {
         return s;
       }, more: function(ms) {
         for (var t = X.now(); i < all.length && X.now() - t < ms; ) {
@@ -146,11 +153,11 @@
         return i >= all.length;
       } };
     }
-    return { mark, part, replay };
+    return { mark: mark, part: part, replay: replay };
   }
 
   // apps/bridge/src/carried/unsaved-sheet-typed-changes.ts
-  var names = { cutUnsavedSheetTypedChanges: { typed, typedChanges } };
+  var names = { cutUnsavedSheetTypedChanges: { typed: typed, typedChanges: typedChanges } };
 
   // apps/bridge/src/the-bridge.ts
   carry(typeof window !== "undefined" ? window.PORTAL = window.PORTAL || {} : globalThis.PORTAL = globalThis.PORTAL || {}, names, { "from": "apps/bridge/src/carried/unsaved-sheet-typed-changes.ts", "carried": ["cutUnsavedSheetTypedChanges"], "dropped": [], "where": [] });

@@ -1,0 +1,193 @@
+// A made script written in the older words, so that the old page builder shortens it (old-studio/engine/build/shrink.py). That one reads the words the
+// old scripts are written in and leaves a script long where it meets any other. The builder of the made scripts writes most of them the older way by
+// its own switch (OLDER). `const` and `let` it cannot, so `plain` writes them as `var`, and `const { a, b } = SHEET` as `var a = SHEET.a, b = SHEET.b`.
+// `plain` never guesses. It reads the script as a tree, and where one name is not the same to every line that reads it, or a word stands there that it has
+// no rule for, the whole script stays as it came and `why` says the reason. Used by tools/bridge.mjs; held by tools/bridge-older.test.mjs.
+// Not seen: a function called before a name it reads is made. That stopped with an error, and would read nothing now (the builder does the same at a script's top).
+import { NodeFlags, SyntaxKind as K } from 'typescript/ast';
+import { API } from 'typescript/sync';
+
+// What the builder writes the older way, by its own switch (esbuild, `supported`).
+export const OLDER = { 'template-literal': false, arrow: false, 'object-extensions': false };
+
+// The words and signs there is a rule for: those of the old scripts, and `const` and `let`. No other: a word that is missing here leaves its script long.
+const kinds = (names) => new Set(names.trim().split(/\s+/).map((n) => { if (K[n] === undefined) throw new Error(`The reader of scripts knows no "${n}" any more.`); return K[n]; }));
+const READ = kinds(`SourceFile EndOfFile Block VariableStatement VariableDeclarationList VariableDeclaration FunctionDeclaration FunctionExpression Parameter
+  ExpressionStatement EmptyStatement IfStatement ForStatement ForInStatement WhileStatement DoStatement ReturnStatement BreakStatement ContinueStatement ThrowStatement
+  TryStatement CatchClause SwitchStatement CaseBlock CaseClause DefaultClause
+  Identifier StringLiteral NumericLiteral RegularExpressionLiteral NullKeyword TrueKeyword FalseKeyword ThisKeyword
+  ArrayLiteralExpression ObjectLiteralExpression PropertyAssignment GetAccessor SetAccessor PropertyAccessExpression ElementAccessExpression CallExpression NewExpression
+  ParenthesizedExpression ConditionalExpression BinaryExpression PrefixUnaryExpression PostfixUnaryExpression TypeOfExpression VoidExpression DeleteExpression
+  QuestionToken ColonToken CommaToken PlusToken MinusToken AsteriskToken SlashToken PercentToken AmpersandToken BarToken CaretToken
+  LessThanLessThanToken GreaterThanGreaterThanToken GreaterThanGreaterThanGreaterThanToken AmpersandAmpersandToken BarBarToken InKeyword InstanceOfKeyword
+  EqualsEqualsToken ExclamationEqualsToken EqualsEqualsEqualsToken ExclamationEqualsEqualsToken LessThanToken GreaterThanToken LessThanEqualsToken GreaterThanEqualsToken`);
+const SETS = kinds(`EqualsToken PlusEqualsToken MinusEqualsToken AsteriskEqualsToken SlashEqualsToken PercentEqualsToken AmpersandEqualsToken BarEqualsToken CaretEqualsToken
+  LessThanLessThanEqualsToken GreaterThanGreaterThanEqualsToken GreaterThanGreaterThanGreaterThanEqualsToken`);
+const FUNCTIONS = kinds('FunctionDeclaration FunctionExpression GetAccessor SetAccessor');
+const LOOPS = kinds('ForStatement ForInStatement WhileStatement DoStatement');
+const BLOCKS = kinds('Block CaseBlock CatchClause');
+const STEPS = kinds('PrefixUnaryExpression PostfixUnaryExpression');      // of these `++` and `--` give a name another value
+
+class Stays extends Error { constructor(at, why) { super(why); this.at = at; } }
+
+let reader;      // one for the whole run
+
+// The script as a tree with every name resolved: `made` the names of `const` and `let`, `uses` where a name is read or set, `scopes` the functions and blocks,
+// `bound` the end of a name's place → what made it. `take` is handed all of it while the tree is there.
+function read(text, take) {
+  reader ??= new API();
+  const held = reader.createSourceFile('made.js', text), file = held.sourceFile;
+  const start = (n) => n.getStart(file), stays = (n, why) => { throw new Stays(start(n), why); };
+  const scopes = [], uses = [], made = [], bound = new Map();
+  const open = (up, fn, loop) => { const s = { up, home: null, loop, names: new Map() }; s.home = fn ? s : up.home; scopes.push(s); return s; };
+  const declare = (scope, name, more = {}) => {
+    const one = { name: name.text, scope, ...more };
+    if (!scope.names.has(one.name)) scope.names.set(one.name, []);
+    scope.names.get(one.name).push(one);
+    bound.set(name.end, { scope, name: one.name });
+    return one;
+  };
+  const use = (n, scope, sets) => uses.push({ name: n.text, at: start(n), end: n.end, scope, sets });
+
+  const list = (n, scope, loop) => {
+    if (n.flags & NodeFlags.Using) stays(n, '"using" has no rule here');
+    const block = (n.flags & (NodeFlags.Let | NodeFlags.Const)) !== 0;
+    for (const d of n.declarations) {
+      const more = { list: n, from: start(d), to: d.end, set: Boolean(d.initializer) || loop, asked: [], whole: d };
+      if (d.name.kind === K.Identifier) { if (block) made.push(declare(scope, d.name, more)); else declare(scope.home, d.name); } else {
+        if (!block || d.name.kind !== K.ObjectBindingPattern || d.initializer?.kind !== K.Identifier) stays(d, 'names are taken out of a value that is no plain name');
+        for (const e of d.name.elements) {
+          if (e.kind !== K.BindingElement || e.name?.kind !== K.Identifier || e.initializer || e.dotDotDotToken || (e.propertyName && e.propertyName.kind !== K.Identifier)) stays(e, 'a name is taken out of a value another way than by its own name');
+          made.push(declare(scope, e.name, { ...more, out: (e.propertyName ?? e.name).text, value: d.initializer.text, valueEnd: d.initializer.end }));
+        }
+      }
+      if (d.initializer) visit(d.initializer, scope);
+    }
+  };
+  const visit = (n, scope) => {
+    if (!READ.has(n.kind)) stays(n, `"${text.slice(start(n), n.end).split('\n')[0].slice(0, 40)}" (${K[n.kind]}) has no rule here`);
+    if (FUNCTIONS.has(n.kind)) {
+      if (n.asteriskToken || n.modifiers?.length) stays(n, 'a function that waits, or gives its answers one by one, has no rule here');
+      if (n.kind === K.FunctionDeclaration) declare(scope, n.name);
+      const own = open(scope, true, false);
+      if (n.kind === K.FunctionExpression && n.name) declare(own, n.name);
+      if (/Accessor$/.test(K[n.kind]) && ![K.Identifier, K.StringLiteral, K.NumericLiteral].includes(n.name.kind)) stays(n, 'a name put together while the script runs has no rule here');
+      for (const p of n.parameters) {
+        if (p.name.kind !== K.Identifier || p.initializer || p.dotDotDotToken) stays(p, 'what a function is handed is more than a plain name');
+        declare(own, p.name);
+      }
+      for (const s of n.body.statements) visit(s, own);
+      return;
+    }
+    if (n.kind === K.Identifier) { use(n, scope, false); return; }
+    if (n.kind === K.PropertyAccessExpression) { if (n.questionDotToken) stays(n, '"?." has no rule here'); visit(n.expression, scope); return; }
+    if (n.kind === K.PropertyAssignment) {
+      if (![K.Identifier, K.StringLiteral, K.NumericLiteral].includes(n.name.kind)) stays(n, 'a name put together while the script runs has no rule here');
+      visit(n.initializer, scope); return;
+    }
+    if ((n.kind === K.BreakStatement || n.kind === K.ContinueStatement) && n.label) stays(n, 'a labelled block has no rule here');
+    if (n.kind === K.BinaryExpression && SETS.has(n.operatorToken.kind)) {
+      if ([K.ArrayLiteralExpression, K.ObjectLiteralExpression].includes(n.left.kind)) stays(n, 'one value given to several names at once has no rule here');
+      if (n.left.kind === K.Identifier) use(n.left, scope, true); else visit(n.left, scope);
+      visit(n.right, scope); return;
+    }
+    if (STEPS.has(n.kind) && n.operand.kind === K.Identifier) { use(n.operand, scope, n.operator === K.PlusPlusToken || n.operator === K.MinusMinusToken); return; }
+    if (n.kind === K.VariableStatement) { list(n.declarationList, scope, false); return; }
+    if (LOOPS.has(n.kind)) {
+      const inside = open(scope, false, true);
+      n.forEachChild((c) => {
+        if (c.kind === K.VariableDeclarationList) list(c, inside, n.kind === K.ForInStatement);
+        else if (n.kind === K.ForInStatement && c === n.initializer) { if (c.kind === K.Identifier) use(c, inside, true); else stays(c, 'a loop gives its rounds to something that is no plain name'); }
+        else visit(c, inside);
+      });
+      return;
+    }
+    const inside = BLOCKS.has(n.kind) ? open(scope, false, scope.loop) : scope;
+    if (n.kind === K.CaseBlock) inside.cases = true;
+    if (n.kind === K.CatchClause) {
+      if (n.variableDeclaration) { if (n.variableDeclaration.name.kind !== K.Identifier) stays(n, 'what is caught is more than a plain name'); declare(inside, n.variableDeclaration.name); }
+      visit(n.block, inside); return;
+    }
+    n.forEachChild((c) => visit(c, inside));
+  };
+  try {
+    const top = { up: null, home: null, loop: false, names: new Map() };
+    top.home = top; scopes.push(top);
+    for (const s of file.statements) visit(s, top);
+    // who reads what: the nearest block that makes the name
+    for (const u of uses) {
+      let s = u.scope;
+      while (s && !s.names.has(u.name)) s = s.up;
+      u.found = s;
+      if (s) bound.set(u.end, { scope: s, name: u.name });
+      for (const one of s?.names.get(u.name) ?? []) one.asked?.push(u);
+    }
+    return take({ file, start, scopes, uses, made, bound });
+  } finally { held.lease?.dispose?.(); }
+}
+
+const within = (scope, outer) => { for (let s = scope; s; s = s.up) if (s === outer) return true; return false; };
+
+// Why a name of `const` or `let` is not the same to every line once it is a `var`, or null. `anew`: one `var` will hold several of its values, one after the other.
+function against(one, { scopes, uses }) {
+  const { name, scope } = one, home = scope.home;
+  if (scope.cases) return `"${name}" is made in the middle of a switch`;
+  const others = scopes.filter((s) => s.home === home).flatMap((s) => (s.names.get(name) ?? []).filter((o) => o !== one));
+  if (others.some((o) => !o.list || within(o.scope, scope) || within(scope, o.scope))) return `"${name}" is made twice in one function`;
+  if (uses.some((u) => u.name === name && within(u.scope, home) && !(u.found && within(u.found, home)))) return `"${name}" is another name elsewhere in the same function`;
+  if (one.asked.some((u) => u.scope.home === home && u.at < one.to)) return `"${name}" is read before it is made`;
+  one.anew = scope.loop || others.length > 0;
+  if (one.anew && one.asked.some((u) => u.scope.home !== home)) return `"${name}" is made anew ${scope.loop ? 'in each round of a loop' : 'in another block'}, and a function made there keeps it`;
+  if (one.out) {
+    const u = uses.find((x) => x.end === one.valueEnd), of = u.found?.names.get(one.value) ?? [];
+    if (of.length !== 1 || uses.some((x) => x.found === u.found && x.name === one.value && x.sets)) return `"${name}" is taken out of "${one.value}", which may be given another value`;
+  }
+  return null;
+}
+
+// The script with `var` for each `const` and `let`, or as it came: { text, why }.
+export function plain(text) {
+  const line = (at) => text.slice(0, at).split('\n').length;
+  try {
+    return read(text, (all) => {
+      const cuts = [];
+      for (const one of all.made) {
+        const why = against(one, all);
+        if (why) throw new Stays(one.from, why);
+        if (one.anew && !one.set) cuts.push({ from: one.to, to: one.to, put: ' = void 0' });      // made anew, it holds nothing again
+      }
+      for (const l of new Set(all.made.map((o) => o.list))) cuts.push({ from: all.start(l), to: all.start(l) + (l.flags & NodeFlags.Const ? 5 : 3), put: 'var' });
+      const taken = all.made.filter((o) => o.out);
+      for (const d of new Set(taken.map((o) => o.whole))) {
+        const names = taken.filter((o) => o.whole === d), [a, b] = d.name.elements;
+        cuts.push({ from: names[0].from, to: names[0].to, put: names.map((o) => `${o.name} = ${o.value}.${o.out}`).join(b ? text.slice(a.end, all.start(b)) : '') });
+      }
+      let out = text;
+      for (const c of cuts.sort((x, y) => y.from - x.from)) out = out.slice(0, c.from) + c.put + out.slice(c.to);
+      return { text: out, why: null };
+    });
+  } catch (e) { if (!(e instanceof Stays)) throw e; return { text, why: `line ${line(e.at)}: ${e.message}` }; }
+}
+
+// What a script does, whatever its inner names are called: its tree, each name made in it as the number of what made it. Two texts with the same are one program.
+// A name nothing in the script makes (the page's own), a property and a key stand as they are written. A script `plain` has no rule for stops it.
+export function program(text) {
+  return read(text, ({ file, bound }) => {
+    const numbers = new Map(), out = [];
+    const number = ({ scope, name }) => {
+      if (!numbers.has(scope)) numbers.set(scope, { is: numbers.size, names: new Map() });
+      const { is, names } = numbers.get(scope);
+      if (!names.has(name)) names.set(name, names.size);
+      return `${is}.${names.get(name)}`;
+    };
+    const visit = (n) => {
+      const it = n.kind === K.Identifier && bound.get(n.end);
+      const says = it ? `#${number(it)}` : n.kind === K.VariableDeclarationList ? n.flags & (NodeFlags.Let | NodeFlags.Const) : STEPS.has(n.kind) ? K[n.operator] : JSON.stringify(n.text ?? '');
+      out.push(K[n.kind], n.kind === K.SourceFile ? '' : says);
+      n.forEachChild((c) => { visit(c); });
+      out.push(')');
+    };
+    visit(file);
+    return out.join(' ');
+  });
+}

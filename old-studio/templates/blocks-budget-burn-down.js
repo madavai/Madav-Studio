@@ -1,37 +1,46 @@
 // Made by tools/bridge.mjs from apps/bridge/src/carried/blocks-budget-burn-down.ts: not written by hand. It hangs what the moved part offers on the old shared name.
-(() => {
+(function() {
   "use strict";
   // apps/bridge/src/index.ts
-  var isHolder = (x) => (typeof x === "object" || typeof x === "function") && x !== null;
+  var isHolder = function(x) {
+    return (typeof x === "object" || typeof x === "function") && x !== null;
+  };
   function carry(shared, offered, list) {
-    if (!isHolder(shared)) throw new Error(`The bridge (${list.from}): the old shared name is not there.`);
-    for (const name of Object.keys(offered)) {
+    if (!isHolder(shared)) throw new Error("The bridge (".concat(list.from, "): the old shared name is not there."));
+    const offers = Object.keys(offered);
+    for (let i = 0; i < offers.length; i += 1) {
+      const name = offers[i];
       if (!list.carried.includes(name) && !list.dropped.includes(name)) {
-        throw new Error(`The bridge (${list.from}): "${name}" is not on the list of what existed. The bridge only carries what existed: nothing new is written against it.`);
+        throw new Error("The bridge (".concat(list.from, '): "').concat(name, '" is not on the list of what existed. The bridge only carries what existed: nothing new is written against it.'));
       }
     }
-    const order2 = [...list.carried].sort((a, b) => a.split(".").length - b.split(".").length || (a < b ? -1 : a > b ? 1 : 0));
-    hang: for (const name of order2) {
-      if (!Object.prototype.hasOwnProperty.call(offered, name) || offered[name] === void 0) {
-        throw new Error(`The bridge (${list.from}): "${name}" is still asked for by an old script, and the moved part does not offer it.`);
-      }
-      const steps = name.split(".");
-      const last = steps.pop();
-      let holder = shared;
-      for (const [i, step] of steps.entries()) {
-        const next = holder[step];
-        if (!isHolder(next) && list.where.includes(name)) continue hang;
-        if (!isHolder(next)) {
-          throw new Error(`The bridge (${list.from}): "${name}" cannot be hung, because "${steps.slice(0, i + 1).join(".")}" is not there yet. What offers it must stand earlier in the page.`);
-        }
-        holder = next;
-      }
-      holder[last] = offered[name];
+    const order2 = list.carried.slice().sort(function(a, b) {
+      return a.split(".").length - b.split(".").length || (a < b ? -1 : a > b ? 1 : 0);
+    });
+    for (let i = 0; i < order2.length; i += 1) hang(shared, offered, list, order2[i]);
+  }
+  function hang(shared, offered, list, name) {
+    if (!Object.prototype.hasOwnProperty.call(offered, name) || offered[name] === void 0) {
+      throw new Error("The bridge (".concat(list.from, '): "').concat(name, '" is still asked for by an old script, and the moved part does not offer it.'));
     }
+    const steps = name.split(".");
+    const last = steps.pop();
+    let holder = shared;
+    for (let i = 0; i < steps.length; i += 1) {
+      const next = holder[steps[i]];
+      if (!isHolder(next) && list.where.includes(name)) return;
+      if (!isHolder(next)) {
+        throw new Error("The bridge (".concat(list.from, '): "').concat(name, '" cannot be hung, because "').concat(steps.slice(0, i + 1).join("."), '" is not there yet. What offers it must stand earlier in the page.'));
+      }
+      holder = next;
+    }
+    holder[last] = offered[name];
   }
 
   // packages/ground-counting/src/blocks-figures.ts
-  var fin = (v) => typeof v === "number" && isFinite(v);
+  var fin = function(v) {
+    return typeof v === "number" && isFinite(v);
+  };
   function r3(v) {
     return Math.round(v * 1e3) / 1e3;
   }
@@ -42,7 +51,9 @@
     return 10 * p;
   }
   function whole(r) {
-    return fin(r.w) ? r.w : r.v.reduce((a, b) => a + b, 0);
+    return fin(r.w) ? r.w : r.v.reduce(function(a, b) {
+      return a + b;
+    }, 0);
   }
   function monthOf(key) {
     return /^(\d{4})-(\d{2})$/.exec(key);
@@ -52,10 +63,14 @@
   var CARDS = 24;
   var MON3 = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   var STATUS = [/^(to ?do|backlog|new|open|queued|planned|waiting)\b/i, /^(doing|in progress|progress|active|in review|review|testing|started|working)\b/i, /^(done|closed|resolved|complete|completed|finished|shipped)\b/i];
-  var added = (l) => l.reduce((s, v) => s + (v || 0), 0);
+  var added = function(l) {
+    return l.reduce(function(s, v) {
+      return s + (v || 0);
+    }, 0);
+  };
   function runOf(v) {
     let c = 0;
-    return v.map((x) => {
+    return v.map(function(x) {
       c += x || 0;
       return r3(c);
     });
@@ -65,26 +80,56 @@
     if (n < 2) return null;
     const run = runOf(F.tot.v), scope = q && q.tg > 0 ? q.tg : nice(run[n - 1] * 1.2);
     if (!(scope > 0)) return null;
-    const left = run.map((c) => r3(Math.max(0, scope - c))), ideal = F.months.map((_, j) => r3(scope * (1 - (j + 1) / n)));
-    return { high: Math.max.apply(null, left.concat([scope])), scope, left, ideal, end: left[n - 1], ahead: left[n - 1] <= ideal[n - 1] + 1e-9 };
+    const left = run.map(function(c) {
+      return r3(Math.max(0, scope - c));
+    }), ideal = F.months.map(function(_, j) {
+      return r3(scope * (1 - (j + 1) / n));
+    });
+    return { high: Math.max.apply(null, left.concat([scope])), scope: scope, left: left, ideal: ideal, end: left[n - 1], ahead: left[n - 1] <= ideal[n - 1] + 1e-9 };
   }
   function statusOf(nm) {
     for (let c = 0; c < STATUS.length; c++) if (STATUS[c].test(String(nm).trim())) return c;
     return -1;
   }
   function cardsOf(F) {
-    const R = F.rows.map((r) => ({ r, c: statusOf(r.n) })).filter((x) => x.c >= 0), cols = [];
+    const R = F.rows.map(function(r) {
+      return { r: r, c: statusOf(r.n) };
+    }).filter(function(x) {
+      return x.c >= 0;
+    }), cols = [];
     if (R.length < 2 || R.length * 2 < F.rows.length) return null;
-    R.forEach((x) => {
+    R.forEach(function(x) {
       if (cols.indexOf(x.c) < 0) cols.push(x.c);
     });
     if (cols.length < 2) return null;
     cols.sort();
     const n = Math.max(1, F.months.length), real = [];
-    for (let j = 0; j < n; j++) real.push(cols.map((c) => R.filter((x) => x.c === c).reduce((a, x) => a + (F.months.length ? x.r.v[j] || 0 : whole(x.r)), 0)));
-    const by = real.map((b) => b.map((v) => Math.max(0, v)));
-    const busy = Math.max.apply(null, by.map((b) => b.reduce((a, v) => a + v, 0)).concat([1e-9])), per = busy / CARDS;
-    return { cols: cols.map((c) => ({ c, n: R.filter((x) => x.c === c)[0].r.n })), by, real, cards: by.map((b) => b.map((v) => Math.round(v / per))), per: r3(per), n };
+    for (let j = 0; j < n; j++) real.push(cols.map(function(c) {
+      return R.filter(function(x) {
+        return x.c === c;
+      }).reduce(function(a, x) {
+        return a + (F.months.length ? x.r.v[j] || 0 : whole(x.r));
+      }, 0);
+    }));
+    const by = real.map(function(b) {
+      return b.map(function(v) {
+        return Math.max(0, v);
+      });
+    });
+    const busy = Math.max.apply(null, by.map(function(b) {
+      return b.reduce(function(a, v) {
+        return a + v;
+      }, 0);
+    }).concat([1e-9])), per = busy / CARDS;
+    return { cols: cols.map(function(c) {
+      return { c: c, n: R.filter(function(x) {
+        return x.c === c;
+      })[0].r.n };
+    }), by: by, real: real, cards: by.map(function(b) {
+      return b.map(function(v) {
+        return Math.round(v / per);
+      });
+    }), per: r3(per), n: n };
   }
   function monthOn(key, m) {
     const M = monthOf(key || "");
@@ -97,13 +142,15 @@
     if (!n) return null;
     const run = runOf(F.tot.v), budget = q && q.tg > 0 ? q.tg : nice(run[n - 1] * 1.2);
     if (!(budget > 0)) return null;
-    const left = run.map((c) => r3(budget - c)), a = Math.max(0, n - 3), pace = added(F.tot.v.slice(a)) / (n - a);
+    const left = run.map(function(c) {
+      return r3(budget - c);
+    }), a = Math.max(0, n - 3), pace = added(F.tot.v.slice(a)) / (n - a);
     let out = -1;
     for (let j = n - 1; j >= 0 && left[j] <= 0; j--) out = j;
-    if (out >= 0) return { budget, left, pace: r3(pace), by: "spent", at: F.names[out], months: 0 };
-    if (!(pace > 0)) return { budget, left, pace: 0, by: "lasts", at: "", months: 0 };
+    if (out >= 0) return { budget: budget, left: left, pace: r3(pace), by: "spent", at: F.names[out], months: 0 };
+    if (!(pace > 0)) return { budget: budget, left: left, pace: 0, by: "lasts", at: "", months: 0 };
     const m = Math.ceil(left[n - 1] / pace - 1e-9), on = monthOn(F.months[n - 1], m);
-    return { budget, left, pace: r3(pace), by: "runs", at: on || "", months: m };
+    return { budget: budget, left: left, pace: r3(pace), by: "runs", at: on || "", months: m };
   }
   function evenOf(q, F) {
     const n = F.months.length;
@@ -111,7 +158,9 @@
     let A, B, an, bn;
     if (q && q.tg > 0) {
       A = runOf(F.tot.v);
-      B = F.months.map(() => q.tg);
+      B = F.months.map(function() {
+        return q.tg;
+      });
       an = F.m;
       bn = "";
     } else {
@@ -126,15 +175,17 @@
       at = j;
       break;
     }
-    return { A, B, an, bn, at, month: at >= 0 ? F.names[at] : "", by: q && q.tg > 0 ? "target" : "rows" };
+    return { A: A, B: B, an: an, bn: bn, at: at, month: at >= 0 ? F.names[at] : "", by: q && q.tg > 0 ? "target" : "rows" };
   }
   function snowOf(F) {
     const n = F.months.length;
     if (n < 2) return null;
-    const run = runOf(F.tot.v), i0 = run.findIndex ? run.findIndex((c) => c > 0) : -1;
+    const run = runOf(F.tot.v), i0 = run.findIndex ? run.findIndex(function(c) {
+      return c > 0;
+    }) : -1;
     if (i0 < 0 || i0 >= n - 1 || !(run[n - 1] > 0)) return null;
     const g = Math.pow(run[n - 1] / run[i0], 1 / (n - 1 - i0)) - 1;
-    return { run, grow: r3(g), last: run[n - 1], high: Math.max.apply(null, run) };
+    return { run: run, grow: r3(g), last: run[n - 1], high: Math.max.apply(null, run) };
   }
   function paceOf(q, F) {
     const n = F.months.length;
@@ -151,23 +202,23 @@
     const done = M ? Math.min(12, +M[2]) : Math.min(12, n - a), so = added(F.tot.v.slice(a));
     if (!(so > 0)) return null;
     const per = so / Math.max(1, n - a), end = so + per * (12 - done), tg = q && q.tg > 0 ? q.tg : nice(end), on = end >= tg - 1e-9, rest = 12 - done;
-    return { so: r3(so), per: r3(per), end: r3(end), tg, on, done, need: on || !rest ? 0 : r3((tg - so) / rest), short: on || rest ? 0 : r3(tg - so), year: M ? M[1] : "" };
+    return { so: r3(so), per: r3(per), end: r3(end), tg: tg, on: on, done: done, need: on || !rest ? 0 : r3((tg - so) / rest), short: on || rest ? 0 : r3(tg - so), year: M ? M[1] : "" };
   }
   function bucketOf(F) {
     const n = F.months.length;
     if (n < 2 || F.rows.length < 2) return null;
     const I = F.rows[0], O = F.rows[1];
     let c = 0;
-    const kept = F.months.map((_, j) => {
+    const kept = F.months.map(function(_, j) {
       c += (I.v[j] || 0) - (O.v[j] || 0);
       return r3(c);
     });
-    return { inn: I, out: O, kept, max: Math.max.apply(null, kept.map(Math.abs).concat([1e-9])) };
+    return { inn: I, out: O, kept: kept, max: Math.max.apply(null, kept.map(Math.abs).concat([1e-9])) };
   }
 
   // apps/bridge/src/carried/blocks-budget-burn-down.ts
   var names = {
-    cutBlocksBudgetBurnDown: { bucketOf, burnOf, cardsOf, drainOf, evenOf, paceOf, runOf, snowOf, statusOf }
+    cutBlocksBudgetBurnDown: { bucketOf: bucketOf, burnOf: burnOf, cardsOf: cardsOf, drainOf: drainOf, evenOf: evenOf, paceOf: paceOf, runOf: runOf, snowOf: snowOf, statusOf: statusOf }
   };
 
   // apps/bridge/src/the-bridge.ts

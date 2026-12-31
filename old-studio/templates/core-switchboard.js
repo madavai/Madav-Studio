@@ -1,33 +1,40 @@
 // Made by tools/bridge.mjs from apps/bridge/src/carried/core-switchboard.ts: not written by hand. It hangs what the moved part offers on the old shared name.
-(() => {
+(function() {
   "use strict";
   // apps/bridge/src/index.ts
-  var isHolder = (x) => (typeof x === "object" || typeof x === "function") && x !== null;
+  var isHolder = function(x) {
+    return (typeof x === "object" || typeof x === "function") && x !== null;
+  };
   function carry(shared, offered, list) {
-    if (!isHolder(shared)) throw new Error(`The bridge (${list.from}): the old shared name is not there.`);
-    for (const name of Object.keys(offered)) {
+    if (!isHolder(shared)) throw new Error("The bridge (".concat(list.from, "): the old shared name is not there."));
+    var offers = Object.keys(offered);
+    for (var i = 0; i < offers.length; i += 1) {
+      var name = offers[i];
       if (!list.carried.includes(name) && !list.dropped.includes(name)) {
-        throw new Error(`The bridge (${list.from}): "${name}" is not on the list of what existed. The bridge only carries what existed: nothing new is written against it.`);
+        throw new Error("The bridge (".concat(list.from, '): "').concat(name, '" is not on the list of what existed. The bridge only carries what existed: nothing new is written against it.'));
       }
     }
-    const order = [...list.carried].sort((a, b) => a.split(".").length - b.split(".").length || (a < b ? -1 : a > b ? 1 : 0));
-    hang: for (const name of order) {
-      if (!Object.prototype.hasOwnProperty.call(offered, name) || offered[name] === void 0) {
-        throw new Error(`The bridge (${list.from}): "${name}" is still asked for by an old script, and the moved part does not offer it.`);
-      }
-      const steps = name.split(".");
-      const last = steps.pop();
-      let holder = shared;
-      for (const [i, step] of steps.entries()) {
-        const next = holder[step];
-        if (!isHolder(next) && list.where.includes(name)) continue hang;
-        if (!isHolder(next)) {
-          throw new Error(`The bridge (${list.from}): "${name}" cannot be hung, because "${steps.slice(0, i + 1).join(".")}" is not there yet. What offers it must stand earlier in the page.`);
-        }
-        holder = next;
-      }
-      holder[last] = offered[name];
+    var order = list.carried.slice().sort(function(a, b) {
+      return a.split(".").length - b.split(".").length || (a < b ? -1 : a > b ? 1 : 0);
+    });
+    for (var i = 0; i < order.length; i += 1) hang(shared, offered, list, order[i]);
+  }
+  function hang(shared, offered, list, name) {
+    if (!Object.prototype.hasOwnProperty.call(offered, name) || offered[name] === void 0) {
+      throw new Error("The bridge (".concat(list.from, '): "').concat(name, '" is still asked for by an old script, and the moved part does not offer it.'));
     }
+    var steps = name.split(".");
+    var last = steps.pop();
+    var holder = shared;
+    for (var i = 0; i < steps.length; i += 1) {
+      var next = holder[steps[i]];
+      if (!isHolder(next) && list.where.includes(name)) return;
+      if (!isHolder(next)) {
+        throw new Error("The bridge (".concat(list.from, '): "').concat(name, '" cannot be hung, because "').concat(steps.slice(0, i + 1).join("."), '" is not there yet. What offers it must stand earlier in the page.'));
+      }
+      holder = next;
+    }
+    holder[last] = offered[name];
   }
 
   // packages/ground-switchboard/src/core.ts
@@ -55,7 +62,7 @@
           ok = false;
           return;
         }
-        out.words[l] = { name, line: text(x.line, 100) };
+        out.words[l] = { name: name, line: text(x.line, 100) };
       });
       if (!ok || !out.group) return null;
       (Array.isArray(r.caps) ? r.caps : []).forEach(function(c) {
@@ -108,7 +115,7 @@
           rows2.push(c);
         }
       });
-      return { groups: groups2, rows: rows2, sects };
+      return { groups: groups2, rows: rows2, sects: sects };
     }
     function take(raw) {
       made.tab = cleanAll(raw);
@@ -130,7 +137,7 @@
       if (IX) {
         var m = /* @__PURE__ */ Object.create(null);
         for (var j = l.length - 1; j >= 0; j--) m[l[j].id] = l[j];
-        IX.set(l, { m, n: l.length });
+        IX.set(l, { m: m, n: l.length });
         return id in m ? m[id] : null;
       }
       for (var i = 0; i < l.length; i++) if (l[i].id === id) return l[i];
@@ -238,7 +245,7 @@
           if (!hit) stray.push(r.id + " " + c);
         });
       });
-      return { none, twice, stray };
+      return { none: none, twice: twice, stray: stray };
     }
     function shows(id, s, sw, tab) {
       return built(id, s, tab) && !(can(id, s, tab) && off(id, s, sw, tab));
@@ -270,38 +277,38 @@
       });
     }
     var made = {
-      SURFACES,
-      PAGES,
-      NEW_DAYS,
+      SURFACES: SURFACES,
+      PAGES: PAGES,
+      NEW_DAYS: NEW_DAYS,
       tab: null,
-      cleanRow,
-      cleanAll,
-      take,
-      rows,
-      row,
-      groups,
-      surface,
-      state,
-      built,
-      can,
-      clean,
-      now,
-      off,
-      set,
-      allowed,
-      rail,
-      of,
-      guard,
-      differs,
-      isNew,
-      find,
-      copy
+      cleanRow: cleanRow,
+      cleanAll: cleanAll,
+      take: take,
+      rows: rows,
+      row: row,
+      groups: groups,
+      surface: surface,
+      state: state,
+      built: built,
+      can: can,
+      clean: clean,
+      now: now,
+      off: off,
+      set: set,
+      allowed: allowed,
+      rail: rail,
+      of: of,
+      guard: guard,
+      differs: differs,
+      isNew: isNew,
+      find: find,
+      copy: copy
     };
     return made;
   }
 
   // apps/bridge/src/carried/core-switchboard.ts
-  var names = { cutCoreSwitchboard: { switchboard } };
+  var names = { cutCoreSwitchboard: { switchboard: switchboard } };
 
   // apps/bridge/src/the-bridge.ts
   carry(typeof window !== "undefined" ? window.PORTAL = window.PORTAL || {} : globalThis.PORTAL = globalThis.PORTAL || {}, names, { "from": "apps/bridge/src/carried/core-switchboard.ts", "carried": ["cutCoreSwitchboard"], "dropped": [], "where": [] });
