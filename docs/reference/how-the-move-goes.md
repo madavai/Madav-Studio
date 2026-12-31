@@ -254,6 +254,10 @@ They hold for every coordinator, worker and reviewer, in every stage. Each stand
 | **Up to five workers** | Never two in the same files or the same part. The coordinator runs fewer when the plan's limit or its own memory calls for it. | 72 |
 | **Papers wait** | The owner's answers, the status and the decisions go to `main` with the next merged step. Only a brief whose worker starts now, or a handover, goes at once. | 68 |
 | **The owner is written to slowly** | Only when a step is merged or a decision is his: a few plain lines, one thing at a time, the advice of an architect. He is no developer. | 74 |
+| **No row stays for the checks alone** | A row that could leave and stays only because older checks would need lines is moved. A step with rows that stayed is "Done in part", and each row stands on one list. | 82 |
+| **A check that holds less is named** | The reviewer says in plain words on the step which check holds less after the move, or that none does. Each stands on one list with the step that makes it whole. | 83 |
+| **The helpers are counted** | The "cut" names and the thin lines stand on the status page, and are zero before the move is called finished. | 84 |
+| **One signature a step** | Several steps in one pull request: the reviewer signs each by its own number, with what was tried for that step. | 85 |
 
 ## Which checks, and when
 
