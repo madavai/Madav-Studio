@@ -76,6 +76,12 @@ One small move: the rows of the list are taken from the copy and put at their ne
 
 None.
 
+### Rows that stay (31 December 2026, the first of two pull requests: none for the work on checks; each reason read by the reviewer)
+
+- Row 3 (`fpicks.js`), in part: a formula written into a spreadsheet file (`fmOut`, `fmDayed`, `fileMeta` and what they ask) stays, because it belongs to Hand on, as the plan's own row says; with it the lines that hang the picks. With step 107, which takes it.
+- Row 5 (`fhow.js`), in part: two lines stay, which make it once and hand its sentences to the app's dictionary. With step 76, which takes `fcard.js`.
+- Rows 2 and 4 moved whole; the one call of each (`morefns-handed.js`, `fillfns-handed.js`) goes with the engine. Row 1, the engine, is the second pull request.
+
 ### Turned down, and why
 
 None.
@@ -90,4 +96,9 @@ None.
 
 ## Tried
 
-None.
+- 31 December 2026, the reviewer of pull request 132 (`session_01R7sWUKwe6EC5pnaB7HpcEq`), who did not build it: **step 45 signed for rows 2 to 5 alone**, on `50f415d`; merged as `6002c69`. The engine, row 1, is not covered: the step is Done only when its second pull request is merged.
+  "First of two pull requests: the four files round the engine (rows 2 to 5); the engine, row 1, is not covered.
+  The reviewer typed 40 formulas and pressed the formula panel's 29 buttons in the old and the new build side by side, opened all 46 pages, a downloaded dashboard and a downloaded presentation, and opened a source kept by each build in the other: every word and figure was the same, with no error."
+  Every statement of the four files the same but for what is handed in. 14 older checks, all "check behind", none holding less after their lines. One gap found and closed in the same push: the 29 prefixes of CONVERT each have a kept question now (4 were seen before).
+  `values-alone.test.ts`: a calendar is allowed and a clock refused, only as `Date.UTC(...)`, the one form the code uses. Before the first screen 6,404.8 KB on both sides; after it +38.0 KB; 118 script files.
+  Not done by the reviewer: the counts of `test_budgets` by hand (GitHub's is green), the worker's 14 pressed points, 5 of its 14 blocks of the walk.
