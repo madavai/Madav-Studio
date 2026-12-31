@@ -13,7 +13,7 @@ It is for agents. The owner reads his own page, which takes "In one line" and "W
 
 Stage 3, the ground is drawn out, is being built: 16 of its 35 moves are merged, nine of them on 31 December, the sheet's own rules whole among them; nothing a person sees has changed.
 The page had grown heavier than an older check allows; on your word its limit is 6,600 KB for now, and step 310 makes the moved scripts short again and puts it back.
-No move is open now. Next: the formula engine, with a new worker; step 310 is being built beside it.
+Step 310 is built and in review: the page comes back to 6,311 KB before the first screen, under the old limit. The formula engine is being built by a new worker and merges after it.
 
 ## Which build
 
@@ -45,7 +45,9 @@ Model: `claude-fable-5-2`.
 Workers and reviewers each `claude-opus-5-6` at `xhigh`. `main` is at `a828558` and these papers. No move is open. The engine starts once its brief is on `main`; step 310 merges before it, so that it is not joined again.
 
 - Step 45, the second move of Formulas, in two pull requests. The first is merged: pull request 132, `6002c69` (`morefns`, `fillfns`, `fpicks`, `fhow`; signed for rows 2 to 5; its worker and reviewer are finished).
-  The engine, row 1, goes to a new worker (the lock allows one branch a session), now that the sheet's last cut is on `main`: branch `claude/step-45-formulas-move-2-of-3-2`. Its worker starts once these papers are on `main`.
+  The engine, row 1, goes to a new worker (the lock allows one branch a session), now that the sheet's last cut is on `main`: branch `claude/step-45-formulas-move-2-of-3-2`. Its worker: `session_01R7sWULMxKS6uJzoiuBvo7i` since 31 December, 15:09 UTC;
+  Plan accepted (one piece, `formulaEngine(ask)` whole into `formula.ts`, joined to the made script `cells-table-rules.js`; three calendar lines stay word for word).
+  The engine is cut and pushed, no pull request before step 310 is merged. With step 310 it adds about 1.4 KB before the first screen. Row 7 of the first move of figures (how TEXT writes) stays inside the engine (decision 93): put that step's row right at the merge.
   Its programs stand in two comments on pull request 132, "For the worker of the engine: the programs that cut it": run on that day's `main` they make it anew (247 of 247 statements the same; 473,000 formulas, 878,000 questions, none differs).
   Measured: 45.8 KB before the first screen, no script file. Not done: tests, old programs, counts, older checks' lines, the browser. The stricter clock check of `values-alone.test.ts` refuses four of its lines (named in the first comment).
   Decided for its brief (section 7 of `docs/briefs/045-formulas-move-2-of-3.md`): the lines that stay (links, a workbook's formulas taken in, their languages) stay inside `formula.js`, as in the moves before; no file of their own is made.
@@ -55,6 +57,7 @@ Workers and reviewers each `claude-opus-5-6` at `xhigh`. `main` is at `a828558` 
   Its plan is accepted: esbuild writes no template text, arrow or short object; `carry` in counted loops; a new `tools/bridge-older.mjs` writes `var` for `const`/`let` only where sure and refuses otherwise; `shrink.py` untouched. First measure 6,404.8 to 6,303.9; 69 of 70 shortened.
   Draft pull request 136: 74 of 75 made scripts shortened, `beforeAppKB` 6,309.5 before the sheet's last cut.
   It puts the limit back to 6,430 and reports built once its proofs are run again on `main` with every move in; it merges before the engine.
+  Built: pull request 136, head `ff5a758`: `beforeAppKB` 6,457.4 to 6,311.2, the limit back at 6,430; 75 of 76 made scripts shortened. Four lines red and behind, six green that would go blind, none changed. Reviewer `session_01R7sWUNcawsuw4JMvcH3VLy` since 31 December, 15:19 UTC.
   It goes through every search an old check makes in a made script by program (1,117 searches, 465 that must find nothing), lays real faults in for those that could go blind,,
   and names the lines; its reviewer lays the faults in again by itself. A script that stays long must stand on a short list in its test, or the check is red.
   The cause, measured by the worker of step 45: `shrink.py` gives up on words the bridge's `carry` and the bundler write, so all 70 made scripts are unshortened; written the older way, 6,404.8 becomes 6,299.8 (size only, run in no browser).
@@ -62,7 +65,7 @@ Workers and reviewers each `claude-opus-5-6` at `xhigh`. `main` is at `a828558` 
   archive worker and reviewer.
 - Step 310 found two blocks of the walk red on `main` itself (`6002c69`): `check-served.js` 939 and 3546, whose helper on line 419 takes the moved `kpiHost()` in a downloaded file for a name of the app.
   Looked into by that worker: green at `6fb1a73`, red at `1d1460e`, so since pull request 103 (the first cut of the sheet). The app is right: a downloaded file asks `P9.kpiHost()` only where it is there; the helper knows only the old writing.
-  It needs a step of its own before the stage's walk; the owner is asked when (a prompt, closed unanswered twice by incoming messages).
+  The owner's answer (decision 92): at the end of stage 3, before the stage's walk. A step is written for it, Wish, not started (the newest of the plan).
 - Merged on 31 December: the second move of Counting (pull request 113), the rows that stayed and the helpers' counts (111) with their mend (120), the switchboard (110), the last three moves of Words (115), the second cut of the sheet (116), the list of checks that hold less (122),
   the first move of Formulas (124, `0f5ba2e`).
 - One nudge of a slide counts 29,773 on `main`; an older check holds 30,000. A scroll through data counts 83,392. The page has 119 script files of 120; a way to take one back is known (the first move of Formulas, "Tried").
@@ -119,6 +122,10 @@ Handed over by `session_01R7sWUJKD4cro9jt2mD1big` to `session_01R7sWUKkZaWXZGhYb
 - "Madav Studio coordinator handoff", `session_01R7sWUMReqX6dfR2455aK6p`, is the owner's own session for the old Studio: left alone.
 
 ## Waiting for the owner
+
+- The Studio's link: on 30 December he asked what is new in it (nothing a person sees, by design) and was offered a renewal with today's build, ahead of the rule (decision 56: after a stage has closed).
+  He has not answered, and nothing waits for it. On his yes: renew it as "The Studio's link" says in `docs/reference/how-the-move-goes.md`, "What every coordinator of the move does".
+- The exact new line of `CLAUDE.md` for decision 89 (papers are tested, code and checks are reviewed): to be put to him as a selectable prompt.
 
 ## Questions waiting for their step
 
