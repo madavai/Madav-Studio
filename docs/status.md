@@ -82,6 +82,7 @@ The fourth, decision 62 against decision 80, is answered by the rulebook since p
 - **Not started, a worker's place is free for each**: the reading of every changed old check, which lists those that hold less (step 306; its brief is not written),
   and the second worker of the helpers' count (step 307; branch `claude/step-307-the-move-s-temporary-helpers-2`; brief not written):
   the count that goes down is the "cut" names an old script still asks for, and the numbers must not go stale unseen.
+- **Kept on the owner's word** (31 December: "Keep them."): `docs/materials/2026-12-30-five-observations.md`, and the briefs of the second move of Counting and of the rows that stayed, though their steps are merged. They are not deleted.
 - **After the four that run**, as their "Waits for" allow: the first of Formulas (step 44, after step 39), the third move of Counting (step 40), then the rest of stage 3. Each worker sends its plan in ten lines before it cuts.
 
 ## The short list of the handover
