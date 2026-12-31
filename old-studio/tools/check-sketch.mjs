@@ -9,7 +9,7 @@ import { fileURLToPath } from "url";
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 let bad = 0; const check = (ok, name, said) => { console.log((ok ? "  ok    " : "  FAIL  ") + name + (ok || !said ? "" : "  (" + said + ")")); if (!ok) bad++; };
 const read = (f) => fs.readFileSync(path.join(ROOT, "templates", f), "utf8"), W = {}, SRC = read("sketch.js");
-new Function("window", "globalThis", SRC)(W, W); new Function("window", "globalThis", read("blocks.js"))(W, W); new Function("window", "globalThis", read("register-json-sentence-patterns-names.js"))(W, W); new Function("window", "globalThis", read("register.js"))(W, W);
+new Function("window", "globalThis", SRC)(W, W); new Function("window", "globalThis", read("blocks.js"))(W, W); new Function("window", "globalThis", read("register-json-sentence-patterns-names.js"))(W, W); new Function("window", "globalThis", read("register-descriptions.js"))(W, W); new Function("window", "globalThis", read("register.js"))(W, W);
 const S = W.PORTAL.sketch, J = JSON.stringify;
 check(!/\b(document|localStorage|querySelector|addEventListener|Date|Math\.random|setTimeout)\b/.test(SRC.replace(/^\s*\/\/.*$/gm, "")), "the rule names no page, no screen, no store, no clock and no chance");
 check(S.KINDS.length === 13 && S.CHARTS.every((k) => S.KINDS.indexOf(k) >= 0) && S.KINDS.every((k) => S.NAMES[k]), "thirteen readings, each with its words; five of them charts");
@@ -61,7 +61,7 @@ check(J(S.fill("columns", A)) === J({ form: "columns", m: "amount", dims: ["mont
   "filled by rule: the first measure; columns and a line by month, bars and a pie by the first grouping");
 check(J(S.fill("columns", A1).dims) === J(["team"]) && J(S.fill("pie", A2).dims) === J(["month"]) && S.fill("line", { measures: [["a", "A"]], dims: [] }) === null && S.fill("rect", A) === null && S.fill("bars", null) === null, "each the other way where its own is missing; nothing where there is neither; a shape has no figures");
 check(S.CHARTS.every((c) => W.PORTAL.blocks.KINDS.indexOf(S.BLOCK[c]) >= 0), "where no page has figures: a living block of the gallery for each chart", J(S.BLOCK));
-const RAW = JSON.parse(read("register.json")), reg = W.PORTAL.register.take(RAW), core = RAW.core.rows.filter((r) => r.id === "sketch")[0];
+const RAW = JSON.parse(read("register.json")), reg = W.PORTAL.register.take(RAW), core = JSON.parse(read("../../packages/ground-switchboard/src/register-table.json")).core.rows.filter((r) => r.id === "sketch")[0];
 check(["deck:sketch", "dash:sketch"].every((id) => reg.caps.some((c) => c.id === id && c.step === "F17" && c.words.fr.name && c.words.es.name)) && core && core.slides === "on" && core.dashboards === "on" && J(core.caps) === J(["deck:sketch", "dash:sketch"]), "described in the register for a slide and a dashboard, in three languages, step F17; its row of the core table switches both");
 console.log(bad ? "\n" + bad + " failed" : "\nall passed");
 process.exit(bad ? 1 : 0);

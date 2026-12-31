@@ -5,9 +5,9 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 
 ## The count
 
-- **570 names** hang on the shared name.
-- **570 are still asked for** by an old script: 557 by their own name, 13 because the name they hang under is. This is what shrinks as the parts move.
-- 508 are still offered by an old script, 56 have moved. Of those that moved, **56 go through the bridge today**.
+- **572 names** hang on the shared name.
+- **572 are still asked for** by an old script: 559 by their own name, 13 because the name they hang under is. This is what shrinks as the parts move.
+- 508 are still offered by an old script, 58 have moved. Of those that moved, **58 go through the bridge today**.
 - 6 are offered by no script: the old page builder or a check writes them.
 
 ## How to read it
@@ -85,7 +85,7 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 | `columns` | `views/lib/widgets/columns.js` | 3: `views/lib/widgets/lines.js`, `views/lib/widgets/pivots.js`, `workspace.js` |
 | `company` | no script: the page builder or a check writes it | 37: `anywhere.js`, `brand.js`, `canvas/renderer.js` and 34 more |
 | `core` | `core.js` | 37: `brand.js`, `bringin.js`, `chapters.js` and 34 more |
-| `core.tab` | `core.js` | 7: `chapters.js`, `shell/basket.js`, `shell/decks.js` and 4 more |
+| `core.tab` | `core.js` | 8: `chapters.js`, `register.js`, `shell/basket.js` and 5 more |
 | `currency` | `shell.html` | 4: `canvas/renderer.js`, `editor/drawing.js`, `shell/views.js` and 1 more |
 | `cutBlocksBudgetBurnDown` | moved, was `blocks-budget-burn-down.js` | 2: `blocks.js`, `workspace.js` |
 | `cutBlocksForecastOutlier` | moved, was `blocks-forecast-outlier.js` | 2: `blocks.js`, `workspace.js` |
@@ -94,6 +94,7 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 | `cutBrandNamesWordsColours` | moved, was `brand-names-words-colours.js` | 2: `brand.js`, `workspace.js` |
 | `cutCanvasModelRounding` | moved, was `canvas/model-rounding.js` | 2: `canvas/model.js`, `workspace.js` |
 | `cutCellsTableRules` | moved, was `cells-table-rules.js` | 2: `cells.js`, `workspace.js` |
+| `cutCoreSwitchboard` | moved, was `core-switchboard.js` | 2: `core.js`, `workspace.js` |
 | `cutDatarulesCheckResultSaid` | moved, was `datarules-check-result-said.js` | 2: `datarules.js`, `workspace.js` |
 | `cutDeckreadSentencesLeftOut` | moved, was `deckread-sentences-left-out.js` | 2: `deckread.js`, `workspace.js` |
 | `cutDiveGroupingComesNext` | moved, was `dive-grouping-comes-next.js` | 2: `dive.js`, `workspace.js` |
@@ -120,6 +121,7 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 | `cutPresentWordsFrenchSpanish` | moved, was `present-words-french-spanish.js` | 2: `present/words.js`, `workspace.js` |
 | `cutProfileFindingsFactsSaid` | moved, was `profile-findings-facts-said.js` | 2: `profile.js`, `workspace.js` |
 | `cutQuickbarSentencesThreeLanguages` | moved, was `quickbar-sentences-three-languages.js` | 2: `quickbar.js`, `workspace.js` |
+| `cutRegisterDescriptions` | moved, was `register-descriptions.js` | 2: `register.js`, `workspace.js` |
 | `cutRegisterJsonSentencePatternsNames` | moved, was `register-json-sentence-patterns-names.js` | 2: `register.js`, `workspace.js` |
 | `cutShellSpeakRules` | moved, was `shell-speak-rules.js` | 2: `shell/speak.js`, `workspace.js` |
 | `cutSortcardOrderBegunLaid` | moved, was `sortcard-order-begun-laid.js` | 2: `sortcard.js`, `workspace.js` |

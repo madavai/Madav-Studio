@@ -23,7 +23,7 @@ class BringIn(unittest.TestCase):
         self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
 
     def test_the_three_ways_are_switches(self):
-        rows = dict((r["id"], r) for r in json.loads(read("templates", "register.json"))["core"]["rows"])
+        rows = dict((r["id"], r) for r in json.loads(read("..", "packages", "ground-switchboard", "src", "register-table.json"))["core"]["rows"])
         for way in ("up", "fold", "drive"):
             for s in ("slides", "data"):
                 self.assertEqual(rows[way][s], "on", "%s %s" % (way, s))
@@ -33,7 +33,7 @@ class BringIn(unittest.TestCase):
             for s in ("slides", "dashboards"):
                 self.assertNotIn("held", r[s], "no row is built and always on (observation 275): %s" % r["id"])
         self.assertNotIn("Always on", read("templates", "shell", "admin.js"))
-        self.assertNotIn("held:", read("templates", "core.js"))
+        self.assertNotIn("held:", read("templates", "core.js") + read("..", "packages", "ground-switchboard", "src", "core.ts"))
 
     def test_the_page_carries_it(self):
         page = __import__("engine.build.split", fromlist=["built"]).built()

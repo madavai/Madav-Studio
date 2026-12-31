@@ -14,8 +14,8 @@ const H = P.chead, J = JSON.stringify;
 // alone (no core engine: a downloaded file), a row answers as it starts: a chart's head on a dashboard, not on a slide (step AF-E1)
 const alone = [H.on("dash"), H.on("slide"), H.dots({ where: "slide", mode: "edit", can: true, kind: "far", from: "c" }).length, H.dots({ where: "dash", tabs: true, notes: true, mode: "edit", can: true, kind: "own", from: "c", here: "c" }).length > 0];
 // the core engine's one table, as the app holds it (templates/core.js, templates/register.json): its row `chead`, Admin Control's switches
-globalThis.PORTAL = P; new Function(fs.readFileSync(path.join(ROOT, "templates", "core.js"), "utf8"))();
-P.core.take(JSON.parse(fs.readFileSync(path.join(ROOT, "templates", "register.json"), "utf8")).core);
+globalThis.PORTAL = P; new Function(fs.readFileSync(path.join(ROOT, "templates", "core-switchboard.js"), "utf8"))(); new Function(fs.readFileSync(path.join(ROOT, "templates", "core.js"), "utf8"))();
+P.core.take(JSON.parse(fs.readFileSync(path.join(ROOT, "..", "packages", "ground-switchboard", "src", "register-table.json"), "utf8")).core);
 const SW = (admin) => { P.company = { admin: P.core.clean(admin || {}) }; };
 SW({ chead: ["slides"] });      // the head switched on for slides: a slide's chart and a dashboard's tile are asked alike
 check(!/\b(document|window|localStorage|querySelector|addEventListener|getComputedStyle)\b/.test(SRC.replace(/^\s*\/\/.*$/gm, "")), "the part names no page, no screen and no store: values only");

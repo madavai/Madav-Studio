@@ -62,7 +62,7 @@ class FrD(unittest.TestCase):
         self.assertIn("PORTAL.travel.named(", read("templates", "present", "export.js"))
 
     def test_three_switches(self):
-        core = json.loads(read("templates", "register.json"))["core"]["rows"]
+        core = json.loads(read("..", "packages", "ground-switchboard", "src", "register-table.json"))["core"]["rows"]
         for rid in ("camera", "scenes", "travel"):
             row = [r for r in core if r["id"] == rid]
             self.assertEqual(len(row), 1)
@@ -80,7 +80,7 @@ class FrD(unittest.TestCase):
         self.assertIn("if (mpBusy())", read("templates", "present", "show.js"))
         self.assertIn("o.map = 1", read("templates", "shell", "decks.js"))
         self.assertIn("map.js", read("templates", "present", "parts.txt"))
-        row = [r for r in json.loads(read("templates", "register.json"))["core"]["rows"] if r["id"] == "places"]
+        row = [r for r in json.loads(read("..", "packages", "ground-switchboard", "src", "register-table.json"))["core"]["rows"] if r["id"] == "places"]
         self.assertEqual(len(row), 1)
         self.assertEqual((row[0]["slides"], row[0]["dashboards"], row[0]["caps"]), ("on", "on", ["deck:places", "dash:places"]))
 

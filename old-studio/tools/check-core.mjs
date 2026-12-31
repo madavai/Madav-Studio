@@ -16,9 +16,9 @@ let bad = 0; const check = (ok, name, said) => { console.log((ok ? "  ok    " : 
 const read = (...p) => fs.readFileSync(path.join(ROOT, ...p), "utf8");
 const script = (name) => execFileSync(process.env.PYTHON || "python3", ["-m", "engine.parts", name], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 27 });
 const J = JSON.stringify;
-const W = {}; for (const f of ["core.js", "register-json-sentence-patterns-names.js", "register.js"]) new Function("window", "globalThis", read("templates", f))(W, W);
-const C = W.PORTAL.core, R = W.PORTAL.register, SRC = read("templates", "core.js"), RAW = JSON.parse(read("templates", "register.json"));
-const REG = R.take(RAW), TAB = C.tab;
+const W = {}; for (const f of ["core-switchboard.js", "core.js", "register-json-sentence-patterns-names.js", "register-descriptions.js", "register.js"]) new Function("window", "globalThis", read("templates", f))(W, W);
+const C = W.PORTAL.core, R = W.PORTAL.register, SRC = read("templates", "core.js") + read("..", "packages", "ground-switchboard", "src", "core.ts"), BARE = JSON.parse(read("templates", "register.json")), RAW = Object.assign({}, BARE, { core: Object.assign(JSON.parse(read("..", "packages", "ground-switchboard", "src", "register-table.json")).core, BARE.core) });
+const REG = R.take(BARE), TAB = C.tab;
 
 // 1. values only
 check(!/\b(document|localStorage|querySelector|addEventListener|getComputedStyle|Date|Math\.random)\b/.test(SRC.replace(/^\s*\/\/.*$/gm, "")), "the rules name no page, no screen, no store, no clock and no chance: values only");
@@ -121,12 +121,12 @@ check(TAB && TAB.rows.length === RAW.core.rows.length && TAB.groups.length === R
   check(/if \(q\.mo && !moFits\(q\)\) delete q\.mo/.test(ED) && !/if \(q\.mo && !moCan\(q\)\) delete q\.mo/.test(ED), "what is kept asks what a thing is, never the switch: a motion made is not dropped while Motion is switched off");
   check(/function coreHeld\(q\)/.test(ED) && /held = list\.filter\(coreHeld\);\s+if \(held\.length\) return \[heldSec\(coreOf\(held\[0\]\)\)/.test(ED) && /function canType\(q\) \{ return !!q && !coreHeld\(q\)/.test(ED) && /document\.addEventListener\("portal:core", onCore\)/.test(ED) && /document\.removeEventListener\("portal:core", onCore\)/.test(ED),
     "a thing whose capability is switched off shows the one card in the place of its own and is not typed in; the screen follows a switch at once (the event portal:core)");
-  check(SHELL.indexOf('id="shell-core"') > 0 && SHELL.indexOf('id="shell-core"') < SHELL.indexOf('id="shell-brand"') && SHELL.indexOf('id="shell-core"') < SHELL.indexOf('id="shell-register"') && /if \(P\.core && P\.core\.take\) P\.core\.take\(isObj\(raw\) \? raw\.core : null\)/.test(read("templates", "register.js")), "the page carries the rules before the company's settings are read, and the register's take hands them the table");
+  check(SHELL.indexOf('id="shell-core"') > 0 && SHELL.indexOf('id="shell-core"') < SHELL.indexOf('id="shell-brand"') && SHELL.indexOf('id="shell-core"') < SHELL.indexOf('id="shell-register"') && /if \(core && core\.take\) core\.take\(isObj\(raw\) \? raw\.core : null\)/.test(read("..", "packages", "ground-switchboard", "src", "register.ts")) && /core: function \(\) \{ return P\.core; \}/.test(read("templates", "register.js")), "the page carries the rules before the company's settings are read, and the register's take hands them the table");
   check(/C\.rows\(\)\.filter/.test(ADM) && /C\.groups\(\)\.forEach/.test(ADM) && !/adm-rail|paintRails|How it looks: the bottom rail/.test(ADM) && !TAB.rows.some((r) => new RegExp('"' + r.id + '"').test(ADM.replace(/^\s*\/\/.*$/gm, ""))), "Settings > Admin Control draws its rows and its groups from the table: it names no capability of its own, and its rail pictures are deleted (observation 320, step BG1a)");
   check(/PORTAL\.brand\.admin\.set\(C\.set\(sw\(\), r\.id, s\[0\], on\)\)/.test(ADM) && /new CustomEvent\("portal:core"/.test(ADM) && /G\.PORTAL\.core\.clean\(am \|\| b\.admin\)/.test(read("templates", "brand.js")) && /\["admin", "portal\.admin"\]/.test(read("templates", "workspace.js")),
     "a switch turned is kept as the company's `admin` (cleaned by the one rule), told to what stands open, and is a part of the backup");
   const page = fs.existsSync(path.join(ROOT, "site", "index.html")) ? createRequire(import.meta.url)("./whole.js").whole(path.join(ROOT, "site", "index.html")) : "";      // the one file (plan step PF6)
-  check(!page || (page.search(/\.core ?= ?\{ ?SURFACES: ?[\w$]+, ?PAGES:/) > 0 && page.search(/"core": ?\{/) > 0 && page.indexOf('id="set-admin"') < 0 && /PORTAL\.shell\.admin ?= ?\{ ?open:/.test(page)), "the built page carries the table, its rules and Admin Control");
+  check(!page || (page.search(/\bmade = \{\s*SURFACES,\s*PAGES,/) > 0 && page.search(/\.cutCoreSwitchboard\.switchboard\(\{/) > 0 && page.search(/\.core ?= ?([\w$]+); ?[\w$]+\.core\.tab ?= ?null/) > 0 && page.search(/"core": ?\{/) > 0 && page.search(/\bcore: \{\s*groups: \[/) > 0 && page.indexOf('id="set-admin"') < 0 && /PORTAL\.shell\.admin ?= ?\{ ?open:/.test(page)), "the built page carries the table, its rules and Admin Control");
 }
 
 // 6. the third surface, Data (step DA0 of the data build, docs/plan-data.md Part A; decision 9000; the owner: "Third column, but not all
