@@ -1,6 +1,6 @@
 # 36. Words: move 5 of 6
 
-- State: Building
+- State: Done
 - When: Now
 - Agreed: 29 December 2026, "yes"
 - Stage: 3. The ground is drawn out
@@ -86,3 +86,4 @@ None.
 - 31 December 2026, the reviewer of pull request 115 (`session_01R7sWUMspTSyYnwMvzTVLxV`), who did not build it: **step 36 signed** on `4b72aae`, for the moved work.
   Old and new asked for their lists with three companies, one with pattern signs in its name: 7,363 words, 1,341 frames, 19 places and the count of notes are the same, entry by entry, but for the two empty places.
   With the lines, each check that reads the words gets exactly `main`'s rows. Walk green: the languages on a dashboard, the compact tools in French, more French and Spanish, the names sweep. Points F356 and F566 right.
+- Signed again on `99e6a49`, 31 December 2026, with step 57 taken in: "`test_names.py`, which knows the allowed sentences by their letters, was red and had not been named; it reads the parts themselves now."
