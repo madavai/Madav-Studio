@@ -1,6 +1,6 @@
 # 40. Counting: move 3 of 5
 
-- State: Building
+- State: Done
 - When: Now
 - Agreed: 29 December 2026, "yes"
 - Stage: 3. The ground is drawn out
@@ -79,6 +79,13 @@ One small move: the rows of the list are taken from the copy and put at their ne
 
 None.
 
+### Rows that stay (31 December 2026: none for the work on checks; each reason tried by the reviewer)
+
+- Row 5 (`views/lib/widgets/lines.js`), in part: `LAG`, `monthSeen` and `back1` (the drawing gives `LAG` another value, and the three only say a month's name), and the line that makes `CUBES`, the page's book of sums (it remembers, and `cforms.js` and `reading.js` ask that very object).
+  With step 81, which takes the rest of `lines.js`.
+- Row 6 (`views/lib/widgets/noted.js`), in part: `SEEN`, what a drawing run dry leaves behind (it remembers, is given another value while the page runs, and `kpi.js` writes into it). With step 82, which takes the rest of `noted.js`.
+- Row 7 (`views/lib/widgets/tablook.js`), in part: `had`, one line that only asks `figures.js`. With step 42, which moves `figures.js`.
+
 ### Turned down, and why
 
 None.
@@ -94,3 +101,18 @@ None.
 ## Tried
 
 None.
+
+- 31 December 2026, the reviewer of pull request 123 (`session_01R7sWUJcnEqbMHcrWNHMNvm`), who did not build it: **step 40 signed, all nine rows** (5, 6 and 7 in part), on `bdeef86`, and the join with the first move of Formulas on `223ca3c`; merged as `9ba9b29`.
+  11,058 charts drawn on ten dashboards of the example, both builds: none different. Home, 12 dashboards, the presentation, a downloaded dashboard and presentation: about 32,000 elements, twice; nothing differs that does not also differ between two runs of `main`.
+  The part's walk blocks green; 37 of 37 points right.
+- **One line is new: `yearPut` looks before it writes into a table of sums** (`Object.isFrozen`). The old script was not strict and passed over the write; strict, 536 charts a year back could not be drawn.
+  It is the same as the old script for a frozen table, an open one, one from another window, with or without a calculation: 3,939 charts a year back show the same figures as on `main`.
+  Not the same for a table only partly writable (one locked field, sealed, or a field that can only be read): the old script passed over it, the new one stops. Nothing in the Studio makes such a table: the ledger freezes a table whole,
+  and of about 7,700 met in the browser none was partly writable.
+  The silent pass is an old write that does nothing (with the tables left open `main` draws the same charts); no step for after the move.
+- Every older check "check behind", 23 files. 17 of 408 counts of `tests/test_budgets.py` rise a little, none over its ceiling: a dashboard opened 612,729 to 612,908, a filter 59,500 to 59,629, a block undone 346,509 to 346,856. Handing the questions over once would be wrong:
+  2,838 of 11,058 charts counted otherwise. A nudge 29,773 and a scroll 83,392, as before.
+  The page's scripts +28,988 bytes; a downloaded dashboard +8,588; 117 script files added to none; names that begin with "cut" 52 to 61.
+- Thirteen checks held less and are whole with their lines (decision 83). Eleven more read the whole chart engine, which lost eight more pieces: their rows on `docs/reference/checks-that-hold-less.md` now name this step too.
+- Not done by the reviewer: the editing screen element by element, dark, phone width; the full walk.
+

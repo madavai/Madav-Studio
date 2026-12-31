@@ -2,7 +2,7 @@
 
 - Kind: Guide
 
-27 rows of 9 steps stayed in the old folder. The list is made from the steps, never typed. A row leaves it when it has moved.
+30 rows of 10 steps stayed in the old folder. The list is made from the steps, never typed. A row leaves it when it has moved.
 
 ## The list
 
@@ -33,5 +33,8 @@
 | **39.** Counting: move 2 of 5 | **Row 1**, `front` in `ingest.js` | Cutting it changes the mark of the rules, so every kept source would be worked out anew, for a function nobody asks. | With step 48. |
 | **39.** Counting: move 2 of 5 | **Row 4**, in part, `perLaid` in `sources.js` | The only piece that writes into the record it is handed, and it asks `bare` and `noted` of `ingest.js`, which have not moved; in strict a frozen record would stop it with an error where today it passes. | With step 136. |
 | **39.** Counting: move 2 of 5 | **Row 9**, a file's summary in `viewer.js` | `lay` gives `S`, `C`, `MI` and `DIM` other values for each source of a downloaded file. | With the step that moves `viewer.js`. |
+| **40.** Counting: move 3 of 5 | **Row 5** (`views/lib/widgets/lines.js`), in part | `LAG`, `monthSeen` and `back1` (the drawing gives `LAG` another value, and the three only say a month's name), and the line that makes `CUBES`, the page's book of sums (it remembers, and `cforms.js` and `reading.js` ask that very object). | With step 81, which takes the rest of `lines.js`. |
+| **40.** Counting: move 3 of 5 | **Row 6** (`views/lib/widgets/noted.js`), in part | `SEEN`, what a drawing run dry leaves behind (it remembers, is given another value while the page runs, and `kpi.js` writes into it). | With step 82, which takes the rest of `noted.js`. |
+| **40.** Counting: move 3 of 5 | **Row 7** (`views/lib/widgets/tablook.js`), in part | `had`, one line that only asks `figures.js`. | With step 42, which moves `figures.js`. |
 | **44.** Formulas: move 1 of 3 | **Row 1** (`editor/tabletools.js`), in part | `tbFmSet`, `tbFc`, `tbInOne` and the drawing of `tbFmBar` stay, because they need the editing screen's live state `E`, the page's elements and one step of Undo. | With step 77, the rest of `editor/tabletools.js` takes them. |
 | **44.** Formulas: move 1 of 3 | **Row 2** (`fcard.js`), in part | `fsSet` stays, because it shuts the card's list, takes the table's next press back and puts the focus. | With step 76, the rest of `fcard.js` takes it. |
