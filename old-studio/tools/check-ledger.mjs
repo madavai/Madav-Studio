@@ -9,8 +9,8 @@ import { fileURLToPath } from "url";
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 let bad = 0; const check = (ok, name, said) => { console.log((ok ? "  ok    " : "  FAIL  ") + name + (ok || !said ? "" : "  (" + said + ")")); if (!ok) bad++; };
 const read = (...p) => fs.readFileSync(path.join(ROOT, ...p), "utf8");
-const SRC = read("templates", "views", "lib", "widgets", "ledger.js"), code = SRC.replace(/^\s*\/\/.*$/gm, "");
-const P = {}; new Function("PORTAL", SRC)(P);
+const SRC = read("templates", "views", "lib", "widgets", "ledger.js"), code = (SRC + read("..", "packages", "ground-counting", "src", "ledger.ts")).replace(/^\s*\/\/.*$/gm, "");
+const P = {}; new Function("PORTAL", "window", read("templates", "views", "lib", "widgets-ledger-figure-asked-once.js"))(P, { PORTAL: P }); new Function("PORTAL", SRC)(P);
 const L = P.ledger;
 check(!/\b(document|window|localStorage|querySelector|addEventListener|Date|performance|setTimeout)\b/.test(code), "the part names no page, no screen, no store and no clock");
 
@@ -65,8 +65,8 @@ const kp = new Map(), K = { get: (n, q) => kp.get(n + "#" + q), put: (n, q, v) =
 const KB = L.book({ share: true, kept: () => K }); KB.ask(f4, "q", w);
 const KB2 = L.book({ share: true, kept: () => K }); let made2 = 0; const back = KB2.ask(f4, "q", () => { made2++; return {}; });
 check(made2 === 0 && KB2.counts.kept === 1 && Object.is(back.v1[1], -0) && Number.isNaN(back.v1["~"]), "a named list's answer is kept and read back by another book (between visits), exact");
-const COLS = read("templates", "views", "lib", "widgets", "columns.js"), CP = {}; new Function("PORTAL", COLS)(CP); const K2 = CP.columns;
-check(!/\b(document|window|localStorage|indexedDB|Date|performance|setTimeout)\b/.test(COLS.replace(/^\s*\/\/.*$/gm, "")), "the columns part names no page, no screen, no store and no clock");
+const COLS = read("templates", "views", "lib", "widgets", "columns.js"), CP = {}; new Function("PORTAL", "window", read("templates", "views", "lib", "widgets-columns-lines-added.js"))(CP, { PORTAL: CP }); new Function("PORTAL", COLS)(CP); const K2 = CP.columns;
+check(!/\b(document|window|localStorage|indexedDB|Date|performance|setTimeout)\b/.test((COLS + read("..", "packages", "ground-counting", "src", "columns.ts")).replace(/^\s*\/\/.*$/gm, "")), "the columns part names no page, no screen, no store and no clock");
 // awkward figures: the column's sums against the engine's own line-by-line step, in the same order, by Object.is
 const ev = [], V = [0.1, 0.2, -0, NaN, 1e16, 1, -1e16, 0.3, -0.1, 5e-324, Infinity, -Infinity, 7, -0, 0.7];
 for (let i = 0; i < 300; i++) ev.push([i % 7, (i * 3) % 5, V[i % V.length] * (i % 4 === 0 ? 1 : 1.1), i % 11 === 0 ? null : i % 3]);

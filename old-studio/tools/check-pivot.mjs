@@ -11,7 +11,7 @@ let bad = 0; const check = (ok, name, said) => { console.log((ok ? "  ok    " : 
 const read = (...p) => fs.readFileSync(path.join(ROOT, ...p), "utf8"), J = JSON.stringify;
 globalThis.window = globalThis; globalThis.PORTAL = {};
 new Function(read("templates", "exact.js"))(); new Function(read("templates", "exact.for-ground-counting.js"))();
-const SRC = read("templates", "periods.js") + read("templates", "pivot.js"), code = SRC.replace(/^\s*\/\/.*$/gm, "");
+const SRC = read("templates", "periods.js") + read("templates", "pivot.js"), code = (SRC + read("..", "packages", "ground-counting", "src", "pivot.ts")).replace(/^\s*\/\/.*$/gm, "");
 new Function(read("templates", "pivot-said-sentences.js") + SRC)();
 const PV = PORTAL.pivot, PE = PORTAL.periods;
 check(!/\b(document|localStorage|querySelector|addEventListener|Date|performance|setTimeout|fetch)\b/.test(code), "the two parts name no page, no screen, no store and no clock");

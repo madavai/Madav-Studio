@@ -15,9 +15,9 @@ let bad = 0; const check = (ok, name, said) => { console.log((ok ? "  ok    " : 
 const read = (...p) => fs.readFileSync(path.join(ROOT, ...p), "utf8"), J = JSON.stringify, now = () => Number(process.hrtime.bigint()) / 1e6;
 globalThis.window = globalThis; globalThis.PORTAL = {};
 const SHEET = read("templates", "gridsheet.js"), SRC = read("templates", "grid.js"), pure = SRC.split("// ---- the drawing")[0].replace(/^\s*\/\/.*$/gm, "");
-new Function(read("templates", "exact.js"))(); new Function(read("templates", "exact.for-ground-counting.js"))(); new Function(read("templates", "names.js"))();
+new Function(read("templates", "exact.js"))(); new Function(read("templates", "exact.for-ground-counting.js"))(); new Function(read("templates", "names-value-named-ordered.js") + read("templates", "names.js"))();
 new Function(read("templates", "ingest.js"))();
-new Function(read("templates", "profile.js"))();
+new Function(read("templates", "profile-findings-facts-said.js") + read("templates", "profile.js"))();
 new Function(read("templates", "sources-columns-changes-headings.js") + read("templates", "sources.js"))();
 new Function(SRC)();
 const G = PORTAL.grid, P = PORTAL.profile, IN = PORTAL.ingest;

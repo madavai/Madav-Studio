@@ -33,6 +33,7 @@
       { "file": "howmade.js", "viewer": 60, "why": "how a total is made, its word beside it (R-Total-2): the app's and a file's one rule and drawing" }
     ] },
     { "script": "shell-filters", "files": [
+      { "file": "names-value-named-ordered.js", "viewer": 69 },
       { "file": "names.js", "viewer": 70, "why": "what a name is (KN1): a file finds a kept name by the app's one rule" },
       { "file": "filters-filter-said-words.js", "viewer": 79 },
       { "file": "filters.js", "viewer": 80, "why": "what a filter is (FL1): a file ranks its rows by the app's one rule" }
@@ -112,6 +113,8 @@
       { "file": "viewlink.js" },
       { "file": "leftas.js" },
       { "file": "views/lib/widgets-plot-whether-less-measure.js", "viewer": 119 },
+      { "file": "views/lib/widgets-ledger-figure-asked-once.js" },
+      { "file": "views/lib/widgets-columns-lines-added.js" },
       { "file": "views/lib/widgets-beside-figures-several-measures.js", "viewer": 159 },
       { "file": "views/lib/widgets-dctl-does-line-pass.js" },
       { "file": "views/lib/widgets-dctl-press-mark.js" },

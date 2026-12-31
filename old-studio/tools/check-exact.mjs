@@ -12,7 +12,7 @@ let bad = 0; const check = (ok, name, said) => { console.log((ok ? "  ok    " : 
 const read = (...p) => fs.readFileSync(path.join(ROOT, ...p), "utf8");
 const SRC = read("templates", "exact.js") + read("templates", "exact.for-ground-counting.js"), code = (read("..", "packages", "ground-figures", "src", "exact.ts") + read("templates", "exact.for-ground-counting.js")).replace(/^\s*\/\/.*$/gm, "");
 const P = {}; new Function("PORTAL", "window", SRC)(P, { PORTAL: P });
-new Function("PORTAL", read("templates", "views", "lib", "widgets", "columns.js"))(P);
+new Function("PORTAL", "window", read("templates", "views", "lib", "widgets-columns-lines-added.js"))(P, { PORTAL: P }); new Function("PORTAL", read("templates", "views", "lib", "widgets", "columns.js"))(P);
 const E = P.exact, K = P.columns;
 check(!/\b(document|window|localStorage|querySelector|addEventListener|Date|performance|setTimeout)\b/.test(code), "the part names no page, no screen, no store and no clock");
 
