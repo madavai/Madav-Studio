@@ -1,7 +1,7 @@
 # 45. Formulas: move 2 of 3
 
-- State: Ready
-- When: Next
+- State: Building
+- When: Now
 - Agreed: 29 December 2026, "yes"
 - Stage: 3. The ground is drawn out
 - Waits for: 44
