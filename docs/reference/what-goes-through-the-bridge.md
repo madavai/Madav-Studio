@@ -5,9 +5,9 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 
 ## The count
 
-- **559 names** hang on the shared name.
-- **559 are still asked for** by an old script: 546 by their own name, 13 because the name they hang under is. This is what shrinks as the parts move.
-- 508 are still offered by an old script, 45 have moved. Of those that moved, **45 go through the bridge today**.
+- **567 names** hang on the shared name.
+- **567 are still asked for** by an old script: 554 by their own name, 13 because the name they hang under is. This is what shrinks as the parts move.
+- 508 are still offered by an old script, 53 have moved. Of those that moved, **53 go through the bridge today**.
 - 6 are offered by no script: the old page builder or a check writes them.
 
 ## How to read it
@@ -113,18 +113,26 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 | `cutKpihostWords` | moved, was `views/lib/kpihost-words.js` | 2: `views/lib/kpihost.js`, `workspace.js` |
 | `cutMastersSentencesThreeLanguages` | moved, was `masters-sentences-three-languages.js` | 2: `masters.js`, `workspace.js` |
 | `cutNewerSentencesThreeLanguages` | moved, was `newer-sentences-three-languages.js` | 2: `newer.js`, `workspace.js` |
+| `cutNoticeCountsSpikeRecord` | moved, was `notice-counts-spike-record.js` | 2: `notice.js`, `workspace.js` |
 | `cutNoticeSentenceLanguage` | moved, was `notice-sentence-language.js` | 2: `notice.js`, `workspace.js` |
 | `cutPivotSaidSentences` | moved, was `pivot-said-sentences.js` | 2: `pivot.js`, `workspace.js` |
 | `cutProfileFindingsFactsSaid` | moved, was `profile-findings-facts-said.js` | 2: `profile.js`, `workspace.js` |
 | `cutQuickbarSentencesThreeLanguages` | moved, was `quickbar-sentences-three-languages.js` | 2: `quickbar.js`, `workspace.js` |
 | `cutRegisterDescriptions` | moved, was `register-descriptions.js` | 2: `register.js`, `workspace.js` |
 | `cutRegisterJsonSentencePatternsNames` | moved, was `register-json-sentence-patterns-names.js` | 2: `register.js`, `workspace.js` |
+| `cutSortcardOrderBegunLaid` | moved, was `sortcard-order-begun-laid.js` | 2: `sortcard.js`, `workspace.js` |
 | `cutSortcardSentencesThreeLanguages` | moved, was `sortcard-sentences-three-languages.js` | 2: `sortcard.js`, `workspace.js` |
 | `cutSourceoutSentencesFrenchSpanish` | moved, was `sourceout-sentences-french-spanish.js` | 2: `sourceout.js`, `workspace.js` |
 | `cutSourcepaperSentencesFrenchSpanish` | moved, was `sourcepaper-sentences-french-spanish.js` | 2: `sourcepaper.js`, `workspace.js` |
+| `cutSourcesColumnsChangesHeadings` | moved, was `sources-columns-changes-headings.js` | 2: `sources.js`, `workspace.js` |
 | `cutTcardsFrenchSpanishWords` | moved, was `tcards-french-spanish-words.js` | 2: `tcards.js`, `workspace.js` |
 | `cutTguideSentencesSearchWords` | moved, was `tguide-sentences-search-words.js` | 2: `tguide.js`, `workspace.js` |
+| `cutThennowYearsMonthsMay` | moved, was `thennow-years-months-may.js` | 2: `thennow.js`, `workspace.js` |
+| `cutTimeplayMonthsFrameShows` | moved, was `timeplay-months-frame-shows.js` | 2: `timeplay.js`, `workspace.js` |
 | `cutVersdiffSentencesThreeLanguages` | moved, was `versdiff-sentences-three-languages.js` | 2: `versdiff.js`, `workspace.js` |
+| `cutVersdiffTwoStatesSheet` | moved, was `versdiff-two-states-sheet.js` | 2: `versdiff.js`, `workspace.js` |
+| `cutVersionsRowsColumnsTwo` | moved, was `versions-rows-columns-two.js` | 2: `versions.js`, `workspace.js` |
+| `cutWidgetsBesideFiguresSeveralMeasures` | moved, was `views/lib/widgets-beside-figures-several-measures.js` | 2: `views/lib/widgets/beside.js`, `workspace.js` |
 | `cutWidgetsPlotWhetherLessMeasure` | moved, was `views/lib/widgets-plot-whether-less-measure.js` | 2: `views/lib/widgets/plot.js`, `workspace.js` |
 | `dashfit` | `dashfit.js` | 8: `present/export.js`, `present/pages.js`, `present/paging.js` and 5 more |
 | `dataAgain` | `views/data.js` | 5: `shell/documents.js`, `shell/slides.js`, `shell/versions.js` and 2 more |

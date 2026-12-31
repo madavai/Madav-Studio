@@ -15,28 +15,11 @@
   "use strict";
   var G = typeof window !== "undefined" ? window : globalThis;
   G.PORTAL = G.PORTAL || {};
-  var K = /^\d{4}(-\d{2})?$/, MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  function isObj(v) { return !!v && typeof v === "object" && !Array.isArray(v); }
-  function clean(tn) {
-    if (tn === 1 || tn === true) return {}; if (!isObj(tn)) return null; var o = {};
-    if (typeof tn.a === "string" && K.test(tn.a)) o.a = tn.a; if (typeof tn.b === "string" && K.test(tn.b)) o.b = tn.b;
-    if (o.a && o.a === o.b) delete o.b;
-    return o;
-  }
-  function ms(months) { return (Array.isArray(months) ? months : []).map(String).filter(function (m) { return /^\d{4}-\d{2}$/.test(m); }).sort().filter(function (m, i, a) { return a.indexOf(m) === i; }); }
-  function name(k) { return k.length === 4 ? k : (MON[+k.slice(5) - 1] || k.slice(5)) + " " + k.slice(0, 4); }
-  function periods(months) {
-    var M = ms(months), Y = []; M.forEach(function (m) { var y = m.slice(0, 4); if (Y.indexOf(y) < 0) Y.push(y); });
-    return (Y.length > 1 ? Y : []).concat(M).map(function (k) { return { k: k, n: name(k) }; });
-  }
-  function of(M, k) { return k.length === 4 ? M.filter(function (m) { return m.slice(0, 4) === k; }) : M.indexOf(k) >= 0 ? [k] : []; }
-  function pick(months, tn) {
-    var M = ms(months); if (M.length < 2) return null; tn = clean(tn) || {};
-    var Y = []; M.forEach(function (m) { var y = m.slice(0, 4); if (Y.indexOf(y) < 0) Y.push(y); });
-    var a = tn.a && of(M, tn.a).length ? tn.a : Y.length > 1 ? Y[0] : M[0], b = tn.b && of(M, tn.b).length ? tn.b : Y.length > 1 ? Y[Y.length - 1] : M[M.length - 1];
-    if (a === b) { b = a === M[M.length - 1] ? M[0] : M[M.length - 1]; }
-    return { a: { k: a, n: name(a), m: of(M, a) }, b: { k: b, n: name(b), m: of(M, b) } };
-  }
+  // thennow-years-months-may.js stands in a file of its own (step 39); what is asked of it here goes through the bridge
+  function clean(tn) { return G.PORTAL.cutThennowYearsMonthsMay.thenNowClean.apply(this, arguments); }
+  function name(k) { return G.PORTAL.cutThennowYearsMonthsMay.thenNowName.apply(this, arguments); }
+  function periods(months) { return G.PORTAL.cutThennowYearsMonthsMay.thenNowPeriods.apply(this, arguments); }
+  function pick(months, tn) { return G.PORTAL.cutThennowYearsMonthsMay.thenNowPick.apply(this, arguments); }
   // ---- the drawing
   function lay(node, o) {
     var D = G.document, P = G.PORTAL; if (!D || !node || !o) return false;

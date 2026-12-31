@@ -18,7 +18,7 @@ const SRC = read("templates", "profile.js"), code = SRC.replace(/^\s*\/\/.*$/gm,
 new Function(read("templates", "exact.js"))(); new Function(read("templates", "exact.for-ground-counting.js"))();
 new Function(read("templates", "ingest.js"))();
 new Function(read("templates", "profile-findings-facts-said.js") + SRC)();
-new Function(read("templates", "sources.js"))();
+new Function(read("templates", "sources-columns-changes-headings.js") + read("templates", "sources.js"))();
 const P = PORTAL.profile, IN = PORTAL.ingest;
 check(!/\b(document|localStorage|querySelector|addEventListener|Date|performance|setTimeout|fetch)\b/.test(code), "the part names no page, no screen, no store and no clock");
 

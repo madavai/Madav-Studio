@@ -62,3 +62,62 @@ One script of the page reads it, `views/lib/widgets/lines.js`, whose sums are a 
 
 About an hour and a quarter in one session, 29 December 2026. Reading, judging, writing, cutting and carrying took the first quarter of an hour; the rest was proof. The 176 old check programs beside `main`'s took 35 minutes, three at once with a browser beside them.
 `check-membernames.mjs` is red now and then on such a crowded machine, on `main` too, and right alone.
+
+## Move 2 of 5 (step 39)
+
+Only what is new beside the first move above and `docs/reference/notes/ground-figures.md`.
+
+### What moved, and what stays
+
+| Row | Moved | Stays in the old folder, and why | Goes with |
+|---|---|---|---|
+| **5**, `thennow.js` | With the program, the only row it takes as the plan has it. Its four names were made clearer by hand afterwards: below | Nothing of the row | |
+| **2, 3, 6, 7, 8, 10** | By hand, whole: `notice.js`, `sortcard.js`, `timeplay.js`, `versdiff.js`, `versions.js`, `widgets/beside.js` | Nothing of the rows | |
+| **4**, `sources.js` | By hand: 41 functions and four sentences, as one made set (`sourcesRules`) | `perLaid`: the only one that writes into the record it is handed, and it asks `bare` and `noted` of `ingest.js` | Step 136, `sources.js` |
+| **1**, `ingest.js`, `front` | Nothing | Nobody asks for it. It adds through `PORTAL.exact.add`, whose switch is live, and a cut there changes the mark of the rules | Step 48, `ingest.js` |
+| **9**, `viewer.js` | Nothing | It reads the state of the viewer (`S`, `C`, `MI`, `DIM`), which `lay` gives another value for each source of the file | `viewer.js` itself |
+
+### The refusals, and what answered each
+
+- **A value others use** (`SPEEDS`, `KINDS`, `FORMS`): the cut file offers the value itself, and the old file reads it once where it stood.
+- **A name that is given a new value by the piece** (`NAMES` in `beside.js`, which the drawing reads afterwards): the old line hands in a function that is told the new object, at the very moment the old line set it.
+- **It asks something that has not moved**: the old line hands it in, by name. Where some of it comes later or may be missing, it is handed in as a question (`page: function () { … }`), so that it is asked each time, as before.
+  Never a whole home (`P.sources`), and never `P` itself: the bridge's list then counts every name under it as asked for, and says of the script that it "walks" over all of them.
+  Look at what changed in `names.json` before the first commit: it should be the new names and nothing else. Here `sortcard.js` had become such a walker, and no check said a word.
+- **Forty functions that ask each other** (`sources.js`): one function makes them all from what it is handed, once, as the table's rules of step 43. The old file reads them into names of its own, so the lines that stay did not change by a letter.
+
+### What the next one has to know
+
+- **A bare name at the front door changes scripts that have nothing to do with the step.** The program cut row 5 with `clean`, `name`, `periods` and `pick`. The builder then called a word of the bridge `name2` in every made script of this part, and four built files that no row touched were others.
+  Clear names (`thenNowName`) put them back byte for byte. So look at the list of built files that differ, and ask of each why it does.
+- **The kept answers write an odd value as `{ "is": "NaN" }`, and a column of one's own has a field `is`.** Every such column was read back as nothing, and both sides agreed: millions of questions, none of them about a formula's column.
+  What showed it was a break nobody saw, in a branch that is used every day. `test/old-answers.ts` writes such a thing as `{ "is": "object", "of": … }` now. Look at what is unseen before you trust a count.
+- **The TypeScript is made from the old lines by a program that puts the types in**, as in step 43. The proof: the bridge's builder prints both sides without types and notes, the names are given back, and the texts are compared a function at a time. The compiler here has no such interface of its own.
+  What was different: the names of three parameters that change their kind, and what is asked of outside.
+- **An odd value of 1e300 in a sheet's list of answers** (`sheet.ov`) makes `fillSum` count for ever, in the old lines too. Leave it out of the odd values.
+- **Is strict a danger?** Only `ledger.js` freezes anything, and what it freezes are its own answers. The cut lines were asked 1.6 million questions loose and strict, half of them with everything frozen: no answer differs, because the one function that writes into a record stayed behind.
+
+### Which old checks load one script alone
+
+| It loads | It needs too, before it |
+|---|---|
+| `sources.js` (29 check programs, `sourcekit.mjs`, `make-namesdoc.mjs`) | `sources-columns-changes-headings.js` |
+| `versions.js`, `versdiff.js` | `versions-rows-columns-two.js`, `versdiff-two-states-sheet.js` |
+| `notice.js`, `thennow.js`, `timeplay.js`, `sortcard.js` | `notice-counts-spike-record.js`, `thennow-years-months-may.js`, `timeplay-months-frame-shows.js`, `sortcard-order-begun-laid.js` |
+| `views/lib/widgets/beside.js` | `views/lib/widgets-beside-figures-several-measures.js`, and a `window`: `check-beside.mjs` hands the script a `PORTAL` of its own |
+
+- **`sources.js` asks for its rules while it loads**, so every check that loads it by itself is red at once, and none stays green with a piece missing.
+- **Three name it without its ending** (`"sources"` + `".js"`: `check-daycases`, `check-hourcases`, `check-keptorder`). A search for the file's name does not find them; running all of them does.
+- **They read the text alone, and would hold less without a word**: `check-notice`, `check-thennow`, `check-timeplay` (no page, no store, no clock), `check-beside` line 10, `check-sources` lines 425 and 830, `tests/test_sources.py` line 48, `tests/test_cells.py` lines 50, 62 and 110;
+  and four that count how often a rule stands in `sources.js`, so that a second one written in the part would not be seen: `tests/test_srctabs.py` lines 105 and 142, `tests/test_daycases.py` line 25, `tests/test_formfollow.py` line 25. The reviewer found these four: look for `.count(` and `findall(` too.
+  Each reads the part's own file as well now (`packages/ground-counting/src/`), never the made script: that one says `window` itself. `check-figures` line 46 looks for two lines of `derive`, and was red.
+  `packages/ground-counting/test/values-alone.test.ts` holds every file of the part to it by itself: no page, no store, no network, no clock, no chance.
+- **`tests/test_versions.py`** spells out the order of the scripts in `shell-versions`.
+- **`node tools/move.mjs 39 --only mark` writes "(moved, step 39)" behind the row of `sources.js` again**, of which `perLaid` stays. Who runs it, also after `main` was taken in, puts "in part" back.
+- To try the lines without touching a check: copy `old-studio` outside the project, put them in there, and run the copy.
+
+### The time it took
+
+About two hours and a half of work in one session, 30 and 31 December 2026, with a pause between. Reading and the plan took a quarter of an hour; the eight pieces, their proof and their tests an hour. The rest was the old checks and the walk.
+What would have been quicker: the check programs that read a moved file are known within minutes when each notes what it reads (a small file under `NODE_OPTIONS=--require` that writes down every name handed to `readFile`). With that list their lines can be tried while the others still run.
+Two rounds of the 174 beside each other take an hour, most of it in five programs (`check-twotabs` alone nine minutes). `check-membernames` was red once with twenty programs on four processors: it holds a time.
