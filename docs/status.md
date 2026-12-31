@@ -45,7 +45,10 @@ One worker, `claude-opus-5-6` at `xhigh`, told to send its plan in ten lines and
 - Step 48, the second move of Reading a file, into `packages/ground-reading`: branch `claude/step-48-reading-a-file-move-2-of-3`, brief `docs/briefs/048-reading-a-file-move-2-of-3.md`.
   Worker `session_01R7sWUKsypPj4zMcDSVaFMS` since 31 December, 21:18 UTC; it sends its plan in ten lines first and waits for the coordinator's word.
   The hardest of the part: one file of 3,809 lines, which also builds the background reader from its own script's text; it is one of the files of the mark of the rules.
-  Open, for the worker's plan and the coordinator's word: how the background reader gets the moved readers; whether front page totals (row 1 of the second move of Counting, left for this step) stay or go to Counting; whether it comes in two pull requests.
+  Plan accepted at 21:23 UTC and it cuts, by the coordinator's word: two pull requests (first the rules of reading, about 1,690 lines, the background untouched; then reading in parts and the background, about 265 lines), each reviewed and signed by itself;
+  the moved readers stand in one made script inside the tag `shell-ingest`, before `ingest.js`, so the background reader gets them with the tag's text; no script file added; the made script joins `RULED` as the tenth name, so the mark holds what it held;
+  front page totals stay in what is left, beside the five fixed readers; five one-line helpers go along and the old file reads them back (`has`, `pgLow`, `I_MON3`, `blank`, `stem`); `bestT`, never declared, is declared once at the made script's level.
+  Conditions: it tries the background reader first and stops if it does not work as read; it stops before one nudge passes 29,773, a script file is added, or the page passes 6,340 KB. It expects 40 to 55 older checks to need a line.
 
 ## What comes next
 

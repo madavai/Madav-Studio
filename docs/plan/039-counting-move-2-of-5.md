@@ -85,7 +85,7 @@ None.
 
 ### Rows that stay (31 December 2026: untouched, none for the work on checks; each reason tried by the reviewer)
 
-- Row 1, `front` in `ingest.js`: cutting it changes the mark of the rules, so every kept source would be worked out anew, for a function nobody asks. With step 48.
+- Row 1, `front` in `ingest.js`: nobody asks for it, and it only counts the record of a fixed reader that is left behind (decision 22). By the coordinator's word of 31 December 2026 it stays in what is left of `ingest.js`, beside those readers, and goes when they go; no step takes it.
 - Row 4, in part, `perLaid` in `sources.js`: the only piece that writes into the record it is handed, and it asks `bare` and `noted` of `ingest.js`, which have not moved; in strict a frozen record would stop it with an error where today it passes. With step 136.
 - Row 9, a file's summary in `viewer.js`: `lay` gives `S`, `C`, `MI` and `DIM` other values for each source of a downloaded file. With the step that moves `viewer.js`.
 
