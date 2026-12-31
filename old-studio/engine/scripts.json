@@ -51,6 +51,7 @@
     { "script": "shell-figs", "handed": 60, "why": "figures as a thing writes them, asked by the canvas", "files": [ { "file": "figs.js" } ] },
     { "script": "shell-callouts", "asked": 20, "by": "co", "why": "notes on a chart's marks, a chart then and now, one drawn as art or as a town: only where the page holds one (step VF2, F687)", "files": [ { "file": "callouts.js" } ] },
     { "script": "shell-chapters", "files": [ { "file": "chapters.js" } ] },
+    { "script": "shell-cutlivingfiguresreadworked", "handed": 69, "files": [ { "file": "living-figures-read-worked.js" } ] },
     { "script": "shell-living", "handed": 70, "why": "figures that count by themselves in words", "files": [ { "file": "living.js" } ] },
     { "script": "shell-thennow", "asked": 30, "by": "tn", "files": [ { "file": "thennow-years-months-may.js" }, { "file": "thennow.js" } ] },
     { "script": "shell-timeplay", "files": [ { "file": "timeplay-months-frame-shows.js", "viewer": 409 }, { "file": "timeplay.js", "viewer": 410, "why": "play through time and its one rule of the handle (FR-B), the app's and the file's (FL1)" } ] },
@@ -278,6 +279,8 @@
       { "file": "finder.js" },
       { "file": "fpicks-functions-do-examples.js" },
       { "file": "fpicks.js" },
+      { "file": "fcard-headings-values-part.js" },
+      { "file": "fcard-first-rows-tried.js" },
       { "file": "fcard.js" },
       { "file": "fwords-french-spanish.js" },
       { "file": "fwords.js" },
@@ -295,6 +298,7 @@
       { "file": "sourceout.js" },
       { "file": "sourcepaper-sentences-french-spanish.js" },
       { "file": "sourcepaper.js" },
+      { "file": "sheetface-column-formula-worked.js", "never": 289 },
       { "file": "sheetface.js", "never": 290 },
       { "file": "gridsheet-french-spanish.js", "never": 299 },
       { "file": "gridsheet.js", "never": 300 },
@@ -304,6 +308,7 @@
       { "file": "quickbar.js" },
       { "file": "tguide-sentences-search-words.js" },
       { "file": "tguide.js" },
+      { "file": "unsaved-sheet-typed-changes.js" },
       { "file": "unsaved.js" }
     ] },
     { "script": "shell-versions", "files": [
@@ -355,7 +360,7 @@
       { "file": "findbar.js" },
       { "file": "deckfind.js" }
     ] },
-    { "script": "shell-editor", "files": [ { "file": "editor.js", "never": 10, "why": "editing screens, slides' own screens", "state": "E", "parts": [
+    { "script": "shell-editor", "files": [ { "file": "editor-tabletools-formula-typed-said.js", "never": 9 }, { "file": "editor.js", "never": 10, "why": "editing screens, slides' own screens", "state": "E", "parts": [
         { "file": "editor/head.js", "door": true, "note": "this device's choices, the theme as it is made, what is kept, the undo stack" },
         { "file": "editor/screen.js", "door": true, "note": "the screen, the dividers, a slide's strip, where the slide stands" },
         { "file": "editor/dash.js", "door": true, "note": "a dashboard on the screen: its own tabs as the strip, the dashboard on the stage (plan step U1)" },

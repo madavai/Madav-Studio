@@ -97,7 +97,8 @@ if (process.argv[2] === "--record") {
 export function editor(E, CV, X, PORTAL) {
   const read = (...p) => fs.readFileSync(path.join(ROOT, ...p), "utf8"), head = read("templates", "editor", "head.js"), P0 = CV.palette(PAL), line = (re) => re.exec(head)[0];
   const say = (t) => { E.said = t; return ""; }, WK = { font: "f", pt: "sz", b: "b", i: "i", u: "u", s: "s", c: "c", hl: "hl" };
-  const P = { theme: PORTAL.theme, cells: X, formula: PORTAL.formula, grid: PORTAL.grid, canvas: CV, tcards: PORTAL.tcards, tidy: PORTAL.tidy, tables: { has: () => true } };
+  new Function(read("templates", "editor-tabletools-formula-typed-said.js"))();
+  const P = { cutEditorTabletoolsFormulaTypedSaid: PORTAL.cutEditorTabletoolsFormulaTypedSaid, theme: PORTAL.theme, cells: X, formula: PORTAL.formula, grid: PORTAL.grid, canvas: CV, tcards: PORTAL.tcards, tidy: PORTAL.tidy, tables: { has: () => true } };
   return new Function("E", "C", "P", "say", "T", "copy", "r2", "look", "pal", "edit", "undo", "WK", "colon", "groundNow", "unsay", "focusSel", "paintHead", "chosen", "typeEnd", "paintPanel", "least", "coreOn", "fontList", "fontStack", "tokName", "TB_ROWS", "TB_COLS", "TB_MERGED",
     line(/^ *var TB_KEYS = .*$/m) + "\n" + read("templates", "editor", "tables.js") + read("templates", "editor", "tabletools.js") + line(/^ *function tbFm\(.*$/m) + `
     tbNow = tbOf = function () { return E.q; }; tbSel = function () { return E.tb; }; tbLay = tbFlLay = function () {}; tbGeo = function (q) { var W = C.tcols(q), xs = [0], ys = [0], yb = [], n = q.rows.length; W.forEach(function (w) { xs.push(xs[xs.length - 1] + w); }); for (var i = 1; i <= n; i++) { ys.push(i * q.h / n); yb.push(i * q.h / n); } return { xs: xs, ys: ys, yb: yb, W: W }; };

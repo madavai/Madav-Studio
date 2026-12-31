@@ -48,7 +48,7 @@ class Cells(unittest.TestCase):
             self.assertRegex(t, r"function %s\([^)]*\) \{ return FORMULA\.\w+\(" % name, "%s is a thin call of PORTAL.formula" % name)
 
     def test_no_second_formula_engine(self):
-        for f in ("templates/cells.js", "templates/grid.js", "templates/gridsheet.js", "templates/sources.js", "../packages/ground-counting/src/sources-columns-changes-headings.ts", "templates/profile.js"):
+        for f in ("templates/cells.js", "templates/grid.js", "templates/gridsheet.js", "templates/sources.js", "../packages/ground-counting/src/sources-columns-changes-headings.ts", "../packages/ground-formulas/src/sources-workbook-formulas.ts", "templates/sources-columns-changes-headings.js", "templates/profile.js"):
             t = code(read(*f.split("/"))) + (RULES + code(read("templates", "cells-table-rules.js")) if f == "templates/cells.js" else "")
             self.assertFalse(re.search(r"\bFNS\s*=|function fmTree|function tcalc", t), "%s holds a formula engine of its own" % f)
         self.assertIn("PORTAL.formula", code(read("templates", "cells.js")))
@@ -60,7 +60,7 @@ class Cells(unittest.TestCase):
         edit = code(read("templates", "gridsheet.js"))
         self.assertFalse(re.search(r"\bs\.(rows|bands|cw|rh|co|at)\b", edit), "the grid reads a sheet through PORTAL.cells, never how it is held")
         self.assertFalse(re.search(r"\btcalc\(", edit), "the grid works no sheet out whole: a cell's result is asked when it is drawn (PORTAL.cells.shows)")
-        for f in ("templates/views/data.js", "templates/shell/documents.js", "templates/sources.js", "../packages/ground-counting/src/sources-columns-changes-headings.ts", "templates/grid.js", "templates/gridsheet.js"):
+        for f in ("templates/views/data.js", "templates/shell/documents.js", "templates/sources.js", "../packages/ground-counting/src/sources-columns-changes-headings.ts", "../packages/ground-formulas/src/sources-workbook-formulas.ts", "templates/grid.js", "templates/gridsheet.js"):
             t = code(read(*f.split("/")))
             self.assertFalse(re.search(r"\.bands\b|sheet\(\)\.rows\b|cellsOf\([^)]*\)\.rows\b", t), "%s reads how a sheet is held" % f)
 
@@ -108,7 +108,7 @@ class Cells(unittest.TestCase):
         """Step DA4a3 (the owner, 22 December 2026: "No ceiling, 250,000 fast"): the limit of 5,000 rows by 200 columns and its sentences are
         gone from the code, the three languages and the Help."""
         self.assertFalse(re.search(r"\bLIMIT\b", code(read("templates", "cells.js")) + RULES + SHEET), "PORTAL.cells holds no limit of a sheet's own")
-        for f in ("templates/grid.js", "templates/gridsheet.js", "templates/views/data.js", "templates/shell/documents.js", "templates/sources.js", "../packages/ground-counting/src/sources-columns-changes-headings.ts", "templates/shell/languages.js", "templates/help/manual.json"):
+        for f in ("templates/grid.js", "templates/gridsheet.js", "templates/views/data.js", "templates/shell/documents.js", "templates/sources.js", "../packages/ground-counting/src/sources-columns-changes-headings.ts", "../packages/ground-formulas/src/sources-workbook-formulas.ts", "templates/shell/languages.js", "templates/help/manual.json"):
             t = read(*f.split("/"))
             self.assertFalse(re.search(r"cells\.LIMIT|X\.LIMIT|COPY_LIMIT|A sheet holds up to|larger than a sheet holds|ds-fig-limit|cp-why", t), "%s still carries the sheet's limit or its sentence" % f)
 
@@ -137,12 +137,12 @@ class Cells(unittest.TestCase):
         self.assertFalse(re.search(r"\bFNS = \{|function (fmLex|fmTree|fmLive|tcalc)\b", p), "a second formula engine")
         self.assertFalse(re.search(r"\b(document|localStorage|querySelector|addEventListener|setTimeout|fetch)\b", p), "it names no page and no store")
         self.assertFalse(re.search(r"\bCARDS = |function pk[A-Z]", f), "the engine holds a pick again")
-        self.assertIn("/*@include fpicks.js*/\n/*@include fcard.js*/", shell)
+        self.assertIn("/*@include fpicks.js*/\n/*@include fcard-headings-values-part.js*/\n/*@include fcard-first-rows-tried.js*/\n/*@include fcard.js*/", shell)
 
     def test_the_card_that_builds_a_formula_is_one_file(self):
         """Step FC1: the card stands in templates/fcard.js alone; the sheet, a slide's table and a dashboard's table are its hosts; it
         holds no formula rule of its own and names no place."""
-        c = code(read("templates", "fcard.js"))
+        c = code(read("templates", "fcard.js") + read("..", "packages", "ground-formulas", "src", "fcard-headings-values-part.ts") + read("..", "packages", "ground-formulas", "src", "fcard-first-rows-tried.ts") + read("templates", "fcard-headings-values-part.js") + read("templates", "fcard-first-rows-tried.js"))
         self.assertIn("PORTAL.fcard = function (H)", c)
         self.assertFalse(re.search(r"\bFNS\s*=|\bCARDS\s*=|function fmTree|function tcalc|function pkRead|function pkWrite", c), "templates/fcard.js holds a formula rule of its own")
         self.assertFalse(re.search(r"\bSH\.|\bE\.tb|tbDo\(|PORTAL\.shell|PORTAL\.grid|PORTAL\.core", c), "the card asks its host, never a place by name")
@@ -150,7 +150,7 @@ class Cells(unittest.TestCase):
         self.assertFalse(re.search(r"(PORTAL\.cells|\bX)\.(act|sheet|table|select)\(", c), "the card reads the sheet it is handed, never changes it nor makes one")
         for ask in ("H.cur()", "H.ask(", "H.shows(", "H.would(", "H.put(", "H.paint("):
             self.assertIn(ask, c, "the card asks its host: %s" % ask)
-        data, tools = code(read("templates", "views", "data.js")), code(read("templates", "editor", "tabletools.js"))
+        data, tools = code(read("templates", "views", "data.js")), code(read("templates", "editor", "tabletools.js") + read("..", "packages", "ground-formulas", "src", "tabletools-formula-typed-said.ts"))
         self.assertEqual(data.count("PORTAL.fcard("), 1, "the sheet is a host of the one card")
         self.assertEqual(tools.count("P.fcard("), 1, "a slide's and a dashboard's table are a host of the one card")
         for f in (data, tools, code(read("templates", "editor", "pane.js")), code(read("templates", "editor", "dashtable.js"))):
@@ -188,7 +188,7 @@ class Cells(unittest.TestCase):
         PORTAL.fcard: one host in the editing screen (`tbHost`), which hands the table as a sheet through the one seam and lays the sheet an
         act gives in the table's place as one step of Undo; the screen's own cards of a table's look and the acts they made are gone; what
         each did is recorded and the cards are held to it (tools/check-cells.mjs parts 16 and 28)."""
-        ed = code(parts.read("editor.js"))
+        ed = code(parts.read("editor.js") + parts.read("editor-tabletools-formula-typed-said.js"))
         for ask, n in (("P.tcards(tbHost())", 1), ("P.tidy({", 1), ("P.findbar({", 1), ("P.fcard({", 1), ("P.cells.sheet(q, [C.LIMITS.rows, C.LIMITS.cols])", 1), ("P.cells.table(s)", 1)):
             self.assertEqual(ed.count(ask), n, ask)
         for gone in ("tbFset", "tbFget", "tbEdge", "tbGallery", "tbThumb", "tbCvSet", "tbDvSet", "tbHide(", "tbGroup(", "tbTotals", "tbMerge", "tbEven", "tbAct(", "tbCan(", "tbInsRow", "tbInsCol", "tbDelRow(", "tbDelCol(", "tbMoveRow", "tbMoveCol", "tbFindRows", "ed-tb-styles", "E.fcSheet"):
