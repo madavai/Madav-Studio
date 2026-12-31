@@ -1990,6 +1990,7 @@ return L;
 var names = { cutMorefns: { laterFunctions } };
 carry(typeof window !== "undefined" ? window.PORTAL = window.PORTAL || {} : globalThis.PORTAL = globalThis.PORTAL || {}, names, { "from": "apps/bridge/src/carried/morefns.ts", "carried": ["cutMorefns"], "dropped": [], "where": [] });
 })();
+PORTAL.formula.more(PORTAL.cutMorefns.laterFunctions({web:function(a){return PORTAL.canvas&&PORTAL.canvas.web?PORTAL.canvas.web(a):"";}}));
 (() => {
 "use strict";
 var isHolder = (x) => (typeof x === "object" || typeof x === "function") && x !== null;
@@ -3184,4 +3185,4 @@ return L;
 var names = { cutFillfns: { fillingFunctions } };
 carry(typeof window !== "undefined" ? window.PORTAL = window.PORTAL || {} : globalThis.PORTAL = globalThis.PORTAL || {}, names, { "from": "apps/bridge/src/carried/fillfns.ts", "carried": ["cutFillfns"], "dropped": [], "where": [] });
 })();
-PORTAL.formula.more(PORTAL.cutMorefns.laterFunctions({web:function(a){return PORTAL.canvas&&PORTAL.canvas.web?PORTAL.canvas.web(a):"";}}));PORTAL.formula.more(PORTAL.cutFillfns.fillingFunctions);
+PORTAL.formula.more(PORTAL.cutFillfns.fillingFunctions);

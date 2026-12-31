@@ -281,8 +281,9 @@
     { "script": "shell-tidy", "files": [ { "file": "tidy.js" } ] },
     { "script": "shell-formulas", "asked": 50, "by": null, "why": "the later functions of a formula (step FN3), where a table of the file asks one (PORTAL.formula.later)", "files": [
       { "file": "morefns.js" },
+      { "file": "morefns-handed.js" },
       { "file": "fillfns.js" },
-      { "file": "formulas-handed.js" }
+      { "file": "fillfns-handed.js" }
     ] },
     { "script": "shell-tcards", "files": [
       { "file": "finder.js" },
