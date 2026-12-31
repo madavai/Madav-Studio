@@ -128,3 +128,5 @@ A big one, hard to undo or long discussed, has a page with its reasons in `docs/
 92. 31 December 2026: two parts of the full walk are red on `main` because the walk's own helper is behind (the app is right). It is mended at the end of stage 3, before the stage's walk, not now: "End of stage". It is step 312.
 93. 31 December 2026, by the coordinator, told to the owner: the lines that say how TEXT writes a figure (row 7 of the first move of figures)
     stay inside the formula engine in `packages/ground-formulas`, not in `packages/ground-figures` as the plan named: only the engine uses them, and two parts would have handed each other their rules in a ring.
+94. 31 December 2026: for now at most three workers build at once, in the plan's order, not five: "Let's stick to the plan of 3. Stability and consistency for now are key." No move starts before the one it waits for is merged.
+    `CLAUDE.md` still says "Workers at once: 5": its line changes only on his yes to the exact words.

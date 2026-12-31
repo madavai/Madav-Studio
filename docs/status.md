@@ -42,7 +42,10 @@ Model: `claude-fable-5-2`.
 
 ## Running
 
-Workers and reviewers each `claude-opus-5-6` at `xhigh`. `main` is at `a828558` and these papers. No move is open. The engine starts once its brief is on `main`; step 310 merges before it, so that it is not joined again.
+At most three workers at once, in the plan's order (the owner, decision 94); reviewers beside them.
+Workers and reviewers each `claude-opus-5-6` at `xhigh`.
+Next to start: the fifth move of Counting, once step 310 is merged (it takes the 15 lines for eleven checks from the comment on pull request 134);
+then, at the engine's merge, the last move of Formulas and the first of Reading a file. `main` is at `a828558` and these papers. No move is open. The engine starts once its brief is on `main`; step 310 merges before it, so that it is not joined again.
 
 - Step 45, the second move of Formulas, in two pull requests. The first is merged: pull request 132, `6002c69` (`morefns`, `fillfns`, `fpicks`, `fhow`; signed for rows 2 to 5; its worker and reviewer are finished).
   The engine, row 1, goes to a new worker (the lock allows one branch a session), now that the sheet's last cut is on `main`: branch `claude/step-45-formulas-move-2-of-3-2`. Its worker: `session_01R7sWULMxKS6uJzoiuBvo7i` since 31 December, 15:09 UTC;
@@ -125,7 +128,7 @@ Handed over by `session_01R7sWUJKD4cro9jt2mD1big` to `session_01R7sWUKkZaWXZGhYb
 
 - The Studio's link: on 30 December he asked what is new in it (nothing a person sees, by design) and was offered a renewal with today's build, ahead of the rule (decision 56: after a stage has closed).
   He has not answered, and nothing waits for it. On his yes: renew it as "The Studio's link" says in `docs/reference/how-the-move-goes.md`, "What every coordinator of the move does".
-- The exact new line of `CLAUDE.md` for decision 89 (papers are tested, code and checks are reviewed): to be put to him as a selectable prompt.
+- The exact new lines of `CLAUDE.md` for decision 89 (papers are tested, code and checks are reviewed) and for decision 94 (three workers at once): to be put to him as selectable prompts.
 
 ## Questions waiting for their step
 
