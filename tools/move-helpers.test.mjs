@@ -15,7 +15,7 @@ const made = [];
 after(() => made.forEach((d) => fs.rmSync(d, { recursive: true, force: true })));
 
 const LIST = 'apps/bridge/src/names.json', OLD = 'old-studio/templates';
-const names = (...all) => `{ "names": {\n${all.map((n) => `"${n}": {"offers":[],"moved":["cutSums.js"],"asks":[]}`).join(',\n')}\n} }`;
+const names = (...all) => `{ "names": {\n${all.map((n) => `"${n}": {"offers":[],"moved":["cutSums.js"],"asks":["a.js"]}`).join(',\n')}\n} }`;
 const THIN = 'function sum(a, b) { return PORTAL.cutSums.sum.apply(this, arguments); }';
 const BLUEPRINT = ['# Blueprint\n', ...[['What it is'], ['Finished when', 'It is finished when', 'Not in this version'], ['How it works', 'The main parts', 'What is always true'], ['Decisions'], ['The plan'], ['Open questions']]
   .map(([name, ...parts], k) => `## ${k + 1}. ${name}\n\n> **What it is about.** Words.\n> **Write here.** Words.\n> **Not here.** Words.\n${parts.map((p) => `\n### ${p}\n`).join('')}`)].join('\n');
@@ -49,18 +49,19 @@ test('the numbers of a small copy', () => {
     [`${OLD}/c.js`]: `${MADE} apps/bridge/src/carried/c.ts\n${THIN}`,
     // a file that is a part of a joined script and a script by itself is one file
     [`${OLD}/join/parts.txt`]: 'one.js\n', [`${OLD}/join/one.js`]: THIN });
-  assert.deepEqual(helpers(p.root), { cut: 2, thin: 3, calls: 1, reads: 1 }, 'a script the bridge made is no old one');
+  assert.deepEqual(helpers(p.root), { asked: 2, cut: 2, thin: 3, calls: 1, reads: 1 }, 'a script the bridge made is no old one');
   p.put(`${OLD}/a.js`, '');
-  assert.deepEqual(helpers(p.root), { cut: 2, thin: 2, calls: 1, reads: 0 }, 'it goes down when a file that held some has moved');
+  assert.deepEqual(helpers(p.root), { asked: 2, cut: 2, thin: 2, calls: 1, reads: 0 }, 'it goes down when a file that held some has moved');
 });
 
 test('what cannot be worked out is not counted, and never 0', () => {
   const old = { [`${OLD}/a.js`]: THIN }, list = { [LIST]: names('cutSums') };
-  assert.deepEqual(helpers(project({ ...old, 'apps/bridge/x': '' }).root), { cut: null, thin: 1, calls: null, reads: null }, 'no list');
-  assert.deepEqual(helpers(project({ ...old, [LIST]: '<<<<<<< ours' }).root), { cut: null, thin: 1, calls: null, reads: null }, 'a list that cannot be read');
-  assert.deepEqual(helpers(project(list).root), { cut: 1, thin: null, calls: null, reads: null }, 'no old scripts');
-  assert.deepEqual(helpers(project({ ...list, [`${OLD}/x.txt`]: '' }).root), { cut: 1, thin: null, calls: null, reads: null }, 'a folder without a script');
-  assert.deepEqual(helpers(project({ [LIST]: names('sums'), [`${OLD}/a.js`]: 'var a = 1;' }).root), { cut: 0, thin: 0, calls: 0, reads: 0 }, 'a real 0 is 0');
+  assert.deepEqual(helpers(project({ ...old, 'apps/bridge/x': '' }).root), { asked: 0, cut: 0, thin: 1, calls: 0, reads: 0 }, 'no list');
+  assert.deepEqual(helpers(project({ ...old, [LIST]: '<<<<<<< ours' }).root), { asked: null, cut: null, thin: 1, calls: null, reads: null }, 'a list that cannot be read');
+  assert.deepEqual(helpers(project(list).root), { asked: 1, cut: 1, thin: 0, calls: 0, reads: 0 }, 'no old scripts');
+  assert.deepEqual(helpers(project({ ...list, [`${OLD}/x.txt`]: '' }).root), { asked: 1, cut: 1, thin: 0, calls: 0, reads: 0 }, 'a folder without a script');
+  assert.deepEqual(helpers(project({ ...list, [`${OLD}/join/parts.txt`]: 'gone.js\n' }).root), { asked: 1, cut: 1, thin: null, calls: null, reads: null }, 'old scripts that cannot be read');
+  assert.deepEqual(helpers(project({ [LIST]: names('sums'), [`${OLD}/a.js`]: 'var a = 1;' }).root), { asked: 0, cut: 0, thin: 0, calls: 0, reads: 0 }, 'a real 0 is 0');
   assert.equal(helpers(project({}).root), null, 'a project without a move');
 });
 
@@ -82,12 +83,12 @@ test('the page keeps the numbers of the moment it was made: a move does not make
   const p = project({ [LIST]: names('cutSums'), [`${OLD}/a.js`]: THIN });
   const on = () => JSON.parse(/id="data">([\s\S]*?)<\/script>/.exec(fs.readFileSync(path.join(p.root, REPORT), 'utf8'))[1]).helpers;
   makeReport(p.root);
-  assert.deepEqual([on(), reportProblems(p.root)], [{ cut: 1, thin: 1, calls: 0, reads: 0 }, []]);
+  assert.deepEqual([on(), reportProblems(p.root)], [{ asked: 1, cut: 1, thin: 1, calls: 0, reads: 0 }, []]);
   p.put(LIST, names('cutSums', 'cutWords'));
   p.put(`${OLD}/b.js`, THIN);
   assert.deepEqual(reportProblems(p.root), [], 'a worker, who never touches the page, is not held up by it');
   makeReport(p.root);
-  assert.deepEqual([on(), reportProblems(p.root)], [{ cut: 2, thin: 2, calls: 0, reads: 0 }, []]);
+  assert.deepEqual([on(), reportProblems(p.root)], [{ asked: 2, cut: 2, thin: 2, calls: 0, reads: 0 }, []]);
 });
 
 test('this project: the names are those a search of the list finds, and no thin line is missed', { skip: !fs.existsSync(path.join(ROOT, LIST)) }, () => {
