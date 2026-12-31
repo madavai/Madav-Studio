@@ -348,10 +348,10 @@
     // the formula bar of the Table panel (step N15c): the address of the cell in use, and one field with its formula (from "=" on) or
     // its words; Enter keeps it, Escape leaves it as it was. Under it, one line where the cell needs words: a formula kept "from the
     // file", or what went wrong
-    function tbFmNow(q) { var a = tbLead(q); return TB_SAID.says(q.rows[a[0]][a[1]], tbTyped(q, a[0], a[1])); }
+    function tbFmNow(q) { var a = tbLead(q); return tbFmSaid().says(q.rows[a[0]][a[1]], tbTyped(q, a[0], a[1])); }
     function tbFmSet(v, nf) {
       if (E.typing) typeEnd();
-      v = TB_SAID.words(v);
+      v = tbFmSaid().words(v);
       if (tbNow() && tbWhose([tbLead(tbNow())])) return false;
       var done = tbDo(function (t) {
         var a = tbLead(t), c = t.rows[a[0]][a[1]]; if ((c.fm || c.t || "") === P.formula.home(v)) return false;
@@ -359,10 +359,14 @@
       });
       return done;
     }
-    // what is typed put into a cell, a cell's words as the field shows them and the line under the field: editor-tabletools-formula-typed-said.js (step 44), reached through the bridge; the table's rules and the formula engine are asked each time
-    var TB_SAID = P.cutEditorTabletoolsFormulaTypedSaid.formulaTyped({ limits: function () { return C.LIMITS; }, read: function (c) { tbFm(c); }, per: function (c) { tbPer(c); }, dated: function (t, r, c) { return C.formula.dated(t, r, c); },
-      spoken: function (t) { return P.formula.spoken(t); }, why: function (v) { return P.formula.why(v); }, mend: function (v) { return P.formula.how ? " " + P.formula.how.mend(v) : ""; }, whyAway: function (w) { return P.formula.whyAway(w); }, addr: function (r, c) { return C.formula.addr(r, c); } });
-    function tbFmIn(t, a, v, nf) { TB_SAID.into(t, a, v, nf); }
+    // what is typed put into a cell, a cell's words as the field shows them and the line under the field: editor-tabletools-formula-typed-said.js (step 44), reached through the bridge; the table's rules and the formula
+    // engine are asked each time. Made when it is first asked for: the screen is painted before this line of the script is reached
+    var TB_SAID;
+    function tbFmSaid() {
+      return TB_SAID || (TB_SAID = P.cutEditorTabletoolsFormulaTypedSaid.formulaTyped({ limits: function () { return C.LIMITS; }, read: function (c) { tbFm(c); }, per: function (c) { tbPer(c); }, dated: function (t, r, c) { return C.formula.dated(t, r, c); },
+        spoken: function (t) { return P.formula.spoken(t); }, why: function (v) { return P.formula.why(v); }, mend: function (v) { return P.formula.how ? " " + P.formula.how.mend(v) : ""; }, whyAway: function (w) { return P.formula.whyAway(w); }, addr: function (r, c) { return C.formula.addr(r, c); } }));
+    }
+    function tbFmIn(t, a, v, nf) { tbFmSaid().into(t, a, v, nf); }
     // ---- the card that builds a formula by clicks (step FC1; the owner's A7: "avoid the user typing ... select, click"): the ONE card
     // of every table of cells (PORTAL.fcard, templates/fcard.js). The Data Factory's sheet is its first host, a table on a slide and a
     // table of one's own on a dashboard (the slide's own stage over its tile) its second, by this one description: the cell in use
@@ -411,7 +415,7 @@
         var q = tbNow(); if (!q) return; var a = tbLead(q), c = q.rows[a[0]][a[1]], res = c.fm && !c.ff ? C.tcalc(q)[a[0]][a[1]] : null, X = P.cells, fl = X.answer(tbSheet(), a[0], a[1]), by = fl && fl.by;
         ad.textContent = C.formula.addr(a[0], a[1]);
         inp.readOnly = !!by; if (document.activeElement !== inp) { var v = by ? fl.fm : tbFmNow(q); if (inp.value !== v) inp.value = v; high(); }
-        var told = TB_SAID.told(c, res, fl, function () { return X.why(tbSheet(), { k: "put", at: a, t: "0" }); }), w = told.note;
+        var told = tbFmSaid().told(c, res, fl, function () { return X.why(tbSheet(), { k: "put", at: a, t: "0" }); }), w = told.note;
         note.textContent = w ? T(w) : ""; note.hidden = !w; box.setAttribute("data-fm", told.state);
       });
       return box;

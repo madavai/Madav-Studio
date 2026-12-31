@@ -338,6 +338,7 @@ PORTAL.sheetface = (function () {
     return F;
   }
   // a column's formula worked out for every row: sheetface-column-formula-worked.js (step 44), reached through the bridge; what it asks of a source and of a sheet is handed to it
+  var digits = P.cutSheetfaceColumnFormulaWorked.digits;
   function works(d, wait, all) {
     var X = P.cells, S = P.sources;
     return P.cutSheetfaceColumnFormulaWorked.columnWorks({ ownKey: S.ownKey, fmStands: S.fmStands, fmKeys: S.fmKeys, readAs: S.readAs, columnOf: S.columnOf, keyNow: S.keyNow },
