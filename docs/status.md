@@ -42,7 +42,7 @@ Model: `claude-fable-5-2`.
 
 ## Running
 
-At most three workers at once, in the plan's order (the owner, decision 94); reviewers beside them.
+At most three workers at once for now, in the plan's order (the owner, decision 94; `CLAUDE.md` is not changed for it, by his word); reviewers beside them.
 Workers and reviewers each `claude-opus-5-6` at `xhigh`.
 Next to start: the fifth move of Counting, once step 310 is merged (it takes the 15 lines for eleven checks from the comment on pull request 134);
 then, at the engine's merge, the last move of Formulas and the first of Reading a file. `main` is at `a828558` and these papers. No move is open. The engine starts once its brief is on `main`; step 310 merges before it, so that it is not joined again.
@@ -76,7 +76,6 @@ then, at the engine's merge, the last move of Formulas and the first of Reading 
   No step takes what is left of `shell/speak.js` nor the new `shell-words.js` (two rows on the last move of the shell are advised); `how-the-move-goes.md`, lines 141, 217 and 219, still describe `languages.js` and `speak.js` as they were,
   the mark of the rules and the old fault with `apartBy3` are put right there.
 - On `docs/pages/rows-that-stayed.md`, the third row of the first move of figures says "Not written on the step yet" under "Goes with": to be written on its step.
-- Open with the owner: the exact new line of `CLAUDE.md` for decision 89 (papers are tested, code and checks are reviewed), as a selectable prompt.
 
 ## What comes next
 
@@ -88,7 +87,7 @@ then, at the engine's merge, the last move of Formulas and the first of Reading 
   Step 32, row 3 (the two tables of sentences) has moved with the third cut of the sheet and is signed (decision 82).
 - **The full walk**: none has run on the moves merged after `03caa9d` (sixteen moves and the bridge's safety step). It is due when stage 3 closes, and may be run earlier.
 - **The owner's four answers of 31 December** are decisions 87 to 90: the checks that hold less are made whole now (step 309, merged); a worker pushes after each piece; papers are tested only; a critical fault only on his word.
-  `CLAUDE.md` still says every pull request is reviewed: its exact new line is to be proposed to him.
+  `CLAUDE.md` still says every pull request is reviewed, and stays so: on 31 December he said "Do not change anything in CLAUDE.md"; no line is proposed unless he asks. Decision 89 holds as it is written in `docs/decisions.md`.
 - **Kept on the owner's word** (31 December: "Keep them."): `docs/materials/2026-12-30-five-observations.md`, and the briefs of the second move of Counting and of the rows that stayed, though their steps are merged. They are not deleted.
 - **After the five that run**, as their "Waits for" allow: the fourth move of Counting, the second of Formulas, then the rest of stage 3; most of it waits in a chain behind Formulas. Each worker sends its plan in ten lines before it cuts.
 
@@ -128,7 +127,6 @@ Handed over by `session_01R7sWUJKD4cro9jt2mD1big` to `session_01R7sWUKkZaWXZGhYb
 
 - The Studio's link: on 30 December he asked what is new in it (nothing a person sees, by design) and was offered a renewal with today's build, ahead of the rule (decision 56: after a stage has closed).
   He has not answered, and nothing waits for it. On his yes: renew it as "The Studio's link" says in `docs/reference/how-the-move-goes.md`, "What every coordinator of the move does".
-- The exact new lines of `CLAUDE.md` for decision 89 (papers are tested, code and checks are reviewed) and for decision 94 (three workers at once): to be put to him as selectable prompts.
 
 ## Questions waiting for their step
 
