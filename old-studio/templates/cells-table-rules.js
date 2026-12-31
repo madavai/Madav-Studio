@@ -6404,8 +6404,7 @@
 
   // packages/ground-reading/src/tabletools-pasted-cells.ts
   function pastedCells(ask) {
-    var LIMITS = ask.LIMITS, FONT = ask.FONT, xun = ask.xun, nfCode = ask.nfCode, figWords = ask.figWords, gridTable = ask.gridTable, tnum = ask.tnum, tdate = ask.tdate, numSay = ask.numSay, r2 = ask.r2;
-    var CSS_NAMES = { black: "#000000", white: "#FFFFFF", red: "#FF0000", green: "#008000", blue: "#0000FF", yellow: "#FFFF00", gray: "#808080", grey: "#808080", silver: "#C0C0C0", orange: "#FFA500", purple: "#800080", navy: "#000080", teal: "#008080", maroon: "#800000", lime: "#00FF00", aqua: "#00FFFF", fuchsia: "#FF00FF", olive: "#808000" };
+    var CSS_NAMES = ask.COLOURS, BLACK = CSS_NAMES.black, LIMITS = ask.LIMITS, FONT = ask.FONT, xun = ask.xun, nfCode = ask.nfCode, figWords = ask.figWords, gridTable = ask.gridTable, tnum = ask.tnum, tdate = ask.tdate, numSay = ask.numSay, r2 = ask.r2;
     function cssCol(v) {
       v = String(v || "").trim().toLowerCase();
       var m;
@@ -6471,7 +6470,7 @@
       if (!st) return void 0;
       var wm = /(\d*\.?\d+)\s*(pt|px)/.exec(v), w = wm ? wm[2] === "px" ? +wm[1] * 0.75 : +wm[1] : /\bthick\b/.test(v) ? 2.25 : /\bmedium\b/.test(v) ? 1.5 : 1;
       var cm = /(#[0-9a-f]{3,6}|rgba?\([^)]*\))\s*$/.exec(v) || /\b([a-z]+)\s*$/.exec(v), col = cm ? cssCol(cm[1]) : "";
-      var e = { c: col && col !== "#000000" ? col : "dark" };
+      var e = { c: col && col !== BLACK ? col : "dark" };
       w = Math.max(0.25, Math.min(6, Math.round(w * 4) / 4));
       if (w >= 0.75 && w <= 1) w = 1;
       if (w !== 1) e.w = w;
@@ -6529,7 +6528,7 @@
           if (/underline/i.test(deco) || /<u\b/i.test(inner)) f.u = 1;
           if (/line-through/i.test(deco) || /<(s|strike)\b/i.test(inner)) f.s = 1;
           var fc = /<font\b[^>]*\bcolor\s*=\s*["']?([^"'\s>]+)/i.exec(inner), col = cssCol(st.color) || (fc ? cssCol(fc[1]) : "");
-          if (col && col !== "#000000") f.c = col;
+          if (col && col !== BLACK) f.c = col;
           var bg = cssCol(st["background-color"]) || cssCol(String(st.background || "").split(/\s+/)[0]) || cssCol(hat(at2, "bgcolor"));
           if (bg) f.fill = bg;
           var al = String(st["text-align"] || hat(at2, "align") || "").toLowerCase();

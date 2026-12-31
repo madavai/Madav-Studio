@@ -10,10 +10,13 @@
 export interface Node1 { nodeType: number; tagName?: string; textContent: string | null }
 export interface Element1 extends Node1 {
   tagName: string; children: ArrayLike<Element1>; childNodes: ArrayLike<Node1>;
-  querySelector(which: string): Element1 | null; querySelectorAll(which: string): ArrayLike<Element1>; getAttribute(name: string): string | null;
+  getAttribute(name: string): string | null;
 }
-export interface Page1 { title: string; body: Element1 | null; querySelector(which: string): Element1 | null }
-export interface DeckAsk { markup(text: string): Page1 }
+export interface Page1 { title: string; body: Element1 | null }
+export interface DeckAsk {
+  markup(text: string): Page1;                                        // a document made of a text; nothing of it is run
+  first(inside: Element1 | Page1, which: string): Element1 | null; every(inside: Element1, which: string): ArrayLike<Element1>;       // the first element of a kind in it, and every one
+}
 
 export interface Line { s: string; lvl: number; bu: number }          // a line, how deep it stands, and its mark (0 none, 1 a dot, 2 a number)
 export type Block = { t: "text"; lines: Line[] } | { t: "head"; s: string } | { t: "quote"; s: string } | { t: "table"; rows: string[][] } | { t: "pic"; img: string };
@@ -92,12 +95,12 @@ export function deckTexts(ask: DeckAsk) {
         if (t === "HR") { if (s && (s.title || s.blocks.length)) slide(""); return; }
         if (t === "UL" || t === "OL") { var ls = items(c, 0, []); if (ls.length) cur().blocks.push({ t: "text", lines: ls }); return; }
         if (t === "TABLE") {
-          var rows = (Array.prototype.map.call(c.querySelectorAll("tr"), function (tr) { return Array.prototype.map.call(tr.children, function (td) { return clip(td.textContent, 120); }); }) as string[][]).filter(function (r) { return r.some(function (x) { return x; }); });
+          var rows = (Array.prototype.map.call(ask.every(c, "tr"), function (tr) { return Array.prototype.map.call(tr.children, function (td) { return clip(td.textContent, 120); }); }) as string[][]).filter(function (r) { return r.some(function (x) { return x; }); });
           if (rows.length) cur().blocks.push({ t: "table", rows: rows }); return;
         }
         if (t === "BLOCKQUOTE") { var q = txt(c); if (q) cur().blocks.push({ t: "quote", s: q }); return; }
         if (t === "IMG") { var src = c.getAttribute("src") || ""; if (/^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+\/=]+$/.test(src) && src.length <= 700000) cur().blocks.push({ t: "pic", img: src }); return; }
-        if (t === "P" || t === "PRE") { var im = c.querySelector("img"); if (im && !txt(c)) { walk(c); return; } var p = txt(c); if (p) cur().blocks.push({ t: "text", lines: [{ s: p, lvl: 0, bu: 0 }] }); return; }
+        if (t === "P" || t === "PRE") { var im = ask.first(c, "img"); if (im && !txt(c)) { walk(c); return; } var p = txt(c); if (p) cur().blocks.push({ t: "text", lines: [{ s: p, lvl: 0, bu: 0 }] }); return; }
         if (c.children.length) walk(c); else { var w = txt(c); if (w) cur().blocks.push({ t: "text", lines: [{ s: w, lvl: 0, bu: 0 }] }); }
       });
     }
@@ -123,7 +126,7 @@ export function deckTexts(ask: DeckAsk) {
     var k = kindOf(name, bytes || new Uint8Array(0));
     if (k === "pptx") return false;
     if (k === "md") return true;
-    if (k === "html") { try { var d = ask.markup(new TextDecoder("utf-8").decode(bytes)); return !!d.querySelector("h1,h2,h3"); } catch (e) { return false; } }
+    if (k === "html") { try { var d = ask.markup(new TextDecoder("utf-8").decode(bytes)); return !!ask.first(d, "h1,h2,h3"); } catch (e) { return false; } }
     return false;
   }
   return { said: said, clip: clip, words: words, markdown: markdown, html: html, kindOf: kindOf, isDeck: isDeck, DECKS: DECKS, OLD: OLD };

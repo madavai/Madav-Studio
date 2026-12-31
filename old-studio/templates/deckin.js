@@ -13,7 +13,8 @@
   var G = window, PORTAL = G.PORTAL = G.PORTAL || {};
   var NOT = "This file could not be read as a presentation. Choose a PowerPoint (.pptx), a Markdown (.md) or an HTML file.";
   // a Markdown text or a web page read into plain slides, and which kind a file is: packages/ground-reading/src/deckin-text-web-page.ts, handed the page's own reader of markup
-  var TEXTS = PORTAL.cutDeckinTextWebPage.deckTexts({ markup: function (text) { return new DOMParser().parseFromString(text, "text/html"); } });
+  var TEXTS = PORTAL.cutDeckinTextWebPage.deckTexts({ markup: function (text) { return new DOMParser().parseFromString(text, "text/html"); },
+    first: function (n, which) { return n.querySelector(which); }, every: function (n, which) { return n.querySelectorAll(which); } });
   var said = TEXTS.said, clip = TEXTS.clip, words = TEXTS.words, markdown = TEXTS.markdown, html = TEXTS.html, kindOf = TEXTS.kindOf, isDeck = TEXTS.isDeck, DECKS = TEXTS.DECKS, OLD = TEXTS.OLD;
   // `o.step(n, of)` is told each slide of a presentation file as it is read
   function read(file, o) {

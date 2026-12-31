@@ -238,50 +238,50 @@ function d(i,g,f,name){if(!Object.prototype.hasOwnProperty.call(g,name)||g[name]
 var c=name.split(".");var h=c.pop();var d=i;for(var b=0;b<c.length;b+=1){var e=d[c[b]];if(!a(e)&&f.where.includes(name))return;if(!a(e)){throw new Error("The bridge (".concat(f.from,'): "').concat(name,'" cannot be hung, because "').concat(c.slice(0,b+1).join("."),'" is not there yet. What offers it must stand earlier in the page.'));}
 d=e;}
 d[h]=g[name];}
-function c(h){function c(b){var a=new Error(b);a.words=b;return a;}
-var e=60,m=24;function a(a,b){a=String(a||"").replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,"").replace(/[ \t ]+/g," ").trim();return a.length>b?a.slice(0,b-1).trim()+"\u2026":a;}
+function c(c){function d(b){var a=new Error(b);a.words=b;return a;}
+var f=60,m=24;function a(a,b){a=String(a||"").replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,"").replace(/[ \t ]+/g," ").trim();return a.length>b?a.slice(0,b-1).trim()+"\u2026":a;}
 function l(a){return String(a||"").split(/\s+/).filter(Boolean).length;}
 function b(b){return a(String(b).replace(/!\[[^\]]*\]\([^)]*\)/g,"").replace(/\[([^\]]+)\]\([^)]*\)/g,"$1").replace(/(\*\*|__)(.+?)\1/g,"$2").replace(/(\*|_)([^*_]+?)\1/g,"$2").replace(/`([^`]+)`/g,"$1").replace(/<[^>]+>/g,""),400);}
-function k(n,name){var i={name:name,slides:[],pics:0,left:[],hidden:0},f=null,l=[],d=null,h=null,k=[];function m(a){if(i.slides.length>=e){if(i.left.indexOf("slides")<0)i.left.push("slides");f={title:"",lead:"",blocks:[],notes:"",off:1};return;}
-f={title:a,lead:"",blocks:[],notes:""};i.slides.push(f);}
-function j(){if(!f)m("");return f;}
+function k(n,name){var i={name:name,slides:[],pics:0,left:[],hidden:0},e=null,l=[],c=null,h=null,k=[];function m(a){if(i.slides.length>=f){if(i.left.indexOf("slides")<0)i.left.push("slides");e={title:"",lead:"",blocks:[],notes:"",off:1};return;}
+e={title:a,lead:"",blocks:[],notes:""};i.slides.push(e);}
+function j(){if(!e)m("");return e;}
 function g(){if(l.length){var a=b(l.join(" "));if(a)j().blocks.push({t:"text",lines:[{s:a,lvl:0,bu:0}]});l=[];}
-if(d){j().blocks.push({t:"text",lines:d});d=null;}
+if(c){j().blocks.push({t:"text",lines:c});c=null;}
 if(h){if(h.length)j().blocks.push({t:"table",rows:h});h=null;}
 if(k.length){j().blocks.push({t:"quote",s:b(k.join(" "))});k=[];}}
-String(n).replace(/\r\n?/g,"\n").replace(/^﻿/,"").replace(/^---\n[\s\S]*?\n---\n/,"").split("\n").forEach(function(p){var c=p.replace(/\t/g,"    "),e;if(e=/^\s{0,3}(#{1,6})\s+(.*?)\s*#*\s*$/.exec(c)){g();var o=e[1].length,i=b(e[2]);if(o<=2){if(f&&!f.title&&!f.blocks.length)f.title=i;else m(i);}else if(!j().title)f.title=i;else f.blocks.push({t:"head",s:i});return;}
-if(/^\s{0,3}([-*_])(\s*\1){2,}\s*$/.test(c)){g();if(f&&(f.title||f.blocks.length))m("");return;}
-if(e=/^(\s*)([-*+]|\d+[.)])\s+(.*)$/.exec(c)){if(l.length||h||k.length){var n=d;d=null;g();d=n;}
-d=d||[];d.push({s:b(e[3]),lvl:Math.min(4,Math.floor(e[1].length/2)),bu:/\d/.test(e[2])?2:1});return;}
-if(/^\s*\|.*\|\s*$/.test(c)){if(!h){g();h=[];}
-if(/^\s*\|[\s:|-]+\|\s*$/.test(c)&&/-/.test(c))return;h.push(c.trim().replace(/^\||\|$/g,"").split("|").map(function(a){return b(a);}));return;}
-if(e=/^\s*>\s?(.*)$/.exec(c)){if(!k.length)g();k.push(e[1]);return;}
-if(e=/!\[([^\]]*)\]\((data:image\/(?:png|jpeg|webp|gif);base64,[A-Za-z0-9+\/=]+)\)/.exec(c)){g();if(e[2].length<=7e5)j().blocks.push({t:"pic",img:e[2]});return;}
-if(!c.trim()){g();return;}
-if(d&&/^\s{2,}\S/.test(c)){d[d.length-1].s=a(d[d.length-1].s+" "+b(c),400);return;}
-if(d||h)g();l.push(c.trim());});g();i.slides=i.slides.filter(function(a){return!a.off&&(a.title||a.blocks.length);});if(!i.slides.length)throw c("This file holds no text to make slides of.");return Promise.resolve(i);}
-function i(m,name){var i=h.markup(String(m)),d={name:a((i.title||"").trim(),80)||name,slides:[],pics:0,left:[],hidden:0},b=null;function j(a){if(d.slides.length>=e){if(d.left.indexOf("slides")<0)d.left.push("slides");b={title:"",lead:"",blocks:[],notes:"",off:1};return;}
-b={title:a,lead:"",blocks:[],notes:""};d.slides.push(b);}
-function f(){if(!b)j("");return b;}
-function g(b){return a(b.textContent,400);}
+String(n).replace(/\r\n?/g,"\n").replace(/^﻿/,"").replace(/^---\n[\s\S]*?\n---\n/,"").split("\n").forEach(function(p){var d=p.replace(/\t/g,"    "),f;if(f=/^\s{0,3}(#{1,6})\s+(.*?)\s*#*\s*$/.exec(d)){g();var o=f[1].length,i=b(f[2]);if(o<=2){if(e&&!e.title&&!e.blocks.length)e.title=i;else m(i);}else if(!j().title)e.title=i;else e.blocks.push({t:"head",s:i});return;}
+if(/^\s{0,3}([-*_])(\s*\1){2,}\s*$/.test(d)){g();if(e&&(e.title||e.blocks.length))m("");return;}
+if(f=/^(\s*)([-*+]|\d+[.)])\s+(.*)$/.exec(d)){if(l.length||h||k.length){var n=c;c=null;g();c=n;}
+c=c||[];c.push({s:b(f[3]),lvl:Math.min(4,Math.floor(f[1].length/2)),bu:/\d/.test(f[2])?2:1});return;}
+if(/^\s*\|.*\|\s*$/.test(d)){if(!h){g();h=[];}
+if(/^\s*\|[\s:|-]+\|\s*$/.test(d)&&/-/.test(d))return;h.push(d.trim().replace(/^\||\|$/g,"").split("|").map(function(a){return b(a);}));return;}
+if(f=/^\s*>\s?(.*)$/.exec(d)){if(!k.length)g();k.push(f[1]);return;}
+if(f=/!\[([^\]]*)\]\((data:image\/(?:png|jpeg|webp|gif);base64,[A-Za-z0-9+\/=]+)\)/.exec(d)){g();if(f[2].length<=7e5)j().blocks.push({t:"pic",img:f[2]});return;}
+if(!d.trim()){g();return;}
+if(c&&/^\s{2,}\S/.test(d)){c[c.length-1].s=a(c[c.length-1].s+" "+b(d),400);return;}
+if(c||h)g();l.push(d.trim());});g();i.slides=i.slides.filter(function(a){return!a.off&&(a.title||a.blocks.length);});if(!i.slides.length)throw d("This file holds no text to make slides of.");return Promise.resolve(i);}
+function i(m,name){var i=c.markup(String(m)),e={name:a((i.title||"").trim(),80)||name,slides:[],pics:0,left:[],hidden:0},b=null;function j(a){if(e.slides.length>=f){if(e.left.indexOf("slides")<0)e.left.push("slides");b={title:"",lead:"",blocks:[],notes:"",off:1};return;}
+b={title:a,lead:"",blocks:[],notes:""};e.slides.push(b);}
+function g(){if(!b)j("");return b;}
+function h(b){return a(b.textContent,400);}
 function l(d,c,b){Array.prototype.forEach.call(d.children,function(e){if(e.tagName!=="LI")return;var f=Array.prototype.filter.call(e.childNodes,function(a){return!(a.nodeType===1&&/^(UL|OL)$/.test(a.tagName));}).map(function(a){return a.textContent;}).join(" ");if(a(f,400))b.push({s:a(f,400),lvl:Math.min(4,c),bu:d.tagName==="OL"?2:1});Array.prototype.forEach.call(e.children,function(a){if(/^(UL|OL)$/.test(a.tagName))l(a,c+1,b);});});return b;}
-function k(c){Array.prototype.forEach.call(c.children,function(c){var d=c.tagName;if(/^(SCRIPT|STYLE|NOSCRIPT|TEMPLATE|NAV|FOOTER|HEADER|IFRAME|OBJECT|SVG|FORM|BUTTON|SELECT|INPUT)$/.test(d))return;if(d==="H1"||d==="H2"){var o=g(c);if(b&&!b.title&&!b.blocks.length)b.title=o;else j(o);return;}
-if(/^H[3-6]$/.test(d)){if(!f().title)b.title=g(c);else b.blocks.push({t:"head",s:g(c)});return;}
-if(d==="HR"){if(b&&(b.title||b.blocks.length))j("");return;}
-if(d==="UL"||d==="OL"){var h=l(c,0,[]);if(h.length)f().blocks.push({t:"text",lines:h});return;}
-if(d==="TABLE"){var n=Array.prototype.map.call(c.querySelectorAll("tr"),function(b){return Array.prototype.map.call(b.children,function(b){return a(b.textContent,120);});}).filter(function(a){return a.some(function(a){return a;});});if(n.length)f().blocks.push({t:"table",rows:n});return;}
-if(d==="BLOCKQUOTE"){var m=g(c);if(m)f().blocks.push({t:"quote",s:m});return;}
-if(d==="IMG"){var e=c.getAttribute("src")||"";if(/^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+\/=]+$/.test(e)&&e.length<=7e5)f().blocks.push({t:"pic",img:e});return;}
-if(d==="P"||d==="PRE"){var q=c.querySelector("img");if(q&&!g(c)){k(c);return;}
-var i=g(c);if(i)f().blocks.push({t:"text",lines:[{s:i,lvl:0,bu:0}]});return;}
-if(c.children.length)k(c);else{var p=g(c);if(p)f().blocks.push({t:"text",lines:[{s:p,lvl:0,bu:0}]});}});}
-if(i.body)k(i.body);d.slides=d.slides.filter(function(a){return!a.off&&(a.title||a.blocks.length);});if(!d.slides.length)throw c("This file holds no text to make slides of.");return Promise.resolve(d);}
-var d=/\.(pptx|potx|ppsx|pptm|potm|ppsm)$/i,f=/\.(ppt|pot|pps)$/i;function g(name,a){if(a.length>3&&a[0]===80&&a[1]===75)return"pptx";var b=new TextDecoder("utf-8").decode(a.subarray(0,4096)).replace(/^﻿/,"").trim().toLowerCase();if(/\.(html?|xhtml)$/i.test(name)||/^<(!doctype html|html|head|body|h1|h2|section|article|div|p)\b/.test(b))return"html";if(/\.(md|markdown|mdown|txt)$/i.test(name)||/^#\s|\n#{1,2}\s/.test(b))return"md";return"";}
-function j(name,b){if(d.test(name)||f.test(name))return true;var a=g(name,b||new Uint8Array(0));if(a==="pptx")return false;if(a==="md")return true;if(a==="html"){try{var c=h.markup(new TextDecoder("utf-8").decode(b));return!!c.querySelector("h1,h2,h3");}catch(a){return false;}}
+function k(d){Array.prototype.forEach.call(d.children,function(d){var e=d.tagName;if(/^(SCRIPT|STYLE|NOSCRIPT|TEMPLATE|NAV|FOOTER|HEADER|IFRAME|OBJECT|SVG|FORM|BUTTON|SELECT|INPUT)$/.test(e))return;if(e==="H1"||e==="H2"){var p=h(d);if(b&&!b.title&&!b.blocks.length)b.title=p;else j(p);return;}
+if(/^H[3-6]$/.test(e)){if(!g().title)b.title=h(d);else b.blocks.push({t:"head",s:h(d)});return;}
+if(e==="HR"){if(b&&(b.title||b.blocks.length))j("");return;}
+if(e==="UL"||e==="OL"){var i=l(d,0,[]);if(i.length)g().blocks.push({t:"text",lines:i});return;}
+if(e==="TABLE"){var o=Array.prototype.map.call(c.every(d,"tr"),function(b){return Array.prototype.map.call(b.children,function(b){return a(b.textContent,120);});}).filter(function(a){return a.some(function(a){return a;});});if(o.length)g().blocks.push({t:"table",rows:o});return;}
+if(e==="BLOCKQUOTE"){var n=h(d);if(n)g().blocks.push({t:"quote",s:n});return;}
+if(e==="IMG"){var f=d.getAttribute("src")||"";if(/^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+\/=]+$/.test(f)&&f.length<=7e5)g().blocks.push({t:"pic",img:f});return;}
+if(e==="P"||e==="PRE"){var r=c.first(d,"img");if(r&&!h(d)){k(d);return;}
+var m=h(d);if(m)g().blocks.push({t:"text",lines:[{s:m,lvl:0,bu:0}]});return;}
+if(d.children.length)k(d);else{var q=h(d);if(q)g().blocks.push({t:"text",lines:[{s:q,lvl:0,bu:0}]});}});}
+if(i.body)k(i.body);e.slides=e.slides.filter(function(a){return!a.off&&(a.title||a.blocks.length);});if(!e.slides.length)throw d("This file holds no text to make slides of.");return Promise.resolve(e);}
+var e=/\.(pptx|potx|ppsx|pptm|potm|ppsm)$/i,g=/\.(ppt|pot|pps)$/i;function h(name,a){if(a.length>3&&a[0]===80&&a[1]===75)return"pptx";var b=new TextDecoder("utf-8").decode(a.subarray(0,4096)).replace(/^﻿/,"").trim().toLowerCase();if(/\.(html?|xhtml)$/i.test(name)||/^<(!doctype html|html|head|body|h1|h2|section|article|div|p)\b/.test(b))return"html";if(/\.(md|markdown|mdown|txt)$/i.test(name)||/^#\s|\n#{1,2}\s/.test(b))return"md";return"";}
+function j(name,b){if(e.test(name)||g.test(name))return true;var a=h(name,b||new Uint8Array(0));if(a==="pptx")return false;if(a==="md")return true;if(a==="html"){try{var d=c.markup(new TextDecoder("utf-8").decode(b));return!!c.first(d,"h1,h2,h3");}catch(a){return false;}}
 return false;}
-return{said:c,clip:a,words:l,markdown:k,html:i,kindOf:g,isDeck:j,DECKS:d,OLD:f};}
+return{said:d,clip:a,words:l,markdown:k,html:i,kindOf:h,isDeck:j,DECKS:e,OLD:g};}
 var e={cutDeckinTextWebPage:{deckTexts:c}};b(typeof window!=="undefined"?window.PORTAL=window.PORTAL||{}:globalThis.PORTAL=globalThis.PORTAL||{},e,{"from":"apps/bridge/src/carried/deckin-text-web-page.ts","carried":["cutDeckinTextWebPage"],"dropped":[],"where":[]});})();
-(function(){"use strict";var g=window,PORTAL=g.PORTAL=g.PORTAL||{};var j="This file could not be read as a presentation. Choose a PowerPoint (.pptx), a Markdown (.md) or an HTML file.";var b=PORTAL.cutDeckinTextWebPage.deckTexts({markup:function(a){return new DOMParser().parseFromString(a,"text/html");}});var c=b.said,a=b.clip,e=b.words,s=b.markdown,p=b.html,h=b.kindOf,q=b.isDeck,f=b.DECKS,l=b.OLD;function u(a,b){var name=String(a&&a.name||"Presentation").replace(/\.[a-z0-9]+$/i,"").slice(0,80)||"Presentation";return(a.arrayBuffer?a.arrayBuffer():Promise.resolve(a)).then(function(i){var d=new Uint8Array(i),e=h(a.name||"",d);if(l.test(a.name||""))throw c("The old PowerPoint format (.ppt) cannot be read. Save it as .pptx and choose that file.");if(f.test(a.name||"")&&d[0]===0xD0&&d[1]===0xCF&&d[2]===0x11&&d[3]===0xE0)throw c("This file is locked with a password, so it cannot be opened here. Save it without the password and choose that file.");if(e==="pptx"||f.test(a.name||"")){if(!PORTAL.deckRead)throw c("This browser cannot open a PowerPoint file here.");return PORTAL.deckRead.read(d,name,b).then(function(b){b.bytes=d;b.file=a.name||name;var c=PORTAL.deckRead.plain(b);Object.defineProperty(c,"whole",{value:b});return c;});}
+(function(){"use strict";var g=window,PORTAL=g.PORTAL=g.PORTAL||{};var j="This file could not be read as a presentation. Choose a PowerPoint (.pptx), a Markdown (.md) or an HTML file.";var b=PORTAL.cutDeckinTextWebPage.deckTexts({markup:function(a){return new DOMParser().parseFromString(a,"text/html");},first:function(a,b){return a.querySelector(b);},every:function(a,b){return a.querySelectorAll(b);}});var c=b.said,a=b.clip,e=b.words,s=b.markdown,p=b.html,h=b.kindOf,q=b.isDeck,f=b.DECKS,l=b.OLD;function u(a,b){var name=String(a&&a.name||"Presentation").replace(/\.[a-z0-9]+$/i,"").slice(0,80)||"Presentation";return(a.arrayBuffer?a.arrayBuffer():Promise.resolve(a)).then(function(i){var d=new Uint8Array(i),e=h(a.name||"",d);if(l.test(a.name||""))throw c("The old PowerPoint format (.ppt) cannot be read. Save it as .pptx and choose that file.");if(f.test(a.name||"")&&d[0]===0xD0&&d[1]===0xCF&&d[2]===0x11&&d[3]===0xE0)throw c("This file is locked with a password, so it cannot be opened here. Save it without the password and choose that file.");if(e==="pptx"||f.test(a.name||"")){if(!PORTAL.deckRead)throw c("This browser cannot open a PowerPoint file here.");return PORTAL.deckRead.read(d,name,b).then(function(b){b.bytes=d;b.file=a.name||name;var c=PORTAL.deckRead.plain(b);Object.defineProperty(c,"whole",{value:b});return c;});}
 var g=new TextDecoder("utf-8").decode(d);if(e==="html")return p(g,name);if(e==="md")return s(g,name);throw c(j);});}
 var k=/^[-+(]?[€$£¥]?\s?\d[\d.,   ]*\s?(%|[kKmM]|bn|[€$£¥])?\)?$/;function r(a){return k.test(String(a||"").trim());}
 function d(d){if(d.length<3)return[];var e=d[0].length,b=d.slice(1),c=[];for(var a=1;a<e;a++)if(b.every(function(b){return!b[a]||r(b[a]);})&&b.filter(function(b){return b[a];}).length>=2)c.push(a);return c;}

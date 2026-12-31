@@ -229,8 +229,9 @@
   }
 
   // ---- cells copied from a spreadsheet, read as text: packages/ground-reading/src/tabletools-pasted-cells.ts, handed the sheet's and the workbook's rules. BOOK stands in
-  // sheetbook.js, which is read after this file: it is asked for
-  var PASTED = G.PORTAL.cutCellsTableRules.pastedCells({ most: function () { return BOOK.html; }, LIMITS: LIMITS, FONT: FONT, xun: xun, nfCode: nfCode, figWords: figWords, gridTable: gridTable, tnum: tnum,
+  // sheetbook.js, which is read after this file: it is asked for. The names of colours stay here: no part holds a colour
+  var CSS_NAMES = { black: "#000000", white: "#FFFFFF", red: "#FF0000", green: "#008000", blue: "#0000FF", yellow: "#FFFF00", gray: "#808080", grey: "#808080", silver: "#C0C0C0", orange: "#FFA500", purple: "#800080", navy: "#000080", teal: "#008080", maroon: "#800000", lime: "#00FF00", aqua: "#00FFFF", fuchsia: "#FF00FF", olive: "#808000" };
+  var PASTED = G.PORTAL.cutCellsTableRules.pastedCells({ most: function () { return BOOK.html; }, COLOURS: CSS_NAMES, LIMITS: LIMITS, FONT: FONT, xun: xun, nfCode: nfCode, figWords: figWords, gridTable: gridTable, tnum: tnum,
     tdate: tdate, numSay: numSay, hundred: TRULES.hundred, r2: r2 });
   var pasteTable = PASTED.pasteTable, cssDecl = PASTED.cssDecl, hat = PASTED.hat;
   var sheet = { book: book, used: bookUsed, peek: bookPeek, table: bookTable, paste: pasteTable, range: boxOf, say: boxSay, box: function (B, i) { var S = bookSheet(B, i); return S && S.box ? S.box.slice() : null; }, of: function (B, i) { var S = bookSheet(B, i); return S ? { big: S.big, more: S.more, charts: S.charts, pivots: S.pivots, cells: S.n } : null; }, LIMITS: BOOK };

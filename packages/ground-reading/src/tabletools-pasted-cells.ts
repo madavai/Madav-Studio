@@ -9,6 +9,7 @@ type Styles = Record<string, string>;
 export interface PastedAsk {
   most(): number;                                                     // how many letters of a copy are read; asked, for the workbook's limits are read later
   LIMITS: { rows: number; cols: number }; FONT: RegExp;               // a table's own limits, and what may be a font's name
+  COLOURS: Record<string, string>;                                    // the names a copy may give a colour by, each with its value: a colour is never written in a part
   xun(s: string): string;                                             // markup's signs as letters
   nfCode(code: string): Loose | null; figWords(v: number, nf: Loose | null): string;       // a file's number format as the app's own, and a figure as its words
   gridTable(grid: { rows: Loose[][]; cw: number[]; rh: number[] }): Loose;       // the one rule that makes a table of cells
@@ -18,8 +19,7 @@ export interface PastedAsk {
 export interface Pasted { table: Loose; said: Record<string, number> }
 
 export function pastedCells(ask: PastedAsk) {
-  var LIMITS = ask.LIMITS, FONT = ask.FONT, xun = ask.xun, nfCode = ask.nfCode, figWords = ask.figWords, gridTable = ask.gridTable, tnum = ask.tnum, tdate = ask.tdate, numSay = ask.numSay, r2 = ask.r2;
-  var CSS_NAMES: Record<string, string> = { black: "#000000", white: "#FFFFFF", red: "#FF0000", green: "#008000", blue: "#0000FF", yellow: "#FFFF00", gray: "#808080", grey: "#808080", silver: "#C0C0C0", orange: "#FFA500", purple: "#800080", navy: "#000080", teal: "#008080", maroon: "#800000", lime: "#00FF00", aqua: "#00FFFF", fuchsia: "#FF00FF", olive: "#808000" };
+  var CSS_NAMES = ask.COLOURS, BLACK = CSS_NAMES.black, LIMITS = ask.LIMITS, FONT = ask.FONT, xun = ask.xun, nfCode = ask.nfCode, figWords = ask.figWords, gridTable = ask.gridTable, tnum = ask.tnum, tdate = ask.tdate, numSay = ask.numSay, r2 = ask.r2;
   function cssCol(v: string | undefined): string {
     v = String(v || "").trim().toLowerCase(); var m: RegExpExecArray | null;
     if ((m = /^#([0-9a-f]{3})$/.exec(v))) return ("#" + m[1].replace(/./g, "$&$&")).toUpperCase();
@@ -41,7 +41,7 @@ export function pastedCells(ask: PastedAsk) {
     var st = /\b(solid|dashed|dotted|double|hairline)\b/.exec(v); if (!st) return undefined;
     var wm = /(\d*\.?\d+)\s*(pt|px)/.exec(v), w = wm ? (wm[2] === "px" ? +wm[1] * 0.75 : +wm[1]) : /\bthick\b/.test(v) ? 2.25 : /\bmedium\b/.test(v) ? 1.5 : 1;
     var cm = /(#[0-9a-f]{3,6}|rgba?\([^)]*\))\s*$/.exec(v) || /\b([a-z]+)\s*$/.exec(v), col = cm ? cssCol(cm[1]) : "";
-    var e: Loose = { c: col && col !== "#000000" ? col : "dark" }; w = Math.max(0.25, Math.min(6, Math.round(w * 4) / 4)); if (w >= 0.75 && w <= 1) w = 1; if (w !== 1) e.w = w; if (st[1] === "dashed") e.d = "dash"; else if (st[1] === "dotted") e.d = "dot";
+    var e: Loose = { c: col && col !== BLACK ? col : "dark" }; w = Math.max(0.25, Math.min(6, Math.round(w * 4) / 4)); if (w >= 0.75 && w <= 1) w = 1; if (w !== 1) e.w = w; if (st[1] === "dashed") e.d = "dash"; else if (st[1] === "dotted") e.d = "dot";
     return e;
   }
   function pasteTable(html: any): Pasted | null {
@@ -70,7 +70,7 @@ export function pastedCells(ask: PastedAsk) {
         if (cm[1].toLowerCase() === "h" || fw === "bold" || fw === "bolder" || +fw >= 600 || /^\s*(?:<(?:span|font|a|i|u|em)\b[^>]*>\s*)*<(b|strong)\b/i.test(inner)) f.b = 1;
         if (/italic/i.test(st["font-style"] || "") || /<(i|em)\b/i.test(inner)) f.i = 1;
         var deco = String(st["text-decoration"] || "") + " " + String(st["text-decoration-line"] || ""); if (/underline/i.test(deco) || /<u\b/i.test(inner)) f.u = 1; if (/line-through/i.test(deco) || /<(s|strike)\b/i.test(inner)) f.s = 1;
-        var fc = /<font\b[^>]*\bcolor\s*=\s*["']?([^"'\s>]+)/i.exec(inner), col = cssCol(st.color) || (fc ? cssCol(fc[1]) : ""); if (col && col !== "#000000") f.c = col;
+        var fc = /<font\b[^>]*\bcolor\s*=\s*["']?([^"'\s>]+)/i.exec(inner), col = cssCol(st.color) || (fc ? cssCol(fc[1]) : ""); if (col && col !== BLACK) f.c = col;
         var bg = cssCol(st["background-color"]) || cssCol(String(st.background || "").split(/\s+/)[0]) || cssCol(hat(at, "bgcolor")); if (bg) f.fill = bg;
         var al = String(st["text-align"] || hat(at, "align") || "").toLowerCase(); if (al === "left" || al === "right" || al === "center") f.al = al;
         var va = String(st["vertical-align"] || hat(at, "valign") || "").toLowerCase(); if (va === "top") f.an = "t"; else if (va === "middle") f.an = "m";

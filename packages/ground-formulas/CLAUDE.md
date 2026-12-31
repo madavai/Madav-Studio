@@ -13,7 +13,7 @@ What holds for it:
 - It is the ground (tier 3): it uses no part of a higher tier, and names no page, store, network, clock or chance. What it needs of those is handed in, and asked each time.
 - There is one engine, `formulaEngine(ask)`, made once by the old line (`old-studio/templates/formula.js`) as that loads, and handed what it asks of the outside: the links, what stands on the page, the clock.
   What others set later (who answers for other sources, what the canvas hands in) stands in one object both sides look at (`Shared`), so no rule pays a call for it: a call more is counted for every cell.
-- Two things still stand in the old file and ask the engine for its readers (`inner`): a term of another source (step 54), and a file's formula taken in with the language it writes its months in (step 47).
+- One thing still stands in the old file and asks the engine for its readers (`inner`): a term of another source (step 54). A file's formula taken in, and the language it writes its months in, stand in `packages/ground-reading`, which is handed the same readers.
 - The other pieces are handed what they ask of the engine, never the engine whole. What the engine and its rules say to each other is `src/engine.ts`, types alone.
 - A new function is a line of `morefns.ts` or `fillfns.ts`, never code in a screen; only what the first screen asks is a line of the engine's own table (`FNS`). It asks the engine for a value, a range or a day (`Hand`), and has no reader of its own.
 - The sentences stand in `ground-words` and are handed in (`said`). Brought in from there, they would give names in the part's other made scripts another spelling.

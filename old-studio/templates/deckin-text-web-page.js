@@ -210,7 +210,7 @@
             return;
           }
           if (t === "TABLE") {
-            var rows = Array.prototype.map.call(c.querySelectorAll("tr"), function(tr) {
+            var rows = Array.prototype.map.call(ask.every(c, "tr"), function(tr) {
               return Array.prototype.map.call(tr.children, function(td) {
                 return clip(td.textContent, 120);
               });
@@ -233,7 +233,7 @@
             return;
           }
           if (t === "P" || t === "PRE") {
-            var im = c.querySelector("img");
+            var im = ask.first(c, "img");
             if (im && !txt(c)) {
               walk(c);
               return;
@@ -272,7 +272,7 @@
       if (k === "html") {
         try {
           var d = ask.markup(new TextDecoder("utf-8").decode(bytes));
-          return !!d.querySelector("h1,h2,h3");
+          return !!ask.first(d, "h1,h2,h3");
         } catch (e) {
           return false;
         }
