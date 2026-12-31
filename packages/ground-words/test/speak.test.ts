@@ -140,3 +140,31 @@ test('the languages by their own names, and a day written as a cover writes it',
   const day = new Date(2026, 11, 24);
   assert.deepEqual(['en', 'fr', 'es', 'de'].map((l) => longDay(day, l)), ['24 December 2026', '24 décembre 2026', '24 de diciembre de 2026', '24 December 2026']);
 });
+
+test('how deep a sentence is taken apart, how long a name is held together, and the edges of each pattern', () => {
+  const sp = speaker({ now: () => 'fr', words }), place = { matches: () => true };
+  sp.take([['Month', 'Mois', 'Mes'], ['Sum', 'Somme', 'Suma']], [
+    [/^In (.+)$/, ['dans $1', 'en $1']], [/^All of (.+)$/, ['tout $1', 'todo $1'], true], [/^(.+) by (.+)$/, ['$1 par $2', '$1 por $2']], [/^Two (.+), (.+)$/, ['deux $1, $2', 'dos $1, $2'], 'all'],
+  ], 0, [[/^goal (.+)$/, ['objectif $1', 'objetivo $1'], '.g']]);
+  sp.again();
+  const own = (name: string, text: string): string | null => sp.own(() => new Set([name]), () => sp.say(text));
+  const five = 'In '.repeat(5), said = 'Dans '.repeat(5), all = 'All of '.repeat(5), name = (n: number): string => ['a', 'by', ...Array(n - 2).fill('b')].join(' ');
+  assert.equal(sp.say(`Sum. ${five}Month.`), `Somme. ${said}Mois.`);
+  assert.equal(sp.say(`Sum. ${five}In Month.`), `Somme. ${said}Dans Month.`, 'six frames deep, and no further');
+  assert.equal(sp.say(`Only ${five}Month: ${five}Sum`), `Seulement ${said}Mois : ${said}Somme`);
+  assert.equal(sp.say('Only Month: In Month, In Sum'), 'Seulement Mois : Dans Mois, Dans Somme');
+  assert.equal(sp.say("Only Month: Sum · Sum, whatever the page's filters say."), "Seulement Mois : Somme · Sum, whatever the page's filters say.", 'a part with no column is no filter');
+  assert.equal(sp.at(place, () => sp.say(`goal ${five}Month`)), `objectif ${said}Mois`);
+  assert.equal(sp.at(place, () => sp.say(`goal ${five}In Month`)), `objectif ${said}Dans Month`);
+  assert.equal(sp.say(`${all}Month · Sum`), `${'Tout '.repeat(5)}Mois · Somme`);
+  assert.equal(sp.say(`${all}All of Month · Sum`), `${all}All of Month · Somme`);
+  assert.equal(sp.hover(' · Sum'), null);
+  assert.equal(sp.say('Two 12, Month'), 'Deux 12, Mois', 'a figure is no word left in English');
+  assert.equal(own(name(24), `Sum by ${name(24)}`), `Somme par ${name(24)}`);
+  assert.equal(own(name(25), `Sum by ${name(25)}`), `Somme par a par ${'b '.repeat(23).trim()}`, 'a name of more than twenty-four words is read as words');
+  assert.equal(own('a b', 'x 2 a b'), null);
+  assert.equal(own('a', 'a 2 by Month'), 'a 2 par Mois');
+  assert.equal(sp.given('1a Main'), false);
+  sp.more([], [[/^late (.+)$/, ['tard $1', 'tarde $1']]]);
+  assert.equal(sp.say('late x'), 'tard x', 'a frame handed in later counts too');
+});
