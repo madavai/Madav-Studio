@@ -9,7 +9,7 @@ PORTAL.view("sheet", function (root, ctx) {
   // What a link to another page gives: each of that page's figures as a measure here, counted once per value of the linked column (a rule of the part "Counting" since step 40, reached
   // through the bridge; the link in words is PORTAL.sources.links, said on the data source's page since step DA3c1)
   function linked(d, P, measures) {
-    PORTAL.cutSheetFiguresJoinedSource.sheetJoined(d, measures, { other: function (to) { return PORTAL.sources.renamed(P.data(to)); }, meet: function (all, n, theirs, ours) { return PORTAL.names.meet(all, n, theirs, ours); },
+    PORTAL.cutSheetJoinedSource.sheetJoined(d, measures, { other: function (to) { return PORTAL.sources.renamed(P.data(to)); }, meet: function (all, n, theirs, ours) { return PORTAL.names.meet(all, n, theirs, ours); },
       hundred: function (o, k) { return H.hundred(o, k); }, percent: function (o, k) { return H.percent(o, k); }, mean: PORTAL.figures.mean, value: PORTAL.figures.value, word: function (label) { return PORTAL.exact.word(label); } });
   }
   // The name a page's answers are kept under between visits: what its lines were made of, as a short text (step SP3, observation 476,

@@ -1,4 +1,4 @@
-// Made by tools/bridge.mjs from apps/bridge/src/carried/views/lib/sheet-figures-joined-source.ts: not written by hand. It hangs what the moved part offers on the old shared name.
+// Made by tools/bridge.mjs from apps/bridge/src/carried/views/lib/sheet-joined-source.ts: not written by hand. It hangs what the moved part offers on the old shared name.
 (() => {
   "use strict";
   // apps/bridge/src/index.ts
@@ -30,7 +30,7 @@
     }
   }
 
-  // packages/ground-counting/src/sheet-figures-joined-source.ts
+  // packages/ground-counting/src/sheet-joined-source.ts
   function asSaid(t) {
     return String(t == null ? "" : t).toLowerCase().replace(/\s+/g, " ").trim();
   }
@@ -93,9 +93,9 @@
     });
   }
 
-  // apps/bridge/src/carried/views/lib/sheet-figures-joined-source.ts
-  var names = { cutSheetFiguresJoinedSource: { sheetJoined } };
+  // apps/bridge/src/carried/views/lib/sheet-joined-source.ts
+  var names = { cutSheetJoinedSource: { sheetJoined } };
 
   // apps/bridge/src/the-bridge.ts
-  carry(typeof window !== "undefined" ? window.PORTAL = window.PORTAL || {} : globalThis.PORTAL = globalThis.PORTAL || {}, names, { "from": "apps/bridge/src/carried/views/lib/sheet-figures-joined-source.ts", "carried": ["cutSheetFiguresJoinedSource"], "dropped": [], "where": [] });
+  carry(typeof window !== "undefined" ? window.PORTAL = window.PORTAL || {} : globalThis.PORTAL = globalThis.PORTAL || {}, names, { "from": "apps/bridge/src/carried/views/lib/sheet-joined-source.ts", "carried": ["cutSheetJoinedSource"], "dropped": [], "where": [] });
 })();

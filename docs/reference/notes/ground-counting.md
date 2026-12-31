@@ -132,10 +132,10 @@ Only what is new beside the two moves above.
 |---|---|---|---|
 | **1, 2**, `widgets/dctl.js` | By hand, whole: `pass`, `within`, `keep`, `levers`; `set`, `only`, `join` | Nothing of the rows. The limits of a what-if (-50 to 50) stand in the part too, for the controller asks them | |
 | **3**, `widgets/fillmap.js` | By hand, whole, with the three small cleaners between (`of`, `clean`, `asked`) | Nothing of the row | |
-| **4**, `widgets/goal.js` | By hand, whole: 21 rules, one function makes them (`goalRules`) | `NS`, `SIGN`: the drawing's | `goal.js`, stage 4 |
-| **5**, `widgets/lines.js` | By hand: from the lines a chart counts to the end of `cube0`, one function an engine (`linesRules`) | `LAG`, `back1`, `monthSeen`: the drawing gives `LAG` another value, and they only say a month's name. `CUBES`, the page's book of sums: it remembers, and three files ask the very object. It is handed in | `lines.js`, stage 4 |
-| **6**, `widgets/noted.js` | By hand: seven rules, one function an engine (`notedRules`) | `SEEN`: what a drawing run dry leaves behind, set in four places | `noted.js`, stage 4 |
-| **7**, `widgets/tablook.js` | By hand | `had`: one line that only asks `figures.js` | Step 41, `figures.js` |
+| **4**, `widgets/goal.js` | By hand, whole: 21 rules, one function makes them (`goalRules`) | `NS`, `SIGN`: the drawing's | Step 83, the rest of `goal.js` |
+| **5**, `widgets/lines.js` | By hand: from the lines a chart counts to the end of `cube0`, one function an engine (`linesRules`) | `LAG`, `back1`, `monthSeen`: the drawing gives `LAG` another value, and they only say a month's name. `CUBES`, the page's book of sums: it remembers, and three files ask the very object. It is handed in | Step 81, the rest of `lines.js` |
+| **6**, `widgets/noted.js` | By hand: seven rules, one function an engine (`notedRules`) | `SEEN`: what a drawing run dry leaves behind, set in four places | Step 82, the rest of `noted.js` |
+| **7**, `widgets/tablook.js` | By hand | `had`: one line that only asks `figures.js` | Step 42, `figures.js` |
 | **8**, `widgets/times.js` | By hand, whole (`timesRules`) | Nothing of the row | |
 | **9**, `views/sheet.js` | By hand, whole (`sheetJoined`) | Nothing of the row | |
 
@@ -146,7 +146,7 @@ The program would cut rows 2 and 8 by itself, with bare names (`set`, `only`, `j
 - **The chart engine is one function that runs once for each page** (`PORTAL.widgets(env)`). A rule of it moves as a function that makes the rules once an engine, handed that engine's columns, lists and measures.
   What other files give another value (`LENS`, `OVER`, `STEER`, `LAG`) is a question, and so is a list that is filled later (`VDIMS`). `LIVE`, the engines' shared object, was asked by none of the nine rows.
 - **Strict stops where the old line passed over a write.** The kept sums are frozen (`share` in `ledger.js`), and `yearPut` writes into them: loose, nothing happened; strict, the chart drawn a year back would stop with an error.
-  It looks first now (`Object.isFrozen`), and answers as before. No check of the old Studio sees it. Whoever moves a piece that writes into what `cube` gave looks for the same: `blanks` is safe, `derive` (step 41) has to be read for it.
+  It looks first now (`Object.isFrozen`), and answers as before. No check of the old Studio sees it. Whoever moves a piece that writes into what `cube` gave looks for the same: `blanks` is safe, `derive` (step 42) has to be read for it.
 - **Which files of the engine are strict**: `order.js` and `partcol.js` alone. `views/sheet.js` is not.
 - **`var x = MADE.x;` in place of the old functions** makes no thin line and no further call. It holds only where nothing asks earlier: a function is there before the first line runs, such a name is not.
   `tmFn` and `tmGroup` had to stay thin lines, for `lines.js` stands before `times.js` and hands them on as it loads.
@@ -169,13 +169,14 @@ The program would cut rows 2 and 8 by itself, with bare names (`set`, `only`, `j
 | `widgets/goal.js` (`check-goal`, `check-cells`, `check-tablook`) | `widgets-goal-borders-change-same.js` |
 | `widgets/tablook.js` (`check-tablook`) | `widgets-tablook-totals-averages-changes.js` |
 | `widgets/fillmap.js` (`check-chartforms`) | `widgets-fillmap-name-matched-country.js`, and a `window`: it runs in a box that has none |
-| `linked` alone, cut out of the text of `views/sheet.js` (`check-divided`) | `views/lib/sheet-figures-joined-source.js` in its list of scripts |
+| `linked` alone, cut out of the text of `views/sheet.js` (`check-divided`) | `views/lib/sheet-joined-source.js` in its list of scripts |
 
 - **No check loads `lines.js`, `noted.js` or `times.js` by itself**: they are read as text, or run in the whole page.
 - **Read as text**: `check-figures` 56, `check-ledger` 80, `tests/test_columns.py` 46, 48 and 56, `tests/test_handle.py` 31.
 - **Two rules name the files where a thing may stand**, and a made script is a new file: `CHART_HOMES` and `TOP_READS` in `tests/test_core_engine.py` (a chart's form, and the month a controller lays on top).
 - **Right, and holding less**: `check-dctl` 130 (no page in the rules), `check-handle` 15 (one limit of a what-if), `tests/test_placed.py` (no unseen mark in what a chart draws). Each reads the part's own file too.
-- **A note can turn a check red**: `tests/test_dashreads.py` and `tests/test_pagetools.py` refuse the words `sheet-figures` in `views/sheet.js`, the name of a button that is gone. A comment that named the new file held them. The note says it without the name now.
+- **A file's name can turn a check red**: `tests/test_dashreads.py` refuses the words `sheet-figures`, a button that is gone, in every file of `views/lib/`, and a made script holds its own name and that of the part's file. So the piece of `views/sheet.js` is called `sheet-joined-source`, not as the plan proposed.
+  After a script was moved or renamed, run every unit check that walks over the folders again, not the one that was red.
 - **Every file in `views/` has to be a view** (`tests/test_portal.py`: it registers itself, and the shell knows it). A piece cut out of a view stands in `views/lib/`. The program would put it beside the view, so its row, its tag and its carried file were moved by hand.
 - `check-behind` cuts a stretch of `lines.js` out by the line "---- the lines a KPI counts". That line still stands.
 

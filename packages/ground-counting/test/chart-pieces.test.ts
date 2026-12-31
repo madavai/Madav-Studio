@@ -31,5 +31,5 @@ test("a table's total, average, count and change are as the old lines had them, 
   assert.ok(asBefore('tablook-totals-averages-changes', tableAsked(part)) >= 20);
 });
 test('the figures of a joined source are as the old lines had them, value by value', () => {
-  assert.ok(asBefore('sheet-figures-joined-source', sheetAsked(part)) >= 10);
+  assert.ok(asBefore('sheet-joined-source', sheetAsked(part)) >= 10);
 });

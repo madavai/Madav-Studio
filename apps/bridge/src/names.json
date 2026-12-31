@@ -103,7 +103,7 @@
     "cutQuickbarSentencesThreeLanguages": {"offers":[],"moved":["quickbar-sentences-three-languages.js"],"asks":["quickbar.js"]},
     "cutRegisterDescriptions": {"offers":[],"moved":["register-descriptions.js"],"asks":["register.js"]},
     "cutRegisterJsonSentencePatternsNames": {"offers":[],"moved":["register-json-sentence-patterns-names.js"],"asks":["register.js"]},
-    "cutSheetFiguresJoinedSource": {"offers":[],"moved":["views/lib/sheet-figures-joined-source.js"],"asks":["views/sheet.js"]},
+    "cutSheetJoinedSource": {"offers":[],"moved":["views/lib/sheet-joined-source.js"],"asks":["views/sheet.js"]},
     "cutShellSpeakRules": {"offers":[],"moved":["shell-speak-rules.js"],"asks":["shell/speak.js"]},
     "cutSortcardOrderBegunLaid": {"offers":[],"moved":["sortcard-order-begun-laid.js"],"asks":["sortcard.js"]},
     "cutSortcardSentencesThreeLanguages": {"offers":[],"moved":["sortcard-sentences-three-languages.js"],"asks":["sortcard.js"]},

@@ -18,6 +18,6 @@ export { FILL_COUNT, fillAsked, fillAt, fillClean, fillOf, fillPlaced, fillReady
 export { goalRules, type GoalChange, type Rated } from './goal-borders-change-same.ts';
 export { linesRules, type Cube, type Group, type LinesAsk, type Owned } from './lines-let-through-sums.ts';
 export { notedRules, type NotedAsk } from './noted-period-over-whether.ts';
-export { sheetJoined, type JoinedAsk, type JoinedMeasure } from './sheet-figures-joined-source.ts';
+export { sheetJoined, type JoinedAsk, type JoinedMeasure } from './sheet-joined-source.ts';
 export { tableChange, tableCount, tableCounts, tableMoved, tableSeen, tableWhole, type Change, type Column } from './tablook-totals-averages-changes.ts';
 export { timesRules, type Grouped, type TimesAsk } from './times-period-line.ts';
