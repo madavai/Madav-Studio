@@ -12,7 +12,7 @@ let bad = 0, n = 0; const check = (ok, name, said) => { n++; console.log((ok ? "
 const read = (...p) => fs.readFileSync(path.join(ROOT, ...p), "utf8"), J = JSON.stringify;
 globalThis.window = globalThis; globalThis.PORTAL = {};
 const SRC = read("templates", "newer.js"), code = SRC.replace(/^\s*\/\/.*$/gm, "");
-for (const f of ["exact.js", "exact.for-ground-counting.js", "ingest.js", "profile-findings-facts-said.js", "profile.js", "sources.js", "versions.js"]) new Function(read("templates", f))();
+for (const f of ["exact.js", "exact.for-ground-counting.js", "ingest.js", "profile-findings-facts-said.js", "profile.js", "sources-columns-changes-headings.js", "sources.js", "versions-rows-columns-two.js", "versions.js"]) new Function(read("templates", f))();
 new Function("PORTAL", read("templates", "views", "lib", "widgets", "ledger.js"))(PORTAL);
 new Function(read("templates", "newer-sentences-three-languages.js") + SRC)();
 const N = PORTAL.newer, F = PORTAL.profile, S = PORTAL.sources, V = PORTAL.versions, IN = PORTAL.ingest, LG = PORTAL.ledger;

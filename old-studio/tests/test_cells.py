@@ -47,7 +47,7 @@ class Cells(unittest.TestCase):
             self.assertRegex(t, r"function %s\([^)]*\) \{ return FORMULA\.\w+\(" % name, "%s is a thin call of PORTAL.formula" % name)
 
     def test_no_second_formula_engine(self):
-        for f in ("templates/cells.js", "templates/grid.js", "templates/gridsheet.js", "templates/sources.js", "templates/profile.js"):
+        for f in ("templates/cells.js", "templates/grid.js", "templates/gridsheet.js", "templates/sources.js", "../packages/ground-counting/src/sources-columns-changes-headings.ts", "templates/profile.js"):
             t = code(read(*f.split("/"))) + (RULES if f == "templates/cells.js" else "")
             self.assertFalse(re.search(r"\bFNS\s*=|function fmTree|function tcalc", t), "%s holds a formula engine of its own" % f)
         self.assertIn("PORTAL.formula", code(read("templates", "cells.js")))
@@ -59,7 +59,7 @@ class Cells(unittest.TestCase):
         edit = code(read("templates", "gridsheet.js"))
         self.assertFalse(re.search(r"\bs\.(rows|bands|cw|rh|co|at)\b", edit), "the grid reads a sheet through PORTAL.cells, never how it is held")
         self.assertFalse(re.search(r"\btcalc\(", edit), "the grid works no sheet out whole: a cell's result is asked when it is drawn (PORTAL.cells.shows)")
-        for f in ("templates/views/data.js", "templates/shell/documents.js", "templates/sources.js", "templates/grid.js", "templates/gridsheet.js"):
+        for f in ("templates/views/data.js", "templates/shell/documents.js", "templates/sources.js", "../packages/ground-counting/src/sources-columns-changes-headings.ts", "templates/grid.js", "templates/gridsheet.js"):
             t = code(read(*f.split("/")))
             self.assertFalse(re.search(r"\.bands\b|sheet\(\)\.rows\b|cellsOf\([^)]*\)\.rows\b", t), "%s reads how a sheet is held" % f)
 
@@ -107,7 +107,7 @@ class Cells(unittest.TestCase):
         """Step DA4a3 (the owner, 22 December 2026: "No ceiling, 250,000 fast"): the limit of 5,000 rows by 200 columns and its sentences are
         gone from the code, the three languages and the Help."""
         self.assertFalse(re.search(r"\bLIMIT\b", code(read("templates", "cells.js")) + RULES), "PORTAL.cells holds no limit of a sheet's own")
-        for f in ("templates/grid.js", "templates/gridsheet.js", "templates/views/data.js", "templates/shell/documents.js", "templates/sources.js", "templates/shell/languages.js", "templates/help/manual.json"):
+        for f in ("templates/grid.js", "templates/gridsheet.js", "templates/views/data.js", "templates/shell/documents.js", "templates/sources.js", "../packages/ground-counting/src/sources-columns-changes-headings.ts", "templates/shell/languages.js", "templates/help/manual.json"):
             t = read(*f.split("/"))
             self.assertFalse(re.search(r"cells\.LIMIT|X\.LIMIT|COPY_LIMIT|A sheet holds up to|larger than a sheet holds|ds-fig-limit|cp-why", t), "%s still carries the sheet's limit or its sentence" % f)
 

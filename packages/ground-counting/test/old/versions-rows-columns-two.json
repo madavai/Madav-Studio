@@ -1,0 +1,60 @@
+{
+  "matchHeads": [
+    [[[7],["c","a"]],{"heads":[],"cols":{"in":2,"out":1},"renamed":0}],
+    [[["b","b","a"],["c","a"]],{"heads":[[2,1]],"cols":{"in":1,"out":2},"renamed":0}],
+    [[["b","a"],["c","a"]],{"heads":[[0,0],[1,1]],"cols":{"in":0,"out":0},"renamed":1}],
+    [[["d","b","a","a"],["b","a","d"]],{"heads":[[1,0],[2,1],[0,2]],"cols":{"in":0,"out":1},"renamed":0}],
+    [[["a","a","c","a"],["d","a","",7]],{"heads":[[0,1],[2,2],[3,3]],"cols":{"in":1,"out":1},"renamed":2}],
+    [[["d","a","c"],["b",7,"d"]],{"heads":[[1,1],[0,2]],"cols":{"in":1,"out":1},"renamed":1}]
+  ],
+  "inOrder": [
+    [[[0,5,2,7,4,8,3]],[0,2,4,5]],
+    [[[1,3,5,6,8,4,7,7]],[0,1,2,3,7]]
+  ],
+  "ownFormula": [
+    [["=A2+$B$3",0,true],"=A[1]+$B$3"],
+    [["=A2+$B$3",0,false],"="],
+    [["=A2+$B$3",1,true],"=A[0]+$B$3"],
+    [["=SUM(C2:C9)",0,true],"=SUM(C[1]:C[8])"],
+    [["=ABCD12",0,true],"=ABCD[11]"]
+  ],
+  "sortedWay": [
+    [[["1","1","B"]],1],
+    [[["$1,200"]],0],
+    [[["$1,200","10",""]],-1],
+    [[["","$1,200"]],0],
+    [[["-3","$1,200","50%","b"]],0],
+    [[["€7","2","50%","B"]],0],
+    [[["item 10","item 10","item 2","a",""]],-1],
+    [[[null,"item 2","item 2","2","£ 8"]],0]
+  ],
+  "changedRows": [
+    [[["x","y","z"],["x","y","z"],[["France","20","France"],["10","10","Italy"],["France","Chile","France"]],[["France","20","France"],["10","10","Italy"],["France","20","France"],["France","Japan","20"]]],[{"heads":[[0,0],[1,1],[2,2]],"cols":{"in":0,"out":0},"renamed":0},["France\u000120\u0001France\u0001","10\u000110\u0001Italy\u0001","France\u0001Chile\u0001France\u0001"],["France\u000120\u0001France\u0001","10\u000110\u0001Italy\u0001","France\u000120\u0001France\u0001","France\u0001Japan\u000120\u0001"],{"cells":1,"sorted":false,"moved":0,"in":{"rows":1,"cols":0},"out":{"rows":0,"cols":0},"rows":{"from":[0,1,2,-1],"near":[2],"gone":[],"moved":[]}}]],
+    [[["x","y","z"],["x","q","z"],[["20","10","Japan"],["10","France","Peru"],["Italy","Peru","Italy"],["Peru","20","Peru"]],[["20","10","Japan"],[" x  y ","France","Peru"],["Italy","Peru",""],["Peru","20","Peru"]]],[{"heads":[[0,0],[1,1],[2,2]],"cols":{"in":0,"out":0},"renamed":1},["20\u000110\u0001Japan\u0001","10\u0001France\u0001Peru\u0001","Italy\u0001Peru\u0001Italy\u0001","Peru\u000120\u0001Peru\u0001"],["20\u000110\u0001Japan\u0001"," x  y \u0001France\u0001Peru\u0001","Italy\u0001Peru\u0001\u0001","Peru\u000120\u0001Peru\u0001"],{"cells":3,"sorted":false,"moved":0,"in":{"rows":0,"cols":0},"out":{"rows":0,"cols":0},"rows":{"from":[0,1,2,3],"near":[1,2],"gone":[],"moved":[]}}]],
+    [[["x","y","z"],["x","y","z"],[["Peru","Chile","20"],["20","20","France"],["10","Peru","10"],["Chile","20","Peru"],["10","Chile","Japan"],["10","Peru","20"]],[["Peru","Chile","20"],["10","Peru","20"],["10","Chile","Japan"],["20","20","France"],["10","Peru","10"],["Chile","20","Peru"]]],[{"heads":[[0,0],[1,1],[2,2]],"cols":{"in":0,"out":0},"renamed":0},["Peru\u0001Chile\u000120\u0001","20\u000120\u0001France\u0001","10\u0001Peru\u000110\u0001","Chile\u000120\u0001Peru\u0001","10\u0001Chile\u0001Japan\u0001","10\u0001Peru\u000120\u0001"],["Peru\u0001Chile\u000120\u0001","10\u0001Peru\u000120\u0001","10\u0001Chile\u0001Japan\u0001","20\u000120\u0001France\u0001","10\u0001Peru\u000110\u0001","Chile\u000120\u0001Peru\u0001"],{"cells":0,"sorted":false,"moved":2,"in":{"rows":0,"cols":0},"out":{"rows":0,"cols":0},"rows":{"from":[0,5,4,1,2,3],"near":[],"gone":[],"moved":[1,2]}}]],
+    [[["x","y","z"],["x","y","z"],[["Spain","Italy","Italy"],["10","20","20"],["10","Peru","Chile"],["Italy","10","Chile"],["Italy","Spain","France"],["20","10","10"]],[["Spain","Italy","Italy"],["10","Peru","Chile"],["Italy","10","Chile"],["Italy","Spain","France"],["20","Spain","10"]]],[{"heads":[[0,0],[1,1],[2,2]],"cols":{"in":0,"out":0},"renamed":0},["Spain\u0001Italy\u0001Italy\u0001","10\u000120\u000120\u0001","10\u0001Peru\u0001Chile\u0001","Italy\u000110\u0001Chile\u0001","Italy\u0001Spain\u0001France\u0001","20\u000110\u000110\u0001"],["Spain\u0001Italy\u0001Italy\u0001","10\u0001Peru\u0001Chile\u0001","Italy\u000110\u0001Chile\u0001","Italy\u0001Spain\u0001France\u0001","20\u0001Spain\u000110\u0001"],{"cells":1,"sorted":false,"moved":0,"in":{"rows":0,"cols":0},"out":{"rows":1,"cols":0},"rows":{"from":[0,2,3,4,5],"near":[4],"gone":[1],"moved":[]}}]],
+    [[["x","y","z"],["x","y","z"],[],[["Italy","Chile","20"]]],[{"heads":[[0,0],[1,1],[2,2]],"cols":{"in":0,"out":0},"renamed":0},[],["Italy\u0001Chile\u000120\u0001"],{"cells":0,"sorted":false,"moved":0,"in":{"rows":1,"cols":0},"out":{"rows":0,"cols":0},"rows":{"from":[-1],"near":[],"gone":[],"moved":[]}}]],
+    [[["x","y","z"],["x","y","z"],[["Italy","Spain","Japan"],["Italy","20","Peru"]],[["10","Spain","Japan"],["Spain","Spain","10"],["Italy","20","Peru"],["20","Chile","Peru"]]],[{"heads":[[0,0],[1,1],[2,2]],"cols":{"in":0,"out":0},"renamed":0},["Italy\u0001Spain\u0001Japan\u0001","Italy\u000120\u0001Peru\u0001"],["10\u0001Spain\u0001Japan\u0001","Spain\u0001Spain\u000110\u0001","Italy\u000120\u0001Peru\u0001","20\u0001Chile\u0001Peru\u0001"],{"cells":1,"sorted":false,"moved":0,"in":{"rows":2,"cols":0},"out":{"rows":0,"cols":0},"rows":{"from":[0,-1,1,-1],"near":[0],"gone":[],"moved":[]}}]],
+    [[["x","y","z"],["x","y","z"],[["Spain","Japan","Peru"],["France","Chile","Japan"],["10","Chile","France"],["10","France","Chile"],["France","France","Italy"],["Japan","Peru","Peru"]],[["Spain","Japan","Peru"],["France","Chile","Japan"],["10","10","Chile"],["France","France","Italy"],["Japan","Peru","Peru"]]],[{"heads":[[0,0],[1,1],[2,2]],"cols":{"in":0,"out":0},"renamed":0},["Spain\u0001Japan\u0001Peru\u0001","France\u0001Chile\u0001Japan\u0001","10\u0001Chile\u0001France\u0001","10\u0001France\u0001Chile\u0001","France\u0001France\u0001Italy\u0001","Japan\u0001Peru\u0001Peru\u0001"],["Spain\u0001Japan\u0001Peru\u0001","France\u0001Chile\u0001Japan\u0001","10\u000110\u0001Chile\u0001","France\u0001France\u0001Italy\u0001","Japan\u0001Peru\u0001Peru\u0001"],{"cells":1,"sorted":false,"moved":0,"in":{"rows":0,"cols":0},"out":{"rows":1,"cols":0},"rows":{"from":[0,1,3,4,5],"near":[2],"gone":[2],"moved":[]}}]],
+    [[["x","y","z"],["x","y","z"],[["Peru","Japan","Spain"],["Italy","Spain","20"],["20","10","20"],["Italy","Spain","Spain"]],[["","7","10"],["Peru","Japan","Spain"],["Japan","France"," x  y "],["Italy","Spain","20"],["20","10","20"],["Italy","Spain","Spain"]]],[{"heads":[[0,0],[1,1],[2,2]],"cols":{"in":0,"out":0},"renamed":0},["Peru\u0001Japan\u0001Spain\u0001","Italy\u0001Spain\u000120\u0001","20\u000110\u000120\u0001","Italy\u0001Spain\u0001Spain\u0001"],["\u00017\u000110\u0001","Peru\u0001Japan\u0001Spain\u0001","Japan\u0001France\u0001 x  y \u0001","Italy\u0001Spain\u000120\u0001","20\u000110\u000120\u0001","Italy\u0001Spain\u0001Spain\u0001"],{"cells":0,"sorted":false,"moved":0,"in":{"rows":2,"cols":0},"out":{"rows":0,"cols":0},"rows":{"from":[-1,0,-1,1,2,3],"near":[],"gone":[],"moved":[]}}]],
+    [[["x","y","z"],["x","y","z"],[["France","France","Japan"],["Italy","10","20"],["Chile","France","20"],["France","Italy","France"],["Spain","10","Spain"],["Chile","Peru","France"],["Italy","10","20"]],[["France","France","Japan"],["30","30","Spain"],["Chile","France","20"],["France","Italy","France"],["Spain","10","Spain"],["Chile","Peru","France"],["Italy","10","20"]]],[{"heads":[[0,0],[1,1],[2,2]],"cols":{"in":0,"out":0},"renamed":0},["France\u0001France\u0001Japan\u0001","Italy\u000110\u000120\u0001","Chile\u0001France\u000120\u0001","France\u0001Italy\u0001France\u0001","Spain\u000110\u0001Spain\u0001","Chile\u0001Peru\u0001France\u0001","Italy\u000110\u000120\u0001"],["France\u0001France\u0001Japan\u0001","30\u000130\u0001Spain\u0001","Chile\u0001France\u000120\u0001","France\u0001Italy\u0001France\u0001","Spain\u000110\u0001Spain\u0001","Chile\u0001Peru\u0001France\u0001","Italy\u000110\u000120\u0001"],{"cells":0,"sorted":false,"moved":0,"in":{"rows":1,"cols":0},"out":{"rows":1,"cols":0},"rows":{"from":[0,-1,2,3,4,5,6],"near":[],"gone":[1],"moved":[]}}]],
+    [[["x","y","z"],["x","q","z"],[["Chile","Chile","Chile"],["20","Spain","10"],["Italy","20","10"],["France","Chile","France"],["France","Chile","France"],["20","Peru","Italy"]],[["Chile","Chile","Chile"],["20","Spain","10"],["Italy","20","10"],["France","Chile"," x  y "],["France","Chile","France"],["20","Peru","Italy"]]],[{"heads":[[0,0],[1,1],[2,2]],"cols":{"in":0,"out":0},"renamed":1},["Chile\u0001Chile\u0001Chile\u0001","20\u0001Spain\u000110\u0001","Italy\u000120\u000110\u0001","France\u0001Chile\u0001France\u0001","France\u0001Chile\u0001France\u0001","20\u0001Peru\u0001Italy\u0001"],["Chile\u0001Chile\u0001Chile\u0001","20\u0001Spain\u000110\u0001","Italy\u000120\u000110\u0001","France\u0001Chile\u0001 x  y \u0001","France\u0001Chile\u0001France\u0001","20\u0001Peru\u0001Italy\u0001"],{"cells":2,"sorted":false,"moved":0,"in":{"rows":0,"cols":0},"out":{"rows":0,"cols":0},"rows":{"from":[0,1,2,3,4,5],"near":[3],"gone":[],"moved":[]}}]]
+  ],
+  "rowKey": [
+    [[[null,"b","a"],0,{"heads":[[0,1],[2,0]],"cols":{"in":0,"out":0},"renamed":0},[null,"=A1",""]],"\u0001a\u0001"],
+    [[["a",null,null],1,{"heads":[[0,1],[2,0]],"cols":{"in":0,"out":0},"renamed":0},null],"\u0001a\u0001"],
+    [[["b","b",5],1,{"heads":[[0,1],[2,0]],"cols":{"in":0,"out":0},"renamed":0},["=B2",null,null]],"\u0001\u0002=B2\u0001"]
+  ],
+  "alikeFaces": [
+    [[{"sheet":{"is":"undefined"},"look":{"hold":1},"checks":{"is":"undefined"},"kinds":{"is":"undefined"}},{"sheet":{"cw":[0,1]},"look":{"is":"undefined"},"checks":null,"kinds":{"a":"sum","b":"dim"}}],false],
+    [[{"sheet":{"v":1},"look":{"is":"undefined"},"checks":[1],"kinds":{"is":"undefined"}},{"sheet":{"a":1,"b":2},"look":{"is":"undefined"},"checks":null,"kinds":{"is":"undefined"}}],false],
+    [[{"sheet":{"f":[[0,0,{"a":2,"b":1}]]},"look":{"hold":1},"checks":null,"kinds":{"a":"sum","b":"dim"}},{"sheet":{"f":[[0,1,{"b":1}]]},"look":{"hold":1},"checks":{"is":"undefined"},"kinds":{"b":"dim","a":"sum"}}],false],
+    [[{"sheet":{"cw":[1,[2,{"a":1,"b":0}]]},"look":{"is":"undefined"},"checks":[1],"kinds":{"a":"sum","b":"dim"}},{"sheet":{"cw":[1,[2,{"a":1,"b":0}]]},"look":{},"checks":null,"kinds":{"b":"dim","a":"sum"}}],false],
+    [[{"sheet":{"is":"undefined"},"look":{"is":"undefined"},"checks":{"is":"undefined"},"kinds":{"a":"sum","b":"dim"}},{"sheet":{"n":4,"m":3},"look":{"is":"undefined"},"checks":{"is":"undefined"},"kinds":{"b":"dim","a":"sum"}}],true],
+    [[{"sheet":{"tb":{}},"look":{},"checks":[1],"kinds":{"b":"dim","a":"sum"}},{"sheet":{"hr":null},"look":{},"checks":[1],"kinds":{"b":"dim","a":"sum"}}],true],
+    [[{"sheet":{"at":[0,1,2]},"look":{},"checks":{"is":"undefined"},"kinds":{"a":"sum","b":"dim"}},{"sheet":{"cw":[0,1]},"look":{"is":"undefined"},"checks":{"is":"undefined"},"kinds":{"b":"dim","a":"sum"}}],false],
+    [[{"sheet":{"v":1},"look":{},"checks":null,"kinds":{"b":"dim","a":"sum"}},{"sheet":{"hr":null},"look":{},"checks":null,"kinds":{"a":"sum","b":"dim"}}],true],
+    [[{"sheet":{"cw":[0,0]},"look":{"hold":1},"checks":{"is":"undefined"},"kinds":{"b":"dim","a":"sum"}},{"sheet":{"is":"undefined"},"look":{"hold":1},"checks":null,"kinds":{"a":"sum","b":"dim"}}],true],
+    [[{"sheet":{"n":4,"m":3},"look":{},"checks":{"is":"undefined"},"kinds":{"b":"dim","a":"sum"}},{"sheet":{"at":[0,1,2]},"look":{"is":"undefined"},"checks":{"is":"undefined"},"kinds":{"b":"dim","a":"sum"}}],true]
+  ]
+}
