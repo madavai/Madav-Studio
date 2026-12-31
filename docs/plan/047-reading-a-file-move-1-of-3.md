@@ -1,7 +1,7 @@
 # 47. Reading a file: move 1 of 3
 
-- State: Ready
-- When: Next
+- State: Building
+- When: Now
 - Agreed: 29 December 2026, "yes"
 - Stage: 3. The ground is drawn out
 - Waits for: 45
@@ -18,10 +18,10 @@ The move list:
    Put into `packages/ground-reading/src/tabletools-pasted-cells.ts`.
 3. Take `old-studio/templates/deckin.js`, lines 16-133 (about 118 lines): text and web page read into plain slides, and which kind a file is.
    Put into `packages/ground-reading/src/deckin-text-web-page.ts`.
-4. Take `old-studio/templates/formula.for-ground-reading.js`: a file's formula taken in. Step 45 cut it out of `formula.js` (lines 1889-2050, 2167-2179 of that file as it was read).
+4. Take `old-studio/templates/formula.js`: what is left of it for this part, a file's formula taken in and why one keeps the file's figure. Step 45 left it there and made no file of its own for it (lines 1889-2050, 2167-2179 of that file as it was read).
    Put into `packages/ground-reading/src/formula-file-taken.ts`.
    This file changed after it was read: find the stretch by what it does, not by the line numbers.
-5. Take `old-studio/templates/formula.for-ground-reading.js`: the language a workbook writes months in. Step 45 cut it out of `formula.js` (lines 2051-2159 of that file as it was read).
+5. Take `old-studio/templates/formula.js`: what is left of it for this part, the language a workbook writes months in. Step 45 left it there (lines 2051-2159 of that file as it was read).
    Put into `packages/ground-reading/src/formula-language-workbook-writes.ts`.
    This file changed after it was read: find the stretch by what it does, not by the line numbers.
 

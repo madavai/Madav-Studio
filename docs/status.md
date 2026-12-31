@@ -11,8 +11,8 @@ It is for agents. The owner reads his own page, which takes "In one line" and "W
 
 ## In one line
 
-Stage 3, the ground is drawn out, is being built: 16 of its 35 moves are merged, nine of them on 31 December, the sheet's own rules whole among them; nothing a person sees has changed.
-The moved scripts are short again (step 310): the page weighs 6,311 KB before the first screen and the old limit of 6,430 KB holds. The formula engine is in review; the fifth move of Counting is being built.
+Stage 3, the ground is drawn out, is being built: 17 of its 35 moves are merged, ten of them on 31 December, the sheet's own rules and the formula engine among them; nothing a person sees has changed.
+The moved scripts are short again (step 310): the page weighs 6,311 KB before the first screen and the old limit of 6,430 KB holds. Three moves are being built: the fifth of Counting, the last of Formulas and the first of Reading a file.
 
 ## Which build
 
@@ -40,25 +40,22 @@ Model: `claude-fable-5-2`.
   Step 310 (pull request 136, `a58b2f0`): the bridge writes every made script in older words (`tools/bridge-older.mjs`), so the page shortens them again:
     `beforeAppKB` 6,457.4 to 6,311.2, the limit 6,430 again (decision 91 is fulfilled). A made script that stays long must stand on the short list of `apps/bridge/test/shortened.test.ts`.
     A check that looks in a made script for what must not be there can go blind when the words change: every reviewer lays the fault in and does not go by which checks are red.
+  The formula engine (pull request 139, `88e369b`): step 45 is Done. `formulaEngine(ask)` whole in `packages/ground-formulas/src/formula.ts`, with how TEXT writes (decision 93); links and a file's formula taken in stay in `formula.js` for their steps. `beforeAppKB` on `main` 6,312.8 of 6,430.
 - The notes of each part that has moved, for whoever moves the next: `docs/reference/notes/` (`ground-figures`, `ground-counting`, `ground-words`, `ground-sheet`, `the-bridge`).
 
 ## Running
 
 How many workers build at once is the coordinator's to decide, up to five, whenever it is safe (the owner, decision 94): no move before the one it waits for is merged, no two workers in the same files. Today that gives two or three. `CLAUDE.md` is not changed.
 Workers and reviewers each `claude-opus-5-6` at `xhigh`.
-Next to start, at the engine's merge: the last move of Formulas and the first of Reading a file. `main` is at `a58b2f0` and these papers.
+Three moves are open: the fifth of Counting, the last of Formulas and the first of Reading a file; whichever merges first, the others join. `main` is at `88e369b` and these papers.
 
-- Step 42, the fifth and last move of Counting (eight small files, about 460 lines): branch `claude/step-42-counting-move-5-of-5`, brief `docs/briefs/042-counting-move-5-of-5.md`; started once this paper is on `main`. It takes the 15 lines for eleven checks from the comment on pull request 134.
-- Step 45, the second move of Formulas, in two pull requests. The first is merged: pull request 132, `6002c69` (`morefns`, `fillfns`, `fpicks`, `fhow`; signed for rows 2 to 5; its worker and reviewer are finished).
-  The engine, row 1, goes to a new worker (the lock allows one branch a session), now that the sheet's last cut is on `main`: branch `claude/step-45-formulas-move-2-of-3-2`. Its worker: `session_01R7sWULMxKS6uJzoiuBvo7i` since 31 December, 15:09 UTC;
-  Plan accepted (one piece, `formulaEngine(ask)` whole into `formula.ts`, joined to the made script `cells-table-rules.js`; three calendar lines stay word for word).
-  Pull request 139 (draft; it takes `main` with the shortening in, lays its reviewer's lines, and is marked ready). Reviewer `session_01R7sWUK43mFzLF17KTK3NP7` since 31 December, 16:33 UTC.
-  It adds about 1.4 KB before the first screen. By the coordinator's word `units()`, `late()` and `rules()` are handed in by name as questions. Row 7 of the first move of figures (how TEXT writes) stays inside the engine (decision 93): put that step's row right at the merge.
-  Its programs stand in two comments on pull request 132, "For the worker of the engine: the programs that cut it": run on that day's `main` they make it anew (247 of 247 statements the same; 473,000 formulas, 878,000 questions, none differs).
-  Measured: 45.8 KB before the first screen, no script file. Not done: tests, old programs, counts, older checks' lines, the browser. The stricter clock check of `values-alone.test.ts` refuses four of its lines (named in the first comment).
-  Decided for its brief (section 7 of `docs/briefs/045-formulas-move-2-of-3.md`): the lines that stay (links, a workbook's formulas taken in, their languages) stay inside `formula.js`, as in the moves before; no file of their own is made.
-  At its merge the rows of the first move of Links and of Reading a file, which name `formula.for-ground-links.js` and `formula.for-ground-reading.js`, are put right in the form `Take \`old-studio/templates/formula.js\`: what is left of it, ...`;
-  so are the rows of five later moves that name files the fourth move of Counting did not make (`pivot.for-ground-values.js` and the like).
+- Step 42, the fifth and last move of Counting (eight small files, about 460 lines): branch `claude/step-42-counting-move-5-of-5`, brief `docs/briefs/042-counting-move-5-of-5.md`, worker `session_01R7sWUN2gkSWckSRGeTp7Zz` since 31 December, 17:07 UTC;
+  plan accepted (no script file added; a period in words moves with `periods.js` into Counting, `had` moves inside `figures.ts`).
+  It takes the 15 lines for eleven checks from the comment on pull request 134.
+- Step 46, the last move of Formulas (`wired.js`, one whole file, about 75 lines): branch `claude/step-46-formulas-move-3-of-3`, brief `docs/briefs/046-formulas-move-3-of-3.md`; started once this paper is on `main`.
+- Step 47, the first move of Reading a file, a new part `packages/ground-reading` (five pieces: two of the canvas, `deckin.js`, two of `formula.js`): branch `claude/step-47-reading-a-file-move-1-of-3`, brief `docs/briefs/047-reading-a-file-move-1-of-3.md`; started once this paper is on `main`.
+- Where a later step's row names a file for another part's stretch (`*.for-*.js`) that was never made, the row is put right when that step's brief is written, in the form `Take \`<the old file>\`: what is left of it, ...` (`tools/move.test.mjs` holds the form).
+  Done for the rows of `formula.js`; open for the rows that name stretches of the fourth and fifth moves of Counting and of later moves.
 - After each merge of a move every other open move joins `names.json` with `--write --with`; at each merge: the step's papers, the rows its reviewer handed over into `docs/reference/checks-that-hold-less.md`, the report from a branch that holds all of `main`, the owner's link,
   archive worker and reviewer.
 - Found on the way, by the worker of the shortening: two blocks of the walk are red on `main` itself (`6002c69`): `check-served.js` 939 and 3546, whose helper on line 419 takes the moved `kpiHost()` in a downloaded file for a name of the app.

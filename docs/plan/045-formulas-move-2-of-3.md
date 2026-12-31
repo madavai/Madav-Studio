@@ -1,6 +1,6 @@
 # 45. Formulas: move 2 of 3
 
-- State: Building
+- State: Done
 - When: Now
 - Agreed: 29 December 2026, "yes"
 - Stage: 3. The ground is drawn out
@@ -80,7 +80,9 @@ None.
 
 - Row 3 (`fpicks.js`), in part: a formula written into a spreadsheet file (`fmOut`, `fmDayed`, `fileMeta` and what they ask) stays, because it belongs to Hand on, as the plan's own row says; with it the lines that hang the picks. With step 107, which takes it.
 - Row 5 (`fhow.js`), in part: two lines stay, which make it once and hand its sentences to the app's dictionary. With step 76, which takes `fcard.js`.
-- Rows 2 and 4 moved whole; the one call of each (`morefns-handed.js`, `fillfns-handed.js`) goes with the engine. Row 1, the engine, is the second pull request.
+- Rows 2 and 4: the one call of each (`morefns-handed.js`, `fillfns-handed.js`) stays, because it must run when the later script has been read, and a part reaches no shared name. With step 167, which takes the bridge away.
+- Row 1 (`formula.js`), in part: a term that names another source or tab stays, because it belongs to Links. With step 54, which takes it.
+- Row 1 (`formula.js`), in part: a file's formula taken in, why one keeps the file's figure, and the language a workbook writes its months in stay, because they belong to Reading a file. With step 47, which takes them.
 
 ### Turned down, and why
 
@@ -102,3 +104,10 @@ None.
   Every statement of the four files the same but for what is handed in. 14 older checks, all "check behind", none holding less after their lines. One gap found and closed in the same push: the 29 prefixes of CONVERT each have a kept question now (4 were seen before).
   `values-alone.test.ts`: a calendar is allowed and a clock refused, only as `Date.UTC(...)`, the one form the code uses. Before the first screen 6,404.8 KB on both sides; after it +38.0 KB; 118 script files.
   Not done by the reviewer: the counts of `test_budgets` by hand (GitHub's is green), the worker's 14 pressed points, 5 of its 14 blocks of the walk.
+- 31 December 2026, the reviewer of pull request 139 (`session_01R7sWUK43mFzLF17KTK3NP7`), who did not build it: **step 45 signed for row 1**, on `487f108`; merged as `88e369b`. The step is Done.
+  "Every statement of the engine is `main`'s own but for what is handed in, by a program of the reviewer's. Old beside new: 227,000 formulas over all functions, 26,600 stories of acts on living sheets, the calendar and the clock about each change of the clock in eight time zones: no answer differs.
+  In the browser beside `main`: 21 pressed points right on both; a source with 20 formulas (RAND, TODAY and NOW among them) kept by each build and opened by the other, a slide's table shown and presented, the Formula card, a dashboard,
+  a downloaded dashboard and a downloaded presentation: the same words and pictures, nothing said, though the mark of the rules changed."
+  Older checks: 23 files, all "check behind". Of 22 faults the reviewer laid, nine stayed green with the worker's lines and all are red with the reviewer's. No check holds less. `values-alone` allows `new Date(DAY0 + days * 864e5)` closed at once and nothing wider.
+  Before the first screen 6,311.2 to 6,312.8 KB; 119 script files; each downloaded file +1.6 KB; one nudge 29,773 on both. How TEXT writes (row 7 of the first move of figures) moved inside the engine (decision 93). `units()`, `late()` and `rules()` are handed in by name.
+  Not done by the reviewer: the full walk or any block of it; 18 of its 21 points ran before step 310 was in. Known: WEEKDAY's own 1e-9 is seen by no check tried; 2,739 of 11,107 single breaks are seen by no kept question of the part.
