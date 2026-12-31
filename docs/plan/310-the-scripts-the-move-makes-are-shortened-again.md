@@ -1,6 +1,6 @@
 # 310. The scripts the move makes are shortened again
 
-- State: Building
+- State: Done
 - When: Now
 - Agreed: 31 December 2026, "Raise to 6,600, shorten beside it"
 - Stage: 3. The ground is drawn out
@@ -64,3 +64,17 @@ Decision 91. The first measure, by the worker of the second move of Formulas: a 
 `old-studio/engine/build/shrink.py`, `apps/bridge/src/index.ts`, `tools/bridge.mjs`, `old-studio/tools/perf/budgets.json` ("page", `beforeAppKB`), `old-studio/tests/test_split.py`.
 
 ## Tried
+
+- 31 December 2026, the reviewer of pull request 136 (`session_01R7sWUNcawsuw4JMvcH3VLy`), who did not build it: **step 310 signed** on `ccca385`; merged as `a58b2f0`.
+  "The home, 12 dashboards, their 12 data sources, the presentation, its show and the editing screens were opened in the Studio before and after, French and Spanish too: the same words and the same pictures.
+  A dashboard and a presentation were downloaded and pressed through: the same, and lighter.
+  A source with 24 formulas, kept by the one, opened in the other and back: the same figures. The page weighs 6,311 KB before the first screen, 146 KB less, and the limit of 6,430 KB holds.
+  One made script stays long, with its reason. 45 faults were laid into the parts. The older checks see each one that `main` sees, but two:
+  a rule of a capability, and a field for a name, where the two halves stand on either side of an arrow. They never saw those in an old script either." (The last two sentences are the reviewer's own correction of its first wording.)
+  The rewriting is the same program: 75 of 76 made scripts by a second compiler, the page's text 76 of 76; 60,371 calls with every read compared in order, none differs; 35,892 names hang the same on the bridge, also with the newest browser functions taken away.
+  The reviewer read the new program as an adversary and found one gap no script meets (a `const` written to, an arrow with no `;` after it): closed, with two more of the same kind the worker found.
+  Known and stated in the file: a function called before a name it reads is made is not refused; no made script has one.
+  Older checks: seven files behind, none shows the work wrong. Three of the builder's own lines would have lost faults seen today; the reviewer's stand. The 14 lines that read a made script alone were tried with faults: all red. `test_frame` 42 did go blind; line 28 sees it again.
+  The whole page 13,633 to 13,379 KB; a downloaded dashboard and presentation each lighter. No check holds less than before the moves.
+  Less than on `main` only: two rules of `test_core_engine` count an arrow as a function now, as in every old script; three searches of the walk (`check-served.js` 19777, 25338, 25393) were read, no fault laid in.
+  Not checked: Firefox and WebKit; the full walk.
