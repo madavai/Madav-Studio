@@ -12,3 +12,4 @@ export { howFormulasWork, type HowAsk, type HowSaid } from './fhow.ts';
 export { fillingFunctions } from './fillfns.ts';
 export { formulaPicks, type Inner, type PicksAsk, type PicksSaid } from './fpicks.ts';
 export { laterFunctions, type LaterAsk } from './morefns.ts';
+export { wired, type Calc, type Wired, type Wiring } from './wired.ts';

@@ -7,10 +7,10 @@ A file is moved by this list, never by a guess. Made in step 4, on 28 December 2
 
 | What | How many |
 |---|---|
-| Rows, one a file of `git ls-files old-studio` | 2,264: the 2,183 of the copy, two that step 9 made, and two that step 10 made, and 4 that step 30 cut out, and 2 that step 31 cut out, and 4 that step 38 cut out, and 9 that step 32 cut out, and 10 that step 33 cut out, and 10 that step 34 cut out, and 2 that step 43 cut out, and 8 that step 39 cut out, and 2 that step 57 cut out, and 1 that step 35 cut out, and 1 that step 36 made, and 4 that step 37 cut out, and 6 that step 44 cut out, and 9 that step 40 cut out, and 2 that step 45 made, and 3 that step 41 cut out |
-| Files that go to a part of the three tiers or to what runs | 410 |
+| Rows, one a file of `git ls-files old-studio` | 2,265: the 2,183 of the copy, two that step 9 made, and two that step 10 made, and 4 that step 30 cut out, and 2 that step 31 cut out, and 4 that step 38 cut out, and 9 that step 32 cut out, and 10 that step 33 cut out, and 10 that step 34 cut out, and 2 that step 43 cut out, and 8 that step 39 cut out, and 2 that step 57 cut out, and 1 that step 35 cut out, and 1 that step 36 made, and 4 that step 37 cut out, and 6 that step 44 cut out, and 9 that step 40 cut out, and 2 that step 45 made, and 3 that step 41 cut out, and 1 that step 46 cut out |
+| Files that go to a part of the three tiers or to what runs | 411 |
 | Files whose place is asked and not yet answered | 0 |
-| Files that have moved | 85 |
+| Files that have moved | 87 |
 
 ## How to read a row
 
@@ -1734,7 +1734,8 @@ No row says "asked" today. A place that turns out uncertain later is asked, and 
 | `templates/views/sheet.js` | Draws the page of any dashboard made from a file: hands its data to the engine, adds joined sources, places the page's tools and makes its spreadsheet file. | `packages/process-dashboard` | `ground-counting`: figures of a joined source (lines 10-30) (moved, step 40); `ground-keeping`: the name a page's answers are kept under (lines 31-53); `tool-hand-on`: its rows as a spreadsheet (lines 78-95) | no; read again |
 | `templates/watch.js` | The rules for a data source that follows a folder or a file in a drive: which file is newest, what is told, what is used by itself, what is refused. | `packages/tool-bring-in` | none | no |
 | `templates/win.js` | The one window of the app: its head, its foot, its cross, full screen, how it shuts, and the back arrow when one window came from another. | `packages/tool-screen` | none | no |
-| `templates/wired.js` | Makes controllers follow each other by a formula, such as price times volume: moving one moves the result, moving the result moves the one that gives way. | `packages/ground-formulas` | none | no |
+| `templates/wired-controllers-follow-formula.js` | Cut out of `wired.js`: controllers that follow each other by a formula. | `packages/ground-formulas` | none | step 46, to `packages/ground-formulas/src/wired.ts` |
+| `templates/wired.js` | Makes controllers follow each other by a formula, such as price times volume: moving one moves the result, moving the result moves the one that gives way. | `packages/ground-formulas` | none | step 46, to `packages/ground-formulas/src/wired.ts`; one line stays, which hangs it on the shared name |
 | `templates/working-said-sentences.js` | Cut out of `working.js`: the working said in sentences. | `packages/ground-words` | none | step 35, to `packages/ground-words/src/working-said-sentences.ts` |
 | `templates/working.js` | Hold a press, or the key W, and every figure on the page shows a card saying where it comes from: file, rows, sum, filters. | `packages/object-chart` | `ground-words`: the working said in sentences (lines 17-35) (moved, step 35) | no |
 | `templates/workspace.js` | Describes everything a person keeps as one document, for backup and restore. It also holds the home's folders, the bin, and the rule for unused sources. | `packages/ground-keeping` | `apps/studio`: the home's folders and where a document stands (lines 88-197); `process-data-source`: which unused sources are set aside (lines 235-283) | no |

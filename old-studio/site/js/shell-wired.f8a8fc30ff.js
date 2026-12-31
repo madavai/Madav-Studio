@@ -1,0 +1,22 @@
+
+(function(){"use strict";var d=function(a){return(typeof a==="object"||typeof a==="function")&&a!==null};function l(h,g,a){if(!d(h))throw new Error("The bridge (".concat(a.from,"): the old shared name is not there."));var e=Object.keys(g);for(var b=0;b<e.length;b+=1){var name=e[b];if(!a.carried.includes(name)&&!a.dropped.includes(name)){throw new Error("The bridge (".concat(a.from,'): "').concat(name,'" is not on the list of what existed. The bridge only carries what existed: nothing new is written against it.'));}}
+var f=a.carried.slice().sort(function(a,b){return a.split(".").length-b.split(".").length||(a<b?-1:a>b?1:0)});for(var c=0;c<f.length;c+=1)p(h,g,a,f[c]);}
+function p(i,g,f,name){if(!Object.prototype.hasOwnProperty.call(g,name)||g[name]===void 0){throw new Error("The bridge (".concat(f.from,'): "').concat(name,'" is still asked for by an old script, and the moved part does not offer it.'));}
+var b=name.split(".");var h=b.pop();var c=i;for(var a=0;a<b.length;a+=1){var e=c[b[a]];if(!d(e)&&f.where.includes(name))return;if(!d(e)){throw new Error("The bridge (".concat(f.from,'): "').concat(name,'" cannot be hung, because "').concat(b.slice(0,a+1).join("."),'" is not there yet. What offers it must stand earlier in the page.'));}
+c=e;}
+c[h]=g[name];}
+var k=["slider","dial","stepper"];var c=5;var j=/^[A-Za-z0-9_-]{1,40}$/;var i=/^=[A-Za-z0-9_.,+\-*\/^()<>=&%" ]{1,200}$/;var f=["A1","B1","C1","D1","E1"];var a=[["mul","*","\xD7"],["add","+","+"],["sub","-","\u2212"],["div","/","\xF7"]];function b(a){return!!a&&typeof a==="object"&&!Array.isArray(a);}
+function n(a,g,self){if(!b(a)||typeof a.fm!=="string")return void 0;var f=a.fm.replace(/\s+/g," ").trim();if(!i.test(f))return void 0;var e=(Array.isArray(a["in"])?a["in"]:[]).filter(function(a,c,b){return typeof a==="string"&&j.test(a)&&a!==self&&b.indexOf(a)===c&&(!Array.isArray(g)||g.indexOf(a)>=0);}).slice(0,c);if(e.length<2)return void 0;var d=Math.round(+a.gw);if(!(d>=0&&d<e.length))d=0;return{fm:f,"in":e,gw:d};}
+function h(e,b){var d=a.filter(function(a){return a[0]===e;})[0]||a[0];b=Math.max(2,Math.min(c,Math.round(+b)||2));return"="+f.slice(0,b).join(d[1]);}
+function r(c,d){var b="";a.forEach(function(a){if(!b&&h(a[0],d)===String(c).replace(/\s+/g,""))b=a[0];});return b;}
+function t(e,d){var b=String(e||"").replace(/^=/,""),c=Array.isArray(d)?d:[];a.forEach(function(a){if(a[1]!=="+")b=b.split(a[1]).join(" "+a[2]+" ");else b=b.split("+").join(" + ");});return b.replace(/\b([A-E])1\b/g,function(d,b){var a=b.charCodeAt(0)-65;return c[a]?String(c[a]):d;}).replace(/\s+/g," ").trim();}
+function m(b){var a=Math.round(+b*1e9)/1e9;return{t:isFinite(a)?a.toFixed(9).replace(/\.?0+$/,""):""};}
+function e(e,h,g){if(!b(e)||typeof g!=="function")return NaN;var c=(Array.isArray(h)?h:[]).slice(0,e["in"].length).map(m);while(c.length<f.length)c.push({t:""});c.push({fm:e.fm,t:""});var a=null;try{a=g({rows:[c]});}catch(b){a=null;}
+var d=a&&a[0]&&a[0][c.length-1];return d&&typeof d.v==="number"&&isFinite(d.v)?d.v:NaN;}
+function g(d,a){var c=+d.lo,b=+d.hi;if(!isFinite(a))return void 0;if(isFinite(c)&&a<c)a=c;if(isFinite(b)&&a>b)a=b;return d.ck==="stepper"?Math.round(a):Math.round(a*1e6)/1e6;}
+function o(k,f,i,j){var d=(Array.isArray(k)?k:[]).filter(function(a){return b(a)&&typeof a.id==="string";}),a={},c={};d.forEach(function(b){a[b.id]=b;});var h=function(b){return b===f?+i:+(a[b]||{}).at;};d.forEach(function(q){var d=q.wf;if(!b(d)||!Array.isArray(d["in"]))return;if(d["in"].indexOf(f)>=0){var x=g(q,e(d,d["in"].map(h),j));if(x!==void 0&&x!==+q.at)c[q.id]=x;return;}
+if(q.id!==f)return;var s=d["in"][d.gw||0],o=a[s];if(!o)return;var v=+o.lo,u=+o.hi,y=+i;if(!(isFinite(v)&&isFinite(u)&&u>v&&isFinite(y)))return;var r=function(b){var a=d["in"].map(function(a){return a===s?b:h(a);});return e(d,a,j)-y;};var l=v,m=u,k=r(l),n=r(m),z=Math.abs(k)<=Math.abs(n)?l:m;if(isFinite(k)&&isFinite(n)&&k*n<=0){for(var A=0;A<60;A++){var w=(l+m)/2,p=r(w);if(!isFinite(p))break;if(k*p<=0){m=w;n=p;}else{l=w;k=p;}}
+z=Math.abs(k)<=Math.abs(n)?l:m;}
+var t=g(o,z);if(t!==void 0&&t!==+o.at)c[s]=t;});return c;}
+var s={KINDS:k,OPS:a,NIN:c,clean:n,make:h,opOf:r,words:t,value:e,follow:o};var q={cutWiredControllersFollowFormula:{wired:s}};l(typeof window!=="undefined"?window.PORTAL=window.PORTAL||{}:globalThis.PORTAL=globalThis.PORTAL||{},q,{"from":"apps/bridge/src/carried/wired-controllers-follow-formula.ts","carried":["cutWiredControllersFollowFormula"],"dropped":[],"where":[]});})();
+PORTAL.wired=PORTAL.cutWiredControllersFollowFormula.wired;
