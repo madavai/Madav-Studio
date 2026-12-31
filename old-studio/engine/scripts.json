@@ -14,7 +14,7 @@
     { "what": "templates/shell.html: a script's tag, its id, its place on the page, and what stands beside the files in it", "why": "Between the scripts stand data blocks, the marks of the page and lines of code of its own. A new script gets its tag there by hand; the check says when the two orders differ." },
     { "what": "templates/shell.html: the four stylesheets", "why": "They are no scripts, and two of them stand on the page twice, once for the shell and once for the pages." },
     { "what": "templates/shell/views.js: the ids of the scripts marked asked; engine/build/split.py: the ids shell-app and shell-words", "why": "views.js decides while the app runs whether a file holds what asks for one. split.py says which scripts wait for the first screen. Both name a script's id, never a file, so a file that moves does not touch them (tests/test_slice.py and tests/test_split.py hold them)." },
-    { "what": "engine/build/portal.py: RULED, the eight files whose text marks the rules", "why": "It says which files hold the rules a kept source was worked out by, no order and no place. The step that moves one of the eight decides on it." }
+    { "what": "engine/build/portal.py: RULED, the nine files whose text marks the rules", "why": "It says which files hold the rules a kept source was worked out by, no order and no place. The step that moves one of the eight decides on it." }
   ],
   "nobodyDeclares": [],
   "page": [
