@@ -308,6 +308,7 @@ PORTAL.register.take(
 /*@include scrolly.js*/
 </script>
 <script id="shell-working">
+/*@include working-said-sentences.js*/
 /*@include working.js*/
 </script>
 <script id="shell-ideas">
@@ -380,6 +381,7 @@ PORTAL.register.take(
 /*@include filelook.js*/
 </script>
 <script id="shell-app" data-part>
+/*@include shell-speak-rules.js*/
 /*@include shell.js*/
 </script>
 <!-- after the shell too (step WL1): what the first screen never asks for, before the blocks (a file's icons are gathered from what stands before ic-data); a press that needs one waits for it (PORTAL.late.ask) -->
@@ -424,6 +426,7 @@ PORTAL.register.take(
 /*@include fpicks-functions-do-examples.js*/
 /*@include fpicks.js*/
 /*@include fcard.js*/
+/*@include fwords-french-spanish.js*/
 /*@include fwords.js*/
 /*@include fhow-sentences-parts-remedies.js*/
 /*@include fhow.js*/
@@ -464,6 +467,7 @@ PORTAL.register.take(
 <!-- the app's words in French and Spanish (step SZ1): after what the first screen in English needs and before all the rest, so a first screen in French or Spanish (it waits for them, `begin`) stands as soon as before; at the web address this one script after the shell is read where it stands (engine/build/split.py, SOON) -->
 <script id="shell-words" data-part>
 /*@include shell/languages.js*/
+/*@include shell-words.js*/
 </script>
 <!-- a downloaded dashboard's viewer (step WL1): text read only when a file is written, so it comes after the shell's blocks, and before the waiting scripts: named first, those would share a slow line with what the first screen needs; asked before it has come, PORTAL.late.comes says it will, and what writes the file waits (PORTAL.late.of) -->
 <script type="text/plain" id="viewer-slice">@@slice@@</script>
@@ -543,6 +547,7 @@ PORTAL.help.take(
 /*@include chartcards.js*/
 </script>
 <script id="shell-present" data-part>
+/*@include present-words-french-spanish.js*/
 /*@include present.js*/
 </script>
 <script id="shell-panel" data-part>

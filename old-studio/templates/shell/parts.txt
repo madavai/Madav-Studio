@@ -32,6 +32,8 @@ decks.js
 archive.js
 # languages: how the app speaks one; its words (languages.js beside this) are the script `shell-words`, after the first screen (step SZ1)
 speak.js
+# the notes for the speaker and the story, a caption a page: each browser keeps them, a file carries them (cut out of shell/speak.js, step 37)
+speak.for-process-presentation.js
 # a presentation brought in from a file, templates and the Templates screen, saving as a template, a slide file on any slide
 templates.js
 # each person's own work in their object of the shared store (step SC-store with DM1)

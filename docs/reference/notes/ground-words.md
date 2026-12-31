@@ -118,3 +118,71 @@ Only what is new beside the two moves above.
 ### The time it took
 
 About an hour and a quarter in one session, 29 December 2026, part of it beside step 302. The pieces were written and compared in the first quarter of it. The rest was proof.
+
+## Moves 4 to 6 of 6 (steps 35 to 37), the last of this part
+
+Only what is new beside the moves above.
+
+### How the five rows went
+
+| Row | What was done |
+|---|---|
+| **35, 1**, `working.js` | By hand: `say`, `rows` and the list `HOW` moved as `workSay`, `workRows`, `WORK_HOW`. The hold, its card and its timing are the screen, and stay. |
+| **36, 1**, `shell/languages.js` | By hand, whole. The made script has the old name, so a check that reads the file by its name still finds it. The one call that hands the lists over stands alone in `templates/shell-words.js`, right after it in the same script. |
+| **37, 1**, `fwords.js` | By hand: its lists moved, its two calls stay at their moment. There are two, and the order counts: a later word takes the place of an earlier one. |
+| **37, 2**, `shell/speak.js` | By hand, in part: how a text is said moved as `speaker` (`src/speak.ts`). Below: what stays, and why. |
+| **37, 3**, `present/words.js` | By hand: its lists moved, the call stays. |
+
+The program refused all five. Its sentence for `languages.js` and `fwords.js` ("neither its door nor the shared name says that anything is asked of it") means: the script calls, and is never called.
+
+### What stays in `speak.js`, and why
+
+| What | Why it cannot be in the ground |
+|---|---|
+| The watcher (`trText`, `trAttr`, `trTree`, `watch`, `held`, `tSays`) | It reads and writes the page's texts and hovers |
+| Whose words stand where (`OWNS`, `ownAt`), `like`, `told` | They walk the page's elements |
+| `langSet`, the language kept in the browser, the page's `lang` mark | They ask the browser's store and the document |
+| `lang`, the language in use | `shared.js` and `slides.js` read this one name. The speaker asks for it each time, so there is one |
+| `PORTAL.shell.lang` itself | It puts the two halves together |
+
+They go with the shell. `speak.for-process-presentation.js` (notes and captions) waits for step 141; it is a part of the shell's script still, and the built page was the same byte for byte after that cut.
+
+### What the next one has to know
+
+- **A piece that remembers something moves as a maker.** `speaker({ now, words })` gives a set of functions round one memory, and the old file makes one. Nothing stands at the top of the file that remembers, so the ground stays clean of it.
+- **What a place answers is handed in as a thing with one question**: `{ matches }` for where a text stands, `{ has }` for whose words they are. The part never sees an element.
+- **How to know that it is the same**: the TypeScript was made from the old lines by a program that adds types alone. Take the types off with the builder, and compare name by name: 41 of 41 pieces of the speaker are the very same statements. The list of words differs from the old file in 22 of 3,610 lines, all of them types and names.
+- **The doors caught a name that was taken**: `RULES` is `documents.js`'s. All parts of a joined script share one function, and a second `var` of one name would have replaced it without a word. Run `python3 -m engine.doors` before anything else.
+- **A made script can stand in the tag of the script that asks it**, before it. The page may have 120 script files (`tools/perf/budgets.json`) and has 117. A tag of its own for each made script would soon reach that.
+- **A new name for the bridge's list**: the list takes a name only from an old script that hangs it. For a whole file that offered none, write the hanging line into the old file first, `node tools/bridge.mjs --write`, then carry it.
+- **`node tools/move.mjs 36 --only mark`** marks the row of `languages.js` rightly. The rows of step 37 were written by hand: it would mark `speak.js` whole.
+- **Two holes stood in the app's list** (`, ,`). The dictionary passes over a hole; they are left out.
+- **`PORTAL.words` was not touched.** No row names it. The part gets it handed in, and `ingest.js` hands its worker the same text as before.
+
+### Strict
+
+None of the five said `"use strict"` but `working.js`. The pieces write only to what they made themselves, and none asks for `this`: strict changes nothing in them.
+
+### Size
+
+`shell-words` grew by 63 KB (6 in a hundred): each accent is written as a sign, and a made script is not shortened. A downloaded presentation grew by 70 KB of 6.6 MB, a downloaded dashboard by nothing.
+
+### Which old checks need what
+
+| It loads or reads | It needs |
+|---|---|
+| `working.js` | `working-said-sentences.js` before it |
+| `shell/languages.js`, to have the lists handed over | `shell-words.js` right after it |
+| `shell/speak.js` | `shell-speak-rules.js` before it |
+| `fwords.js` | `fwords-french-spanish.js` before it |
+| The French or Spanish in the text of `languages.js` or `fwords.js` | `packages/ground-words/src/languages.ts`, `fwords.ts`: in a made script an accent is a sign. English is found in both |
+
+**A check that reads every file names none**, so a search for a file's name does not find it. `tests/test_names.py` was missed that way: it knows allowed sentences by their letters, and did not know them again in a made script. It reads the parts themselves now.
+A check that reads the words with `JSON.parse` and passes over what it cannot read loses the French without a word (`check-fhow` did, and was red only for two words of a beginner).
+
+- **A name made for the bridge can meet a check's own search word.** The walk's block SF2 plants notes named "Said…" and looked for any such word in a downloaded file. It found `cutFiltersFilterSaidWords` and `cutPivotSaidSentences`, and was red from steps 32 and 33 on. No unit check showed it: only the walk. It looks for its own five notes now.
+- **The name of a carried file follows the file's own name, without its folder**: `shell/languages.js` is `cutLanguages`. `tools/move.test.mjs` holds it.
+
+### The time it took
+
+About an hour and a quarter in one session, on 30 and 31 December 2026, with a pause between. The pieces were written and compared in the first half. The rest was proof.

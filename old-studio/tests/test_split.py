@@ -130,10 +130,10 @@ class Split(unittest.TestCase):
             self.assertEqual(order, sorted(order))
         self.assertEqual(split.SOON, ("shell-words",))
         self.assertRegex(self.page, r'<script id="shell-words" data-part src="js/shell-words\.[0-9a-f]{10}\.js"></script>', "read where it stands")
-        word = '["Last 3 months","'
+        word = re.compile(r'\["Last 3 months",\s*"')
         script = lambda i: re.search(r'<script id="%s" data-part>(.*?)</script>' % i, self.one, re.S).group(1)
-        self.assertIn(word, script("shell-words"))
-        self.assertNotIn(word, script("shell-app"))
+        self.assertRegex(script("shell-words"), word)
+        self.assertNotRegex(script("shell-app"), word)
         self.assertIn('lang === "en" ? 0 : PORTAL.late.of("shell-words")', (ROOT / "templates" / "shell" / "shared.js").read_text(encoding="utf-8"), "a first screen in French or Spanish waits for its words")
 
     @unittest.skipUnless(browser(), "Node, Playwright or its browser is not installed")

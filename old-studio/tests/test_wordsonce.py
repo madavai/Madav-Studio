@@ -23,18 +23,17 @@ HANDED = re.compile(r"\.lang\.more\(\[\n(.*?)\n\s*\]\s*[,)]", re.S)
 def lists():
     """Each list of the dictionary as (where, its text, the line it begins at)."""
     out = []
-    t = (T / "shell" / "languages.js").read_text(encoding="utf-8")
-    a = t.index("  var WORDS = [")
-    out.append(("shell/languages.js", t[a:t.index("\n  ];", a)], t.count("\n", 0, a) + 1))
+    t = (ROOT.parent / "packages" / "ground-words" / "src" / "languages.ts").read_text(encoding="utf-8")
+    a = t.index("  let WORDS: Said[] = [")
+    out.append(("languages.ts", t[a:t.index("\n  ];", a)], t.count("\n", 0, a) + 1))
     for p in sorted(T.rglob("*.js")):
         t = p.read_text(encoding="utf-8")
         for m in HANDED.finditer(t):
             out.append((p.relative_to(T).as_posix(), m.group(1), t.count("\n", 0, m.start(1)) + 1))
-    for name in ("gridsheet-french-spanish.ts", "filterways-words-french-spanish.ts", "tcards-french-spanish-words.ts", "tguide-sentences-search-words.ts", "quickbar-sentences-three-languages.ts",
-                 "sortcard-sentences-three-languages.ts", "sourceout-sentences-french-spanish.ts", "sourcepaper-sentences-french-spanish.ts", "versdiff-sentences-three-languages.ts"):      # moved into a part (steps 32 to 34): the first list of the file
-        t = (ROOT.parent / "packages" / "ground-words" / "src" / name).read_text(encoding="utf-8")
-        a = t.index(": readonly Said[] = [")
-        out.append((name, t[a:t.index("\n];", a)], t.count("\n", 0, a) + 1))
+    for p in sorted((ROOT.parent / "packages" / "ground-words" / "src").glob("*.ts")):      # moved into a part (steps 32 to 37): every list of every file
+        t = p.read_text(encoding="utf-8")
+        for m in re.finditer(r": readonly Said\[\] = \[\n(.*?)\n\];", t, re.S):
+            out.append((p.name, m.group(1), t.count("\n", 0, m.start(1)) + 1))
     return out
 
 
@@ -56,8 +55,8 @@ class WordsOnce(unittest.TestCase):
 
     def test_every_list_is_read(self):
         where = [w for w, _, _ in lists()]
-        self.assertEqual(where[0], "shell/languages.js")
-        for name in ("tcards-french-spanish-words.ts", "tguide-sentences-search-words.ts", "gridsheet-french-spanish.ts", "filterways-words-french-spanish.ts", "quickbar-sentences-three-languages.ts", "fwords.js"):
+        self.assertEqual(where[0], "languages.ts")
+        for name in ("tcards-french-spanish-words.ts", "tguide-sentences-search-words.ts", "gridsheet-french-spanish.ts", "filterways-words-french-spanish.ts", "quickbar-sentences-three-languages.ts", "fwords.ts", "present-words.ts"):
             self.assertIn(name, where, "a part's own words, handed in as it is read")
         self.assertGreater(sum(len(TRIPLE.findall(t)) for _, t, _ in lists()), 6000)
 

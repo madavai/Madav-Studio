@@ -111,7 +111,7 @@ test('a file that gets another name in the one list gets it in every list made f
 test('a part cut free of its joined script: its row moves to a script of its own, and its line leaves the made list', () => {
   const c = copy();
   const list = JSON.parse(c.text('engine/scripts.json'));
-  const shell = list.page.find((s) => s.script === 'shell-app').files[0];
+  const shell = list.page.find((s) => s.script === 'shell-app').files.find((f) => f.file === 'shell.js');
   const at = shell.parts.findIndex((p) => p.file === 'shell/speak.js');
   list.page.splice(list.page.findIndex((s) => s.script === 'shell-app'), 0, { script: 'shell-speak', files: shell.parts.splice(at, 1) });
   c.put('engine/scripts.json', JSON.stringify(list));
