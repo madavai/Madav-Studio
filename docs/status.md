@@ -12,7 +12,8 @@ It is for agents. The owner reads his own page, which takes "In one line" and "W
 ## In one line
 
 Stage 3, the ground is drawn out, is being built: 7 of its 35 moves are merged, in four new parts, and nothing a person sees has changed.
-Four parts are being moved side by side; step 39 is merged, and step 35 to step 37, step 43 and step 57 are built and in review. Of your five observations, the list of rows that stayed and "Done in part" are merged (step 305); the helpers' count is on your page and needs one mend (step 307).
+Four parts are being moved side by side; step 39 and step 57 are merged, and step 35 to step 37 and step 43 have passed or nearly passed their reviews.
+Of your five observations, the list of rows that stayed and "Done in part" are merged (step 305); the helpers' count is on your page and needs one mend (step 307).
 
 ## Which build
 
@@ -42,12 +43,10 @@ Paused on the owner's word on 30 December, 02:30 UTC (credits); restarted on his
 The first worker of step 43's second cut (`session_01R7sWUKEQcdeXdDgTVN5sG4`) would not carry on without the owner's word in its own session; it had pushed nothing, is archived,
 and a second session builds its accepted plan since 31 December, 00:25 UTC.
 What was decided on the plans: step 43, the smaller cut (the carried half, `cells.js` 144-1952), the left-out half a third cut.
-Step 57: rows 1 and 2 are built (`2db0129`); row 3 (`register.json`) moves last, a commit of its own (decision 82): 32 older checks need a path, 6 need more, each named for the reviewer.
 Step 307 stays Building after its merge: its count of "cut" names cannot go down and cannot reach zero, and the helpers' numbers can go stale unseen (its step, "Tried"). A second worker mends both; not started yet.
 **Where the coordinator stands, 31 December, 02:33 UTC** (its memory is at 96% before its one compaction; after it, read this first):
 `main` is at `54341e1` (pull request 114, papers). The owner's page is at version `1798684314-3ac3`. No papers pull request is open; this branch, `claude/papers-after-39`, waits for the next merged step.
-- Pull request 110, step 57: the worker (`session_01R7sWUNZHFconBXerpm41kA`) mends the nudge (it must count `main`'s 29,765), applies the decided lines (the "Check behind" comment stands, 49 files),
-  takes `main` in with `--write --with`, pushes once and sends the head; then its reviewer looks at the difference, signs, and it is merged when GitHub is green.
+- Pull request 110, the switchboard, is merged (31 December, 03:50 UTC, `89fd9c8`), signed after its mend; no row stays. Pull requests 115 and 116 take it in with `--write --with` before they merge.
 - Pull request 115, step 35 to step 37: each step signed on `4b72aae` for the moved work (written on the steps, with "Rows that stay"), not passed yet for four gaps.
   The reviewer posts the "Check behind" comment (20 files, `check-served.js` for the walk's block SF2 among them) and sends the worker its lines; the worker pushes once and sends the head; the reviewer signs that push.
   At its merge: the three steps become Done. One nudge counts 29,773 on it, 227 under the ceiling. It and pull request 110 both change `check-core.mjs`, `check-register.mjs` and `check-working.mjs`: whichever merges second joins them by hand.
@@ -62,7 +61,6 @@ Step 307 stays Building after its merge: its count of "cut" names cannot go down
 
 Built and in review since 31 December, 01:10 UTC, each reviewer `claude-opus-5-6`:
 pull request 113, the second move of Counting, is merged (31 December, 02:11 UTC): rows 1 and 9 stay, and of row 4 `perLaid`; every other open move takes its `names.json` in with `bridge.mjs --write --with`.
-Pull request 110, step 57, reviewer `session_01R7sWUKtZnwS7k7PCGtqgzn`: not passed yet. `tests/test_budgets.py` is red because of the move (30,157 calls for one nudge of a slide, the ceiling 30,000, `main` 29,765): the work is wrong, the worker mends it.
 `main` is only 235 calls under that ceiling: every move says what it adds to a nudge.
 Pull request 115, step 35 with step 36 and step 37, and pull request 116, step 43's second cut (page +45 KB), are built and in review since 02:12 UTC: reviewers `session_01R7sWUMspTSyYnwMvzTVLxV` (115) and `session_01R7sWUMJawGzydnAjSxhioz` (116).
 Each reviewer sends the text of its "Check behind" comment, one line a file; the coordinator posts it.
@@ -75,7 +73,6 @@ The fourth, decision 62 against decision 80, is answered by the rulebook since p
 - Step 43, the sheet's own rules, the second cut, worker `session_01R7sWUNKmALsXTPbLFcXor9`: branch `claude/step-43-the-sheet-s-own-rules-are-drawn-out-2`, brief `docs/briefs/043-the-sheet-s-own-rules-are-drawn-out.md`.
   Its first cut is merged (pull request 103). It goes into the same made script, so that no older check is touched twice. The step is Done when both cuts are merged. The worker may propose a smaller cut where the whole is not sure.
 - Step 35, with step 36 and step 37, the last three moves of Words, worker `session_01R7sWUKaXLDPjutVYBDmH3v`: branch `claude/step-35-words-move-4-of-6`, brief `docs/briefs/035-words-move-4-of-6.md`.
-- Step 57, the switchboard, worker `session_01R7sWUNZHFconBXerpm41kA`: branch `claude/step-57-the-switchboard-moves`, brief `docs/briefs/057-the-switchboard-moves.md`.
 
 ## What comes next
 
