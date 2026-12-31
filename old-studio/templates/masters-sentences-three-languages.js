@@ -1,33 +1,36 @@
 // Made by tools/bridge.mjs from apps/bridge/src/carried/masters-sentences-three-languages.ts: not written by hand. It hangs what the moved part offers on the old shared name.
-(() => {
+(function() {
   "use strict";
   // apps/bridge/src/index.ts
-  var isHolder = (x) => (typeof x === "object" || typeof x === "function") && x !== null;
+  var isHolder = function(x) { return (typeof x === "object" || typeof x === "function") && x !== null };
   function carry(shared, offered, list) {
-    if (!isHolder(shared)) throw new Error(`The bridge (${list.from}): the old shared name is not there.`);
-    for (const name2 of Object.keys(offered)) {
+    if (!isHolder(shared)) throw new Error("The bridge (".concat(list.from, "): the old shared name is not there."));
+    var offers = Object.keys(offered);
+    for (var i = 0; i < offers.length; i += 1) {
+      var name2 = offers[i];
       if (!list.carried.includes(name2) && !list.dropped.includes(name2)) {
-        throw new Error(`The bridge (${list.from}): "${name2}" is not on the list of what existed. The bridge only carries what existed: nothing new is written against it.`);
+        throw new Error("The bridge (".concat(list.from, '): "').concat(name2, '" is not on the list of what existed. The bridge only carries what existed: nothing new is written against it.'));
       }
     }
-    const order2 = [...list.carried].sort((a, b) => a.split(".").length - b.split(".").length || (a < b ? -1 : a > b ? 1 : 0));
-    hang: for (const name2 of order2) {
-      if (!Object.prototype.hasOwnProperty.call(offered, name2) || offered[name2] === void 0) {
-        throw new Error(`The bridge (${list.from}): "${name2}" is still asked for by an old script, and the moved part does not offer it.`);
-      }
-      const steps = name2.split(".");
-      const last = steps.pop();
-      let holder = shared;
-      for (const [i, step] of steps.entries()) {
-        const next = holder[step];
-        if (!isHolder(next) && list.where.includes(name2)) continue hang;
-        if (!isHolder(next)) {
-          throw new Error(`The bridge (${list.from}): "${name2}" cannot be hung, because "${steps.slice(0, i + 1).join(".")}" is not there yet. What offers it must stand earlier in the page.`);
-        }
-        holder = next;
-      }
-      holder[last] = offered[name2];
+    var order2 = list.carried.slice().sort(function(a, b) { return a.split(".").length - b.split(".").length || (a < b ? -1 : a > b ? 1 : 0) });
+    for (var i2 = 0; i2 < order2.length; i2 += 1) hang(shared, offered, list, order2[i2]);
+  }
+  function hang(shared, offered, list, name2) {
+    if (!Object.prototype.hasOwnProperty.call(offered, name2) || offered[name2] === void 0) {
+      throw new Error("The bridge (".concat(list.from, '): "').concat(name2, '" is still asked for by an old script, and the moved part does not offer it.'));
     }
+    var steps = name2.split(".");
+    var last = steps.pop();
+    var holder = shared;
+    for (var i = 0; i < steps.length; i += 1) {
+      var next = holder[steps[i]];
+      if (!isHolder(next) && list.where.includes(name2)) return;
+      if (!isHolder(next)) {
+        throw new Error("The bridge (".concat(list.from, '): "').concat(name2, '" cannot be hung, because "').concat(steps.slice(0, i + 1).join("."), '" is not there yet. What offers it must stand earlier in the page.'));
+      }
+      holder = next;
+    }
+    holder[last] = offered[name2];
   }
 
   // packages/ground-counting/src/masters.ts
@@ -349,7 +352,7 @@
     function ready(list, kept) {
       kept = ask.clean(kept);
       var L = ask.listed(list, kept).map(function(nm, i) {
-        return { name: nm, i, t: [], h: [], f: "", s: false, k: "", plain: null };
+        return { name: nm, i: i, t: [], h: [], f: "", s: false, k: "", plain: null };
       }), at2 = /* @__PURE__ */ new Map(), took = /* @__PURE__ */ new Map();
       L.forEach(function(e) {
         at2.set(e.name, e);
@@ -357,10 +360,10 @@
       kept.took.forEach(function(p) {
         took.set(p[0], p[1]);
       });
-      return { list: L, at: at2, took, left: new Set(kept.left), kept, by: [], near: null, seen: /* @__PURE__ */ new Map() };
+      return { list: L, at: at2, took: took, left: new Set(kept.left), kept: kept, by: [], near: null, seen: /* @__PURE__ */ new Map() };
     }
     function row(v, state, to, how2, others, was) {
-      var r = { name: v.name, n: v.n, ix: v.ix, state, to: to || "", how: how2 || "", others: others || [] };
+      var r = { name: v.name, n: v.n, ix: v.ix, state: state, to: to || "", how: how2 || "", others: others || [] };
       if (was) r.was = was;
       return r;
     }
@@ -480,7 +483,7 @@
       return out;
     }
     function tally(rows, values) {
-      var out = { rows, n: rows.length, empty: 0, same: 0, took: 0, left: 0, sure: 0, likely: 0, none: 0 };
+      var out = { rows: rows, n: rows.length, empty: 0, same: 0, took: 0, left: 0, sure: 0, likely: 0, none: 0 };
       rows.forEach(function(r) {
         out[r.state]++;
       });
@@ -528,23 +531,23 @@
       kept.took.forEach(function(p) {
         if (!inList || inList.has(p[1])) Object.defineProperty(map, p[0], { value: p[1], enumerable: true, writable: true, configurable: true });
       });
-      return { kind: "group", of: kept.of, map, rest: "" };
+      return { kind: "group", of: kept.of, map: map, rest: "" };
     }
     return {
       FORMS: FORMS.concat(DOTTED),
       LANGS: ask.words.MASTER_LANGS,
-      is,
-      mark,
-      column,
+      is: is,
+      mark: mark,
+      column: column,
       names: names2,
-      can,
-      how,
-      ready,
-      some,
-      propose,
-      again,
-      addable,
-      group,
+      can: can,
+      how: how,
+      ready: ready,
+      some: some,
+      propose: propose,
+      again: again,
+      addable: addable,
+      group: group,
       say: ask.words.masterSay
     };
   }
@@ -661,39 +664,39 @@
       hasAs: "La lista ya tiene este nombre, escrito {to}."
     }
   };
-  var has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
-  var arr = (v) => Array.isArray(v) ? v : [];
-  var name = (v) => typeof v === "string" ? v : typeof v === "number" && isFinite(v) ? String(v) : v && typeof v === "object" && !Array.isArray(v) ? name(v.name) : "";
-  var text = (v, n2) => name(v).replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim().slice(0, n2);
+  var has = function(o, k) { return Object.prototype.hasOwnProperty.call(o, k) };
+  var arr = function(v) { return Array.isArray(v) ? v : [] };
+  var name = function(v) { return typeof v === "string" ? v : typeof v === "number" && isFinite(v) ? String(v) : v && typeof v === "object" && !Array.isArray(v) ? name(v.name) : "" };
+  var text = function(v, n2) { return name(v).replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim().slice(0, n2) };
   function masterLang(o) {
     return o && MASTER_LANGS.indexOf(o.lang) >= 0 ? o.lang : "en";
   }
   function masterFill(t, v) {
-    return t.replace(/\{(\w+)\}/g, (m, k) => has(v, k) ? String(v[k]) : m);
+    return t.replace(/\{(\w+)\}/g, function(m, k) { return has(v, k) ? String(v[k]) : m });
   }
   function masterSay(what, v, o) {
     o = o || {};
-    const la = masterLang(o), W = MASTER_WORDS[la], count2 = typeof o.count === "function" ? o.count : (n2) => String(n2), li = text(o.list, 80) || W.list;
-    const s = (n2, forms) => masterFill(forms[n2 === 1 || la === "fr" && n2 === 0 ? 0 : 1], { n: count2(n2), list: li });
+    var la = masterLang(o), W = MASTER_WORDS[la], count2 = typeof o.count === "function" ? o.count : function(n2) { return String(n2) }, li = text(o.list, 80) || W.list;
+    var s = function(n2, forms) { return masterFill(forms[n2 === 1 || la === "fr" && n2 === 0 ? 0 : 1], { n: count2(n2), list: li }) };
     if (what === "why") {
-      const h = typeof v === "string" ? v : v && v.how;
+      var h = typeof v === "string" ? v : v && v.how;
       return has(W.why, h) ? W.why[h] : "";
     }
     if (what === "state") return v && has(W.state, v.state) ? W.state[v.state] : "";
     if (what === "none") return v && v.was ? masterFill(W.gone, { was: v.was, list: li }) : masterFill(W.none, { list: li });
     if (what === "head") {
       v = v || {};
-      const n2 = v.n | 0;
+      var n2 = v.n | 0;
       if (!n2) return W.noNames;
-      const line2 = [s(n2, W.found), s(v.same | 0, W.theSame)];
+      var line2 = [s(n2, W.found), s(v.same | 0, W.theSame)];
       if (v.took | 0) line2.push(s(v.took | 0, W.accepted));
       if (v.left | 0) line2.push(s(v.left | 0, W.leftN));
       return line2.concat([s((v.sure | 0) + (v.likely | 0), W.proposed), s(v.none | 0, W.noMatch)]).join(" \xB7 ");
     }
     if (what === "again") {
       v = v || {};
-      const parts = [s(arr(v.holds).length, W.holds)];
-      const rights = new Set(arr(v.gone).map((p) => Array.isArray(p) ? p[1] : p)).size;
+      var parts = [s(arr(v.holds).length, W.holds)];
+      var rights = new Set(arr(v.gone).map(function(p) { return Array.isArray(p) ? p[1] : p })).size;
       if (rights) parts.push(s(rights, W.goneN));
       if (arr(v.anew).length) parts.push(s(v.anew.length, W.anew));
       if (arr(v.fresh).length) parts.push(s(v.fresh.length, W.fresh));
@@ -704,7 +707,7 @@
 
   // apps/bridge/src/carried/masters-sentences-three-languages.ts
   var names = {
-    cutMastersSentencesThreeLanguages: { mastersRules, MASTER_LANGS, MASTER_WORDS, masterLang, masterFill, masterSay }
+    cutMastersSentencesThreeLanguages: { mastersRules: mastersRules, MASTER_LANGS: MASTER_LANGS, MASTER_WORDS: MASTER_WORDS, masterLang: masterLang, masterFill: masterFill, masterSay: masterSay }
   };
 
   // apps/bridge/src/the-bridge.ts

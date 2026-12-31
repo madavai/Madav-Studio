@@ -1059,7 +1059,7 @@
     "pageKB": 6000,
     "inlineScriptKB": 60,
     "scriptFiles": 120,
-    "beforeAppKB": 6600,
+    "beforeAppKB": 6430,
     "afterAppKBMin": 5200,
     "afterAppPageKBMin": 600
   }

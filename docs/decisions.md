@@ -125,3 +125,6 @@ A big one, hard to undo or long discussed, has a page with its reasons in `docs/
 90. 31 December 2026: a highly critical fault found on the way is mended earlier only on the owner's word: "Only on my word".
 91. 31 December 2026: the page's weight before the first screen had grown from 6,227 KB to 6,405 KB over stage 3, and the sheet's last cut landed at 6,437 KB over a limit of 6,430 KB. "Raise to 6,600, shorten beside it".
     The limit (`beforeAppKB`) is 6,600 KB until step 310 is merged, which shortens the made scripts and puts it back to 6,430 KB. No move raises it further.
+92. 31 December 2026: two parts of the full walk are red on `main` because the walk's own helper is behind (the app is right). It is mended at the end of stage 3, before the stage's walk, not now: "End of stage". It is step 312.
+93. 31 December 2026, by the coordinator, told to the owner: the lines that say how TEXT writes a figure (row 7 of the first move of figures)
+    stay inside the formula engine in `packages/ground-formulas`, not in `packages/ground-figures` as the plan named: only the engine uses them, and two parts would have handed each other their rules in a ring.

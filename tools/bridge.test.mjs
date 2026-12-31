@@ -134,7 +134,7 @@ test('the proof: an old script gets the moved function through the bridge, and t
   const script = fs.readFileSync(path.join(dir, OLD, 'sums.js'), 'utf8');
   assert.match(script, /^\/\/ Made by tools\/bridge\.mjs from apps\/bridge\/src\/carried\/sums\.ts/);
   assert.equal(page(dir, ['boot.js', 'sums.js', 'asks.js']), BEFORE, 'after the move, the made script stands where the old one stood');
-  assert.equal(page(dir, ['boot.js', 'sums.js', 'asks.js'], 'PORTAL.sums.add.toString()'), '(a, b) => a + b', 'and what the old script calls is the moved function');
+  assert.equal(page(dir, ['boot.js', 'sums.js', 'asks.js'], 'PORTAL.sums.add.toString()'), 'function(a, b) { return a + b }', 'and what the old script calls is the moved function');
   assert.doesNotMatch(fs.readFileSync(path.join(dir, 'apps/bridge/src/moved/sums.ts'), 'utf8'), /PORTAL|window/, 'the moved part does not know the shared name');
   assert.deepEqual(await bridgeProblems(dir), [], 'and the check holds the made script up to date');
   assert.deepEqual(readNames(path.join(dir, OLD), ['sums']).names.get('sums'), { offers: [], asks: ['asks.js'] }, 'a made script is no old script: it offers nothing in the reading');

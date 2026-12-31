@@ -1,33 +1,36 @@
 // Made by tools/bridge.mjs from apps/bridge/src/carried/pivot-said-sentences.ts: not written by hand. It hangs what the moved part offers on the old shared name.
-(() => {
+(function() {
   "use strict";
   // apps/bridge/src/index.ts
-  var isHolder = (x) => (typeof x === "object" || typeof x === "function") && x !== null;
+  var isHolder = function(x) { return (typeof x === "object" || typeof x === "function") && x !== null };
   function carry(shared, offered, list) {
-    if (!isHolder(shared)) throw new Error(`The bridge (${list.from}): the old shared name is not there.`);
-    for (const name of Object.keys(offered)) {
+    if (!isHolder(shared)) throw new Error("The bridge (".concat(list.from, "): the old shared name is not there."));
+    var offers = Object.keys(offered);
+    for (var i = 0; i < offers.length; i += 1) {
+      var name = offers[i];
       if (!list.carried.includes(name) && !list.dropped.includes(name)) {
-        throw new Error(`The bridge (${list.from}): "${name}" is not on the list of what existed. The bridge only carries what existed: nothing new is written against it.`);
+        throw new Error("The bridge (".concat(list.from, '): "').concat(name, '" is not on the list of what existed. The bridge only carries what existed: nothing new is written against it.'));
       }
     }
-    const order2 = [...list.carried].sort((a, b) => a.split(".").length - b.split(".").length || (a < b ? -1 : a > b ? 1 : 0));
-    hang: for (const name of order2) {
-      if (!Object.prototype.hasOwnProperty.call(offered, name) || offered[name] === void 0) {
-        throw new Error(`The bridge (${list.from}): "${name}" is still asked for by an old script, and the moved part does not offer it.`);
-      }
-      const steps = name.split(".");
-      const last = steps.pop();
-      let holder = shared;
-      for (const [i, step] of steps.entries()) {
-        const next = holder[step];
-        if (!isHolder(next) && list.where.includes(name)) continue hang;
-        if (!isHolder(next)) {
-          throw new Error(`The bridge (${list.from}): "${name}" cannot be hung, because "${steps.slice(0, i + 1).join(".")}" is not there yet. What offers it must stand earlier in the page.`);
-        }
-        holder = next;
-      }
-      holder[last] = offered[name];
+    var order2 = list.carried.slice().sort(function(a, b) { return a.split(".").length - b.split(".").length || (a < b ? -1 : a > b ? 1 : 0) });
+    for (var i3 = 0; i3 < order2.length; i3 += 1) hang(shared, offered, list, order2[i3]);
+  }
+  function hang(shared, offered, list, name) {
+    if (!Object.prototype.hasOwnProperty.call(offered, name) || offered[name] === void 0) {
+      throw new Error("The bridge (".concat(list.from, '): "').concat(name, '" is still asked for by an old script, and the moved part does not offer it.'));
     }
+    var steps = name.split(".");
+    var last = steps.pop();
+    var holder = shared;
+    for (var i = 0; i < steps.length; i += 1) {
+      var next = holder[steps[i]];
+      if (!isHolder(next) && list.where.includes(name)) return;
+      if (!isHolder(next)) {
+        throw new Error("The bridge (".concat(list.from, '): "').concat(name, '" cannot be hung, because "').concat(steps.slice(0, i + 1).join("."), '" is not there yet. What offers it must stand earlier in the page.'));
+      }
+      holder = next;
+    }
+    holder[last] = offered[name];
   }
 
   // packages/ground-counting/src/pivot.ts
@@ -48,7 +51,7 @@
         }
       }
       if (unit2) for (i = 0; i < n2; i++) v[i] = Math.round(v[i] * S);
-      return { v, has, unit: unit2, gaps: held < n2 };
+      return { v: v, has: has, unit: unit2, gaps: held < n2 };
     }
     function pairs(every, pair) {
       var a = new Array(every.length), b = new Array(every.length), i, p;
@@ -71,7 +74,7 @@
       }
       var out = new Int32Array(G.at.length);
       for (i = 0; i < out.length; i++) out[i] = G.at[i] < 0 ? -1 : to[G.at[i]];
-      return { at: out, keys };
+      return { at: out, keys: keys };
     }
     function bins(col, w) {
       var n2 = col.v.length, at2 = new Int32Array(n2), keys = [], seen = /* @__PURE__ */ new Map(), s = col.unit ? ask.exact().S : 1, whole2 = true, i, b, g, x;
@@ -97,7 +100,7 @@
         }
         at2[i] = g;
       }
-      return { at: at2, keys, whole: whole2 && w % 1 === 0 };
+      return { at: at2, keys: keys, whole: whole2 && w % 1 === 0 };
     }
     function step(lo, hi) {
       var span = hi - lo || Math.abs(hi) || 1, p = Math.pow(10, Math.floor(Math.log(span / 8) / Math.LN10)), f = span / 8 / p;
@@ -137,7 +140,7 @@
         return moves(x) ? b : a;
       });
       on.all = a;
-      return { ln: Int32Array.from(out), on };
+      return { ln: Int32Array.from(out), on: on };
     }
     function some(v, m) {
       var n2 = m.length, o = Object.assign({}, v, { on: m }), i;
@@ -225,7 +228,7 @@
         }
         var lines = new Int32Array(n2);
         for (i = 0; i < N; i++) lines[at2[i]]++;
-        return { at: at2, n: n2, nA: A.n, nB, idx, ka, kb, lines, vals: [], A, B };
+        return { at: at2, n: n2, nA: A.n, nB: nB, idx: idx, ka: ka, kb: kb, lines: lines, vals: [], A: A, B: B };
       }
       function occOf(Pr) {
         if (!Pr.occ) {
@@ -264,7 +267,7 @@
           lines[t] += Fp.lines[s];
           to[x2] = t;
         }
-        return { at: null, n: n2, nA: A.n, nB, idx, ka, kb, lines: dense ? lines : Int32Array.from(lines), vals: [], A, B, from: Fp, to, occ: Int32Array.from(mine) };
+        return { at: null, n: n2, nA: A.n, nB: nB, idx: idx, ka: ka, kb: kb, lines: dense ? lines : Int32Array.from(lines), vals: [], A: A, B: B, from: Fp, to: to, occ: Int32Array.from(mine) };
       }
       function atOf(Pr) {
         if (Pr.at) return Pr.at;
@@ -289,7 +292,7 @@
         return o;
       }
       function fill0(Pr, v, vi2) {
-        var n2 = Pr.n, at2 = null, col = v.v, has = v.has, ag = v.ag, o = { ag }, i, j, s, y, d2;
+        var n2 = Pr.n, at2 = null, col = v.v, has = v.has, ag = v.ag, o = { ag: ag }, i, j, s, y, d2;
         if (v.g) {
           var none = v.none == null ? -1 : v.none;
           if (ag !== "diff") {
@@ -395,7 +398,7 @@
         if (Pr.vals[vi2]) return Pr.vals[vi2];
         var v = V[vi2], ag = agOf(vi2), w;
         for (w = 0; w < vi2; w++) if (V[w] && Pr.vals[w] && V[w].on === v.on && agOf(w) === ag && (v.g ? V[w].g === v.g : !V[w].g && V[w].v === v.v && V[w].has === v.has && !!V[w].unit === !!v.unit)) return Pr.vals[vi2] = Pr.vals[w];
-        return Pr.vals[vi2] = fill(Pr, Object.assign({}, v, { ag }), vi2);
+        return Pr.vals[vi2] = fill(Pr, Object.assign({}, v, { ag: ag }), vi2);
       }
       function up(Pr, f2) {
         var n2 = Pr.n, occ = Pr.from.occ, to = Pr.to, m = occ.length, o = { ag: f2.ag }, x2, t, y;
@@ -532,7 +535,7 @@
           }
           at2[i] = id;
         }
-        var L = Ls[d2] = { n: par.length, par, key, at: at2, F: G, up: prev, e };
+        var L = Ls[d2] = { n: par.length, par: par, key: key, at: at2, F: G, up: prev, e: e };
         var cut = !cols && d2 === nr && nr > 1 && pv.cut ? pv.cut : 0;
         if (!(e.top || e.min != null || cut) || !pv.v.length || cut && L.n <= cut + 1) return;
         var val = new Array(L.n), rootL = root(), Pr, o;
@@ -612,7 +615,7 @@
           });
         }
       }
-      var W = { pv, n: N, F, nr, nc, R: [root()], C: [root()] }, d;
+      var W = { pv: pv, n: N, F: F, nr: nr, nc: nc, R: [root()], C: [root()] }, d;
       for (d = 1; d <= nr; d++) grow(W.R, d, pv.r[d - 1], F[d - 1], false);
       for (d = 1; d <= nc; d++) grow(W.C, d, pv.c[d - 1], F[nr + d - 1], true);
       var vi, i0, j0;
@@ -699,7 +702,7 @@
           if (away(1, a)) return;
           if (nc > 1) {
             order2(C, 2, kids(C[2])[a], null, true).forEach(function(b) {
-              if (!away(2, b)) out.push({ j: 2, b, up: a });
+              if (!away(2, b)) out.push({ j: 2, b: b, up: a });
             });
             if (pv.sub !== 0) out.push({ j: 1, b: a, sub: true });
           } else out.push({ j: 1, b: a, up: 0 });
@@ -713,7 +716,7 @@
       W.col = function(id) {
         if (id === "*") return { j: 0, b: 0, grand: true };
         var cut = id.indexOf(":"), j = +id.slice(0, cut), b = j >= 1 && j <= nc ? find(W.C[j], id.slice(cut + 1)) : -1;
-        return b < 0 ? null : { j, b };
+        return b < 0 ? null : { j: j, b: b };
       };
       W.folded = function(cols, d2) {
         return !!(cols ? W.C : W.R)[d2 + 1].kept;
@@ -880,7 +883,7 @@
         }
         at2[i] = g;
       }
-      return { at: at2, keys };
+      return { at: at2, keys: keys };
     }
     function fields(A) {
       var PE = ask.periods(), every = A.every;
@@ -945,7 +948,7 @@
           }
           at2[i] = k;
         }
-        return { at: at2, keys };
+        return { at: at2, keys: keys };
       }
       function groupOf(e) {
         return A.once("pvg|" + e.k + "|" + (e.g || "") + "|" + (e.w || ""), function() {
@@ -1003,11 +1006,11 @@
               any = true;
             }
           });
-          if (any) tests.push({ at: G.at, drop });
+          if (any) tests.push({ at: G.at, drop: drop });
         });
         return narrow(ln, tests);
       }
-      return { group: groupOf, line: line2, path, column: col, step: stepOf, narrow: own };
+      return { group: groupOf, line: line2, path: path, column: col, step: stepOf, narrow: own };
     }
     function listed(G) {
       var keys = G.keys.slice();
@@ -1025,34 +1028,34 @@
       };
       return { r: pv.r.map(f), c: pv.c.map(f), v: pv.v, f: pv.f, cut: pv.cut || 0 };
     }
-    return { REST, SEP, CUT, group, column, pairs, regroup, bins, step, narrow, fields, listed, notes: ask.words.pivotNotes, periods, two, work, says: ask.words.pivotSays, narrows: ask.words.pivotNarrows, core };
+    return { REST: REST, SEP: SEP, CUT: CUT, group: group, column: column, pairs: pairs, regroup: regroup, bins: bins, step: step, narrow: narrow, fields: fields, listed: listed, notes: ask.words.pivotNotes, periods: periods, two: two, work: work, says: ask.words.pivotSays, narrows: ask.words.pivotNarrows, core: core };
   }
 
   // packages/ground-words/src/pivot-said-sentences.ts
   function pivotNotes(pv, W) {
-    const out = [];
+    var out = [];
     if (pv.cut && W.folded(false, pv.r.length - 1)) out.push("the " + pv.cut + " largest of " + W.was(false, pv.r.length - 1) + ", the rest together");
-    pv.r.forEach((e, d) => {
+    pv.r.forEach(function(e, d) {
       if (e.top && W.folded(false, d)) out.push((d ? "the " + e.top + " largest of each group" : "the " + e.top + " largest of " + W.was(false, d)) + (e.rest === 0 ? ", the rest not shown" : ", the rest together"));
     });
     return out;
   }
   function pivotValue(x, label, low, as) {
     if (x.uname) return x.uname;
-    const ag = x.k ? x.ag || "count" : x.ag || "";
-    const base = ag === "avg" ? "Average " + low(label) : ag === "count" ? "Count of " + low(label) : ag === "diff" ? "Different " + low(label) : ag === "min" ? "Smallest " + low(label) : ag === "max" ? "Largest " + low(label) : ag === "med" ? "Middle " + low(label) : ag === "sd" ? "Spread of " + low(label) : label;
+    var ag = x.k ? x.ag || "count" : x.ag || "";
+    var base = ag === "avg" ? "Average " + low(label) : ag === "count" ? "Count of " + low(label) : ag === "diff" ? "Different " + low(label) : ag === "min" ? "Smallest " + low(label) : ag === "max" ? "Largest " + low(label) : ag === "med" ? "Middle " + low(label) : ag === "sd" ? "Spread of " + low(label) : label;
     return x.as ? base + ", " + low(as) : base;
   }
   function pivotField(e, label, step, low) {
     return label + (step && step.toLowerCase() !== String(label).toLowerCase() ? ", " + low(step) : "") + (e.w ? ", in steps of " + e.w : "");
   }
   function pivotSays(pv, N) {
-    let out = [];
-    const put = (t, b) => {
+    var out = [];
+    var put = function(t, b) {
       out.push(b ? [t, 1] : [t]);
     };
-    const join = (list, name, sep) => {
-      list.forEach((e, i) => {
+    var join = function(list, name, sep) {
+      list.forEach(function(e, i) {
         if (i) put(sep);
         put(name(e), true);
       });
@@ -1075,18 +1078,18 @@
     return out;
   }
   function pivotNarrows(pv, N) {
-    const out = [], put = (t, b) => {
+    var out = [], put = function(t, b) {
       out.push(b ? [t, 1] : [t]);
     };
-    const only = pv.f.concat(pv.r, pv.c).map((e) => N.only ? N.only(e) : "").filter(Boolean);
+    var only = pv.f.concat(pv.r, pv.c).map(function(e) { return N.only ? N.only(e) : "" }).filter(Boolean);
     if (only.length) {
       put(", only ");
-      only.forEach((t, i) => {
+      only.forEach(function(t, i) {
         if (i) put(" and ");
         put(t, true);
       });
     }
-    pv.r.concat(pv.c).forEach((e) => {
+    pv.r.concat(pv.c).forEach(function(e) {
       if (e.top && (!N.cuts || N.cuts(e))) {
         put(", keeping ");
         put(N.words ? N.words("the " + e.top + " largest") : "the " + e.top + " largest", true);
@@ -1100,7 +1103,7 @@
         put(N.num ? N.num(e.min) : String(e.min), true);
       }
     });
-    (N.own ? N.own() : []).forEach((t) => {
+    (N.own ? N.own() : []).forEach(function(t) {
       put(", where ");
       put(t, true);
     });
@@ -1109,7 +1112,7 @@
 
   // apps/bridge/src/carried/pivot-said-sentences.ts
   var names = {
-    cutPivotSaidSentences: { pivotRules, pivotNotes, pivotValue, pivotField, pivotSays, pivotNarrows }
+    cutPivotSaidSentences: { pivotRules: pivotRules, pivotNotes: pivotNotes, pivotValue: pivotValue, pivotField: pivotField, pivotSays: pivotSays, pivotNarrows: pivotNarrows }
   };
 
   // apps/bridge/src/the-bridge.ts

@@ -1,33 +1,36 @@
 // Made by tools/bridge.mjs from apps/bridge/src/carried/sources-columns-changes-headings.ts: not written by hand. It hangs what the moved part offers on the old shared name.
-(() => {
+(function() {
   "use strict";
   // apps/bridge/src/index.ts
-  var isHolder = (x) => (typeof x === "object" || typeof x === "function") && x !== null;
+  var isHolder = function(x) { return (typeof x === "object" || typeof x === "function") && x !== null };
   function carry(shared, offered, list) {
-    if (!isHolder(shared)) throw new Error(`The bridge (${list.from}): the old shared name is not there.`);
-    for (const name of Object.keys(offered)) {
+    if (!isHolder(shared)) throw new Error("The bridge (".concat(list.from, "): the old shared name is not there."));
+    var offers = Object.keys(offered);
+    for (var i = 0; i < offers.length; i += 1) {
+      var name = offers[i];
       if (!list.carried.includes(name) && !list.dropped.includes(name)) {
-        throw new Error(`The bridge (${list.from}): "${name}" is not on the list of what existed. The bridge only carries what existed: nothing new is written against it.`);
+        throw new Error("The bridge (".concat(list.from, '): "').concat(name, '" is not on the list of what existed. The bridge only carries what existed: nothing new is written against it.'));
       }
     }
-    const order2 = [...list.carried].sort((a, b) => a.split(".").length - b.split(".").length || (a < b ? -1 : a > b ? 1 : 0));
-    hang: for (const name of order2) {
-      if (!Object.prototype.hasOwnProperty.call(offered, name) || offered[name] === void 0) {
-        throw new Error(`The bridge (${list.from}): "${name}" is still asked for by an old script, and the moved part does not offer it.`);
-      }
-      const steps = name.split(".");
-      const last = steps.pop();
-      let holder = shared;
-      for (const [i, step] of steps.entries()) {
-        const next = holder[step];
-        if (!isHolder(next) && list.where.includes(name)) continue hang;
-        if (!isHolder(next)) {
-          throw new Error(`The bridge (${list.from}): "${name}" cannot be hung, because "${steps.slice(0, i + 1).join(".")}" is not there yet. What offers it must stand earlier in the page.`);
-        }
-        holder = next;
-      }
-      holder[last] = offered[name];
+    var order2 = list.carried.slice().sort(function(a, b) { return a.split(".").length - b.split(".").length || (a < b ? -1 : a > b ? 1 : 0) });
+    for (var i3 = 0; i3 < order2.length; i3 += 1) hang(shared, offered, list, order2[i3]);
+  }
+  function hang(shared, offered, list, name) {
+    if (!Object.prototype.hasOwnProperty.call(offered, name) || offered[name] === void 0) {
+      throw new Error("The bridge (".concat(list.from, '): "').concat(name, '" is still asked for by an old script, and the moved part does not offer it.'));
     }
+    var steps = name.split(".");
+    var last = steps.pop();
+    var holder = shared;
+    for (var i = 0; i < steps.length; i += 1) {
+      var next = holder[steps[i]];
+      if (!isHolder(next) && list.where.includes(name)) return;
+      if (!isHolder(next)) {
+        throw new Error("The bridge (".concat(list.from, '): "').concat(name, '" cannot be hung, because "').concat(steps.slice(0, i + 1).join("."), '" is not there yet. What offers it must stand earlier in the page.'));
+      }
+      holder = next;
+    }
+    holder[last] = offered[name];
   }
 
   // packages/ground-counting/src/sources-columns-changes-headings.ts
@@ -293,7 +296,7 @@
       return said2;
     }
     function beside(a, b) {
-      var n = a.length, m = b.length, i = 0, j = 0, pairs = [], res = { pairs, out: 0, in: 0 }, d, t, hit;
+      var n = a.length, m = b.length, i = 0, j = 0, pairs = [], res = { pairs: pairs, out: 0, in: 0 }, d, t, hit;
       while (i < n && j < m) {
         if (a[i] === b[j]) {
           pairs.push([i++, j++]);
@@ -382,7 +385,7 @@
           per[c]++;
         }
       });
-      var out = { cells, rows: rm.out + rm.in, cols: cm.out + cm.in, out: { rows: rm.out, cols: cm.out }, in: { rows: rm.in, cols: cm.in } };
+      var out = { cells: cells, rows: rm.out + rm.in, cols: cm.out + cm.in, out: { rows: rm.out, cols: cm.out }, in: { rows: rm.in, cols: cm.in } };
       if (cells) {
         hb = labelled(hb);
         ha = labelled(ha);
@@ -563,7 +566,7 @@
       });
       return out.length ? { ov: out.sort(function(a, b) {
         return a[0] - b[0] || a[1] - b[1];
-      }), fa } : null;
+      }), fa: fa } : null;
     }
     function sameFormula(a, b) {
       var f = function(t) {
@@ -636,7 +639,7 @@
       for (c = 0; c < w; c++) {
         if (!bare(c) || o.known && o.known(c)) continue;
         if (!o.holds(c)) {
-          out.push({ c, out: true });
+          out.push({ c: c, out: true });
           continue;
         }
         n = c;
@@ -644,7 +647,7 @@
           k = word + " " + ask.colAZ(n++);
         } while (used[k.toLowerCase()]);
         used[k.toLowerCase()] = 1;
-        out.push({ c, name: k });
+        out.push({ c: c, name: k });
       }
       return out;
     }
@@ -740,7 +743,7 @@
           return b[1] - a[1];
         }).slice(0, 3) : top };
       });
-      return { rows: d.rows.length, by, figs };
+      return { rows: d.rows.length, by: by, figs: figs };
     }
     function briefOf(v) {
       if (!v || typeof v !== "object" || !v.figs || typeof v.figs !== "object" || !(v.rows >= 0)) return null;
@@ -754,7 +757,7 @@
           return [text(x[0], 120), x[1]];
         }) };
       });
-      return figs.rows ? { rows: Math.floor(v.rows), by: text(v.by, 40), figs } : null;
+      return figs.rows ? { rows: Math.floor(v.rows), by: text(v.by, 40), figs: figs } : null;
     }
     function rowsOf(d) {
       var r = d && d.rows;
@@ -784,7 +787,7 @@
       var a = n(v.pass), b = n(v.found);
       return a < 0 || b < 0 || !(a + b) ? null : { pass: a, found: b };
     }
-    return { ranges, chosen, hand, perOf, perMade, handKind, isRate, ratio, divided, derive, links, beside, alike, edits, labelled, piled, piledSaid, PILED, PILED_ADD, PILED_DOWN, twins, anewHolds, twinsSaid, headLow, rowsAt, headAt, laidOver, fillsKept, refilled, sameFormula, headFirst, headRow, headless, editsKept, editsSaid, edited, KEEP_MINE, replaceSaid, editedSaid, brief, briefOf, rowsOf, issuesOf, health, healthOf };
+    return { ranges: ranges, chosen: chosen, hand: hand, perOf: perOf, perMade: perMade, handKind: handKind, isRate: isRate, ratio: ratio, divided: divided, derive: derive, links: links, beside: beside, alike: alike, edits: edits, labelled: labelled, piled: piled, piledSaid: piledSaid, PILED: PILED, PILED_ADD: PILED_ADD, PILED_DOWN: PILED_DOWN, twins: twins, anewHolds: anewHolds, twinsSaid: twinsSaid, headLow: headLow, rowsAt: rowsAt, headAt: headAt, laidOver: laidOver, fillsKept: fillsKept, refilled: refilled, sameFormula: sameFormula, headFirst: headFirst, headRow: headRow, headless: headless, editsKept: editsKept, editsSaid: editsSaid, edited: edited, KEEP_MINE: KEEP_MINE, replaceSaid: replaceSaid, editedSaid: editedSaid, brief: brief, briefOf: briefOf, rowsOf: rowsOf, issuesOf: issuesOf, health: health, healthOf: healthOf };
   }
 
   // packages/ground-formulas/src/sources-workbook-formulas.ts
@@ -887,7 +890,7 @@
         if (!Array.isArray(q)) return;
         var t = q[2], si = q[3], m;
         if (si != null) {
-          if (typeof t === "string") first[si] = { r: q[0], c: q[1], t };
+          if (typeof t === "string") first[si] = { r: q[0], c: q[1], t: t };
           else {
             m = first[si];
             t = m ? F.shift("=" + m.t.replace(/^=/, ""), q[0] - m.r, q[1] - m.c) : null;
@@ -930,7 +933,7 @@
       fm.list.forEach(take);
       if (!out.length) return null;
       if (ov.length || lone.length) {
-        var X = ask.cells(), sh1 = X && X.sheet ? X.sheet(tongued(Object.assign({ v: 2, plain: 1, own: "~" }, whole2 ? { rows: whole2.rows, at: whole2.at, n: whole2.n, m: whole2.m } : { rows: typed2 }, { fm: out, fa, ov }), tg)) : null;
+        var X = ask.cells(), sh1 = X && X.sheet ? X.sheet(tongued(Object.assign({ v: 2, plain: 1, own: "~" }, whole2 ? { rows: whole2.rows, at: whole2.at, n: whole2.n, m: whole2.m } : { rows: typed2 }, { fm: out, fa: fa, ov: ov }), tg)) : null;
         lone = lone.concat(ov.filter(function(q) {
           var x = sh1 ? X.result(sh1, q[0], q[1]) : null;
           return !x || !x.box || x.box[0] !== q[2] || x.box[1] !== q[3];
@@ -956,11 +959,11 @@
       out.sort(function(a, b) {
         return a[0] - b[0] || a[1] - b[1];
       });
-      var said2 = { n: out.length, kept, why, at: 1, tg: tg.id };
+      var said2 = { n: out.length, kept: kept, why: why, at: 1, tg: tg.id };
       if (Object.keys(by).length) said2.by = by;
       return { typed: typed2, sheet: tongued(Object.assign({ v: 2, fm: out }, ov.length ? { ov: ov.sort(function(a, b) {
         return a[0] - b[0] || a[1] - b[1];
-      }) } : null, fa.length ? { fa } : null), tg), said: said2, reads };
+      }) } : null, fa.length ? { fa: fa } : null), tg), said: said2, reads: reads };
     }
     function sameSaid(x, y, nf) {
       var one = function(q) {
@@ -983,7 +986,7 @@
         return r === j + 1;
       }) && L.cols.every(function(c, j) {
         return c === j;
-      })) return { fm: l, ov, fa, by: {}, same: true };
+      })) return { fm: l, ov: ov, fa: fa, by: {}, same: true };
       R.set(L.head, 0);
       L.at.forEach(function(r, j) {
         R.set(r, j + 1);
@@ -1218,11 +1221,11 @@
       n = Math.floor(+n || 0);
       return n < 1 ? "" : (n === 1 ? "1 figure" : n.toLocaleString("en-US") + " figures") + (of ? " of " + of : "") + (n === 1 ? " differs" : " differ") + " from the file: the app\u2019s own " + (n === 1 ? "stands" : "stand") + ", in the cells, the totals and the charts.";
     }
-    return { sheets, tongued, formulas, stoodFm, formulasAll, formulasWhy, rowsOld, tongueSaid, namesOld, macros, formulasSaid, formulasOther };
+    return { sheets: sheets, tongued: tongued, formulas: formulas, stoodFm: stoodFm, formulasAll: formulasAll, formulasWhy: formulasWhy, rowsOld: rowsOld, tongueSaid: tongueSaid, namesOld: namesOld, macros: macros, formulasSaid: formulasSaid, formulasOther: formulasOther };
   }
 
   // apps/bridge/src/carried/sources-columns-changes-headings.ts
-  var names = { cutSourcesColumnsChangesHeadings: { sourcesRules, workbookFormulas } };
+  var names = { cutSourcesColumnsChangesHeadings: { sourcesRules: sourcesRules, workbookFormulas: workbookFormulas } };
 
   // apps/bridge/src/the-bridge.ts
   carry(typeof window !== "undefined" ? window.PORTAL = window.PORTAL || {} : globalThis.PORTAL = globalThis.PORTAL || {}, names, { "from": "apps/bridge/src/carried/sources-columns-changes-headings.ts", "carried": ["cutSourcesColumnsChangesHeadings"], "dropped": [], "where": [] });

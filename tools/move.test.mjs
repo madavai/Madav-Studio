@@ -183,7 +183,7 @@ test('the whole routine: cut, carried, marked; the page answers as before; a sec
   const out = await c.go();
   assert.deepEqual([out.refused, out.left.filter((s) => !/npm install/.test(s))], [[], []], told(out));
   assert.equal(page(c), ANSWER, 'after the move');
-  assert.equal(page(c, 'PORTAL.cutSumsHeadTwice.twice.toString()'), '(x) => x * 2', 'and what answers is the part');
+  assert.equal(page(c, 'PORTAL.cutSumsHeadTwice.twice.toString()'), 'function(x) { return x * 2 }', 'and what answers is the part');
   assert.equal(c.text(`${CARRIED}/sums-head-twice.ts`), "// What the old script sums/head-twice.js offered, and where each name comes from now.\nimport { half, twice } from '@madav-studio/ground-small';\n\nexport const names = { cutSumsHeadTwice: { half, twice } };\n");
   assert.match(c.text(`${CARRIED}/sums-mid-area.ts`), /names = \{ cutSumsMidArea: \{ area \} \};/);
   assert.match(c.text(`${CARRIED}/closed-word.ts`), /names = \{ cutClosedWord: \{ word \} \};/);
