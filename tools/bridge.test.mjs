@@ -329,7 +329,7 @@ test('the list of the old Studio is what its scripts say today, and nothing is c
   assert.deepEqual(await bridgeProblems(root), []);
   const list = keptList(root);
   assert.ok(list.count.names > 400, 'the old Studio hangs some hundreds of names on its shared name');
-  for (const name of ['shell', 'fileplay', 'views']) assert.ok(list.names[name]?.offers.length, `${name} is offered by an old script`);
+  for (const name of ['shell', 'motion', 'views']) assert.ok(list.names[name]?.offers.length, `${name} is offered by an old script`);
   assert.deepEqual(list.names.exact.moved, ['exact.js']);
 });
 
@@ -348,6 +348,7 @@ test('the old page in a browser: a real name is carried by the bridge, with the 
   }
   for (const what of ['apps/bridge/src', PAGE]) fs.cpSync(path.join(root, what), path.join(dir, what), { recursive: true });
   fs.symlinkSync(path.join(root, 'node_modules'), path.join(dir, 'node_modules'));
+  fs.copyFileSync(path.join(PROOF, 'before/fileplay.js'), path.join(old, 'templates/fileplay.js'));      // the old script's own text, kept beside this check: the real one has moved
   const builds = (out) => {
     const r = spawnSync('python3', ['-W', 'ignore', '-m', 'engine', 'build', '--test', '--out', path.join(dir, out)], { cwd: old, encoding: 'utf8' });
     assert.equal(r.status, 0, r.stderr);

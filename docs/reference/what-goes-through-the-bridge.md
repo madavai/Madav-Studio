@@ -5,9 +5,9 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 
 ## The count
 
-- **594 names** hang on the shared name.
-- **594 are still asked for** by an old script: 585 by their own name, 9 because the name they hang under is. This is what shrinks as the parts move.
-- 508 are still offered by an old script, 80 have moved. Of those that moved, **80 go through the bridge today**.
+- **597 names** hang on the shared name.
+- **597 are still asked for** by an old script: 588 by their own name, 9 because the name they hang under is. This is what shrinks as the parts move.
+- 505 are still offered by an old script, 86 have moved. Of those that moved, **86 go through the bridge today**.
 - 6 are offered by no script: the old page builder or a check writes them.
 
 ## How to read it
@@ -131,6 +131,7 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 | `cutQuickbarSentencesThreeLanguages` | moved, was `quickbar-sentences-three-languages.js` | 2: `quickbar.js`, `workspace.js` |
 | `cutRegisterDescriptions` | moved, was `register-descriptions.js` | 2: `register.js`, `workspace.js` |
 | `cutRegisterJsonSentencePatternsNames` | moved, was `register-json-sentence-patterns-names.js` | 2: `register.js`, `workspace.js` |
+| `cutRemarkLargestRiserFell` | moved, was `remark-largest-riser-fell.js` | 2: `remark.js`, `workspace.js` |
 | `cutSheetJoinedSource` | moved, was `views/lib/sheet-joined-source.js` | 2: `views/sheet.js`, `workspace.js` |
 | `cutSheetfaceColumnFormulaWorked` | moved, was `sheetface-column-formula-worked.js` | 2: `sheetface.js`, `workspace.js` |
 | `cutShellSpeakRules` | moved, was `shell-speak-rules.js` | 2: `shell/speak.js`, `workspace.js` |
@@ -151,11 +152,13 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 | `cutWidgetsColumnsLinesAdded` | moved, was `views/lib/widgets-columns-lines-added.js` | 2: `views/lib/widgets/columns.js`, `workspace.js` |
 | `cutWidgetsDctlDoesLinePass` | moved, was `views/lib/widgets-dctl-does-line-pass.js` | 2: `views/lib/widgets/dctl.js`, `workspace.js` |
 | `cutWidgetsDctlPressMark` | moved, was `views/lib/widgets-dctl-press-mark.js` | 2: `views/lib/widgets/dctl.js`, `workspace.js` |
+| `cutWidgetsFiguresRulesRight` | moved, was `views/lib/widgets-figures-rules-right.js` | 2: `views/lib/widgets/figures.js`, `workspace.js` |
 | `cutWidgetsFillmapNameMatchedCountry` | moved, was `views/lib/widgets-fillmap-name-matched-country.js` | 2: `views/lib/widgets/fillmap.js`, `workspace.js` |
 | `cutWidgetsGoalBordersChangeSame` | moved, was `views/lib/widgets-goal-borders-change-same.js` | 2: `views/lib/widgets/goal.js`, `workspace.js` |
 | `cutWidgetsLedgerFigureAskedOnce` | moved, was `views/lib/widgets-ledger-figure-asked-once.js` | 2: `views/lib/widgets/ledger.js`, `workspace.js` |
 | `cutWidgetsLinesLetThroughSums` | moved, was `views/lib/widgets-lines-let-through-sums.js` | 2: `views/lib/widgets/lines.js`, `workspace.js` |
 | `cutWidgetsNotedPeriodOverWhether` | moved, was `views/lib/widgets-noted-period-over-whether.js` | 2: `views/lib/widgets/noted.js`, `workspace.js` |
+| `cutWidgetsOrderMembersStand` | moved, was `views/lib/widgets-order-members-stand.js` | 2: `views/lib/widgets/order.js`, `workspace.js` |
 | `cutWidgetsPlotWhetherLessMeasure` | moved, was `views/lib/widgets-plot-whether-less-measure.js` | 2: `views/lib/widgets/plot.js`, `workspace.js` |
 | `cutWidgetsTablookTotalsAveragesChanges` | moved, was `views/lib/widgets-tablook-totals-averages-changes.js` | 2: `views/lib/widgets/tablook.js`, `workspace.js` |
 | `cutWidgetsTimesPeriodLine` | moved, was `views/lib/widgets-times-period-line.js` | 2: `views/lib/widgets/times.js`, `workspace.js` |
@@ -237,7 +240,7 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 | `fileWorn` | `views/lib/widgets/model.js` | 2: `views/lib/kpihost.js`, `workspace.js` |
 | `filecut` | `filecut.js` | 2: `shell/views.js`, `workspace.js` |
 | `filelook` | `filelook.js` | 15: `brand.js`, `canvas/objects.js`, `editor/ground.js` and 12 more |
-| `fileplay` | `fileplay.js` | 3: `blocks.js`, `viewer.js`, `workspace.js` |
+| `fileplay` | moved, was `fileplay.js` | 3: `blocks.js`, `viewer.js`, `workspace.js` |
 | `fillMap` | `views/lib/widgets/fillmap.js` | 6: `shell/views.js`, `viewer.js`, `views/lib/widgets/cforms.js` and 3 more |
 | `filters` | `filters.js` | 28: `cells.js`, `chapters.js`, `filecut.js` and 25 more |
 | `filterways` | `filterways.js` | 4: `gridsheet.js`, `views/data.js`, `views/lib/kpihost.js` and 1 more |
@@ -405,7 +408,7 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 | `panel` | `panel.js` | 26: `anywhere.js`, `bringin.js`, `chooser.js` and 23 more |
 | `partCol` | `views/lib/widgets/partcol.js` | 5: `chartcards.js`, `viewer.js`, `views/lib/widgets/kpi.js` and 2 more |
 | `pasteany` | `pasteany.js` | 6: `editor/files.js`, `editor/pastein.js`, `editor/tables.js` and 3 more |
-| `periods` | `periods.js` | 16: `notice.js`, `pivot.js`, `pivotcards.js` and 13 more |
+| `periods` | moved, was `periods.js` | 16: `notice.js`, `pivot.js`, `pivotcards.js` and 13 more |
 | `phoneNav` | `shell/head.js` | 8: `present/corner.js`, `shell/bar.js`, `shell/rail.js` and 5 more |
 | `phoneSheet` | `shell/head.js` | 7: `editor/screen.js`, `present/show.js`, `shell/bar.js` and 4 more |
 | `phoneSheet.FLICK` | `shell/head.js` | 2: `editor/screen.js`, `shell/views.js` |
@@ -575,7 +578,7 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 | `spotlight` | `spotlight.js` | 8: `canvas/guides.js`, `editor/spotstep.js`, `helpview.js` and 5 more |
 | `srcout` | `sourceout.js` | 2: `views/data.js`, `workspace.js` |
 | `srcpaper` | `sourcepaper.js` | 2: `sourceout.js`, `workspace.js` |
-| `stack` | `stack.js` | 5: `viewer.js`, `views/lib/widgets/coldraw.js`, `views/lib/widgets/forms.js` and 2 more |
+| `stack` | moved, was `stack.js` | 5: `viewer.js`, `views/lib/widgets/coldraw.js`, `views/lib/widgets/forms.js` and 2 more |
 | `stamp` | moved, was `stamp.js` | 4: `stamp.for-object-chart.js`, `views/lib/widgets/reading.js`, `views/sheet.js` and 1 more |
 | `stamp.draw` | `stamp.for-object-chart.js` | 3: `viewer.js`, `views/lib/kpihost.js`, `views/lib/widgets/reading.js` |
 | `stand` | `stand.js` | 3: `chartcards.js`, `views/lib/widgets/options.js`, `workspace.js` |

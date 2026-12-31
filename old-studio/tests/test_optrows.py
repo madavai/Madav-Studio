@@ -33,10 +33,10 @@ class OptRows(unittest.TestCase):
             self.assertIn(".ideaAbout(A)", parts.read(f), f)                   # a dashboard's tile and a slide's chart ask the engine's one answer
 
     def test_what_the_window_s_own_fields_left_is_gone(self):
-        whole = "".join(parts.read(f) for f in ("views/lib/widgets.js", "../../packages/ground-words/src/plot-whether-less-measure.ts", "views/lib/widgets-plot-whether-less-measure.js", *(p % f for f in ("beside-figures-several-measures", "dctl-does-line-pass", "dctl-press-mark", "fillmap-name-matched-country", "goal-borders-change-same", "lines-let-through-sums", "noted-period-over-whether", "tablook-totals-averages-changes", "times-period-line") for p in ("../../packages/ground-counting/src/%s.ts", "views/lib/widgets-%s.js")), "editor.js", "editor-tabletools-formula-typed-said.js", "shell.css", "styles/portal.css", "viewer.js"))
+        whole = "".join(parts.read(f) for f in ("views/lib/widgets.js", "../../packages/ground-words/src/plot-whether-less-measure.ts", "../../packages/ground-counting/src/ledger.ts", "views/lib/widgets-ledger-figure-asked-once.js", "../../packages/ground-counting/src/columns.ts", "views/lib/widgets-columns-lines-added.js", "../../packages/ground-counting/src/figures.ts", "views/lib/widgets-figures-rules-right.js", "../../packages/ground-counting/src/order.ts", "views/lib/widgets-order-members-stand.js", "views/lib/widgets-plot-whether-less-measure.js", *(p % f for f in ("beside-figures-several-measures", "dctl-does-line-pass", "dctl-press-mark", "fillmap-name-matched-country", "goal-borders-change-same", "lines-let-through-sums", "noted-period-over-whether", "tablook-totals-averages-changes", "times-period-line") for p in ("../../packages/ground-counting/src/%s.ts", "views/lib/widgets-%s.js")), "editor.js", "editor-tabletools-formula-typed-said.js", "shell.css", "styles/portal.css", "viewer.js"))
         for gone in ("wg-two", "wg-grp", "wg-deff", "wg-chips", "wg-miss", "wg-dimf", "wg-layer", "wg-scmore", "wg-pvmore", "wg-stp", "wg-stb", "wg-asis", "function stepped("):
             self.assertNotIn(gone, whole, gone)
-        self.assertNotIn("wg-fpop", "".join(parts.read(f) for f in ("views/lib/widgets.js", "editor.js", "shell.css", "styles/portal.css")))
+        self.assertNotIn("wg-fpop", whole.replace(parts.read("viewer.js"), ""))
 
 
 if __name__ == "__main__":

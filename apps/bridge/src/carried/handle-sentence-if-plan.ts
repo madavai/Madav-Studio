@@ -1,4 +1,5 @@
-// What the old script handle-sentence-if-plan.js offered, and where each name comes from now.
+// What the old script handle-sentence-if-plan.js offered, and where each name comes from now. The sums of a what-if and of a plan stand in the same script: handle.js asks for both.
+import { handleRules } from '@madav-studio/ground-counting';
 import { handleSays } from '@madav-studio/ground-words';
 
-export const names = { cutHandleSentenceIfPlan: { handleSays } };
+export const names = { cutHandleSentenceIfPlan: { handleRules, handleSays } };

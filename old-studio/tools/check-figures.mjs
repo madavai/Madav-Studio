@@ -10,11 +10,11 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 let bad = 0; const check = (ok, name, said) => { console.log((ok ? "  ok    " : "  FAIL  ") + name + (ok || !said ? "" : "  (" + said + ")")); if (!ok) bad++; };
 const read = (...p) => fs.readFileSync(path.join(ROOT, ...p), "utf8");
 const SRC = read("templates", "views", "lib", "widgets", "figures.js");
-const P = {}; new Function("PORTAL", SRC)(P);
+const P = {}; new Function("window", read("templates", "views", "lib", "widgets-figures-rules-right.js"))({ PORTAL: P }); new Function("PORTAL", SRC)(P);
 const F = P.figures, J = JSON.stringify;
 // the average of a list by the engine's own two steps (the short form `average(list)` left with the Ops blocks' figures in short, step CL8)
 F.average = (l) => F.meanOf(l.reduce((a, v) => F.mean(a, v), null));
-check(!/\b(document|window|localStorage|querySelector|addEventListener)\b/.test(SRC.replace(/^\s*\/\/.*$/gm, "")), "the part names no page, no screen and no store: values only");
+check(!/\b(document|window|localStorage|querySelector|addEventListener)\b/.test((SRC + read("..", "packages", "ground-counting", "src", "figures.ts")).replace(/^\s*\/\/.*$/gm, "")), "the part names no page, no screen and no store: values only");
 
 // the averaging rule: 7 rows, 3 blank -> 72.5, never 41.4
 const score = [90, null, 80, "", 60, undefined, 60];

@@ -68,23 +68,9 @@
     if (c) o.p[k] = c; else delete o.p[k]; o.at = ""; return o;
   }
   function next(r, card, n, by) { n = n || COLS.length; var c = col(r, card, n); return move(r, card, ((c + (by === -1 ? -1 : 1)) % n + n) % n, n); }
-  function num(v) { return typeof v === "number" && isFinite(v) ? v : 0; }
-  function after(v, p) { return num(v) * (100 + p) / 100; }
-  function figs(cards, r, bd) {
-    var C = cols(bd), R = row(r), out = { cols: C.map(function (x) { return { n: x[0], p: x[1], cards: [], now: 0, after: 0 }; }), now: 0, after: 0 };
-    (Array.isArray(cards) ? cards : []).forEach(function (c) {
-      if (!c) return; var i = col(R, c.k, C.length), x = out.cols[i], v = num(c.v);
-      x.cards.push(c.k); x.now += v; x.after += after(v, x.p); out.now += v; out.after += after(v, x.p);
-    });
-    return out;
-  }
-  function decide(r, day) { var o = row(r); if (typeof day === "string" && DAY.test(day)) o.at = day; return o; }
-  function undecide(r) { var o = row(r); o.at = ""; return o; }
-  function decision(cards, r, bd) {
-    var C = cols(bd), R = row(r);
-    return (Array.isArray(cards) ? cards : []).filter(Boolean).map(function (c) { var i = col(R, c.k, C.length); return [String(c.n != null ? c.n : c.k), C[i][0], num(c.v), after(c.v, C[i][1])]; });
-  }
+  // the sum of each column's cards, and the decision with its day, stand in board-foot-words-three.js too: made once, here, and handed how a board is cleaned
+  var MADE = G.PORTAL.cutBoardFootWordsThree.boardRules({ cols: cols, row: row, col: col });
   // the foot's words stand in board-foot-words-three.js (step 32); what is asked of it here goes through the bridge
   function says(f, o) { return G.PORTAL.cutBoardFootWordsThree.boardSays.apply(this, arguments); }
-  G.PORTAL.board = { COLS: copy(COLS), clean: clean, parse: parse, names: names, rules: rules, row: row, table: table, move: move, next: next, col: col, figs: figs, decide: decide, undecide: undecide, decision: decision, says: says };
+  G.PORTAL.board = { COLS: copy(COLS), clean: clean, parse: parse, names: names, rules: rules, row: row, table: table, move: move, next: next, col: col, figs: MADE.figs, decide: MADE.decide, undecide: MADE.undecide, decision: MADE.decision, says: says };
 })();

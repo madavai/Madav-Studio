@@ -1,15 +1,55 @@
-// A file's dashboard downloaded keeps its what-if sliders (step FD3; the owner's observations 114 and 150: "a file's dashboard downloaded
-// as HTML carries ... the chosen sliders"). Values in, values out: no page, no screen named. Asked by a downloaded file's viewer
-// (viewer.js), which carries this part, and by the living block with a lever (blocks.js); checked alone, in Node, by tools/check-fileplay.mjs.
-//
-//   PORTAL.fileplay.what(levers, at) -> { f, said: [[name, percent]] }
-//     The what-if's figure: each slider's percent (−50 to 50, a whole number) at its lever, `f` the product of (1 + percent / 100), as
-//     the app counts it; `said` the sliders moved, in order.
-(function () {
-  var P = (typeof window !== "undefined" ? (window.PORTAL = window.PORTAL || {}) : (globalThis.PORTAL = globalThis.PORTAL || {}));
-  function what(levers, at) {
-    var f = 1, said = []; (levers || []).forEach(function (L, i) { var x = Math.max(-50, Math.min(50, Math.round(+(at || [])[i] || 0))); if (x) { f *= 1 + x / 100; said.push([L && L[1] != null ? String(L[1]) : "", x]); } });
-    return { f: f, said: said };
+// Made by tools/bridge.mjs from apps/bridge/src/carried/fileplay.ts: not written by hand. It hangs what the moved part offers on the old shared name.
+(function() {
+  "use strict";
+  // apps/bridge/src/index.ts
+  var isHolder = function(x) { return (typeof x === "object" || typeof x === "function") && x !== null };
+  function carry(shared, offered, list) {
+    if (!isHolder(shared)) throw new Error("The bridge (".concat(list.from, "): the old shared name is not there."));
+    var offers = Object.keys(offered);
+    for (var i = 0; i < offers.length; i += 1) {
+      var name = offers[i];
+      if (!list.carried.includes(name) && !list.dropped.includes(name)) {
+        throw new Error("The bridge (".concat(list.from, '): "').concat(name, '" is not on the list of what existed. The bridge only carries what existed: nothing new is written against it.'));
+      }
+    }
+    var order2 = list.carried.slice().sort(function(a, b) { return a.split(".").length - b.split(".").length || (a < b ? -1 : a > b ? 1 : 0) });
+    for (var i2 = 0; i2 < order2.length; i2 += 1) hang(shared, offered, list, order2[i2]);
   }
-  P.fileplay = { what: what };
+  function hang(shared, offered, list, name) {
+    if (!Object.prototype.hasOwnProperty.call(offered, name) || offered[name] === void 0) {
+      throw new Error("The bridge (".concat(list.from, '): "').concat(name, '" is still asked for by an old script, and the moved part does not offer it.'));
+    }
+    var steps = name.split(".");
+    var last = steps.pop();
+    var holder = shared;
+    for (var i = 0; i < steps.length; i += 1) {
+      var next = holder[steps[i]];
+      if (!isHolder(next) && list.where.includes(name)) return;
+      if (!isHolder(next)) {
+        throw new Error("The bridge (".concat(list.from, '): "').concat(name, '" cannot be hung, because "').concat(steps.slice(0, i + 1).join("."), '" is not there yet. What offers it must stand earlier in the page.'));
+      }
+      holder = next;
+    }
+    holder[last] = offered[name];
+  }
+
+  // packages/ground-counting/src/fileplay.ts
+  function fileplayWhat(levers, at) {
+    var f = 1, said2 = [];
+    (levers || []).forEach(function(L, i) {
+      var x = Math.max(-50, Math.min(50, Math.round(+(at || [])[i] || 0)));
+      if (x) {
+        f *= 1 + x / 100;
+        said2.push([L && L[1] != null ? String(L[1]) : "", x]);
+      }
+    });
+    return { f: f, said: said2 };
+  }
+  var fileplayRules = { what: fileplayWhat };
+
+  // apps/bridge/src/carried/fileplay.ts
+  var names = { fileplay: fileplayRules };
+
+  // apps/bridge/src/the-bridge.ts
+  carry(typeof window !== "undefined" ? window.PORTAL = window.PORTAL || {} : globalThis.PORTAL = globalThis.PORTAL || {}, names, { "from": "apps/bridge/src/carried/fileplay.ts", "carried": ["fileplay"], "dropped": [], "where": [] });
 })();

@@ -31,3 +31,11 @@ export { namesRules, type Comparing, type Kept, type Look as NameLook, type Name
 export { newerRules, type Difference as NewerDifference, type NewerAsk, type NewerAsked, type NewerFinding, type Slices as NewerSlices } from './newer.ts';
 export { pivotRules, type FieldsAsk, type Pivot, type PivotAsk, type PivotField, type PivotValue, type Work, type WorkAsk } from './pivot.ts';
 export { profileRules, type Finding, type More, type Profile, type ProfileAsk, type Shape, type Table, type Value } from './profile.ts';
+export { stackRules, type StackPart, type StackParts, type StackSigned } from './stack.ts';
+export { fileplayRules, type FilePlayed } from './fileplay.ts';
+export { periodRules, type PeriodDim } from './periods.ts';
+export { boardRules, type BoardAsk, type BoardCard, type BoardColumn, type BoardFigures, type BoardRow } from './board.ts';
+export { handleRules, type HandleAsk, type Move, type WhatIf } from './handle.ts';
+export { remarkRules, type RemarkAsk, type RemarkFact, type RemarkRow, type RemarkThing, type RemarkWords } from './remark.ts';
+export { orderRules, type OrderAsk, type OrderBy, type Ordered } from './order.ts';
+export { figuresRules, type FiguresAsk, type OneFigure, type Series, type Way, type Written, type WrittenOne } from './figures.ts';
