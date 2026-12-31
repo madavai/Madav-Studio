@@ -1,6 +1,6 @@
 # 42. Counting: move 5 of 5
 
-- State: Building
+- State: Done
 - When: Now
 - Agreed: 29 December 2026, "yes"
 - Stage: 3. The ground is drawn out
@@ -82,6 +82,13 @@ One small move: the rows of the list are taken from the copy and put at their ne
 
 None.
 
+### Rows that stay (31 December 2026: none for the work on checks; each reason read by the reviewer; rows 3, 6, 7 and 8 moved whole)
+
+- Row 1 (`views/lib/widgets/figures.js`), in part: which figure a group's label shows (`labels`), for `object-chart`. With step 79, which takes it.
+- Row 2 (`remark.js`), in part: the steps made of what is found (`steps`, `stage`), for `tool-steps`. With step 120, which takes it.
+- Row 4 (`handle.js`), in part: a person's marks cleaned (`pct`, `by`, `marks`), for `ground-values`. With step 59, which takes it.
+- Row 5 (`board.js`), in part: cards cleaned and moved (`clean`, `parse`, `names`, `rules`, `row`, `table`, `col`, `move`, `next`), for `ground-values`. With step 58, which takes it.
+
 ### Turned down, and why
 
 None.
@@ -96,4 +103,17 @@ None.
 
 ## Tried
 
-None.
+- 31 December 2026, the reviewer of pull request 143 (`session_01R7sWUNfrtqgXasmvzwCv1v`), who did not build it: **step 42 signed**, on `b961797`, which holds step 46; merged as `f9a5d12`. The step is Done, and Counting has made its five moves.
+  Old lines beside new: 327,000 made-up questions of the reviewer's own, half with everything frozen, exact adding on and off: the same answers. `derive` with a frozen sum, six ways of freezing, 18,000: the same.
+  Nothing replaces `exact.add` or `plot.inData` after they are handed: a trap on both over the dashboards, slides and downloads, not one write.
+  In a browser beside `main`: home and every dashboard with its tabs and a mark pressed (127,738 elements), the slides (221,139), dark, phone width, and phone width in French: none different, no error.
+  Downloaded: the dashboards "Sales" and "How to" and the first presentation, 20 looks: the same. By hand in the downloaded "Sales", sliders at 0, +20%, +20/-10%, -50/-10%: 51.37M, 61.64M, 55.48M, 23.12M, on both files.
+  The walk's blocks 11 of 11 green; the worker's 21 points all right. The join with step 46 made anew by the reviewer in a copy: the worker's is the same byte for byte but `where-every-file-goes.md`, joined by hand, with right counts.
+  Two rows of earlier steps moved with it, on the coordinator's decision, each doing what the old lines did: a period in words (step 30, row 10) as `periods-words.ts`; `had` (step 40, row 7) inside `figures.ts`.
+  Older checks: 29 lines in 20 files, all "check behind".
+  One is the reviewer's own, `old-studio/tests/test_optrows.py` line 39, which had held less unnamed since the first pieces left the engine. The eleven checks of step 41 are whole again. No check holds less after this move that the reviewer knows of.
+  One gap found and closed in the same push: the part's kept tests missed 71 breaks that change an answer; 101 kept questions more, and one of 387 is left (a member whose figure is `undefined`, which no caller builds).
+  To know: `mean` and `over`, handed a frozen running state, passed over the write before and stop with an error now; nobody hands one (4.4 million adds traced, none).
+  Script files 119, none added. Before the first screen 6,314.3 to 6,324.0 KB of 6,430. One nudge 29,773 on both. `cut` names 74 to 77, thin lines 68. Downloads: "Sales" 9,330.0 to 9,337.5 KB, the presentation 6,500.2 to 6,508.3 KB.
+  GitHub on `b961797`: all fourteen green; of 208 unit check files none red and new.
+  Not done by the reviewer: the full walk; a scroll through data (GitHub's `test_budgets` holds it); the walk's blocks, the points and the budgets ran on `8d1b037`, and the move's six built scripts are the same files since.

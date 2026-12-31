@@ -88,7 +88,7 @@ None.
   Row 4 moved on 30 December 2026, with the first cut of the sheet (pull request 103): what row 3 still needs stands in `docs/reference/notes/ground-sheet.md`.
 - Rows 5 and 6, units of length and the clock's figures: they need the live state `E` of the editing screen. With the editing screen's step; row 6 is more a tool than the ground.
 - Row 7, a figure or a day written by a form (how TEXT writes), moved on 31 December 2026 with the formula engine, pull request 139, and its home changed (decision 93): it stands inside `packages/ground-formulas/src/formula.ts`, not in `packages/ground-figures`; signed with step 45, row 1.
-- Row 10, a period written in words: `PART` is a value others use; it asks `GROUPS`, `key`, `of` and `PARTS`. With the rest of `periods.js`, as one.
+- Row 10, a period written in words, moved on 31 December 2026 with step 42, pull request 143, in another home on the coordinator's decision: it stands in `packages/ground-counting/src/periods-words.ts`, not in `packages/ground-figures`; signed with step 42.
 
 ### Turned down, and why
 
