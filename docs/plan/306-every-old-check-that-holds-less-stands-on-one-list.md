@@ -1,6 +1,6 @@
 # 306. Every old check that holds less stands on one list
 
-- State: Ready
+- State: Building
 - When: Now
 - Agreed: 30 December 2026, "work these in with your next merge"
 - Stage: 3. The ground is drawn out
