@@ -62,7 +62,7 @@ class Scrolly(unittest.TestCase):
         self.assertIn("@media print{.lv-code{display:flex", read("templates", "shell.css"))
 
     def test_core_rows(self):
-        rows = {r["id"]: r for r in json.loads(read("templates", "register.json"))["core"]["rows"]}
+        rows = {r["id"]: r for r in json.loads(read("..", "packages", "ground-switchboard", "src", "register-table.json"))["core"]["rows"]}
         self.assertEqual(rows["scrolly"]["caps"], ["deck:scrolly", "dash:scrolly"])
         for k in ("scrolly", "livecode"):
             self.assertEqual((rows[k]["slides"], rows[k]["dashboards"]), ("on", "on"))

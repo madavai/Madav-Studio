@@ -33,7 +33,7 @@ class Handle(unittest.TestCase):
         self.assertIn('"portal.plans"', forms)
 
     def test_three_switches(self):
-        core = json.loads(read("templates", "register.json"))["core"]["rows"]
+        core = json.loads(read("..", "packages", "ground-switchboard", "src", "register-table.json"))["core"]["rows"]
         for rid in ("handle", "steer", "pour"):
             row = [r for r in core if r["id"] == rid]
             self.assertEqual(len(row), 1, rid)

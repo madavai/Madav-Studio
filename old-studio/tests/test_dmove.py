@@ -66,7 +66,7 @@ class TilesAsThings(unittest.TestCase):
         self.assertIn("C.onTake(", steps)
         self.assertIn("tile: { sel: \"[data-wg]\", attr: \"data-wg\", look: lookFly }", engine)
         import json
-        row = [r for r in json.loads(read("templates", "register.json"))["core"]["rows"] if r["id"] == "look"][0]
+        row = [r for r in json.loads(read("..", "packages", "ground-switchboard", "src", "register-table.json"))["core"]["rows"] if r["id"] == "look"][0]
         self.assertEqual((row["slides"], row["dashboards"]), ("on", "on"))
 
     def test_a_tiles_shape_keeps_what_a_slides_shape_keeps(self):

@@ -55,7 +55,7 @@ class ControllersOnADashboard(unittest.TestCase):
     def test_a_dashboard_asks_the_one_controller_and_the_one_filter_rule(self):
         """Observations 238, 274 and 288: a controller tile is the slide's controller; it narrows through the page's own reading."""
         import json
-        rows = dict((r["id"], r) for r in json.loads(read("templates", "register.json"))["core"]["rows"])
+        rows = dict((r["id"], r) for r in json.loads(read("..", "packages", "ground-switchboard", "src", "register-table.json"))["core"]["rows"])
         self.assertEqual(rows["ctl"]["dashboards"], "on")
         self.assertIn("dash:cockpit", rows["ctl"]["caps"])
         w = lambda f: read("templates", "views", "lib", "widgets", f)

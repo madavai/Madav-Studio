@@ -57,7 +57,7 @@ class Forks(unittest.TestCase):
         self.assertIn('"zfk-"', exp)
 
     def test_one_row_each(self):
-        core = json.loads(read("templates", "register.json"))["core"]["rows"]
+        core = json.loads(read("..", "packages", "ground-switchboard", "src", "register-table.json"))["core"]["rows"]
         for rid in ("fork", "stepif", "wired"):
             row = [r for r in core if r["id"] == rid]
             self.assertEqual(len(row), 1, rid)

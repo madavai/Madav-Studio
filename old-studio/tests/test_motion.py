@@ -74,7 +74,7 @@ class Motion(unittest.TestCase):
         # on dashboards since plan step OL-3 (a tile follows a driver); the Controller's row holds a slide's and a dashboard's rail
         # since plan step CT1 (a controller tile)
         import json
-        rows = dict((r["id"], r) for r in json.loads(read("templates", "register.json"))["core"]["rows"])
+        rows = dict((r["id"], r) for r in json.loads(read("..", "packages", "ground-switchboard", "src", "register-table.json"))["core"]["rows"])
         self.assertEqual(rows["ctl"]["at"], ["slide", "dash"])
         self.assertEqual(rows["ctl"]["dashboards"], "on")
         self.assertEqual(rows["motion"]["dashboards"], "on")
