@@ -15,7 +15,7 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 let bad = 0; const check = (ok, name, said) => { console.log((ok ? "  ok    " : "  FAIL  ") + name + (ok || !said ? "" : "  (" + said + ")")); if (!ok) bad++; };
 const read = (...p) => fs.readFileSync(path.join(ROOT, ...p), "utf8"), S = JSON.stringify;
 globalThis.window = globalThis; globalThis.PORTAL = {};
-const SRC = read("templates", "judge.js"), code = (SRC + read("..", "packages", "ground-counting", "src", "judge.ts")).replace(/^\s*\/\/.*$/gm, "").replace(/\s+\/\/ .*$/gm, "");
+const SRC = read("templates", "judge.js"), code = (SRC + read("..", "packages", "ground-counting", "src", "judge.ts") + read("..", "packages", "ground-words", "src", "judge-rule-sentence-read.ts") + read("templates", "judge-rule-sentence-read.js")).replace(/^\s*\/\/.*$/gm, "").replace(/\s+\/\/ .*$/gm, "");
 for (const f of ["exact.js", "exact.for-ground-counting.js", "ingest.js", "profile-findings-facts-said.js", "profile.js", "watch.js", "sources-columns-changes-headings.js", "sources.js", "phrase.js"]) new Function(read("templates", f))();
 new Function(read("templates", "judge-rule-sentence-read.js") + SRC)();
 const J = PORTAL.judge, PR = PORTAL.profile, IN = PORTAL.ingest, SO = PORTAL.sources;

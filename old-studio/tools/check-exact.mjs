@@ -67,7 +67,7 @@ check(W(13284642, { nf: "mil" }) === "13.28M" && W(13284642, { nf: "mil", money:
   check(got === "0.6 0.85 0.25 -0.4 -0.05 0.75 0.0042 0.00003 1 0 1 1.6 12.4 1,235 -1,234,567 0.04", "a figure below one keeps its decimals, to the fourth place and to its first digit where it is smaller; one of one or more goes by 4c, the thousands apart", got);
   check(W(0.6, {}) === "0.6" && W(0.6, { money: true }) === "€0.6" && W(-0.4, { nf: "acc" }) === "(€0.4)" && W(0.6, { nf: "num", dec: 0 }) === "1" && W(0.6, { nf: "num", dec: 2 }) === "0.60" && W(1234.4, {}) === "1,234",
     "a tile told a form but no decimals writes a figure below one by the same rule; decimals a person chose stay theirs");
-  const host = read("templates", "views", "lib", "kpihost.js"), file = read("templates", "viewer.js");
+  const host = read("templates", "views", "lib", "kpihost.js") + read("..", "packages", "ground-words", "src", "kpihost-words.ts") + read("templates", "views", "lib", "kpihost-words.js"), file = read("templates", "viewer.js");
   check(/function grouped\(v\) \{ return PORTAL\.exact\.plain\(v\); \}/.test(host) && /function digits\(v\) \{ return PORTAL\.exact\.plain\(v\); \}/.test(file) && !/String\(Math\.round\(Math\.abs\(v\)\)\)/.test(host + file) && !/\+ c \+ Math\.round\(a\)|S\.cur \+ Math\.round\(a\)/.test(host + file),
     "the app's page and a downloaded page ask the one rule: neither rounds a figure to whole units by itself");
 }

@@ -11,7 +11,7 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 let bad = 0, n = 0; const check = (ok, name, said) => { n++; console.log((ok ? "  ok    " : "  FAIL  ") + name + (ok || said === undefined ? "" : "  (" + said + ")")); if (!ok) bad++; };
 const read = (...p) => fs.readFileSync(path.join(ROOT, ...p), "utf8"), J = JSON.stringify;
 globalThis.window = globalThis; globalThis.PORTAL = {};
-const SRC = read("templates", "newer.js"), code = (SRC + read("..", "packages", "ground-counting", "src", "newer.ts") + read("templates", "newer-sentences-three-languages.js")).replace(/^\s*\/\/.*$/gm, "");
+const SRC = read("templates", "newer.js"), code = (SRC + read("..", "packages", "ground-counting", "src", "newer.ts") + read("..", "packages", "ground-words", "src", "newer-sentences-three-languages.ts") + read("templates", "newer-sentences-three-languages.js")).replace(/^\s*\/\/.*$/gm, "");
 for (const f of ["exact.js", "exact.for-ground-counting.js", "ingest.js", "profile-findings-facts-said.js", "profile.js", "sources-columns-changes-headings.js", "sources.js", "versions-rows-columns-two.js", "versions.js"]) new Function(read("templates", f))();
 new Function("PORTAL", read("templates", "views", "lib", "widgets-ledger-figure-asked-once.js") + read("templates", "views", "lib", "widgets", "ledger.js"))(PORTAL);
 new Function(read("templates", "newer-sentences-three-languages.js") + SRC)();

@@ -98,7 +98,7 @@ class Rails(unittest.TestCase):
         for f in ("panel.js", "icons.js", "editor/screen.js", "present/deck.js", "shell/admin.js", "shell/head.js", "editor/drawing.js"):
             self.assertNotIn("co-seg", parts.read(f), f)
         self.assertNotIn("bi-rail", parts.read("bringin.js"))
-        self.assertNotIn("wg-seg", parts.read("views/lib/widgets.js"))      # the KPI engine makes no rail of its own (step EN7): the home's tiles keep theirs
+        self.assertNotIn("wg-seg", parts.read("views/lib/widgets.js") + parts.read("../../packages/ground-words/src/plot-whether-less-measure.ts") + "".join(parts.read("../../packages/ground-counting/src/" + f + ".ts") for f in ("beside-figures-several-measures", "dctl-does-line-pass", "dctl-press-mark", "fillmap-name-matched-country", "goal-borders-change-same", "lines-let-through-sums", "noted-period-over-whether", "tablook-totals-averages-changes", "times-period-line")))      # the KPI engine makes no rail of its own (step EN7): the home's tiles keep theirs
         self.assertNotIn(".wg-box .wg-sg", parts.read("styles/portal.css"))
 
 
