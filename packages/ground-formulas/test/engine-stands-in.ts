@@ -22,7 +22,7 @@ vm.runInContext(fs.readFileSync(new URL('../../../old-studio/templates/formula.j
 export const F: Any = (box as Any).PORTAL.formula;
 F.reads(() => ({ LIMITS: { cell: 600, long: 32767, fm: 1000 }, MON: read.MON, DAY0: read.DAY0, RUNS_ON, tnum: read.tnum, tfig: read.tfig, tdate: read.tdate, tdOf: read.tdOf, dayNo: read.dayNo, roundUp: read.roundUp, apartBy3: read.apartBy3 }));
 // The rules are handed over as the page does it: the later functions first, then those that fill several cells. A link the app opens is one with an address of the web.
-F.more(laterFunctions({ web: (address) => (/^(?:https?:\/\/|mailto:)/.test(address) ? address : /^[\w-]+(?:\.[\w-]+)+(?:\/|$)/.test(address) ? `https://${address}` : '') }));
+F.more(laterFunctions({ web: (address) => (/^(?:https?:\/\/|mailto:)/.test(address) ? address : /^[\w-]+(?:\.[\w-]+)*\.[a-z]{2,}(?:\/|$)/i.test(address) ? `https://${address}` : '') }));
 F.more(fillingFunctions);
 
 // What the engine hands to the rules, for a test that asks one rule by itself.
