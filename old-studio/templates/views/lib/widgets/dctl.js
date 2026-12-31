@@ -170,32 +170,11 @@ PORTAL.dctl = (function () {
     });
     return out;
   }
-  // THE ONE RULE of a line that passes the filters (step AF-G, the audit's row 8): `F` { grouping: { member: 1 } }, `of(line, grouping)`
-  // the line's member, `skip` a grouping left out (a filter's own list counts without itself), `has(grouping)` whether the lines know it
-  // (a grouping they do not hold is no filter of theirs); the page's filters (PORTAL.kpiHost), a chart's own view and a controller's pins
-  function pass(F, of, r, skip, has) { for (var k in F) { if (k === skip || (has && !has(k))) continue; if (!F[k][of(r, k)]) return false; } return true; }
-  // the lines whose amount of a measure lies inside a window (plan step CT3): `R` { measure: [lo, hi] }, `val(line, measure)` its amount
-  function within(rows, R, val) { if (!isObj(R) || !Array.isArray(rows) || !Object.keys(R).length) return rows; return rows.filter(function (r) { for (var m in R) { var x = +val(r, m); if (!(x >= R[m][0] && x <= R[m][1])) return false; } return true; }); }
-  // the lines that pass, worked out once per list of lines and filters (plan step PF4): the same filters on the same lines are the same
-  // list, by identity, so a figure asked of them is asked once (PORTAL.ledger); the filters' text is read as they stand at the call
-  function keep(rows, C, F, skip) {
-    if (Array.isArray(skip)) { var F9 = {}; Object.keys(F || {}).forEach(function (k) { if (skip.indexOf(k) < 0) F9[k] = F[k]; }); F = F9; skip = ""; }      // several left out (a tile's own filters: step FL1b)
-    if (!isObj(F) || !isObj(C) || !Array.isArray(rows) || !Object.keys(F).some(function (d) { return d !== skip && C[d] !== undefined; })) return rows;
-    var of = function (r, d) { return r[C[d]]; }, has = function (d) { return C[d] !== undefined; }, work = function () { return rows.filter(function (r) { return pass(F, of, r, skip, has); }); };
-    var LG = typeof PORTAL !== "undefined" && PORTAL.ledger; if (!LG || !LG.once) return work();
-    var key = "keep|" + (skip || "") + "|" + Object.keys(F).sort().filter(function (d) { return d !== skip && C[d] !== undefined && isObj(F[d]); }).map(function (d) { return d + "@" + C[d] + ":" + Object.keys(F[d]).filter(function (k) { return !!F[d][k]; }).sort().join(","); }).join(";");
-    return LG.once(rows, key, work);
-  }
-  function levers(what, own, m, measures) {
-    var out = { f: 1, said: [] }; if (!isObj(what)) return out; own = Array.isArray(own) ? own : [];
-    Object.keys(what).sort().forEach(function (k) {
-      var p = pct(what[k]); if (!p) return;
-      var hit = own.filter(function (L) { return L && (L[0] === "w:" + k || L[0] === k); })[0] || (k === m ? ["all", ""] : null); if (!hit) return;
-      var ms = Array.isArray(measures) ? measures.filter(function (x) { return x && x.key === k; })[0] : null, label = hit[1] || (ms && ms.label) || k;
-      out.f *= 1 + p / 100; out.said.push((typeof PORTAL !== "undefined" && PORTAL.exact ? PORTAL.exact.word(label) : String(label).toLowerCase()) + " " + signed(p));
-    });
-    return out;
-  }
+  // whether a line passes the filters and what a what-if's levers make of a figure (views/lib/widgets-dctl-does-line-pass.js), a press on a mark (widgets-dctl-press-mark.js; step 40):
+  // reached through the bridge; the page's memory and the word of a measure are handed in as they stand at the call
+  var PASS = PORTAL.cutWidgetsDctlDoesLinePass, PRESS = PORTAL.cutWidgetsDctlPressMark, pass = PASS.dctlPass, within = PASS.dctlWithin, set = PRESS.dctlSet, only = PRESS.dctlOnly, join = PRESS.dctlJoin;
+  function keep(rows, C, F, skip) { return PASS.dctlKeep(rows, C, F, skip, PORTAL.ledger && PORTAL.ledger.once); }
+  function levers(what, own, m, measures) { return PASS.dctlLevers(what, own, m, measures, function (label) { return PORTAL.exact ? PORTAL.exact.word(label) : String(label).toLowerCase(); }); }
   function follows(kind) { return (SHOWS[kind] || []).slice(); }
   function mo(m, kind) {
     if (!isObj(m) || !isObj(m.by) || m.by.d !== "ctl" || !Array.isArray(m.f)) return m || null;
@@ -249,12 +228,6 @@ PORTAL.dctl = (function () {
     });
     return { objs: n ? out : objs, n: n };
   }
-
-  // a press on a mark that stands for several members at once (a quarter: its months; step CP1b): a pair's value is one member or a list of them.
-  // `set(v)` what the grouping keeps then, `only(s, v)` whether it keeps exactly that, `join(pairs)` one pair a grouping
-  function set(v) { var s = {}; [].concat(v).forEach(function (k) { s[k] = 1; }); return s; }
-  function only(s, v) { var l = Object.keys(set(v)); return !!s && Object.keys(s).length === l.length && l.every(function (k) { return !!s[k]; }); }
-  function join(pairs) { var by = {}, out = []; pairs.forEach(function (p) { if (by[p[0]]) by[p[0]][1] = [].concat(by[p[0]][1], p[1]); else out.push(by[p[0]] = [p[0], p[1]]); }); return out; }
   return { set: set, only: only, join: join, MAX: MAX, WHAT: WHAT.slice(), LIST: LIST, KINDS: KINDS, fits: fits, dv: dv, offer: offer, list: list, at: at, name: name, thing: thing, pins: pins, keep: keep, within: within, ext: ext, TWO: TWO, ALLK: ALLK, LONG: LONG, pass: pass, levers: levers, follows: follows, mo: mo, view: view, viewPut: viewPut, count: count, full: full,
     VALS: VALS.slice(), bond: bond, standCan: standCan, standOn: standOn, standPut: standPut, standDrop: standDrop, standSync: standSync };
 })();

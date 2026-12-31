@@ -54,15 +54,8 @@ PORTAL.tablook = (function () {
   }
   // one colour on the light face, another on the dark: the face of the place it stands in, which on a slide is the slide's and not the app's (step SW2); in a browser that cannot tell, the app's
   function both(l, d) { var t = document.documentElement.getAttribute("data-theme"); return window.CSS && CSS.supports && CSS.supports("color", "light-dark(#000,#fff)") ? "light-dark(" + l + "," + d + ")" : (t ? t === "dark" : !!(window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches)) ? d : l; }
-  function counts(d) { return !!((d.cv && d.cv.length) || d.tot === "avg" || d.tot === "count"); }
-  function whole(kind, ks, map, tot, adds, had) {
-    var n = 0, t = 0; if (kind === "count") return null; if (kind === "sum" && !adds) return tot;
-    ks.forEach(function (k) { if (map[k] == null || (kind === "avg" && (k === "~" || (had && !had[k])))) return; n++; t += map[k]; }); return !n ? null : kind === "avg" ? t / n : t;
-  }
-  function change(ks, a, b, had) { var o = { a: {}, b: {}, had: {}, none: {} }; ks.forEach(function (k) { if (a[k] === null || b[k] === null) { o.none[k] = 1; return; } if (a[k] == null && b[k] == null) return; o.a[k] = a[k] || 0; o.b[k] = b[k] || 0; if (!had || had[k]) o.had[k] = 1; }); return o; }
-  function seen(a, d, least) { return !!d && (Math.abs(d) >= least || Math.abs(a) < 1 || Math.abs(a + d) < 1); }      // is a change of `d` from `a` said? A small one among large figures is not, one of figures below one always is
-  function moved(a, d, least, signed, pct) { return d == null ? "\u2013" : seen(a, d, least) ? signed(d) + (a ? "  " + (d >= 0 ? "\u25b2" : "\u25bc") + pct(Math.abs(d / a * 100)) : "  new") : ""; }
+  // totals, averages and changes of a column stand in views/lib/widgets-tablook-totals-averages-changes.js (step 40), reached through the bridge
+  var CUT = PORTAL.cutWidgetsTablookTotalsAveragesChanges, counts = CUT.tableCounts, whole = CUT.tableWhole, change = CUT.tableChange, seen = CUT.tableSeen, moved = CUT.tableMoved, count = CUT.tableCount;
   function had(rows, key, of) { return PORTAL.figures.had(rows, key, of); }      // told once, by PORTAL.figures (step HF9)
-  function count(c, list) { return list.filter(function (r) { return r.k !== "~" && fig(c, r) != null; }).length; }
   return { clean: clean, keys: keys, make: make, rules: rules, dress: dress, counts: counts, whole: whole, change: change, moved: moved, seen: seen, had: had, count: count, WORDS: WORDS };
 })();
