@@ -42,7 +42,7 @@ Model: `claude-fable-5-2`.
 
 ## Running
 
-At most three workers at once for now, in the plan's order (the owner, decision 94; `CLAUDE.md` is not changed for it, by his word); reviewers beside them.
+How many workers build at once is the coordinator's to decide, up to five, whenever it is safe (the owner, decision 94): no move before the one it waits for is merged, no two workers in the same files. Today that gives two or three. `CLAUDE.md` is not changed.
 Workers and reviewers each `claude-opus-5-6` at `xhigh`.
 Next to start: the fifth move of Counting, once step 310 is merged (it takes the 15 lines for eleven checks from the comment on pull request 134);
 then, at the engine's merge, the last move of Formulas and the first of Reading a file. `main` is at `a828558` and these papers. No move is open. The engine starts once its brief is on `main`; step 310 merges before it, so that it is not joined again.
