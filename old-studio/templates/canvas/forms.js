@@ -557,8 +557,7 @@
     });
     return run;
   }
-  // ---- a drawing of one's own, an SVG file read into plain values: packages/ground-reading/src/forms-drawing-file-read.ts, handed the rules of a form's points
-  var svgOf = G.PORTAL.cutCellsAppAlone.drawingRead({ pt0: pt0, bez: bez, segOf: segOf, segs: segs, kindOf: kindOf, arcs: arcs, points: points });
   G.PORTAL.canvas.points = points;
-  G.PORTAL.canvas.svgOf = svgOf;
+  // a drawing of one's own, an SVG file read into plain values: packages/ground-reading/src/forms-drawing-file-read.ts, handed the rules of a form's points
+  G.PORTAL.canvas.svgOf = G.PORTAL.cutCellsAppAlone.drawingRead({ pt0: pt0, bez: bez, segOf: segOf, segs: segs, kindOf: kindOf, arcs: arcs, points: points });
   G.PORTAL.canvas.smooth = smooth;
