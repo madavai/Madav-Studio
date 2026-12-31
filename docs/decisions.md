@@ -123,3 +123,5 @@ A big one, hard to undo or long discussed, has a page with its reasons in `docs/
 89. 31 December 2026: a papers pull request (status, plan, briefs, decisions, the report) is tested by GitHub and merged by the coordinator without a reviewer: "Papers: tested only". Every pull request that changes code or a check is reviewed, with no exception.
     `CLAUDE.md`, "Every pull request is tested and reviewed at full strength, with no exception", still says more than this: its line changes only on his yes to the exact words.
 90. 31 December 2026: a highly critical fault found on the way is mended earlier only on the owner's word: "Only on my word".
+91. 31 December 2026: the page's weight before the first screen had grown from 6,227 KB to 6,405 KB over stage 3, and the sheet's last cut landed at 6,437 KB over a limit of 6,430 KB. "Raise to 6,600, shorten beside it".
+    The limit (`beforeAppKB`) is 6,600 KB until step 310 is merged, which shortens the made scripts and puts it back to 6,430 KB. No move raises it further.
