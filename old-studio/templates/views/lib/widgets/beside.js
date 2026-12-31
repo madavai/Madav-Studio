@@ -21,15 +21,13 @@ uses on PORTAL plot.js: plot
 //   key(node, hid, k, name, press)  a word of the legend made that press; press(node, fn): how the place hears it
 //   left(q, name)    the quiet line that says what is away, or ""
 PORTAL.beside = (function () {
-  var FORMS = { columns: 1, bars: 1, line: 1, area: 1, radar: 1 }, MORE = 2, NAMES = {};
-  function on(d) { return !!(d && FORMS[d.form] && Array.isArray(d.xm) && d.xm.length && !d.split); }
-  function keep(list, m, has) { return (Array.isArray(list) ? list : []).map(String).filter(function (k, i, a) { return k !== m && has(k) && a.indexOf(k) === i; }).slice(0, MORE); }
-  function cube(q, L) {
-    var o = {}, all = [{ m: q.m, v1: q.v1 }].concat(L); Object.keys(q).forEach(function (k) { o[k] = q[k]; }); o.keys2 = []; o.cell = {}; o.ms = {}; NAMES = {};
-    all.forEach(function (x, i) { var k = "=" + i; o.keys2.push(k); o.ms[k] = x.m; NAMES[k] = x.m.label; q.keys1.forEach(function (a) { if (x.v1[a] !== undefined) o.cell[a + "|" + k] = x.v1[a]; }); }); return o;
-  }
-  function years(q, all, m) { var o = {}; Object.keys(q).forEach(function (k) { o[k] = q[k]; }); if (all.length) o.keys1 = all.concat(q.keys1.filter(function (k) { return all.indexOf(k) < 0; })); o.ms = {}; q.keys2.forEach(function (b) { o.ms[b] = m; }); return o; }
-  function rest(q) { if (q.keys1.indexOf("~") < 0) return null; var t = {}; q.keys1.forEach(function (k) { t[k] = 1; }); return function (k) { return t[k] ? k : "~"; }; }
+  // the figures stand in widgets-beside-figures-several-measures.js (step 39), reached through the bridge; the names a chart is drawn with stay here
+  var FORMS = PORTAL.cutWidgetsBesideFiguresSeveralMeasures.BESIDE_FORMS, MORE = PORTAL.cutWidgetsBesideFiguresSeveralMeasures.BESIDE_MORE, NAMES = {};
+  function on(d) { return PORTAL.cutWidgetsBesideFiguresSeveralMeasures.besideOn.apply(this, arguments); }
+  function keep(list, m, has) { return PORTAL.cutWidgetsBesideFiguresSeveralMeasures.besideKeep.apply(this, arguments); }
+  function cube(q, L) { return PORTAL.cutWidgetsBesideFiguresSeveralMeasures.besideCube(q, L, function (n) { NAMES = n; }); }
+  function years(q, all, m) { return PORTAL.cutWidgetsBesideFiguresSeveralMeasures.besideYears.apply(this, arguments); }
+  function rest(q) { return PORTAL.cutWidgetsBesideFiguresSeveralMeasures.besideRest.apply(this, arguments); }
   function bars(o) {
     var q = o.q, h = o.h, vs = [0]; Object.keys(q.cell).forEach(function (k) { vs.push(q.cell[k]); }); var lo = Math.min.apply(null, vs), hi = Math.max.apply(null, vs) || (lo < 0 ? 0 : 1); if (o.sc) { lo = o.sc.lo; hi = o.sc.hi; } var AL = PORTAL.plot.along(lo, hi), rows = o.keys.map(function (a) {
       var v = q.keys2.map(function (b) { var x = q.cell[a + "|" + b]; return x == null ? null : x; }), said = q.keys2.map(function (b, i) { return [o.of ? o.of(b) : NAMES[b], " ", v[i] == null ? "No figure" : q.ms[b].full(v[i])]; });

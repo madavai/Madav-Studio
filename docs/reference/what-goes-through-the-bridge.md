@@ -5,9 +5,9 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 
 ## The count
 
-- **562 names** hang on the shared name.
-- **562 are still asked for** by an old script: 549 by their own name, 13 because the name they hang under is. This is what shrinks as the parts move.
-- 508 are still offered by an old script, 48 have moved. Of those that moved, **48 go through the bridge today**.
+- **570 names** hang on the shared name.
+- **570 are still asked for** by an old script: 557 by their own name, 13 because the name they hang under is. This is what shrinks as the parts move.
+- 508 are still offered by an old script, 56 have moved. Of those that moved, **56 go through the bridge today**.
 - 6 are offered by no script: the old page builder or a check writes them.
 
 ## How to read it
@@ -114,6 +114,7 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 | `cutLanguages` | moved, was `shell/languages.js` | 2: `shell-words.js`, `workspace.js` |
 | `cutMastersSentencesThreeLanguages` | moved, was `masters-sentences-three-languages.js` | 2: `masters.js`, `workspace.js` |
 | `cutNewerSentencesThreeLanguages` | moved, was `newer-sentences-three-languages.js` | 2: `newer.js`, `workspace.js` |
+| `cutNoticeCountsSpikeRecord` | moved, was `notice-counts-spike-record.js` | 2: `notice.js`, `workspace.js` |
 | `cutNoticeSentenceLanguage` | moved, was `notice-sentence-language.js` | 2: `notice.js`, `workspace.js` |
 | `cutPivotSaidSentences` | moved, was `pivot-said-sentences.js` | 2: `pivot.js`, `workspace.js` |
 | `cutPresentWordsFrenchSpanish` | moved, was `present-words-french-spanish.js` | 2: `present/words.js`, `workspace.js` |
@@ -121,12 +122,19 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 | `cutQuickbarSentencesThreeLanguages` | moved, was `quickbar-sentences-three-languages.js` | 2: `quickbar.js`, `workspace.js` |
 | `cutRegisterJsonSentencePatternsNames` | moved, was `register-json-sentence-patterns-names.js` | 2: `register.js`, `workspace.js` |
 | `cutShellSpeakRules` | moved, was `shell-speak-rules.js` | 2: `shell/speak.js`, `workspace.js` |
+| `cutSortcardOrderBegunLaid` | moved, was `sortcard-order-begun-laid.js` | 2: `sortcard.js`, `workspace.js` |
 | `cutSortcardSentencesThreeLanguages` | moved, was `sortcard-sentences-three-languages.js` | 2: `sortcard.js`, `workspace.js` |
 | `cutSourceoutSentencesFrenchSpanish` | moved, was `sourceout-sentences-french-spanish.js` | 2: `sourceout.js`, `workspace.js` |
 | `cutSourcepaperSentencesFrenchSpanish` | moved, was `sourcepaper-sentences-french-spanish.js` | 2: `sourcepaper.js`, `workspace.js` |
+| `cutSourcesColumnsChangesHeadings` | moved, was `sources-columns-changes-headings.js` | 2: `sources.js`, `workspace.js` |
 | `cutTcardsFrenchSpanishWords` | moved, was `tcards-french-spanish-words.js` | 2: `tcards.js`, `workspace.js` |
 | `cutTguideSentencesSearchWords` | moved, was `tguide-sentences-search-words.js` | 2: `tguide.js`, `workspace.js` |
+| `cutThennowYearsMonthsMay` | moved, was `thennow-years-months-may.js` | 2: `thennow.js`, `workspace.js` |
+| `cutTimeplayMonthsFrameShows` | moved, was `timeplay-months-frame-shows.js` | 2: `timeplay.js`, `workspace.js` |
 | `cutVersdiffSentencesThreeLanguages` | moved, was `versdiff-sentences-three-languages.js` | 2: `versdiff.js`, `workspace.js` |
+| `cutVersdiffTwoStatesSheet` | moved, was `versdiff-two-states-sheet.js` | 2: `versdiff.js`, `workspace.js` |
+| `cutVersionsRowsColumnsTwo` | moved, was `versions-rows-columns-two.js` | 2: `versions.js`, `workspace.js` |
+| `cutWidgetsBesideFiguresSeveralMeasures` | moved, was `views/lib/widgets-beside-figures-several-measures.js` | 2: `views/lib/widgets/beside.js`, `workspace.js` |
 | `cutWidgetsPlotWhetherLessMeasure` | moved, was `views/lib/widgets-plot-whether-less-measure.js` | 2: `views/lib/widgets/plot.js`, `workspace.js` |
 | `cutWorkingSaidSentences` | moved, was `working-said-sentences.js` | 2: `working.js`, `workspace.js` |
 | `dashfit` | `dashfit.js` | 8: `present/export.js`, `present/pages.js`, `present/paging.js` and 5 more |

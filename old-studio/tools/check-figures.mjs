@@ -43,7 +43,7 @@ check(/PORTAL\.figures\.labels\(/.test(forms) && /split && !stacked \? "own"/.te
 check(/PORTAL\.figures\.mean\(a, now\(\)\.of\(r\[REC\]\)\)/.test(kh) && /val: PORTAL\.figures\.meanOf/.test(kh) && !/a\[1\]\+\+/.test(kh), "an averaged measure asks the averaging rule");
 check(/row\.push\(x === null \? null : entire\(x\)\)/.test(ing) && /typeof o\[k\] === "number" \? o\[k\] : null/.test(ing), "a file's reader keeps a blank as null, also for a newer file");
 // step DA3c1 moved `derive` from views/sheet.js to the one rule PORTAL.sources.derive (templates/sources.js): read there, and the view asks it
-check(/out\.avg = d\.avg\.slice\(\)/.test(read("templates", "sources.js")) && /out\.filters = d\.filters\.slice\(\)/.test(read("templates", "sources.js")) && /PORTAL\.sources\.derive\(base\)/.test(sh) && !/function derive\(/.test(sh), "a column of one's own keeps the averaged measures and the filters switched off");
+check(/out\.avg = d\.avg\.slice\(\)/.test(read("..", "packages", "ground-counting", "src", "sources-columns-changes-headings.ts")) && /out\.filters = d\.filters\.slice\(\)/.test(read("..", "packages", "ground-counting", "src", "sources-columns-changes-headings.ts")) && /PORTAL\.sources\.derive\(base\)/.test(sh) && !/function derive\(/.test(sh), "a column of one's own keeps the averaged measures and the filters switched off");
 const parts = read("templates", "views", "lib", "widgets", "parts.txt").split("\n").filter((l) => l && l[0] !== "#");
 check(parts.indexOf("figures.js") >= 0 && parts.indexOf("figures.js") < parts.indexOf("model.js"), "the part is joined before the engine's head");
 

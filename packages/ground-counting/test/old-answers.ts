@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
-// A value JSON cannot hold is written as { "is": "NaN" }.
+// A value JSON cannot hold is written as { "is": "NaN" }; a thing that has an `is` of its own as { "is": "object", "of": { … } }.
 const ODD: Record<string, unknown> = { 'NaN': NaN, 'Infinity': Infinity, '-Infinity': -Infinity, '-0': -0, 'undefined': undefined };
 
 // Asks each function what the old one was asked, and says every answer that is another one. It gives the number of answers compared.
@@ -11,6 +11,7 @@ export function asBefore(piece: string, asked: Readonly<Record<string, (...given
   const { figures = [], ...kept } = JSON.parse(fs.readFileSync(new URL(`./old/${piece}.json`, import.meta.url), 'utf8')) as Record<string, [unknown[], unknown][]>;
   const back = (v: unknown): unknown => {
     if (Array.isArray(v)) return v.map(back);
+    if (v && typeof v === 'object' && 'is' in v && v.is === 'object') return Object.fromEntries(Object.entries((v as unknown as { of: object }).of).map(([k, x]) => [k, back(x)]));
     if (v && typeof v === 'object') return 'is' in v ? (v.is === 'figures' ? back(figures[(v as unknown as { at: number }).at]) : ODD[v.is as string]) : Object.fromEntries(Object.entries(v).map(([k, x]) => [k, back(x)]));
     return v;
   };

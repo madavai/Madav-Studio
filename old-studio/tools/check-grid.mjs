@@ -18,7 +18,7 @@ const SHEET = read("templates", "gridsheet.js"), SRC = read("templates", "grid.j
 new Function(read("templates", "exact.js"))(); new Function(read("templates", "exact.for-ground-counting.js"))(); new Function(read("templates", "names.js"))();
 new Function(read("templates", "ingest.js"))();
 new Function(read("templates", "profile.js"))();
-new Function(read("templates", "sources.js"))();
+new Function(read("templates", "sources-columns-changes-headings.js") + read("templates", "sources.js"))();
 new Function(SRC)();
 const G = PORTAL.grid, P = PORTAL.profile, IN = PORTAL.ingest;
 check(SRC.split("// ---- the drawing").length === 2 && !/\b(document|localStorage|querySelector|addEventListener|Date|performance|setTimeout|requestAnimationFrame|fetch)\b/.test(pure), "the pure part names no page, no screen, no store and no clock");

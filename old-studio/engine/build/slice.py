@@ -34,6 +34,7 @@ PARTS = (
     "views/lib/widgets/figures.js",
     "views/lib/widgets/order.js",      # the order a chart's members stand in: by another figure, by hand, turned round (CP1b)
     "views/lib/widgets/partcol.js",    # the colour of one part of a chart, of a rise, a fall and what is below zero (CP1b)
+    "views/lib/widgets-beside-figures-several-measures.js",
     "views/lib/widgets/beside.js",     # two or three measures of a chart beside each other (CP1a)
     "views/lib/widgets/axes.js",       # the scales of a chart with two, and Combined's one drawing (R-Drawn-3)
     "views/lib/widgets/coldraw.js",    # columns, a line and an area drawn, the app's and a file's one drawing (CP1g)
@@ -58,9 +59,11 @@ PARTS = (
     "fullscale.js",                    # the scale of a page in full screen (U15e)
     "dashfit.js",                      # a dashboard presented laid like a slide, the app's and the file's one rule (DP2)
     "scrolly.js",                      # told by scrolling: the steps follow the reader's scroll (ST6, F10)
+    "notice-counts-spike-record.js",
     "notice-sentence-language.js",
     "notice.js",                       # the notices read from a chart's figures (FR-N), the app's and the file's one rule (FL1)
     "matter.js",                       # depth, light and material (FR-I): a file wears it flat, with shadows at rest (FL1)
+    "timeplay-months-frame-shows.js",
     "timeplay.js",                     # play through time and its one rule of the handle (FR-B), the app's and the file's (FL1)
     "timebar.js",                      # the handle's one bar: the show's and the file's (FL1)
     "viewer.js",                       # the file's own viewer: it counts under the file's filters and draws
@@ -93,7 +96,7 @@ SCRIPTS = (
 ASKED = (
     ("shell-pivot", ("pivot-said-sentences.js", "pivot.js", "pivotdraw.js"), "pv"),       # a pivot table: its rules and its one drawing, the app's and a file's (V22)
     ("shell-callouts", ("callouts.js",), "co"),       # notes on a chart's marks, a chart then and now, one drawn as art or as a town: only where the page holds one (step VF2, F687)
-    ("shell-thennow", ("thennow.js",), "tn"),
+    ("shell-thennow", ("thennow-years-months-may.js", "thennow.js"), "tn"),
     ("shell-figart", ("figart.js",), "mt"),
     ("shell-formulas", ("morefns.js", "fillfns.js"), None),       # the later functions of a formula (step FN3), where a table of the file asks one (PORTAL.formula.later)
 )
@@ -132,6 +135,7 @@ REFUSED = (
     "bringin.js",
     "pictures.js",
     "dbopen.js",
+    "sources-columns-changes-headings.js",
     "sources.js",
     "sheetface.js",
     "gridsheet-french-spanish.js",

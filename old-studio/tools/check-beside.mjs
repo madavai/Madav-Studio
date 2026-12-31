@@ -6,7 +6,7 @@ import path from "path";
 import { fileURLToPath } from "url";
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), ".."), read = (f) => fs.readFileSync(path.join(ROOT, "templates", f), "utf8"), J = JSON.stringify;
 let bad = 0; const check = (ok, name, said) => { console.log((ok ? "  ok    " : "  FAIL  ") + name + (ok || said == null ? "" : "  (" + J(said) + ")")); if (!ok) bad++; };
-const SRC = read("views/lib/widgets/beside.js"), bare = SRC.replace(/\/\/.*$/gm, ""), P = { exact: { add: (a, b) => Math.round(((a || 0) + b) * 1e4) / 1e4 } }; new Function("PORTAL", "document", SRC)(P, {}); const B = P.beside;
+const SRC = read("views/lib/widgets/beside.js"), bare = (read("../../packages/ground-counting/src/beside-figures-several-measures.ts") + SRC).replace(/\/\/.*$/gm, ""), P = { exact: { add: (a, b) => Math.round(((a || 0) + b) * 1e4) / 1e4 } }; new Function("PORTAL", "window", "document", read("views/lib/widgets-beside-figures-several-measures.js") + SRC)(P, { PORTAL: P }, {}); const B = P.beside;
 check(!/window|localStorage|innerHTML|Date\b|env\.|LIVE/.test(bare), "it names no window, no store, no clock and no engine");
 const has = (k) => /^m\d$/.test(k), d = (x) => Object.assign({ form: "columns", m: "m0", split: "", xm: ["m1"] }, x);
 check(J(B.keep(["m1", "m0", "m1", "zz", "m2", "m3"], "m0", has)) === J(["m1", "m2"]) && J(B.keep("m1", "m0", has)) === "[]", "the further measures: known ones, none twice, never the first, two at most");
