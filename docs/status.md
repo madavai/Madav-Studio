@@ -45,11 +45,12 @@ Model: `claude-fable-5-2`.
 Workers and reviewers each `claude-opus-5-6` at `xhigh`. `main` is at `a828558` and these papers. No move is open. The engine starts once its brief is on `main`; step 310 merges before it, so that it is not joined again.
 
 - Step 45, the second move of Formulas, in two pull requests. The first is merged: pull request 132, `6002c69` (`morefns`, `fillfns`, `fpicks`, `fhow`; signed for rows 2 to 5; its worker and reviewer are finished).
-  The engine, row 1, goes to a new worker (the lock allows one branch a session), now that the sheet's last cut is on `main`: branch `claude/step-45-formulas-move-2-of-3-2`. No brief yet; the step stays Building and is named here for that.
+  The engine, row 1, goes to a new worker (the lock allows one branch a session), now that the sheet's last cut is on `main`: branch `claude/step-45-formulas-move-2-of-3-2`. Its worker starts once these papers are on `main`.
   Its programs stand in two comments on pull request 132, "For the worker of the engine: the programs that cut it": run on that day's `main` they make it anew (247 of 247 statements the same; 473,000 formulas, 878,000 questions, none differs).
   Measured: 45.8 KB before the first screen, no script file. Not done: tests, old programs, counts, older checks' lines, the browser. The stricter clock check of `values-alone.test.ts` refuses four of its lines (named in the first comment).
-  Open for its brief: the lines that stay (links, a workbook's formulas taken in, their languages) are inside `formula.js`; the first move of Links and the first move of Reading a file expect files of their own (`formula.for-ground-links.js`, `formula.for-ground-reading.js`).
-  Decide and make plan and brief agree.
+  Decided for its brief (section 7 of `docs/briefs/045-formulas-move-2-of-3.md`): the lines that stay (links, a workbook's formulas taken in, their languages) stay inside `formula.js`, as in the moves before; no file of their own is made.
+  At its merge the rows of the first move of Links and of Reading a file, which name `formula.for-ground-links.js` and `formula.for-ground-reading.js`, are put right in the form `Take \`old-studio/templates/formula.js\`: what is left of it, ...`;
+  so are the rows of five later moves that name files the fourth move of Counting did not make (`pivot.for-ground-values.js` and the like).
 - Step 310, the made scripts are shortened again: branch `claude/step-310-the-scripts-the-move-makes-are-shortened-again`, brief `docs/briefs/310-the-scripts-the-move-makes-are-shortened-again.md`, worker `session_01R7sWUJPmuZXcgTT8aEPyK5` since 31 December, 12:11 UTC.
   Its plan is accepted: esbuild writes no template text, arrow or short object; `carry` in counted loops; a new `tools/bridge-older.mjs` writes `var` for `const`/`let` only where sure and refuses otherwise; `shrink.py` untouched. First measure 6,404.8 to 6,303.9; 69 of 70 shortened.
   Draft pull request 136: 74 of 75 made scripts shortened, `beforeAppKB` 6,309.5 before the sheet's last cut.
