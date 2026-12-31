@@ -25,9 +25,9 @@ class Newer(unittest.TestCase):
         self.assertIn("all passed", run.stdout)
 
     def test_one_way_to_compare_and_no_fact_of_its_own(self):
-        code = "\n".join(line for line in (read("templates", "newer.js") + read("..", "packages", "ground-words", "src", "newer-sentences-three-languages.ts") + read("templates", "newer-sentences-three-languages.js")).splitlines() if not line.strip().startswith("//"))
+        code = "\n".join(line for line in (read("templates", "newer.js") + read("..", "packages", "ground-counting", "src", "newer.ts") + read("..", "packages", "ground-words", "src", "newer-sentences-three-languages.ts") + read("templates", "newer-sentences-three-languages.js")).splitlines() if not line.strip().startswith("//"))
         # the columns, a row's key and the rows by what they hold are the versions' rules; a row's words the sources'
-        for asked in ("V.match(", "V.rowKey(", "V.changed(", "S.cells(", "F.one(", "F.more(", "F.rows(", "F.alike(", "F.id(", "P.ledger.twice("):
+        for asked in ("V.match(", "V.rowKey(", "V.changed(", "S.cells(", "F.one(", "F.more(", "F.rows(", "F.alike(", "F.id(", "P.ledger.twice", "ask.twice()"):
             self.assertIn(asked, code, asked)
         # the rows that stand a second time are the ledger's count: no set of rows' keys is kept to count them here
         self.assertNotIn("new Set()", code)

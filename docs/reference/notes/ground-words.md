@@ -186,3 +186,11 @@ A check that reads the words with `JSON.parse` and passes over what it cannot re
 ### The time it took
 
 About an hour and a quarter in one session, on 30 and 31 December 2026, with a pause between. The pieces were written and compared in the first half. The rest was proof.
+
+## Since step 41: seven of its made scripts hold a second part's piece
+
+`pivot-said-sentences.js`, `judge-rule-sentence-read.js`, `masters-sentences-three-languages.js`, `newer-sentences-three-languages.js`, `filters-filter-said-words.js`, `profile-findings-facts-said.js` and `datarules-check-result-said.js` also hang the rules of `packages/ground-counting`.
+One carried file of the bridge brings both in, under one name. This part knows nothing of the other; the old file hands the words over, and `ground-counting` brings in their types alone.
+
+- Whoever takes the last lines of one of these old files brings each in from its own part. The made script goes when both are unasked. More: `docs/reference/notes/ground-counting.md`, "Move 4 of 5".
+- A word renamed here is renamed in `ground-counting` by its types: `npm run types` says so.

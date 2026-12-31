@@ -54,7 +54,7 @@ const CANVAS_TABLES = new Promise((ok, no) => {
 globalThis.window = globalThis; globalThis.PORTAL = { theme: JSON.parse(read("themes", "house.json")) };
 const SRC = read("templates", "cells.js"), RULES = read("templates", "cells-table-rules.js"), code = (SRC + RULES).replace(/^\s*\/\/.*$/gm, "");
 new Function(script("canvas-model-rounding.js"))(); new Function(script("cells-table-rules.js") + script("canvas.js"))(); new Function(read("templates", "morefns.js") + read("templates", "morefns-handed.js"))(); new Function(read("templates", "fillfns.js") + read("templates", "fillfns-handed.js"))(); new Function(read("templates", "fpicks-functions-do-examples.js") + read("templates", "fpicks.js"))();      // the later functions' rules (step FN3: held by tools/check-morefns.mjs), the picks and the words of a formula, a file of their own since step FS2
-new Function(read("templates", "exact.js"))(); new Function(read("templates", "exact.for-ground-counting.js"))(); new Function(read("templates", "names.js"))();
+new Function(read("templates", "exact.js"))(); new Function(read("templates", "exact.for-ground-counting.js"))(); new Function(read("templates", "names-value-named-ordered.js") + read("templates", "names.js"))();
 new Function(read("templates", "profile-findings-facts-said.js") + read("templates", "profile.js"))();
 new Function(read("templates", "grid.js"))();
 new Function(read("templates", "views", "lib", "widgets-goal-borders-change-same.js") + read("templates", "views", "lib", "widgets", "goal.js"))();      // how near a goal is: asked by the colour By goal (step GF1b)
@@ -779,7 +779,7 @@ check(J(FM.at("B250000")) === J([249999, 1]) && FM.known("=SUM(B2:B250000)") && 
 
 // ---- Part 18 (step TL1): tidying a sheet (the owner, D-29: "a capability to remove duplicates, things like that ... Make that easy")
 {
-  if (!PORTAL.ledger) new Function(read("templates", "views", "lib", "widgets", "ledger.js"))(); if (!PORTAL.sources) new Function(read("templates", "sources-columns-changes-headings.js") + read("templates", "sources.js"))();
+  if (!PORTAL.ledger) new Function(read("templates", "views", "lib", "widgets-ledger-figure-asked-once.js") + read("templates", "views", "lib", "widgets", "ledger.js"))(); if (!PORTAL.sources) new Function(read("templates", "sources-columns-changes-headings.js") + read("templates", "sources.js"))();
   const go = (s, a, step) => { const w = X.ahead(s, a); let k = 0; while (!w.more(step || 1e9)) k++; return Object.assign({ runs: k }, w.sum()); }, col = (s, c) => W(s).map((r) => r[c]), H = 1;
   // remove duplicates
   const d = S([["ID", "Region", "Units"], ["A1", "North", "5"], ["A2", "South", "7"], ["A1", "North", "5"], ["A3", " North ", "5"], ["", "", ""], ["A1", "North", "9"], ["", "", ""], ["A2", "South", "7"], ["A1", "North", "5"], ["n/a", "", ""], ["n/a", "", ""]]), all = { k: "once", cols: [0, 1, 2], head: H };
@@ -936,7 +936,7 @@ check(J(FM.at("B250000")) === J([249999, 1]) && FM.known("=SUM(B2:B250000)") && 
 // ---- Part 21 (step TE2c): what is done while a filter is on is done to the rows that show and to them alone: each act beside the same act on a sheet of those
 // rows alone; the rows left out keep every cell; a filter stands until it is pressed again; a heading's list and arrow; the two forms of a filter; volume
 {
-  if (!PORTAL.ledger) new Function(read("templates", "views", "lib", "widgets", "ledger.js"))(); if (!PORTAL.sources) new Function(read("templates", "sources-columns-changes-headings.js") + read("templates", "sources.js"))();
+  if (!PORTAL.ledger) new Function(read("templates", "views", "lib", "widgets-ledger-figure-asked-once.js") + read("templates", "views", "lib", "widgets", "ledger.js"))(); if (!PORTAL.sources) new Function(read("templates", "sources-columns-changes-headings.js") + read("templates", "sources.js"))();
   const readBack = (s) => X.sheet(Object.assign({ rows: X.said(s), n: X.rows(s), m: X.cols(s), cw: Array.from({ length: X.cols(s) }, (x, c) => X.width(s, c)), rh: Object.fromEntries(X.heights(s)) }, X.more(s)));
   let sd = 4242; const rnd = (k) => { sd = (Math.imul(sd, 1103515245) + 12345) >>> 0; return (sd >>> 8) % k; }, pick = (l) => l[rnd(l.length)], M = 5;
   const own = (fm, r) => fm.replace(/([A-Z])(\d+)/g, (x, l, n) => (+n === r + 1 ? l + "@" : x)), cellsOf = (t, r) => J(t.rows[r].map((c) => (c.fm ? Object.assign({}, c, { fm: own(c.fm, r), t: "" }) : c)));

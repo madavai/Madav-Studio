@@ -1,0 +1,64 @@
+{
+"print": [
+[[[[false,null],[{"is":"-0"}],[1,{"is":"undefined"}]]],"r1nb5kzm17zev6v-3"],
+[[[[0,1],[{"a":1}]]],"rksor7517wtv7p-2"],
+[[[[1000000000,true]]],"r19j2joc2lf5f1-1"],
+[[[1,"a",null]],"r1p52koi1rvo5fx-3"],
+[["é"],"1ohi2dgmq6lzp-1"],
+[[[[{"is":"-0"}]]],"r9o8pz51r5n2gt-1"],
+[["abc"],"y0biex7f9bbh-3"],
+[[""],"k4n83c7h0j2b-0"],
+[[5],""]
+],
+"twice": [
+[[5],0],
+[[[[0,1],[{"is":"NaN"}],[null],[0,1000000000]]],1],
+[[[[{"is":"NaN"}],[{"is":"undefined"}]]],1]
+],
+"mix": [
+[[[{"a":1},1]],0],
+[[[true,false]],-1065163715],
+[[[true,{"is":"Infinity"},true]],-1893358595],
+[[[{"is":"undefined"},1,"ab"]],-816413565],
+[[[{"is":"Infinity"},{"is":"undefined"},""]],1880661269],
+[[[{"is":"-0"}]],-344711836],
+[[[{"is":"NaN"}]],51141113],
+[[[1]],-96199324],
+[[[{"is":"undefined"}]],51141113],
+[[5],0],
+[[[]],-2128831035]
+],
+"book": [
+[[{"share":true},[["once",0,"q3",5],["name",0,{"is":"undefined"},[1,2]],["ask",1,"q1",{"l":[3]}],["lists",true],["lists",false],["drop",2,"q1",[1,2]],["once",1,"q2","x"],["did",0,"q1",[1,2]],["name",0,"n2","x"],["ask",0,"q3",{"l":[3]}],["once",0,"q3","x"]]],[[[5,1,""],"",[{"l":[3]},1,false,true],["x",1,""],{"q1":1},"n2",[{"l":[3]},1,false,true],["x",1,""]],{"asked":2,"made":2,"kept":0},[]]],
+[[{"share":true},[["once",1,"q3",[1,2]],["once",-1,"q2",[1,2]],["size",0,"q1",null]]],[[[[1,2],1,""],[[1,2],1,""],0],{"asked":0,"made":0,"kept":0},[]]],
+[[{"kept":1},[["ask",0,"q1",{"l":[3]}],["drop",2,"q2",[1,2]],["ask",0,"q2",5],["on",false],["once",0,"q1",[1,2]],["size",2,"q2",null],["ask",1,"q1",[1,2]],["did",2,"q3",5],["ask",1,"q2",5],["once",0,"q1",{"a":1,"l":[1,2],"t":{"x":1}}]]],[[[{"l":[3]},1,false,false],[5,1,true,false],[[1,2],1,""],0,[[1,2],1,false,false],{"q3":1},[5,1,true,false],[[1,2],0,""]],{"asked":4,"made":4,"kept":0},[]]],
+[[{"kept":1},[["once",1,"q2","x"],["ask",2,"q3",null],["name",1,{"is":"undefined"},{"a":1,"l":[1,2],"t":{"x":1}}],["name",0,"n1",{"a":1,"l":[1,2],"t":{"x":1}}],["drop",0,"q1",5],["ask",2,"q1",5],["ask",0,"q2",{"a":1,"l":[1,2],"t":{"x":1}}],["drop",0,"q1",null],["size",0,"q2",5]]],[[["x",1,""],[null,1,true,false],"","n1",[5,1,true,false],[{"a":1,"l":[1,2],"t":{"x":1}},1,false,false],0],{"asked":3,"made":3,"kept":0},[["n1q2",{"a":1,"l":[1,2],"t":{"x":1}}]]]],
+[[{"most":0},[["on",false],["ask",0,"q2",5],["size",2,"q1",{"a":1,"l":[1,2],"t":{"x":1}}],["ask",1,"q1",null],["on",true],["size",0,"q3",null],["once",2,"q1","x"],["on",false],["once",1,"q1","x"],["size",1,"q2",[1,2]],["once",0,"q1",5]]],[[[5,1,true,false],0,[null,1,true,false],0,["x",1,""],["x",1,""],0,[5,1,""]],{"asked":2,"made":2,"kept":0},[]]],
+[[{"most":2},[["ask",-1,"q1","x"],["drop",0,"q2",5],["size",1,"q1",5],["name",1,{"is":"undefined"},{"a":1,"l":[1,2],"t":{"x":1}}],["name",0,{"is":"undefined"},[1,2]]]],[[["x",1,true,false],0,"",""],{"asked":1,"made":1,"kept":0},[]]],
+[[{"kept":1},[["ask",0,"q2","x"],["drop",0,"q3",5],["ask",1,"q1","x"],["name",0,"n1","x"],["lists",true],["did",0,"q1",{"l":[3]}],["ask",0,"q3",null],["once",1,"q1",null],["name",1,"n2",null],["on",true],["on",true]]],[[["x",1,true,false],["x",1,true,false],"n1",{"q1":1},[null,1,true,false],[null,1,""],"n2"],{"asked":3,"made":3,"kept":0},[["n1q3",null]]]],
+[[{"is":"undefined"},[["size",0,"q2","x"],["once",1,"q3",[1,2]],["name",2,"n1",null],["name",0,"n2",{"l":[3]}],["drop",0,"q2","x"],["drop",2,"q3",5],["did",0,"q2",5],["ask",2,"q3",null],["once",1,"q2",null],["did",0,"q1",{"l":[3]}]]],[[0,[[1,2],1,""],"n1","n2",{"q2":1},[null,1,true,false],[null,1,""],{"q2":1,"q1":1}],{"asked":1,"made":1,"kept":0},[]]],
+[[{"most":0},[["ask",2,"q2",{"l":[3]}],["ask",2,"q2","x"],["size",0,"q2",{"l":[3]}],["drop",1,"q2",{"a":1,"l":[1,2],"t":{"x":1}}],["drop",1,"q1",{"l":[3]}],["lists",true],["once",1,"q3",null],["ask",1,"q1",5],["ask",2,"q3",{"a":1,"l":[1,2],"t":{"x":1}}],["ask",1,"q3",{"l":[3]}],["ask",1,"q1",[1,2]]]],[[[{"l":[3]},1,false,false],[{"l":[3]},0,false,false],0,[null,1,""],[5,1,true,false],[{"a":1,"l":[1,2],"t":{"x":1}},1,false,false],[{"l":[3]},1,false,false],[5,0,true,false]],{"asked":6,"made":4,"kept":0},[]]],
+[[{"most":0},[["once",0,"q2",5],["ask",0,"q1","x"],["drop",1,"q3",5],["once",2,"q2","x"],["name",2,"n2",{"a":1,"l":[1,2],"t":{"x":1}}],["once",1,"q3","x"]]],[[[5,1,""],["x",1,true,false],["x",1,""],"n2",["x",1,""]],{"asked":1,"made":1,"kept":0},[]]],
+[[{"share":true,"kept":1,"most":2},[["drop",1,"q1",{"l":[3]}],["ask",1,"q3","x"],["drop",1,"q2",[1,2]],["ask",0,"q1",{"a":1,"l":[1,2],"t":{"x":1}}],["did",1,"q1",{"l":[3]}],["name",2,{"is":"undefined"},[1,2]],["drop",1,"q2",5]]],[[["x",1,true,false],[{"a":1,"l":[1,2],"t":{"x":1}},1,false,true],{"q1":1},""],{"asked":2,"made":2,"kept":0},[]]],
+[[{"is":"undefined"},[["on",true],["on",true],["drop",2,"q1",{"l":[3]}],["did",2,"q3",{"l":[3]}],["on",false]]],[[{"q3":1}],{"asked":0,"made":0,"kept":0},[]]],
+[[{"most":0},[["name",1,"n2",null],["ask",1,"q2",5],["ask",1,"q2","x"],["once",1,"q1",[1,2]],["name",2,{"is":"undefined"},5],["size",1,"q2","x"],["drop",2,"q2",{"l":[3]}]]],[["n2",[5,1,true,false],[5,0,true,false],[[1,2],1,"n2|q1"],"",1],{"asked":2,"made":1,"kept":0},[]]]
+],
+"copy": [
+[[{"constructor":{"is":"NaN"}}],[{"constructor":{"is":"NaN"}},false,false]],
+[[[[{"is":"NaN"}]]],[[[{"is":"NaN"}]],false,false]],
+[[null],[null,true,false]]
+],
+"sig": [
+[[{"b":false,"a":[{"a":null}],"c":[{"is":"-Infinity"},["é"],{"is":"-Infinity"}],"constructor":1}],"{\"a\":[{\"a\":null}],\"b\":false,\"c\":[-Inf,[\"é\"],-Inf],\"constructor\":1}"],
+[[true],"true"],
+[[""],"\"\""],
+[[null],"null"],
+[[{"is":"undefined"}],"u"],
+[[{"is":"-Infinity"}],"-Inf"],
+[[[[[],{"is":"Infinity"}]]],"[[[],Inf]]"],
+[[{"is":"NaN"}],"NaN"],
+[[{"is":"-0"}],"-0"],
+[[1],"1"],
+[[{"a":{"is":"undefined"}}],"{}"]
+]
+}

@@ -31,7 +31,7 @@ def browser():
 
 class Columns(unittest.TestCase):
     def test_the_part_is_pure_and_stands_in_the_engine(self):
-        src = read("templates", "views", "lib", "widgets", "columns.js")
+        src = read("templates", "views", "lib", "widgets", "columns.js") + read("..", "packages", "ground-counting", "src", "columns.ts")
         code = re.sub(r"^\s*//.*$", "", src, flags=re.M)
         self.assertNotRegex(code, r"\b(document|window|localStorage|querySelector|addEventListener|Date|performance|setTimeout)\b")
         parts = read("templates", "views", "lib", "widgets", "parts.txt")
