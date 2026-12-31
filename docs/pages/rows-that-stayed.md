@@ -2,7 +2,7 @@
 
 - Kind: Guide
 
-42 rows of 12 steps stayed in the old folder. The list is made from the steps, never typed. A row leaves it when it has moved.
+43 rows of 13 steps stayed in the old folder. The list is made from the steps, never typed. A row leaves it when it has moved.
 
 ## The list
 
@@ -50,3 +50,4 @@
 | **45.** Formulas: move 2 of 3 | **Row 4**, one of rows 2 and 4 | The one call of each (`morefns-handed.js`, `fillfns-handed.js`) stays, because it must run when the later script has been read, and a part reaches no shared name. | With step 167, which takes the bridge away. |
 | **45.** Formulas: move 2 of 3 | **Row 1** (`formula.js`), in part | A term that names another source or tab stays, because it belongs to Links. | With step 54, which takes it. |
 | **45.** Formulas: move 2 of 3 | **Row 1** (`formula.js`), in part | A file's formula taken in, why one keeps the file's figure, and the language a workbook writes its months in stay, because they belong to Reading a file. | With step 47, which takes them. |
+| **46.** Formulas: move 3 of 3 | **Row 1** (`wired.js`), in part | One line stays, which hangs the part's rules on the shared name, because a downloaded file carries those who ask for it and not it. | With step 122, the rest of `canvas/moving.js` takes it. |

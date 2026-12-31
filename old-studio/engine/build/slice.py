@@ -32,12 +32,15 @@ PARTS = (
     "views/lib/widgets/headdraw.js",   # the head drawn: its icons, Measure and By, the three dots, the app's and a file's one drawer (HD1)
     "views/lib/widgets-plot-whether-less-measure.js",
     "views/lib/widgets/plot.js",       # what every drawn chart asks: room for its figures, a rise's colour, the whole (CP1f)
+    "views/lib/widgets-figures-rules-right.js",
     "views/lib/widgets/figures.js",
+    "views/lib/widgets-order-members-stand.js",
     "views/lib/widgets/order.js",      # the order a chart's members stand in: by another figure, by hand, turned round (CP1b)
     "views/lib/widgets/partcol.js",    # the colour of one part of a chart, of a rise, a fall and what is below zero (CP1b)
     "views/lib/widgets-beside-figures-several-measures.js",
     "views/lib/widgets/beside.js",     # two or three measures of a chart beside each other (CP1a)
     "views/lib/widgets/axes.js",       # the scales of a chart with two, and Combined's one drawing (R-Drawn-3)
+    "stack.js",                        # a stacked chart's one rule (U15f)
     "views/lib/widgets/coldraw.js",    # columns, a line and an area drawn, the app's and a file's one drawing (CP1g)
     "views/lib/widgets/tabs.js",       # a dashboard's tabs as values (U1): the file's tabs are the app's
     "views/lib/widgets/cards.js",      # everything on a dashboard: the eye list's rows and its icon (U3, U15d)
@@ -51,7 +54,6 @@ PARTS = (
     "stamp.js",                        # when its figures were last brought in (GF1)
     "stamp.for-object-chart.js",       # the line itself (cut out of stamp.js, step 31)
     "filelook.js",                     # the band, the forms, the count of lines, a strip as values (U11)
-    "stack.js",                        # a stacked chart's one rule (U15f)
     "views/lib/widgets/stock.js",      # a stock chart: its marks and its drawing, one rule for the app and a file (CP2a)
     "views/lib/widgets/pie2.js",       # a pie whose small slices stand in a second one (CP2a)
     "views/lib/widgets-fillmap-name-matched-country.js",

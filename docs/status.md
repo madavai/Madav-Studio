@@ -11,8 +11,8 @@ It is for agents. The owner reads his own page, which takes "In one line" and "W
 
 ## In one line
 
-Stage 3, the ground is drawn out, is being built: 17 of its 35 moves are merged, ten of them on 31 December, the sheet's own rules and the formula engine among them; nothing a person sees has changed.
-The moved scripts are short again: the page weighs 6,313 KB before the first screen, under the old limit of 6,430 KB. Three moves are being built: the fifth of Counting, the last of Formulas and the first of Reading a file.
+Stage 3, the ground is drawn out, is being built: 18 of its 35 moves are merged, eleven of them on 31 December; step 46, the last move of Formulas, is the newest, and Formulas has left the old folder but for what later parts take. Nothing a person sees has changed.
+The page weighs 6,314 KB before the first screen, under its limit of 6,430 KB. Two moves are in review: step 42, the fifth of Counting, and step 47, the first of Reading a file.
 
 ## Which build
 
@@ -27,27 +27,26 @@ The chain of sessions: the sixth is at depth 5 of 8, its workers at 6. A seventh
 ## Merged
 
 - Stages 1 and 2, and stage 3 up to the first cut of the sheet: `docs/history/handover-the-move-2026-12-30-fourth.md` and the steps themselves. Stage 2 closed on the full walk of 29 December (run 52587241642 on `03caa9d`).
-- Stage 3, 17 of 35 moves, each with its reviewer's signature under "Tried" and its "Rows that stay" on its step: figures 1; Words 1 to 6; Counting 1 to 4; the sheet's own rules (three cuts); the switchboard; Formulas 1 and 2 (the engine: pull request 139, `88e369b`).
+- Stage 3, 18 of 35 moves, each with its reviewer's signature under "Tried" and its "Rows that stay" on its step: figures 1; Words 1 to 6; Counting 1 to 4; the sheet's own rules (three cuts); the switchboard; 
+  Formulas 1 to 3 (the engine: pull request 139, `88e369b`; the last: pull request 146, `2914be0`, the first merge of the sixth coordinator).
   The parts: `packages/ground-figures`, `ground-words`, `ground-counting`, `ground-sheet`, `ground-switchboard`, `ground-formulas`. Their notes: `docs/reference/notes/`.
 - Beside the moves: the program of a move (step 300), strict made scripts (302), the rows that stayed and the helpers' counts on the owner's page (305, 307), the list of checks that hold less (306), 40 of them made whole (309), the made scripts shortened again (310, pull request 136, `a58b2f0`).
 - What each pull request of 31 December was, word for word as this page held it: `docs/history/handover-the-move-2026-12-31-fifth.md`.
-- On `main` now: `beforeAppKB` 6,312.8 of 6,430; 119 script files of 120 (a way to take one back: the first move of Formulas, "Tried"); one nudge of a slide 29,773 of 30,000; a scroll through data 83,392.
+- On `main` now: `beforeAppKB` 6,314.3 of 6,430; 74 `cut` names; 119 script files of 120 (a way to take one back: the first move of Formulas, "Tried"); one nudge of a slide 29,773 of 30,000; a scroll through data 83,392.
 
 ## Running
 
-Three workers, each `claude-opus-5-6` at `xhigh`, each told to send its plan in ten lines and wait for the coordinator's word. All three have been told that the sixth coordinates and report to it.
-Pull request 143 (step 42) is open as a draft; no reviewer runs yet. No script file is added by any of the three: the page stays at 119 of 120.
+Two workers, each `claude-opus-5-6` at `xhigh`, each told to send its plan in ten lines and wait for the coordinator's word. Both report to the sixth coordinator.
+Pull requests 143 (step 42) and 145 (step 47) are in review, each by its own reviewer. `main` is at `2914be0` and these papers; both were told at 20:07 UTC to take it in and join. No script file is added by either: the page stays at 119 of 120.
 
-- Step 42, the fifth and last move of Counting (eight small files): branch `claude/step-42-counting-move-5-of-5`, brief `docs/briefs/042-counting-move-5-of-5.md`, worker `session_01R7sWUN2gkSWckSRGeTp7Zz` since 31 December, 17:07 UTC, draft pull request 143 since 18:26 UTC, not yet reported built.
-  Its reviewer starts when it does. Plan accepted and it cuts:
+- Step 42, the fifth and last move of Counting (eight small files): branch `claude/step-42-counting-move-5-of-5`, brief `docs/briefs/042-counting-move-5-of-5.md`, worker `session_01R7sWUN2gkSWckSRGeTp7Zz` since 31 December, 17:07 UTC, pull request 143, reported built at 18:37 UTC on `8d1b037`.
+  Its reviewer: `session_01R7sWUNfrtqgXasmvzwCv1v` (`claude-opus-5-6`, `xhigh`) since 18:49 UTC; it decides the 28 lines in 20 older checks and posts the comment itself. Plan accepted and it cuts:
   no script file added; a period in words (row 10 of the first move of figures) moves with `periods.js` into Counting as `periods-words.ts`; `had` (row 7 of the third move of Counting) moves inside `figures.ts`;
   both are the coordinator's decisions, to be written onto those steps at the merge.
   It takes the 15 lines for eleven checks from the comment on pull request 134, names them with its own, and its reviewer decides. Conditions given: nothing replaces `exact.add` or `plot.inData` after they are handed; `derive` with a frozen sum old beside new.
-- Step 46, the last move of Formulas (`wired.js`): branch `claude/step-46-formulas-move-3-of-3`, brief `docs/briefs/046-formulas-move-3-of-3.md`, worker `session_01R7sWULdXhHvoKtJ6RrDnfe` since 31 December, 18:03 UTC.
-  Its first plan was wrong before it carried anything: `wired.js` cannot come back under its own name, because both downloaded files carry those who ask it and not it. Accepted instead, as `ledger.js` went in pull request 134:
-  all the code into `packages/ground-formulas/src/wired.ts`, a made script `wired-controllers-follow-formula.js` under one new `cut` name in the existing tag `shell-wired`, and `wired.js` stays as the one line that hangs it.
-  One older check (`tools/check-wired.mjs`) needs a line: its reviewer decides. The helpers' count rises by one `cut` name. The reader stays handed by the caller. Conditions: neither downloaded file carries it, before and after; `test_budgets` whole; `beforeAppKB`.
 - Step 47, the first move of Reading a file, the new part `packages/ground-reading`: branch `claude/step-47-reading-a-file-move-1-of-3`, brief `docs/briefs/047-reading-a-file-move-1-of-3.md`, worker `session_01R7sWUKRRQKtVR69aYseppw` since 31 December, 18:03 UTC.
+  Pull request 145, reported built at 19:48 UTC on `f01cc11`; its reviewer: `session_01R7sWUN7YgzUsYDZoWintZF` (`claude-opus-5-6`, `xhigh`) since 19:48 UTC.
+  One table stays: 18 colour names in `canvas/tabletools.js`, for the third move of the table. The worker had used 701,000 tokens at 19:20 UTC: it may be compacted before its last push.
   Plan accepted and it cuts, all five rows by hand, none stays; no script file added (three pieces join `cells-table-rules.js`, one `cells-app-alone.js`, one new made script in the tag `shell-deckin`).
   By the coordinator's word no name joins `RULED`: the mark of the rules then also changes with a later change of the paste or the drawing reader.
   Conditions: no downloaded file comes to carry a reader it did not carry (it stops and tells the bytes if so); the drawing reader is read before `forms.js` asks it; the links' helpers handed in stay for the first move of Links; a kept test holds that the part names no page.
@@ -57,7 +56,7 @@ Pull request 143 (step 42) is open as a draft; no reviewer runs yet. No script f
 
 - **Every new coordinator reads `docs/reference/how-the-move-goes.md` first**: "The owner's rules for the move" and "What every coordinator of the move does". Then "Project rules" in `CLAUDE.md`, and decisions 82 to 94 in `docs/decisions.md`.
 - **How many workers at once** is the coordinator's to decide, up to five, whenever it is safe (decision 94): no move before the one it waits for is merged, no two workers in the same files. `CLAUDE.md` is not changed, for decision 89 neither: "Do not change anything in CLAUDE.md."
-- **After the three that run**, as their "Waits for" allow: step 48 (Reading a file, move 2) after 47; then 49 and 50; step 58 (the cleaners) needs 42, 43, 49 and 56. `node tools/plan.mjs --next` and each step's "Waits for".
+- **After the two that run** (nothing else is free before step 47 is merged), as their "Waits for" allow: step 48 (Reading a file, move 2) after 47; then 49 and 50; step 58 (the cleaners) needs 42, 43, 49 and 56. `node tools/plan.mjs --next` and each step's "Waits for".
 - **When a brief is written**: where a step's row names a file for another part's stretch (`*.for-*.js`) that was never made, the row is put right first, in the form `Take \`<the old file>\`: what is left of it, ...` (`node --test tools/move.test.mjs` holds the form).
   Done for `formula.js` (the first moves of Links and of Reading a file).
   Open: the rows that name stretches of the fourth and fifth moves of Counting (in the moves of the cleaners, the chart's forms, Hand on, Find) and of later moves.
@@ -69,7 +68,10 @@ Pull request 143 (step 42) is open as a draft; no reviewer runs yet. No script f
 - **The full walk**: none has run since `03caa9d` (17 moves, the bridge's safety step, the shortening). It is due when stage 3 closes and may be run earlier. Two of its blocks are known red, the helper's fault and not the app's: step 312, at the end of stage 3 (decision 92).
 - **Step 308** (the forecast, `docs/pages/the-forecast.md`: stage 3 closes about 5 to 7 January 2027): renewed at each close of a stage; Done at its first renewal.
 - **Kept on the owner's word** ("Keep them."): `docs/materials/2026-12-30-five-observations.md`, and the briefs of the second move of Counting and of the rows that stayed.
-- Small things open: `docs/reference/how-the-move-goes.md`, lines 141, 217 and 219, describe `shell/languages.js` and `speak.js` as they were; the rows of `shell/speak.js` and `shell-words.js` in `where-every-file-goes.md` name `apps/studio` as home on a reviewer's advice, in no decision,
+- Small things open (from the reviewer of step 46): `docs/reference/notes/the-bridge.md`, line 71, says `test_grid` is kept from going blind; it was not, and step 46's lines closed it for every part;
+  the last row of `ledger.js` (step 41) is written "moved whole" and that of `wired.js` (step 46) "in part", though both stand the same way: one form for both;
+  `test_members` and `test_charts_file` were red beside others and right alone, as `test_scales` and `test_ownwords` are.
+- Small things open, older: `docs/reference/how-the-move-goes.md`, lines 141, 217 and 219, describe `shell/languages.js` and `speak.js` as they were; the rows of `shell/speak.js` and `shell-words.js` in `where-every-file-goes.md` name `apps/studio` as home on a reviewer's advice, in no decision,
   and no step takes them yet;
   on `docs/pages/rows-that-stayed.md` the third row of the first move of figures lacks its "Goes with".
 
@@ -88,7 +90,8 @@ Handed over by `session_01R7sWUKkZaWXZGhYbZrJEDz`. What this page held before: `
 
 ### Faults found since the last handover
 
-- In the product, none that the move caused. Old faults written as steps for after the move: the note after a sort (step 293, now in `packages/ground-sheet/src/cells-app-alone.ts`); GitHub's check without its key (step 311).
+- In the product, none that the move caused. Old faults written as steps for after the move: the note after a sort (step 293, now in `packages/ground-sheet/src/cells-app-alone.ts`); GitHub's check without its key (step 311);
+  a controller worked out from others does not follow them on a dashboard (step 313) nor in a downloaded presentation (step 314), found by the worker of step 46, told to the owner on 31 December.
 - In the checks: two blocks of the full walk red since pull request 103 through the walk's own helper (step 312); one check that had gone blind (`test_frame`), mended with step 310.
 - The page's weight grew unseen by 230 KB over stage 3 until an older check turned red; mended by step 310. The engine was first handed the whole shared name, which hid what it asks; found by its second worker and mended before its pull request.
 - In this session, the coordinator's own: it paused workers clumsily on 30 December and told the owner one "looked stopped" from a stale time; it committed the status file several times while its shape check was red;

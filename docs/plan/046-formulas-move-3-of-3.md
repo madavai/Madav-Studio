@@ -1,6 +1,6 @@
 # 46. Formulas: move 3 of 3
 
-- State: Building
+- State: Done
 - When: Now
 - Agreed: 29 December 2026, "yes"
 - Stage: 3. The ground is drawn out
@@ -61,6 +61,10 @@ One small move: the rows of the list are taken from the copy and put at their ne
 
 None.
 
+### Rows that stay (31 December 2026: none for the work on checks; the reason read by the reviewer)
+
+- Row 1 (`wired.js`), in part: one line stays, which hangs the part's rules on the shared name, because a downloaded file carries those who ask for it and not it. With step 122, the rest of `canvas/moving.js` takes it.
+
 ### Turned down, and why
 
 None.
@@ -75,4 +79,15 @@ None.
 
 ## Tried
 
-None.
+- 31 December 2026, the reviewer of pull request 146 (`session_01R7sWUK9m4o6pZH9xCxtHwA`), who did not build it: **step 46 signed**, on `a3cd0a3`; merged as `2914be0`. The step is Done.
+  The way it went was changed on the coordinator's word before anything was carried: the program refused the row, so all the code is in `packages/ground-formulas/src/wired.ts`,
+  a made script `wired-controllers-follow-formula.js` stands under one new `cut` name in the tag `shell-wired`, and `wired.js` keeps one line.
+  Old and new code through one printer: every statement the same but the wrapper and the line that hangs it. About 2.4 million random questions with the real engine, half of them frozen: no difference.
+  Beside `main` in a browser, no error: price, volume and revenue dragged in a presentation, a stepper pressed, a dial by keys, the controller's card (four operations, typed formulas good and bad, Undo),
+  three wired tiles dragged on a dashboard, both downloads opened: the same values after every move. Fresh builds differ in `shell-wired`, `index.html` and `sw.js` alone.
+  Neither downloaded file carries the script, before or after; both are the same byte for byte. `test_budgets` whole and alone 12 of 12, one nudge 29,773. Before the first screen 6,312.8 to 6,314.3 KB; 119 script files, none added.
+  Older checks: two were behind, the work not wrong, both with the reviewer's own lines: `old-studio/tools/check-wired.mjs` (with the loading line alone none of 14 forbidden things was seen) and `old-studio/tests/test_grid.py`, which was green and held less.
+  No check holds less that needs a row. One limit left: `test_cells` no longer sees a table's rule written a second time as a function inside an `if`.
+  GitHub on `a3cd0a3`: green, 208 of 208 unit check files, none new red.
+  Not done by the reviewer: the full walk; the 176 check programs as a round; dark and phone width, for no screen changed; `test_split` was not compared with planted lines.
+  Two old faults, on `main` too and unchanged, written as steps 313 and 314.

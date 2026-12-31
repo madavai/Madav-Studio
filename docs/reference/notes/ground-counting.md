@@ -254,6 +254,59 @@ The program refused eight of the ten, and would have carried `profile.js` and `d
 About two and a half hours in one session: a quarter of an hour to read, half an hour for the ten files in TypeScript, a quarter for the leftovers, the bridge and the page, half an hour for the questions and the kept tests, and an hour of waiting for old checks, counts and the walk.
 Run the long rounds one after the other: three at once made each three times as slow, and one check that holds a time went red.
 
+## Move 5 of 5 (step 42), the last
+
+Only what is new beside the four moves above. Eight small files, about 460 lines.
+
+### What moved, and what stays
+
+| Row | Moved | Stays in the old folder, and why | Goes with |
+|---|---|---|---|
+| **3, 7, 8**, `periods.js`, `stack.js`, `fileplay.js` | Whole, back as made scripts under their old names, so nothing that loads or names them had to change | Nothing | |
+| **6**, `widgets/order.js` | By hand, whole (`orderRules`) | One line that makes it and hangs it: it hands in the order "as in the data" of `plot.js`. Nothing of the row | |
+| **1**, `widgets/figures.js` | By hand (`figuresRules`), all but the label | `labels`: which figure a group's label shows, of the plan's lines 54-67 | Step 79, the chart |
+| **2**, `remark.js` | By hand (`remarkRules`): what is found, its sentences, its fingerprint, a thing's name | `steps`, `stage`: the steps made of it | Step 120, steps and motion |
+| **4**, `handle.js` | By hand (`handleRules`): a what-if, a plan's moves, money poured, the period under the pointer | A person's marks cleaned: `pct`, `by`, `marks` and their three small helpers | Step 59, the cleaners |
+| **5**, `board.js` | By hand (`boardRules`): the sum of each column, the decision with its day | Cards cleaned and moved | Step 58, the cleaners |
+
+Two rows of earlier steps went along: the period in words (step 30, row 10) in a file of its own, `periods-words.ts`, for its row said "with the rest of `periods.js`, as one"; and `had` (step 40, row 7), which stands in `figures.ts`. `tablook.js` keeps the one line that asks for it.
+
+### The refusals, and what answered each
+
+- **"… is cut out of it first"** (1, 2, 4, 5): those files were not made. What is left of the old file is that file.
+- **"it sets or hangs something while the script loads"** (`order.js`): the line that hangs it stays, as for `ledger.js`.
+- **`stack.js` stands after the script that asks for it in a downloaded file** (`bridge.mjs --check`): an old script may, a made one may not. Its place in the one list (`viewer`) went from 280 to 179, before the drawing of columns. It only hangs its rules as it loads.
+
+### What the next one has to know
+
+- **A bare name at the front door bit again**: `periods` gave a parameter of `notice` and a function of `pivot` another name in their made scripts. `periodRules` put them back.
+- **A function that is never replaced is handed as it is.** `exact.add` is asked for every line of an average, and a question round it would have been a call more each time. `apps/bridge/test/handed-once.test.ts` holds that one script alone hangs it. Its switch (`exact.on`) stays live, for it is read inside.
+- **`derive` writes into the sums it is given.** The old line passed over a frozen one without a word, the strict one would stop. It looks first now and answers as before. No chart of the example hands it a frozen one (595 calculations traced on both sides).
+- **What a note says is not always so.** The old note of `periods.day` said that 1 January 1900 is 1, as a workbook has it. The code gives that day 2: a workbook counts a 29 February 1900 that never was, so the two agree from 1 March 1900 (61) on. The code is untouched, the note is right now.
+- **A fault laid where it runs proves nothing**: `document.title` in a rule stops a check in Node by itself, whatever the check reads. Lay it behind a condition that never holds, and which the builder cannot see through.
+- **This project's own checks take old files as their example.** `tools/bridge.test.mjs` wants `fileplay` to be offered by an old script, and builds a page "before" and "after" its move: with the real one moved, both pages would hold a made script and the check would prove less without turning red.
+  Its old text stands beside the check now (`apps/bridge/test/proof/before/fileplay.js`), and `motion` is its example of a name an old script offers: whoever moves `motion.js` gives it another.
+
+### Which old checks need what
+
+| It loads | It needs too, before it |
+|---|---|
+| `views/lib/widgets/figures.js` (`check-figures`, `check-plot`, `check-tablook`, `check-divided`) | `views/lib/widgets-figures-rules-right.js`; run apart, with a `window`, where the check hands it a `PORTAL` that is not the page's |
+| `views/lib/widgets/order.js` (`check-order`) | `views/lib/widgets-order-members-stand.js`, the same way |
+| `remark.js` (`check-remark`) | `remark-largest-riser-fell.js` |
+
+- **Right, and holding less**: `check-board` and `check-handle` (no page, no clock, no chance: they read the old file alone), and the eleven that read the whole chart engine as one text. One of them, `tests/test_optrows.py`, has a second list of files on another line (39), which the review found: look at every line of such a check, not at the one that was named before.
+- `check-stack`, `check-fileplay` and `check-pivot` read a made script under its old name and see a fault laid into the TypeScript: nothing is needed.
+
+### How it was proved
+
+- 95 functions and tables are the very same statements; four differ, each on purpose. 488,000 made-up questions, half with what is handed in frozen: no answer differs. One thing those questions did not hold: `mean` and `over`, handed a **frozen running state**, passed over the write before and stop with an error now (`figures.js` was not strict).
+  Nobody hands one: every caller begins with a state of its own, and the reviewer traced 4.4 million adds, none frozen. So the code stays; a new caller never freezes the state it adds to.
+- 2,460 breaks, one place at a time; 461 questions kept, and eight tests by hand. 109 stay unseen (and 23 in the compiler's own lines), read one by one: none changes an answer, or a test written by hand holds it.
+- **A breaker that turns signs, numbers and texts alone is not enough.** The reviewer left conditions out, and asked "is it true" where the piece asks "is it there": 71 such breaks changed an answer and no kept question saw them, among them the very rule of this part, a blank is no nought.
+  So break those two ways as well, and give the made-up questions many noughts, blanks and empty texts: a list of ordinary figures never shows the difference. A stand-in that looks only at how many months it is asked hides which ones: let it answer by what it is given.
+- 3,000 charts made up from the example's own, with every calculation, order and way of working a value out, drawn by ten dashboards of both builds: none different.
+
 ## Since step 44: its made script holds a second part's piece
 
 `sources-columns-changes-headings.js` also hangs `workbookFormulas`, a workbook's formulas, which stand in `packages/ground-formulas`. One carried file of the bridge brings both in; this part knows nothing of the other.
