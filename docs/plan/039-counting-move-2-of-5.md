@@ -1,6 +1,6 @@
 # 39. Counting: move 2 of 5
 
-- State: Building
+- State: Done
 - When: Now
 - Agreed: 29 December 2026, "yes"
 - Stage: 3. The ground is drawn out
@@ -83,6 +83,12 @@ One small move: the rows of the list are taken from the copy and put at their ne
 
 None.
 
+### Rows that stay (31 December 2026: untouched, none for the work on checks; each reason tried by the reviewer)
+
+- Row 1, `front` in `ingest.js`: cutting it changes the mark of the rules, so every kept source would be worked out anew, for a function nobody asks. With step 48.
+- Row 4, in part, `perLaid` in `sources.js`: the only piece that writes into the record it is handed, and it asks `bare` and `noted` of `ingest.js`, which have not moved; in strict a frozen record would stop it with an error where today it passes. With step 136.
+- Row 9, a file's summary in `viewer.js`: `lay` gives `S`, `C`, `MI` and `DIM` other values for each source of a downloaded file. With the step that moves `viewer.js`.
+
 ### Turned down, and why
 
 None.
@@ -98,3 +104,12 @@ None.
 ## Tried
 
 None.
+
+- 31 December 2026, the reviewer of pull request 113 (`session_01R7sWUJX2DUZECihZFuEcyU`), who did not build it: "Step 39, signed by its reviewer on 44ebc85, 31 December 2026. Fresh build of the branch and of `main`.
+  Every moved function compared with the old line by its syntax tree: the same, but for the names of parameters that change their kind and what is handed in.
+  2.18 million made-up questions of my own on four pieces (notice, versions, versdiff, sources), old lines loose, new ones strict, and again with everything frozen: none answered otherwise; breaks put in on purpose were seen.
+  In a browser beside `main`, into the shadow roots, 10,530 compared, none different. Walk blocks FR-N, FR-B, HF5, CP1a, VS1e, VS1c green; points C1, C40, D77, D78, F342, F345, F421, F566 right. The 38 red programs have `main`'s count with their lines.
+  Signed again on 39634f4, 31 December 2026: the older checks changed exactly as decided, the nine new questions each red with their piece broken, the built Studio the same byte for byte as on 44ebc85."
+- Checks that held less and are whole again with the reviewer's lines (decision 83): check-notice, check-thennow, check-timeplay, check-beside, check-sources, `test_sources.py`, `test_cells.py`, `test_srctabs.py`, `test_daycases.py`, `test_formfollow.py`.
+  The reviewer knows of none that holds less now.
+- Not checked: the full walk; dark and phone width.

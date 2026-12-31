@@ -6,14 +6,14 @@ When stage 3 closes and when the whole move ends, at today's pace. Written on 31
 
 ## The short answer
 
-> Stage 3 closes in about 3 to 5 working days, around 5 to 7 January 2027. The whole move ends in roughly 3 to 5 weeks, late January to early February 2027. The first number is an estimate; the second is a guess.
+> Stage 3 closes in about 3 to 5 working days, around 5 to 7 January 2027. The whole move ends in roughly 3 to 6 weeks, late January to mid February 2027. The first number is an estimate; the second is a guess.
 
 ## What it is worked out from
 
 | | Number |
 |---|---|
 | Steps of stage 3 done | 8 of 41 (37 moves and safety steps, and 4 new steps from your observations of 30 December) |
-| Steps of stages 4 to 11 | 233, with 1 done |
+| Steps of stages 4 to 11 | 233, with 1 done. 39 of them are for Later (34 of stage 11, 5 of stage 9): without those, 194 |
 | The pace so far | About 8 steps in the first day of stage 3, mostly with one or two workers |
 | The pace expected | 8 to 15 steps a working day, with four workers side by side |
 
@@ -29,4 +29,4 @@ When stage 3 closes and when the whole move ends, at today's pace. Written on 31
 
 | Written | Stage 3 closes | The move ends |
 |---|---|---|
-| 31 December 2026 | 5 to 7 January 2027 | Late January to early February 2027 |
+| 31 December 2026 | 5 to 7 January 2027 | Late January to mid February 2027 (3 to 5.6 weeks without the steps for Later, 3.5 to 6.6 with them) |
