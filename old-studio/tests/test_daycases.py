@@ -25,9 +25,9 @@ class ADayIsADay(unittest.TestCase):
         self.assertEqual((read("templates", "sources.js") + read("..", "packages", "ground-counting", "src", "sources-columns-changes-headings.ts") + read("..", "packages", "ground-formulas", "src", "sources-workbook-formulas.ts")).count("function fileDays("), 1)
         for name in (("canvas", "tabletools.js"),):
             self.assertIn(".fileDays", read("templates", *name))
-        text = read("templates", "formula.js")
-        self.assertEqual(text.count("  var LOOKS = "), 1)
-        self.assertNotIn("function fNames(", text)      # a doubt is decided cell by cell, never by a share of the column
+        text = read("templates", "formula.js") + read("..", "packages", "ground-formulas", "src", "formula.ts")
+        self.assertEqual(text.count("  var LOOKS"), 1)
+        self.assertNotRegex(text, r"\bfunction fNames\b")      # a doubt is decided cell by cell, never by a share of the column
 
 
 if __name__ == "__main__":

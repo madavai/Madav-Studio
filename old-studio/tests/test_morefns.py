@@ -23,13 +23,13 @@ class TheLaterFunctions(unittest.TestCase):
     def test_their_rules_come_after_the_first_screen(self):
         """The engine knows their names from the start (a cell keeps its words until the rules are there); the rules stand in a script of their own after the shell, which a
         downloaded file carries only where a formula of it asks."""
-        shell, engine = read("templates", "shell.html"), read("templates", "formula.js")
+        shell, engine = read("templates", "shell.html"), read("templates", "formula.js") + read("..", "packages", "ground-formulas", "src", "formula.ts")
         self.assertEqual(shell.count("/*@include morefns.js*/"), 1)
         at = shell.index('<script id="shell-formulas" data-part>\n/*@include morefns.js*/\n/*@include morefns-handed.js*/\n/*@include fillfns.js*/\n/*@include fillfns-handed.js*/\n</script>')
         self.assertTrue(shell.index('<script id="shell-app" data-part>') < at < shell.index('<script id="shell-tcards">'), "after the shell, before the card that lists them")
         self.assertNotIn("morefns.js", read("templates", "canvas", "parts.txt"))
         self.assertIn("LATER.forEach(", engine)
-        self.assertIn('RULESID = "shell-formulas"', read("templates", "formula.js"), "the promise that they have come is asked of this script")
+        self.assertIn('RULESID = "shell-formulas"', engine, "the promise that they have come is asked of this script")
         self.assertIn("PORTAL.formula.ready()", read("templates", "shell", "documents.js"), "what shows is drawn again once they have come (tools/check-late.mjs)")
 
 

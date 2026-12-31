@@ -87,6 +87,7 @@ export function answer(F: Any, still: () => void, [name, told]: Question): Any {
       if (kind === 0) R.splice(a, 0, R[0]!.map(() => cell(''))); else if (kind === 1) R.splice(a, 1); else if (kind === 2) R.forEach((l) => l.splice(b, 1)); else if (kind === 3) R.forEach((l) => l.splice(b, 0, cell(''))); else { const [x] = R.splice(a, 1); R.splice(b, 0, x!); }
       return plain([F.follow(q, was, told[2] && kind === 4), R.map((l) => l.map((x) => x.fm).filter(Boolean)).filter((l) => l.length)]); }
     if (name === 'tput') { const did = F.tput(g[0]); return plain([did, g[0].rows.map((l: Any[]) => l.map((x) => x.t))]); } if (name === 'tres') return plain(F.tres(g[0]).rows.map((l: Any[]) => l.map((x) => x.t)));
+    if (name === 'worn') return plain(F.tres(g[0]).rows.flatMap((l: Any[], r: number) => l.flatMap((x, c) => (x.calc ? [[r, c, x]] : []))));      // `tres` again: each cell worked out, with all it carries
     if (name === 'tcalc') return plain(F.tcalc(g[0])); return plain(F[name](...g));
   } catch (e) { return `stops: ${(e as Error)?.message}`; }
 }
