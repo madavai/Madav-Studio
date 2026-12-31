@@ -5,9 +5,9 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 
 ## The count
 
-- **558 names** hang on the shared name.
-- **558 are still asked for** by an old script: 545 by their own name, 13 because the name they hang under is. This is what shrinks as the parts move.
-- 508 are still offered by an old script, 44 have moved. Of those that moved, **44 go through the bridge today**.
+- **559 names** hang on the shared name.
+- **559 are still asked for** by an old script: 546 by their own name, 13 because the name they hang under is. This is what shrinks as the parts move.
+- 508 are still offered by an old script, 45 have moved. Of those that moved, **45 go through the bridge today**.
 - 6 are offered by no script: the old page builder or a check writes them.
 
 ## How to read it
@@ -117,6 +117,7 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 | `cutProfileFindingsFactsSaid` | moved, was `profile-findings-facts-said.js` | 2: `profile.js`, `workspace.js` |
 | `cutQuickbarSentencesThreeLanguages` | moved, was `quickbar-sentences-three-languages.js` | 2: `quickbar.js`, `workspace.js` |
 | `cutRegisterJsonSentencePatternsNames` | moved, was `register-json-sentence-patterns-names.js` | 2: `register.js`, `workspace.js` |
+| `cutShellLanguages` | moved, was `shell/languages.js` | 2: `shell-words.js`, `workspace.js` |
 | `cutSortcardSentencesThreeLanguages` | moved, was `sortcard-sentences-three-languages.js` | 2: `sortcard.js`, `workspace.js` |
 | `cutSourceoutSentencesFrenchSpanish` | moved, was `sourceout-sentences-french-spanish.js` | 2: `sourceout.js`, `workspace.js` |
 | `cutSourcepaperSentencesFrenchSpanish` | moved, was `sourcepaper-sentences-french-spanish.js` | 2: `sourcepaper.js`, `workspace.js` |
@@ -578,7 +579,7 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 | `widgets` | `views/lib/widgets/model.js` | 2: `views/lib/kpihost.js`, `workspace.js` |
 | `win` | `win.js` | 22: `anywhere.js`, `assist.js`, `bringin.js` and 19 more |
 | `wired` | `wired.js` | 4: `canvas/moving.js`, `editor/forks.js`, `motion.js` and 1 more |
-| `words` | `shell.html` | 4: `ingest.js`, `shell/languages.js`, `shell/speak.js` and 1 more |
+| `words` | `shell.html` | 4: `ingest.js`, `shell-words.js`, `shell/speak.js` and 1 more |
 | `working` | `working.js` | 3: `views/lib/slide.js`, `views/lib/widgets/reading.js`, `workspace.js` |
 | `workspace` | `workspace.js` | 11: `editor/ends.js`, `ingest.js`, `shell/archive.js` and 8 more |
 | `zip` | `present/export.js` | 3: `editor/tabletools.js`, `views/lib/kpihost.js`, `workspace.js` |

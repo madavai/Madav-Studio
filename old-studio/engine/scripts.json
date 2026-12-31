@@ -308,7 +308,7 @@
       { "file": "versdiff.js" },
       { "file": "verslist.js" }
     ] },
-    { "script": "shell-words", "files": [ { "file": "shell/languages.js" } ] },
+    { "script": "shell-words", "files": [ { "file": "shell/languages.js" }, { "file": "shell-words.js" } ] },
     { "script": "viewer-src", "files": [ { "file": "viewer.js", "viewer": 430, "why": "the file's own viewer: it counts under the file's filters and draws" } ] },
     { "script": "shell-help", "files": [
       { "file": "help.js", "never": 180 },

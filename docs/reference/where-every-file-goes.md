@@ -7,10 +7,10 @@ A file is moved by this list, never by a guess. Made in step 4, on 28 December 2
 
 | What | How many |
 |---|---|
-| Rows, one a file of `git ls-files old-studio` | 2,228: the 2,183 of the copy, two that step 9 made, and two that step 10 made, and 4 that step 30 cut out, and 2 that step 31 cut out, and 4 that step 38 cut out, and 9 that step 32 cut out, and 10 that step 33 cut out, and 10 that step 34 cut out, and 1 that step 43 cut out, and 1 that step 35 cut out |
-| Files that go to a part of the three tiers or to what runs | 374 |
+| Rows, one a file of `git ls-files old-studio` | 2,229: the 2,183 of the copy, two that step 9 made, and two that step 10 made, and 4 that step 30 cut out, and 2 that step 31 cut out, and 4 that step 38 cut out, and 9 that step 32 cut out, and 10 that step 33 cut out, and 10 that step 34 cut out, and 1 that step 43 cut out, and 1 that step 35 cut out, and 1 that step 36 made |
+| Files that go to a part of the three tiers or to what runs | 375 |
 | Files whose place is asked and not yet answered | 0 |
-| Files that have moved | 46 |
+| Files that have moved | 47 |
 
 ## How to read a row
 
@@ -1572,6 +1572,7 @@ No row says "asked" today. A place that turns out uncertain later is asked, and 
 | `templates/sheetface.js` | Lays a kept data source out as the one sheet its page shows, answers what the page asks of its rows (order, filters, totals, also the total of a column that is one division), says which rows hold a total of the rows over them, and says what of the sheet a save keeps. | `packages/process-data-source` | `ground-formulas`: a column's formula worked out for every row (lines 340-364); `object-table`: where what was typed begins, empty edges cut off, usual names (lines 365-378) | no; read again |
 | `templates/sheettabs.js` | Draws the row of tabs under a sheet: choose a tab, name it, move, copy, take out, add one. It is handed names and says what was pressed. | `packages/tool-screen` | none | no |
 | `templates/sheetviews.js` | Keeps on this device how a person last filtered and ordered a data source, and the views they gave a name. | `packages/process-data-source` | none | no |
+| `templates/shell-words.js` | Hands the app's words to its languages by one call, as the script that holds them is read. | `apps/studio` (decision 47): the start of the app's languages, beside `shell/speak.js` | none | no |
 | `templates/shell.css` | The look of the page, its windows, editing screen, side panel, show and Help. | `apps/studio` (decision 47) | `tool-presenting`: show (lines 198-429); `tool-bring-in`: bring in (lines 747-861); `layout-free-page`: canvas, twin (lines 1481-1653); `tool-workbench`: editing (lines 1655-1968); `tool-panel`: panel (lines 2796-2919); `apps/viewer`: file (lines 3377-3436); `tool-find`: Help (lines 3493-3854) | no |
 | `templates/shell.html` | The list of all scripts, stylesheets and data blocks of the page in the order they are read, with a first small script everything else needs. | The page builder: written again in TypeScript, last | `ground-figures`: currency signs, company words, old names (lines 28-35); `tool-screen`: shared stylesheets, what is still to come (lines 36-57); `apps/viewer`: what a downloaded file carries (lines 399-445) | no |
 | `templates/shell/admin.js` | The window Admin Control in Settings: a switch for each capability on dashboards, on slides and in the data place. | `apps/studio` | none | no |
@@ -1583,7 +1584,7 @@ No row says "asked" today. A place that turns out uncertain later is asked, and 
 | `templates/shell/drive.js` | Signs in to a person's cloud drive, lets them choose a file there, and, as a second subject, saves all their work into that drive by itself and brings it back on another device. | `packages/ground-keeping` (decision 47) | `tool-bring-in`: choosing a file in the drive (lines 105-140); `apps/studio`: its status, notes and row in Settings (lines 280-354) | no |
 | `templates/shell/example.js` | Gives every browser the made-up example company once, brings unchanged pieces up to date with a new version, and never gives back a piece the person deleted. | `apps/studio` | none | no |
 | `templates/shell/head.js` | Opens the shell: which addresses exist and the names an owner gave pages and tiles. Then five controls every screen uses: the line dragged to size a panel, the side panel, the pop-up in the middle, a phone's sheet from below, and the | `packages/tool-screen` | `apps/studio`: addresses and names (lines 1-70) | no |
-| `templates/shell/languages.js` | The one list of the app's sentences in English, French and Spanish, and the fixed frames round a name, a figure or a date. | `packages/ground-words` | none | no; read again |
+| `templates/shell/languages.js` | The one list of the app's sentences in English, French and Spanish, and the fixed frames round a name, a figure or a date. | `packages/ground-words` | none | step 36, to `packages/ground-words/src/languages.ts`; read again |
 | `templates/shell/mine.js` | Carries a person's own work to the shared store and takes it back on another device: plans, boards, typed figures, and dashboards with their figures. | `packages/ground-keeping` | `process-dashboard`: a dashboard packed, sent, put in place (lines 22-143) | no |
 | `templates/shell/parts.txt` | The order in which the parts of the shell are joined into one script. | The page builder: written again in TypeScript, last | none | step 9, to `engine/scripts.json`. The file stays, made from that list, until the page builder is written again. |
 | `templates/shell/rail.js` | The button Add at the foot of a dashboard or slide that is being read: it opens the row of tools, and a tool picked opens editing with that tool in hand. | `packages/tool-workbench` | none | no |

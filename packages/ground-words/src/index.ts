@@ -17,7 +17,7 @@ export { SHEET_FRAMES, SHEET_WORDS } from './gridsheet-french-spanish.ts';
 export { handleSays, type Handled } from './handle-sentence-if-plan.ts';
 export { JUDGE_WORDS, type JudgeWords } from './judge-rule-sentence-read.ts';
 export { ownWords, type OwnColumn, type OwnData, type OwnMeasure } from './kpihost-words.ts';
-export type { Frame, Lang, Said } from './languages.ts';
+export { appWords, type AppCompany, type AppFrame, type AppWords, type Frame, type Lang, type PlacedFrame, type Said } from './languages.ts';
 export { MASTER_LANGS, MASTER_WORDS, masterFill, masterLang, masterSay, type MasterWays, type MasterWords, type OneMany } from './masters-sentences-three-languages.ts';
 export { NEWER_WORDS, newerLine, newerSay, type Finding, type NewerWays, type Piece, type Sentence } from './newer-sentences-three-languages.ts';
 export { NOTICE_FRAMES, noticeSay, type Notice, type NoticeWays } from './notice-sentence-language.ts';
