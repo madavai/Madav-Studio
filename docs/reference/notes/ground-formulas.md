@@ -159,3 +159,47 @@ Only what is new beside the two chapters above.
 - **They look for a line of the engine in the old file**: `test_cells`, `test_daycases`, `test_morefns`, `test_srctabs` read `formula.ts` too.
 - **They look for a sign or a rule by its letters**: `test_canvas` line 438 (a currency's sign) reads `formula.ts` itself, for a made script writes such a sign as a code. A search for a name with its bracket or its `=` lets a type stand between (`function f<T>(`, `var X: T =`): nine faults of the reviewer stayed green without that.
 - **A helper of the tests counts as an older check** (`tools/old-checks.mjs` holds every file in a folder `test/`): `engine-stands-in.ts` had to change with the engine, and that is named and decided before it is changed, as a test is. Ask the program first: `node tools/old-checks.mjs`.
+
+## Move 3 of 3 (step 46): the controllers wired by a formula
+
+Only what is new beside the chapters above. One whole file, `wired.js`, 75 lines.
+
+### What moved, and what stays
+
+| What | Where it is now | Goes with |
+|---|---|---|
+| **Every rule** (`KINDS`, `OPS`, `NIN`, `clean`, `make`, `opOf`, `words`, `value`, `follow`) | `packages/ground-formulas/src/wired.ts`, offered as one thing, `wired`. The made script: `wired-controllers-follow-formula.js` | |
+| **The one line that hangs them** (`PORTAL.wired = …`) | Still `wired.js`, right after the made script in the same tag | Step 122, the rest of `canvas/moving.js` and of `motion.js`: the last that ask for it. Step 90 takes the others (`editor/forks.js`, a controller's own values in `motion.js`) |
+
+No script file was added, one name that begins with `cut`, no thin line.
+
+### The refusal, and what answered it
+
+- **"wired.js is not in every downloaded file that carries canvas/moving.js, which asks it for "wired""**. The program is right. A downloaded file has `moving.js` and `motion.js` and never had `wired.js`: both look first whether it is there, and go on without it.
+  A made script that hangs `wired` by itself would have to go along, and controllers would begin to follow each other in a file. So the old file stays as one line that hangs it, as `ledger.js` in step 41: the check asks of a made script, never of an old line.
+- **`--dry` does not know this refusal.** It said "0 refused, 1 to do": it stops at the piece that has still to be written, and the bridge is asked only when the carrying is done. So a plan made from `--dry` alone can promise too much, as this one did.
+  To know it beforehand, for a whole file: is there somebody who asks for its name with `data-part`, `viewer`, `handed` or `asked` on their row or tag, and it has none itself? Then it goes this way.
+- The program marks no row for such a file (`--only mark` says nothing and does nothing). The two rows and the three counts of `where-every-file-goes.md` are by hand, in the form of `ledger.js`.
+
+### What the next one has to know
+
+- **It never asked the engine, and does not now.** `value` and `follow` are handed the reader (`calc`) at each question by who asks, who takes `PORTAL.canvas.tcalc` at that moment. That the engine stands in the same part changes nothing: bringing it in would need a second engine, or the made one at another moment.
+- **A dragged controller**: 41 moves of the pointer over a wired result are 238,000 calls of the page, 14,286 of them of these rules. `tests/test_budgets.py` drags no controller, so it would not see one call more. The part's own test holds the count (one question for a moved input, 62 for a moved result).
+- **Whoever wants controllers to follow each other in a downloaded file** gives both scripts of the tag `shell-wired` their `data-part`, or their place in the one list for a dashboard. That is a change a person sees, so it is the owner's.
+
+### How it was proved
+
+- Types off, every statement printed by one printer: 11 of 11 are the very same, in the same order. What differs is the closed function round them and the line that hangs them.
+- 200,000 made-up questions with the real engine, every second one frozen, asked of the old file, of the part and of the two scripts as the page has them: no answer differs, nor how often the engine is asked. Two faults laid in as a control were seen 902 and 3,539 times.
+- 709 breaks, each run against the tests as they are written: 678 are seen. The 31 others were read one by one and change no answer (a `+` before what is multiplied anyway, a text no one looks at).
+  **What the choosing program had called seen was not all seen by the kept questions**: a smaller pool had lost two. Only the second round, against the written tests, showed it.
+- **A stand-in that makes a figure of every letter it is handed** sees what the real engine passes over: a cell written `2.500000000` works out as `2.5` does.
+- In a browser beside `main`: both downloaded files are the same byte for byte.
+
+### Which old checks need what
+
+| It loads | It needs too |
+|---|---|
+| `wired.js` (`check-wired.mjs`, which `tests/test_forks.py` runs) | `wired-controllers-follow-formula.js` before it |
+| The text of `wired.js`, for "no page, no store, no clock, no chance, nothing run as a script" (`check-wired.mjs` line 16) | The text of `src/wired.ts`. With the first line alone it is green and looks at one line: ten faults laid in, none seen |
+

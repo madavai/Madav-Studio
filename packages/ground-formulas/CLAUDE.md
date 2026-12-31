@@ -5,7 +5,8 @@ What this part does: reads a formula and works it out. It holds the one formula 
 - the rarer functions (`src/morefns.ts`) and those whose answer fills several cells (`src/fillfns.ts`), each a line of the engine's one table;
 - a formula taken apart into choices and written back from them, said as a sentence (`src/fpicks.ts`), and how each formula works (`src/fhow.ts`);
 - a formula typed and said, the headings a formula's sentence offers and its first rows tried, a living sentence's figures,
-  a column made by a formula, a workbook's formulas come in, a sheet's typed changes done again.
+  a column made by a formula, a workbook's formulas come in, a sheet's typed changes done again;
+- controllers that follow each other by a formula, such as price times volume (`src/wired.ts`).
 
 What holds for it:
 
@@ -14,6 +15,8 @@ What holds for it:
 - There is one engine, `formulaEngine(ask)`, made once by the old line (`old-studio/templates/formula.js`) as that loads, and handed what it asks of the outside: the links, what stands on the page, the clock.
   What others set later (who answers for other sources, what the canvas hands in) stands in one object both sides look at (`Shared`), so no rule pays a call for it: a call more is counted for every cell.
 - Two things still stand in the old file and ask the engine for its readers (`inner`): a term of another source (step 54), and a file's formula taken in with the language it writes its months in (step 47).
+- The controllers (`wired`) bring no engine in: who asks hands it over with each question. A dragged controller asks at every move of the pointer, so no call is added: one for a moved input, 62 at most for a moved result.
+  A downloaded file carries those who ask for `wired` and not `wired` itself, so there no controller follows another, as in the old Studio.
 - The other pieces are handed what they ask of the engine, never the engine whole. What the engine and its rules say to each other is `src/engine.ts`, types alone.
 - A new function is a line of `morefns.ts` or `fillfns.ts`, never code in a screen; only what the first screen asks is a line of the engine's own table (`FNS`). It asks the engine for a value, a range or a day (`Hand`), and has no reader of its own.
 - The sentences stand in `ground-words` and are handed in (`said`). Brought in from there, they would give names in the part's other made scripts another spelling.
