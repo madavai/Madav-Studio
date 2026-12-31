@@ -12,7 +12,7 @@ It is for agents. The owner reads his own page, which takes "In one line" and "W
 ## In one line
 
 Stage 3, the ground is drawn out, is being built: 12 of its 35 moves are merged, five of them on 31 December, and the sheet's second cut with them; nothing a person sees has changed.
-Five workers start next: two moves, the sheet's last cut, and two of your observations (the list of checks that hold less, and the mend of the helpers' count).
+Four workers run: two moves, the sheet's last cut, and the reading for your list of checks that hold less. The helpers' count is mended and on your page.
 
 ## Which build
 
@@ -37,20 +37,25 @@ Model: `claude-fable-5-2`.
 
 ## Running
 
-Five workers, started once this paper is on `main`; the session of each is written here at its start. No pull request of a step is open.
+Four workers run, of five started on 31 December 2026, 05:08 UTC, from `main` at `3034b7c`. No pull request of a step is open, and no reviewer runs. The owner's page is at version `1798692356-5b30`.
 
-- Step 43, the sheet's own rules, the third and last cut (the half of `cells.js` a downloaded file leaves out, with `stayed`): branch `claude/step-43-the-sheet-s-own-rules-are-drawn-out-3`, brief `docs/briefs/043-the-sheet-s-own-rules-are-drawn-out.md`, `claude-opus-5-6` at `xhigh`.
+- Step 43, the sheet's own rules, the third and last cut (the half of `cells.js` a downloaded file leaves out, with `stayed`): branch `claude/step-43-the-sheet-s-own-rules-are-drawn-out-3`, brief `docs/briefs/043-the-sheet-s-own-rules-are-drawn-out.md`,
+  `claude-opus-5-6` at `xhigh`, worker `session_01R7sWUKobQJgTHZDWE1DygY`.
   Its second cut is merged (pull request 116, `ad593fb`). It sends its plan and waits for the coordinator's word; it also says whether the two tables of sentences can move with it (decision 82).
-- Step 40, the third move of Counting: branch `claude/step-40-counting-move-3-of-5`, brief `docs/briefs/040-counting-move-3-of-5.md`, `xhigh`.
-- Step 44, the first move of Formulas, a new part: branch `claude/step-44-formulas-move-1-of-3`, brief `docs/briefs/044-formulas-move-1-of-3.md`, `xhigh`.
-- Step 306, the reading of every changed old check and the list of those that hold less: branch `claude/step-306-every-old-check-that-holds-less`, brief `docs/briefs/306-every-old-check-that-holds-less-stands-on-one-list.md`, `xhigh`.
-- Step 307, the mend of the helpers' count (it must go down and reach zero, and no stale number may reach `main`): branch `claude/step-307-the-move-s-temporary-helpers-2`, brief `docs/briefs/307-the-move-s-temporary-helpers-are-counted-on-the-st.md`, `high`.
-- Merged on 31 December: the second move of Counting (pull request 113), the rows that stayed and the helpers' counts (111), the switchboard (110), the last three moves of Words (115), the second cut of the sheet (116). Their workers and reviewers are archived, those of 116 with these papers.
+- Step 40, the third move of Counting: branch `claude/step-40-counting-move-3-of-5`, brief `docs/briefs/040-counting-move-3-of-5.md`, `xhigh`, worker `session_01R7sWUJ56FMZyeudpH4Uy7e`.
+- Step 44, the first move of Formulas, a new part: branch `claude/step-44-formulas-move-1-of-3`, brief `docs/briefs/044-formulas-move-1-of-3.md`, `xhigh`, worker `session_01R7sWULaD1yuk2fQjt1UCXE`.
+- Step 306, the reading of every changed old check and the list of those that hold less: branch `claude/step-306-every-old-check-that-holds-less`, brief `docs/briefs/306-every-old-check-that-holds-less-stands-on-one-list.md`, `xhigh`, worker `session_01R7sWUMH8drZairBt7D1vbd`.
+- What was decided on the plans of 31 December, 05:15 UTC, each plan accepted:
+  the sheet's third cut is a second made script with a tag of its own, which only the page takes (118 script files of 120); the two tables of sentences move with it, a last commit signed apart; its name joins `RULED` and `tools/move.mjs` line 28;
+  the `apartBy3` line leaves `nobodyDeclares` and the fault is thrown the same from its new place (to be written on its step); `tools/doors.test.mjs` lines 166 and 212 wait for the reviewer.
+  Formulas: all seven rows by hand, rows 1 and 2 in part; row 6 may join the made script `sources.js` already asks, if the program takes a carried file of two parts as it is and the two parts do not bring each other in.
+  Counting: no row stays whole; of rows 5 and 6 a few names that draw or remember stay. It runs `test_budgets.py` whole, since the chart engine is asked on every draw.
+- Merged on 31 December: the second move of Counting (pull request 113), the rows that stayed and the helpers' counts (111) with their mend (120, `aa8c9e1`), the switchboard (110), the last three moves of Words (115),
+  the second cut of the sheet (116). Their workers and reviewers are archived, those of 116 with these papers.
 - One nudge of a slide counts 29,773 on `main`; an older check holds 30,000. A scroll through data counts 83,392 since the sheet's second cut. Every move says what it adds.
 - The rows of `shell/speak.js` and `shell-words.js` in `where-every-file-goes.md` name `apps/studio` as their home: a reviewer's advice, in no decision; the coordinator confirms it against the plan's rows of the shell, or asks the owner.
   No step takes what is left of `shell/speak.js` nor the new `shell-words.js` (two rows on the last move of the shell are advised); `how-the-move-goes.md`, lines 141, 217 and 219, still describe `languages.js` and `speak.js` as they were.
 - On `docs/pages/rows-that-stayed.md`, the third row of the first move of figures says "Not written on the step yet" under "Goes with": to be written on its step.
-- Since 31 December a reviewer posts its own "Check behind" comment at the coordinator's word and sends the worker its lines itself; it reports to the coordinator only that both are done. To be written onto the page of the move.
 - To ask the owner, not yet answered: three pairs of rules that differ (when a worker pushes; whether papers are reviewed; a critical fault "on his word").
 
 ## What comes next
