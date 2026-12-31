@@ -26,7 +26,7 @@ function week(y: number, m: number, d: number): string {
   var yr = thu < count(y, 1, 1) ? lo : thu >= count(hi, 1, 1) ? hi : y;
   return yr + "-W" + two(Math.floor((thu - count(yr, 1, 1)) / 7) + 1);
 }
-// A day's number as the app keeps it (1 January 1900 is 1; its hour left out) as the day: "2026-03-14".
+// A day's number as the app keeps it, a workbook's (1 March 1900 is 61; its hour left out), as the day: "2026-03-14".
 function day(n: number): string { var z = Math.floor(n) + 693899, era: number, doe: number, yoe: number, doy: number, mp: number, m: number; era = Math.floor(z / 146097); doe = z - era * 146097; yoe = Math.floor((doe - Math.floor(doe / 1460) + Math.floor(doe / 36524) - Math.floor(doe / 146096)) / 365); doy = doe - (365 * yoe + Math.floor(yoe / 4) - Math.floor(yoe / 100)); mp = Math.floor((5 * doy + 2) / 153); m = mp + (mp < 10 ? 3 : -9); return ("000" + (yoe + era * 400 + (m <= 2 ? 1 : 0))).slice(-4) + "-" + two(m) + "-" + two(doy - Math.floor((153 * mp + 2) / 5) + 1); }
 // The period a month or a day stands in. A month asked for its week or day stays its month (it cannot say); what is no date: "".
 function key(k: any, g: string): string {
