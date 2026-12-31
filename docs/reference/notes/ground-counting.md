@@ -122,6 +122,73 @@ About two hours and a half of work in one session, 30 and 31 December 2026, with
 What would have been quicker: the check programs that read a moved file are known within minutes when each notes what it reads (a small file under `NODE_OPTIONS=--require` that writes down every name handed to `readFile`). With that list their lines can be tried while the others still run.
 Two rounds of the 174 beside each other take an hour, most of it in five programs (`check-twotabs` alone nine minutes). `check-membernames` was red once with twenty programs on four processors: it holds a time.
 
+## Move 3 of 5 (step 40)
+
+Only what is new beside the two moves above.
+
+### What moved, and what stays
+
+| Row | Moved | Stays in the old folder, and why | Goes with |
+|---|---|---|---|
+| **1, 2**, `widgets/dctl.js` | By hand, whole: `pass`, `within`, `keep`, `levers`; `set`, `only`, `join` | Nothing of the rows. The limits of a what-if (-50 to 50) stand in the part too, for the controller asks them | |
+| **3**, `widgets/fillmap.js` | By hand, whole, with the three small cleaners between (`of`, `clean`, `asked`) | Nothing of the row | |
+| **4**, `widgets/goal.js` | By hand, whole: 21 rules, one function makes them (`goalRules`) | `NS`, `SIGN`: the drawing's | Step 83, the rest of `goal.js` |
+| **5**, `widgets/lines.js` | By hand: from the lines a chart counts to the end of `cube0`, one function an engine (`linesRules`) | `LAG`, `back1`, `monthSeen`: the drawing gives `LAG` another value, and they only say a month's name. `CUBES`, the page's book of sums: it remembers, and three files ask the very object. It is handed in | Step 81, the rest of `lines.js` |
+| **6**, `widgets/noted.js` | By hand: seven rules, one function an engine (`notedRules`) | `SEEN`: what a drawing run dry leaves behind, set in four places | Step 82, the rest of `noted.js` |
+| **7**, `widgets/tablook.js` | By hand | `had`: one line that only asks `figures.js` | Step 42, `figures.js` |
+| **8**, `widgets/times.js` | By hand, whole (`timesRules`) | Nothing of the row | |
+| **9**, `views/sheet.js` | By hand, whole (`sheetJoined`) | Nothing of the row | |
+
+The program would cut rows 2 and 8 by itself, with bare names (`set`, `only`, `join`), and refuses the others: a helper of the closed function, a value others use, a stretch inside a function.
+
+### What the next one has to know
+
+- **The chart engine is one function that runs once for each page** (`PORTAL.widgets(env)`). A rule of it moves as a function that makes the rules once an engine, handed that engine's columns, lists and measures.
+  What other files give another value (`LENS`, `OVER`, `STEER`, `LAG`) is a question, and so is a list that is filled later (`VDIMS`). `LIVE`, the engines' shared object, was asked by none of the nine rows.
+- **Strict stops where the old line passed over a write.** The kept sums are frozen (`share` in `ledger.js`), and `yearPut` writes into them: loose, nothing happened; strict, the chart drawn a year back would stop with an error.
+  It looks first now (`Object.isFrozen`), and answers as before. No check of the old Studio sees it. Whoever moves a piece that writes into what `cube` gave looks for the same: `blanks` is safe, `derive` (step 42) has to be read for it.
+- **Which files of the engine are strict**: `order.js` and `partcol.js` alone. `views/sheet.js` is not.
+- **`var x = MADE.x;` in place of the old functions** makes no thin line and no further call. It holds only where nothing asks earlier: a function is there before the first line runs, such a name is not.
+  `tmFn` and `tmGroup` had to stay thin lines, for `lines.js` stands before `times.js` and hands them on as it loads.
+- **Hand the one function, never its home.** `PORTAL.ledger` handed to `dctlKeep` put `dctl.js` behind two names of the bridge's list it never asked; `PORTAL.ledger && PORTAL.ledger.once` did not.
+- **What stands in the same joined script is handed as it is** (`PORTAL.figures.value`), so a question asked for every line of a page costs no call more. What another script hangs is asked each time (`PORTAL.kpiHost.dayIn`).
+- **`node tools/move.mjs 40 --only mark` writes "(moved, step 40)" behind the rows of `lines.js`, `noted.js` and `tablook.js` again**, of which something stays, and leaves the first of the two stretches of `dctl.js` without it. Four places in `where-every-file-goes.md` are put right by hand after it.
+
+### How it was proved
+
+- **The example the Studio ships is a test of its own**: 12 dashboards and 20 slides. Each dashboard's engine answers in the browser (`PORTAL.kpiLiveOf().eng[<page>]`: `figs`, `sums`, `noted`, `pin`), so made-up charts can be asked of both builds, with everything real round the moved lines.
+  That proves what the part's own tests cannot: that the old file hands in the right things.
+- **The old lines beside the new ones without a page**: the old text in a `with` block whose names are questions, both sides handed the same small page. 2.4 million questions, about a third of them with every line frozen.
+- **A break that never ends**: turning `i++` into `i--` hangs the breaker. Leave it out.
+
+### Which old checks need what
+
+| It loads | It needs too, before it |
+|---|---|
+| `widgets/dctl.js` (`check-dctl`, `check-dmove`, `check-chipf`) | `widgets-dctl-does-line-pass.js`, `widgets-dctl-press-mark.js`; run apart, with a `window` of their own, where the check hands `dctl.js` a `PORTAL` that is not the page's |
+| `widgets/goal.js` (`check-goal`, `check-cells`, `check-tablook`) | `widgets-goal-borders-change-same.js`; in `check-goal` run apart, the same way |
+| `widgets/tablook.js` (`check-tablook`) | `widgets-tablook-totals-averages-changes.js` |
+| `widgets/fillmap.js` (`check-chartforms`) | `widgets-fillmap-name-matched-country.js`, in the same box, which has no `window` and needs none |
+| `linked` alone, cut out of the text of `views/sheet.js` (`check-divided`) | `views/lib/sheet-joined-source.js` in its list of scripts |
+
+- **No check loads `lines.js`, `noted.js` or `times.js` by itself**: they are read as text, or run in the whole page.
+- **Read as text**: `check-figures` 56, `check-ledger` 80, `tests/test_columns.py` 46, 48 and 56, `tests/test_handle.py` 31.
+- **Two rules name the files where a thing may stand**, and a made script is a new file: `CHART_HOMES` and `TOP_READS` in `tests/test_core_engine.py` (a chart's form, and the month a controller lays on top).
+- **Right, and holding less**: `check-dctl` 130 (no page in the rules), `check-handle` 15 (one limit of a what-if), `tests/test_placed.py` 30 (no unseen mark in what a chart draws). The review found the others:
+  `check-figures` 41, `check-namesdoors` 75, `tests/test_behind.py` 51, `test_dashreads.py` 209, `test_dctl.py` 34, `test_drive.py` 89, `test_pagetools.py` 16 and 25, `test_pivot.py` 52 and `test_portal.py` 140. Each reads the part's own file too now.
+- **How they are found**: note every search a check makes in a text that holds a moved line, on `main` and on the branch, and look at each that forbids or counts something.
+  A search for the words of a check in the moved lines, as I did it, misses a word that is forbidden: it stands nowhere.
+- **Hand an old script no `window` it never had**: a use of the page would then pass. The made script runs apart, before it, with a `window` of its own.
+- **A file's name can turn a check red**: `tests/test_dashreads.py` refuses the words `sheet-figures`, a button that is gone, in every file of `views/lib/`, and a made script holds its own name and that of the part's file. So the piece of `views/sheet.js` is called `sheet-joined-source`, not as the plan proposed.
+  After a script was moved or renamed, run every unit check that walks over the folders again, not the one that was red.
+- **Every file in `views/` has to be a view** (`tests/test_portal.py`: it registers itself, and the shell knows it). A piece cut out of a view stands in `views/lib/`. The program would put it beside the view, so its row, its tag and its carried file were moved by hand.
+- `check-behind` cuts a stretch of `lines.js` out by the line "---- the lines a KPI counts". That line still stands.
+
+### The time it took
+
+About an hour and a half in one session, 31 December 2026. The nine pieces were written, cut and carried in the first half hour. The rest was proof.
+What cost most was too much at once: four check programs, three searches for questions and two browsers together put thirty programs on four processors, and one check was killed for want of memory.
+
 ## Since step 44: its made script holds a second part's piece
 
 `sources-columns-changes-headings.js` also hangs `workbookFormulas`, a workbook's formulas, which stand in `packages/ground-formulas`. One carried file of the bridge brings both in; this part knows nothing of the other.

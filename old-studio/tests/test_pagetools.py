@@ -13,7 +13,7 @@ def read(*p):
 
 class PageTools(unittest.TestCase):
     def test_the_file_line_is_gone(self):
-        for p in (("templates", "views", "sheet.js"), ("templates", "views", "home.js")):
+        for p in (("templates", "views", "sheet.js"), ("..", "packages", "ground-counting", "src", "sheet-joined-source.ts"), ("templates", "views", "home.js")):
             src = read(*p)
             self.assertNotIn("Kept in this browser only.", src, p)
             self.assertNotIn('"Your file: "', src, p)
@@ -22,7 +22,7 @@ class PageTools(unittest.TestCase):
         self.assertNotIn("Drawn from (.+?)( and what it is linked with)?\\. Kept", words)
 
     def test_the_tools_are_icon_buttons_named_on_hover(self):
-        sheet = read("templates", "views", "sheet.js")
+        sheet = read("templates", "views", "sheet.js") + read("..", "packages", "ground-counting", "src", "sheet-joined-source.ts")
         self.assertIn('el("button", "btn sh-tool ico")', sheet)
         self.assertIn('b.setAttribute("aria-label", text)', sheet)
         self.assertIn('"sheet-remove", "Remove this page"', sheet)

@@ -1,0 +1,36 @@
+{
+  "dctlPass": [
+    [[{"x":{"n":1}},{"shop":"n","kind":0,"amount":1e-9,"hours":-1},"kind",[]],true],
+    [[{"x":{}},{"shop":"s","kind":0,"hours":1200.5},"shop",{"is":"undefined"}],false]
+  ],
+  "dctlWithin": [
+    [[0,{"amount":[-1,90]}],[0,true]],
+    [[[],{"amount":[2,999.5]}],[[],false]],
+    [[[{"shop":"n","kind":0,"amount":2,"hours":-1000},{"shop":"s","kind":1,"amount":1200.5,"hours":-1},{"shop":"n","kind":0,"amount":[],"hours":293.33}],{"hours":[1,3]}],[[],false]],
+    [[[{"shop":"e","kind":1,"hours":-3.25},{"shop":"n","kind":1,"amount":null,"hours":0.75},{"shop":"e","kind":0,"amount":-1000,"hours":89.99}],{"amount":[0,12]}],[[{"shop":"n","kind":1,"amount":null,"hours":0.75}],false]],
+    [[[{"shop":"s","kind":1,"amount":1,"hours":90},{"shop":"e","kind":0,"amount":100,"hours":0.75},{"shop":"s","kind":1,"amount":1e-9,"hours":0.5}],{"hours":[-1,0.5]}],[[{"shop":"s","kind":1,"amount":1e-9,"hours":0.5}],false]]
+  ],
+  "dctlKeep": [
+    [["3",{"shop":0,"kind":1},{"kind":true},[],0],["3",true,[]]],
+    [[[],{"shop":0,"kind":1},{"far":{"1":0,"s":1}},"",1],[[],true,[]]],
+    [[[],{"shop":0,"kind":1},{"shop":{"0":1},"far":{"n":1}},[],0],[[],false,[]]],
+    [[[1,2],{"shop":0,"kind":1},{"shop":{"0":1,"n":1,"s":1}},["shop"],1],[[1,2],true,[]]],
+    [[[["n",0],["s",1],["e",0],["n",1]],{"shop":0,"kind":1},{"kind":""},[],1],[[],false,[[true,"keep||"]]]],
+    [[[["n",0],["s",1],["e",0],["n",1]],{"shop":0,"kind":1},{"kind":{}},[],1],[[],false,[[true,"keep||kind@1:"]]]],
+    [[[["n",0],["s",1],["e",0],["n",1]],{"shop":0,"kind":1},null,"shop",0],[[["n",0],["s",1],["e",0],["n",1]],true,[]]],
+    [[[["n",0],["s",1],["e",0],["n",1]],{"shop":0,"kind":1},{"shop":{"1":0}},[],1],[[],false,[[true,"keep||shop@0:"]]]],
+    [[[["n",0],["s",1],["e",0],["n",1]],{"shop":0,"kind":1},{"shop":[]},{"is":"undefined"},1],[[],false,[[true,"keep||"]]]],
+    [[[["n",0],["s",1],["e",0],["n",1]],{"shop":0,"kind":1},{"shop":{"0":1,"1":1}},[],1],[[],false,[[true,"keep||shop@0:0,1"]]]],
+    [[[["n",0],["s",1],["e",0],["n",1]],{"shop":0,"kind":1},{"shop":{},"kind":{"1":1}},"",1],[[],false,[[true,"keep||kind@1:1;shop@0:"]]]]
+  ],
+  "dctlLevers": [
+    [[null,[["all",""]],"x",{"is":"NaN"}],{"f":1,"said":[]}],
+    [[{"hours":2400.5,"x":null},[["all",""],null],"x",null],{"f":1,"said":[]}],
+    [[{"rate":-1000},[["rate","Rate"]],"x",true],{"f":0.5,"said":["<Rate> -50%"]}],
+    [[{"hours":0.5,"x":3},[["w:hours",""],null],"amount",""],{"f":1.01,"said":["<hours> +1%"]}],
+    [[{"x":2},"é<b>","x",[{"key":"amount","label":"Amt"},null,{"key":"x"}]],{"f":1.02,"said":["<x> +2%"]}],
+    [[{"hours":3,"x":90},[["w:amount","Amount"],null],"x",{"is":"Infinity"}],{"f":1.5,"said":["<x> +50%"]}],
+    [[{"rate":130.77,"x":[1,2]},[null],"x",[{"key":"amount","label":"Amt"},null,{"key":"x"}]],{"f":1,"said":[]}],
+    [[{"amount":2},{"is":"NaN"},"amount",[{"key":"amount","label":"Amt"},null,{"key":"x"}]],{"f":1.02,"said":["<Amt> +2%"]}]
+  ]
+}

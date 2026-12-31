@@ -43,7 +43,9 @@ PARTS = (
     "win.js",                          # the one window (EN6): the eye list stands in it
     "eyelist.js",                      # Everything on this dashboard: the eye list's one window, the app's and a file's (HD1)
     "views/lib/widgets/dsteps.js",     # steps on a dashboard as values (U6): the strip handed as a thing
+    "views/lib/widgets-goal-borders-change-same.js",
     "views/lib/widgets/goal.js",       # a figure and its goal: how near, its colour, sign and words, its drawing (GF1)
+    "views/lib/widgets-tablook-totals-averages-changes.js",
     "views/lib/widgets/tablook.js",    # a table's Total row and its colours by value (GF1b)
     "stamp.js",                        # when its figures were last brought in (GF1)
     "stamp.for-object-chart.js",       # the line itself (cut out of stamp.js, step 31)
@@ -51,6 +53,7 @@ PARTS = (
     "stack.js",                        # a stacked chart's one rule (U15f)
     "views/lib/widgets/stock.js",      # a stock chart: its marks and its drawing, one rule for the app and a file (CP2a)
     "views/lib/widgets/pie2.js",       # a pie whose small slices stand in a second one (CP2a)
+    "views/lib/widgets-fillmap-name-matched-country.js",
     "views/lib/widgets/fillmap.js",    # a map whose countries are filled by their figure (CP2b)
     "fileplay.js",                     # the what-if's sliders in a file (FD3)
     "motion.js",                       # the motion engine (L1)

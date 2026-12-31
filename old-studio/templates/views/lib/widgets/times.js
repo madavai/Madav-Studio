@@ -40,21 +40,10 @@
   function isT(k) { return k === "month" || !!(DIM[k] && DIM[k].tm); }
   function timely(d) { var k = d.dims.length === 1 ? d.dims[0] : ""; return !!k && (isT(k) || !!(d.pg && d.pg[k] && tmG(d, k) !== tmOwn(k))); }
   function tmBy(d) { var k = d.dims[0], p = DIM[k] && DIM[k].tm; return p ? p.g : k === "month" || (d.pg && d.pg[k]) ? tmG(d, k) : ""; }      // the period a chart over time runs by
-  // the period of a line under such a key, each day and month worked out once
-  function tmFn(dim) {
-    var PE = PORTAL.periods, p = DIM[dim].tm, day = p.g === "w" || p.g === "d" ? tmDays(p.k) : null, col = C[p.k], names = p.k === "month" ? null : D.dims[p.k], seen = new Map(), lag = LAG;
-    return function (r) {
-      var n = day ? day(r) : null, raw = n == null ? r[col] : null, id = n == null ? "m" + raw : Math.floor(n), v, b; if (n == null && raw == null) return null;
-      v = seen.get(id); if (v === undefined) { b = n != null ? PE.day(id) : names ? names[raw] : typeof raw === "number" ? (X.M || [])[raw] : raw; if (lag && n != null) b = (+b.slice(0, 4) + 1) + b.slice(4); v = PE.of(PE.key(b, p.g), p.w); seen.set(id, v); } return v;      // (`lag`: a year before under its own days, the lens)
-    };
-  }
-  // the page's lines as that period's members, for a sum down the columns (`colsOf`): once per list of every line
-  function tmGroup(every, dim) {
-    return PORTAL.ledger.once(every, "tm|" + dim, function () {
-      var f = tmFn(dim), at = new Int32Array(every.length), keys = [], ix = new Map(), i, v, n; for (i = 0; i < every.length; i++) { v = f(every[i]); if (v == null) { at[i] = -1; continue; } n = ix.get(v); if (n === undefined) { n = keys.length; ix.set(v, n); keys.push(v); } at[i] = n; }
-      return { at: at, keys: keys, n: keys.length };
-    });
-  }
+  // the period of each line stands in views/lib/widgets-times-period-line.js (step 40), reached through the bridge: made once an engine from its columns and lists
+  var TIMES = PORTAL.cutWidgetsTimesPeriodLine.timesRules({ C: C, D: D, X: X, DIM: DIM, tmDays: tmDays, lag: function () { return LAG; }, periods: function () { var PE = PORTAL.periods; return { day: PE.day, key: PE.key, of: PE.of }; }, once: PORTAL.ledger.once });
+  function tmFn(dim) { return TIMES.tmFn(dim); }
+  function tmGroup(every, dim) { return TIMES.tmGroup(every, dim); }
   // the members of the real field that stand in a period, or null where the page cannot filter by them
   function tmRaw(dim, k) {
     var PE = PORTAL.periods, p = DIM[dim].tm, names; if ((p.g === "w" || p.g === "d") && tmOwn(p.k) !== "d") return null;

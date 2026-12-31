@@ -49,7 +49,7 @@ class Pivot(unittest.TestCase):
         self.assertEqual(kpi.count('if (form === "pivot") return pivotForm('), 1)
         self.assertNotIn('form === "pivot" ? pivot(', kpi)
         self.assertIn('if (String(d.form) === "pivot") d = pvIn(d);', lines)
-        self.assertNotIn("A pivot table needs a dimension for its columns", lines, "a pivot no longer needs a grouping across")
+        self.assertNotIn("A pivot table needs a dimension for its columns", lines + read("..", "packages", "ground-counting", "src", "lines-let-through-sums.ts"), "a pivot no longer needs a grouping across")
         self.assertEqual(piv.count("PV.work("), 1, "worked out in one place")
         self.assertEqual(piv.count("pvWork("), 3, "the table and a ready pivot in small ask the one place (its definition and the two)")
         self.assertIn("var W = pvOnce(o.rows, PORTAL.ledger.sig([PV.core(pv), ", piv, "once per list of lines and pivot, named by what it works out, never by its look")

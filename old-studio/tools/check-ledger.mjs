@@ -77,8 +77,8 @@ sub.forEach((r) => { if (r[3] == null) return; all = add(all, r); r1[r[0]] = add
 const c1 = {}; SS.o1.forEach((x) => { c1[g0.keys[x]] = SS.s1[x]; }); const c2 = {}; SS.o2.forEach((x) => { c2[g3.keys[x]] = SS.s2[x]; }); const cc = {}; SS.co.forEach((k) => { const a = Math.floor(k / SS.n2), b = k - a * SS.n2; cc[g0.keys[a] + "|" + g3.keys[b]] = SS.cell.get(k); });
 check(Object.is(SS.all, all) && deq(c1, r1) && deq(c2, r2) && deq(cc, cell) && Object.keys(c1).join() === Object.keys(r1).join() && Object.keys(cc).join() === Object.keys(cell).join(), "the sums down a column are the line-by-line sums by Object.is, -0, NaN and the infinities included, in the same order");
 check(K2.lines(ev, [[9]]) === null && K2.figure([[1], ["2"]], 0) === null && K2.group([[{}]], 0) === null, "a line not of the list, a text where a figure stands, a value that is no plain value: counted line by line");
-const lnRows = read("templates", "views", "lib", "widgets", "lines.js");
-check(/var CUBES = PORTAL\.ledger\.book\(\{ most: 600, share: true/.test(lnRows) && /function cube\(rows, def, keep1, keep2\) \{[\s\S]{0,300}m\.join[\s\S]{0,300}CUBES\.ask/.test(lnRows), "the engine's sums are asked through their book, a joined measure never kept");
+const lnRows = read("templates", "views", "lib", "widgets", "lines.js") + read("..", "packages", "ground-counting", "src", "lines-let-through-sums.ts");
+check(/var CUBES = PORTAL\.ledger\.book\(\{ most: 600, share: true/.test(lnRows) && /function cube\(rows: Line\[\], def: Loose, keep1\?: number, keep2\?: number\): Cube \{[\s\S]{0,300}m\.join[\s\S]{0,300}CUBES\.ask/.test(lnRows), "the engine's sums are asked through their book, a joined measure never kept");
 
 // 5. plan step PF12: the lines that stand twice counted as before (every line written as JSON's text, the texts met before counted), on
 // awkward lines and on every data file of the repository

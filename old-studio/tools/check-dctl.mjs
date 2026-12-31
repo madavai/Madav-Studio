@@ -10,7 +10,8 @@ globalThis.PORTAL = globalThis.PORTAL || {};
 new Function("window", fs.readFileSync(path.join(ROOT, "templates", "homeplan.js"), "utf8"))(globalThis);
 new Function("window", fs.readFileSync(path.join(ROOT, "templates", "motion.js"), "utf8"))(globalThis);
 const src = fs.readFileSync(path.join(ROOT, "templates", "views", "lib", "widgets", "dctl.js"), "utf8");
-new Function("PORTAL", src)(globalThis.PORTAL);
+new Function("PORTAL", ["widgets-dctl-does-line-pass.js", "widgets-dctl-press-mark.js"].map((f) => fs.readFileSync(path.join(ROOT, "templates", "views", "lib", f), "utf8")).join("\n") + src)(globalThis.PORTAL);
+const partText = ["dctl-does-line-pass.ts", "dctl-press-mark.ts"].map((f) => fs.readFileSync(path.join(ROOT, "..", "packages", "ground-counting", "src", f), "utf8")).join("\n");
 const D = globalThis.PORTAL.dctl, M = globalThis.PORTAL.motion, J = (x) => JSON.stringify(x);
 
 const months = []; for (let y = 2024; y <= 2026; y++) for (let m = 1; m <= 12; m++) months.push(y + "-" + String(m).padStart(2, "0"));
@@ -127,7 +128,7 @@ check(sy.n === 1 && sy.objs[1].ck === "slider" && sy.objs[1].nm === "Case" && sy
 // 9. how many, and nothing of a screen
 check(D.MAX === 6 && D.count(tiles, "") === 5 && D.count(tiles, "Detail") === 1 && D.count(tiles) === 6 && !D.full(tiles, "") && D.full(tiles.concat([tile("k8", "dial", null)]), ""),
   "six controllers a tab, as a slide holds six");
-check(!/document|window\.|querySelector|addEventListener|requestAnimationFrame|localStorage|innerHTML/.test(src) && !/function ease\(|function span\(|function state\(/.test(src),
+check(!/document|window\.|querySelector|addEventListener|requestAnimationFrame|localStorage|innerHTML/.test(src + partText) && !/function (dctl)?(ease|span|state)[(<]/i.test(src + partText),
   "the rules touch no page and own no slider, easing or state of their own");
 
 console.log(bad ? "\n" + bad + " failed" : "\nall passed"); process.exit(bad ? 1 : 0);
