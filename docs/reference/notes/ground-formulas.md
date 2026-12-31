@@ -44,5 +44,25 @@ None of the seven rows is the engine (`formula.js`): they are pieces round it, a
 ## How it was proved
 
 - **Statement by statement**: types were put into the old lines by a program (rows 2, 3, 6) or by hand. Both sides printed by the builder, the names given back: what differs is what is handed in, and nothing else.
-- **By questions**: the old lines were run as they stand on `main`, handed the same stand-ins as the new ones. 60,000 made-up questions, no answer differs.
+- **By questions**: the old lines were run as they stand on `main`, handed the same stand-ins as the new ones. 50,000 made-up questions, no answer differs.
 - **The tests' questions were chosen by breaking one place at a time.** A made-up card reached half the lines only. Sentences shaped as the real cards are (Look up, Add up where) reached the rest: look at what stays unseen before trusting a number of questions.
+  Of 2,355 breaks 175 are not seen; most of them only change a `1` that is asked whether it is there. They were not judged one by one.
+
+## Which old checks need what
+
+| It loads | It needs too, before it |
+|---|---|
+| `sheetface.js` (8 check programs, `sourcekit.mjs`) | `sheetface-column-formula-worked.js` |
+| `unsaved.js` | `unsaved-sheet-typed-changes.js` |
+| `living.js` | `living-figures-read-worked.js` |
+| `editor/tabletools.js`, with a `P` of its own (`table-acts.mjs`, for `check-cells`) | `editor-tabletools-formula-typed-said.js`, and its name on that `P` |
+| `sources.js` | Nothing new: the piece stands in the made script it already has |
+
+- **Right, and holding less**, each tried by planting what it forbids in the moved piece: `check-sheetface` line 16, `check-unsaved` line 15, `check-living` line 17, `tests/test_cells.py` lines 51, 63, 111, 145 and 153, `tests/test_daycases.py` line 25,
+  `tests/test_sources.py` line 48, `tests/test_fhow.py` line 28, `tests/test_sheetface.py` line 71. Each reads the part's own file too.
+- **`check-cells` ends without a word of its own when the machine gives node too little memory** ("6: 0x4351737 [node]"), on `main` too. With `node --max-old-space-size=7000` it is right, 554 of 554.
+
+## The time it took
+
+About an hour and a quarter in one session, 31 December 2026. The pieces were written, compared and carried in the first twenty minutes. The rest was the tests and the older checks.
+What would have been quicker: the compiler's look for missing names before the first round of the older checks. Two of the 176 had to say it instead, and part of the round was run again.
