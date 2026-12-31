@@ -36,7 +36,7 @@ The chain of sessions: the sixth is at depth 5 of 8, its workers at 6. A seventh
 ## Running
 
 Three workers, each `claude-opus-5-6` at `xhigh`, each told to send its plan in ten lines and wait for the coordinator's word. All three have been told that the sixth coordinates and report to it.
-Pull request 143 (step 42) is ready and in review. `main` is at `35ebc24`. No script file is added by any of the three: the page stays at 119 of 120.
+Pull requests 143 (step 42) and 146 (step 46) are in review; 145 (step 47) is a draft. `main` is at `35ebc24`. No script file is added by any of the three: the page stays at 119 of 120.
 
 - Step 42, the fifth and last move of Counting (eight small files): branch `claude/step-42-counting-move-5-of-5`, brief `docs/briefs/042-counting-move-5-of-5.md`, worker `session_01R7sWUN2gkSWckSRGeTp7Zz` since 31 December, 17:07 UTC, pull request 143, reported built at 18:37 UTC on `8d1b037`.
   Its reviewer: `session_01R7sWUNfrtqgXasmvzwCv1v` (`claude-opus-5-6`, `xhigh`) since 18:49 UTC; it decides the 28 lines in 20 older checks and posts the comment itself. Plan accepted and it cuts:
@@ -46,8 +46,11 @@ Pull request 143 (step 42) is ready and in review. `main` is at `35ebc24`. No sc
 - Step 46, the last move of Formulas (`wired.js`): branch `claude/step-46-formulas-move-3-of-3`, brief `docs/briefs/046-formulas-move-3-of-3.md`, worker `session_01R7sWULdXhHvoKtJ6RrDnfe` since 31 December, 18:03 UTC.
   Its first plan was wrong before it carried anything: `wired.js` cannot come back under its own name, because both downloaded files carry those who ask it and not it. Accepted instead, as `ledger.js` went in pull request 134:
   all the code into `packages/ground-formulas/src/wired.ts`, a made script `wired-controllers-follow-formula.js` under one new `cut` name in the existing tag `shell-wired`, and `wired.js` stays as the one line that hangs it.
+  Pull request 146, reported built at 19:04 UTC on `0d05cd1`; its reviewer: `session_01R7sWUK9m4o6pZH9xCxtHwA` (`claude-opus-5-6`, `xhigh`) since 19:04 UTC.
+  Two old faults it kept, on `main` too, to be written as steps for after the move at its merge: a controller worked out from others does not follow them on a dashboard, nor in a downloaded presentation.
   One older check (`tools/check-wired.mjs`) needs a line: its reviewer decides. The helpers' count rises by one `cut` name. The reader stays handed by the caller. Conditions: neither downloaded file carries it, before and after; `test_budgets` whole; `beforeAppKB`.
 - Step 47, the first move of Reading a file, the new part `packages/ground-reading`: branch `claude/step-47-reading-a-file-move-1-of-3`, brief `docs/briefs/047-reading-a-file-move-1-of-3.md`, worker `session_01R7sWUKRRQKtVR69aYseppw` since 31 December, 18:03 UTC.
+  Draft pull request 145, not yet reported built (19:04 UTC).
   Plan accepted and it cuts, all five rows by hand, none stays; no script file added (three pieces join `cells-table-rules.js`, one `cells-app-alone.js`, one new made script in the tag `shell-deckin`).
   By the coordinator's word no name joins `RULED`: the mark of the rules then also changes with a later change of the paste or the drawing reader.
   Conditions: no downloaded file comes to carry a reader it did not carry (it stops and tells the bytes if so); the drawing reader is read before `forms.js` asks it; the links' helpers handed in stay for the first move of Links; a kept test holds that the part names no page.
