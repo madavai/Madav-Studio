@@ -177,9 +177,10 @@ None of the five said `"use strict"` but `working.js`. The pieces write only to 
 | `fwords.js` | `fwords-french-spanish.js` before it |
 | The French or Spanish in the text of `languages.js` or `fwords.js` | `packages/ground-words/src/languages.ts`, `fwords.ts`: in a made script an accent is a sign. English is found in both |
 
+**A check that reads every file names none**, so a search for a file's name does not find it. `tests/test_names.py` was missed that way: it knows allowed sentences by their letters, and did not know them again in a made script. It reads the parts themselves now.
 A check that reads the words with `JSON.parse` and passes over what it cannot read loses the French without a word (`check-fhow` did, and was red only for two words of a beginner).
 
-- **A name made for the bridge can meet a check's own search word.** The walk's block SF2 plants notes named "Said…" and looks for that word in a downloaded file (`check-served.js` line 41147). It finds `cutFiltersFilterSaidWords` and `cutPivotSaidSentences`, and is red on `main` since steps 32 and 33. No unit check shows it: only the walk.
+- **A name made for the bridge can meet a check's own search word.** The walk's block SF2 plants notes named "Said…" and looked for any such word in a downloaded file. It found `cutFiltersFilterSaidWords` and `cutPivotSaidSentences`, and was red from steps 32 and 33 on. No unit check showed it: only the walk. It looks for its own five notes now.
 - **The name of a carried file follows the file's own name, without its folder**: `shell/languages.js` is `cutLanguages`. `tools/move.test.mjs` holds it.
 
 ### The time it took
