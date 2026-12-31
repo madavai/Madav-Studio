@@ -40,7 +40,7 @@ class DashSteps(unittest.TestCase):
     def test_one_drawer_and_one_player(self):
         """Plan steps AF-B2 and AF-B3 (the audit's finding F1, rows 17 and 20; the owner's observations 249, 274 and 327): a dashboard's
         strip is drawn, a step laid, walked and played by the canvas's own code; the engine's second drawer and player stay deleted."""
-        eng, cv, ed = parts.read("views/lib/widgets.js"), parts.read("canvas.js") + parts.read("cells-table-rules.js"), parts.read("editor.js")
+        eng, cv, ed = parts.read("views/lib/widgets.js"), parts.read("canvas.js") + parts.read("cells-table-rules.js") + parts.read("cells-app-alone.js"), parts.read("editor.js")
         for gone in ("function stepRow(", "function stepPaint(", "var FLOW", "function flowTick(", "function flowHalt(", "function flowMark(", "DS.spot(", "DS.walk(", "DS.secs(", "enterPlay(", "enterTimes("):
             self.assertNotIn(gone, eng, "the engine draws and plays nothing of the steps: %s" % gone)
         own = eng.split("PORTAL.dsteps = (function () {")[1].split("})();")[0]

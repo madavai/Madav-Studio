@@ -40,7 +40,7 @@ class Canvas(unittest.TestCase):
         brand = (TEMPLATES / "brand.js").read_text(encoding="utf-8")
         shell = parts.read("shell.js")
         for name in ("ICONS", "ICON_NAMES"):
-            self.assertNotRegex(canvas + (TEMPLATES / "cells-table-rules.js").read_text(encoding="utf-8"), r"\bvar %s = " % name, name)
+            self.assertNotRegex(canvas + (TEMPLATES / "cells-table-rules.js").read_text(encoding="utf-8") + (TEMPLATES / "cells-app-alone.js").read_text(encoding="utf-8"), r"\b(?:var|let|const) %s = " % name, name)
         for name in ("IC", "SHAPES", "NUMS", "HEADS"):
             self.assertRegex(canvas, r"\bvar %s = " % name)
         for name in ("preset", "plGeom", "plHead", "fixed", "poly", "callBox", "cloud", "wedge", "onOval"):
@@ -130,7 +130,7 @@ class Canvas(unittest.TestCase):
         for gone in ('id: "ns-win"', '"ns-layouts"', '"slide-make"', "C.LAYOUTS", "C.sampled(", "C.layout("):
             self.assertNotIn(gone, app)
         for gone in ("var LAYOUTS", "function layout(", "function sampled("):
-            self.assertNotIn(gone, canvas + (TEMPLATES / "cells-table-rules.js").read_text(encoding="utf-8"))
+            self.assertNotIn(gone, canvas + (TEMPLATES / "cells-table-rules.js").read_text(encoding="utf-8") + (TEMPLATES / "cells-app-alone.js").read_text(encoding="utf-8"))
         self.assertIn("function unfilled(", canvas)      # a layout's places stay: a template's slides use them
         self.assertNotIn("docs-new-tpl", home)
         self.assertNotIn("docs-new-desc", home)
@@ -408,7 +408,7 @@ class Canvas(unittest.TestCase):
         rules = (TEMPLATES / "cells-table-rules.js").read_text(encoding="utf-8")      # where they have moved: a script of its own before the canvas, carried by a downloaded file whole
         self.assertNotIn("/*app<*/", rules)
         for name in ("function tnum(", "function tfmt(", "function tsay(", "function tbody("):
-            self.assertEqual((rules + canvas).count(name), 1, name)
+            self.assertEqual((rules + canvas + (TEMPLATES / "cells-app-alone.js").read_text(encoding="utf-8")).count(name), 1, name)
             # the canvas's first part, the formula rules, ends with marks of its own since step DA4b (a formula as picks, the app's
             # alone): the canvas's own marks are the first after that part
             self.assertIn(name, rules)
@@ -416,11 +416,11 @@ class Canvas(unittest.TestCase):
         draw = canvas[canvas.index("    function tableOf(n, q) {"):canvas.index("    function chartOf(n, q) {")]
         self.assertIn("SAY = tsay(q)", draw)                                              # the slide as drawn
         self.assertIn("valueBar(td, K);", draw)                                          # a data bar is drawn from the look's one rule, by the one drawing a chart that is a table has too (step GF1b)
-        self.assertEqual((canvas + (TEMPLATES / "cells-table-rules.js").read_text(encoding="utf-8")).count("if (K.bar) {"), 1)
+        self.assertEqual((canvas + (TEMPLATES / "cells-table-rules.js").read_text(encoding="utf-8") + (TEMPLATES / "cells-app-alone.js").read_text(encoding="utf-8")).count("if (K.bar) {"), 1)
         self.assertIn("if (K.bar) {", canvas.split("  function valueBar(td, K, mix) {")[1].split("\n  }\n")[0])
         look = canvas[canvas.index("  function tlook(q, P, ground) {"):canvas.index("    function tableOf(n, q) {")]
         self.assertIn("cvFacts(q, P)", look)
-        self.assertEqual((canvas + (TEMPLATES / "cells-table-rules.js").read_text(encoding="utf-8")).count("TRULES.tcv(q)"), 1)
+        self.assertEqual((canvas + (TEMPLATES / "cells-table-rules.js").read_text(encoding="utf-8") + (TEMPLATES / "cells-app-alone.js").read_text(encoding="utf-8")).count("TRULES.tcv(q)"), 1)
         self.assertIn("TRULES.tcv(q)", canvas.split("  function cvFacts(q, P) {")[1].split("\n  }\n")[0])                                             # colour by value is the look's rule, never the screen's; its facts stand in the rules file (step TE1c)
         self.assertIn("q.cv", (ROOT.parent / "packages" / "ground-sheet" / "src" / "cells-table-rules.ts").read_text(encoding="utf-8").split("function tcv(q")[1].split("\n  }\n")[0])
         pptx = (TEMPLATES / "deckfile.js").read_text(encoding="utf-8")
@@ -435,7 +435,7 @@ class Canvas(unittest.TestCase):
         self.assertIn('{ k: "sort", by: [{ c: c, down: !!down }] }', editor)
         self.assertNotRegex(editor, r"function tb(Sum|Total|Format|Series)\(")            # the screen keeps no rule of its own for a total, a format or a series
         # no currency's sign is typed: the app's one rule gives it (a sign that is no currency's stands in where none is given)
-        for text in (canvas, rules, editor, pptx):
+        for text in (canvas, rules, *(p.read_text(encoding="utf-8") for p in sorted((ROOT.parent / "packages").glob("ground-*/src/cells*.ts"))), editor, pptx):
             self.assertEqual(re.findall("[\u20ac\u00a3\u00a5]", text), [])
         self.assertIn("ask.page.sign()()", rules)
         self.assertIn("sign: function () { return G.PORTAL.sign; }", canvas)
@@ -456,7 +456,7 @@ class Canvas(unittest.TestCase):
         it names nothing of what is measured. The editing screen asks it for its rulers, its fields, its measure, its grid and its snap;
         the panel turns a figure through the description it is handed (`as`) and knows no unit; the new words speak French and Spanish."""
         canvas = parts.read("canvas.js")
-        self.assertNotIn("UNIT_OF", canvas + (TEMPLATES / "cells-table-rules.js").read_text(encoding="utf-8"))
+        self.assertNotIn("UNIT_OF", canvas + (TEMPLATES / "cells-table-rules.js").read_text(encoding="utf-8") + (TEMPLATES / "cells-app-alone.js").read_text(encoding="utf-8"))
         row = '{ "script": "shell-canvas-units", "files": [ { "file": "canvas-guides-units.js" } ] }'      # the app's alone: a downloaded file says no length
         self.assertIn(row, (ROOT / "engine" / "scripts.json").read_text(encoding="utf-8"))
         self.assertNotIn("canvas-guides-units.js", (ROOT / "engine" / "build" / "slice.py").read_text(encoding="utf-8"))

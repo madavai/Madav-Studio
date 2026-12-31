@@ -56,7 +56,7 @@ class Cards(unittest.TestCase):
         self.assertIn("PORTAL.canvas.lookWrite(it.fx, k, v, base)", eng.split("function lookOne(")[1].split("\n  }\n")[0])
         for gone in ("function clean(", "function read(", "function write(", "COLOURS", "LOOKS.clean", "LOOKS.read", "LOOKS.write", "LOOKS.col"):
             self.assertNotIn(gone, cards + eng if gone.startswith("LOOKS") else cards, gone + " is deleted from the codebase: a look's rules are the canvas's")
-        cv = parts.read("canvas.js") + parts.read("cells-table-rules.js")
+        cv = parts.read("canvas.js") + parts.read("cells-table-rules.js") + parts.read("cells-app-alone.js")
         # one maker of the look cards and one drawing of a box's look, for a chart's tile and a chart on a slide (decision 2519)
         self.assertEqual(ed.count("function lookSecs("), 1)
         self.assertIn("lookSecs(tileLook()).forEach", ed, "a tile's Typography, Fill, Border and Effects are the one maker's")

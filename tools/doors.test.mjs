@@ -163,7 +163,7 @@ test('a name nobody declares that is a known old fault is passed over, and its l
   const none = FIRST.slice(FIRST.indexOf('*/\n') + 3), bare = SECOND.slice(SECOND.indexOf('*/\n') + 3);
   red(knows(small(none, bare, THIRD), 'small/third.js', 'forgotten'), 'that is so no longer');      // also in a script with no door yet
   red(knows(small(), 'gone.js', 'forgotten'), 'nobodyDeclares names gone.js, which is no file of a joined script');
-  assert.match(check(old).said, /known: cells\.js uses apartBy3, which nobody declares \(step 293\)/);
+  assert.doesNotMatch(check(old).said, /known: |nobodyDeclares/, 'the one known fault has left the old folder, and its line with it (step 293)');
 });
 
 test('a door that is taken away or mistyped is named, and is never taken for "no door yet"', () => {
@@ -209,7 +209,7 @@ for n in names:
     (copy / n).write_text(was, encoding="utf-8")
 print(len(names), "files")`);
   assert.equal(r.status, 0, r.said);
-  assert.match(r.said, /^8 files/);
+  assert.match(r.said, /^9 files/);
 });
 
 test('--write writes a door as the script is, keeps its reasons, and changes nothing else of the file', () => {

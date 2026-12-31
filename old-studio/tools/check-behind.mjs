@@ -5,7 +5,7 @@ import fs from "node:fs"; import path from "node:path"; import { fileURLToPath }
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), ".."), read = (...p) => fs.readFileSync(path.join(ROOT, ...p), "utf8"), J = JSON.stringify;
 let bad = 0; const check = (ok, name, extra) => { if (!ok) bad++; console.log((ok ? "  ok    " : "  FAIL  ") + name + (ok || extra === undefined ? "" : "  (" + J(extra) + ")")); };
 globalThis.window = globalThis; globalThis.PORTAL = { theme: JSON.parse(read("themes", "house.json")) }; if (typeof globalThis.addEventListener !== "function") globalThis.addEventListener = () => {};
-new Function(fs.readFileSync(path.join(ROOT, "templates", "cells-table-rules.js"), "utf8") + execFileSync(process.env.PYTHON || "python3", ["-m", "engine.parts", "canvas.js"], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 27 }))();
+new Function(fs.readFileSync(path.join(ROOT, "templates", "cells-table-rules.js"), "utf8") + fs.readFileSync(path.join(ROOT, "templates", "cells-app-alone.js"), "utf8") + execFileSync(process.env.PYTHON || "python3", ["-m", "engine.parts", "canvas.js"], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 27 }))();
 ["fpicks-functions-do-examples.js", "fpicks.js", "ingest.js", "sources-columns-changes-headings.js", "sources.js", "exact.js"].forEach((f) => new Function(read("templates", f))());
 const S = PORTAL.sources;
 

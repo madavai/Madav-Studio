@@ -1,6 +1,6 @@
-// The sheet stands in two halves until its last cut (step 43): the rules a downloaded file carries have moved into packages/ground-sheet, the others stand in the
-// old cells.js, between the marks that leave them out of such a file. These hold that the two are one: each name either asks of the other is there, what is
-// remembered is remembered once, and no line of the left-out half goes into a file.
+// The sheet stands in two halves (step 43): the rules a downloaded file carries, and those the app alone has. Both have moved into packages/ground-sheet, each into a
+// script of its own, and the old cells.js makes the two and hands each what it asks of the other. These hold that the two are one: each name either asks of the other is
+// there, what is remembered is remembered once, and no line of the left-out half goes into a file.
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -10,27 +10,27 @@ import vm from 'node:vm';
 import { cellsSheet } from '@madav-studio/ground-sheet';
 
 const ROOT = fileURLToPath(new URL('../../../', import.meta.url)), OLD = `${ROOT}old-studio/templates/`;
-const read = (f: string): string => fs.readFileSync(OLD + f, 'utf8'), cells = read('cells.js'), made = read('cells-table-rules.js'), bare = (t: string): string => t.replace(/^\s*\/\/.*$/gm, '');
-const OUT = /\/\*app<\*\/([\s\S]*?)\/\*>app\*\//g, leftOut = [...cells.matchAll(OUT)].map((x) => x[1]).join('\n');
+const read = (f: string): string => fs.readFileSync(OLD + f, 'utf8'), cells = read('cells.js'), made = read('cells-table-rules.js'), alone = read('cells-app-alone.js'), half = fs.readFileSync(`${ROOT}packages/ground-sheet/src/cells-app-alone.ts`, 'utf8'), bare = (t: string): string => t.replace(/^\s*\/\/.*$/gm, '');
+const OUT = /\/\*app<\*\/([\s\S]*?)\/\*>app\*\//g, leftOut = [...cells.matchAll(OUT)].map((x) => x[1]).join('\n') + half;
 const canvas = execFileSync(process.env.PYTHON ?? 'python3', ['-m', 'engine.parts', 'canvas.js'], { cwd: `${ROOT}old-studio`, encoding: 'utf8', maxBuffer: 1 << 27 });
 type Any = any;
 // The old scripts in a page of their own, as the page has them or as a downloaded file carries them.
 function page(file: boolean): Any {
   const box = vm.createContext({ console }); vm.runInContext('globalThis.window = globalThis; globalThis.PORTAL = { SIGNS: { EUR: "€" }, theme: {} };', box);
-  for (const t of [read('canvas-model-rounding.js'), made, file ? canvas.replace(OUT, '') : canvas, read('morefns.js'), read('names.js'), read('grid.js')]) vm.runInContext(t, box);
+  for (const t of [read('canvas-model-rounding.js'), made, ...(file ? [canvas.replace(OUT, '')] : [alone, canvas]), read('morefns.js'), read('names.js'), read('grid.js')]) vm.runInContext(t, box);
   return vm.runInContext('PORTAL', box);
 }
 const whole = page(false), X = whole.cells;
 const sheet = (rows: string[][], more: object = {}): Any => X.sheet({ rows: rows.map((r) => r.map((t) => (t.startsWith('=') ? { t: '', fm: t } : { t }))), pc: 1, ...more });
 
 test('each name either half asks of the other is there', () => {
-  const given = new Set(Object.keys(cellsSheet({ SAY: {}, TIDIES: {}, chance: () => 0 } as Any))), taken = [...new Set([...bare(cells).matchAll(/\bSHEET\.(\w+)/g)].map((x) => x[1]!))];
+  const given = new Set(Object.keys(cellsSheet({ SAY: {}, TIDIES: {}, chance: () => 0 } as Any))), taken = [...new Set([...[...(bare(cells) + bare(half)).matchAll(/\bSHEET\.(\w+)/g)].map((x) => x[1]!), .../const \{([^}]*)\} = SHEET;/.exec(half)![1]!.match(/\w+/g)!])];
   assert.ok(taken.length > 200); assert.deepEqual(taken.filter((n) => !given.has(n)), []); assert.deepEqual([...given].filter((n) => !taken.includes(n)), [], 'and none is given that nobody takes');
   const src = bare(fs.readFileSync(`${ROOT}packages/ground-sheet/src/cells.ts`, 'utf8')), asked = [...new Set([...src.matchAll(/\bapp\.(\w+)/g)].map((x) => x[1]!))].sort();
-  const handed = [.../SHEET\.theirs\(\{([\s\S]*?)\}\);/.exec(leftOut)![1]!.matchAll(/(\w+): \1\b/g)].map((x) => x[1]!).sort(); assert.ok(asked.length > 30); assert.deepEqual(handed, asked);
+  const handed = [.../theirs: \{([^}]*)\}/.exec(half)![1]!.match(/\w+/g)!].sort(); assert.ok(asked.length > 30); assert.deepEqual(handed, asked);
 });
 test('what is given another value while the page runs is taken back by nobody: it is asked where it stands', () => {
-  const src = bare(fs.readFileSync(`${ROOT}packages/ground-sheet/src/cells.ts`, 'utf8')), code = bare(cells).replace(/ \/\/ .*$/gm, ''), given = cellsSheet({ SAY: {}, TIDIES: {}, chance: () => 0 } as Any) as Any;
+  const src = bare(fs.readFileSync(`${ROOT}packages/ground-sheet/src/cells.ts`, 'utf8')), code = (bare(cells) + bare(half)).replace(/ \/\/ .*$/gm, ''), given = cellsSheet({ SAY: {}, TIDIES: {}, chance: () => 0 } as Any) as Any;
   // a function of the part is never given another value: the types refuse it. What is left is its lists and what it remembers, all but two in capitals
   const values = Object.keys(given).filter((n) => /^[A-Z][A-Z0-9]*$/.test(n) && n !== 'AWAY'); assert.ok(values.length >= 10, values.join());
   for (const n of values) for (const [where, text] of [['the part', src], ['cells.js', code]] as const) assert.ok([...text.matchAll(new RegExp(`(?<![\\w.$])${n}(?:: [^=;]+)? = (?!=)`, 'g'))].length <= 1, `${n} is given another value in ${where}`);
