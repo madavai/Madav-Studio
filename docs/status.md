@@ -48,7 +48,8 @@ Built and in review since 31 December, 01:10 UTC, each reviewer `claude-opus-5-6
 pull request 113, the second move of Counting, is merged (31 December, 02:11 UTC): rows 1 and 9 stay, and of row 4 `perLaid`; every other open move takes its `names.json` in with `bridge.mjs --write --with`.
 Pull request 110, step 57, reviewer `session_01R7sWUKtZnwS7k7PCGtqgzn`: not passed yet. `tests/test_budgets.py` is red because of the move (30,157 calls for one nudge of a slide, the ceiling 30,000, `main` 29,765): the work is wrong, the worker mends it.
 `main` is only 235 calls under that ceiling: every move says what it adds to a nudge.
-Pull request 115, step 35 with step 36 and step 37, and pull request 116, step 43's second cut (page +45 KB), are built and in review since 02:12 UTC: reviewers `session_01R7sWUMspTSyYnwMvzTVLxV` (115) and `session_01R7sWUMJawGzydnAjSxhioz` (116). Each reviewer sends the text of its "Check behind" comment, one line a file; the coordinator posts it.
+Pull request 115, step 35 with step 36 and step 37, and pull request 116, step 43's second cut (page +45 KB), are built and in review since 02:12 UTC: reviewers `session_01R7sWUMspTSyYnwMvzTVLxV` (115) and `session_01R7sWUMJawGzydnAjSxhioz` (116).
+Each reviewer sends the text of its "Check behind" comment, one line a file; the coordinator posts it.
 The walk's block SF2 is red on `main` since the first moves of Words (it finds two of the bridge's names where it looks for "Said…"): a full walk would be red until its line is decided; the reviewer of pull request 115 decides it.
 pull request 111 is merged, 31 December, 01:36 UTC: the rows that stayed, "Done in part" and the helpers' counts.
 Both moves change the same made lists: whichever merges second takes the other's `names.json`, merges `main`, and runs `bridge.mjs --write --with` (the page of the move).
