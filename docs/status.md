@@ -6,8 +6,10 @@ It is for agents. The owner reads his own page, which takes "In one line" and "W
 
 - The report's link: https://claude.ai/artifact/22nGnXG1HKZp1EWAY2MzG3 (slug `0858c84a-68d0-4f09-8815-00a196a638bc`)
 - The Studio's link, where the owner sees the product (step 244): https://claude.ai/artifact/ALnimdxuPuTZs278jcpFXE
-  (slug `4ba58e3d-50de-4c49-af52-592a7e00b159`, version `1798531865-de78` of 29 December 2026: the Studio built from `main` at `4580e47`, the end of stage 2). It holds none of stage 3's moves: it is renewed when a stage has closed (decision 56).
-  The owner asked on 30 December what is new in it: nothing a person sees, by design. He was offered a renewal with today's build and has not answered.
+  (slug `4ba58e3d-50de-4c49-af52-592a7e00b159`, version `1798751871-fbb9` of 31 December 2026, 21:17 UTC: the Studio built from `main` at `f0bfa3e`, with 20 moves of stage 3).
+  Renewed ahead of the rule on the owner's word, "Renew it now" (decision 95); only `index.html` was replaced, the example's files and its abilities stayed.
+  The build is `main`'s built page byte for byte and was opened first, served as UTF-8: the home screen, no error but two files not found (404), not looked into.
+  It is renewed again when stage 3 has closed (decision 56).
 
 ## In one line
 
@@ -38,10 +40,10 @@ The chain of sessions: the sixth is at depth 5 of 8, its workers at 6. A seventh
 ## Running
 
 One worker, `claude-opus-5-6` at `xhigh`, told to send its plan in ten lines and wait for the coordinator's word. It reports to the sixth coordinator.
-`main` is at `f0bfa3e` and these papers. No pull request is open, and no reviewer runs.
+`main` is at `efe3ae3` and these papers. No pull request is open, and no reviewer runs.
 
 - Step 48, the second move of Reading a file, into `packages/ground-reading`: branch `claude/step-48-reading-a-file-move-2-of-3`, brief `docs/briefs/048-reading-a-file-move-2-of-3.md`.
-  Its worker is started when these papers are on `main`; its session is written here then.
+  Worker `session_01R7sWUKsypPj4zMcDSVaFMS` since 31 December, 21:18 UTC; it sends its plan in ten lines first and waits for the coordinator's word.
   The hardest of the part: one file of 3,809 lines, which also builds the background reader from its own script's text; it is one of the files of the mark of the rules.
   Open, for the worker's plan and the coordinator's word: how the background reader gets the moved readers; whether front page totals (row 1 of the second move of Counting, left for this step) stay or go to Counting; whether it comes in two pull requests.
 
@@ -83,6 +85,7 @@ Handed over by `session_01R7sWUKkZaWXZGhYbZrJEDz`. What this page held before: `
   the page's limit raised to 6,600 KB while the made scripts were shortened, and back to 6,430 (91, fulfilled); the walk's helper at the end of stage 3 (92); the number of workers left to the coordinator, and no change to `CLAUDE.md` (94).
 - By the coordinator, each told to him: how TEXT writes stays inside the formula engine, not in `ground-figures` (decision 93);
   the formula engine was built in two pull requests, the second by a new worker; what another part will take of an old file stays in that file, and no file of its own is made for it.
+- By the owner himself, to the sixth coordinator: the Studio's link renewed now, ahead of the rule (decision 95). He asked on 31 December whether anything on the Studio's screen changes through the new moves: nothing, by design.
 - By the coordinator, told to him at step 42's merge on 31 December: a period in words moved into `ground-counting` with `periods.js`, not into `ground-figures` (step 30, row 10);
   `had` moved inside `figures.ts` (step 40, row 7). Both stand on their steps.
 - 31 December: about 180 more older checks were changed over ten moves and steps 309 and 310, every one decided by a reviewer, none by a builder.
@@ -99,8 +102,7 @@ Handed over by `session_01R7sWUKkZaWXZGhYbZrJEDz`. What this page held before: `
 
 ## Waiting for the owner
 
-- The Studio's link: on 30 December he asked what is new in it (nothing a person sees, by design) and was offered a renewal with today's build, ahead of the rule (decision 56: after a stage has closed).
-  He has not answered, and nothing waits for it. On his yes: renew it as "The Studio's link" says in `docs/reference/how-the-move-goes.md`, "What every coordinator of the move does".
+None.
 
 ## Questions waiting for their step
 
