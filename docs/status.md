@@ -49,7 +49,9 @@ Step 307 stays Building after its merge: its count of "cut" names cannot go down
 - Pull request 110, step 57: the worker (`session_01R7sWUNZHFconBXerpm41kA`) mends the nudge (it must count `main`'s 29,765), applies the decided lines (the "Check behind" comment stands, 49 files),
   takes `main` in with `--write --with`, pushes once and sends the head; then its reviewer looks at the difference, signs, and it is merged when GitHub is green.
 - Pull request 115, step 35 to step 37: head `4b72aae`, `main` in; the nudge counts 29,773. Its reviewer decides the older checks, posts the "Check behind" comment itself, signs each step by its number, decides the walk's block SF2, and sends the text for "Rows that stay" of step 37.
-- Pull request 116, step 43's second cut: its worker (`session_01R7sWUNKmALsXTPbLFcXor9`) takes `main` in and sends the head, which the coordinator sends on to its reviewer.
+- Pull request 116, step 43's second cut: passed and signed on `b87775b` (its step, "Tried"). The reviewer posts the "Check behind" comment and sends the worker (`session_01R7sWUNKmALsXTPbLFcXor9`) its lines;
+  the worker applies them, pushes once and sends the head; the reviewer looks at the difference; merge when GitHub is green.
+  The step stays Building after it: a third cut (the left-out half of `cells.js`, with `stayed`) needs a brief.
 - After each merge: the other open moves join `names.json` again; the step's papers (Done or still Building, "Rows that stay", the signature under "Tried"), the report, the owner's link; archive the worker and the reviewer.
 - Since 31 December a reviewer posts its own "Check behind" comment at the coordinator's word, and reports only that it stands: it saves the coordinator's memory. To be written onto the page of the move.
 
