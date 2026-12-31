@@ -1,6 +1,6 @@
 # 43. The sheet's own rules are drawn out
 
-- State: Building
+- State: Done
 - When: Now
 - Agreed: 29 December 2026, "yes"
 - Stage: 3. The ground is drawn out
@@ -109,4 +109,9 @@ Not tried: the full walk, a real old browser.
 - The second cut was merged on 31 December 2026 (pull request 116, `ad593fb`), passed again by its reviewer on `1f0db82` with step 57 and the last moves of Words taken in: the made lists hold all sides (572 names, 58 carried), `check-cells` gives 554 right answers, one nudge counts 29,773 as `main`.
   Known limits, no gaps: a single row pasted over a filtered sheet (the line before `cells.ts` 832) is seen by no test; the pressed points were not run again after the joins.
 - Put right on 31 December 2026 by the reading of the checks (step 306): "whole" above holds for the lines of the second cut. For the table's rules of the first cut, `test_twice`, `test_merged`, `test_keptorder` and `test_cells` line 125 held less; they stand on the list until their lines are in.
-
+- 31 December 2026, the third cut (the half a downloaded file leaves out; pull request 125, merged as `a828558`), its reviewer (`session_01R7sWULHQyBWy5LdeWb8hbx`), who did not build it: **step 43 signed**, last on `93049d6` after four joins with moves merged before it.
+  183 of 199 old statements the very same, in the same order; the other 16 differ only in how the page and the sentences are handed in. 3.15 million answers beside `main`'s, as the page and as a downloaded file: none different. 26 pages, 40,047 texts, 14,500 cells, 21 pictures the same.
+  A presentation and two dashboards downloaded and pressed through 107 looks, no error; no text of the half more often than on `main`. The two halves are made once, before the canvas.
+  Older checks: 50 files, all "check behind"; 57 of 57 faults laid in turn red. No check holds less; five rows left the list.
+  The old fault with `apartBy3` (step 293) says the same words at the same moment on both builds. Before the first screen 6,457 KB, over the old limit of 6,430: the limit is 6,600 by decision 91 until step 310 is merged. 119 script files of 120. One nudge of a slide 29,773, as `main`.
+  Left: about 300 words of code in 16 functions seen by no story; a story was added for each of the two heaviest refusals. Not tried: the full walk, a real old browser, Safari's wording of the old fault.
