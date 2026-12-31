@@ -2,7 +2,7 @@
 
 - Kind: Guide
 
-On this list: 53 old checks. Each still passes, and sees less than it did before a piece of the Studio moved. No step makes 40 of them whole yet. The Studio itself is not touched by this: it is what nobody would notice if it broke. The list is made from `docs/reference/checks-that-hold-less.md`, never typed here.
+On this list: 55 old checks. Each still passes, and sees less than it did before a piece of the Studio moved. No step makes 44 of them whole yet. The Studio itself is not touched by this: it is what nobody would notice if it broke. The list is made from `docs/reference/checks-that-hold-less.md`, never typed here.
 
 ## The list
 
@@ -74,3 +74,14 @@ On this list: 53 old checks. Each still passes, and sees less than it did before
 | **check-panel** | That a table's cards hold two typed figures (`big: "typed"`) and no more: a further one in their moved words is not counted. | Step 34 | Line 121 also counts in `packages/ground-words/src/tcards-french-spanish-words.ts`. | **No step yet** |
 | **check-parts** | That the app's own download writes its rows without a number: the moved words of the chart's host are not looked through. | Step 34 | Line 143 also reads `packages/ground-words/src/kpihost-words.ts` where it looks for `<row r=`. | **No step yet** |
 | **check-sources** | That a data source's places are walked by one walk: a second walk in the moved rules is not counted. | Step 39 | Line 651 also reads `packages/ground-counting/src/sources-columns-changes-headings.ts` into `src9`. | **No step yet** |
+| **test_canvas** | That the editing screen writes no colour, no sign of money, no unit, no style of a table and no second rule of a table's figures or of the lines that things meet: the moved words of a table's formula are not looked through. | Step 44 | Where lines 95, 155, 369, 431 and 468 read `editor.js`, they also read `editor-tabletools-formula-typed-said.js`. | **No step yet** |
+| **test_cards** | That a thing's cards, its brush and its rows of look are made in one place on the editing screen: the moved words of a table's formula are not looked through. | Step 44 | Line 28 also reads `editor-tabletools-formula-typed-said.js`. | **No step yet** |
+| **test_dlook** | That a table's file on the editing screen never names the rule of a dashboard's look: the moved words of a table's formula are not looked through. | Step 44 | Line 47 also looks at `editor-tabletools-formula-typed-said.js`. | **No step yet** |
+| **test_dsteps** | That the steps are written once on the editing screen: a second writing in the moved words of a table's formula is not seen. | Step 44 | Line 61 also reads `editor-tabletools-formula-typed-said.js`. | **No step yet** |
+| **test_frame** | That the old names of the deleted frame stay deleted from the editing screen: the moved words of a table's formula are not looked through. | Step 44 | Its list of texts (`sources`) also takes `editor-tabletools-formula-typed-said.js`. | **No step yet** |
+| **test_icons** | That the editing screen keeps no list of icons of its own: the moved words of a table's formula are not looked through. | Step 44 | Line 86 also looks at `editor-tabletools-formula-typed-said.js`. | **No step yet** |
+| **test_menu** | That the old rows of themes stay deleted from the editing screen: the moved words of a table's formula are not looked through. | Step 44 | Line 69 also reads `editor-tabletools-formula-typed-said.js`, into `ed` and into `whole`. | **No step yet** |
+| **test_motion** | That the card Motion and the card of a click are made once: a second one in the moved words of a table's formula is not counted. | Step 44 | Line 91 also reads `editor-tabletools-formula-typed-said.js`. | **No step yet** |
+| **test_optrows** | That a chart's old rows of options stay deleted from the editing screen: the moved words of a table's formula are not looked through. | Step 44 | Line 36 also reads `editor-tabletools-formula-typed-said.js`. | **No step yet** |
+| **test_tables** | That one rule draws and lays a table on a slide and on a dashboard: a second one in the moved words of a table's formula is not seen. | Step 44 | Lines 29 and 44 also read `editor-tabletools-formula-typed-said.js`. | **No step yet** |
+| **test_ticks** | That the old lists of values to tick stay deleted from the editing screen: the moved words of a table's formula are not looked through. | Step 44 | Line 26 also reads `editor-tabletools-formula-typed-said.js`. | **No step yet** |
