@@ -39,13 +39,15 @@ Model: `claude-fable-5-2`.
 
 Four workers, each `claude-opus-5-6` at `xhigh`, started on 30 December 2026, 02:24 UTC, from `main` at `9985f2c`. No reviewer runs and no pull request is open. All four sent their plans, and each plan was answered.
 Paused on the owner's word on 30 December, 02:30 UTC (credits); restarted on his word on 31 December ("Credits are back. Continue"), each told to carry on and to push after each finished piece.
+The first worker of step 43's second cut (`session_01R7sWUKEQcdeXdDgTVN5sG4`) would not carry on without the owner's word in its own session; it had pushed nothing, is archived,
+and a second session builds its accepted plan since 31 December, 00:25 UTC.
 What was decided on the plans: step 39, rows 1 and 9 stay (the live switch and the mark of the rules; the live names of `viewer.js`); step 43, the smaller cut (the carried half, `cells.js` 144-1952), the left-out half a third cut.
 Step 57: rows 1 and 2 are built (`2db0129`); row 3 (`register.json`) moves last, a commit of its own (decision 82): 32 older checks need a path, 6 need more, each named for the reviewer.
 The page has 117 script files and an older check holds 120: each move says how many it adds.
 A fifth worker builds the owner's observations: step 305 with step 307 (the rows that stayed, "Done in part", the helpers' counts), `claude-opus-5-6` at `high`,
 branch `claude/step-305-every-row-that-stayed`, brief `docs/briefs/305-every-row-that-stayed-stands-on-one-list-and-its-s.md`; started once its brief is on `main`.
 
-- Step 43, the sheet's own rules, the second cut, worker `session_01R7sWUKEQcdeXdDgTVN5sG4`: branch `claude/step-43-the-sheet-s-own-rules-are-drawn-out-2`, brief `docs/briefs/043-the-sheet-s-own-rules-are-drawn-out.md`.
+- Step 43, the sheet's own rules, the second cut, worker `session_01R7sWUNKmALsXTPbLFcXor9`: branch `claude/step-43-the-sheet-s-own-rules-are-drawn-out-2`, brief `docs/briefs/043-the-sheet-s-own-rules-are-drawn-out.md`.
   Its first cut is merged (pull request 103). It goes into the same made script, so that no older check is touched twice. The step is Done when both cuts are merged. The worker may propose a smaller cut where the whole is not sure.
 - Step 35, with step 36 and step 37, the last three moves of Words, worker `session_01R7sWUKaXLDPjutVYBDmH3v`: branch `claude/step-35-words-move-4-of-6`, brief `docs/briefs/035-words-move-4-of-6.md`.
 - Step 39, the second move of Counting, worker `session_01R7sWUNQNjN7GEsr2LUM7kn`: branch `claude/step-39-counting-move-2-of-5`, brief `docs/briefs/039-counting-move-2-of-5.md`.
