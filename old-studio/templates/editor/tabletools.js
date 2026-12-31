@@ -348,10 +348,10 @@
     // the formula bar of the Table panel (step N15c): the address of the cell in use, and one field with its formula (from "=" on) or
     // its words; Enter keeps it, Escape leaves it as it was. Under it, one line where the cell needs words: a formula kept "from the
     // file", or what went wrong
-    function tbFmNow(q) { var a = tbLead(q), c = q.rows[a[0]][a[1]]; return tbTyped(q, a[0], a[1]) ? c.t || "" : P.formula.spoken(c.fm) || c.t || ""; }
+    function tbFmNow(q) { var a = tbLead(q); return TB_SAID.says(q.rows[a[0]][a[1]], tbTyped(q, a[0], a[1])); }
     function tbFmSet(v, nf) {
       if (E.typing) typeEnd();
-      v = String(v == null ? "" : v).replace(/\r\n?/g, "\n").trim(); if (/^=/.test(v)) v = v.replace(/\n+/g, " ");      // the lines of a cell's words stay (step XH2)
+      v = TB_SAID.words(v);
       if (tbNow() && tbWhose([tbLead(tbNow())])) return false;
       var done = tbDo(function (t) {
         var a = tbLead(t), c = t.rows[a[0]][a[1]]; if ((c.fm || c.t || "") === P.formula.home(v)) return false;
@@ -359,13 +359,10 @@
       });
       return done;
     }
-    // what is typed stands in a cell: its words, or its formula from "=" on (a formula that answers a day is written as a day)
-    function tbFmIn(t, a, v, nf) {
-      var c = t.rows[a[0]][a[1]];
-      c.t = v.slice(0, /^=./.test(v) ? C.LIMITS.fm : C.LIMITS.cell); delete c.runs; tbFm(c); tbPer(c);
-      var dated = c.fm && !c.nf && C.formula.dated(t, a[0], a[1]); if (dated) c.nf = { k: "date", p: dated === "dt" ? "dt" : "d" };
-      if (c.fm && nf && !c.nf) c.nf = copy(nf);
-    }
+    // what is typed put into a cell, a cell's words as the field shows them and the line under the field: editor-tabletools-formula-typed-said.js (step 44), reached through the bridge; the table's rules and the formula engine are asked each time
+    var TB_SAID = P.cutEditorTabletoolsFormulaTypedSaid.formulaTyped({ limits: function () { return C.LIMITS; }, read: function (c) { tbFm(c); }, per: function (c) { tbPer(c); }, dated: function (t, r, c) { return C.formula.dated(t, r, c); },
+      spoken: function (t) { return P.formula.spoken(t); }, why: function (v) { return P.formula.why(v); }, mend: function (v) { return P.formula.how ? " " + P.formula.how.mend(v) : ""; }, whyAway: function (w) { return P.formula.whyAway(w); }, addr: function (r, c) { return C.formula.addr(r, c); } });
+    function tbFmIn(t, a, v, nf) { TB_SAID.into(t, a, v, nf); }
     // ---- the card that builds a formula by clicks (step FC1; the owner's A7: "avoid the user typing ... select, click"): the ONE card
     // of every table of cells (PORTAL.fcard, templates/fcard.js). The Data Factory's sheet is its first host, a table on a slide and a
     // table of one's own on a dashboard (the slide's own stage over its tile) its second, by this one description: the cell in use
@@ -398,7 +395,6 @@
       tbCards().does(k);
     }
     function tbFmBar(ctx, paint) {
-      var FM_WHY = { "#REF!": "A cell this formula points to is not there.", "#DIV/0!": "This formula divides by nought.", "#NAME?": "This formula uses a name the app does not know.", "#VALUE!": "This formula needs a figure where it finds words.", "#N/A": "This formula found nothing to answer with.", "#NUM!": "This formula's figure is too large to write.", "#CYCLE!": "This formula points back at itself.", "#ERROR!": "This formula cannot be read." };
       var ad = el("b", { class: "ed-fad", id: "ed-tb-addr", translate: "no" }), inp = el("textarea", { rows: "1", class: "pn-in pn-ta ed-fin", id: "ed-tb-fm", "aria-label": T("The formula or the words of the cell in use"), autocomplete: "off", spellcheck: "false", translate: "no", maxlength: String(C.LIMITS.fm), placeholder: T("= a formula, or words") });
       var note = el("span", { class: "ed-fnote", id: "ed-tb-fnote", role: "note" }), box = el("div", { class: "ed-fbar" }, [el("div", { class: "ed-fline" }, [ad, inp]), note]);
       var put = function () { var q = tbNow(); if (inp.readOnly) return; if (q && inp.value.trim() !== tbFmNow(q)) tbFmSet(inp.value); };
@@ -412,12 +408,11 @@
         else if (e.key === "Escape") { e.preventDefault(); var q = tbNow(); inp.value = q && !inp.readOnly ? tbFmNow(q) : inp.value; high(); focusSel(); }
       });
       paint(function () {
-        var q = tbNow(); if (!q) return; var a = tbLead(q), c = q.rows[a[0]][a[1]], res = c.fm && !c.ff ? C.tcalc(q)[a[0]][a[1]] : null, err = (res && res.v && /^#(SPILL|CALC)!$/.test(res.v.e) && P.formula.why(res.v) + (P.formula.how ? " " + P.formula.how.mend(res.v) : "")) || (res && FM_WHY[res.t]) || "", X = P.cells, fl = X.answer(tbSheet(), a[0], a[1]), by = fl && fl.by;
+        var q = tbNow(); if (!q) return; var a = tbLead(q), c = q.rows[a[0]][a[1]], res = c.fm && !c.ff ? C.tcalc(q)[a[0]][a[1]] : null, X = P.cells, fl = X.answer(tbSheet(), a[0], a[1]), by = fl && fl.by;
         ad.textContent = C.formula.addr(a[0], a[1]);
         inp.readOnly = !!by; if (document.activeElement !== inp) { var v = by ? fl.fm : tbFmNow(q); if (inp.value !== v) inp.value = v; high(); }
-        var w = c.fm && c.ff ? "This formula is not one the app works out. It shows the result the file saved, marked \"from the file\". Upload a newer file to refresh it." : (res && res.aw && P.formula.whyAway(res.aw)) || (res && res.v && res.v.why && P.formula.whyAway(res.v.why)) || err;      // (step WB1b: a sheet it reads taken out, or of another shape)
-        if (by) w = X.why(tbSheet(), { k: "put", at: a, t: "0" }); else if (!w && fl && fl.box && !fl.old) w = "It fills " + C.formula.addr(fl.box.r0, fl.box.c0) + " to " + C.formula.addr(fl.box.r1, fl.box.c1) + ".";      // (step FN2)
-        note.textContent = w ? T(w) : ""; note.hidden = !w; box.setAttribute("data-fm", c.fm ? (c.ff ? "file" : err ? "err" : "on") : "");
+        var told = TB_SAID.told(c, res, fl, function () { return X.why(tbSheet(), { k: "put", at: a, t: "0" }); }), w = told.note;
+        note.textContent = w ? T(w) : ""; note.hidden = !w; box.setAttribute("data-fm", told.state);
       });
       return box;
     }

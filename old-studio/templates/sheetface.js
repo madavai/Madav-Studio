@@ -337,30 +337,11 @@ PORTAL.sheetface = (function () {
     };
     return F;
   }
-  // a figure as it would be typed: one smaller than 0.000001 with all its digits ("0.0000005"), never "5e-7", which a cell reads as words
-  function digits(v) {
-    if (typeof v !== "number" || !v || Math.abs(v) >= 1e-6) return String(v);
-    var m = /^(-?)(\d)(?:\.(\d+))?e-(\d+)$/.exec(String(v)); return m ? m[1] + "0." + "0".repeat(+m[4] - 1) + m[2] + (m[3] || "") : String(v);
-  }
+  // a column's formula worked out for every row: sheetface-column-formula-worked.js (step 44), reached through the bridge; what it asks of a source and of a sheet is handed to it
   function works(d, wait, all) {
-    var X = P.cells, S = P.sources, out = {}, n = d.rows.length, left = (d.calc || []).filter(function (c) { var h = d.made && d.made[c && c.id]; return c && c.kind === "fm" && c.id && c.name && (all || !Array.isArray(h) || h.length !== n); });
-    var dd = Object.assign({}, d, { made: Object.assign({}, d.made) }), own = function (k) { return left.some(function (c) { return S.ownKey(c) === k; }); }; left.forEach(function (c) { delete dd.made[c.id]; });
-    function one(c) {
-      if (!S.fmStands(dd, c)) return Promise.resolve([]);
-      // the columns of one's own it reads are laid with their formulas beside their values, and what those read with them, so a row of them without a value is handed on by the one rule Edit has (`whyless`)
-      var keys = S.fmKeys(c.fm), form = {}, fas = {}, mo = null; for (var j = 0; j < keys.length; j++) { var o1 = (dd.calc || []).filter(function (x) { return x && x.id && x.name && S.ownKey(x) === keys[j]; })[0]; if (!o1 || !(form[j] = S.readAs(dd, o1))) continue; fas[j] = o1.fa; S.fmKeys(form[j]).forEach(function (k) { if (keys.indexOf(k) < 0) keys.push(k); }); }
-      Object.keys(form).forEach(function (j) { (mo = mo || {})[j] = { fm: form[j], fa: fas[j], of: [], by: X.rekeyed(form[j], function (k) { return "s" + keys.indexOf(k); }) }; });
-      var vals = keys.map(function (k) { return S.columnOf(dd, S.keyNow(dd, k) || k).vals; }), m = Math.max(1, keys.length), way = {}; vals.forEach(function (v, i) { if (v.some(function (x) { return typeof x === "number"; })) way[i] = 1; });
-      var t = X.unkeyed(c.fm, n, function (k) { return keys.indexOf(k); }), s = X.lazy({ n: n + 1, m: m + 1, way: way, tg: d.sheet && d.sheet.tg, at: function (slot, r) { var v = r && vals[slot] ? vals[slot][r - 1] : null; return v == null ? "" : digits(v); } }), got = new Array(n), r = 1, text = false, z;
-      s = X.act(s, { k: "edit", box: { r0: 1, r1: n, c0: m, c1: m }, t: X.guarded(t), asis: !c.fa }); if (mo) s = X.owned(X.looks(s, "-"), mo);
-      return new Promise(function (go) { (function on() {
-        for (z = Math.min(n, r + 20000 - 1); r <= z; r++) { var x = X.result(s, r, m), v = x ? x.v : null; if (v && typeof v === "object") v = null; else if (typeof v === "boolean") v = x.t; else if (typeof v === "number" && x.t !== "" && isNaN(+x.t)) v = x.t; if (v === "") v = null; if (typeof v === "string") text = true; got[r - 1] = v === undefined ? null : v; }      // a day is kept as it reads
-        if (r <= n) { wait(on); return; }
-        if (!c.is) c.is = text ? "dim" : c.avg ? "avg" : "sum"; delete c.avg; if (c.is === "dim") got.forEach(function (v, i) { if (typeof v === "number") got[i] = String(v); }); else if (text) got.forEach(function (v, i) { if (typeof v === "string") got[i] = null; }); go(got);
-      })(); });
-    }
-    // a column that reads another of them waits for it; two that read each other give nothing
-    return (function next() { if (!left.length) return Promise.resolve(out); var i = 0; while (i < left.length - 1 && S.fmKeys(left[i].fm).some(own)) i++; if (S.fmKeys(left[i].fm).some(own)) i = 0; var c = left.splice(i, 1)[0]; return one(c).then(function (l) { out[c.id] = dd.made[c.id] = l; return next(); }); })();
+    var X = P.cells, S = P.sources;
+    return P.cutSheetfaceColumnFormulaWorked.columnWorks({ ownKey: S.ownKey, fmStands: S.fmStands, fmKeys: S.fmKeys, readAs: S.readAs, columnOf: S.columnOf, keyNow: S.keyNow },
+      { rekeyed: X.rekeyed, unkeyed: X.unkeyed, guarded: X.guarded, lazy: X.lazy, act: X.act, looks: X.looks, owned: X.owned, result: X.result }, d, wait, all);
   }
   function begins(s) {
     var X = P.cells, n = X.rows(s), m = X.cols(s), r = 0, c = 0, at, full = function (i) { return X.said(s, i, i)[0].some(function (t) { return /\S/.test(t); }); }, q = function (i) { while (i < n && !full(i)) i++; return i; };

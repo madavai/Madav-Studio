@@ -5,9 +5,9 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 
 ## The count
 
-- **572 names** hang on the shared name.
-- **572 are still asked for** by an old script: 563 by their own name, 9 because the name they hang under is. This is what shrinks as the parts move.
-- 508 are still offered by an old script, 58 have moved. Of those that moved, **58 go through the bridge today**.
+- **578 names** hang on the shared name.
+- **578 are still asked for** by an old script: 569 by their own name, 9 because the name they hang under is. This is what shrinks as the parts move.
+- 508 are still offered by an old script, 64 have moved. Of those that moved, **64 go through the bridge today**.
 - 6 are offered by no script: the old page builder or a check writes them.
 
 ## How to read it
@@ -100,6 +100,9 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 | `cutDiveGroupingComesNext` | moved, was `dive-grouping-comes-next.js` | 2: `dive.js`, `workspace.js` |
 | `cutDyesColourNameShade` | moved, was `dyes-colour-name-shade.js` | 2: `dyes.js`, `workspace.js` |
 | `cutDyesSentencesThreeLanguages` | moved, was `dyes-sentences-three-languages.js` | 2: `dyes.js`, `workspace.js` |
+| `cutEditorTabletoolsFormulaTypedSaid` | moved, was `editor-tabletools-formula-typed-said.js` | 2: `editor/tabletools.js`, `workspace.js` |
+| `cutFcardFirstRowsTried` | moved, was `fcard-first-rows-tried.js` | 2: `fcard.js`, `workspace.js` |
+| `cutFcardHeadingsValuesPart` | moved, was `fcard-headings-values-part.js` | 2: `fcard.js`, `workspace.js` |
 | `cutFhowSentencesPartsRemedies` | moved, was `fhow-sentences-parts-remedies.js` | 2: `fhow.js`, `workspace.js` |
 | `cutFigsDatesClock` | moved, was `figs-dates-clock.js` | 2: `figs.js`, `workspace.js` |
 | `cutFiltersFilterSaidWords` | moved, was `filters-filter-said-words.js` | 2: `filters.js`, `workspace.js` |
@@ -113,6 +116,7 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 | `cutJudgeRuleSentenceRead` | moved, was `judge-rule-sentence-read.js` | 2: `judge.js`, `workspace.js` |
 | `cutKpihostWords` | moved, was `views/lib/kpihost-words.js` | 2: `views/lib/kpihost.js`, `workspace.js` |
 | `cutLanguages` | moved, was `shell/languages.js` | 2: `shell-words.js`, `workspace.js` |
+| `cutLivingFiguresReadWorked` | moved, was `living-figures-read-worked.js` | 2: `living.js`, `workspace.js` |
 | `cutMastersSentencesThreeLanguages` | moved, was `masters-sentences-three-languages.js` | 2: `masters.js`, `workspace.js` |
 | `cutNewerSentencesThreeLanguages` | moved, was `newer-sentences-three-languages.js` | 2: `newer.js`, `workspace.js` |
 | `cutNoticeCountsSpikeRecord` | moved, was `notice-counts-spike-record.js` | 2: `notice.js`, `workspace.js` |
@@ -123,6 +127,7 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 | `cutQuickbarSentencesThreeLanguages` | moved, was `quickbar-sentences-three-languages.js` | 2: `quickbar.js`, `workspace.js` |
 | `cutRegisterDescriptions` | moved, was `register-descriptions.js` | 2: `register.js`, `workspace.js` |
 | `cutRegisterJsonSentencePatternsNames` | moved, was `register-json-sentence-patterns-names.js` | 2: `register.js`, `workspace.js` |
+| `cutSheetfaceColumnFormulaWorked` | moved, was `sheetface-column-formula-worked.js` | 2: `sheetface.js`, `workspace.js` |
 | `cutShellSpeakRules` | moved, was `shell-speak-rules.js` | 2: `shell/speak.js`, `workspace.js` |
 | `cutSortcardOrderBegunLaid` | moved, was `sortcard-order-begun-laid.js` | 2: `sortcard.js`, `workspace.js` |
 | `cutSortcardSentencesThreeLanguages` | moved, was `sortcard-sentences-three-languages.js` | 2: `sortcard.js`, `workspace.js` |
@@ -133,6 +138,7 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 | `cutTguideSentencesSearchWords` | moved, was `tguide-sentences-search-words.js` | 2: `tguide.js`, `workspace.js` |
 | `cutThennowYearsMonthsMay` | moved, was `thennow-years-months-may.js` | 2: `thennow.js`, `workspace.js` |
 | `cutTimeplayMonthsFrameShows` | moved, was `timeplay-months-frame-shows.js` | 2: `timeplay.js`, `workspace.js` |
+| `cutUnsavedSheetTypedChanges` | moved, was `unsaved-sheet-typed-changes.js` | 2: `unsaved.js`, `workspace.js` |
 | `cutVersdiffSentencesThreeLanguages` | moved, was `versdiff-sentences-three-languages.js` | 2: `versdiff.js`, `workspace.js` |
 | `cutVersdiffTwoStatesSheet` | moved, was `versdiff-two-states-sheet.js` | 2: `versdiff.js`, `workspace.js` |
 | `cutVersionsRowsColumnsTwo` | moved, was `versions-rows-columns-two.js` | 2: `versions.js`, `workspace.js` |
