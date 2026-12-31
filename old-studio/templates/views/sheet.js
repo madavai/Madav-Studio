@@ -6,7 +6,7 @@ PORTAL.view("sheet", function (root, ctx) {
   var H = PORTAL.kpiHost, made = {}, asked = {}, came = {}, turn = 0, box = document.createElement("div"); box.className = "wrap sheet";
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
   function idNow() { var m = /^#page-([a-z0-9]{4,12})$/.exec(location.hash || ""); return m ? m[1] : ""; }
-  // What a link to another page gives: each of that page's figures as a measure here, counted once per value of the linked column (views/sheet-figures-joined-source.js, step 40, reached
+  // What a link to another page gives: each of that page's figures as a measure here, counted once per value of the linked column (a rule of the part "Counting" since step 40, reached
   // through the bridge; the link in words is PORTAL.sources.links, said on the data source's page since step DA3c1)
   function linked(d, P, measures) {
     PORTAL.cutSheetFiguresJoinedSource.sheetJoined(d, measures, { other: function (to) { return PORTAL.sources.renamed(P.data(to)); }, meet: function (all, n, theirs, ours) { return PORTAL.names.meet(all, n, theirs, ours); },
