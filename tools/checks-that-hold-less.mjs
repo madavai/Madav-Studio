@@ -72,7 +72,7 @@ ${n ? `On this list: ${many(n, 'old check')}. Each still passes, and sees less t
 
 ${rows.length ? `| ${HEAD.join(' | ')} |
 |---|---|---|---|---|
-${rows.map((r) => `| **${r.check.split('/').pop()}** | ${r.less} | ${r.move} | ${r.whole} | ${r.step ?? '**No step yet**'} |`).join('\n')}` : 'No check stands on it.'}
+${rows.map((r) => `| **${r.check.split('/').pop().replace(/\.\w+$/, '')}** | ${r.less} | ${r.move} | ${r.whole} | ${r.step ?? '**No step yet**'} |`).join('\n')}` : 'No check stands on it.'}
 `;
 }
 

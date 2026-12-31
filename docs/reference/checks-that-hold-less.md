@@ -98,7 +98,8 @@ Named before as holding less, and looked at again on 31 December 2026:
 | `check-notice.mjs`, `check-thennow.mjs`, `check-timeplay.mjs`, `check-beside.mjs`, `test_daycases.py`, `test_formfollow.py` | 39 | planted |
 | `check-sources.mjs` line 425, `test_sources.py`, `test_cells.py` and `test_srctabs.py` for the rules of a data source | 39 | read, and traced |
 | `check-core.mjs`, `check-register.mjs`, `test_bringin.py` | 57 | planted |
-| `test_filefoot.py` for the register, `test_example_rows.py`, `test_slice.py` for the switchboard | 57 | the first planted, the others read and traced |
+| `test_filefoot.py` for the register, `test_slice.py` for the switchboard | 57 | planted |
+| `test_example_rows.py` | 57 | read: none of the 117 names a note tells a person to press stands in the moved words alone |
 | `check-cells.mjs` | 43, whole since its second cut | planted |
 | `test_blocks.py`, `check-dive.mjs` | 38 | planted |
 | `check-exact.mjs` | 31 | planted |
@@ -108,8 +109,8 @@ Named before as holding less, and looked at again on 31 December 2026:
 
 On 31 December 2026, by a session that built none of the moves, on `main` at `aa8c9e1`, with the old side as it stood before the first move (`bb03799`).
 
-- **Read**: every old check file a move has changed since then, 146 of them (90 in `old-studio/tools/`, three of those no checks themselves; 56 in `old-studio/tests/`), and the 10 changed files of `tools/`. Counted from the merges of the pull requests 93, 95, 96, 98, 101, 103, 104, 110, 113, 115 and 116; 94 of them had changed by the owner's count of 30 December, which says 98.
-- **Run side by side**: 344 old checks, changed or not, on both sides, with every search they make of a long text noted by its line. A search that looked at lines which have moved, and does not look at them today, was a suspect. So a check nobody changed was found as well.
+- **Read**: every old check file a move has changed since then, 146 of them (90 in `old-studio/tools/`, three of those no checks themselves; 56 in `old-studio/tests/`), and the 10 changed files of `tools/`. Counted from the merges of the pull requests 93, 95, 96, 98, 101, 103, 104, 110, 113, 115 and 116; 94 of them had changed when the owner counted 98 on 30 December.
+- **Run side by side**: 371 old checks, changed or not, on both sides, with every search they make of a long text noted by its line. A search that looked at lines which have moved, and does not look at them today, was a suspect. So a check nobody changed was found as well.
 - **Tried**: more than 250 faults, in 75 checks (42 a move has changed, 33 nobody has), laid in one at a time, on both sides: into the old file, and into the part's file with its made script. Every row above was red before the move and is green today, but for `test_shrink.py`, whose one line says it.
 - **Only read**: the checks that need a browser, and seven that run for minutes (`check-parts`, `check-profile`, `check-totalacts`, `check-twice`, `check-fictional`, `test_panel_pages`, `test_twotables`): their moved lines are handed to them, and the one search that lost them (`check-profile`) stands under "Held by another check now".
 - **A check that loads one old script alone** can go on without what has left it. 18 checks that load `exact.js` without the file of its adding were run with a trap in the place of the adding: none asked for it.

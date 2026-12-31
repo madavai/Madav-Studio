@@ -61,7 +61,7 @@ test('the page is made with the report, and the shape check holds it to the file
   makeReport(p.root);
   assert.deepEqual(stepProblems(p.root, []), []);
   assert.match(p.get(LESS), /^# Old checks that hold less\n\n- Kind: Guide\n\nOn this list: 2 old checks\. .*No step makes 1 of them whole yet\./);
-  assert.match(p.get(LESS), /\| \*\*test_a\.py\*\* \| A clock in the moved rules\. \| Step 38 \| Line 9 reads the moved file too\. \| Step 2 \|\n\| \*\*test_b\.py\*\* .* \| \*\*No step yet\*\* \|/);
+  assert.match(p.get(LESS), /\| \*\*test_a\*\* \| A clock in the moved rules\. \| Step 38 \| Line 9 reads the moved file too\. \| Step 2 \|\n\| \*\*test_b\*\* .* \| \*\*No step yet\*\* \|/);
   assert.deepEqual(reportProblems(p.root), []);
   assert.deepEqual(gather(p.root).pages.map((x) => [x.id, x.parts[0][1].match(/<tr>/g).length]), [['checks-that-hold-less', 4]], 'it is among the pages to read');
   const was = p.get(LESS);
