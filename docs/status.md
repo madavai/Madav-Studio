@@ -36,10 +36,10 @@ The chain of sessions: the sixth is at depth 5 of 8, its workers at 6. A seventh
 ## Running
 
 Three workers, each `claude-opus-5-6` at `xhigh`, each told to send its plan in ten lines and wait for the coordinator's word. All three have been told that the sixth coordinates and report to it.
-Pull request 143 (step 42) is open as a draft; no reviewer runs yet. No script file is added by any of the three: the page stays at 119 of 120.
+Pull request 143 (step 42) is ready and in review. `main` is at `35ebc24`. No script file is added by any of the three: the page stays at 119 of 120.
 
-- Step 42, the fifth and last move of Counting (eight small files): branch `claude/step-42-counting-move-5-of-5`, brief `docs/briefs/042-counting-move-5-of-5.md`, worker `session_01R7sWUN2gkSWckSRGeTp7Zz` since 31 December, 17:07 UTC, draft pull request 143 since 18:26 UTC, not yet reported built.
-  Its reviewer starts when it does. Plan accepted and it cuts:
+- Step 42, the fifth and last move of Counting (eight small files): branch `claude/step-42-counting-move-5-of-5`, brief `docs/briefs/042-counting-move-5-of-5.md`, worker `session_01R7sWUN2gkSWckSRGeTp7Zz` since 31 December, 17:07 UTC, pull request 143, reported built at 18:37 UTC on `8d1b037`.
+  Its reviewer: `session_01R7sWUNfrtqgXasmvzwCv1v` (`claude-opus-5-6`, `xhigh`) since 18:49 UTC; it decides the 28 lines in 20 older checks and posts the comment itself. Plan accepted and it cuts:
   no script file added; a period in words (row 10 of the first move of figures) moves with `periods.js` into Counting as `periods-words.ts`; `had` (row 7 of the third move of Counting) moves inside `figures.ts`;
   both are the coordinator's decisions, to be written onto those steps at the merge.
   It takes the 15 lines for eleven checks from the comment on pull request 134, names them with its own, and its reviewer decides. Conditions given: nothing replaces `exact.add` or `plot.inData` after they are handed; `derive` with a frozen sum old beside new.
