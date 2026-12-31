@@ -1,6 +1,6 @@
 {
   "what": "The names the old Studio's scripts hang on the shared name PORTAL. Made by node tools/bridge.mjs --write, never by hand.",
-  "count": {"names":572,"asked":572,"byName":563},
+  "count": {"names":573,"asked":573,"byName":564},
   "walks": ["workspace.js"],
   "unread": [],
   "names": {
@@ -73,6 +73,7 @@
     "cutBoardFootWordsThree": {"offers":[],"moved":["board-foot-words-three.js"],"asks":["board.js"]},
     "cutBrandNamesWordsColours": {"offers":[],"moved":["brand-names-words-colours.js"],"asks":["brand.js"]},
     "cutCanvasModelRounding": {"offers":[],"moved":["canvas/model-rounding.js"],"asks":["canvas/model.js"]},
+    "cutCellsAppAlone": {"offers":[],"moved":["cells-app-alone.js"],"asks":["cells.js"]},
     "cutCellsTableRules": {"offers":[],"moved":["cells-table-rules.js"],"asks":["cells.js"]},
     "cutCoreSwitchboard": {"offers":[],"moved":["core-switchboard.js"],"asks":["core.js"]},
     "cutDatarulesCheckResultSaid": {"offers":[],"moved":["datarules-check-result-said.js"],"asks":["datarules.js"]},

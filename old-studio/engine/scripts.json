@@ -16,9 +16,7 @@
     { "what": "templates/shell/views.js: the ids of the scripts marked asked; engine/build/split.py: the ids shell-app and shell-words", "why": "views.js decides while the app runs whether a file holds what asks for one. split.py says which scripts wait for the first screen. Both name a script's id, never a file, so a file that moves does not touch them (tests/test_slice.py and tests/test_split.py hold them)." },
     { "what": "engine/build/portal.py: RULED, the eight files whose text marks the rules", "why": "It says which files hold the rules a kept source was worked out by, no order and no place. The step that moves one of the eight decides on it." }
   ],
-  "nobodyDeclares": [
-    { "in": "cells.js", "name": "apartBy3", "why": "step 293" }
-  ],
+  "nobodyDeclares": [],
   "page": [
     { "script": "shell-endless", "handed": 10, "why": "what moves without an end moves only while it is in view (observation 476, SP4), the app's and a file's one watcher", "files": [ { "file": "endless.js" } ] },
     { "script": "shell-presenting", "files": [ { "file": "presenting.js", "viewer": 10, "why": "is it presented? the app's and a file's one question (FX22)" } ] },
@@ -71,6 +69,7 @@
     { "script": "shell-motion", "files": [ { "file": "motion.js", "viewer": 330, "why": "the motion engine (L1)" } ] },
     { "script": "shell-cutcellstablerules", "handed": 98, "files": [ { "file": "cells-table-rules.js" } ] },
     { "script": "shell-cutcanvasmodelrounding", "handed": 99, "files": [ { "file": "canvas-model-rounding.js" } ] },
+    { "script": "shell-cutcellsappalone", "files": [ { "file": "cells-app-alone.js" } ] },
     { "script": "shell-canvas", "handed": 100, "why": "the canvas: the one drawer of a block and a strip, the mover, the step player, the thing player", "files": [ { "file": "canvas.js", "parts": [
         { "file": "formula.js", "door": true, "note": "the formula rules, PORTAL.formula (step DA4a1): a file of their own beside the canvas, read first, so the canvas finds them" },
         { "file": "cells.js", "door": true, "note": "a sheet's and a table's rules, PORTAL.cells (step TE1a, the one table engine): read right after the formula rules, so the canvas finds\nthe table's rules there and hands in what they ask of it" },
