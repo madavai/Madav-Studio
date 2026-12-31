@@ -1,0 +1,66 @@
+# 310. The scripts the move makes are shortened again
+
+- State: Building
+- When: Now
+- Agreed: 31 December 2026, "Raise to 6,600, shorten beside it"
+- Stage: 3. The ground is drawn out
+
+## What we agreed
+
+The old page builder shortens every script before it goes into the page. The scripts the move makes are not shortened, because they hold a few newer words the shortener cannot read. So the page grows with every move.
+This step makes the made scripts short again, so that a moved file weighs in the page about what it weighed before it moved. Nothing a person sees changes.
+Until it is merged, the limit on what must arrive before the first screen stands at 6,600 KB in place of 6,430 KB. With this step it goes back to 6,430 KB.
+
+## Why you want it
+
+So that the Studio does not open more slowly because of the move, and the older check on the page's weight holds at its old number again.
+
+## Good looks like
+
+- You open the Studio: it looks and works as before.
+- On your status page, this step says what the page weighed before the first screen, before and after: about 100 KB less after.
+- The limit stands at 6,430 KB again, and the check is green.
+- A downloaded dashboard and a downloaded presentation open and work as before.
+
+## Ifs and buts
+
+- A made script cannot be shortened safely: it stays as it is, named on this step with its reason, and the rest are shortened.
+- The page does not come back under 6,430 KB with all the moves merged by then: it is told to you with the number, and the limit is not moved again without your word.
+- A move is open while this is built: whichever merges later makes the scripts anew, so that both stand.
+
+## Not included
+
+Shortening anything of the old Studio that is shortened already. Loading parts of the page later than today.
+
+---
+
+## How we got there
+
+(one short line for each point that mattered, "None." where there was none; nothing is built from this part)
+
+### You asked
+
+31 December 2026, asked what to do about the page's weight (6,437 KB with the sheet's last cut, over a limit of 6,430 KB): "Raise to 6,600, shorten beside it (Recommended)".
+
+### Agent understood
+
+The limit goes to 6,600 KB today so that no move waits; one worker shortens the made scripts beside the moves; the limit goes back to 6,430 KB when that is merged.
+
+### Options and advice
+
+Advised: this one. For: no move waits, and the shortening is built and checked without hurry. Against: for a few days the page may be up to 3% heavier than the old limit.
+
+### Turned down, and why
+
+Shorten first with the limit untouched: most of stage 3 would wait behind it, and it would be built under that pressure. Raise the limit only: the weight would stay and grow.
+
+### Still open
+
+None.
+
+## Reference
+
+Decision 91. The first measure, by the worker of the second move of Formulas: a comment on pull request 132, "For the step that shortens the made scripts" (6,404.8 KB to 6,299.8 KB on a scratch copy; size only, run in no browser).
+`old-studio/engine/build/shrink.py`, `apps/bridge/src/index.ts`, `tools/bridge.mjs`, `old-studio/tools/perf/budgets.json` ("page", `beforeAppKB`), `old-studio/tests/test_split.py`.
+
+## Tried
