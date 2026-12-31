@@ -9,7 +9,7 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), ".."), read
 let bad = 0; const check = (ok, name, said) => { console.log((ok ? "  ok    " : "  FAIL  ") + name + (ok || !said ? "" : "  (" + String(said).slice(0, 1800) + ")")); if (!ok) bad++; };
 globalThis.window = globalThis; globalThis.PORTAL = { theme: JSON.parse(read("themes", "house.json")), SIGNS: { EUR: "\u20ac" } };
 new Function(fs.readFileSync(path.join(ROOT, "templates", "cells-table-rules.js"), "utf8") + execFileSync(process.env.PYTHON || "python3", ["-m", "engine.parts", "canvas.js"], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 27 }))();
-["exact", "grid", "morefns", "fillfns", "fpicks-functions-do-examples", "fpicks", "sources-columns-changes-headings", "sources"].forEach((f) => new Function(read("templates", f + ".js"))());
+["exact", "grid", "morefns", "morefns-handed", "fillfns", "fillfns-handed", "fpicks-functions-do-examples", "fpicks", "sources-columns-changes-headings", "sources"].forEach((f) => new Function(read("templates", f + ".js"))());
 const X = PORTAL.cells, F = PORTAL.formula, C = JSON.parse(read("tests", "order_cases.json")), BASE = [0, 1, 2, 3, 4, 5], G = C.grid;
 const cell = (t, was) => (/^=./.test(t) ? (was ? { t: "", fm: t } : { t: "", fm: t, fa: 1 }) : { t }), sheet = (g, was) => X.sheet({ pc: 1, own: "abcd1234", rows: g.map((r) => r.map((t) => cell(t, was))) });
 const withE = (f) => G.map((r, i) => (i === 1 ? r.map((t, j) => (j === 4 ? f : t)) : r)), lay = (s, order) => X.laid(s, { order }), slots = (s) => Array.from({ length: X.cols(s) }, (_, c) => X.colId(s, c)), place = (s, slot) => slots(s).indexOf(slot);

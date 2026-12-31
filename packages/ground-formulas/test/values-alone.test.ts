@@ -6,7 +6,10 @@ import { test } from 'node:test';
 
 const NEVER = [
   'document', 'window', 'localStorage', 'indexedDB', 'querySelector', 'addEventListener', 'innerHTML', 'setTimeout', 'requestAnimationFrame', 'fetch', 'performance', 'Date', 'Math.random',
+  'Temporal', 'DateTimeFormat', 'crypto', 'process', 'getTimezoneOffset', 'getFullYear', 'getMonth', 'getDate', 'getDay', 'getHours', 'getMinutes', 'getSeconds',
 ];
+// `Date` is a clock and a calendar. One use of the calendar is allowed, for it asks for nothing: Date.UTC(…), by itself or as new Date(Date.UTC(…)). Every other one can tell the time of now or the reader's own time zone.
+const CLOCK = /(^|[^\w$])Date(?=[^\w$]|$)(?!\.UTC\n\()(?<!(?:^|\n)new\nDate(?=\n\(\nDate\.UTC\n\())/;
 // The project's own reader of a script: its names, its signs and its texts, each by itself, and no note. So a sentence may say "Date", and a note "window".
 const { words } = await import(new URL('../../../tools/bridge-names.mjs', import.meta.url).href) as { words: (text: string, file: string) => { k: string; v: string }[] };
 
@@ -14,7 +17,7 @@ const { words } = await import(new URL('../../../tools/bridge-names.mjs', import
 function asks(text: string): string[] {
   const w = words(text, '');
   const code = w.map((t) => (t.k === 'id' || t.k === 'sign' ? t.v : t.k === 'template' ? ` ${t.v} ` : ' ')).join('\n').replaceAll('\n.\n', '.');      // a text with ${...} in it is read whole
-  return NEVER.filter((n) => new RegExp(`(^|[^\\w$])${n.replace('.', '\\.')}(?![\\w$])`).test(code));
+  return NEVER.filter((n) => (n === 'Date' ? CLOCK : new RegExp(`(^|[^\\w$])${n.replace('.', '\\.')}(?=[^\\w$]|$)`)).test(code));
 }
 
 test('no file of the part asks for a page, a store, the network, a clock or chance', () => {
@@ -29,4 +32,10 @@ test('the reading finds each of them in code, and none in a sentence or a note',
     assert.deepEqual(asks('export const f = (a) => `at ${' + n + '(a)}`;'), [n], `${n}, inside a text`);
     assert.deepEqual(asks(`// ${n}\n/* ${n}() */\nexport const said = ["Open the ${n}", '${n}'], ${n.replace('.', '')}s = 1;`), []);
   }
+});
+
+test('a given day is reckoned with by Date.UTC alone, and no way to the day of now passes', () => {
+  for (const day of ['new Date(Date.UTC(y, 0, 1)).getUTCDate()', 'Date.UTC(1900, 0, 1)', 'new Date(Date.UTC(y, 0, 1)).getTime() - Date.UTC(y, 1, 1)']) assert.deepEqual(asks(`export const f = (y) => ${day};`), [], day);
+  for (const now of ['Date.now()', 'new Date()', 'new Date', 'Date()', 'new Date(5)', 'new Date(y, 0, 1)', 'new Date(...y)', '[Date]', 'Date["now"]()', 'new (Date)()', 'Date.UTC', '+new Date() + +new Date(Date.UTC(y, 0, 1))']) assert.deepEqual(asks(`export const f = (y) => ${now};`), ['Date'], now);
+  assert.deepEqual(asks('export const f = (y) => new Date(Date.UTC(y, 0, 1)).getDate();'), ['getDate']);
 });

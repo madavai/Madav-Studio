@@ -133,8 +133,8 @@ class Cells(unittest.TestCase):
     def test_the_picks_and_words_of_a_formula_work_nothing_out(self):
         """step FS2: templates/fpicks.js, read with the card after the first screen, asks the one engine for what it needs (`inner`)
         and holds no rule that works a formula out; the engine holds none of its picks."""
-        p, f, shell = code(read("templates", "fpicks.js")), code(read("templates", "formula.js")), read("templates", "shell.html")
-        self.assertFalse(re.search(r"\bFNS = \{|function (fmLex|fmTree|fmLive|tcalc)\b", p), "a second formula engine")
+        p, f, shell = code(read("templates", "fpicks.js") + read("..", "packages", "ground-formulas", "src", "fpicks.ts")), code(read("templates", "formula.js")), read("templates", "shell.html")
+        self.assertFalse(re.search(r"\bFNS(?:: [^=\n]+)? = \{|function (fmLex|fmTree|fmLive|tcalc)\b", p), "a second formula engine")
         self.assertFalse(re.search(r"\b(document|localStorage|querySelector|addEventListener|setTimeout|fetch)\b", p), "it names no page and no store")
         self.assertFalse(re.search(r"\bCARDS = |function pk[A-Z]", f), "the engine holds a pick again")
         self.assertIn("/*@include fpicks.js*/\n/*@include fcard-headings-values-part.js*/\n/*@include fcard-first-rows-tried.js*/\n/*@include fcard.js*/", shell)

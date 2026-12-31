@@ -8,7 +8,7 @@ const HERE = path.join(path.dirname(fileURLToPath(import.meta.url)), ".."), arg 
 let bad = 0, n = 0; const check = (ok, name, said) => { n++; console.log((ok ? "  ok    " : "  FAIL  ") + name + (ok || !said ? "" : "  (" + said + ")")); if (!ok) bad++; };
 const read = (...p) => fs.readFileSync(path.join(ROOT, ...p), "utf8"), J = JSON.stringify, script = (name) => execFileSync(process.env.PYTHON || "python3", ["-m", "engine.parts", name], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 27 });
 globalThis.window = globalThis; globalThis.PORTAL = { theme: JSON.parse(read("themes", "house.json")) };
-new Function(script("cells-table-rules.js") + script("canvas.js"))(); for (const f of ["morefns.js", "fillfns.js", "fpicks-functions-do-examples.js", "fpicks.js", "exact.js", "names-value-named-ordered.js", "names.js", "profile-findings-facts-said.js", "profile.js", "grid.js"]) new Function(read("templates", f))();
+new Function(script("cells-table-rules.js") + script("canvas.js"))(); for (const f of ["morefns.js", "morefns-handed.js", "fillfns.js", "fillfns-handed.js", "fpicks-functions-do-examples.js", "fpicks.js", "exact.js", "names-value-named-ordered.js", "names.js", "profile-findings-facts-said.js", "profile.js", "grid.js"]) new Function(read("templates", f))();
 for (const f of ["filters-filter-said-words.js", "filters.js", "ledger.js", "ingest.js", "sources-columns-changes-headings.js", "sources.js"]) if (fs.existsSync(path.join(ROOT, "templates", f))) new Function(read("templates", f))();
 const X = PORTAL.cells, F = PORTAL.formula, OWN = "follow01";
 // a column typed here is figures where half of what it holds are, a figure with its power of ten among them, by the reader's own rule of a kind: as the page says it (`kindIn` of templates/views/data.js)

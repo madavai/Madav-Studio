@@ -103,7 +103,7 @@ ASKED = (
     ("shell-callouts", ("callouts.js",), "co"),       # notes on a chart's marks, a chart then and now, one drawn as art or as a town: only where the page holds one (step VF2, F687)
     ("shell-thennow", ("thennow-years-months-may.js", "thennow.js"), "tn"),
     ("shell-figart", ("figart.js",), "mt"),
-    ("shell-formulas", ("morefns.js", "fillfns.js"), None),       # the later functions of a formula (step FN3), where a table of the file asks one (PORTAL.formula.later)
+    ("shell-formulas", ("morefns.js", "morefns-handed.js", "fillfns.js", "fillfns-handed.js"), None),       # the later functions of a formula (step FN3), where a table of the file asks one (PORTAL.formula.later)
 )
 
 # never in a file: a part whose path starts with one of these, or is one of these

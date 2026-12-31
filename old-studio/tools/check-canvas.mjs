@@ -13,7 +13,7 @@ export function house() { return JSON.parse(fs.readFileSync(path.join(ROOT, "the
 export function load() {                                          // the page's own file, as the page reads it, with the house theme as PORTAL.theme
   globalThis.PORTAL = globalThis.PORTAL || {};
   if (!globalThis.PORTAL.theme) globalThis.PORTAL.theme = house();
-  new Function(script("canvas-model-rounding.js"))(); new Function(script("cells-table-rules.js") + script("canvas.js"))(); new Function(script("canvas-guides-units.js"))(); new Function(fs.readFileSync(path.join(ROOT, "templates", "morefns.js"), "utf8"))(); new Function(fs.readFileSync(path.join(ROOT, "templates", "fillfns.js"), "utf8"))();      // (with the later functions, step FN3)
+  new Function(script("canvas-model-rounding.js"))(); new Function(script("cells-table-rules.js") + script("canvas.js"))(); new Function(script("canvas-guides-units.js"))(); new Function(fs.readFileSync(path.join(ROOT, "templates", "morefns.js"), "utf8") + fs.readFileSync(path.join(ROOT, "templates", "morefns-handed.js"), "utf8"))(); new Function(fs.readFileSync(path.join(ROOT, "templates", "fillfns.js"), "utf8") + fs.readFileSync(path.join(ROOT, "templates", "fillfns-handed.js"), "utf8"))();      // (with the later functions, step FN3)
   new Function(fs.readFileSync(path.join(ROOT, "templates", "icons.js"), "utf8"))();      // the one icon picker's rule (step S11c): the cleaner reads its OLD names
   return globalThis.PORTAL.canvas;
 }
