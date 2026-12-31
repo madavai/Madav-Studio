@@ -32,8 +32,8 @@ export const sheet = (tick: { now: number; by: number }): TypedAsk => ({
     if (a.k === 'nothing') return s;
     const rows = s.rows.map((r: string[]) => [...r]), of = a.of;
     if (a.k === 'paste' && of) of.rows.forEach((r: string[], i: number) => { rows[a.at[0] + i] = [...r]; }); else if (a.at) (rows[a.at[0]] ??= [])[a.at[1]] = a.t; else rows.push([a.t ?? '']);
-    const last = of?.steps.at(-1);
-    return small(rows, [...s.steps, { a, ...(a.j ? { j: 1 as const } : {}), ...(of ? { of: last ?? { n: of.start ? 0 : -1 } } : {}) }]);
+    const last = of?.steps.at(-1), { j, ...said } = a;      // a step joined to the one before says so itself, not its act
+    return small(rows, [...s.steps, { a: said, ...(j ? { j: 1 as const } : {}), ...(of ? { of: last ?? { n: of.start ? 0 : -1 } } : {}) }]);
   },
   now: () => { const n = tick.now; tick.now += tick.by; return n; },
 });
@@ -46,7 +46,7 @@ export const typedByValues = (words: typeof typed, make: typeof typedChanges) =>
     let parts: any[] = [], gone: Small | undefined;
     const write = (s: Loose) => {
       const p = set.part(parts, s.steps);
-      said.push(p && { ...p, end: s.steps.indexOf(p.end) });
+      said.push(p && { ...p, end: s.steps.indexOf(p.end), own: !p.acts.some((a) => s.steps.some((q: Loose) => q.a.box && q.a.box === a.box)) });      // `own`: what is written is nobody else's
       if (p) { parts = parts.slice(0, p.keep); if (p.acts.length) parts.push(p); }
     };
     const act = (a: Told) => {
@@ -57,15 +57,22 @@ export const typedByValues = (words: typeof typed, make: typeof typedChanges) =>
     };
     acts.forEach(act); write(line.at(-1)!);
     said.push(set.mark(line[0]!), set.mark(line.at(-1)!));
-    const again = set.replay(JSON.parse(JSON.stringify(parts.map((p) => p.acts))), line[0]!);
+    const given = JSON.parse(JSON.stringify(parts.map((p) => p.acts))), was = JSON.stringify(given), again = set.replay(given, line[0]!);
     let turns = 0; while (!again.more(ms) && turns < 500) turns++;
     const s = again.sheet();
-    said.push(turns, s.rows, again.ends === again.parts, again.ends.map((e) => [e && s.steps.indexOf(e.end), e?.n]), again.trail.map((x) => [x.s.steps.length, x.at]), again.more(0));
+    said.push(turns, s.rows, again.ends === again.parts, again.ends.map((e) => [e && s.steps.indexOf(e.end), e?.n]), again.trail.map((x) => [x.s.steps.length, x.at]), again.more(0), steps(s), JSON.stringify(given) === was);
     parts = again.ends.map((e) => ({ ...e }));
     line.push(s as Small); act({ k: 'paste', at: [0, 0], of: line.length - 1 }); write(line.at(-1)!);
     return JSON.parse(JSON.stringify(said));
   },
+  // kept parts as they lie in the store, done again: an act that changes nothing, one that reads a sheet of before
+  again: (rows: string[][], parts: Loose[][], ms: number) => {
+    const X = sheet({ now: 0, by: 1 }), set = make(X), again = set.replay(parts, small(rows)); let turns = 0; while (!again.more(ms) && turns < 100) turns++;
+    return JSON.parse(JSON.stringify([again.sheet().rows, steps(again.sheet()), again.ends.map((e) => e?.n), again.trail.map((x) => [x.s.rows, x.at])]));
+  },
 });
+// a sheet's steps: each act, whether it is joined to the one before, and the size of the sheet it read
+const steps = (s: Loose) => s.steps.map((q: Loose) => { const { of, was, ...a } = q.a; return [a, q.j ?? 0, of?.rows ?? null, was ? 1 : 0]; });
 
 // ---- a data source's columns and a sheet laid from them; what is asked of the sheet is noted
 const source: SourceRules = {

@@ -8,12 +8,12 @@ None of the seven rows is the engine (`formula.js`): they are pieces round it, a
 
 | Row | Moved | Stays in the old folder, and why | Goes with |
 |---|---|---|---|
-| **1**, `editor/tabletools.js`, a formula typed, said | By hand, in part: a cell's words as the field shows them, what is typed put into the cell, the line under the field (`formulaTyped`) | `tbFmSet`, `tbFc`, `tbInOne` and the drawing of `tbFmBar`: they need the live state `E`, the page's elements and one step of Undo | Steps 75 to 78, `editor/tabletools.js` |
-| **2**, `fcard.js`, headings and values | By hand: `fsWhole` to `fsBox`, `fsGive`, `fsLines` (`cardHeadings`) | `fsSet`: it shuts the card's list, takes the table's next press back and puts the focus | Steps 75 to 78, `fcard.js` |
+| **1**, `editor/tabletools.js`, a formula typed, said | By hand, in part: a cell's words as the field shows them, what is typed put into the cell, the line under the field (`formulaTyped`) | `tbFmSet`, `tbFc`, `tbInOne` and the drawing of `tbFmBar`: they need the live state `E`, the page's elements and one step of Undo | Step 77, which takes the rest of `editor/tabletools.js` |
+| **2**, `fcard.js`, headings and values | By hand: `fsWhole` to `fsBox`, `fsGive`, `fsLines` (`cardHeadings`) | `fsSet`: it shuts the card's list, takes the table's next press back and puts the focus | Step 76, which takes the rest of `fcard.js` |
 | **3**, `fcard.js`, first rows tried | By hand, whole, with `told1` one place further down, which only `fsTitle` asks (`cardFirstRows`) | Nothing | |
 | **4**, `living.js` | By hand, whole (`livingFigures`) | Nothing. `count` and `write` stay as the two lines that ask `PORTAL.homeplan` | |
 | **5**, `sheetface.js` | By hand, whole (`columnWorks`, `digits`) | Nothing | |
-| **6**, `sources.js`, a workbook's formulas | By hand, whole: 13 functions (`workbookFormulas`) | Nothing | |
+| **6**, `sources.js`, a workbook's formulas | By hand, whole: 14 functions (`workbookFormulas`) | Nothing | |
 | **7**, `unsaved.js` | By hand, whole (`typed`, `typedChanges`) | Nothing. `since` asks the clock and was never of the row | |
 
 ## The refusals, and what answered each
@@ -36,6 +36,11 @@ None of the seven rows is the engine (`formula.js`): they are pieces round it, a
 
 - **A piece can join a made script that its old file already asks for.** Row 6 stands in `sources-columns-changes-headings.js` beside step 39's rules, brought in from both parts by one carried file.
   So the 29 checks that load `sources.js` alone needed no second line, and the page is 2 KB less. The program does not know this way: it names the row as "cut out first", and its row in the list is written by hand.
+  The two parts meet only in that carried file of the bridge; neither brings in the other. **Whoever moves the rest of `sources.js` (step 136)** takes both sets away together: it asks `cutSourcesColumnsChangesHeadings` twice,
+  for `sourcesRules` and for `workbookFormulas`, and brings each in from its own part. Three things to know before that:
+  - Both sets hang under **one** name. So the carried file and its made script go only when both are asked for no more, and the bridge's list does not see inside that name: it cannot say that one of the two is still asked for.
+  - `saidAt` and `shapeOf` are handed over as values, while `sources.js` loads. That is right only while they are function declarations, or stand above that line; as `var` further down they would be handed over empty.
+  - The twelve names (`sheets`, `formulas`, `stoodFm` and nine more) are set by a line now. They are not there before it, as the functions were: nothing in `sources.js` may ask for them earlier while it loads. Today nothing does.
 - **A script that every downloaded file gets (`handed`) holds one file.** So `living.js` could not take its piece into its own tag: `living-figures-read-worked.js` has a tag of its own, and the page has 118 script files.
 - **An old check counts `F.come(` in the text.** TypeScript's `F.come!(` is not found by it. Write the type so that the sign is not needed.
 - **`sources.js` was not strict.** The piece writes into what it made itself, and into the reader's own notes (`notes.tg`), which nobody freezes. The other five files were strict.
@@ -46,7 +51,10 @@ None of the seven rows is the engine (`formula.js`): they are pieces round it, a
 - **Statement by statement**: types were put into the old lines by a program (rows 2, 3, 6) or by hand. Both sides printed by the builder, the names given back: what differs is what is handed in, and nothing else.
 - **By questions**: the old lines were run as they stand on `main`, handed the same stand-ins as the new ones. 50,000 made-up questions, no answer differs.
 - **The tests' questions were chosen by breaking one place at a time.** A made-up card reached half the lines only. Sentences shaped as the real cards are (Look up, Add up where) reached the rest: look at what stays unseen before trusting a number of questions.
-  Of 2,355 breaks 175 are not seen; most of them only change a `1` that is asked whether it is there. They were not judged one by one.
+  3,558 breaks were run (a sign, a number, a text, a condition, a statement or an answer left out), and 135 are seen by no kept question. Read one by one, they change no answer, or a test written by hand holds them.
+- **Run the breaks against the test files as they are written, never against the pool they were chosen from.** The first time most of the chosen questions were lost while they were written down: the pool was made anew with another seed.
+  Every test was green and the count of unseen breaks looked good. The reviewer found it by breaking the pieces. It takes half a minute.
+- **A trial of breaks needs a control**: run the tests without a break first. Red for another reason looks like a break that is seen.
 
 ## Which old checks need what
 
@@ -56,10 +64,14 @@ None of the seven rows is the engine (`formula.js`): they are pieces round it, a
 | `unsaved.js` | `unsaved-sheet-typed-changes.js` |
 | `living.js` | `living-figures-read-worked.js` |
 | `editor/tabletools.js`, with a `P` of its own (`table-acts.mjs`, for `check-cells`) | `editor-tabletools-formula-typed-said.js`, and its name on that `P` |
-| `sources.js` | Nothing new: the piece stands in the made script it already has |
+| `sources.js` | Nothing new to load: the piece stands in the made script it already has. What reads its text needs the part's own file |
 
 - **Right, and holding less**, each tried by planting what it forbids in the moved piece: `check-sheetface` line 16, `check-unsaved` line 15, `check-living` line 17, `tests/test_cells.py` lines 51, 63, 111, 145 and 153, `tests/test_daycases.py` line 25,
   `tests/test_sources.py` line 48, `tests/test_fhow.py` line 28, `tests/test_sheetface.py` line 71. Each reads the part's own file too.
+- **The review found two files more**, both right and holding less: `tools/check-sources.mjs` lines 425, 651 and 830, which look for words that may not stand in the rules of a source, and `tests/test_slice.py` line 47:
+  a piece cut free of `editor/` is no longer kept out of a downloaded file by that folder's name, so it is named there by itself.
+- **Two more traps it found**: a search written for the old script misses the TypeScript (`FNS\s*=` does not see `var FNS: Record<…> =`), so the made script is read too; and a check that reads the whole editing screen as one text (`parts.read("editor.js")`) no longer sees a piece cut free of it.
+  Eleven such still hold a little less and got no line: `test_canvas`, `test_cards`, `test_dlook`, `test_dsteps`, `test_frame`, `test_icons`, `test_menu`, `test_motion`, `test_optrows`, `test_tables`, `test_ticks`.
 - **`check-cells` ends without a word of its own when the machine gives node too little memory** ("6: 0x4351737 [node]"), on `main` too. With `node --max-old-space-size=7000` it is right, 554 of 554.
 
 ## The time it took

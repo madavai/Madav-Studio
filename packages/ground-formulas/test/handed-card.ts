@@ -17,7 +17,7 @@ export function handed(g: CardGiven) {
   const headings: HeadingFormula = {
     refs, others: (own, heads) => { asked.push([own, heads ?? null]); return g.far ?? []; }, colAZ: AZ, addr, nameOf: (b) => (b.all ? `all ${b.all} ${b.c0}` : `${addr(b.r0, b.c0)}:${addr(b.r1, b.c1)}`), fixed: (t) => (/^\$/.test(t) ? t : `$${t.replace(':', ':$')}`),
     letter: (k, all, c, r, first) => (k === 'mine' || k === 'run' ? [k, all, c, r, first].join() : undefined), lit: (w) => JSON.stringify(w), farListed: (far, key) => [[`${far} ${key}`, 2], ['', 1]],
-    column: (t, c, kind, r) => ((t as TableAt).far ? `far:${(t as TableAt).name}:${(t as TableAt).keys[c]}` : kind === 'mine' ? addr(r!, c) : kind === 'run' ? `${AZ(c)}$${t.a + 1}:${addr(r!, c)}` : `$${AZ(c)}$${t.a + 1}:$${AZ(c)}$${t.b + 1}`),
+    column: (t, c, kind, r) => ((t as TableAt).far ? `far:${(t as TableAt).name}:${(t as TableAt).keys[c]}${kind === 'col' ? '' : `:${kind}?`}` : kind === 'mine' ? addr(r!, c) : kind === 'run' ? `${AZ(c)}$${t.a + 1}:${addr(r!, c)}` : `${kind === 'col' ? '' : `${kind}?`}$${AZ(c)}$${t.a + 1}:$${AZ(c)}$${t.b + 1}`),
     heading: (term, T, r) => {
       const f = /^far:(\w+):(\w+)$/.exec(String(term)); if (f) { const tab = T.findIndex((t) => t.name === f[1]); return tab < 0 ? null : { tab, c: T[tab]!.keys.indexOf(f[2]!) }; }
       const b = box(String(term)), tab = b ? T.findIndex((t) => !t.far && b.c0 >= t.c0 && b.c0 <= t.c1 && b.r0 >= t.a && b.r1 <= t.b) : -1; if (tab < 0) return null;
@@ -25,14 +25,14 @@ export function handed(g: CardGiven) {
     },
   };
   const tnum = (w: unknown) => w !== '' && !isNaN(Number(w));
-  const onSheet: HeadingCells = { tables: (_s, head) => (head ? g.tables : g.tables.map((t) => ({ ...t }))), listed: (_s, c, a, b) => { const n = new Map<string, number>(); for (let r = a; r <= b; r++) n.set(raw(r, c), (n.get(raw(r, c)) ?? 0) + 1); return [...n]; }, tnum };
+  const onSheet: HeadingCells = { tables: (_s, head) => { asked.push(['head', head]); return g.tables; }, listed: (_s, c, a, b) => { const n = new Map<string, number>(); for (let r = a; r <= b; r++) n.set(raw(r, c), (n.get(raw(r, c)) ?? 0) + 1); return [...n]; }, tnum };
   const trying: TryingFormula = {
     home: (t) => t.replace('Prices!', ''), farAt: (t) => { const m = /^far:(\w+):/.exec(String(t)); return !m ? null : m[1] === 'gone' ? 'gone' : { vals: { length: m[1] === 'Long' ? 20000 : m[1] === 'Nearly' ? 19999 : 3 } }; }, fixed: headings.fixed, refs, addr, shown: (t) => `<${t}>`, day: (w) => /^\d{4}-/.test(w), wide: (t) => /FILL/.test(t),
-    shift: (t, r) => t.replace(/(\$?[A-Z])(\d+)/g, (_m, c, n) => c + (+n + r)), write: (p) => `=${p.k}(${p.vals.join(';')})`,
+    shift: (t, r, c) => t.replace(/(\$?[A-Z])(\d+)/g, (_m, l, n) => l + (+n + r)) + (c ? `>${c}` : ''), write: (p) => `=${p.k}(${p.vals.join(';')})`,
     rise: (t, row, from, to, first, o) => { asked.push(['rise', t, row, from, to, first, o.own, [0, 1, 2].map((r) => [0, 1, 2, 9].map((c) => o.words(r, c))), o.next(from), ['5', 'x', '2026-01', 'true', ' FALSE ', 'x true', 'false x', 'TRUEFALSE'].map(o.figure), o.ask('=T1', from, 'cells')]); return g.rise as never; },
   };
   const tried: TryingCells = {
-    trial: (_s, t, r, c, form, cells) => { asked.push([t, r, c, form ?? null, cells ?? null]); return /BIG/.test(t) ? { box: [3, 1], t: 'b' } : /NO/.test(t) ? { no: { size: [2, 1] }, t: '' } : /BAD/.test(t) ? { t: '#N/A', v: { e: '#N/A' } } : { t: `${t}@${r},${c}`, v: r }; },
+    trial: (_s, t, r, c, form, cells) => { asked.push([t, r, c, form ?? null, cells ?? null]); return /BIG/.test(t) ? { box: [3, 1], t: 'b' } : /ONE/.test(t) ? { box: [1, 3], t: 'o' } : /NO/.test(t) ? { no: { size: [2, 1] }, t: '' } : /BAD/.test(t) ? { t: '#N/A', v: { e: '#N/A' } } : { t: `${t}@${r},${c}`, v: r }; },
     raw: (_s, r, c) => raw(r, c), letters: (_s, c, a, b) => { let n = 0; for (let r = a; r <= b; r++) n += raw(r, c).length; return n; }, cell: (_s, r, c) => (raw(r, c) === 'form' ? { nf: 'own' } : {}), shows: (_s, r, c) => raw(r, c), cols: () => Math.max(...g.sheet.map((r) => r.length)), tnum,
     ...(g.rows ? { runs: () => ({ next: (r) => g.rows!.find((x) => x >= r) ?? -1, many: () => g.rows!.length }) } : {}), ...(g.takes ? { takes: (_s, c) => c === g.cur?.c } : {}),
     found: (_s, key, where) => { asked.push(['found', key, where]); let left = g.found?.[2] ?? 0; return { more: (n) => { asked.push(n); return --left < 0; }, sum: () => ({ yes: g.found?.[0] ?? 0, no: g.found?.[1] ?? 0 }) }; },
