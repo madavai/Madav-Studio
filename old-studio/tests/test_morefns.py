@@ -25,7 +25,7 @@ class TheLaterFunctions(unittest.TestCase):
         downloaded file carries only where a formula of it asks."""
         shell, engine = read("templates", "shell.html"), read("templates", "formula.js")
         self.assertEqual(shell.count("/*@include morefns.js*/"), 1)
-        at = shell.index('<script id="shell-formulas" data-part>\n/*@include morefns.js*/\n/*@include fillfns.js*/\n</script>')
+        at = shell.index('<script id="shell-formulas" data-part>\n/*@include morefns.js*/\n/*@include morefns-handed.js*/\n/*@include fillfns.js*/\n/*@include fillfns-handed.js*/\n</script>')
         self.assertTrue(shell.index('<script id="shell-app" data-part>') < at < shell.index('<script id="shell-tcards">'), "after the shell, before the card that lists them")
         self.assertNotIn("morefns.js", read("templates", "canvas", "parts.txt"))
         self.assertIn("LATER.forEach(", engine)

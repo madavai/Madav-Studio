@@ -78,3 +78,43 @@ None of the seven rows is the engine (`formula.js`): they are pieces round it, a
 
 About an hour and a quarter in one session, 31 December 2026. The pieces were written, compared and carried in the first twenty minutes. The rest was the tests and the older checks.
 What would have been quicker: the compiler's look for missing names before the first round of the older checks. Two of the 176 had to say it instead, and part of the round was run again.
+
+## Move 2 of 3 (step 45), its first pull request: the four files round the engine
+
+Only what is new beside the first move above. The engine itself is the second pull request.
+
+### What moved, and what stays
+
+| Row | Moved | Stays in the old folder, and why | Goes with |
+|---|---|---|---|
+| **2**, `morefns.js` | By hand, whole (`laterFunctions`) | `morefns-handed.js`: the one call that hands it to the engine | The engine, when it asks for them itself |
+| **3**, `fpicks.js` | By hand, in part (`formulaPicks`) | A formula written into a file (`fmOut`, `fmDayed`, `fileMeta` and what they ask, about 105 lines): it belongs to Hand on. And the lines that hang the picks, name by name | Step 107 |
+| **4**, `fillfns.js` | By hand, whole (`fillingFunctions`) | `fillfns-handed.js`: its one call | The engine |
+| **5**, `fhow.js` | By hand, whole (`howFormulasWork`) | Two lines: it is made once, and its sentences are handed to the app's dictionary at their moment | `fcard.js`, step 76 |
+
+### The refusals, and what answered each
+
+- **"neither its door nor the shared name says that anything is asked of it"** (`morefns.js`, `fillfns.js`): the script calls and is never called. The made script has the old name, and the call stands alone right after it, as `shell-words.js` does for the app's words.
+  **One calling file for each of the two, not one for both**: `check-morefns` and `check-fillfns` load one set alone and look at what the engine does without the other.
+- **"fpicks.for-tool-hand-on.js is cut out of it first"**: that file was not made. What is left of `fpicks.js` is that file.
+- `fhow.js` was not refused; it was only told to be written.
+- **No row of `RULED` changed**: `morefns.js` and `fillfns.js` are made scripts under their old names, so the mark still sees every rule. The mark itself is another one, for their text is.
+
+### What the next one has to know
+
+- **A type of "anything" can hide a name that is missing.** The old `fpicks.js` hung `F.farPast` at its end and asked for it further up. In the part nothing hangs it, and `F` had been given the type of "anything" to quiet one question of the compiler. No old check found it: a formula over a column of another source that is gone was asked by none of them.
+  The two sides asked the same made-up questions did, in eight seconds. So what is handed in is always typed by name, and the first run of the two sides comes before the first round of the old checks.
+- **Look for a file that asks what it hangs itself**: `grep -o "F\.\w*"` over the old file, its lines at the end left out.
+- **A part that brings another part in can change scripts that have nothing to do with the step.** `ground-words` brought into this part gave a name in four other made scripts another spelling (`n2`). The sentences are handed in by the old line instead, and those four are the same, byte for byte.
+- **The reader of the bridge's list does not know scopes.** A local `F` in the stretch that stays, below an `F` for the shared home, made it say that `fpicks.js` offers `formula`. The home is named where it was, right before the lines that hang things on it.
+- **`--write` remembers.** A list written once with a wrong row marks it as "moved" the next time. Take `main`'s list back and write it anew.
+- **A name for the bridge without an old script that hung it**: a line `PORTAL.cutMorefns = { … };` laid into the old file for one `--write`, then the carried file.
+- **The part's tests ask the old engine** (`test/engine-stands-in.ts` reads `old-studio/templates/formula.js`). When the engine stands in the part, that one file changes; the kept questions and answers stay as they are.
+- **`Date` is two things**: a clock and a calendar. `morefns.ts` reckons with a given day; the day of today comes from the engine (`fNow`). `test/values-alone.test.ts` tells the two apart since this move.
+
+### How it was proved
+
+- The types were put into the old lines by a program that asks the compiler and answers what it can (282 questions of `morefns.js`, all but five by itself). Types off, both sides read into a tree: every statement is the very same, in the same order.
+- Old and new beside each other, each a whole canvas with the clock and the chance held still: made-up formulas over every function, and made-up questions to every pick and every explanation.
+- **Formulas made by a table of what each function takes** reach far more than formulas made at random: seven of ten of those answered a mistake. For the picks, the cards themselves write the formulas.
+- Every number, text, sign and condition was broken by itself, and one question kept for each break that is seen. A break in what is worked out once, as the piece is made, is seen only when it is made anew for each break.
