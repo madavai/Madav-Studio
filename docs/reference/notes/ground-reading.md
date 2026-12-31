@@ -58,3 +58,9 @@ The links and the workbook's language look at the same object, `AT`: while the l
 - **Right, and holding less**: `tests/test_canvas.py` line 204 (the points name no slide and no colour) and line 438 (no sign of a currency), `tests/test_cells.py` lines 39, 136, 211 and 268, `tests/test_opendeck.py` line 34, `tests/test_daycases.py` line 29. Each reads the part's own file too.
   They were found by noting every search each check makes in a text that holds a moved line, on both sides (a text that is its own class, and `re` wrapped), and by planting what each forbids: fifteen faults.
 - **A line put into a stretch a check cuts out can turn it red**: `test_canvas` reads `forms.js` from `var KINDN` to the line that hangs `points`, and refuses `PORTAL` there. So the drawing's reader is made where it is hung, after that line.
+- **A comparison in a browser says "the same" of a screen that never opened.** The editing screen was "the same" twice, and was the dashboard behind it: `slides.edit` wants `slide-` before the name. Wait for something only that screen has (`#ed-done`), and look at the picture.
+
+## The time it took
+
+About an hour and three quarters in one session, 31 December 2026, by the clock of the commits. The five pieces stood, carried and compared, after twenty minutes. The kept questions, the older checks and the walk took the rest, most of it waiting for one round of the old check programs after another.
+What would have been quicker: to look for the engine's names in the text of the made scripts (`FNS`, `fmTree`) before the first round, for that is all the older checks met.
