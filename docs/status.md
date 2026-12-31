@@ -45,7 +45,11 @@ What was decided on the plans: step 39, rows 1 and 9 stay (the live switch and t
 Step 57: rows 1 and 2 are built (`2db0129`); row 3 (`register.json`) moves last, a commit of its own (decision 82): 32 older checks need a path, 6 need more, each named for the reviewer.
 A fifth worker builds the owner's observations: step 305 with step 307 (the rows that stayed, "Done in part", the helpers' counts), `claude-opus-5-6` at `high`,
 branch `claude/step-305-every-row-that-stayed`, brief `docs/briefs/305-every-row-that-stayed-stands-on-one-list-and-its-s.md`; worker `session_01R7sWUNcy21V41GaDd3kvP3`, since 31 December, 00:42 UTC.
-Open pull requests: 110, step 57's, opened by its worker, not yet reported as built. The owner's page is at version `1798677746-b3cc`.
+Built and in review since 31 December, 01:10 UTC, each reviewer `claude-opus-5-6`:
+pull request 110, step 57, all three rows moved, reviewer `session_01R7sWUKtZnwS7k7PCGtqgzn`; pull request 113, step 39 (rows 1 and 9 stay, of row 4 `perLaid` stays), reviewer `session_01R7sWUJX2DUZECihZFuEcyU`;
+pull request 111, step 305 with step 307, reviewer `session_01R7sWULnE4u6ZYhqiXS36Ar`, who also tries the forecast's page.
+Both moves change the same made lists: whichever merges second takes the other's `names.json`, merges `main`, and runs `bridge.mjs --write --with` (the page of the move).
+Asked of the owner on 31 December, not yet answered: four pairs of rules that differ (when a worker pushes; whether papers are reviewed; decision 62 against decision 80; a critical fault "on his word"). The owner's page is at version `1798677746-b3cc`.
 
 - Step 43, the sheet's own rules, the second cut, worker `session_01R7sWUNKmALsXTPbLFcXor9`: branch `claude/step-43-the-sheet-s-own-rules-are-drawn-out-2`, brief `docs/briefs/043-the-sheet-s-own-rules-are-drawn-out.md`.
   Its first cut is merged (pull request 103). It goes into the same made script, so that no older check is touched twice. The step is Done when both cuts are merged. The worker may propose a smaller cut where the whole is not sure.
