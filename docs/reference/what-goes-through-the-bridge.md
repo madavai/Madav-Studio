@@ -111,6 +111,7 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 | `cutHomeplanWrittenFigureRead` | moved, was `homeplan-written-figure-read.js` | 2: `homeplan.js`, `workspace.js` |
 | `cutJudgeRuleSentenceRead` | moved, was `judge-rule-sentence-read.js` | 2: `judge.js`, `workspace.js` |
 | `cutKpihostWords` | moved, was `views/lib/kpihost-words.js` | 2: `views/lib/kpihost.js`, `workspace.js` |
+| `cutLanguages` | moved, was `shell/languages.js` | 2: `shell-words.js`, `workspace.js` |
 | `cutMastersSentencesThreeLanguages` | moved, was `masters-sentences-three-languages.js` | 2: `masters.js`, `workspace.js` |
 | `cutNewerSentencesThreeLanguages` | moved, was `newer-sentences-three-languages.js` | 2: `newer.js`, `workspace.js` |
 | `cutNoticeSentenceLanguage` | moved, was `notice-sentence-language.js` | 2: `notice.js`, `workspace.js` |
@@ -119,7 +120,6 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 | `cutProfileFindingsFactsSaid` | moved, was `profile-findings-facts-said.js` | 2: `profile.js`, `workspace.js` |
 | `cutQuickbarSentencesThreeLanguages` | moved, was `quickbar-sentences-three-languages.js` | 2: `quickbar.js`, `workspace.js` |
 | `cutRegisterJsonSentencePatternsNames` | moved, was `register-json-sentence-patterns-names.js` | 2: `register.js`, `workspace.js` |
-| `cutShellLanguages` | moved, was `shell/languages.js` | 2: `shell-words.js`, `workspace.js` |
 | `cutShellSpeakRules` | moved, was `shell-speak-rules.js` | 2: `shell/speak.js`, `workspace.js` |
 | `cutSortcardSentencesThreeLanguages` | moved, was `sortcard-sentences-three-languages.js` | 2: `sortcard.js`, `workspace.js` |
 | `cutSourceoutSentencesFrenchSpanish` | moved, was `sourceout-sentences-french-spanish.js` | 2: `sourceout.js`, `workspace.js` |

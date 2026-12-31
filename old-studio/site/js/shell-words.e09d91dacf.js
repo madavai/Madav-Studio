@@ -8739,7 +8739,7 @@ const PLACED = [
 ];
 return { words: WORDS, frames: PATS, notes: NT, placed: PLACED };
 }
-var names = { cutShellLanguages: { appWords } };
-carry(typeof window !== "undefined" ? window.PORTAL = window.PORTAL || {} : globalThis.PORTAL = globalThis.PORTAL || {}, names, { "from": "apps/bridge/src/carried/shell/languages.ts", "carried": ["cutShellLanguages"], "dropped": [], "where": [] });
+var names = { cutLanguages: { appWords } };
+carry(typeof window !== "undefined" ? window.PORTAL = window.PORTAL || {} : globalThis.PORTAL = globalThis.PORTAL || {}, names, { "from": "apps/bridge/src/carried/shell/languages.ts", "carried": ["cutLanguages"], "dropped": [], "where": [] });
 })();
-(function(){var a=PORTAL.cutShellLanguages.appWords({short:PORTAL.company.short,productShort:PORTAL.company.productShort,words:PORTAL.words});PORTAL.shell.lang.give(a.words,a.frames,a.notes,a.placed);})();
+(function(){var a=PORTAL.cutLanguages.appWords({short:PORTAL.company.short,productShort:PORTAL.company.productShort,words:PORTAL.words});PORTAL.shell.lang.give(a.words,a.frames,a.notes,a.placed);})();

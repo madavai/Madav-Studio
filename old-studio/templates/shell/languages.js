@@ -9088,8 +9088,8 @@
   }
 
   // apps/bridge/src/carried/shell/languages.ts
-  var names = { cutShellLanguages: { appWords } };
+  var names = { cutLanguages: { appWords } };
 
   // apps/bridge/src/the-bridge.ts
-  carry(typeof window !== "undefined" ? window.PORTAL = window.PORTAL || {} : globalThis.PORTAL = globalThis.PORTAL || {}, names, { "from": "apps/bridge/src/carried/shell/languages.ts", "carried": ["cutShellLanguages"], "dropped": [], "where": [] });
+  carry(typeof window !== "undefined" ? window.PORTAL = window.PORTAL || {} : globalThis.PORTAL = globalThis.PORTAL || {}, names, { "from": "apps/bridge/src/carried/shell/languages.ts", "carried": ["cutLanguages"], "dropped": [], "where": [] });
 })();
