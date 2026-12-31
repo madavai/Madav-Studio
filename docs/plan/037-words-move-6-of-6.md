@@ -67,6 +67,13 @@ One small move: the rows of the list are taken from the copy and put at their ne
 
 None.
 
+### Rows that stay (31 December 2026: none for the work on checks; each reason read by the reviewer)
+
+- Row 1 (`fwords.js`), in part: its lists have moved; the two lines that hand them to the app's languages run while the script loads and ask the old shared name, which the ground never does. With step 76, which takes the rest of `fcard.js`.
+- Row 2 (`shell/speak.js`), in part: how a text is said has moved; the watcher, whose words stand where, the language kept and `PORTAL.shell.lang` read and write the page and the browser's store, and the ground has no screen.
+  With step 145, the last move of the shell, to `apps/studio`.
+- Row 3 (`present/words.js`), in part: its lists have moved; the line that hands them to the app's languages runs while the script loads and asks the old shared name, which the ground never does. With step 126, which takes the rest of `present/deck.js`.
+
 ### Turned down, and why
 
 None.
@@ -82,3 +89,11 @@ None.
 ## Tried
 
 None.
+
+- 31 December 2026, the reviewer of pull request 115 (`session_01R7sWUMspTSyYnwMvzTVLxV`), who did not build it: **step 37 signed** on `4b72aae`, for the moved work.
+  With the types taken off, each function of the speaker is the same statement as the old one, but for names and what is handed in; notes and captions 8 of 8. The two whole scripts, old and new, asked about 28,000 things: none different.
+  The lists of the formula card (314 words, 34 frames) and of the show (60 and 10): the same. Walk green: SW2, FN1, FN2, FL1b, FX20, FX26, notes for the speaker. Points F429, F431, F529, F580, F587, F624, F637, F707 right.
+- All three steps, in a browser beside `main`, into the shadow roots, in three languages: 240 places, 359,460 texts, no page error; one opening of the Spanish downloaded presentation differed (the old race of step 301) and was the same when opened again.
+- Checks that hold less and are left so by the reviewer's decision (decision 83; for the list of step 306): eleven that look for deleted names in the text of the shell or the show no longer see such a name in the moved lines, which are values alone:
+  `test_canvas.py`, `test_filefoot.py`, `test_homeplan.py`, `test_layouts.py`, `test_menu.py`, `test_dlook.py`, `test_handon.py`, `test_headdraw.py`, `test_deckfile.py`, `test_slice.py`, `tools/check-judge.mjs`. Whole again when the shell and the show move.
+- Not checked: the full walk, dark, phone width, a real old browser.

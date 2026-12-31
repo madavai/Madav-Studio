@@ -2,7 +2,7 @@
 
 - Kind: Guide
 
-21 rows of 6 steps stayed in the old folder. The list is made from the steps, never typed. A row leaves it when it has moved.
+25 rows of 8 steps stayed in the old folder. The list is made from the steps, never typed. A row leaves it when it has moved.
 
 ## The list
 
@@ -17,6 +17,10 @@
 | **32.** Words: move 1 of 6 | **Row 3** (`cells.js`, its two tables of sentences), whole | It could go, and stays by decision until `cells.js` itself moves: 27 more older checks would have needed a line, and the mark of the rules would have changed. | **moves: stayed for the checks alone** |
 | **33.** Words: move 2 of 6 | **Row 5** (`judge.js`), in part | Its words in three languages have moved. Lines 460-644 stay: a rule's sentence is put together and read back by the rule's own cleaner, tables and finders. | With `judge.js`, to `packages/ground-counting`. |
 | **34.** Words: move 3 of 6 | **Row 9** (`views/lib/kpihost.js`), in part | `own`, `ownTitle`, `words` and `ownData` stay: they ask the page's elements and `BLOCKS`. | With the rest of `kpihost.js`. |
+| **36.** Words: move 5 of 6 | **Row 1** (`shell/languages.js`), in part | Its lists have moved; the one call that hands them to the app's languages, now in `shell-words.js`, runs while the script loads and asks the old shared name, which the ground never does. | With step 145, beside the rest of `shell/speak.js`. |
+| **37.** Words: move 6 of 6 | **Row 1** (`fwords.js`), in part | Its lists have moved; the two lines that hand them to the app's languages run while the script loads and ask the old shared name, which the ground never does. | With step 76, which takes the rest of `fcard.js`. |
+| **37.** Words: move 6 of 6 | **Row 2** (`shell/speak.js`), in part | How a text is said has moved; the watcher, whose words stand where, the language kept and `PORTAL.shell.lang` read and write the page and the browser's store, and the ground has no screen. | With step 145, the last move of the shell, to `apps/studio`. |
+| **37.** Words: move 6 of 6 | **Row 3** (`present/words.js`), in part | Its lists have moved; the line that hands them to the app's languages runs while the script loads and asks the old shared name, which the ground never does. | With step 126, which takes the rest of `present/deck.js`. |
 | **38.** Counting: move 1 of 5 | **Row 1**, in part | `leverOf`, `zoomOf`, `morphOf`, `storyOf`, `ticksOf`, `queueOf`, `relayOf`, `benchOf`, `spendOf`, `basketOf`, `reviewsOf`, `wpOf`, `NOTUP`: they write a member's figure through `PORTAL.exact.cell` and `PORTAL.motion`, or ask what the drawing asks. | With step 88. |
 | **38.** Counting: move 1 of 5 | **Row 2**, in part | `frame`, `phrase`, `aim`, `hitOf`, `recordOf`, `fewOf`, `starsOf`, `oneIn`, `lapsOf`, and what is set while the script loads. | With step 88. |
 | **38.** Counting: move 1 of 5 | **Row 3**, in part | `series`, `ahead`, `pairs`, `daysTo`, `poly`, `along`: the forecast writes a member's figure, the rest is the drawing's. | With step 88. |

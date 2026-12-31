@@ -1,6 +1,6 @@
 # 57. The switchboard moves
 
-- State: Building
+- State: Done
 - When: Now
 - Agreed: 29 December 2026, "yes"
 - Stage: 3. The ground is drawn out
@@ -84,3 +84,10 @@ None.
 ## Tried
 
 None.
+
+- 31 December 2026, the reviewer of pull request 110 (`session_01R7sWUKtZnwS7k7PCGtqgzn`), who did not build it: **step 57 signed** on `4e10f66`, after one gap was mended (one nudge of a slide had counted 30,157 calls against a ceiling of 30,000; it counts `main`'s 29,765 again).
+  "Built fresh beside `main`. The old and the new scripts asked 32,915 questions (every capability on every surface, switches on and off, the rail, sections, library, search, odd registers): none differs.
+  In a browser beside `main`: home, Settings, a slide's and two dashboards' editing screens, dark and phone: the same words, no error; Admin Control with three switches turned off was compared before the mend.
+  One presentation and two dashboards downloaded: the same bytes. 8 blocks of the walk (108 checks) and 8 pressed points right. `test_budgets` whole: 12 of 12. GitHub: all 208 unit files, none red and new."
+- All three rows moved; no row stays. Row 3, the table itself, moved by decision 82. 49 older checks decided "check behind"; six had held less and are whole again (decision 83). The page grows by 9,770 bytes; downloaded files are the same bytes. Two new names that begin with "cut", no thin line.
+- Not checked by the reviewer: the 176 check programs by hand (the worker's count stands); the full walk.
