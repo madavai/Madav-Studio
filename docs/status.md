@@ -20,8 +20,9 @@ The move: the Studio that exists is moved into this project, into three tiers, i
 
 ## Who coordinates
 
-`session_01R7sWUKkZaWXZGhYbZrJEDz`, the fifth coordinator of the move, since 30 December 2026, 02:05 UTC, hands over on 31 December 2026 at 61% of its memory after one compaction. The sixth writes its own session here.
+`session_01R7sWUM1cUyQGuyP3sUPacT`, the sixth coordinator of the move, since 31 December 2026, 18:29 UTC, when the fifth (`session_01R7sWUKkZaWXZGhYbZrJEDz`) answered that it has stopped. It was told "The locks are on" at its start.
 Every coordinator's session has the Madav-Studio repository alone and never adds a second (decision 59). Model: `claude-fable-5-2`.
+The chain of sessions: the sixth is at depth 5 of 8, its workers at 6. A seventh can still start workers; the eighth could not, so the owner starts that one (the skill `handoff`, "When you cannot start it yourself").
 
 ## Merged
 
@@ -34,14 +35,18 @@ Every coordinator's session has the Madav-Studio repository alone and never adds
 
 ## Running
 
-Three workers, each `claude-opus-5-6` at `xhigh`, each told to send its plan in ten lines and wait for the coordinator's word. `main` is at `a9c7e46` and these papers. No pull request is open, and no reviewer runs.
+Three workers, each `claude-opus-5-6` at `xhigh`, each told to send its plan in ten lines and wait for the coordinator's word. All three have been told that the sixth coordinates and report to it.
+Pull request 143 (step 42) is open as a draft; no reviewer runs yet. No script file is added by any of the three: the page stays at 119 of 120.
 
-- Step 42, the fifth and last move of Counting (eight small files): branch `claude/step-42-counting-move-5-of-5`, brief `docs/briefs/042-counting-move-5-of-5.md`, worker `session_01R7sWUN2gkSWckSRGeTp7Zz` since 31 December, 17:07 UTC. Plan accepted and it cuts:
+- Step 42, the fifth and last move of Counting (eight small files): branch `claude/step-42-counting-move-5-of-5`, brief `docs/briefs/042-counting-move-5-of-5.md`, worker `session_01R7sWUN2gkSWckSRGeTp7Zz` since 31 December, 17:07 UTC, draft pull request 143 since 18:26 UTC, not yet reported built.
+  Its reviewer starts when it does. Plan accepted and it cuts:
   no script file added; a period in words (row 10 of the first move of figures) moves with `periods.js` into Counting as `periods-words.ts`; `had` (row 7 of the third move of Counting) moves inside `figures.ts`;
   both are the coordinator's decisions, to be written onto those steps at the merge.
   It takes the 15 lines for eleven checks from the comment on pull request 134, names them with its own, and its reviewer decides. Conditions given: nothing replaces `exact.add` or `plot.inData` after they are handed; `derive` with a frozen sum old beside new.
 - Step 46, the last move of Formulas (`wired.js`): branch `claude/step-46-formulas-move-3-of-3`, brief `docs/briefs/046-formulas-move-3-of-3.md`, worker `session_01R7sWULdXhHvoKtJ6RrDnfe` since 31 December, 18:03 UTC.
-  Plan accepted and it cuts: the whole file, no script file added, no older check expected red; the reader stays handed by the caller. Conditions: neither downloaded file carries it, before and after; `test_budgets` whole; `beforeAppKB`.
+  Its first plan was wrong before it carried anything: `wired.js` cannot come back under its own name, because both downloaded files carry those who ask it and not it. Accepted instead, as `ledger.js` went in pull request 134:
+  all the code into `packages/ground-formulas/src/wired.ts`, a made script `wired-controllers-follow-formula.js` under one new `cut` name in the existing tag `shell-wired`, and `wired.js` stays as the one line that hangs it.
+  One older check (`tools/check-wired.mjs`) needs a line: its reviewer decides. The helpers' count rises by one `cut` name. The reader stays handed by the caller. Conditions: neither downloaded file carries it, before and after; `test_budgets` whole; `beforeAppKB`.
 - Step 47, the first move of Reading a file, the new part `packages/ground-reading`: branch `claude/step-47-reading-a-file-move-1-of-3`, brief `docs/briefs/047-reading-a-file-move-1-of-3.md`, worker `session_01R7sWUKRRQKtVR69aYseppw` since 31 December, 18:03 UTC.
   Plan accepted and it cuts, all five rows by hand, none stays; no script file added (three pieces join `cells-table-rules.js`, one `cells-app-alone.js`, one new made script in the tag `shell-deckin`).
   By the coordinator's word no name joins `RULED`: the mark of the rules then also changes with a later change of the paste or the drawing reader.
@@ -100,6 +105,7 @@ Handed over by `session_01R7sWUKkZaWXZGhYbZrJEDz`. What this page held before: `
 - For the first move of the cleaners: take `packages/ground-sheet/src/cells-cleaners.ts` whole (`cellsCleaners`, 20 names) into `packages/ground-values/src/`, through its front door; `cells-table-rules.ts` then brings it in from there. Holding (`cells.js` 158-418) stays with the sheet.
 - Freed by the table's rules and not yet moved: rows 4, 5 and 6 of the first move of Counting, and row 3 of the first move of figures; what each still needs stands in `docs/reference/notes/ground-sheet.md`.
 - For the program (`tools/move.mjs`), limits found and not mended: it cuts few stretches by itself (most are cut by hand and carried by it); a hand-cut piece is refused at its first carrying and carried at the second run, and its sentence misleads;
+  `--dry` said 0 refused for step 46 where the real run refuses;
   `--only mark` marks a stretch as moved whole where a part stays (the rows of `brand.js` and `judge.js` in `where-every-file-goes.md` are put right by hand after it); it writes `PORTAL` where a script knows only `G.PORTAL`.
 - `docs/reference/where-every-file-goes.md` has fewer rows than git has files: new built scripts in `site/js` get no row. For whoever keeps that list.
 - For the page of the red checks: `test_scales` and `test_ownwords` are red beside others in most runs on GitHub and right alone; both want their entry there, with their steps (298 and 287).
