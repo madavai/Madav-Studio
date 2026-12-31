@@ -98,7 +98,7 @@ class Brand(unittest.TestCase):
             self.assertEqual(page("special", f, "first", "cl"), g["closing"], name)
 
     def test_no_rule_names_a_slide_file_or_a_shape(self):
-        src = io.open(os.path.join(ROOT, "templates", "brand.js"), encoding="utf-8").read()
+        src = io.open(os.path.join(ROOT, "templates", "brand.js"), encoding="utf-8").read() + io.open(os.path.join(ROOT, "..", "packages", "ground-words", "src", "brand-names-words-colours.ts"), encoding="utf-8").read() + io.open(os.path.join(ROOT, "templates", "brand-names-words-colours.js"), encoding="utf-8").read()
         self.assertIsNone(re.search(r"slides/slide\d+\.xml", src), "a slide is found by the presentation's order")
         self.assertIsNone(re.search(r'cNvPr[^\n]*get\("name"\)', src), "no rule reads a shape's name")
 
