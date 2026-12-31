@@ -6,27 +6,11 @@ PORTAL.view("sheet", function (root, ctx) {
   var H = PORTAL.kpiHost, made = {}, asked = {}, came = {}, turn = 0, box = document.createElement("div"); box.className = "wrap sheet";
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
   function idNow() { var m = /^#page-([a-z0-9]{4,12})$/.exec(location.hash || ""); return m ? m[1] : ""; }
-  function low(t) { return String(t == null ? "" : t).toLowerCase().replace(/\s+/g, " ").trim(); }
-  // What a link to another page gives: each of that page's figures as a measure here, counted once per value of the linked column
-  // (the link in words is PORTAL.sources.links, said on the data source's page since step DA3c1)
+  // What a link to another page gives: each of that page's figures as a measure here, counted once per value of the linked column (views/sheet-figures-joined-source.js, step 40, reached
+  // through the bridge; the link in words is PORTAL.sources.links, said on the data source's page since step DA3c1)
   function linked(d, P, measures) {
-    var C = {}; d.cols.forEach(function (n, i) { C[n] = i; });
-    (d.links || []).forEach(function (l) {
-      var o = PORTAL.sources.renamed(P.data(l.to)); if (!o || C[l.a] == null || !d.dims[l.a] || !o.dims[l.b]) return;
-      var bi = o.cols.indexOf(l.b), pl = function (v) { return Array.isArray(v) ? v[0] : v; }, wi = o.cols.indexOf("~n"), theirs = o.dims[l.b].map(low), fa = (d.face || {})[l.a], fb = (o.face || {})[l.b], ai = C[l.a], tot = {};
-      // a value's own rows there: by its words, and where one of the two columns is named as a workbook's sheet shows, by its figure (a new source's 25% and an older one's 0.25: PORTAL.names.meet, step KN1)
-      var names = d.dims[l.a].map(function (n) { var w = [low(n)]; if (fa === 1 || fb === 1) PORTAL.names.meet(o.dims[l.b], n, fb, fa).forEach(function (i) { if (w.indexOf(theirs[i]) < 0) w.push(theirs[i]); }); return w; });
-      o.sums.concat(["rows"]).forEach(function (mk) {
-        var mi = o.cols.indexOf(mk), w = tot[mk] = {}, mean = mk !== "rows" && (o.avg || []).indexOf(mk) >= 0, x = mean ? H.hundred(o, mk) : 1;
-        // (step R-Total-3, F325) one its own source averages, a Kind chosen there or the reader's rule, is averaged here too: of each value of the linked column its sum and how many figures it holds
-        if (mean) o.rows.forEach(function (r) { var id = low(o.dims[l.b][r[bi]]), v = r[mi]; w[id] = PORTAL.figures.mean(w[id], Array.isArray(v) ? [v[0] * x, v[1]] : PORTAL.figures.value(v) === null ? null : v * x); });
-        else o.rows.forEach(function (r) { var id = low(o.dims[l.b][r[bi]]); w[id] = (w[id] || 0) + (mk === "rows" ? wi < 0 ? 1 : r[wi] : pl(r[mi])); });
-        var label = (mk === "rows" ? "Rows" : o.labels[mk]) + " (" + o.title + ")";
-        // `seen`, `whole`, `of`: how many rows of the joined source stand behind an ID, how many it holds, its name: the engine says with them how much of it a figure covers (point F349)
-        measures["j" + l.id + "_" + mk] = { label: label, ids: function (r) { return names[r[ai]] || [undefined]; }, worth: function (id) { return w[id] || (mean ? null : 0); }, avg: mean || undefined, pct: (mean && H.percent(o, mk)) || undefined, one: PORTAL.exact.word(label), many: PORTAL.exact.word(label), span: "all of " + o.title, note: "Joined on " + d.labels[l.a],
-          seen: function (id) { return Object.prototype.hasOwnProperty.call(tot.rows, id) ? tot.rows[id] : 0; }, whole: function () { var n = 0; Object.keys(tot.rows).forEach(function (id) { n += tot.rows[id]; }); return n; }, of: o.title };
-      });
-    });
+    PORTAL.cutSheetFiguresJoinedSource.sheetJoined(d, measures, { other: function (to) { return PORTAL.sources.renamed(P.data(to)); }, meet: function (all, n, theirs, ours) { return PORTAL.names.meet(all, n, theirs, ours); },
+      hundred: function (o, k) { return H.hundred(o, k); }, percent: function (o, k) { return H.percent(o, k); }, mean: PORTAL.figures.mean, value: PORTAL.figures.value, word: function (label) { return PORTAL.exact.word(label); } });
   }
   // The name a page's answers are kept under between visits: what its lines were made of, as a short text (step SP3, observation 476,
   // cause 6: nothing of a dashboard made from a file was kept, because its lines had no name). The rule, agreed with the data build:

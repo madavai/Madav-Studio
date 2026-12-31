@@ -112,6 +112,14 @@
       { "file": "leftas.js" },
       { "file": "views/lib/widgets-plot-whether-less-measure.js", "viewer": 119 },
       { "file": "views/lib/widgets-beside-figures-several-measures.js", "viewer": 159 },
+      { "file": "views/lib/widgets-dctl-does-line-pass.js" },
+      { "file": "views/lib/widgets-dctl-press-mark.js" },
+      { "file": "views/lib/widgets-goal-borders-change-same.js", "viewer": 239 },
+      { "file": "views/lib/widgets-tablook-totals-averages-changes.js", "viewer": 249 },
+      { "file": "views/lib/widgets-fillmap-name-matched-country.js", "viewer": 309 },
+      { "file": "views/lib/widgets-lines-let-through-sums.js" },
+      { "file": "views/lib/widgets-times-period-line.js" },
+      { "file": "views/lib/widgets-noted-period-over-whether.js" },
       { "file": "views/lib/widgets.js", "state": "LIVE", "stateBy": ["PORTAL.kpiLiveOf()", "PORTAL.kpiLive"], "through": "PORTAL", "parts": [
         { "file": "views/lib/widgets/tabs.js", "door": true, "note": "the tabs of a dashboard as values (plan step U1): pure rules, no page", "viewer": 190, "why": "a dashboard's tabs as values (U1): the file's tabs are the app's" },
         { "file": "views/lib/widgets/inserts.js", "door": true, "note": "what a document's insert bar holds, the chart a column makes (plan step U2): pure rules, no page" },
@@ -169,7 +177,7 @@
       { "file": "views/lib/kpihost-words.js", "never": 329 },
       { "file": "views/lib/kpihost.js", "never": 330 }
     ] },
-    { "script": "view-sheet", "files": [ { "file": "views/sheet.js" } ] },
+    { "script": "view-sheet", "files": [ { "file": "views/sheet-figures-joined-source.js" }, { "file": "views/sheet.js" } ] },
     { "script": "view-data", "files": [ { "file": "views/data.js" } ] },
     { "script": "view-slide", "files": [ { "file": "views/lib/slide.js", "never": 70 } ] },
     { "script": "shell-core", "files": [ { "file": "core-switchboard.js", "never": 219 }, { "file": "core.js", "never": 220 } ] },
