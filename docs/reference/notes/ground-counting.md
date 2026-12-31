@@ -165,16 +165,20 @@ The program would cut rows 2 and 8 by itself, with bare names (`set`, `only`, `j
 
 | It loads | It needs too, before it |
 |---|---|
-| `widgets/dctl.js` (`check-dctl`, `check-dmove`, `check-chipf`) | `widgets-dctl-does-line-pass.js`, `widgets-dctl-press-mark.js`; a `window` where the check hands the script a `PORTAL` that is not the page's own |
-| `widgets/goal.js` (`check-goal`, `check-cells`, `check-tablook`) | `widgets-goal-borders-change-same.js` |
+| `widgets/dctl.js` (`check-dctl`, `check-dmove`, `check-chipf`) | `widgets-dctl-does-line-pass.js`, `widgets-dctl-press-mark.js`; run apart, with a `window` of their own, where the check hands `dctl.js` a `PORTAL` that is not the page's |
+| `widgets/goal.js` (`check-goal`, `check-cells`, `check-tablook`) | `widgets-goal-borders-change-same.js`; in `check-goal` run apart, the same way |
 | `widgets/tablook.js` (`check-tablook`) | `widgets-tablook-totals-averages-changes.js` |
-| `widgets/fillmap.js` (`check-chartforms`) | `widgets-fillmap-name-matched-country.js`, and a `window`: it runs in a box that has none |
+| `widgets/fillmap.js` (`check-chartforms`) | `widgets-fillmap-name-matched-country.js`, in the same box, which has no `window` and needs none |
 | `linked` alone, cut out of the text of `views/sheet.js` (`check-divided`) | `views/lib/sheet-joined-source.js` in its list of scripts |
 
 - **No check loads `lines.js`, `noted.js` or `times.js` by itself**: they are read as text, or run in the whole page.
 - **Read as text**: `check-figures` 56, `check-ledger` 80, `tests/test_columns.py` 46, 48 and 56, `tests/test_handle.py` 31.
 - **Two rules name the files where a thing may stand**, and a made script is a new file: `CHART_HOMES` and `TOP_READS` in `tests/test_core_engine.py` (a chart's form, and the month a controller lays on top).
-- **Right, and holding less**: `check-dctl` 130 (no page in the rules), `check-handle` 15 (one limit of a what-if), `tests/test_placed.py` (no unseen mark in what a chart draws). Each reads the part's own file too.
+- **Right, and holding less**: `check-dctl` 130 (no page in the rules), `check-handle` 15 (one limit of a what-if), `tests/test_placed.py` 30 (no unseen mark in what a chart draws). The review found the others:
+  `check-figures` 41, `check-namesdoors` 75, `tests/test_behind.py` 51, `test_dashreads.py` 209, `test_dctl.py` 34, `test_drive.py` 89, `test_pagetools.py` 16 and 25, `test_pivot.py` 52 and `test_portal.py` 140. Each reads the part's own file too now.
+- **How they are found**: note every search a check makes in a text that holds a moved line, on `main` and on the branch, and look at each that forbids or counts something.
+  A search for the words of a check in the moved lines, as I did it, misses a word that is forbidden: it stands nowhere.
+- **Hand an old script no `window` it never had**: a use of the page would then pass. The made script runs apart, before it, with a `window` of its own.
 - **A file's name can turn a check red**: `tests/test_dashreads.py` refuses the words `sheet-figures`, a button that is gone, in every file of `views/lib/`, and a made script holds its own name and that of the part's file. So the piece of `views/sheet.js` is called `sheet-joined-source`, not as the plan proposed.
   After a script was moved or renamed, run every unit check that walks over the folders again, not the one that was red.
 - **Every file in `views/` has to be a view** (`tests/test_portal.py`: it registers itself, and the shell knows it). A piece cut out of a view stands in `views/lib/`. The program would put it beside the view, so its row, its tag and its carried file were moved by hand.

@@ -91,6 +91,7 @@ export function linesRules(ask: LinesAsk) {
   function yearPut(def: Loose, q: Cube, was: Line[]): void {
     var a = cube(was, def, 0, 0), raw = q.v1, i = def.dims.some(ask.isT) ? 0 : -1, g1: Loose = {}, g2: Loose = {}, on: Loose = {};
     if (i >= 0) q.keys1 = a.keys1; ask.derive(def, q); ask.derive(def, a); if (i >= 0) q.keys1 = a.keys1;
+    // the kept sums are frozen: there the old script's write was passed over without a word, and so it is here, for `gap` says which places are empty (step 40)
     q.keys1.forEach(function (k) { if (raw[k] == null || q.v1[k] == null) { g1[k] = 1; if (!Object.isFrozen(q.v1)) q.v1[k] = null; } });
     if (i >= 0 && q.keys1.every(function (k) { return g1[k]; })) q.keys1 = [];      // nothing at all a year before: said in words, as a chart alone says it
     if (def.split && ask.isT(def.split)) { q.keys2 = a.keys2; Object.keys(q.cell).forEach(function (k) { on[k.slice(k.lastIndexOf("|") + 1)] = 1; }); q.keys2.forEach(function (b) { if (!on[b]) g2[b] = 1; }); }

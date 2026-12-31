@@ -31,7 +31,7 @@ class ControllersOnADashboard(unittest.TestCase):
         self.assertRegex(__import__("engine.build.split", fromlist=["built"]).built(), r"PORTAL\.dctl ?= ?\(function ?\( ?\) ?\{")      # shrunk (PF10)
 
     def test_one_controller_and_one_way_of_narrowing(self):
-        rules = read("templates", "views", "lib", "widgets", "dctl.js")
+        rules = read("templates", "views", "lib", "widgets", "dctl.js") + read("..", "packages", "ground-counting", "src", "dctl-does-line-pass.ts") + read("..", "packages", "ground-counting", "src", "dctl-press-mark.ts")
         for own in ("function ease(", "function span(", "function state(", "function ctl(", "requestAnimationFrame", "addEventListener"):
             self.assertNotIn(own, rules)
         engine = read("templates", "motion.js")

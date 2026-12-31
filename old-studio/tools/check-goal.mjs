@@ -8,7 +8,7 @@ import { fileURLToPath } from "url";
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 let bad = 0; const check = (ok, name, said) => { console.log((ok ? "  ok    " : "  FAIL  ") + name + (ok || !said ? "" : "  (" + said + ")")); if (!ok) bad++; };
 const read = (...p) => fs.readFileSync(path.join(ROOT, ...p), "utf8"), W = (n) => read("templates", "views", "lib", "widgets", n), J = JSON.stringify;
-const P = {}; new Function("PORTAL", W("goal.js"))(P); const G = P.goal;
+const P = {}; new Function("window", W("../widgets-goal-borders-change-same.js"))({ PORTAL: P }); new Function("PORTAL", W("goal.js"))(P); const G = P.goal;
 const r = (v, g, low, b) => { const x = G.rate(v, g, low, b); return x && [x.tone, x.word, x.shown, x.off, x.over]; };
 
 // the mock's own figures

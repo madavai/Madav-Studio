@@ -133,14 +133,14 @@ ONCE = {"paneSecs": PANE, "lookSecs": PANE, "thingTile": T + "canvas/renderer.js
 SECTIONS = ("paneSecs(", "lookSections()", "basicsSections()", "sectSections()", "slideSections()", "endSections()", '[{ id: "dash"')
 # where a chart's forms are told apart: the engine and its host, the canvas (a chart linked to a table), the living blocks, and the
 # Templates screen (a saved template's tile said in words and sketched with no figures: nothing is drawn from data there)
-CHART_HOMES = (T + "views/lib/widgets/", T + "views/lib/kpihost.js", T + "canvas/", T + "blocks.js", T + "shell/templates.js",
+CHART_HOMES = (T + "views/lib/widgets/", T + "views/lib/widgets-lines-let-through-sums.js", T + "views/lib/kpihost.js", T + "canvas/", T + "blocks.js", T + "shell/templates.js",
                T + "stand.js")      # where a chart's fields stand, form by form (step CP1a): it draws nothing
 # one rule for a chart's own filter with the page's filters, on a slide as on a dashboard (step OF1): the mark of a month a controller
 # lays on top for the moment is said by the motion engine's `wear`, carried by the engine's reading part (a pinned chart) and read by
 # `apart` and `own` of the engine's lines; nowhere else does a chart combine its own filter with the page's in a way of its own
 TOP_MARK = "_top"
 TOP_SAYS = (T + "motion.js", T + "views/lib/widgets/reading.js")
-TOP_READS = (T + "views/lib/widgets/lines.js", T + "views/lib/widgets/reading.js")
+TOP_READS = (T + "views/lib/widgets/lines.js", T + "views/lib/widgets-lines-let-through-sums.js", T + "views/lib/widgets/reading.js")
 MARK = re.compile(r"(?<![\w$])" + re.escape(TOP_MARK) + r"\b")
 MARK_SET = re.compile(r"(?<![\w$])" + re.escape(TOP_MARK) + r"\s*=(?!=)")
 # the one window (step EN6, observation 459, rows 6 and 19 of the audit EN1): a window's veil, card, head and foot, a dialog that holds the

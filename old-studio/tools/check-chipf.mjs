@@ -21,6 +21,7 @@ check(J(c.fl) === J(["sales", "region"]) && J(c.list) === J(["All", "North", "So
 check(!M.ctl({ ck: "slider", fl: ["sales", "region"] }).fl && !M.ctl({ ck: "chips", list: ["a", "b"], fl: ["bad key!", "x"] }).fl && !C.chip({ k: "ctl", ck: "chips", list: ["a", "b"] }), "only chips keep one, of keys that are keys; chips without one are no filter chip");
 // step AF-G2: "Drives" on a slide is the same path: a slider, a dial, a play bar keep `fl` too (a grouping or "month"), by the dashboard's
 // one rule of which kind drives what (PORTAL.dctl.fits, read here from the engine's own file); a switch and a stepper never
+["widgets-dctl-does-line-pass.js", "widgets-dctl-press-mark.js"].forEach((f) => new Function("window", read(path.join("views", "lib", f)))(W));
 new Function("PORTAL", read(path.join("views", "lib", "widgets", "dctl.js")))(W.PORTAL);
 const sl = Object.assign({ k: "ctl" }, M.ctl({ ck: "slider", list: ["All", "Jan 2026", "Feb 2026"], fl: ["sales", "month"], at: 2 })), dl = Object.assign({ k: "ctl" }, M.ctl({ ck: "dial", list: ["All", "North"], fl: ["sales", "region"] }));
 check(J(sl.fl) === J(["sales", "month"]) && C.drives(sl) === "month" && C.drives(dl) === "member" && J(C.chip(dl)) === J(["sales", "region"]), "a slider driving the month and a dial driving a grouping keep their page and what they drive (Drives on a slide)");

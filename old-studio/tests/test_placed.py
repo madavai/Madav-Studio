@@ -28,6 +28,9 @@ class Placed(unittest.TestCase):
         for name in DRAWS:
             with open(os.path.join(ROOT, *name.split("/")), encoding="utf-8") as f:
                 t = f.read()
+            if name.endswith("fillmap.js"):
+                with open(os.path.join(ROOT, "..", "packages", "ground-counting", "src", "fillmap-name-matched-country.ts"), encoding="utf-8") as f:
+                    t += f.read()
             self.assertFalse("\\u2060" in t or "\u2060" in t, name + " draws a word with the unseen mark: its figures leave the app with it")
 
 
