@@ -105,7 +105,7 @@ The step of a row of the shell or the show follows the decision of the reviewer 
 
 ## The lines for the one small step
 
-43 checks, 73 places, as they stand on `main` at `699f347`. Every path stands in `old-studio/`. In the line named, the words after `-` become the words after `+`; nothing else changes. This part goes with its rows.
+43 checks, 73 places, as they stand on `main` at `9ba9b29`. Every path stands in `old-studio/`. In the line named, the words after `-` become the words after `+`; nothing else changes. This part goes with its rows.
 Tried on 31 December 2026 by step 309, through the bridge and with the page built: with the fault laid in, the check as it is stays green, and with its new line it is red; with the new lines and no fault it is green, with `main`'s count.
 No line of a check is changed before the reviewer of step 309 has decided it. Which lines are written otherwise than they were tried in step 306, and why, stands in the pull request of step 309.
 `test_twice.py`, `test_merged.py`, `test_keptorder.py` and line 125 of `test_cells.py` wait for the third cut of step 43, which changes them too.
@@ -133,10 +133,10 @@ tools/check-grid.mjs:168
 
 tools/check-history.mjs:76
 - script("views/lib/widgets.js")
-+ script("views/lib/widgets.js") + script("../../packages/ground-words/src/plot-whether-less-measure.ts") + script("../../packages/ground-counting/src/beside-figures-several-measures.ts")
++ script("views/lib/widgets.js") + script("../../packages/ground-words/src/plot-whether-less-measure.ts") + ["beside-figures-several-measures", "dctl-does-line-pass", "dctl-press-mark", "fillmap-name-matched-country", "goal-borders-change-same", "lines-let-through-sums", "noted-period-over-whether", "tablook-totals-averages-changes", "times-period-line"].map((f) => script("../../packages/ground-counting/src/" + f + ".ts")).join("")
 tools/check-history.mjs:112
 - script("views/lib/widgets.js")
-+ script("views/lib/widgets.js") + script("../../packages/ground-words/src/plot-whether-less-measure.ts") + script("../../packages/ground-counting/src/beside-figures-several-measures.ts")
++ script("views/lib/widgets.js") + script("../../packages/ground-words/src/plot-whether-less-measure.ts") + ["beside-figures-several-measures", "dctl-does-line-pass", "dctl-press-mark", "fillmap-name-matched-country", "goal-borders-change-same", "lines-let-through-sums", "noted-period-over-whether", "tablook-totals-averages-changes", "times-period-line"].map((f) => script("../../packages/ground-counting/src/" + f + ".ts")).join("")
 
 tools/check-judge.mjs:18
 - code = SRC.replace
@@ -209,13 +209,13 @@ tests/test_cards.py:28
 + parts.read("editor.js") + parts.read("editor-tabletools-formula-typed-said.js")
 tests/test_cards.py:52
 - parts.read("views/lib/widgets.js")
-+ parts.read("views/lib/widgets.js") + parts.read("../../packages/ground-words/src/plot-whether-less-measure.ts") + parts.read("../../packages/ground-counting/src/beside-figures-several-measures.ts")
++ parts.read("views/lib/widgets.js") + parts.read("../../packages/ground-words/src/plot-whether-less-measure.ts") + "".join(parts.read("../../packages/ground-counting/src/" + f + ".ts") for f in ("beside-figures-several-measures", "dctl-does-line-pass", "dctl-press-mark", "fillmap-name-matched-country", "goal-borders-change-same", "lines-let-through-sums", "noted-period-over-whether", "tablook-totals-averages-changes", "times-period-line"))
 tests/test_cards.py:59
 - parts.read("cells-table-rules.js")
 + parts.read("cells-table-rules.js") + parts.read("../../packages/ground-figures/src/guides-units.ts") + parts.read("../../packages/ground-figures/src/model-rounding.ts")
 tests/test_cards.py:83
 - parts.read("views/lib/widgets.js")
-+ parts.read("views/lib/widgets.js") + parts.read("../../packages/ground-words/src/plot-whether-less-measure.ts") + parts.read("../../packages/ground-counting/src/beside-figures-several-measures.ts")
++ parts.read("views/lib/widgets.js") + parts.read("../../packages/ground-words/src/plot-whether-less-measure.ts") + "".join(parts.read("../../packages/ground-counting/src/" + f + ".ts") for f in ("beside-figures-several-measures", "dctl-does-line-pass", "dctl-press-mark", "fillmap-name-matched-country", "goal-borders-change-same", "lines-let-through-sums", "noted-period-over-whether", "tablook-totals-averages-changes", "times-period-line"))
 
 tests/test_cells.py:51
 - "templates/profile.js")
@@ -253,17 +253,17 @@ tests/test_doors.py:52
 
 tests/test_dsteps.py:43
 - parts.read("views/lib/widgets.js")
-+ parts.read("views/lib/widgets.js") + parts.read("../../packages/ground-words/src/plot-whether-less-measure.ts") + parts.read("../../packages/ground-counting/src/beside-figures-several-measures.ts") + parts.read("views/lib/widgets-plot-whether-less-measure.js") + parts.read("views/lib/widgets-beside-figures-several-measures.js")
++ parts.read("views/lib/widgets.js") + parts.read("../../packages/ground-words/src/plot-whether-less-measure.ts") + parts.read("views/lib/widgets-plot-whether-less-measure.js") + "".join(parts.read("../../packages/ground-counting/src/" + f + ".ts") + parts.read("views/lib/widgets-" + f + ".js") for f in ("beside-figures-several-measures", "dctl-does-line-pass", "dctl-press-mark", "fillmap-name-matched-country", "goal-borders-change-same", "lines-let-through-sums", "noted-period-over-whether", "tablook-totals-averages-changes", "times-period-line"))
 tests/test_dsteps.py:43
 - parts.read("cells-table-rules.js")
 + parts.read("cells-table-rules.js") + parts.read("../../packages/ground-figures/src/guides-units.ts") + parts.read("../../packages/ground-figures/src/model-rounding.ts")
 tests/test_dsteps.py:61
 - parts.read("views/lib/widgets.js"), parts.read("editor.js")
-+ parts.read("views/lib/widgets.js") + parts.read("../../packages/ground-words/src/plot-whether-less-measure.ts") + parts.read("../../packages/ground-counting/src/beside-figures-several-measures.ts") + parts.read("views/lib/widgets-plot-whether-less-measure.js") + parts.read("views/lib/widgets-beside-figures-several-measures.js"), parts.read("editor.js") + parts.read("editor-tabletools-formula-typed-said.js")
++ parts.read("views/lib/widgets.js") + parts.read("../../packages/ground-words/src/plot-whether-less-measure.ts") + parts.read("views/lib/widgets-plot-whether-less-measure.js") + "".join(parts.read("../../packages/ground-counting/src/" + f + ".ts") + parts.read("views/lib/widgets-" + f + ".js") for f in ("beside-figures-several-measures", "dctl-does-line-pass", "dctl-press-mark", "fillmap-name-matched-country", "goal-borders-change-same", "lines-let-through-sums", "noted-period-over-whether", "tablook-totals-averages-changes", "times-period-line")), parts.read("editor.js") + parts.read("editor-tabletools-formula-typed-said.js")
 
 tests/test_eyes.py:32
 - parts.read("views/lib/widgets.js")
-+ parts.read("views/lib/widgets.js") + parts.read("../../packages/ground-words/src/plot-whether-less-measure.ts") + parts.read("../../packages/ground-counting/src/beside-figures-several-measures.ts") + parts.read("views/lib/widgets-plot-whether-less-measure.js") + parts.read("views/lib/widgets-beside-figures-several-measures.js")
++ parts.read("views/lib/widgets.js") + parts.read("../../packages/ground-words/src/plot-whether-less-measure.ts") + parts.read("views/lib/widgets-plot-whether-less-measure.js") + "".join(parts.read("../../packages/ground-counting/src/" + f + ".ts") + parts.read("views/lib/widgets-" + f + ".js") for f in ("beside-figures-several-measures", "dctl-does-line-pass", "dctl-press-mark", "fillmap-name-matched-country", "goal-borders-change-same", "lines-let-through-sums", "noted-period-over-whether", "tablook-totals-averages-changes", "times-period-line"))
 
 tests/test_filefoot.py:70
 - ("brand.js", read("templates", "brand.js"))
@@ -271,7 +271,7 @@ tests/test_filefoot.py:70
 
 tests/test_frame.py:81
 - "editor.js")}
-+ "editor.js")}; texts["views/lib/widgets.js"] += parts.read("../../packages/ground-words/src/plot-whether-less-measure.ts") + parts.read("../../packages/ground-counting/src/beside-figures-several-measures.ts")
++ "editor.js")}; texts["views/lib/widgets.js"] += parts.read("../../packages/ground-words/src/plot-whether-less-measure.ts") + "".join(parts.read("../../packages/ground-counting/src/" + f + ".ts") for f in ("beside-figures-several-measures", "dctl-does-line-pass", "dctl-press-mark", "fillmap-name-matched-country", "goal-borders-change-same", "lines-let-through-sums", "noted-period-over-whether", "tablook-totals-averages-changes", "times-period-line"))
 
 tests/test_icons.py:83
 - parts.read(f)
@@ -307,7 +307,7 @@ tests/test_opendeck.py:35
 
 tests/test_optrows.py:36
 - "views/lib/widgets.js", 
-+ "views/lib/widgets.js", "../../packages/ground-words/src/plot-whether-less-measure.ts", "../../packages/ground-counting/src/beside-figures-several-measures.ts", 
++ "views/lib/widgets.js", "../../packages/ground-words/src/plot-whether-less-measure.ts", "../../packages/ground-counting/src/beside-figures-several-measures.ts", "../../packages/ground-counting/src/dctl-does-line-pass.ts", "../../packages/ground-counting/src/dctl-press-mark.ts", "../../packages/ground-counting/src/fillmap-name-matched-country.ts", "../../packages/ground-counting/src/goal-borders-change-same.ts", "../../packages/ground-counting/src/lines-let-through-sums.ts", "../../packages/ground-counting/src/noted-period-over-whether.ts", "../../packages/ground-counting/src/tablook-totals-averages-changes.ts", "../../packages/ground-counting/src/times-period-line.ts", 
 tests/test_optrows.py:36
 - "editor.js", 
 + "editor.js", "editor-tabletools-formula-typed-said.js", 
@@ -318,7 +318,7 @@ tests/test_placed.py:16
 
 tests/test_rails.py:101
 - parts.read("views/lib/widgets.js")
-+ parts.read("views/lib/widgets.js") + parts.read("../../packages/ground-words/src/plot-whether-less-measure.ts") + parts.read("../../packages/ground-counting/src/beside-figures-several-measures.ts")
++ parts.read("views/lib/widgets.js") + parts.read("../../packages/ground-words/src/plot-whether-less-measure.ts") + "".join(parts.read("../../packages/ground-counting/src/" + f + ".ts") for f in ("beside-figures-several-measures", "dctl-does-line-pass", "dctl-press-mark", "fillmap-name-matched-country", "goal-borders-change-same", "lines-let-through-sums", "noted-period-over-whether", "tablook-totals-averages-changes", "times-period-line"))
 
 tests/test_sheetface.py:67
 - sheet, "a second
@@ -329,7 +329,7 @@ tests/test_slice.py:47
 + "register-descriptions.js", "register-json-sentence-patterns-names.js", "views/lib/kpihost-words.js", "shell-speak-rules.js", "present-words-french-spanish.js", 
 tests/test_slice.py:78
 - widgets, "the finished
-+ widgets + parts.read("../../packages/ground-words/src/plot-whether-less-measure.ts") + parts.read("../../packages/ground-counting/src/beside-figures-several-measures.ts"), "the finished
++ widgets + parts.read("../../packages/ground-words/src/plot-whether-less-measure.ts") + "".join(parts.read("../../packages/ground-counting/src/" + f + ".ts") for f in ("beside-figures-several-measures", "dctl-does-line-pass", "dctl-press-mark", "fillmap-name-matched-country", "goal-borders-change-same", "lines-let-through-sums", "noted-period-over-whether", "tablook-totals-averages-changes", "times-period-line")), "the finished
 
 tests/test_sourceout.py:23
 - name, out)
@@ -340,7 +340,7 @@ tests/test_sourceout.py:31
 
 tests/test_tables.py:26
 - parts.read("views/lib/widgets.js")
-+ parts.read("views/lib/widgets.js") + parts.read("../../packages/ground-words/src/plot-whether-less-measure.ts") + parts.read("../../packages/ground-counting/src/beside-figures-several-measures.ts") + parts.read("views/lib/widgets-plot-whether-less-measure.js") + parts.read("views/lib/widgets-beside-figures-several-measures.js")
++ parts.read("views/lib/widgets.js") + parts.read("../../packages/ground-words/src/plot-whether-less-measure.ts") + parts.read("views/lib/widgets-plot-whether-less-measure.js") + "".join(parts.read("../../packages/ground-counting/src/" + f + ".ts") + parts.read("views/lib/widgets-" + f + ".js") for f in ("beside-figures-several-measures", "dctl-does-line-pass", "dctl-press-mark", "fillmap-name-matched-country", "goal-borders-change-same", "lines-let-through-sums", "noted-period-over-whether", "tablook-totals-averages-changes", "times-period-line"))
 tests/test_tables.py:29
 - parts.read("editor.js")
 + parts.read("editor.js") + parts.read("editor-tabletools-formula-typed-said.js")
@@ -349,14 +349,14 @@ tests/test_tables.py:44
 + parts.read("editor.js") + parts.read("editor-tabletools-formula-typed-said.js") + parts.read("../../packages/ground-formulas/src/tabletools-formula-typed-said.ts")
 tests/test_tables.py:55
 - parts.read("views/lib/widgets.js")
-+ parts.read("views/lib/widgets.js") + parts.read("../../packages/ground-words/src/plot-whether-less-measure.ts") + parts.read("../../packages/ground-counting/src/beside-figures-several-measures.ts") + parts.read("views/lib/widgets-plot-whether-less-measure.js") + parts.read("views/lib/widgets-beside-figures-several-measures.js")
++ parts.read("views/lib/widgets.js") + parts.read("../../packages/ground-words/src/plot-whether-less-measure.ts") + parts.read("views/lib/widgets-plot-whether-less-measure.js") + "".join(parts.read("../../packages/ground-counting/src/" + f + ".ts") + parts.read("views/lib/widgets-" + f + ".js") for f in ("beside-figures-several-measures", "dctl-does-line-pass", "dctl-press-mark", "fillmap-name-matched-country", "goal-borders-change-same", "lines-let-through-sums", "noted-period-over-whether", "tablook-totals-averages-changes", "times-period-line"))
 tests/test_tables.py:65
 - parts.read("cells-table-rules.js")
 + parts.read("cells-table-rules.js") + parts.read("../../packages/ground-figures/src/guides-units.ts") + parts.read("../../packages/ground-figures/src/model-rounding.ts")
 
 tests/test_tabs.py:29
 - eng, "a new
-+ eng + parts.read("../../packages/ground-words/src/plot-whether-less-measure.ts") + parts.read("../../packages/ground-counting/src/beside-figures-several-measures.ts") + parts.read("views/lib/widgets-plot-whether-less-measure.js") + parts.read("views/lib/widgets-beside-figures-several-measures.js"), "a new
++ eng + parts.read("../../packages/ground-words/src/plot-whether-less-measure.ts") + parts.read("views/lib/widgets-plot-whether-less-measure.js") + "".join(parts.read("../../packages/ground-counting/src/" + f + ".ts") + parts.read("views/lib/widgets-" + f + ".js") for f in ("beside-figures-several-measures", "dctl-does-line-pass", "dctl-press-mark", "fillmap-name-matched-country", "goal-borders-change-same", "lines-let-through-sums", "noted-period-over-whether", "tablook-totals-averages-changes", "times-period-line")), "a new
 
 tests/test_theme.py:190
 - (ROOT / "templates" / "brand.js").read_text(encoding="utf-8")
@@ -364,7 +364,7 @@ tests/test_theme.py:190
 
 tests/test_ticks.py:26
 - "views/lib/widgets.js", 
-+ "views/lib/widgets.js", "../../packages/ground-words/src/plot-whether-less-measure.ts", "../../packages/ground-counting/src/beside-figures-several-measures.ts", 
++ "views/lib/widgets.js", "../../packages/ground-words/src/plot-whether-less-measure.ts", "../../packages/ground-counting/src/beside-figures-several-measures.ts", "../../packages/ground-counting/src/dctl-does-line-pass.ts", "../../packages/ground-counting/src/dctl-press-mark.ts", "../../packages/ground-counting/src/fillmap-name-matched-country.ts", "../../packages/ground-counting/src/goal-borders-change-same.ts", "../../packages/ground-counting/src/lines-let-through-sums.ts", "../../packages/ground-counting/src/noted-period-over-whether.ts", "../../packages/ground-counting/src/tablook-totals-averages-changes.ts", "../../packages/ground-counting/src/times-period-line.ts", 
 tests/test_ticks.py:26
 - "editor.js", 
 + "editor.js", "editor-tabletools-formula-typed-said.js", 
