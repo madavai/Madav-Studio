@@ -3,9 +3,11 @@
 // project has written down: docs/blueprint.md, the decisions, the steps of the plan, the status files and docs/pages/. Never typed.
 //   node tools/report.mjs    makes the page anew, and the page of the rows that stayed (tools/rows-that-stayed.mjs)
 // The look and the frame stand in tools/report/ and are the same in every project. The shape check calls reportProblems.
+import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { isDeepStrictEqual } from 'node:util';
 import { helpers } from './move-helpers.mjs';
 import { DIR, names, part, stages, steps } from './plan.mjs';
 import { allRows, inPart, ROWS, rowsPage } from './rows-that-stayed.mjs';
@@ -200,9 +202,19 @@ export function makeReport(root, now = new Date()) {
   if (rows) { fs.mkdirSync(path.join(root, PAGES), { recursive: true }); fs.writeFileSync(path.join(root, ROWS), rows); }
   const day = now.toISOString().slice(0, 10);
   const today = { day, done: all.filter((c) => ['Done', 'Approved'].includes(c.state)).length, all: all.filter((c) => c.state !== 'Dropped' && (c.when !== 'Later' || ['Building', 'Done', 'Approved'].includes(c.state))).length };
-  const history = [...kept(maybe(path.join(root, REPORT))).history.filter((h) => h.day < day), today].slice(-60);
+  const old = kept(maybe(path.join(root, REPORT)));
+  const history = [...old.history.filter((h) => h.day < day), today].slice(-60);
   const asof = `${now.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}, ${now.toISOString().slice(11, 16)} UTC`;
-  fs.writeFileSync(path.join(root, REPORT), reportText(root, asof, history, helpers(root)));
+  fs.writeFileSync(path.join(root, REPORT), reportText(root, asof, history, helpers(root, old.helpers !== null)));
+}
+
+// Is a page that this work brings to main another one than main's? Compared as the work stands, committed or not. On GitHub a page that cannot be compared counts as changed.
+function changesPage(root, text) {
+  const git = (...args) => { const r = spawnSync('git', args, { cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }); return r.status === 0 ? r.stdout : null; };
+  if (git('rev-parse', '--git-dir') === null) return false;
+  const main = `origin/${process.env.GITHUB_BASE_REF || 'main'}`, from = git('merge-base', main, 'HEAD')?.trim();
+  if (!from) return Boolean(process.env.GITHUB_BASE_REF);
+  return ![from, main].some((commit) => git('show', `${commit}:${REPORT}`)?.replace(/\r\n/g, '\n') === text);
 }
 
 export function reportProblems(root) {
@@ -220,7 +232,9 @@ export function reportProblems(root) {
   const text = read(file);
   const old = kept(text);
   // The helpers' numbers are those of the moment it was made, as its date is: a worker's move changes them, and a worker never touches this page.
+  // Work that does change this page brings a new moment with it: then they are what its own files give.
   if (!out.length && text !== reportText(root, old.asof, old.history, old.helpers)) out.push(`${REPORT} is behind what the project says: run node tools/report.mjs, and update the owner's link (the skill status-report)`);
+  else if (!out.length && !isDeepStrictEqual(old.helpers, helpers(root, old.helpers !== null)) && changesPage(root, text)) out.push(`${REPORT}: its numbers of the helpers of the move are not what the files give today: run node tools/report.mjs, and update the owner's link (the skill status-report)`);
   return out;
 }
 

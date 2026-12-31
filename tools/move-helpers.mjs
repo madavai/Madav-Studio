@@ -1,13 +1,16 @@
 #!/usr/bin/env node
 // The temporary helpers of the move, counted by a program (step 307). Both must be zero before the move is called finished (decision 84).
 //   node tools/move-helpers.mjs    says the numbers as they are here. Changes nothing.
-// The rules, read from the scripts as words and signs, so a note or a text never counts:
-//   a "cut" name     a name on the bridge's list (apps/bridge/src/names.json) that begins with "cut" and a capital letter.
-//   a thin line      a function in an old script whose whole body hands on: function f(a) { return PORTAL.cut<Name>.<name>.apply(this, arguments); }
-//                    PORTAL may stand there by a second name of the script (P, G.PORTAL, window.PORTAL).
-//   an old line that calls a cut name    any other call of what hangs under a "cut" name of the list: PORTAL.cut<Name>.<name>( ... )
-//   an old line that reads from one      any other use: a list of words, or the name on whole.
-// An old script is one of old-studio/templates/ that the bridge did not make. What cannot be worked out is null, never 0: the page says "not counted".
+// The numbers, by these rules. The scripts are read as words and signs, so a note or a text never counts:
+//   asked   the "cut" names an old script still asks for: on the bridge's list (apps/bridge/src/names.json), begun with "cut" and a capital letter, its "asks" not empty.
+//           This one goes down as the old scripts move. It is the number that must be zero.
+//   cut     all "cut" names on that list, asked for or not. A name stays on the list for good, so this one goes only with the list.
+//   thin    the thin lines: a function in an old script whose whole body hands on: function f(a) { return PORTAL.cut<Name>.<name>.apply(this, arguments); }
+//           PORTAL may stand there by a second name of the script (P, G.PORTAL, window.PORTAL).
+//   calls   the old lines that call a cut name: any other call of what hangs under a "cut" name of the list: PORTAL.cut<Name>.<name>( ... )
+//   reads   the old lines that read from one: any other use, a list of words, or the name on whole.
+// An old script is one of old-studio/templates/ that the bridge did not make.
+// What is gone holds nothing: without the list the names are 0, without an old script the lines are. What is there and cannot be read is null, never 0: the page says "not counted".
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -50,17 +53,23 @@ export function inScript(text, names) {
   return out;
 }
 
-// { cut, thin, calls, reads }, each a number or null; null for a project that has neither the bridge nor the old scripts.
-export function helpers(root) {
+// { asked, cut, thin, calls, reads }, each a number or null. Null for a project that has neither the bridge nor the old scripts and never had:
+// `had` says that its page showed the numbers before, and then they stay on it, at 0.
+export function helpers(root, had = false) {
   const at = (p) => path.join(root, p);
-  if (!fs.existsSync(at('apps/bridge')) && !fs.existsSync(at(OLD))) return null;
-  const out = { cut: null, thin: null, calls: null, reads: null };
+  if (!had && !fs.existsSync(at('apps/bridge')) && !fs.existsSync(at(OLD))) return null;
+  const out = { asked: null, cut: null, thin: null, calls: null, reads: null };
   let names = null;
-  try { names = new Set(Object.keys(JSON.parse(fs.readFileSync(at(LIST), 'utf8')).names).filter((n) => CUT.test(n))); out.cut = names.size; } catch { /* no list that can be read: not counted */ }
+  try {
+    const list = fs.existsSync(at(LIST)) ? JSON.parse(fs.readFileSync(at(LIST), 'utf8')).names : {};
+    const cut = Object.keys(list).filter((n) => CUT.test(n));
+    out.asked = cut.filter((n) => list[n].asks.length > 0).length;
+    out.cut = cut.length;
+    names = new Set(cut);
+  } catch { /* a list that cannot be read: not counted */ }
   try {
     // A file can be a script by itself and a part of a joined one (cells.js): it is counted once.
-    const all = [...new Map(scripts(at(OLD)).flatMap((s) => s.pieces).map((p) => [`${p.file}\n${p.text}`, p])).values()];
-    if (!all.length) return out;      // an old folder without a script is not the old Studio
+    const all = [...new Map((fs.existsSync(at(OLD)) ? scripts(at(OLD)) : []).flatMap((s) => s.pieces).map((p) => [`${p.file}\n${p.text}`, p])).values()];
     const got = all.filter((p) => /\bcut[A-Z]/.test(p.text)).map((p) => inScript(p.text, names ?? new Set()));
     const sum = (k) => got.reduce((n, g) => n + g[k], 0);
     out.thin = sum('thin');
@@ -70,6 +79,6 @@ export function helpers(root) {
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const h = helpers(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')) ?? {}, say = (n) => n ?? 'not counted';
-  console.log(`Names that begin with "cut": ${say(h.cut)}\nThin lines: ${say(h.thin)}\nOld lines that call a cut name: ${say(h.calls)}\nOld lines that read from one: ${say(h.reads)}`);
+  const h = helpers(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), true), say = (n) => n ?? 'not counted';
+  console.log(`Names that begin with "cut" and are still asked for: ${say(h.asked)}\nAll of them on the bridge's list: ${say(h.cut)}\nThin lines: ${say(h.thin)}\nOld lines that call a cut name: ${say(h.calls)}\nOld lines that read from one: ${say(h.reads)}`);
 }
