@@ -2,7 +2,7 @@
 
 - Kind: Guide
 
-On this list: 27 old checks. Each still passes, and sees less than it did before a piece of the Studio moved. The Studio itself is not touched by this: it is what nobody would notice if it broke. The list is made from `docs/reference/checks-that-hold-less.md`, never typed here.
+On this list: 26 old checks. Each still passes, and sees less than it did before a piece of the Studio moved. The Studio itself is not touched by this: it is what nobody would notice if it broke. The list is made from `docs/reference/checks-that-hold-less.md`, never typed here.
 
 ## The list
 
@@ -29,7 +29,6 @@ On this list: 27 old checks. Each still passes, and sees less than it did before
 | **test_portal** | That nothing opens a new tab of the browser: the moved speaker is not looked through. | Step 37 | When the rest of the shell has moved and the check reads `packages/ground-words/src/speak.ts` too. | Step 145 |
 | **test_presenting** | That the show moves by the one rule of touch, and keeps no rest and no spotlight of its own: the show's moved words are not looked through. | Step 37 | When the rest of the show has moved and the check reads `packages/ground-words/src/present-words.ts` too. | Step 127 |
 | **test_rails** | That the chart's engine makes no rail of its own: what asks a figure once and the lines as columns are not looked through. | Step 41 | Line 101 also read `ledger.ts` and `columns.ts` of `packages/ground-counting/src/`, and their made scripts `widgets-ledger-figure-asked-once.js` and `widgets-columns-lines-added.js` of `old-studio/templates/views/lib/`. | Step 42 |
-| **test_shrink** | That every script of the page can be made short: a made script is let through and stays long. Read and measured, no fault laid in. | Step 30, and every move since | When the page builder that shortens is written again, or it follows a made script. | Step 165 |
 | **test_slice** | That the show has no second rule for how a dashboard is laid: the show's moved words are not looked through. | Step 37 | When the rest of the show has moved and the check reads `packages/ground-words/src/present-words.ts` too. | Step 127 |
 | **test_slice** | That an older way to finish a chart stays deleted: what asks a figure once and the lines as columns are not looked through. | Step 41 | Line 78 also read `ledger.ts` and `columns.ts` of `packages/ground-counting/src/`, and their made scripts `widgets-ledger-figure-asked-once.js` and `widgets-columns-lines-added.js` of `old-studio/templates/views/lib/`. | Step 42 |
 | **test_tables** | That the chart's engine has no second rule of a drawn table: what asks a figure once and the lines as columns are not looked through. | Step 41 | Lines 26 and 55 also read `ledger.ts` and `columns.ts` of `packages/ground-counting/src/`, and their made scripts `widgets-ledger-figure-asked-once.js` and `widgets-columns-lines-added.js` of `old-studio/templates/views/lib/`. | Step 42 |

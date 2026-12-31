@@ -128,3 +128,6 @@ A big one, hard to undo or long discussed, has a page with its reasons in `docs/
 92. 31 December 2026: two parts of the full walk are red on `main` because the walk's own helper is behind (the app is right). It is mended at the end of stage 3, before the stage's walk, not now: "End of stage". It is step 312.
 93. 31 December 2026, by the coordinator, told to the owner: the lines that say how TEXT writes a figure (row 7 of the first move of figures)
     stay inside the formula engine in `packages/ground-formulas`, not in `packages/ground-figures` as the plan named: only the engine uses them, and two parts would have handed each other their rules in a ring.
+94. 31 December 2026: how many workers build at once is the coordinator's to decide, up to the five `CLAUDE.md` allows: "Whenever it is safe to run 5 worker sessions, go ahead with 5. You said it is riskier now, so I'm leaving it to your decision".
+    Safe means: no move starts before the one it waits for is merged, and no two workers are in the same files. Today that gives two or three. `CLAUDE.md` is not changed: "Do not change anything in CLAUDE.md."
+    No line of `CLAUDE.md` is proposed to him, for decision 89 neither, unless he asks.
