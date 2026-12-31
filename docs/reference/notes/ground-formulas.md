@@ -118,3 +118,44 @@ Only what is new beside the first move above. The engine itself is the second pu
 - Old and new beside each other, each a whole canvas with the clock and the chance held still: made-up formulas over every function, and made-up questions to every pick and every explanation.
 - **Formulas made by a table of what each function takes** reach far more than formulas made at random: seven of ten of those answered a mistake. For the picks, the cards themselves write the formulas.
 - Every number, text, sign and condition was broken by itself, and one question kept for each break that is seen. A break in what is worked out once, as the piece is made, is seen only when it is made anew for each break.
+
+## Move 2 of 3 (step 45), its second pull request: the engine
+
+Only what is new beside the two chapters above.
+
+### What moved, and what stays
+
+| What | Where it is now | Goes with |
+|---|---|---|
+| **The engine** (`formula.js`): a formula read and worked out, its references said anew as cells move, 247 of the old file's 309 statements | `packages/ground-formulas/src/formula.ts`, one closed function `formulaEngine(ask)`. In the made script of the sheet's rules, `cells-table-rules.js` | |
+| **How TEXT writes** (`TONGUES` to `fText`), row 7 of the first move of figures, whose home was to be `ground-figures` | Inside the engine: only the engine uses it, and it answers with the engine's own mistakes | |
+| **A term that names another source or tab** | Still in `formula.js` | Step 54 |
+| **A file's formula taken in, why one keeps the file's figure, the language a workbook writes its months in** | Still in `formula.js` | Step 47 |
+
+- `formula.js` makes the engine once, as it loads, and hangs each name of `PORTAL.formula` in the old order. No script file and no name of the bridge was added. No row of `RULED` changed: `cells-table-rules.js` is one of its nine.
+- **The two stretches that stay ask the engine through `inner`**, and the engine asks the first of them (`farOf`, `areaOf`, `farHome` …), handed in as it is made. Step 54 brings that stretch into the part, or hands it in from its own.
+
+### What the next one has to know
+
+- **What is given another value later stands in one object both sides look at** (`at`: `host`, `read`), never in a copy. No rule pays a call for it.
+- **Never hand in the shared name whole, not even as "what stands on the page"** (`there: G.PORTAL`). It works, and the bridge's list then no longer says who asks for `ingest`, `late` and `cells`: the step that moves one of them would not be warned.
+  Look at what *left* the list, not only at what came: `git diff origin/main -- docs/reference/what-goes-through-the-bridge.md`. The three are questions by name now (`units`, `late`, `rules`).
+- **A made-up question can miss a rule and say nothing.** "Carried" was handed its box as a list where the rule wants named edges: 878,000 questions, and not one reached that rule's own lines. Note which places a question reaches, and read what no question reaches.
+- **A control before the count.** A comparison of living sheets asked the size of a sheet the wrong way, looked at no cell, and said "none different" 68,000 times. Lay one fault into the new side first and see it found.
+- **What a source gives (its columns, its cells) is made anew for every question**: the engine keeps what it has looked up with the very object, and the count of cells looked at then depends on the order of the questions.
+- **A rule that stops by its own fault throws again later, on purpose** (`fBroke`), and that ends a test process. No kept question may lead there.
+- **The notes in the old lines carry steps, decisions and quoted words.** They were taken out by a program that compares the code before and after, word by word.
+
+### How it was proved
+
+- The programs of the first worker (two comments on pull request 132) cut and typed it. The proof is another program: every statement of `main`'s own file is found by its name on one side or the other, and each word that differs is printed. 268 of 295 are the same, 27 differ by what is handed in and by nothing else.
+- What is handed over once is never given another value later: a program that reads the scopes looked at each of the 38 names.
+- Old and new beside each other: formulas over all 315 functions; the engine's other rules; stories of acts on a living sheet, with what each cell shows and how many cells were looked at; the calendar and the clock in eight time zones, half hour by half hour about each change of the clock.
+
+### Which old checks need what
+
+- **They load `formula.js` before `cells-table-rules.js`**: the order turns, for `formula.js` makes the engine as it loads. Nine check programs, `sourcekit.mjs` (which four more use) and `make-namesdoc.mjs`. Whoever reads the canvas itself has the made script before it already.
+- **They look for the engine in the text of the sheet's made script, and must not find it**: `check-cells` line 63 and `test_no_second_formula_engine` read the sheet's own files instead.
+- **They look for a line of the engine in the old file**: `test_cells`, `test_daycases`, `test_morefns`, `test_srctabs` read `formula.ts` too.
+- **They look for a sign or a rule by its letters**: `test_canvas` line 438 (a currency's sign) reads `formula.ts` itself, for a made script writes such a sign as a code. A search for a name with its bracket or its `=` lets a type stand between (`function f<T>(`, `var X: T =`): nine faults of the reviewer stayed green without that.
+- **A helper of the tests counts as an older check** (`tools/old-checks.mjs` holds every file in a folder `test/`): `engine-stands-in.ts` had to change with the engine, and that is named and decided before it is changed, as a test is. Ask the program first: `node tools/old-checks.mjs`.

@@ -20,7 +20,7 @@ const GONE = `
   for (const k of ['any', 'withResolvers']) delete Promise[k];
   for (const k of ['WeakRef', 'FinalizationRegistry', 'AggregateError', 'structuredClone']) delete globalThis[k];
 `;
-const NEWER = [/\?\.[A-Za-z_$[(]/, /\?\?/, /\|\|=|&&=/, /\bstatic\s*\{/, /[^\w$]#[a-z]\w*/, /\bimport\(/, /\bawait\b/, /\(\?<[=!]/, /\bhasOwn\b/];
+const NEWER = [/\?\.[A-Za-z_$[(]/, /\?\?/, /\|\|=|&&=/, /\bstatic\s*\{/, /[^\w$"]#[a-z]\w*/, /\bimport\(/, /\bawait\b/, /\(\?<[=!]/, /\bhasOwn\b/];
 
 test('every carried file has its made script here', () => {
   assert.deepEqual(made.map((f) => f.file.split(path.sep).join('/')).sort(), under(CARRIED).filter((f) => f.endsWith('.ts')).map((f) => f.split(path.sep).join('/').replace(/\.ts$/, '.js')).sort());

@@ -435,7 +435,7 @@ class Canvas(unittest.TestCase):
         self.assertIn('{ k: "sort", by: [{ c: c, down: !!down }] }', editor)
         self.assertNotRegex(editor, r"function tb(Sum|Total|Format|Series)\(")            # the screen keeps no rule of its own for a total, a format or a series
         # no currency's sign is typed: the app's one rule gives it (a sign that is no currency's stands in where none is given)
-        for text in (canvas, rules, *(p.read_text(encoding="utf-8") for p in sorted((ROOT.parent / "packages").glob("ground-*/src/cells*.ts"))), editor, pptx):
+        for text in (canvas, rules, *(p.read_text(encoding="utf-8") for p in sorted((ROOT.parent / "packages").glob("ground-*/src/cells*.ts"))), (ROOT.parent / "packages" / "ground-formulas" / "src" / "formula.ts").read_text(encoding="utf-8"), editor, pptx):
             self.assertEqual(re.findall("[\u20ac\u00a3\u00a5]", text), [])
         self.assertIn("ask.page.sign()()", rules)
         self.assertIn("sign: function () { return G.PORTAL.sign; }", canvas)

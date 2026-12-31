@@ -11,6 +11,15 @@ export type One = number | string | boolean | null | Tick | Failed;
 export interface Several { g: One[][]; core?: One[][]; high?: number; wide?: number; [kept: string]: Loose }
 // A formula read into a tree: `k` says of what kind a piece is.
 export interface Tree { k: string; [more: string]: Loose }
+// A cell as a formula names it: its row and column from 0, whether a `$` holds each; `all`: the end of a whole column or of whole rows.
+export interface Ref { r: number; c: number; ar?: boolean; ac?: boolean; all?: Loose; [more: string]: Loose }
+// A box of cells: its first and last row, its first and last column.
+export type Box = [r0: number, r1: number, c0: number, c1: number];
+// Where lines went, in order: the lines from..to, as numbered before, now stand `by` further on (null: gone); `still`: every line left keeps its order.
+export type Moves = ([from: number, to: number, by: number | null])[] & { still?: Loose };
+// How a formula's references are said anew: the new words of one, or of a range's two ends (null: as it stands).
+export type SayOne = (ref: Loose, own?: Loose) => string | null;
+export type SayTwo = (a: Loose, b: Loose, tokens?: Loose, at?: Loose) => string | null;
 // How a value is worked out of a piece of the tree.
 export type Work = (x: Tree | Failed) => Loose;
 // How large an answer can be at the most: rows, columns.

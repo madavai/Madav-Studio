@@ -39,7 +39,8 @@ test('what is given another value while the page runs is taken back by nobody: i
 });
 test('a downloaded file carries no line of the half it leaves out', () => {
   const names = [...leftOut.matchAll(/^ {2}function (\w+)\(/gm)].map((x) => x[1]!); assert.ok(names.length > 100);
-  assert.deepEqual(names.filter((n) => new RegExp(`^ {4}function ${n}\\(`, 'm').test(made)), []);
+  const own = made.replace(/\n {2}\/\/ packages\/ground-formulas\/src\/formula\.ts\n[\s\S]*?(?=\n {2}\/\/ packages\/)/, ''); assert.ok(own.length < made.length, 'the formula engine, which stands in the same script, has names of its own');
+  assert.deepEqual(names.filter((n) => new RegExp(`^ {4}function ${n}\\(`, 'm').test(own)), []);
   const inFile = page(true).cells; for (const n of ['draws', 'plan', 'tables', 'totals', 'trial', 'ahead', 'ties']) { assert.equal(typeof X[n], 'function', n); assert.equal(inFile[n], undefined, n); }
   assert.equal(inFile.shows(inFile.sheet({ rows: [[{ t: '2' }, { t: '', fm: '=A1*3' }]], pc: 1 }), 0, 1), '6');
 });
