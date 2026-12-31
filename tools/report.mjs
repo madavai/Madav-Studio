@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 // The one page the owner reads, docs/status-report.html: the blueprint, the status, and the pages he asked for. Made from what the
 // project has written down: docs/blueprint.md, the decisions, the steps of the plan, the status files and docs/pages/. Never typed.
-//   node tools/report.mjs    makes the page anew
+//   node tools/report.mjs    makes the page anew, and the page of the rows that stayed (tools/rows-that-stayed.mjs)
 // The look and the frame stand in tools/report/ and are the same in every project. The shape check calls reportProblems.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DIR, names, part, stages, steps } from './plan.mjs';
+import { allRows, inPart, ROWS, rowsPage } from './rows-that-stayed.mjs';
 
 export const REPORT = 'docs/status-report.html';
 const BLUEPRINT = 'docs/blueprint.md';
@@ -103,14 +104,15 @@ function fromSteps(all) {
   const open = (c) => said(part(c.text, 'Still open'));
   const wishes = all.filter((c) => c.state === 'Wish' && c.when !== 'Later');
   const ready = wishes.filter((c) => !open(c) && /^- Agreed: \d/m.test(c.text));
-  const done = all.filter((c) => c.state === 'Done');
+  const done = all.filter((c) => c.state === 'Done'), some = done.filter(inPart);
+  const half = !some.length ? '' : ` ${done.length === 1 ? 'It is' : some.length === 1 ? '1 of them is' : `${some.length} of them are`} done in part: rows of ${some.length === 1 ? 'it' : 'them'} stayed behind.`;
   const which = (some) => (some.length === 1 ? `step ${some[0].number}: ${inline(some[0].title)}` : some.length < 5 ? `steps ${inWords(some)}` : `${some.length} steps`);
-  const named = (some, more) => `<ul class="doc-gap-s">${some.slice(0, 12).map((c) => `<li class="doc-small"><b>Step ${c.number}: ${inline(c.title)}</b>${more ? ` ${inline(more(c))}` : ''}</li>`).join('')}${some.length > 12 ? `<li class="doc-small">and ${some.length - 12} more</li>` : ''}</ul>`;
+  const named = (some, more) => `<ul class="doc-gap-s">${some.slice(0, 12).map((c) => `<li class="doc-small"><b>Step ${c.number}: ${inline(c.title)}</b>${inPart(c) ? ' (Done in part)' : ''}${more ? ` ${inline(more(c))}` : ''}</li>`).join('')}${some.length > 12 ? `<li class="doc-small">and ${some.length - 12} more</li>` : ''}</ul>`;
   const first = (t) => (t ?? '').split('\n').find((l) => l.trim())?.replace(/^[-*] /, '') ?? '';
   return [
     ...wishes.filter(open).map((c) => ({ t: `A question about step ${c.number}: ${inline(c.title)}`, s: blocks(open(c)), o: [] })),
     ...(ready.length ? [{ t: ready.length === 1 ? `Start ${which(ready)}` : `Start ${which(ready)}?`, s: `<p class="doc-small">Agreed with you. Nothing is built before you say so.</p>${named(ready)}`, o: [], say: `Start building step${ready.length > 1 ? 's' : ''} ${inWords(ready)}.` }] : []),
-    ...(done.length ? [{ t: done.length === 1 ? `Approve ${which(done)}` : `Approve ${which(done)}?`, s: `<p class="doc-small">Tried by somebody who did not build them. Say which ones are not right.</p>${named(done, (c) => first(part(c.text, 'Good looks like')))}`, o: [], say: `Approved: step${done.length > 1 ? 's' : ''} ${inWords(done)}.` }] : []),
+    ...(done.length ? [{ t: done.length === 1 ? `Approve ${which(done)}` : `Approve ${which(done)}?`, s: `<p class="doc-small">Tried by somebody who did not build them. Say which ones are not right.${half}</p>${named(done, (c) => first(part(c.text, 'Good looks like')))}`, o: [], say: `Approved: step${done.length > 1 ? 's' : ''} ${inWords(done)}.` }] : []),
   ];
 }
 
@@ -154,13 +156,13 @@ export function gather(root) {
     name: !project || project.startsWith('(') ? 'Project' : project,
     line: statuses.map((s) => section(s, 'In one line').replace(/\s*\n\s*/g, ' ')).filter(Boolean).map(inline).join(' '),
     waits: [...statuses.flatMap((s) => asked(section(s, 'Waiting for the owner'))), ...fromSteps(all)],
-    names: names(),
+    names: names(), rows: allRows(all)?.length ?? null,
     guide: CHAPTERS.map((_, k) => chapter(blueprint, k).split('\n').map((l) => GUIDE.exec(l)).filter(Boolean).map((m) => [m[1], inline(m[2])])),
     what: blocks(own(chapter(blueprint, 0))), finish: lines(1, 'It is finished when'), without: lines(1, 'Not in this version'), parts: blocks(under(2, 'The main parts')), always: lines(2, 'What is always true'),
     stages: plan.map((s) => ({ n: s.n, name: safe(s.name), steps: s.steps.map((c) => c.number) })),
     steps: all.map((c) => ({
       n: c.number, t: safe(c.title), stage: safe(c.stage ?? ''), when: c.when, waits: c.waits,
-      state: c.state === 'Wish' ? (said(part(c.text, 'Still open')) ? 'Question' : /^- Agreed: \d/m.test(c.text) ? 'Agreed' : 'Wish') : c.state,
+      state: c.state === 'Wish' ? (said(part(c.text, 'Still open')) ? 'Question' : /^- Agreed: \d/m.test(c.text) ? 'Agreed' : 'Wish') : c.state, part: inPart(c),
       what: html(c, 'What we agreed') || html(c, 'Agent understood'), open: /^None\.?$/i.test(said(part(c.text, 'Still open'))) ? '' : html(c, 'Still open'), good: html(c, 'Good looks like'), tried: html(c, 'Tried'), no: html(c, 'Turned down, and why'),
     })),
     decisions: [...maybe(at('docs/decisions.md')).matchAll(/^(\d+)\. ([^:\n]*\d{4}): (.+)$/gm)].map((m) => {
@@ -192,7 +194,8 @@ function kept(text) {
 }
 
 export function makeReport(root, now = new Date()) {
-  const all = steps(root);
+  const all = steps(root), rows = rowsPage(all);
+  if (rows) { fs.mkdirSync(path.join(root, PAGES), { recursive: true }); fs.writeFileSync(path.join(root, ROWS), rows); }
   const day = now.toISOString().slice(0, 10);
   const today = { day, done: all.filter((c) => ['Done', 'Approved'].includes(c.state)).length, all: all.filter((c) => c.state !== 'Dropped' && (c.when !== 'Later' || ['Building', 'Done', 'Approved'].includes(c.state))).length };
   const history = [...kept(maybe(path.join(root, REPORT))).history.filter((h) => h.day < day), today].slice(-60);
@@ -207,6 +210,9 @@ export function reportProblems(root) {
     if (!/^[a-z0-9-]+\.md$/.test(f)) out.push(`${PAGES}/${f}: only pages to read stand here, as <name>.md in small letters`);
     else if (!/^# \S/.test(read(path.join(root, PAGES, f)))) out.push(`${PAGES}/${f}: its first line must be "# <title>"`);
   }
+  // The list of rows is what the steps give today, as this page is. Where no step has rows, a page left behind says so too.
+  const rows = rowsPage(steps(root)), list = maybe(path.join(root, ROWS));
+  if (rows ? list !== rows : list) out.push(rows ? `${ROWS} is behind what the steps say: run node tools/report.mjs` : `${ROWS}: no step has the heading "### Rows that stay" any more. Remove this page.`);
   const file = path.join(root, REPORT);
   if (!fs.existsSync(file)) return steps(root).length ? [...out, `${REPORT} is missing: run node tools/report.mjs, and update the owner's link (the skill status-report)`] : out;
   const text = read(file);
