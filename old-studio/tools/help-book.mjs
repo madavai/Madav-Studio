@@ -8,7 +8,7 @@ export const SRC = read("templates", "help.js"), RAW = JSON.parse(read("template
 const ctx = { window: {} }; vm.createContext(ctx); vm.runInContext(SRC, ctx);
 export const H = ctx.window.PORTAL.help;
 export const BOOK = H.take(RAW);
-const LANGS = read("templates", "shell", "languages.js") + read("..", "packages", "ground-words", "src", "tcards-french-spanish-words.ts") + read("..", "packages", "ground-words", "src", "tguide-sentences-search-words.ts") + read("templates", "fwords.js") + read("..", "packages", "ground-words", "src", "fhow-sentences-parts-remedies.ts") + read("..", "packages", "ground-words", "src", "sourceout-sentences-french-spanish.ts") + read("..", "packages", "ground-words", "src", "sourcepaper-sentences-french-spanish.ts");      // a part read after the first screen hands its own words in (`PORTAL.shell.lang.more`, step TE3)
+const LANGS = read("..", "packages", "ground-words", "src", "languages.ts") + read("..", "packages", "ground-words", "src", "tcards-french-spanish-words.ts") + read("..", "packages", "ground-words", "src", "tguide-sentences-search-words.ts") + read("..", "packages", "ground-words", "src", "fwords.ts") + read("..", "packages", "ground-words", "src", "fhow-sentences-parts-remedies.ts") + read("..", "packages", "ground-words", "src", "sourceout-sentences-french-spanish.ts") + read("..", "packages", "ground-words", "src", "sourcepaper-sentences-french-spanish.ts");      // a part read after the first screen hands its own words in (`PORTAL.shell.lang.more`, step TE3)
 // a thing's word in a language, from the app's one word list: ["English", "French", "Spanish"]
 export function word(thing, lang) {
   if (lang === "en" || !lang) return thing;

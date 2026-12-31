@@ -52,7 +52,7 @@ class OpenDeck(unittest.TestCase):
         import re
         src = read("templates", "deckread.js")
         words = re.findall(r'\b\w+: "((?:[^"\\]|\\.)+)"', read("..", "packages", "ground-words", "src", "deckread-sentences-left-out.ts"))
-        lang = read("templates", "shell", "languages.js")
+        lang = read("..", "packages", "ground-words", "src", "languages.ts")
         self.assertGreater(len(words), 24)
         for w in words:
             self.assertIn('["%s"' % w, lang, w)

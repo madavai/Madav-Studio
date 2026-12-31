@@ -210,7 +210,7 @@ const engineOn = (c) => (c.kind === "follower" ? KINDF : KIND).filter((k) => (c.
 const said = (c) => (c.needs.thing[0] === "*" ? (c.kind === "follower" && ["x", "y", "fade"].includes(c.id.split(":")[1]) ? KINDF : KIND).map((k) => "block:" + k) : c.needs.thing);
 const off = reg.caps.filter((c) => c.kind === "follower" || c.kind === "then").filter((c) => J(said(c)) !== J(engineOn(c)));
 check(!off.length, "what each follower and Then says it acts on is what the engines let it act on", off.map((c) => c.id).join(" "));
-const LW = {}; for (const m of read("templates", "shell", "languages.js").matchAll(/\["((?:[^"\\]|\\.)*)", "((?:[^"\\]|\\.)*)", "((?:[^"\\]|\\.)*)"\]/g)) if (!LW[m[1]]) LW[m[1]] = [m[2], m[3]];
+const LW = {}; for (const m of read("..", "packages", "ground-words", "src", "languages.ts").matchAll(/\["((?:[^"\\]|\\.)*)", "((?:[^"\\]|\\.)*)", "((?:[^"\\]|\\.)*)"\]/g)) if (!LW[m[1]]) LW[m[1]] = [m[2], m[3]];
 const odd = reg.caps.filter((c) => LW[c.words.en.name] && (LW[c.words.en.name][0] !== c.words.fr.name || LW[c.words.en.name][1] !== c.words.es.name));
 check(!odd.length, "a capability's French and Spanish name is the app's own word where the app has one", odd.map((c) => c.id).join(" "));
 

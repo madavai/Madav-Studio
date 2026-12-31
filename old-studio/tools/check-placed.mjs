@@ -8,8 +8,8 @@ const ok = (yes, what, saw) => { console.log((yes ? "  ok    " : "  FAIL  ") + w
 const src = read("speak.js"), end = src.indexOf("  try { var l0 = "); if (end < 0) throw new Error("the languages' part of speak.js was not found");
 const kept = {}, g = { PORTAL: { shell: {}, words: (t) => t, company: { short: "Example", product: "Example" } }, FILE: false, I18N_SRC: new WeakMap(), hosts: {}, setTimeout, MutationObserver: class { observe() {} }, WeakMap, Set, Object,
   localStorage: { getItem: (k) => kept[k] || null, setItem: (k, v) => { kept[k] = v; }, removeItem: (k) => { delete kept[k]; } }, document: { documentElement: { setAttribute() {} }, body: null } };
-g.window = g; vm.createContext(g); vm.runInContext(src.slice(0, end), g);
-let placed = null; const give = g.PORTAL.shell.lang.give; g.PORTAL.shell.lang.give = (w, p, n, l) => { placed = l; give(w, p, n, l); }; vm.runInContext(read("languages.js"), g);
+g.window = g; vm.createContext(g); vm.runInContext(read("../shell-speak-rules.js"), g); vm.runInContext(src.slice(0, end), g);
+let placed = null; const give = g.PORTAL.shell.lang.give; g.PORTAL.shell.lang.give = (w, p, n, l) => { placed = l; give(w, p, n, l); }; vm.runInContext(read("languages.js") + read("../shell-words.js"), g);
 const L = g.PORTAL.shell.lang;
 // a text as it stands on the page, its element fitting `sel` alone; and a hover
 const text = (t, sel) => { const e = { nodeType: 1, nodeName: "SPAN", getAttribute: () => null, matches: (q) => !!sel && q.split(",").indexOf(sel) >= 0 }, n = { nodeType: 3, nodeValue: t, parentNode: e, parentElement: e }; L.root(n); return n.nodeValue; };

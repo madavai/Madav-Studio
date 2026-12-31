@@ -19,7 +19,7 @@ BAD = re.compile(r"(?i:\b(?:" + "|".join(ALLOW["brands"]) + r")\b)|\bOffice's|\b
 
 
 def tracked():
-    out = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split("\n")
+    out = subprocess.run(["git", "ls-files", ".", "../packages/*/src/*"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split("\n")
     return [f for f in out if f and not f.startswith(SKIP)]
 
 
@@ -35,6 +35,8 @@ class Names(unittest.TestCase):
                 text = (ROOT / f).read_text(encoding="utf-8")
             except (UnicodeDecodeError, FileNotFoundError, IsADirectoryError):
                 continue
+            if text.startswith("// Made by tools/bridge.mjs"):      # made from a part, whose own file is read above
+                continue
             for p in pats:
                 text = p.sub(" ", text)
             for k in keep:
@@ -49,7 +51,7 @@ class Names(unittest.TestCase):
         self.assertEqual(found, [], "a brand name outside tests/names_allowed.json:\n" + "\n".join(found[:60]))
 
     def test_every_allowed_sentence_is_used(self):
-        files = subprocess.run(["git", "ls-files", "templates", "engine", "functions", "data"], cwd=ROOT, capture_output=True,
+        files = subprocess.run(["git", "ls-files", "templates", "engine", "functions", "data", "../packages/*/src/*"], cwd=ROOT, capture_output=True,
                                text=True, check=True).stdout.split()
         src = "".join((ROOT / f).read_text(encoding="utf-8", errors="replace") for f in files)
         unused = [s for s in ALLOW["screen"] + ALLOW["names"] if s not in src]
