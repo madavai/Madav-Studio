@@ -12,7 +12,7 @@ It is for agents. The owner reads his own page, which takes "In one line" and "W
 ## In one line
 
 Stage 3, the ground is drawn out, is being built: 14 of its 35 moves are merged, seven of them on 31 December, with two cuts of the sheet; nothing a person sees has changed.
-The sheet's last cut passed its review and cannot merge: the page has grown heavier than an older check allows, and the decision is yours (below). The step that makes your list of checks whole is in review.
+The page had grown heavier than an older check allows; on your word its limit is 6,600 KB for now, and step 310 makes the moved scripts short again and puts it back. The sheet's last cut merges next; the step that makes your list of checks whole is in review.
 
 ## Which build
 
@@ -37,7 +37,7 @@ Model: `claude-fable-5-2`.
 
 ## Running
 
-Three workers build, one reviewer reviews, and one move waits for the owner; each `claude-opus-5-6` at `xhigh`. `main` is at `62647cc` and these papers.
+Four workers build and two reviewers review; each `claude-opus-5-6` at `xhigh`. `main` is at `62647cc` and these papers.
 
 - Step 309, the checks that hold less are made whole: branch `claude/step-309-the-old-checks-that-hold-less`, pull request 130 (draft, head `38eea06`), brief `docs/briefs/309-the-old-checks-that-hold-less-are-made-whole-again.md`, worker `session_01R7sWUM8UUvzJyb8T2QR1BW`.
   It named 68 places in 40 checks and changed none; 264 faults tried, none red on the code as it is. Its reviewer `session_01R7sWUKpj7Kbe49AJFzoqc1` (since 31 December, 11:23 UTC) decides each place and posts the comment; then the worker changes exactly those.
@@ -46,10 +46,13 @@ Three workers build, one reviewer reviews, and one move waits for the owner; eac
 - Step 45, the second move of Formulas: branch `claude/step-45-formulas-move-2-of-3`, brief `docs/briefs/045-formulas-move-2-of-3.md`, worker `session_01R7sWUMKwYnXAMmGuWuKtJV` since 31 December, 09:38 UTC.
   Its plan is accepted, in two pull requests: first `morefns`, `fillfns`, `fpicks` and `fhow`; the engine second, on the branch ending in `-2`, after the sheet's last cut is merged. The links do not go along.
   About 90 KB more on the page is taken; above about 120 KB it stops and reports. `values-alone.test.ts` allows the calendar and refuses the clock; its reviewer decides.
+  The first, pull request 132, is built (0 KB more before the first screen, 38 KB after) and in review: reviewer `session_01R7sWUKwe6EC5pnaB7HpcEq` since 31 December, 11:38 UTC. The engine would add 50 to 60 KB before the first screen as things are.
 - Both workers measure `beforeAppKB` (`tests/test_split.py`) and report it; neither changes the budget or the order of scripts.
 - Step 43, the sheet's third and last cut, pull request 125, head `052286a`: passed, both signatures given (the cut, and the third row of the first move of Words) by its reviewer `session_01R7sWULHQyBWy5LdeWb8hbx`; worker `session_01R7sWUKobQJgTHZDWE1DygY`.
-  **It does not merge**: GitHub is red and right, `test_split.py::test_the_page_under_its_budgets`, `beforeAppKB` 6,437.05 over 6,430 (`old-studio/tools/perf/budgets.json`). Measured: `03caa9d` 6,227.4; `main` 6,404.8 with 118 script files; this cut 119.
-  The owner is asked (below). Worker and reviewer are told and change nothing.
+  GitHub was red and right on it: `test_split.py::test_the_page_under_its_budgets`, `beforeAppKB` 6,437.05 over 6,430 (`old-studio/tools/perf/budgets.json`). Measured: `03caa9d` 6,227.4; `main` 6,404.8 with 118 script files; this cut 119.
+  The owner's answer (decision 91): the limit is 6,600 until step 310 is merged. The worker lays that one number in, the reviewer looks at that change alone, then GitHub green, then merge.
+- Step 310, the made scripts are shortened again: branch `claude/step-310-the-scripts-the-move-makes-are-shortened-again`, brief `docs/briefs/310-the-scripts-the-move-makes-are-shortened-again.md`; started once this paper is on `main`. It sends its plan first.
+  The cause, measured by the worker of step 45: `shrink.py` gives up on words the bridge's `carry` and the bundler write, so all 70 made scripts are unshortened; written the older way, 6,404.8 becomes 6,299.8 (size only, run in no browser).
   At its merge, for the papers: the review is kept in the coordinator's scratch file `review-125.md` and in the reviewer's report; five rows of the list come off (`test_canvas.py` icons, `test_cells.py` 125, `test_keptorder.py`, `test_merged.py`, `test_twice.py`),
   and the worker of the checks' step leaves those five alone;
   the old fault with `apartBy3` now stands in `packages/ground-sheet/src/cells-app-alone.ts`, lines 45 and 50, to be written on its step; the page of the move says eight files of the mark where there are nine, and still names that fault under `nobodyDeclares`.
@@ -112,18 +115,6 @@ Handed over by `session_01R7sWUJKD4cro9jt2mD1big` to `session_01R7sWUKkZaWXZGhYb
 - "Madav Studio coordinator handoff", `session_01R7sWUMReqX6dfR2455aK6p`, is the owner's own session for the old Studio: left alone.
 
 ## Waiting for the owner
-
-### The page has grown heavier than an older check allows
-
-An older check limits what must arrive before the Studio's first screen: 6,430 KB. Before stage 3 it was 6,227 KB; `main` is at 6,405 KB; the sheet's last cut lands at 6,437 KB and cannot merge. The formula engine adds about 90 KB more.
-The moves add weight because a script the bridge makes is not shortened, as the old ones are. Nothing a person sees is slower today. You once allowed 6,600 KB.
-
-- **Raise the limit to 6,600 KB now, and start a step that shortens the made scripts** (recommended). For: the moves go on today; the step brings the weight back down, and the limit goes back with it. Against: for some days the page is up to 3% heavier than the old limit.
-- **Hold the moves until the scripts are shortened**. For: the limit is never raised. Against: three moves wait, a day or more; the shortening changes every made script at once, while three moves are open.
-- **Raise the limit only**. For: the least work. Against: the weight stays and grows with every move; I advise against it.
-
-- The Studio's link: on 30 December he asked what is new in it (nothing a person sees, by design) and was offered a renewal with today's build, ahead of the rule (decision 56: after a stage has closed).
-  He has not answered, and nothing waits for it. On his yes: renew it as "The Studio's link" says in `docs/reference/how-the-move-goes.md`, "What every coordinator of the move does".
 
 ## Questions waiting for their step
 
