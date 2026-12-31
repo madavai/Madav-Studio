@@ -29,7 +29,7 @@ class TheKeptOrder(unittest.TestCase):
 
     def test_an_order_to_look_at_never_reaches_the_engine(self):
         """The engine is handed the columns as the sheet is kept, in one place; what a formula reads as in the order that shows is said by one function."""
-        text = read("templates", "cells.js")
+        text = read("templates", "cells.js") + read("..", "packages", "ground-sheet", "src", "cells.ts")
         self.assertEqual(text.count("F().live("), 2)      # the sheet's calculator and that of a question asked meanwhile, both of `source`
         self.assertEqual(text.count("  function fmSeen("), 1)
         self.assertEqual(text.count("  function toKept("), 1)

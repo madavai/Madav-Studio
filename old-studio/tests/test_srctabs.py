@@ -142,7 +142,7 @@ class BetweenSheets(unittest.TestCase):
         src = code(read("templates", "sources.js") + read("..", "packages", "ground-counting", "src", "sources-columns-changes-headings.ts"))
         self.assertEqual(len(re.findall(r"function formulasAll\(", src)), 1)
         self.assertIn("tabs: o.tabs", src)      # a tab its own source's tabs read stays a draft: the one rule of what draws on a source is told the tabs
-        cells = code(read("templates", "cells.js"))
+        cells = code(read("templates", "cells.js") + read("..", "packages", "ground-sheet", "src", "cells.ts"))
         for one in ("function area(", "function reread(", "s.rd"):
             self.assertIn(one, cells)
         shell = code(read("templates", "shell", "documents.js"))

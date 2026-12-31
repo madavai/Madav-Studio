@@ -22,6 +22,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 read = lambda *p: open(os.path.join(ROOT, *p), encoding="utf-8").read()
 code = lambda t: re.sub(r"^\s*//.*$", "", t, flags=re.M)
 RULES = code("\n".join(read("..", "packages", *p) for p in (("ground-figures", "src", "cells-figures-dates.ts"), ("ground-sheet", "src", "cells-cleaners.ts"), ("ground-sheet", "src", "cells-table-rules.ts"))))      # a table's rules, where they have moved
+SHEET = code(read("..", "packages", "ground-sheet", "src", "cells.ts"))      # and the sheet itself, the half a downloaded file carries
 
 
 class Cells(unittest.TestCase):
@@ -48,7 +49,7 @@ class Cells(unittest.TestCase):
 
     def test_no_second_formula_engine(self):
         for f in ("templates/cells.js", "templates/grid.js", "templates/gridsheet.js", "templates/sources.js", "../packages/ground-counting/src/sources-columns-changes-headings.ts", "templates/profile.js"):
-            t = code(read(*f.split("/"))) + (RULES if f == "templates/cells.js" else "")
+            t = code(read(*f.split("/"))) + (RULES + code(read("templates", "cells-table-rules.js")) if f == "templates/cells.js" else "")
             self.assertFalse(re.search(r"\bFNS\s*=|function fmTree|function tcalc", t), "%s holds a formula engine of its own" % f)
         self.assertIn("PORTAL.formula", code(read("templates", "cells.js")))
 
@@ -66,7 +67,7 @@ class Cells(unittest.TestCase):
     def test_a_sheet_cleans_nothing_by_itself(self):
         """step TE1b: what a sheet holds beyond words is cleaned by the table's one rule, and the lists a record keeps are named once"""
         cells = code(read("templates", "cells.js"))
-        own = cells[:cells.index("function tableRules(")]
+        own = SHEET + cells[:cells.index("function tableRules(")]
         for ask in ("TR().cellOf(", "TR().tkeys("):
             self.assertIn(ask, own)
         self.assertFalse(re.search(r"\bLIMITS\.(rows|cols)\b|\.fmt\(c\.f\)|function (nfOf|edgeOf|cvOf|flOf|dvOf|tkeys)\(", own), "a sheet reads no limit of a table's rows and columns and holds no cleaner of its own")
@@ -95,8 +96,8 @@ class Cells(unittest.TestCase):
     def test_the_acts_ask_the_tables_rules(self):
         """step TE1c: a sheet's acts and what a cell shows ask the table's rules; colour by value's facts stand in the rules file alone"""
         cells, slides = code(read("templates", "cells.js")), code(read("templates", "canvas", "slides.js"))
-        own = cells[:cells.index("function tableRules(")]
-        for ask in ("TR().tword(", "R.cvLit(", "R.sparkAt(", "TR().flTest(", "R.tgcell(", "TR().tmatch(", "TR().treplOne(", "R.nfOf(", "TR().edgeOf(", "C().order(", "G.PORTAL.grid.order(", "F().sorted("):
+        own = SHEET + cells[:cells.index("function tableRules(")]
+        for ask in ("TR().tword(", "R.cvLit(", "R.sparkAt(", "TR().flTest(", "R.tgcell(", "TR().tmatch(", "TR().treplOne(", "R.nfOf(", "TR().edgeOf(", "C().order(", "ask.page.grid().order(", "F().sorted("):
             self.assertIn(ask, own, "a sheet asks %s" % ask)
         self.assertFalse(re.search(r"localeCompare|Intl\.|toLocale|new RegExp\(", own), "a sheet has no order and no search of its own")
         self.assertIn("var sparkCols = TRULES.sparkCols;", slides)
@@ -106,7 +107,7 @@ class Cells(unittest.TestCase):
     def test_a_sheet_has_no_ceiling_and_no_sentence_of_one(self):
         """Step DA4a3 (the owner, 22 December 2026: "No ceiling, 250,000 fast"): the limit of 5,000 rows by 200 columns and its sentences are
         gone from the code, the three languages and the Help."""
-        self.assertFalse(re.search(r"\bLIMIT\b", code(read("templates", "cells.js")) + RULES), "PORTAL.cells holds no limit of a sheet's own")
+        self.assertFalse(re.search(r"\bLIMIT\b", code(read("templates", "cells.js")) + RULES + SHEET), "PORTAL.cells holds no limit of a sheet's own")
         for f in ("templates/grid.js", "templates/gridsheet.js", "templates/views/data.js", "templates/shell/documents.js", "templates/sources.js", "../packages/ground-counting/src/sources-columns-changes-headings.ts", "templates/shell/languages.js", "templates/help/manual.json"):
             t = read(*f.split("/"))
             self.assertFalse(re.search(r"cells\.LIMIT|X\.LIMIT|COPY_LIMIT|A sheet holds up to|larger than a sheet holds|ds-fig-limit|cp-why", t), "%s still carries the sheet's limit or its sentence" % f)
@@ -121,7 +122,7 @@ class Cells(unittest.TestCase):
         self.assertIn("X.more(", fn)
 
     def test_one_engine_works_a_sheet_out_when_asked(self):
-        f, cells = code(read("templates", "formula.js")), code(read("templates", "cells.js"))
+        f, cells = code(read("templates", "formula.js")), code(read("templates", "cells.js")) + SHEET
         self.assertIn("live: on(fmLive)", f)
         self.assertIn("moved: on(fmMoved)", f)
         self.assertRegex(f, r"function tcalc\(q\) \{\s*var R = [^\n]*\n\s*var go = function \(left\) \{ var K = fmLive\(", "the table's tcalc is the same rules, asked for every cell")
@@ -201,7 +202,7 @@ class Cells(unittest.TestCase):
     def test_a_figure_is_asked_of_its_cell(self):
         """step TE3b: where the cell is at hand its figure is `tfig`'s, so words under Text are no figure and a duration is one, whoever asks: no
         rule reads a cell's words by `tnum` past it; the ways to write a figure stand in the rules file alone"""
-        cells = code(read("templates", "cells.js")) + RULES
+        cells = code(read("templates", "cells.js")) + RULES + SHEET
         rest = [l.strip()[:120] for l in cells.split("\n") if re.search(r"\btnum\((c|x|q|y|cell|R\[i\]\[j\])\.t\)", l)]
         ok = ("function tfig(", "WORKS.kin =", "function isPerCol", "function tper", "var out: Read[] = []; for (var i = B[0]")
         self.assertEqual([l for l in rest if not l.startswith(ok) and "var k = c.nf && c.nf.k, x = k ===" not in l], [])
@@ -210,6 +211,7 @@ class Cells(unittest.TestCase):
         for f, t in self.scripts().items():
             if f not in ("templates/cells-table-rules.js", "templates/canvas/tabletools.js", "templates/canvas/sheetbook.js", "templates/tcards.js"):      # (sheetbook.js: the workbook's reader, moved out of tabletools.js by step WB1, not a line changed)
                 self.assertNotRegex(t, r"k === \"(acc|sci|frac|dur)\"", "%s decides how a figure is written" % f)
+        self.assertNotRegex(SHEET, r"k === [\"'](acc|sci|frac|dur)[\"']", "the sheet decides how a figure is written")
         self.assertEqual(len(re.findall(r"\bfunction laid\(", read("templates", "canvas", "tables.js"))), 1, "accounting and an angle are laid by one rule")
 
     def test_the_rules_file_is_read_with_the_canvas(self):
@@ -223,6 +225,7 @@ class Cells(unittest.TestCase):
         cells = code(read("templates", "cells.js"))
         top = cells[:cells.index("function tableRules(")] + cells[cells.index("G.PORTAL.cells = {"):]
         self.assertFalse(re.search(r"^  var [^\n]*\bG\.PORTAL\.(canvas|grid|formula)\b", top, flags=re.M), "its reads of the canvas, the formula engine and the grid stay lazy")
+        self.assertFalse(re.search(r"^  var (?:[^\n]*\bask\.(?:canvas|formula|page\.grid)\(|(?![^\n]*\bfunction\b)[^\n]*(?:\bask\.(?:rules|page\.\w+)\(|\b(?:C|F|TR)\(\)))", SHEET, flags=re.M), "and so do those of the half that has moved")
 
     # the table's rules that stand in the rules file (step TE1a): functions whose name is the table's alone, functions whose name other
     # parts of the page use for a thing of their own, and values
@@ -262,6 +265,8 @@ class Cells(unittest.TestCase):
             for f in sorted(src):
                 if f not in ("templates/cells-table-rules.js", "templates/canvas/tables.js", "templates/canvas/tabletools.js") and re.search(r"\bfunction %s\(" % name, src[f]):
                     out.append("%s holds a second %s" % (f, name))
+            if re.search(r"\bfunction %s\(" % name, SHEET):
+                out.append("packages/ground-sheet/src/cells.ts holds a second %s" % name)
         for name in self.T_VALUES:
             if not re.search(r"\b%s: (?:figures\.|cleaners\.|ask\.)?%s\b" % (name, name), rules) or len(re.findall(r"\b%s = TRULES\.%s\b" % (name, name), canvas)) != 1:
                 out.append("%s is not a value of PORTAL.cells.rules that the canvas reads there" % name)

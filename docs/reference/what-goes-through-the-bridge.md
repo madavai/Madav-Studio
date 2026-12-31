@@ -6,7 +6,7 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 ## The count
 
 - **572 names** hang on the shared name.
-- **572 are still asked for** by an old script: 559 by their own name, 13 because the name they hang under is. This is what shrinks as the parts move.
+- **572 are still asked for** by an old script: 563 by their own name, 9 because the name they hang under is. This is what shrinks as the parts move.
 - 508 are still offered by an old script, 58 have moved. Of those that moved, **58 go through the bridge today**.
 - 6 are offered by no script: the old page builder or a check writes them.
 
@@ -169,13 +169,13 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 | `editor` | `editor/files.js` | 16: `deckfind.js`, `editor/ends.js`, `helpview.js` and 13 more |
 | `endless` | `endless.js` | 8: `canvas/moving.js`, `editor/blocks.js`, `editor/stepgal.js` and 5 more |
 | `exact` | moved, was `exact.js` | 25: `blocks.js`, `canvas/renderer.js`, `cells.js` and 22 more |
-| `exact.S` | `exact.for-ground-counting.js` | 4: `filters.js`, `pivot.js`, `views/lib/widgets/columns.js` and 1 more |
+| `exact.S` | `exact.for-ground-counting.js` | 5: `cells.js`, `filters.js`, `pivot.js` and 2 more |
 | `exact.add` | `exact.for-ground-counting.js` | 19: `cells.js`, `filecut.js`, `filters.js` and 16 more |
-| `exact.counts` | `exact.for-ground-counting.js` | through its home: 25 |
-| `exact.of` | `exact.for-ground-counting.js` | through its home: 25 |
-| `exact.on` | `exact.for-ground-counting.js` | 1: `views/lib/widgets/lines.js` |
-| `exact.sum` | `exact.for-ground-counting.js` | through its home: 25 |
-| `exact.units` | `exact.for-ground-counting.js` | 1: `blocks.js` |
+| `exact.counts` | `exact.for-ground-counting.js` | 1: `cells.js` |
+| `exact.of` | `exact.for-ground-counting.js` | 1: `cells.js` |
+| `exact.on` | `exact.for-ground-counting.js` | 2: `cells.js`, `views/lib/widgets/lines.js` |
+| `exact.sum` | `exact.for-ground-counting.js` | 1: `cells.js` |
+| `exact.units` | `exact.for-ground-counting.js` | 2: `blocks.js`, `cells.js` |
 | `eyelist` | `eyelist.js` | 3: `shell/shared.js`, `viewer.js`, `workspace.js` |
 | `farCame` | `views/lib/widgets/model.js` | 2: `views/sheet.js`, `workspace.js` |
 | `farCols` | `views/lib/widgets/model.js` | 2: `shell/templates.js`, `workspace.js` |
@@ -275,8 +275,8 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 | `glass` | `glass.js` | 5: `present/see.js`, `views/lib/slide.js`, `views/lib/widgets/heads.js` and 2 more |
 | `goal` | `views/lib/widgets/goal.js` | 11: `cells.js`, `tcards.js`, `viewer.js` and 8 more |
 | `grid` | `grid.js` | 12: `cells.js`, `editor/tables.js`, `editor/tabletools.js` and 9 more |
-| `grid.guesses` | `gridsheet.js` | 1: `views/data.js` |
-| `grid.sheet` | `gridsheet.js` | 1: `grid.js` |
+| `grid.guesses` | `gridsheet.js` | 2: `cells.js`, `views/data.js` |
+| `grid.sheet` | `gridsheet.js` | 2: `cells.js`, `grid.js` |
 | `gridWith` | `views/lib/widgets/model.js` | 1: `workspace.js` |
 | `handle` | `handle.js` | 2: `views/lib/widgets/forms.js`, `workspace.js` |
 | `headDraw` | `views/lib/widgets/headdraw.js` | 6: `viewer.js`, `views/lib/widgets/heads.js`, `views/lib/widgets/markmenu.js` and 3 more |
@@ -294,7 +294,7 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 | `ideabox` | `ideabox.js` | 6: `editor/ideas.js`, `shell/documents.js`, `shell/shared.js` and 3 more |
 | `ideas` | `ideas.js` | 6: `editor/ideas.js`, `ideabox.js`, `views/lib/widgets/hand.js` and 3 more |
 | `ingest` | `ingest.js` | 16: `bringin.js`, `cells.js`, `formula.js` and 13 more |
-| `ingest._ws` (only where its home stands) | `shell/settings.js` | through its home: 16 |
+| `ingest._ws` (only where its home stands) | `shell/settings.js` | 1: `cells.js` |
 | `inplace` | `inplace.js` | 17: `editor/dash.js`, `editor/gestures.js`, `editor/head.js` and 14 more |
 | `inserts` | `views/lib/widgets/inserts.js` | 6: `editor/head.js`, `shell/documents.js`, `sources.js` and 3 more |
 | `join` | `join.js` | 7: `editor/head.js`, `shell/decks.js`, `shell/slides.js` and 4 more |

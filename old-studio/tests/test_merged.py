@@ -16,7 +16,7 @@ class Merged(unittest.TestCase):
         reader = (ROOT / "templates" / "ingest.js").read_text(encoding="utf-8")
         self.assertEqual(reader.count("function coveredIn("), 1, "which rows a merged cell covers is found in one place")
         self.assertEqual(reader.count("coveredIn("), 5, "its note, itself, and who asks: it is asked by the reader of a file and of a Save, and by the sheet kept beside a record")
-        cells = (ROOT / "templates" / "cells.js").read_text(encoding="utf-8")
+        cells = "".join(p.read_text(encoding="utf-8") for p in (ROOT / "templates" / "cells.js", ROOT.parent / "packages" / "ground-sheet" / "src" / "cells.ts"))
         self.assertEqual(cells.count("function says1("), 1, "what a covered cell says on a data source's sheet is one rule")
 
     @unittest.skipUnless(shutil.which("node"), "Node is not installed")

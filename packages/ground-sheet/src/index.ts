@@ -3,3 +3,4 @@ export { cellsCleaners, type CleanersAsk, type Edge, type Filter, type Limits, t
 export {
   cellsTableRules, type Asked, type Cover, type FromCanvas, type Group, type Groups, type Hidden, type Lit, type Match, type Shown, type TableAsk, type Value,
 } from './cells-table-rules.ts';
+export { cellsSheet, type Act, type Band, type Box, type Change, type Selection, type Sheet, type SheetAsk, type Worn } from './cells.ts';
