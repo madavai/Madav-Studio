@@ -6,6 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { helpers } from './move-helpers.mjs';
 import { DIR, names, part, stages, steps } from './plan.mjs';
 import { allRows, inPart, ROWS, rowsPage } from './rows-that-stayed.mjs';
 
@@ -179,18 +180,19 @@ export function gather(root) {
 }
 
 // The whole page in one file: it opens on any computer and phone, and loads nothing from outside.
-export function reportText(root, asof, history) {
+// counts: the helpers of the move (tools/move-helpers.mjs), counted when the page was made.
+export function reportText(root, asof, history, counts = null) {
   const file = (f) => fs.readFileSync(path.join(LOOK, f));
   const b64 = (f, kind) => `data:${kind};base64,${file(f).toString('base64')}`;
   const theme = read(path.join(LOOK, 'theme.css')).replace(/url\("(fonts\/[\w-]+\.woff2)"\)/g, (_, f) => `url("${b64(f, 'font/woff2')}")`);
-  const data = JSON.stringify({ asof, history, ...gather(root) }).replace(/</g, '\\u003c').replace(/[\u2028\u2029]/g, ' ');
+  const data = JSON.stringify({ asof, history, helpers: counts, ...gather(root) }).replace(/</g, '\\u003c').replace(/[\u2028\u2029]/g, ' ');
   const put = { '/*THEME*/': theme, '<!--ICONS-->': read(path.join(LOOK, 'icons.svg')), '/*WORDMARK*/': b64('wordmark.png', 'image/png'), '/*MARK*/': b64('m.png', 'image/png'), '/*DATA*/': data };
   return read(path.join(LOOK, 'page.html')).replace(/\/\*(?:THEME|WORDMARK|MARK|DATA)\*\/|<!--ICONS-->/g, (k) => put[k]);
 }
-// What the last report kept: when it was made, and the score of each day. Read also out of a file two branches both changed.
+// What the last report kept: when it was made, the score of each day, and the helpers of the move as they were counted then. Read also out of a file two branches both changed.
 function kept(text) {
-  const all = [...text.matchAll(/\{"asof":"([^"]*)","history":(\[[^\]]*\])/g)].map((m) => { try { return { asof: m[1], history: JSON.parse(m[2]) }; } catch { return null; } }).filter(Boolean);
-  return all.sort((a, b) => b.history.length - a.history.length)[0] ?? { asof: '', history: [] };
+  const all = [...text.matchAll(/\{"asof":"([^"]*)","history":(\[[^\]]*\])(?:,"helpers":(\{[^{}]*\}|null))?/g)].map((m) => { try { return { asof: m[1], history: JSON.parse(m[2]), helpers: JSON.parse(m[3] ?? 'null') }; } catch { return null; } }).filter(Boolean);
+  return all.sort((a, b) => b.history.length - a.history.length)[0] ?? { asof: '', history: [], helpers: null };
 }
 
 export function makeReport(root, now = new Date()) {
@@ -200,7 +202,7 @@ export function makeReport(root, now = new Date()) {
   const today = { day, done: all.filter((c) => ['Done', 'Approved'].includes(c.state)).length, all: all.filter((c) => c.state !== 'Dropped' && (c.when !== 'Later' || ['Building', 'Done', 'Approved'].includes(c.state))).length };
   const history = [...kept(maybe(path.join(root, REPORT))).history.filter((h) => h.day < day), today].slice(-60);
   const asof = `${now.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}, ${now.toISOString().slice(11, 16)} UTC`;
-  fs.writeFileSync(path.join(root, REPORT), reportText(root, asof, history));
+  fs.writeFileSync(path.join(root, REPORT), reportText(root, asof, history, helpers(root)));
 }
 
 export function reportProblems(root) {
@@ -217,7 +219,8 @@ export function reportProblems(root) {
   if (!fs.existsSync(file)) return steps(root).length ? [...out, `${REPORT} is missing: run node tools/report.mjs, and update the owner's link (the skill status-report)`] : out;
   const text = read(file);
   const old = kept(text);
-  if (!out.length && text !== reportText(root, old.asof, old.history)) out.push(`${REPORT} is behind what the project says: run node tools/report.mjs, and update the owner's link (the skill status-report)`);
+  // The helpers' numbers are those of the moment it was made, as its date is: a worker's move changes them, and a worker never touches this page.
+  if (!out.length && text !== reportText(root, old.asof, old.history, old.helpers)) out.push(`${REPORT} is behind what the project says: run node tools/report.mjs, and update the owner's link (the skill status-report)`);
   return out;
 }
 
