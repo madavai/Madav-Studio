@@ -47,6 +47,11 @@ Five workers, started on 31 December 2026, 05:08 UTC, from `main` at `3034b7c`. 
 - Step 306, the reading of every changed old check and the list of those that hold less: branch `claude/step-306-every-old-check-that-holds-less`, brief `docs/briefs/306-every-old-check-that-holds-less-stands-on-one-list.md`, `xhigh`, worker `session_01R7sWUMH8drZairBt7D1vbd`.
 - Step 307, the mend of the helpers' count (it must go down and reach zero, and no stale number may reach `main`): branch `claude/step-307-the-move-s-temporary-helpers-2`, brief `docs/briefs/307-the-move-s-temporary-helpers-are-counted-on-the-st.md`, `high`,
   worker `session_01R7sWUN3BmTcwA5peyqNWdE`.
+- What was decided on the plans of 31 December, 05:15 UTC, each plan accepted:
+  the sheet's third cut is a second made script with a tag of its own, which only the page takes (118 script files of 120); the two tables of sentences move with it, a last commit signed apart; its name joins `RULED` and `tools/move.mjs` line 28;
+  the `apartBy3` line leaves `nobodyDeclares` and the fault is thrown the same from its new place (to be written on its step); `tools/doors.test.mjs` lines 166 and 212 wait for the reviewer.
+  Formulas: all seven rows by hand, rows 1 and 2 in part; row 6 may join the made script `sources.js` already asks, if the program takes a carried file of two parts as it is and the two parts do not bring each other in.
+  Counting: no row stays whole; of rows 5 and 6 a few names that draw or remember stay. It runs `test_budgets.py` whole, since the chart engine is asked on every draw.
 - Merged on 31 December: the second move of Counting (pull request 113), the rows that stayed and the helpers' counts (111), the switchboard (110), the last three moves of Words (115), the second cut of the sheet (116). Their workers and reviewers are archived, those of 116 with these papers.
 - One nudge of a slide counts 29,773 on `main`; an older check holds 30,000. A scroll through data counts 83,392 since the sheet's second cut. Every move says what it adds.
 - The rows of `shell/speak.js` and `shell-words.js` in `where-every-file-goes.md` name `apps/studio` as their home: a reviewer's advice, in no decision; the coordinator confirms it against the plan's rows of the shell, or asks the owner.
