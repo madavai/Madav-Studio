@@ -120,14 +120,15 @@ uses screen.js: say
   `old-studio/engine/state-views-lib-widgets.txt` names them. `model.js` reaches it in other functions through `PORTAL.kpiLiveOf()` and `PORTAL.kpiLive`: the field `stateBy` in the script's row names those two ways, and what is put and read by them is counted.
   Six places stand at the foot, with file and line: line 211 of `model.js` hands `LIVE` out, and `standing.js` puts field names together. Every field has a file that puts it. Other scripts reach it too: who, says the bridge's list under `kpiLive` and `kpiLiveOf`.
 - **A "set by" says that a name is given another value, not that what lies in it is changed**: `layout[x] = d` or `EXPORT[id] = …` of another file stands in its door as a use alone.
-- **One such name is known**: `cells.js`, a part of the canvas, uses `apartBy3`, which nobody there declares. It is an old fault, mended after the move (step 293). It stands under `nobodyDeclares` in the one list, with its step.
+- **One such name was known**: the sheet used `apartBy3`, which nobody declares. It is an old fault, mended after the move (step 293).
+  With the sheet's third cut it left `cells.js` and `nobodyDeclares` in the one list, which is empty now; the moved code keeps the same error at the same moment (`packages/ground-sheet/src/cells-app-alone.ts`, lines 45 and 50).
   The check passes over what stands there, and is red for a line that is no longer true: the line goes out with the mend.
 - **The show starts and ends in two files.** `start` in `show.js` fills what `stop` in `shapes.js` empties (`on`, `solo`, `soloL`, `DE`, `auto`, `bar`, `ctl`, `nav`), which is why so many names of `present.js` are "set by" another file: 41 names, in 60 lines.
   Whoever takes the first of its files out decides who keeps the running show. Five names stand in `show.js` and only `shapes.js` uses them (`armT`, `gLater`, `lock`, `playFrom`, `playT`).
 - **A door does not say who writes a field of an offered thing.** In the show: `show` (by `pview.js`, `map.js`, `shapes.js`, `export.js`), `PG` (`paper.js`), `parts` (`pages.js`, `deck.js`), `built` (`shapes.js`), `ctl` (`show.js`) and `PAGES` (`export.js`).
   Also in the show: `stage` (written by `deck.js` and `pages.js`); `byStep`, which `shapes.js` declares, `mode.js` pushes an address into and `shapes.js` reads, real state shared by two files;
   the rows of the flow and of the show's list (`sec`, `soloL` of `deck.js`), changed in place by `export.js` and `show.js`; and `S` (`PORTAL.shell`, declared in `deck.js`), on which `paper.js`, `shapes.js` and `export.js` hang their own functions.
-- **A door is no rule.** The page carries a mark of eight files that say what a formula answers (`RULED` in `engine/build/portal.py`; `formula.js` and `cells.js` are parts of the canvas), and a kept source is worked out anew when that mark changes.
+- **A door is no rule.** The page carries a mark of nine files that say what a formula answers (`RULED` in `engine/build/portal.py`; `formula.js` and `cells.js` are parts of the canvas), and a kept source is worked out anew when that mark changes.
   `portal.py` reads the eight without their door, so a door there changes neither the mark nor the page. A change below the door still does.
 - **What the doors of the canvas do not say** (steps 25 and 26; whoever takes out one of these files reads it here):
   - `formula.js` and `cells.js` are closed functions of their own, so their doors name nothing. They reach the canvas through `PORTAL.formula`, `PORTAL.cells` and `PORTAL.canvas`.
@@ -144,7 +145,7 @@ uses screen.js: say
 
 ### What a moving step has to know, beyond the bridge
 
-- **The mark of the rules.** The old page builder marks the rules by the text of eight files (`old-studio/engine/build/portal.py`, `RULED`: `exact.js`, `exact.for-ground-counting.js`, `ingest.js`, `formula.js`, `morefns.js`, `fillfns.js`, `cells.js`, `cells-table-rules.js`).
+- **The mark of the rules.** The old page builder marks the rules by the text of nine files (`old-studio/engine/build/portal.py`, `RULED`: `exact.js`, `exact.for-ground-counting.js`, `ingest.js`, `formula.js`, `morefns.js`, `fillfns.js`, `cells.js`, `cells-table-rules.js`, `cells-app-alone.js`).
   With a made script in the place of one of them the mark (`PORTAL.RULES`) changes, and a kept source is worked out anew when it is opened. The step that moves one of the eight decides on it.
 - **Asked by the walk alone.** Eight first-level names are asked for by no script but `workspace.js`, which walks over every name for its `keptRules`. They stay hung until it has moved.
 - **Asked by the old checks alone.** `judge`, `masters` and `newer` are asked for by no script of the page. The list does not read the old checks: the step that moves one of them looks there itself.
@@ -215,7 +216,7 @@ uses screen.js: say
   with the made scripts handed to them too, all 13 were right. A check that looks for a moved line in the old text is red as well. Each is named in the pull request, and the reviewer decides (the skill `check-step`).
 - **A function that is handed on outside the piece can still be turned into text** by whoever gets it, under another name or by `[f].join("")`. The text is then the thin line's. The program sees only `String(f)`, `f + ""` and `String(PORTAL.x)`.
 - **`PORTAL.words` stands in `shell.html`**, and `ingest.js` hands its text to a worker (`String(PORTAL.words)`). Who moves it by hand decides how the worker gets it.
-- The mark of the rules, where one of the eight files is touched. The program says so.
+- The mark of the rules, where one of the nine files is touched. The program says so.
 - A part of a joined script that was not cut out by the program (`shell/speak.js`) and that its neighbours use: it does not say which file would keep the thin lines.
 
 **How much it does today.** Most stretches are not cut as the plan's lines stand. Of the ten rows of step 30, only 2 (rounding) and 9 (a written figure read, `--lines 9:91-95`) go the whole way. Rows 3, 5 and 6 are cut and cannot be carried yet:

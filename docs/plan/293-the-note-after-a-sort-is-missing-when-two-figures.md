@@ -62,6 +62,8 @@ None until its stage comes.
 
 `old-studio/templates/cells.js`, line 1276 on 29 December 2026: `stayed` calls `apartBy3`. `old-studio/templates/gridsheet.js`, line 362, calls `stayed` after the sort. The report of the worker of step 10.
 
+Since 31 December 2026 (pull request 125) the lines stand in `packages/ground-sheet/src/cells-app-alone.ts`, lines 45 and 50: line 45 throws the same error on purpose, so that the move changed nothing; the mend takes both.
+
 ## Tried
 
 None.
