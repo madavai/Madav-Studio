@@ -113,3 +113,15 @@ Each stands once, in this part; the old file reads it back (`has = READS.has`). 
   (`stripTypeScriptTypes` of Node puts white space where a type stood), and look for a line whatever white space stands in it. No line they look for had to change. 111 such lines were looked up.
 - **`check-tablepressed` passes over its own fault without a word** where it does not find the line (`if (code.split(A1).length === 2)`): look that it does.
 - **In a made script a name can be another one** (`names2`, `has2`): the bridge's own `names` stands above it. A check that looks for a name in brackets reads the TypeScript.
+- **`tools/make-namesdoc.mjs` is no check and still needs the line**: `tools/points.js` starts it, so no pressed point runs without it.
+- **A list of words can turn an old check red**: `what-a-browser-needs.test.ts` looks for the sign `??`, and one of the words for "not known yet" is the text `"??"`.
+- `check-twotabs`, `check-totalacts` and `check-twice` want the machine for themselves: beside others they were red or killed for want of memory, on `main` too, and are right alone.
+
+### Found on the way
+
+- **An old race**: the order of a workbook's named tables (`tabled`) hangs on which of its sheets is unpacked first (`beside`, `out.tabled` grows as each is done). The old reader differs from itself in it. A kept question with two such tables would be red now and then, so there is none.
+
+### The time it took
+
+About three hours in one session, 31 December 2026, by the clock of the commits. The three files stood, carried and compared, after half an hour. The rest was the kept questions and one round of old checks after another.
+What would have been quicker: one round at a time. Three at once made each three times as slow, and four checks had to be run again alone.

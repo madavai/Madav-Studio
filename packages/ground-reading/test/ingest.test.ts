@@ -40,6 +40,12 @@ test('the reader writes into nothing it is handed: choices and a record that may
   const d = deep(JSON.parse(JSON.stringify(g.data))); assert.equal(said(P.ingest.page.bides(d)), said(P.ingest.page.bides(g.data))); assert.equal(said(P.ingest.page.tabled(d)), said(P.ingest.page.tabled(g.data)));
 });
 
+test('a large list says how far it is read, step by step, as before', async () => {
+  const P = page(fileReader), steps: string[] = [], rows = Array.from({ length: 20000 }, (_, i) => `2026-0${1 + (i % 9)},T${i % 7},${i},5%`);
+  P.ingest.progress = (s: Any) => steps.push(`${s.phase} ${s.done} of ${s.total}`); await P.ingest.any('a.csv', bytes(`Month,Town,Amount,Rate %\n${rows.join('\n')}\n`));
+  assert.deepEqual(steps, [0, 175, 350, 525, 700, 750, 800, 881, 963].map((n) => `build ${n} of 1000`));
+});
+
 test('a currency is told by the letters beside its sign', () => {
   const none = () => undefined, R = fileReader({ words: none, currency: none, year: () => 2026, headAt: none, sources: none, names: none, tell: none, pgBare: none, pgFile: () => '', pgOthers: none, pgKept: none, figForm: none });
   const said = { US: 'USD', C: 'CAD', CA: 'CAD', A: 'AUD', AU: 'AUD', NZ: 'NZD', HK: 'HKD', S: 'SGD', R: 'BRL', MX: 'MXN', NT: 'TWD', CN: 'CNY', JP: 'JPY', UK: 'GBP', GB: 'GBP' };
