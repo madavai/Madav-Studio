@@ -50,7 +50,7 @@ export function made(p: Part) {
 
 const whole = (v: number): string => `w${Math.round(v * 1000) / 1000}`;
 const written = (so?: unknown): Loose => ({
-  pct: 'share', spct: 'percent', signed: (m: unknown) => ({ signed: m }), so: so ? (ks: string[]) => Object.fromEntries(ks.map((k, i) => [k, i * 3])) : undefined,
+  pct: 'share', spct: 'percent', signed: (m: unknown) => ({ signed: m }), so: so ? (ks: string[]) => Object.fromEntries(ks.map((k, i) => [k, so === 2 && i % 3 === 2 ? null : i * 3])) : undefined,
   at: (o: Loose) => (Object.keys(o).length === 5 ? null : Object.keys(o).reduce((t, k) => t + (+k.slice(0, 4) - 2000) * (1 + +k.slice(5)) * o[k], 0)), year: (m: string) => `Y${m.slice(0, 4)}`, mon: (m: string) => `M${m.slice(5)}`,
 });
 

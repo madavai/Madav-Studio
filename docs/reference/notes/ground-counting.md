@@ -282,10 +282,10 @@ Two rows of earlier steps went along: the period in words (step 30, row 10) in a
 - **A bare name at the front door bit again**: `periods` gave a parameter of `notice` and a function of `pivot` another name in their made scripts. `periodRules` put them back.
 - **A function that is never replaced is handed as it is.** `exact.add` is asked for every line of an average, and a question round it would have been a call more each time. `apps/bridge/test/handed-once.test.ts` holds that one script alone hangs it. Its switch (`exact.on`) stays live, for it is read inside.
 - **`derive` writes into the sums it is given.** The old line passed over a frozen one without a word, the strict one would stop. It looks first now and answers as before. No chart of the example hands it a frozen one (595 calculations traced on both sides).
-- **What a note says is not always so.** The old note of `periods.day` said that 1 January 1900 is 1. It is 2, as in a workbook; the code is untouched, the note is right now.
+- **What a note says is not always so.** The old note of `periods.day` said that 1 January 1900 is 1, as a workbook has it. The code gives that day 2: a workbook counts a 29 February 1900 that never was, so the two agree from 1 March 1900 (61) on. The code is untouched, the note is right now.
 - **A fault laid where it runs proves nothing**: `document.title` in a rule stops a check in Node by itself, whatever the check reads. Lay it behind a condition that never holds, and which the builder cannot see through.
 - **This project's own checks take old files as their example.** `tools/bridge.test.mjs` wants `fileplay` to be offered by an old script, and builds a page "before" and "after" its move: with the real one moved, both pages would hold a made script and the check would prove less without turning red.
-  Its old text belongs beside the check (`apps/bridge/test/proof/before/`).
+  Its old text stands beside the check now (`apps/bridge/test/proof/before/fileplay.js`), and `motion` is its example of a name an old script offers: whoever moves `motion.js` gives it another.
 
 ### Which old checks need what
 
@@ -295,13 +295,16 @@ Two rows of earlier steps went along: the period in words (step 30, row 10) in a
 | `views/lib/widgets/order.js` (`check-order`) | `views/lib/widgets-order-members-stand.js`, the same way |
 | `remark.js` (`check-remark`) | `remark-largest-riser-fell.js` |
 
-- **Right, and holding less**: `check-board` and `check-handle` (no page, no clock, no chance: they read the old file alone), and the eleven that read the whole chart engine as one text.
+- **Right, and holding less**: `check-board` and `check-handle` (no page, no clock, no chance: they read the old file alone), and the eleven that read the whole chart engine as one text. One of them, `tests/test_optrows.py`, has a second list of files on another line (39), which the review found: look at every line of such a check, not at the one that was named before.
 - `check-stack`, `check-fileplay` and `check-pivot` read a made script under its old name and see a fault laid into the TypeScript: nothing is needed.
 
 ### How it was proved
 
-- 95 functions and tables are the very same statements; four differ, each on purpose. 488,000 made-up questions, half with everything frozen: no answer differs.
-- 2,068 breaks, one place at a time; 360 questions kept. 88 stay unseen (and 17 in the compiler's own lines), read one by one: none changes an answer, or a test written by hand holds it. A stand-in that looks only at how many months it is asked hides which ones: let it answer by what it is given.
+- 95 functions and tables are the very same statements; four differ, each on purpose. 488,000 made-up questions, half with what is handed in frozen: no answer differs. One thing those questions did not hold: `mean` and `over`, handed a **frozen running state**, passed over the write before and stop with an error now (`figures.js` was not strict).
+  Nobody hands one: every caller begins with a state of its own, and the reviewer traced 4.4 million adds, none frozen. So the code stays; a new caller never freezes the state it adds to.
+- 2,460 breaks, one place at a time; 461 questions kept, and eight tests by hand. 109 stay unseen (and 23 in the compiler's own lines), read one by one: none changes an answer, or a test written by hand holds it.
+- **A breaker that turns signs, numbers and texts alone is not enough.** The reviewer left conditions out, and asked "is it true" where the piece asks "is it there": 71 such breaks changed an answer and no kept question saw them, among them the very rule of this part, a blank is no nought.
+  So break those two ways as well, and give the made-up questions many noughts, blanks and empty texts: a list of ordinary figures never shows the difference. A stand-in that looks only at how many months it is asked hides which ones: let it answer by what it is given.
 - 3,000 charts made up from the example's own, with every calculation, order and way of working a value out, drawn by ten dashboards of both builds: none different.
 
 ## Since step 44: its made script holds a second part's piece

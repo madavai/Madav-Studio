@@ -41,6 +41,10 @@ test('without the exact adding, figures are added as plain numbers', () => {
   exact.derive('run', { keys1: ['a', 'b'], v1: { a: 0.1, b: 0.2 } }, {}); assert.deepEqual(log, [0.1, 0.2], 'a running total is added exactly');
 });
 
+test('an order by another figure needs that figure, also where a page has a measure of any name', () => {
+  assert.deepEqual(m.order.clean({ sort: 'by' }, () => true), {}); assert.deepEqual(m.order.clean({ sort: 'by', sb: 'm1' }, () => true), { sort: 'by', sb: 'm1' });
+});
+
 test('a calculation writes into the sums it is handed, and leaves those that may not be written into as they are', () => {
   const sums = () => ({ keys1: ['2025-01', '2025-02'], v1: { '2025-01': 10, '2025-02': 15 }, m: 'cost', total: 25 as number | null });
   for (const c of ['run', 'share', 'ma3', 'ytd', 'ytdy', 'prev', 'prevp', 'yoy', 'yoyp']) {

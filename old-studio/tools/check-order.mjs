@@ -4,8 +4,8 @@
 import fs from "fs"; import path from "path"; import { fileURLToPath } from "url";
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), ".."), read = (f) => fs.readFileSync(path.join(ROOT, "templates", f), "utf8");
 let bad = 0; const J = JSON.stringify, check = (ok, name, said) => { console.log((ok ? "  ok    " : "  FAIL  ") + name + (ok || said === undefined ? "" : "  (" + J(said) + ")")); if (!ok) bad++; };
-const SRC = read("views/lib/widgets/order.js"), P = { plot: { inData: (a, b) => a - b } }; new Function("PORTAL", SRC)(P); const O = P.order;
-check(!/\b(document|window|localStorage|querySelector)\b/.test(SRC.replace(/\/\/.*$/gm, "")), "values in, an order out: no page, no store");
+const SRC = read("views/lib/widgets/order.js"), P = { plot: { inData: (a, b) => a - b } }; new Function("window", read("views/lib/widgets-order-members-stand.js"))({ PORTAL: P }); new Function("PORTAL", SRC)(P); const O = P.order;
+check(!/\b(document|window|localStorage|querySelector)\b/.test((SRC + read("../../packages/ground-counting/src/order.ts")).replace(/\/\/.*$/gm, "")), "values in, an order out: no page, no store");
 // three regions by the sales and the units worked out by hand: North 180 and 21, East 80 and 13, South 20 and 31; a fourth with no figure; the rest
 const N = { 0: "North", 1: "South", 2: "East", 3: "West" }, V = { 0: 180, 1: 20, 2: 80, 3: null, "~": 9 }, U = { 0: 21, 1: 31, 2: 13, 3: 1 }, o = { val: (k) => V[k], by: (k) => U[k], name: (k) => N[k] };
 const s = (d, x) => O.sort(["0", "1", "2", "3", "~"], d, Object.assign({}, o, x)).map((k) => (N[k] || k)[0]).join("");

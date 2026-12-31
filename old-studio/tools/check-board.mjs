@@ -9,7 +9,7 @@ let bad = 0; const check = (ok, name, said) => { console.log((ok ? "  ok    " : 
 const read = (f) => fs.readFileSync(path.join(ROOT, "templates", f), "utf8"), W = {}, SRC = read("board.js");
 new Function("window", "globalThis", read("board-foot-words-three.js") + SRC)(W, W);
 const B = W.PORTAL.board, J = JSON.stringify;
-check(!/\b(document|localStorage|querySelector|addEventListener|Date|Math\.random|setTimeout)\b/.test(SRC.replace(/^\s*\/\/.*$/gm, "")), "the rule names no page, no screen, no store, no clock and no chance");
+check(!/\b(document|localStorage|querySelector|addEventListener|Date|Math\.random|setTimeout)\b/.test((SRC + read("../../packages/ground-counting/src/board.ts")).replace(/^\s*\/\/.*$/gm, "")), "the rule names no page, no screen, no store, no clock and no chance");
 check(J(B.clean(true)) === J({ c: [["Keep", 0], ["Grow", 10], ["Cut", -100]] }) && B.clean(null) === null && J(B.clean({})) === J(B.clean(true)), "clean: none given, Keep 0, Grow 10, Cut -100");
 check(J(B.clean({ c: [["<b>Hold", 0], ["Grow", 500], ["grow", 3], ["Cut", -300], ["x"], ["E", 1], ["F", 2], ["G", 3]] })) === J({ c: [["b Hold", 0], ["Grow", 200], ["Cut", -100], ["E", 1], ["F", 2]] }), "clean: names without markup, once each, per cents -100 to 200, at most five", J(B.clean({ c: [["<b>Hold", 0], ["Grow", 500], ["grow", 3], ["Cut", -300], ["x"], ["E", 1], ["F", 2], ["G", 3]] })));
 const pr = B.parse("Keep, Invest, Stop", "0, 25%, -100", null);

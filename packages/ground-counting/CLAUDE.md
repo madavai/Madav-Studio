@@ -10,6 +10,7 @@ What this part does: totals, periods, pivots, checks and business rules. Values 
 - A chart engine makes its rules once (`linesRules`, `timesRules`, `notedRules`) from its page's columns, lists and measures. What another file gives a new value while the page runs is a question there, never a value.
 - The sums a chart is given (`cube`) may be frozen: a rule that writes into them (`yearPut`, `derive`) looks first, or it stops with an error.
 - `figuresRules` and `orderRules` are asked for every line and every member. They are handed the exact adding and the order "as in the data" as they are, never as a question: that would be a call more each time. `apps/bridge/test/handed-once.test.ts` holds that nothing replaces the two.
+- A running state (`mean`, `over`, `way(…).add`) is written into: whoever adds begins with a state of its own and never freezes it.
 - How a period is written stands by itself, in `periods-words.ts`: the plan had it for `ground-figures`, and it asks nothing of this part.
 - `filters`, `masters`, `newer`, `judge`, `pivot`, `board` and `handle` have their cleaners elsewhere. `test/handed-cleaners.ts` keeps them for the tests until they have a part of their own.
 - No total and no rule answers differently without the owner: `test/` holds what the old Studio answered, value by value. The files `test/handed*.ts` stand in for what is handed in: change one, and the kept answers no longer hold.
