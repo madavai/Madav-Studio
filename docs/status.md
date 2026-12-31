@@ -12,7 +12,7 @@ It is for agents. The owner reads his own page, which takes "In one line" and "W
 ## In one line
 
 Stage 3, the ground is drawn out, is being built: 7 of its 35 moves are merged, in four new parts, and nothing a person sees has changed.
-A fifth coordinator has taken the build over, as the owner asked; four parts are being moved side by side.
+Four parts are being moved side by side again after the pause of 30 December, and your five observations are step 305 to step 308, the first of them being built.
 
 ## Which build
 
@@ -37,17 +37,30 @@ Model: `claude-fable-5-2`.
 
 ## Running
 
-Four workers, each `claude-opus-5-6` at `xhigh`, started once this paper is on `main`; the session of each is written here at its start. No reviewer runs and no pull request is open.
+Four workers, each `claude-opus-5-6` at `xhigh`, started on 30 December 2026, 02:24 UTC, from `main` at `9985f2c`. No reviewer runs and no pull request is open. All four sent their plans, and each plan was answered.
+Paused on the owner's word on 30 December, 02:30 UTC (credits); restarted on his word on 31 December ("Credits are back. Continue"), each told to carry on and to push after each finished piece.
+The first worker of step 43's second cut (`session_01R7sWUKEQcdeXdDgTVN5sG4`) would not carry on without the owner's word in its own session; it had pushed nothing, is archived,
+and a second session builds its accepted plan since 31 December, 00:25 UTC.
+What was decided on the plans: step 39, rows 1 and 9 stay (the live switch and the mark of the rules; the live names of `viewer.js`); step 43, the smaller cut (the carried half, `cells.js` 144-1952), the left-out half a third cut.
+Step 57: rows 1 and 2 are built (`2db0129`); row 3 (`register.json`) moves last, a commit of its own (decision 82): 32 older checks need a path, 6 need more, each named for the reviewer.
+The page has 117 script files and an older check holds 120: each move says how many it adds.
+A fifth worker builds the owner's observations: step 305 with step 307 (the rows that stayed, "Done in part", the helpers' counts), `claude-opus-5-6` at `high`,
+branch `claude/step-305-every-row-that-stayed`, brief `docs/briefs/305-every-row-that-stayed-stands-on-one-list-and-its-s.md`; started once its brief is on `main`.
 
-- Step 43, the sheet's own rules, the second cut (the sheet itself: the other 3,100 lines of `cells.js`, about 615 names, some 40 caches): branch `claude/step-43-the-sheet-s-own-rules-are-drawn-out-2`, brief `docs/briefs/043-the-sheet-s-own-rules-are-drawn-out.md`.
+- Step 43, the sheet's own rules, the second cut, worker `session_01R7sWUNKmALsXTPbLFcXor9`: branch `claude/step-43-the-sheet-s-own-rules-are-drawn-out-2`, brief `docs/briefs/043-the-sheet-s-own-rules-are-drawn-out.md`.
   Its first cut is merged (pull request 103). It goes into the same made script, so that no older check is touched twice. The step is Done when both cuts are merged. The worker may propose a smaller cut where the whole is not sure.
-- Step 35, with step 36 and step 37, the last three moves of Words: branch `claude/step-35-words-move-4-of-6`, brief `docs/briefs/035-words-move-4-of-6.md`.
-- Step 39, the second move of Counting: branch `claude/step-39-counting-move-2-of-5`, brief `docs/briefs/039-counting-move-2-of-5.md`.
-- Step 57, the switchboard: branch `claude/step-57-the-switchboard-moves`, brief `docs/briefs/057-the-switchboard-moves.md`.
+- Step 35, with step 36 and step 37, the last three moves of Words, worker `session_01R7sWUKaXLDPjutVYBDmH3v`: branch `claude/step-35-words-move-4-of-6`, brief `docs/briefs/035-words-move-4-of-6.md`.
+- Step 39, the second move of Counting, worker `session_01R7sWUNQNjN7GEsr2LUM7kn`: branch `claude/step-39-counting-move-2-of-5`, brief `docs/briefs/039-counting-move-2-of-5.md`.
+- Step 57, the switchboard, worker `session_01R7sWUNZHFconBXerpm41kA`: branch `claude/step-57-the-switchboard-moves`, brief `docs/briefs/057-the-switchboard-moves.md`.
 
 ## What comes next
 
 - **Read first:** `docs/reference/how-the-move-goes.md`, "The owner's rules for the move", and "Project rules" in `CLAUDE.md`. Stability comes first. Then decisions 79, 80 and 81 in `docs/decisions.md`.
+- **The owner's five observations of 30 December** are steps 305, 306, 307 and 308 and decisions 82 to 86; his words: `docs/materials/2026-12-30-five-observations.md`.
+  Step 306 (every old check that holds less): a reviewer session reads all changed old check files once; its brief is not written yet, and it starts when a worker's place is free.
+  Step 308 (the forecast): its first page is `docs/pages/the-forecast.md`; renewed at each close of a stage. It is tried by the reviewer of step 305.
+  From the next review on, every reviewer's brief says: sign each step by its own number (decision 85), and name in plain words each check that holds less, or say that none does (decision 83).
+  Step 32, row 3 (the two tables of sentences) stayed for the checks alone and moves (decision 82): with the third cut of the sheet, or a small step of its own once step 43's second cut is merged.
 - **After the four that run**, as their "Waits for" allow: the first of Formulas (step 44, after step 39), the third move of Counting (step 40), then the rest of stage 3. Each worker sends its plan in ten lines before it cuts.
 - **A move, as it has gone seven times**: worker and reviewer both `claude-opus-5-6` at `xhigh`. The worker cuts mostly by hand and lets the program carry; it names every older check that turns red with its exact line and changes none.
   The reviewer decides each (so far always "check behind", and it often corrects the worker's lines where a check would hold less); the coordinator writes the "Check behind" lines in one comment on the pull request, one line a file,
