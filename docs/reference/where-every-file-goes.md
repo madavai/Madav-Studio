@@ -7,10 +7,10 @@ A file is moved by this list, never by a guess. Made in step 4, on 28 December 2
 
 | What | How many |
 |---|---|
-| Rows, one a file of `git ls-files old-studio` | 2,227: the 2,183 of the copy, two that step 9 made, and two that step 10 made, and 4 that step 30 cut out, and 2 that step 31 cut out, and 4 that step 38 cut out, and 9 that step 32 cut out, and 10 that step 33 cut out, and 10 that step 34 cut out, and 1 that step 43 cut out |
-| Files that go to a part of the three tiers or to what runs | 373 |
+| Rows, one a file of `git ls-files old-studio` | 2,228: the 2,183 of the copy, two that step 9 made, and two that step 10 made, and 4 that step 30 cut out, and 2 that step 31 cut out, and 4 that step 38 cut out, and 9 that step 32 cut out, and 10 that step 33 cut out, and 10 that step 34 cut out, and 1 that step 43 cut out, and 1 that step 35 cut out |
+| Files that go to a part of the three tiers or to what runs | 374 |
 | Files whose place is asked and not yet answered | 0 |
-| Files that have moved | 45 |
+| Files that have moved | 46 |
 
 ## How to read a row
 
@@ -1699,7 +1699,8 @@ No row says "asked" today. A place that turns out uncertain later is asked, and 
 | `templates/watch.js` | The rules for a data source that follows a folder or a file in a drive: which file is newest, what is told, what is used by itself, what is refused. | `packages/tool-bring-in` | none | no |
 | `templates/win.js` | The one window of the app: its head, its foot, its cross, full screen, how it shuts, and the back arrow when one window came from another. | `packages/tool-screen` | none | no |
 | `templates/wired.js` | Makes controllers follow each other by a formula, such as price times volume: moving one moves the result, moving the result moves the one that gives way. | `packages/ground-formulas` | none | no |
-| `templates/working.js` | Hold a press, or the key W, and every figure on the page shows a card saying where it comes from: file, rows, sum, filters. | `packages/object-chart` | `ground-words`: the working said in sentences (lines 17-35) | no |
+| `templates/working-said-sentences.js` | Cut out of `working.js`: the working said in sentences. | `packages/ground-words` | none | step 35, to `packages/ground-words/src/working-said-sentences.ts` |
+| `templates/working.js` | Hold a press, or the key W, and every figure on the page shows a card saying where it comes from: file, rows, sum, filters. | `packages/object-chart` | `ground-words`: the working said in sentences (lines 17-35) (moved, step 35) | no |
 | `templates/workspace.js` | Describes everything a person keeps as one document, for backup and restore. It also holds the home's folders, the bin, and the rule for unused sources. | `packages/ground-keeping` | `apps/studio`: the home's folders and where a document stands (lines 88-197); `process-data-source`: which unused sources are set aside (lines 235-283) | no |
 | `tests/__init__.py` | Names the folder of the unit checks. It does nothing by itself. | The unit checks: written again in TypeScript | none | no |
 | `tests/addchart_cases.json` | A table of cases with their answers: addchart_cases.json. Read by `tests/test_example_rows.py`, `tools/check-served.js`. | Test file: goes with the check that reads it | none | no |

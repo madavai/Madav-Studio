@@ -1,6 +1,6 @@
 {
   "what": "The names the old Studio's scripts hang on the shared name PORTAL. Made by node tools/bridge.mjs --write, never by hand.",
-  "count": {"names":557,"asked":557,"byName":544},
+  "count": {"names":558,"asked":558,"byName":545},
   "walks": ["workspace.js"],
   "unread": [],
   "names": {
@@ -104,6 +104,7 @@
     "cutTguideSentencesSearchWords": {"offers":[],"moved":["tguide-sentences-search-words.js"],"asks":["tguide.js"]},
     "cutVersdiffSentencesThreeLanguages": {"offers":[],"moved":["versdiff-sentences-three-languages.js"],"asks":["versdiff.js"]},
     "cutWidgetsPlotWhetherLessMeasure": {"offers":[],"moved":["views/lib/widgets-plot-whether-less-measure.js"],"asks":["views/lib/widgets/plot.js"]},
+    "cutWorkingSaidSentences": {"offers":[],"moved":["working-said-sentences.js"],"asks":["working.js"]},
     "dashfit": {"offers":["dashfit.js"],"moved":[],"asks":["present/export.js","present/pages.js","present/paging.js","present/paper.js","present/pview.js","viewer.js","views/lib/widgets/kpi.js"]},
     "dataAgain": {"offers":["views/data.js"],"moved":[],"asks":["shell/documents.js","shell/slides.js","shell/versions.js","shell/watched.js"]},
     "dataAt": {"offers":["views/data.js"],"moved":[],"asks":["shell/documents.js"]},

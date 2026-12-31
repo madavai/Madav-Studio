@@ -35,3 +35,4 @@ export { SOURCEPAPER_FRAMES, SOURCEPAPER_WORDS } from './sourcepaper-sentences-f
 export { TCARDS_FRAMES, TCARDS_WORDS } from './tcards-french-spanish-words.ts';
 export { TGUIDE_WORDS } from './tguide-sentences-search-words.ts';
 export { VERSDIFF_FRAMES, VERSDIFF_WORDS } from './versdiff-sentences-three-languages.ts';
+export { WORK_HOW, workRows, workSay, type Working, type WorkSaid, type WorkWays } from './working-said-sentences.ts';

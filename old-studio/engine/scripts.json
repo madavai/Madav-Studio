@@ -193,7 +193,7 @@
     { "script": "shell-forks", "files": [ { "file": "forks.js" } ] },
     { "script": "shell-wired", "files": [ { "file": "wired.js" } ] },
     { "script": "shell-scrolly", "files": [ { "file": "scrolly.js", "viewer": 380, "why": "told by scrolling: the steps follow the reader's scroll (ST6, F10)" } ] },
-    { "script": "shell-working", "files": [ { "file": "working.js" } ] },
+    { "script": "shell-working", "files": [ { "file": "working-said-sentences.js" }, { "file": "working.js" } ] },
     { "script": "shell-ideas", "files": [ { "file": "ideas.js" } ] },
     { "script": "shell-ideabox", "files": [ { "file": "ideabox.js", "never": 390 } ] },
     { "script": "shell-barplan", "files": [ { "file": "barplan.js" } ] },

@@ -5,9 +5,9 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 
 ## The count
 
-- **557 names** hang on the shared name.
-- **557 are still asked for** by an old script: 544 by their own name, 13 because the name they hang under is. This is what shrinks as the parts move.
-- 508 are still offered by an old script, 43 have moved. Of those that moved, **43 go through the bridge today**.
+- **558 names** hang on the shared name.
+- **558 are still asked for** by an old script: 545 by their own name, 13 because the name they hang under is. This is what shrinks as the parts move.
+- 508 are still offered by an old script, 44 have moved. Of those that moved, **44 go through the bridge today**.
 - 6 are offered by no script: the old page builder or a check writes them.
 
 ## How to read it
@@ -124,6 +124,7 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 | `cutTguideSentencesSearchWords` | moved, was `tguide-sentences-search-words.js` | 2: `tguide.js`, `workspace.js` |
 | `cutVersdiffSentencesThreeLanguages` | moved, was `versdiff-sentences-three-languages.js` | 2: `versdiff.js`, `workspace.js` |
 | `cutWidgetsPlotWhetherLessMeasure` | moved, was `views/lib/widgets-plot-whether-less-measure.js` | 2: `views/lib/widgets/plot.js`, `workspace.js` |
+| `cutWorkingSaidSentences` | moved, was `working-said-sentences.js` | 2: `working.js`, `workspace.js` |
 | `dashfit` | `dashfit.js` | 8: `present/export.js`, `present/pages.js`, `present/paging.js` and 5 more |
 | `dataAgain` | `views/data.js` | 5: `shell/documents.js`, `shell/slides.js`, `shell/versions.js` and 2 more |
 | `dataAt` | `views/data.js` | 2: `shell/documents.js`, `workspace.js` |

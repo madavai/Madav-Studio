@@ -14,25 +14,9 @@
 (function () {
   "use strict";
   var G = typeof window !== "undefined" ? window : globalThis, P = (G.PORTAL = G.PORTAL || {});
-  var HOW = ["sum", "avg", "count", "ratio", "is"], HOLD = 450, MOVE = 6;
-  function isObj(v) { return !!v && typeof v === "object" && !Array.isArray(v); }
-  function clean(s, n) { return String(s == null ? "" : s).replace(/[\u0000-\u001f<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, n || 120); }
-  function fill(fr, vals) { return String(fr || "").replace(/\{(\w+)\}/g, function (m, k) { return vals[k] != null ? String(vals[k]) : ""; }); }
-  function rows(n, lang) {
-    n = Math.max(0, Math.round(+n || 0)); var sep = lang === "fr" ? "\u202f" : lang === "es" ? "." : ",";
-    return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, sep);
-  }
-  function say(w, o) {
-    w = isObj(w) ? w : {}; o = o || {}; var F = isObj(o.frames) ? o.frames : {}, lang = o.lang || "en";
-    var how = HOW.indexOf(w.how) >= 0 ? w.how : "sum", n = Math.max(0, Math.round(+w.n || 0));
-    var vals = { v: clean(w.v, 40), m: clean(w.m, 80), rows: n === 1 ? fill(F.workRow, {}) : fill(F.workRows, { n: rows(n, lang) }), file: clean(w.file, 80), when: clean(w.when, 60) };
-    var lines = [fill(F["work" + how.charAt(0).toUpperCase() + how.slice(1)], vals)];
-    if (vals.file) lines.push(fill(vals.when ? F.workFrom : F.workFrom0, vals));
-    var fs = (Array.isArray(w.f) ? w.f : []).map(function (x) { return clean(x, 80); }).filter(Boolean).slice(0, 6);
-    lines.push(fs.length ? fill(w.own ? F.workOwn : F.workF, { f: fs.join(" · ") }) : fill(F.workF0, {}));
-    lines = lines.filter(Boolean);
-    return { head: vals.m || vals.v, lines: lines, text: lines.join(" ") };
-  }
+  var HOLD = 450, MOVE = 6;
+  // what a figure's working says in sentences, and its ways of counting, stand in working-said-sentences.js (step 35); what is asked of it here goes through the bridge
+  var HOW = P.cutWorkingSaidSentences.WORK_HOW, rows = P.cutWorkingSaidSentences.workRows, say = P.cutWorkingSaidSentences.workSay;
   // ---- the screen part: one layer at a time; the document's listeners laid once, each place's root remembered while it stands
   var ROOTS = [], LAYER = null, T = null, AT = null, EAT = false, KEY = false;
   function control(t) { return !!(t && t.closest && t.closest("button,a,input,select,textarea,[contenteditable],[role=button],[role=slider],[role=tab],.cv-chip,.cv-ctl,[data-ctl]")); }
