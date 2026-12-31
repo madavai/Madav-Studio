@@ -65,6 +65,17 @@ PORTAL.fcard = function (H) {
   var W = H.on === "table"
     ? { cells: "Click or drag in the table\u2026", cell: "Click a cell in the table\u2026", own: "This cell holds a formula typed by hand. Change it in the card Formula, or pick what the cell should show instead." }
     : { cells: "Click or drag in the sheet\u2026", cell: "Click a cell in the sheet\u2026", own: "This cell holds a formula typed by hand. Change it in the bar over the sheet, or pick what the cell should show instead." };
+  // the headings and values a part offers and what a click means, the first rows tried and the name of a filled column: fcard-headings-values-part.js and fcard-first-rows-tried.js (step 44), reached through the
+  // bridge. The place and what the card holds in hand are handed to them; the formula engine and the sheet are asked each time
+  var HEADS = PORTAL.cutFcardHeadingsValuesPart.cardHeadings({ place: H, hand: FC, card: fcCard, say: say, big: big, header: function (t) { return PORTAL.sources.header(t); },
+    formula: function () { var F = PORTAL.formula; return { refs: F.refs, others: F.others, colAZ: F.colAZ, heading: F.heading, addr: F.addr, nameOf: F.nameOf, fixed: F.fixed, letter: F.letter, column: F.column, lit: F.lit, farListed: F.farListed }; },
+    cells: function () { var X = PORTAL.cells; return { tables: X.tables, listed: X.listed, tnum: X.rules.tnum }; } });
+  var fsWhole = HEADS.whole, fsHas = HEADS.has, fsAt = HEADS.at, fsName = HEADS.name, fsHeadName = HEADS.headName, fsHead = HEADS.head, fsFig = HEADS.figures, fsLike = HEADS.like, fsBox = HEADS.box, fsGive = HEADS.give, fsLines = HEADS.lines;
+  var ROWS1 = PORTAL.cutFcardFirstRowsTried.cardFirstRows({ place: H, hand: FC, headings: HEADS, card: fcCard, typing: fnV, text: fcText, form: form, box: fcBox, say: say, big: big,
+    formula: function () { var F = PORTAL.formula; return { home: F.home, farAt: F.farAt, shift: F.shift, write: F.write, fixed: F.fixed, refs: F.refs, wide: F.wide, shown: F.shown, day: F.day, addr: F.addr, rise: F.rise }; },
+    cells: function () { var X = PORTAL.cells; return { trial: X.trial, raw: X.raw, letters: X.letters, cell: X.cell, shows: X.shows, cols: X.cols, tnum: X.rules.tnum, runs: X.runs, takes: X.takes, found: X.found }; },
+    later: function (fn) { setTimeout(fn, 0); }, again: function () { H.paint(fcRefs(fcText())); } });
+  var fsPrev = ROWS1.prev, fsRuns = ROWS1.runs, fsFound = ROWS1.found, fsTitle = ROWS1.title, fsBare = ROWS1.bare;
   function h(tag, attrs, kids) {
     var e = document.createElement(tag), k;
     for (k in attrs || {}) { if (attrs[k] == null) continue; if (k === "text") e.textContent = attrs[k]; else if (k === "cls") e.className = attrs[k]; else e.setAttribute(k, attrs[k]); }
@@ -164,88 +175,10 @@ PORTAL.fcard = function (H) {
   function say(t) { return H.say ? H.say(t) : t; }
   function big(n) { return n.toLocaleString("en-US"); }
   function own(t) { return h("span", { translate: "no", text: t }); }
-  function fsWhole(c) { return !!H.sheet && !!c && (!!H.room || c.parts.some(function (q) { return /^(col|mine|run)$/.test(q.k); })); }      // a card that is its sentence alone: every part a chip with its list
-  function fsHas(c, i) { var q = c.parts[i]; return !!H.sheet && (fsWhole(c) || (!!q.row && fcAsks(q))); }
-  // where the formula in hand stands: the sheet, its tables, the table whose rows the cell in hand is one of (else the one it stands beside), and the row
-  // its sentence is said of (`r`): the cell's own; from a heading or beside no row, the first under the headings
-  function fsAt() {
-    var cur = H.cur(); if (!cur || !H.sheet) return null; var s = H.sheet(), T = PORTAL.cells.tables(s, !!H.head), O2;
-    var far = function (t) { return cur.c < t.c0 ? 100000 + t.c0 - cur.c : Math.max(0, cur.c - t.c1 - 1); }, near = function (l) { return l.slice().sort(function (a, b) { return far(a) - far(b); })[0] || null; };
-    var on = near(T.filter(function (t) { return cur.r >= t.a && cur.r <= t.b; })), up = near(T.filter(function (t) { return t.r === cur.r; })), t = on || up || near(T), F = PORTAL.formula;
-    // a formula that stands there already says itself whose row it reads
-    F.refs(cur.text).some(function (x) { var b = x.box, o = b.r0 === cur.r && b.r1 === cur.r && b.c0 === b.c1 && T.filter(function (y) { return cur.r >= y.a && cur.r <= y.b && b.c0 >= y.c0 && b.c0 <= y.c1; })[0]; if (o) t = on = o; return !!o; });
-    O2 = F.others(s.own, t && t.heads); if (O2.length) T = T.concat(O2);      // the other data sources after this sheet's own tables (step FS2)
-    return { s: s, T: T, own: t, rows: !!on, r: on || !t || /^=./.test(cur.text) ? cur.r : t.a, c: cur.c, at: cur };
-  }
-  function fsName(t, c) { return (t.heads && t.heads[c - t.c0]) || say("Column") + " " + PORTAL.formula.colAZ(c); }
-  function fsHeadName(t, c) { return fsName(t, c) + (t.far ? " \u00b7 " + t.name : ""); }
-  function fsHead(A, i) { var v = FC.vals[i]; return v && A ? PORTAL.formula.heading(v, A.T, A.r) : null; }
-  // whether a heading holds figures: a source's own kind; in the sheet, the first twenty cells that hold anything
-  function fsFig(t, c) {
-    if (t.far) return t.figs[c - t.c0]; var n = 0, r, x; for (r = t.a; r <= t.b && n < 20; r++) { x = H.shows(r, c); if (!x) continue; if (!PORTAL.cells.rules.tnum(x)) return false; n++; } return n > 0;
-  }
-  function fsLike(t) { return PORTAL.sources.header(t); }
-  // a click or a drag in the table as a part takes it: for a column a cell names its whole column, for this row's a cell of its own row's table the heading
-  // it stands under; a cell of another table stays that very cell
-  function fsBox(q, b) {
-    var F = PORTAL.formula, A = fsAt(), one = b.r0 === b.r1 && b.c0 === b.c1, a = F.addr(b.r0, b.c0), z = F.addr(b.r1, b.c1), inT = A.T.filter(function (t) { return !t.far && b.c0 >= t.c0 && b.c0 <= t.c1 && b.r0 >= t.r && b.r0 <= t.b; })[0];
-    // a letter pressed where the part asks for this row's cell, or for a column from its first row down to this one, means that column as a cell of it pressed says it; a row's
-    // number cannot stand there: the part stays open and the card's note says what to press (point F388, decision 10024; the rule: PORTAL.formula `letter`)
-    if (b.all) { var T1 = A.T.filter(function (t) { return !t.far && b.c0 >= t.c0 && b.c0 <= t.c1 && A.r >= t.r && A.r <= t.b; })[0] || A.own, v = F.letter(q.k, b.all, b.c0, A.r, T1 ? T1.a : Math.min(1, A.r)); if (v !== undefined) return v; }
-    if (b.all) return q.k === "col" ? F.fixed(F.nameOf(b)) : F.nameOf(b);      // a letter or a number pressed: the whole column or row (step WC1)
-    if (q.k === "col") return one && inT ? F.column(inT, b.c0, "col") : F.fixed(a + ":" + z);
-    if (q.k === "cells") return one && inT ? F.column(inT, b.c0, "col") : one ? a : a + ":" + z;      // (step FV1) a heading's figures, or the very cells dragged over
-    if (q.k === "cell") return inT && inT === A.own ? F.column(inT, b.c0, "mine", A.r) : a;
-    if (q.k === "run") return F.column({ a: !one || !inT ? b.r0 : inT.a, b: 0 }, b.c0, "run", A.r);
-    return inT && inT === A.own ? F.column(inT, b.c0, "mine", A.r) : F.fixed(a);
-  }
   function fsSet(i, term) {
     var c = fcCard(); if (c.parts[i].k === "num") { term = Math.floor(+term); if (!(term >= 1 && term <= 999)) return; } FC.vals[i] = term; fsShut(); FC.wait = -1; H.ask(null);
     c.parts.forEach(function (q, j) { if (!q.on) return; if (!PORTAL.formula.asked(q, FC.vals)) FC.vals[j] = null; else if (FC.vals[j] == null) FC.vals[j] = q.k === "pick" ? q.list[0][0] : ""; });
     fsGive(i); fcNext(); var b = FC.wait < 0 && fsChipOf(i); if (b) b.focus({ preventScroll: true });
-  }
-  // what follows from part i as it was just answered: the same heading where another part takes it first, the heading a look-up finds by (the one rule
-  // headings are compared by), and what no longer goes with it asked again
-  function fsGive(i) {
-    var F = PORTAL.formula, c = fcCard(), v = FC.vals, A = fsAt(), x = fsHead(A, i), best = null, O = A && A.own; if (c.parts[i].k === "else") FC.said = true; if (!x) return; var T = A.T[x.tab];
-    c.parts.forEach(function (q, j) {
-      if (q.from === i && !x.part) v[j] = F.column(T, x.c, q.k, A.r);
-      if (q.of !== i || !v[j]) return; var y = fsHead(A, j);
-      if (q.k === "col" && y && y.tab !== x.tab) { v[j] = ""; c.parts.forEach(function (p, k) { if (p.of === j && /^"/.test(v[k])) v[k] = ""; }); }
-      if (q.k === "val" && c.parts[i].k === "col" && /^"/.test(v[j])) v[j] = "";      // words of the column before
-    });
-    // a row not found: where a figure is brought an empty cell is proposed, so the column stays figures; else the words; what the reader says stays
-    if (c.k === "find" && !i && !FC.said) v[3] = fsFig(T, x.c) ? '""' : F.lit(say(c.parts[3].list[0]));
-    if (c.k !== "find" || !O || i > 1) return;
-    var from = i ? [x.c] : T.heads ? T.heads.map(function (t, k) { return T.c0 + k; }).filter(function (k) { return k !== x.c; }).sort(function (a, b) { return Math.abs(a - x.c) - Math.abs(b - x.c); }) : [];
-    if (!v[i ? 2 : 1]) from.forEach(function (a) { if (!best && O.heads) O.heads.forEach(function (t, k) { var b = O.c0 + k; if (!best && b !== A.c && fsLike(t) && fsLike(t) === fsLike(fsName(T, a)) && !(O === T && a === b)) best = [a, b]; }); });
-    if (best) { v[1] = F.column(T, best[0], "col"); v[2] = F.column(O, best[1], "mine", A.r); }
-  }
-  // the lines a part's list offers: [{ v: the part's value, t: its words, own: the reader's, mine: said as this row's, s: its note } | { head }]
-  function fsLines(i) {
-    var F = PORTAL.formula, c = fcCard(), q = c.parts[i], A = fsAt(), l = [], O = A && A.own, of = q.of == null ? null : fsHead(A, q.of), op = c.parts[i - 1], k;
-    var mine = function (only) { if (O) for (k = O.c0; k <= O.c1; k++) if ((only == null || k === only) && (k !== A.c || (O.heads && O.heads[k - O.c0]))) l.push({ v: F.column(O, k, "mine", A.r), t: fsName(O, k), own: 1, mine: 1, s: F.colAZ(k) }); };
-    if (q.k === "pick") return q.list.map(function (o) { return { v: o[0], t: o[1] }; });
-    if (q.k === "num") return [1, 2, 3, 4, 5, 6, 8, 10].map(function (n) { return { v: n, t: String(n), own: 1 }; });
-    if (q.k === "else") return [{ v: F.lit(say(q.list[0])), t: q.list[0] }, { v: '""', t: "an empty cell" }];
-    if (/^(col|run|cells)$/.test(q.k)) {
-      var rest = false;
-      A.T.slice().sort(function (a, b) { return (a.far ? a.near ? 1 : 2 : 0) - (b.far ? b.near ? 1 : 2 : 0); }).forEach(function (t) {
-        var n = A.T.indexOf(t); if ((of && of.tab !== n) || (q.k === "run" && t !== O)) return;
-        if (t.far) {      // another data source: offered at once where a heading is the same, else behind "Every data source"
-          var off = !t.near && !of && !FC.every; if (off && !rest) { rest = true; l.push({ every: 1 }); }
-          if (t.loop) { l.push({ loop: 1, t: t.name, own: 1, off: off }); return; } if (!of) l.push({ head: t.name, own: 1, off: off });
-          for (k = 0; k <= t.c1; k++) l.push({ v: F.column(t, k, "col"), t: t.heads[k], own: 1, src: of ? "" : t.name, off: off }); return;
-        }
-        if (A.T.length > 1 && !of && q.k === "col") l.push({ head: t === O ? "This table" : "Another list, at " + F.addr(Math.max(0, t.r), t.c0) });
-        for (k = t.c0; k <= t.c1; k++) l.push({ v: F.column(t, k, q.k === "cells" ? "col" : q.k, A.r), t: fsName(t, k), own: 1, s: F.colAZ(k) });
-      }); return l;
-    }
-    if (of && q.k === "val" && op.k === "pick" && /^(=|<>)$/.test(FC.vals[i - 1])) {
-      var t = A.T[of.tab]; if (t === O) mine(of.c); else if (O && O.heads) O.heads.forEach(function (x, n) { if (fsLike(x) && fsLike(x) === fsLike(fsName(t, of.c))) mine(O.c0 + n); });
-      (t.far ? F.farListed(t.far, t.keys[of.c]) : PORTAL.cells.listed(A.s, of.c, t.a, t.b)).forEach(function (x) { l.push(x[0] === "" ? { v: '""', t: "an empty cell", s: big(x[1]) } : { v: F.lit(x[0]), t: x[0], own: 1, s: big(x[1]) }); });
-    } else mine();
-    return l;
   }
   // the list of a part, on the app's one menu (PORTAL.menu): a field over it finds in a long list and takes what is typed (a figure, a date, words, a cell)
   var FEW = 200;
@@ -283,59 +216,10 @@ PORTAL.fcard = function (H) {
     if (y && (y.mine || q.k !== "cell") && y.part && !(y.part[0] === t.a + 1 && PORTAL.cells.letters(A.s, y.c, y.part[1], t.b) === 0)) { e.appendChild(document.createTextNode(" ")); e.appendChild(h("small", { text: "rows " + y.part[0] + " to " + y.part[1] })); }
     return true;
   }
-  // what the formula in hand would give: the first three rows under the headings, and what stands in its way; kept while the sheet, the cell and the
-  // formula are the same. A formula that says the same on every row has one result, said as before
-  function fsPrev() {
-    var V = fnV(), c = V ? { k: "", parts: [] } : fcCard(), A = c && !(V && V.short) && (H.sheet && V || fsWhole(c) || c.k === "if") ? fsAt() : null, F = PORTAL.formula, X = PORTAL.cells, t = A && (V ? F.home(V.shut) : fcText()), T = A && A.own, k; if (!t) return null;
-    k = [t, A.at.r, A.c].join(); var fs = V ? [] : FC.vals.map(F.farAt); if (FC.prev && FC.prev.s === A.s && FC.prev.k === k && FC.prev.fs.every(function (x, i) { return x === fs[i]; })) return FC.prev;
-    var o = FC.prev = { s: A.s, k: k, fs: fs, away: fs.filter(function (x) { return typeof x === "string"; })[0] || "", A: A, rows: [], fills: false, same: F.shift(t, 1, 0) === t || c.parts.some(function (q) { return q.k === "cells"; }), whole: "", cell: "", over: false }, at0 = T ? fsFirst(A) : 0, from = T ? F.shift(V ? t : F.write({ k: c.k, vals: FC.vals.map(function (v, i) { return c.parts[i].k === "col" && v ? F.fixed(v) : v; }) }), at0 - A.r, 0) : t, R = F.refs(t).map(function (x) { return x.box; }), r, key = c.k === "find" ? fsHead(A, 2) : null, by;
-    var SELF = "This formula reads the column it would stand in. Choose a cell in an empty column first.";
-    o.text = from; o.r0 = at0; if (F.wide(t)) { r = X.trial(A.s, t, A.at.r, A.c); r = r.box || (r.no && r.no.size); if (r && r[0] > 1) o.same = o.fills = true; }      // (step FN2) one that fills rows by itself is put once, never in every row
-    if (R.some(function (b) { return A.c >= b.c0 && A.c <= b.c1 && A.at.r >= b.r0 && A.at.r <= b.r1; })) o.cell = SELF;
-    else if (T && A.at.r === T.r) o.cell = H.room ? "This is the row of the headings: fill the whole column, or press a cell under it." : "This is the row of the headings: The whole column puts it in every row under it.";
-    else if (!A.rows && !o.same && A.r !== A.at.r) o.cell = "This cell stands beside no row under the headings.";
-    if (T && R.some(function (b) { return A.c >= b.c0 && A.c <= b.c1 && T.a <= b.r1 && T.b >= b.r0; })) o.whole = SELF;
-    if (!T) return o; if (!o.whole) { o.over = !/^=/.test(X.raw(A.s, T.a, A.c)) && X.letters(A.s, A.c, T.a, T.b) > 0; }
-    if (o.same || o.whole || o.away) return o; if ((r = fsRises(A, t, at0))) { o.whole = r; return o; }
-    by = key && key.mine ? key.c : T.c0 === A.c ? Math.min(T.c1, T.c0 + 1) : T.c0;
-    for (r = at0; r >= 0 && r <= T.b && o.rows.length < 3; r = fsNext(A, r + 1)) { var x = X.trial(A.s, F.shift(from, r - at0, 0), r, A.c, X.cell(A.s, r, A.c).nf || (V ? null : form(from))); o.rows.push({ r: r, name: String(X.shows(A.s, r, by)), t: String(x.t), e: x.v && x.v.e ? x.v : "" }); }      // `e` the mistake itself, so its own reason is said here as on the hover (point F105)
-    if (key && key.mine && fs[1]) o.look = [{ c: key.c, r0: T.a, r1: T.b }, { far: { s: A.T[fsHead(A, 1).tab].far, c: A.T[fsHead(A, 1).tab].keys[fsHead(A, 1).c] }, n: fs[1].vals.length }];
-    else if (key && key.mine && fcBox(FC.vals[1])) o.look = [{ c: key.c, r0: T.a, r1: T.b }, fcBox(FC.vals[1])];
-    return o;
-  }
-  // (step R-Form-2, F451) the rows The whole column writes: every row of the table; on a data source's sheet the ones a filter lets through, as every act there, but of a column that holds one formula for all its rows
-  function fsRuns(A) { var X = PORTAL.cells; return H.room && X.runs && !(X.takes && X.takes(A.s, A.c)) ? X.runs(A.s) : null; }
-  function fsNext(A, r) { var K = fsRuns(A); return K ? K.next(r) : r; }
-  function fsFirst(A) { var r = fsNext(A, A.own.a); return r < 0 || r > A.own.b ? A.own.a : r; }
-  // why the formula in hand, said of row A.r, cannot be written into the rows of its table from `r0` on (PORTAL.formula.rise); "" where it can. Asked once a formula, a cell and a sheet (`fsPrev`)
-  function fsRises(A, t, r0) {
-    // (a heading the column has not is the one it will be given, `fsFill`)
-    var F = PORTAL.formula, X = PORTAL.cells, T = A.own, bare = fsBare(A), title = bare ? fsTitle(A) : "", words = function (r, c) { return bare && r === T.r && c === A.c ? title : c < X.cols(A.s) ? X.shows(A.s, r, c) : ""; }, q = F.rise(t, A.r, r0, T.b, T.a, { own: A.s.own, words: words, next: function (r) { return fsNext(A, r); }, figure: function (w) { return !!X.rules.tnum(w) || F.day(w) || /^\s*(TRUE|FALSE)\s*$/i.test(w); }, ask: function (x, r, cells) { return X.trial(A.s, x, r, A.c, null, cells); } });
-    return !q ? "" : (q.at || q.far ? "In row " + (q.r + 1) + " this formula would read " + (q.far || F.addr(q.at[0], q.at[1])) + ", over the first row of the data." : "In row " + (q.r + 1) + " this formula would name a cell over the sheet.") + " Hold that cell with $, or fill down from here.";
-  }
-  // how many rows a look-up finds, counted in runs so the page keeps its turn at any size
-  function fsFound() {
-    var o = fsPrev(), J; if (!o || !o.look || (!o.look[1].far && o.look[1].c0 !== o.look[1].c1)) return ""; J = FC.job;
-    if (!J || J.of !== o) {
-      J = FC.job = { of: o, w: PORTAL.cells.found(o.s, o.look[0], o.look[1].far ? o.look[1] : { c: o.look[1].c0, r0: o.look[1].r0, r1: o.look[1].r1 }), sum: null };
-      if (J.w.more((o.look[1].far ? o.look[1].n : o.look[1].r1 - o.look[1].r0) < 20000 ? 20000 : 0)) J.sum = J.w.sum(); else (function run() { setTimeout(function () { if (FC.job !== J) return; if (!J.w.more(20000)) { run(); return; } J.sum = J.w.sum(); H.paint(fcRefs(fcText())); }, 0); })();
-    }
-    if (!J.sum) return "Counting\u2026"; var y = J.sum.yes, n = J.sum.no, rows = function (k) { return k === 1 ? "1 row" : big(k) + " rows"; };
-    return !n ? "Found for every row." : !y ? "Found for no row." : "Found for " + rows(y) + ", not for " + big(n) + ".";
-  }
-  // the heading a filled column is given where it has none (left over from step FS1): what the sentence is about, in the reader's words, told apart from
-  // a heading of the table that says the same; never the condition's heading, whose "ID" would make a file's reader take the figures for codes
-  function fsTitle(A) {
-    var k = FC.card, at = function (i) { var y = fsHead(A, i); return y ? fsName(A.T[y.tab], y.c) : ""; }, a = at(0), of = function (w) { return say(w) + " " + a; }, had = (A.own.heads || []).map(fsLike), t, n = 1;
-    t = k === "find" ? a : k === "sumif" ? of("Total of") : k === "avgif" ? of("Average of") : k === "maxif" ? of("Largest of") : k === "minif" ? of("Smallest of") : k === "work" ? say("Working days") : k === "countif" ? say("Number of rows") : k === "share" ? of("Share of") : k === "grow" ? of("Growth of") : k === "run" ? of("Running total of") : k === "rank" ? of("Rank by") : k === "math" ? a + " " + told1(1) + " " + (at(2) || PORTAL.formula.shown(FC.vals[2])) : k === "join" ? a + ", " + at(2) : k === "round" ? of("Rounded") : k === "days" ? say("Days") : k === "month" ? say("Month") : k === "part" ? at(2) : k === "look" ? a : ""; t = String(t).trim() || say("Result");
-    a = t; while (had.indexOf(fsLike(t)) >= 0) t = a + " " + (++n); return t;
-  }
-  function fsBare(A) { return A.own.r >= 0 && !String(PORTAL.cells.raw(A.s, A.own.r, A.c)).trim(); }      // whether the column has no heading yet: it is given one as it is filled
   function fsFill() {
     var o = fsPrev(), T = o && o.A.own, V = fnV(), K, n, away, bare, dark; if (!T || o.whole) return; K = fsRuns(o.A); n = K ? K.many(o.r0, T.b) : T.b - T.a + 1; away = K ? T.b - T.a + 1 - n : 0; dark = K ? 0 : (PORTAL.cells.values(o.A.s).hr || []).filter(function (r) { return r >= T.a && r <= T.b; }).length; bare = fsBare(o.A); H.fill({ r0: o.r0, r1: T.b, c0: o.A.c, c1: o.A.c }, o.text, V ? null : form(o.text), bare ? { r: T.r, t: fsTitle(o.A) } : null); fcLoad();
     if (PORTAL.said) PORTAL.said.say((n === 1 ? "1 row filled" : big(n) + " rows filled") + (away ? ". Left out by the filter: " + big(away) + "." : dark ? ". Hidden among them: " + big(dark) + "." : "")); fcShow();
   }
-  function told1(i) { return fcCard().parts[i].list.filter(function (o) { return o[0] === FC.vals[i]; })[0][2]; }      // the short sign of a choice
   // the search over the cards: by what one wants or by a function's name, in the reader's language and in English
   function fsFold(t) { return String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim(); }
   function fsFinds(words) { var l = fsFold(FC.q).split(/\s+/), w = fsFold(words); return l.every(function (x) { return w.indexOf(x) >= 0; }); }

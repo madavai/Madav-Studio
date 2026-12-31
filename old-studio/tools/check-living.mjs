@@ -12,9 +12,9 @@ const parts = (dir) => read(path.join(dir, "parts.txt")).split("\n").map((l) => 
 const G = { PORTAL: {} }; G.window = G; G.self = G; G.globalThis = G;
 new Function("PORTAL", "window", "self", read("templates/cells-table-rules.js") + parts("templates/canvas"))(G.PORTAL, G, G);
 for (const f of ["homeplan-written-figure-read.js", "homeplan-number-written-same.js", "homeplan.js"]) new Function("window", read("templates/" + f))(G);
-new Function("window", "globalThis", read("templates/living.js"))(G, G);
+for (const f of ["living-figures-read-worked.js", "living.js"]) new Function("window", "globalThis", read("templates/" + f))(G, G);
 const L = G.PORTAL.living, C = G.PORTAL.canvas, J = JSON.stringify;
-const SRC = read("templates/living.js"), pure = SRC.slice(0, SRC.indexOf("// ---- the drawing made alive"));
+const SRC = read("templates/living.js"), pure = SRC.slice(0, SRC.indexOf("// ---- the drawing made alive")) + read("../packages/ground-formulas/src/living-figures-read-worked.ts");
 check(!/\b(document|localStorage|querySelector|addEventListener|Date|Math\.random)\b/.test(pure.replace(/^\s*\/\/.*$/gm, "")), "the pure rules name no page, no screen, no store, no clock and no chance");
 // 1. clean
 check(J(L.clean({ n: { 0: { mv: 1, lo: 0, hi: 200 }, 1: { fm: "=A1*1.2" }, 2: { fm: "A1" }, x: { mv: 1 } }, w: [{ t: "rises", ch: ["rises", "falls"] }, { t: "x", ch: ["x"] }], z: 1 })) === J({ n: { 0: { mv: 1, lo: 0, hi: 200 }, 1: { fm: "=A1*1.2" } }, w: [{ t: "rises", ch: ["rises", "falls"] }] }), "clean: a figure moved or worked out, a word with two choices or more; anything else dropped");

@@ -1,13 +1,14 @@
 #!/usr/bin/env node
 // The one page the owner reads, docs/status-report.html: the blueprint, the status, and the pages he asked for. Made from what the
 // project has written down: docs/blueprint.md, the decisions, the steps of the plan, the status files and docs/pages/. Never typed.
-//   node tools/report.mjs    makes the page anew, and the page of the rows that stayed (tools/rows-that-stayed.mjs)
+//   node tools/report.mjs    makes the page anew, and two of the pages to read: the rows that stayed (tools/rows-that-stayed.mjs), the old checks that hold less (tools/checks-that-hold-less.mjs)
 // The look and the frame stand in tools/report/ and are the same in every project. The shape check calls reportProblems.
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
+import { LESS, lessCount, lessPage, lessProblems, LIST } from './checks-that-hold-less.mjs';
 import { helpers } from './move-helpers.mjs';
 import { DIR, names, part, stages, steps } from './plan.mjs';
 import { allRows, inPart, ROWS, rowsPage } from './rows-that-stayed.mjs';
@@ -159,7 +160,7 @@ export function gather(root) {
     name: !project || project.startsWith('(') ? 'Project' : project,
     line: statuses.map((s) => section(s, 'In one line').replace(/\s*\n\s*/g, ' ')).filter(Boolean).map(inline).join(' '),
     waits: [...statuses.flatMap((s) => asked(section(s, 'Waiting for the owner'))), ...fromSteps(all)],
-    names: names(), rows: allRows(all)?.length ?? null,
+    names: names(), rows: allRows(all)?.length ?? null, less: lessCount(root),
     guide: CHAPTERS.map((_, k) => chapter(blueprint, k).split('\n').map((l) => GUIDE.exec(l)).filter(Boolean).map((m) => [m[1], inline(m[2])])),
     what: blocks(own(chapter(blueprint, 0))), finish: lines(1, 'It is finished when'), without: lines(1, 'Not in this version'), parts: blocks(under(2, 'The main parts')), always: lines(2, 'What is always true'),
     stages: plan.map((s) => ({ n: s.n, name: safe(s.name), steps: s.steps.map((c) => c.number) })),
@@ -198,8 +199,8 @@ function kept(text) {
 }
 
 export function makeReport(root, now = new Date()) {
-  const all = steps(root), rows = rowsPage(all);
-  if (rows) { fs.mkdirSync(path.join(root, PAGES), { recursive: true }); fs.writeFileSync(path.join(root, ROWS), rows); }
+  const all = steps(root);
+  for (const [page, text] of [[ROWS, rowsPage(all)], [LESS, lessPage(root)]]) if (text) { fs.mkdirSync(path.join(root, PAGES), { recursive: true }); fs.writeFileSync(path.join(root, page), text); }
   const day = now.toISOString().slice(0, 10);
   const today = { day, done: all.filter((c) => ['Done', 'Approved'].includes(c.state)).length, all: all.filter((c) => c.state !== 'Dropped' && (c.when !== 'Later' || ['Building', 'Done', 'Approved'].includes(c.state))).length };
   const old = kept(maybe(path.join(root, REPORT)));
@@ -227,6 +228,10 @@ export function reportProblems(root) {
   // The list of rows is what the steps give today, as this page is. Where no step has rows, a page left behind says so too.
   const rows = rowsPage(steps(root)), list = maybe(path.join(root, ROWS));
   if (rows ? list !== rows : list) out.push(rows ? `${ROWS} is behind what the steps say: run node tools/report.mjs` : `${ROWS}: no step has the heading "### Rows that stay" any more. Remove this page.`);
+  // The checks that hold less come from their own file in the same way, and a row of it that cannot be read is never passed over.
+  const less = lessPage(root), shown = maybe(path.join(root, LESS));
+  out.push(...lessProblems(root));
+  if (less ? shown !== less : shown) out.push(less ? `${LESS} is behind what ${LIST} says: run node tools/report.mjs` : `${LESS}: ${LIST}, which it is made from, is gone or has no "## The list". Remove this page, or bring the list back.`);
   const file = path.join(root, REPORT);
   if (!fs.existsSync(file)) return steps(root).length ? [...out, `${REPORT} is missing: run node tools/report.mjs, and update the owner's link (the skill status-report)`] : out;
   const text = read(file);

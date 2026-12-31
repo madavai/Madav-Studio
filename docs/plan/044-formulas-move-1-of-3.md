@@ -78,6 +78,11 @@ One small move: the rows of the list are taken from the copy and put at their ne
 
 None.
 
+### Rows that stay (31 December 2026: none for the work on checks; each reason read by the reviewer)
+
+- Row 1 (`editor/tabletools.js`), in part: `tbFmSet`, `tbFc`, `tbInOne` and the drawing of `tbFmBar` stay, because they need the editing screen's live state `E`, the page's elements and one step of Undo. With step 77, the rest of `editor/tabletools.js` takes them.
+- Row 2 (`fcard.js`), in part: `fsSet` stays, because it shuts the card's list, takes the table's next press back and puts the focus. With step 76, the rest of `fcard.js` takes it.
+
 ### Turned down, and why
 
 None.
@@ -93,3 +98,16 @@ None.
 ## Tried
 
 None.
+
+- 31 December 2026, the reviewer of pull request 124 (`session_01R7sWULymbZVKn81Rppjgg1`), who did not build it: **step 44 signed for the moved code** on `2cc5b49`; it counts for the merge from the reviewer's one line on the pushed head.
+  Rows 2 to 7: old and new printed and compared by a program of its own; only the names handed in differ. Row 1 by eye. Every function a piece asks for is handed over, none more.
+  Beside `main` in a browser, shadow roots too: home, dashboard, presentation, data source, a slide with formulas, the editing screen, both downloaded files: the same words in every element, no error. Walk blocks 6 of 6, pressed points 8 of 8.
+  Every older check "check behind", 21 files. The page goes from 117 to 118 script files (a way without the new file exists and is kept for when a move would pass 120). One count differs: adding a table to a slide, about 126,260 calls on `main` and 126,640 here (ceiling 134,000).
+- Three gaps, closed in the push that brings the decided lines: the part's tests saw too little (about 90 of 300 unseen breaks change an answer; row 1 the thinnest); the notes of ground-counting did not say that its script now brings a second part's rule; wrong statements in the pull request.
+- To know for a later mover of `sources.js`: both parts' rules hang under one name in one made script, so the file goes only when both are unasked, and the bridge's list does not see inside it.
+- Eleven checks still hold less after this move (decision 83), all for the 37 lines that left the editing screen; each made whole when it also reads `editor-tabletools-formula-typed-said.js`, tried by the reviewer; for the list, and for the step that makes the checks whole:
+  `test_canvas.py` (lines 95, 155, 369, 431, 468), `test_cards.py` (28), `test_dlook.py` (47), `test_dsteps.py` (61), `test_frame.py` (its list `sources`), `test_icons.py` (86), `test_menu.py` (69, into `ed` and `whole`), `test_motion.py` (91),
+  `test_optrows.py` (36), `test_tables.py` (29, 44), `test_ticks.py` (26).
+  Two rows of the second move of Counting come off the list with this merge: `test_srctabs.py` (line 80) and `check-sources.mjs` (line 651).
+- Not checked by the reviewer: all 176 check programs (about 60 were run), the full walk, `test_totalacts` to its end.
+

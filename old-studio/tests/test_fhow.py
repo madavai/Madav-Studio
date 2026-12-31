@@ -25,7 +25,7 @@ class HowAFormulaWorks(unittest.TestCase):
     def test_one_list_after_the_first_screen_and_one_card(self):
         """The list stands once, with the card in `shell-tcards`; the card and the sheet hold no words of how a formula works; the sheet draws what a formula in
         hand would give and never writes it."""
-        shell, card, data, grid = read("templates", "shell.html"), read("templates", "fcard.js"), read("templates", "views", "data.js"), read("templates", "gridsheet.js")
+        shell, card, data, grid = read("templates", "shell.html"), read("templates", "fcard.js") + read("..", "packages", "ground-formulas", "src", "fcard-headings-values-part.ts") + read("..", "packages", "ground-formulas", "src", "fcard-first-rows-tried.ts"), read("templates", "views", "data.js"), read("templates", "gridsheet.js")
         self.assertEqual(shell.count("/*@include fhow.js*/"), 1)
         late = shell[shell.index('<script id="shell-tcards">'):]
         self.assertIn("/*@include fhow.js*/", late[:late.index("</script>")])

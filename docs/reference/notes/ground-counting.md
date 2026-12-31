@@ -121,3 +121,8 @@ Only what is new beside the first move above and `docs/reference/notes/ground-fi
 About two hours and a half of work in one session, 30 and 31 December 2026, with a pause between. Reading and the plan took a quarter of an hour; the eight pieces, their proof and their tests an hour. The rest was the old checks and the walk.
 What would have been quicker: the check programs that read a moved file are known within minutes when each notes what it reads (a small file under `NODE_OPTIONS=--require` that writes down every name handed to `readFile`). With that list their lines can be tried while the others still run.
 Two rounds of the 174 beside each other take an hour, most of it in five programs (`check-twotabs` alone nine minutes). `check-membernames` was red once with twenty programs on four processors: it holds a time.
+
+## Since step 44: its made script holds a second part's piece
+
+`sources-columns-changes-headings.js` also hangs `workbookFormulas`, a workbook's formulas, which stand in `packages/ground-formulas`. One carried file of the bridge brings both in; this part knows nothing of the other.
+`sources.js` asks for each in a line of its own. Whoever moves the rest of `sources.js` (step 136) brings each in from its own part, and the made script goes when both lines have gone. More: `docs/reference/notes/ground-formulas.md`.

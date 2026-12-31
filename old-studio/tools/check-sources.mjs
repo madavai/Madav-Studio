@@ -422,7 +422,7 @@ check(J(S.tiles([], {})) === "[]" && J(S.tiles([recB], {}).map((g) => g.id)) ===
     "DA4i: a file's source can be copied as A free sheet or as Another file source, each with its one line", J(w3));
   const wb = S.copyWays(big), ww = S.copyWays(wide), w4999 = S.copyWays(Object.assign({}, orig, { rows: { n: 4999, parts: 1 } })), w5000 = S.copyWays(Object.assign({}, orig, { rows: { n: 5000, parts: 1 } }));
   // (step DA4a3; the owner, 22 December 2026: "No ceiling, 250,000 fast": A free sheet was greyed past 5,000 rows by 200 columns with a sentence of the limit; it is offered at any size and no way says a reason)
-  check([wb, ww, w4999, w5000].every((ws) => J(ws) === J(w3)) && !("ok" in w3[0]) && !("why" in w3[0]) && !/A sheet holds|COPY_LIMIT/.test(fs.readFileSync(path.join(ROOT, "..", "packages", "ground-counting", "src", "sources-columns-changes-headings.ts"), "utf8") + fs.readFileSync(path.join(ROOT, "templates", "sources.js"), "utf8")),
+  check([wb, ww, w4999, w5000].every((ws) => J(ws) === J(w3)) && !("ok" in w3[0]) && !("why" in w3[0]) && !/A sheet holds|COPY_LIMIT/.test(fs.readFileSync(path.join(ROOT, "..", "packages", "ground-counting", "src", "sources-columns-changes-headings.ts"), "utf8") + fs.readFileSync(path.join(ROOT, "..", "packages", "ground-formulas", "src", "sources-workbook-formulas.ts"), "utf8") + fs.readFileSync(path.join(ROOT, "templates", "sources.js"), "utf8")),
     "DA4a3: A free sheet and Another file source are offered at any size (250,000 rows, 201 columns, answered from a head's count); no way is greyed and no sentence of a limit stands in the rules", J([wb, ww]));
   check(J(S.copyWays(orig, { typed: true }).map((x) => x.as)) === J(["file"]) && J(S.copyWays(null)) === "[]" && J(S.copyWays({ of: "x", cols: ["a"] })) === "[]" && J(S.copyWays({ cols: [] })) === "[]",
     "DA4i: a typed or pasted source has one way (copied whole, at once); a drawn dashboard or no table has none");
@@ -648,7 +648,7 @@ check(J(S.tiles([], {})) === "[]" && J(S.tiles([recB], {}).map((g) => g.id)) ===
   const st = (v) => S.state("othe0001", { othe0001: recs.othe0001 }, { own: false, far: S.elsewhere([v]).othe0001 }).state;
   check(st(slide(ch("othe0001"))) === "use" && st(slide({ k: "table", ln: { s: "othe0001", h: "1" } })) === "use" && st(slide({ k: "text", paras: [{ runs: [{ t: "9", fg: { from: "page-othe0001", kpi: { m: "rows" } } }] }] })) === "use" && st(slide()) === "draft" && st(slide(ch("orde0001"))) === "draft" && st(slide({ k: "shape", ln: "FF0000", t: '"from":"page-othe0001"' })) === "draft",
     "DH3: one chart, one linked table or one live figure on a slide and nothing else is in use; taken away it is a draft; another source's chart and words that read like one are no use");
-  const docs9 = fs.readFileSync(path.join(ROOT, "templates", "shell", "documents.js"), "utf8"), src9 = fs.readFileSync(path.join(ROOT, "templates", "sources.js"), "utf8");
+  const docs9 = fs.readFileSync(path.join(ROOT, "templates", "shell", "documents.js"), "utf8"), src9 = fs.readFileSync(path.join(ROOT, "templates", "sources.js"), "utf8") + fs.readFileSync(path.join(ROOT, "..", "packages", "ground-counting", "src", "sources-columns-changes-headings.ts"), "utf8") + fs.readFileSync(path.join(ROOT, "..", "packages", "ground-formulas", "src", "sources-workbook-formulas.ts"), "utf8");
   check((docs9.match(/srcPlaces\(/g) || []).length === 3 && /PORTAL\.sources\.elsewhere\(/.test(docs9) && !/split\('"from":"'/.test(docs9) && (src9.match(/typeof v\.from === "string"/g) || []).length === 1, "DH3: one list of places and one walk, asked by the count and by a column's card; no search of the kept text");
 }
 
@@ -827,6 +827,6 @@ check(J(S.tiles([], {})) === "[]" && J(S.tiles([recB], {}).map((g) => g.id)) ===
 }
 
 // 5. pure: no page, no screen
-const src = fs.readFileSync(path.join(ROOT, "..", "packages", "ground-counting", "src", "sources-columns-changes-headings.ts"), "utf8") + fs.readFileSync(path.join(ROOT, "templates", "sources.js"), "utf8");
+const src = fs.readFileSync(path.join(ROOT, "..", "packages", "ground-counting", "src", "sources-columns-changes-headings.ts"), "utf8") + fs.readFileSync(path.join(ROOT, "..", "packages", "ground-formulas", "src", "sources-workbook-formulas.ts"), "utf8") + fs.readFileSync(path.join(ROOT, "templates", "sources.js"), "utf8");
 check(!/document\.|querySelector|localStorage|addEventListener|location\./.test(src), "the rules name no screen and touch no browser");
 console.log(bad ? bad + " check(s) failed" : "All checks passed"); process.exit(bad ? 1 : 0);
