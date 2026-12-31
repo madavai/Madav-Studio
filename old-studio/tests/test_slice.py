@@ -44,7 +44,7 @@ class Slice(unittest.TestCase):
     def test_nothing_refused_is_carried(self):
         for part in list(playing.PARTS) + [p for _, p in playing.SCRIPTS] + [p for _, held, _ in playing.ASKED for p in held]:
             self.assertFalse(playing.refused(part), part + " may never go into a file")
-        for never in ("editor.js", "editor/steps.js", "editor-tabletools-formula-typed-said.js", "panel.js", "help.js", "helpview.js", "help/manual.json", "register.json", "register.js", "register-descriptions.js", "core.js", "core-switchboard.js", "ingest.js", "bringin.js",
+        for never in ("editor.js", "editor/steps.js", "editor-tabletools-formula-typed-said.js", "panel.js", "help.js", "helpview.js", "help/manual.json", "register.json", "register.js", "register-descriptions.js", "register-json-sentence-patterns-names.js", "views/lib/kpihost-words.js", "shell-speak-rules.js", "present-words-french-spanish.js", "core.js", "core-switchboard.js", "ingest.js", "bringin.js",
                       "workspace.js", "drive.js", "assist.js", "present.js", "present/show.js", "deckfile.js", "shell.js", "shell/settings.js", "views/lib/kpihost.js", "views/lib/slide.js"):
             self.assertTrue(playing.refused(never), never + " is refused")
         ids = playing.ids().split()
@@ -75,7 +75,7 @@ class Slice(unittest.TestCase):
         # the dashboard hands the block as itself, the strip as the canvas's thing
         widgets = parts.read("views/lib/widgets.js")
         self.assertIn("board.block = function", widgets)
-        self.assertNotIn("board.still", widgets, "the finished chart of plan step LD1 is replaced")
+        self.assertNotIn("board.still", widgets + parts.read("../../packages/ground-words/src/plot-whether-less-measure.ts") + parts.read("views/lib/widgets-plot-whether-less-measure.js") + "".join(parts.read("../../packages/ground-counting/src/" + f + ".ts") + parts.read("views/lib/widgets-" + f + ".js") for f in ("beside-figures-several-measures", "dctl-does-line-pass", "dctl-press-mark", "fillmap-name-matched-country", "goal-borders-change-same", "lines-let-through-sums", "noted-period-over-whether", "tablook-totals-averages-changes", "times-period-line")), "the finished chart of plan step LD1 is replaced")
         self.assertIn("DS.thing(arr)", widgets.split("board.steps = function")[1].split("\n  };")[0])
 
     def test_one_presenting_rule_for_a_dashboard_app_and_file(self):

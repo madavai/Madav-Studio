@@ -22,7 +22,7 @@ FILES = {f: [re.compile(p) for p in ps] for f, ps in ALLOW["files"].items()}
 
 
 def tracked():
-    out = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split("\n")
+    out = subprocess.run(["git", "ls-files", ".", "../packages/*/src/*"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split("\n")
     return [f for f in out if f and not f.startswith(SKIP) and f not in ("tests/oldnames_allowed.json",)]
 
 

@@ -23,7 +23,7 @@ class Ticks(unittest.TestCase):
             self.assertIn(what, parts.read(f), f)
 
     def test_what_the_old_lists_left_is_gone(self):
-        whole = "".join(parts.read(f) for f in ("views/lib/widgets.js", "editor.js", "shell.css", "styles/portal.css"))
+        whole = "".join(parts.read(f) for f in ("views/lib/widgets.js", "../../packages/ground-words/src/plot-whether-less-measure.ts", "../../packages/ground-counting/src/beside-figures-several-measures.ts", "../../packages/ground-counting/src/dctl-does-line-pass.ts", "../../packages/ground-counting/src/dctl-press-mark.ts", "../../packages/ground-counting/src/fillmap-name-matched-country.ts", "../../packages/ground-counting/src/goal-borders-change-same.ts", "../../packages/ground-counting/src/lines-let-through-sums.ts", "../../packages/ground-counting/src/noted-period-over-whether.ts", "../../packages/ground-counting/src/tablook-totals-averages-changes.ts", "../../packages/ground-counting/src/times-period-line.ts", "editor.js", "editor-tabletools-formula-typed-said.js", "shell.css", "styles/portal.css"))
         for gone in ("wg-fbox", "wg-opts", "wg-f-fq", "wg-f-fdone", "ed-chk"):
             self.assertNotIn(gone, whole)
 

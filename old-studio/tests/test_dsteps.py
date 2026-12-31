@@ -40,7 +40,7 @@ class DashSteps(unittest.TestCase):
     def test_one_drawer_and_one_player(self):
         """Plan steps AF-B2 and AF-B3 (the audit's finding F1, rows 17 and 20; the owner's observations 249, 274 and 327): a dashboard's
         strip is drawn, a step laid, walked and played by the canvas's own code; the engine's second drawer and player stay deleted."""
-        eng, cv, ed = parts.read("views/lib/widgets.js"), parts.read("canvas.js") + parts.read("cells-table-rules.js"), parts.read("editor.js")
+        eng, cv, ed = parts.read("views/lib/widgets.js") + parts.read("../../packages/ground-words/src/plot-whether-less-measure.ts") + parts.read("views/lib/widgets-plot-whether-less-measure.js") + "".join(parts.read("../../packages/ground-counting/src/" + f + ".ts") + parts.read("views/lib/widgets-" + f + ".js") for f in ("beside-figures-several-measures", "dctl-does-line-pass", "dctl-press-mark", "fillmap-name-matched-country", "goal-borders-change-same", "lines-let-through-sums", "noted-period-over-whether", "tablook-totals-averages-changes", "times-period-line")), parts.read("canvas.js") + parts.read("cells-table-rules.js") + parts.read("../../packages/ground-figures/src/guides-units.ts") + parts.read("../../packages/ground-figures/src/model-rounding.ts") + parts.read("canvas-guides-units.js") + parts.read("canvas-model-rounding.js"), parts.read("editor.js")
         for gone in ("function stepRow(", "function stepPaint(", "var FLOW", "function flowTick(", "function flowHalt(", "function flowMark(", "DS.spot(", "DS.walk(", "DS.secs(", "enterPlay(", "enterTimes("):
             self.assertNotIn(gone, eng, "the engine draws and plays nothing of the steps: %s" % gone)
         own = eng.split("PORTAL.dsteps = (function () {")[1].split("})();")[0]
@@ -58,7 +58,7 @@ class DashSteps(unittest.TestCase):
     def test_a_dashboards_steps_are_the_slides_steps(self):
         """Plan step AF-B (the audit's finding F1; the owner's observations 249, 250 and 274): the cards, the rows and every change of
         a dashboard's steps are the slide's own, made for the strip and the tiles handed as things; nothing is written a second time."""
-        eng, ed = parts.read("views/lib/widgets.js"), parts.read("editor.js")
+        eng, ed = parts.read("views/lib/widgets.js") + parts.read("../../packages/ground-words/src/plot-whether-less-measure.ts") + parts.read("views/lib/widgets-plot-whether-less-measure.js") + "".join(parts.read("../../packages/ground-counting/src/" + f + ".ts") + parts.read("views/lib/widgets-" + f + ".js") for f in ("beside-figures-several-measures", "dctl-does-line-pass", "dctl-press-mark", "fillmap-name-matched-country", "goal-borders-change-same", "lines-let-through-sums", "noted-period-over-whether", "tablook-totals-averages-changes", "times-period-line")), parts.read("editor.js") + parts.read("editor-tabletools-formula-typed-said.js")
         own = eng.split("PORTAL.dsteps = (function () {")[1].split("})();")[0]
         for gone in ("function start(", "function add(", "function rename(", "function remove(", "function drop(", "function order(", "function put(", "function set(",
                      "function pace(", "function colour(", "function enterPut(", "function part(", "function read(", "function track("):

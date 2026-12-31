@@ -29,7 +29,7 @@ class Eyes(unittest.TestCase):
         self.assertIn('PORTAL.cards.rows("home"', shell)
         self.assertIn("PORTAL.cards.eye(slideList", shell)
         self.assertIn("PORTAL.cards.shown(", shell)
-        eng = parts.read("views/lib/widgets.js")
+        eng = parts.read("views/lib/widgets.js") + parts.read("../../packages/ground-words/src/plot-whether-less-measure.ts") + parts.read("views/lib/widgets-plot-whether-less-measure.js") + "".join(parts.read("../../packages/ground-counting/src/" + f + ".ts") + parts.read("views/lib/widgets-" + f + ".js") for f in ("beside-figures-several-measures", "dctl-does-line-pass", "dctl-press-mark", "fillmap-name-matched-country", "goal-borders-change-same", "lines-let-through-sums", "noted-period-over-whether", "tablook-totals-averages-changes", "times-period-line"))
         self.assertIn("LOOKS.eye(layout", eng)
         self.assertIn("LOOKS.place(layout", eng)
         # since step PT1 (observation 304) the dashboard's list is opened from the top bar: its editor's `eyes()` hands the source

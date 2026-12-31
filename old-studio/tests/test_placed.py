@@ -13,7 +13,7 @@ import subprocess
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DRAWS = ["templates/viewer.js"] + ["templates/views/lib/widgets/" + n for n in ("kpi.js", "forms.js", "coldraw.js", "stock.js", "pie2.js", "small.js", "goals.js", "fillmap.js", "plot.js")]
+DRAWS = ["templates/viewer.js", "../packages/ground-words/src/plot-whether-less-measure.ts"] + ["templates/views/lib/widgets/" + n for n in ("kpi.js", "forms.js", "coldraw.js", "stock.js", "pie2.js", "small.js", "goals.js", "fillmap.js", "plot.js")]
 
 
 class Placed(unittest.TestCase):
