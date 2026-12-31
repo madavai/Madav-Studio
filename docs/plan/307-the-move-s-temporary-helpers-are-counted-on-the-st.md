@@ -60,3 +60,8 @@ None.
 `docs/materials/2026-12-30-five-observations.md`, his five observations in his words.
 
 ## Tried
+
+- 31 December 2026, the reviewer of pull request 111 (`session_01R7sWULnE4u6ZYhqiXS36Ar`), who did not build it: **signed as built, with one line of the step not met.**
+  Counted with a program of its own, by the written rule: 37 names that begin with "cut", 58 thin lines; apart, 9 old lines that call a cut name another way and 29 that only read from one. With a broken list the page says "not counted", never 0.
+- **What is not as the step says**: the 37 does not go down as files move, because a name stays on the bridge's list for good; and at the end neither number can read 0 as built. What would go down: the "cut" names an old script still asks for.
+  The owner's page can also show a stale number without anybody seeing it: the shape check does not hold the helpers' numbers. The step stays Building until a second worker has mended both (branch `claude/step-307-the-move-s-temporary-helpers-2`).

@@ -1,6 +1,6 @@
 # 305. Every row that stayed stands on one list, and its step reads Done in part
 
-- State: Building
+- State: Done
 - When: Now
 - Agreed: 30 December 2026, "work these in with your next merge"
 - Stage: 3. The ground is drawn out
@@ -64,3 +64,8 @@ None.
 `docs/materials/2026-12-30-five-observations.md`, his five observations in his words.
 
 ## Tried
+
+- 31 December 2026, the reviewer of pull request 111 (`session_01R7sWULnE4u6ZYhqiXS36Ar`), who did not build it: **signed as built.**
+  The list read with a parser of its own: 19 rows on the page and 19 on the steps, the same rows in the same order, reason and "goes with" as written. Step 30, row 4 had moved and its step was behind: the true number is 18 (put right with these papers).
+  "Done in part" shows for steps 30, 32, 33, 34 and 38 wherever a state shows; the counts say "5 of them in part". The guards are untouched: each of the nine steps that wait for one done in part may be built. 302 of 302 tool tests, shape check, gate, all 14 GitHub checks green.
+- Not whole yet, and the coordinator's: step 32, row 3 stands on the list for the checks alone and has to move; nine rows name no step by its number (step 30, rows 3, 5, 6, 7, 10; step 32, row 2; step 33, row 5; step 34, row 9).
