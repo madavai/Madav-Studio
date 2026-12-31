@@ -41,8 +41,11 @@ Three workers, each `claude-opus-5-6` at `xhigh`, each told to send its plan in 
   both are the coordinator's decisions, to be written onto those steps at the merge.
   It takes the 15 lines for eleven checks from the comment on pull request 134, names them with its own, and its reviewer decides. Conditions given: nothing replaces `exact.add` or `plot.inData` after they are handed; `derive` with a frozen sum old beside new.
 - Step 46, the last move of Formulas (`wired.js`): branch `claude/step-46-formulas-move-3-of-3`, brief `docs/briefs/046-formulas-move-3-of-3.md`, worker `session_01R7sWULdXhHvoKtJ6RrDnfe` since 31 December, 18:03 UTC.
-  Its plan has not come yet.
-- Step 47, the first move of Reading a file, the new part `packages/ground-reading`: branch `claude/step-47-reading-a-file-move-1-of-3`, brief `docs/briefs/047-reading-a-file-move-1-of-3.md`, worker `session_01R7sWUKRRQKtVR69aYseppw` since 31 December, 18:03 UTC. Its plan has not come yet.
+  Plan accepted and it cuts: the whole file, no script file added, no older check expected red; the reader stays handed by the caller. Conditions: neither downloaded file carries it, before and after; `test_budgets` whole; `beforeAppKB`.
+- Step 47, the first move of Reading a file, the new part `packages/ground-reading`: branch `claude/step-47-reading-a-file-move-1-of-3`, brief `docs/briefs/047-reading-a-file-move-1-of-3.md`, worker `session_01R7sWUKRRQKtVR69aYseppw` since 31 December, 18:03 UTC.
+  Plan accepted and it cuts, all five rows by hand, none stays; no script file added (three pieces join `cells-table-rules.js`, one `cells-app-alone.js`, one new made script in the tag `shell-deckin`).
+  By the coordinator's word no name joins `RULED`: the mark of the rules then also changes with a later change of the paste or the drawing reader.
+  Conditions: no downloaded file comes to carry a reader it did not carry (it stops and tells the bytes if so); the drawing reader is read before `forms.js` asks it; the links' helpers handed in stay for the first move of Links; a kept test holds that the part names no page.
 - Whichever move merges first, the others take `main` in, `node tools/bridge.mjs --write --with` the other side's `names.json`, and join shared checks by hand; their reviewers look at the join.
 
 ## What comes next
