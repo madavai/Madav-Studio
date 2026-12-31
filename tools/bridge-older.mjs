@@ -30,6 +30,7 @@ const SETS = kinds(`EqualsToken PlusEqualsToken MinusEqualsToken AsteriskEqualsT
 const FUNCTIONS = kinds('FunctionDeclaration FunctionExpression ArrowFunction GetAccessor SetAccessor');
 const LOOPS = kinds('ForStatement ForInStatement WhileStatement DoStatement');
 const BLOCKS = kinds('Block CaseBlock CatchClause');
+const ENDED = kinds('VariableStatement ExpressionStatement ReturnStatement ThrowStatement');      // a `;` ends them, or the browser where the next line cannot go on
 const STEPS = kinds('PrefixUnaryExpression PostfixUnaryExpression');      // of these `++` and `--` give a name another value
 
 class Stays extends Error { constructor(at, why) { super(why); this.at = at; } }
@@ -37,12 +38,12 @@ class Stays extends Error { constructor(at, why) { super(why); this.at = at; } }
 let reader;      // one for the whole run
 
 // The script as a tree with every name resolved: `made` the names of `const` and `let`, `arrows`, `uses` where a name is read or set, `scopes` the functions and blocks,
-// `bound` the end of a name's place → what made it. `take` is handed all of it while the tree is there.
+// `ends` where a statement ends, `bound` the end of a name's place → what made it. `take` is handed all of it while the tree is there.
 function read(text, take) {
   reader ??= new API();
   const held = reader.createSourceFile('made.js', text), file = held.sourceFile;
   const start = (n) => n.getStart(file), stays = (n, why) => { throw new Stays(start(n), why); };
-  const scopes = [], uses = [], made = [], arrows = [], bound = new Map();
+  const scopes = [], uses = [], made = [], arrows = [], ends = new Set(), bound = new Map();
   const open = (up, fn, loop) => { const s = { up, home: null, loop, names: new Map() }; s.home = fn ? s : up.home; scopes.push(s); return s; };
   const declare = (scope, name, more = {}) => {
     const one = { name: name.text, at: start(name), scope, ...more };
@@ -57,7 +58,7 @@ function read(text, take) {
     if (n.flags & NodeFlags.Using) stays(n, '"using" has no rule here');
     const block = (n.flags & (NodeFlags.Let | NodeFlags.Const)) !== 0;
     for (const d of n.declarations) {
-      const more = { list: n, from: start(d), to: d.end, set: Boolean(d.initializer) || loop, asked: [], whole: d };
+      const more = { list: n, fixed: (n.flags & NodeFlags.Const) !== 0, from: start(d), to: d.end, set: Boolean(d.initializer) || loop, asked: [], whole: d };
       if (d.name.kind === K.Identifier) { if (block) made.push(declare(scope, d.name, more)); else declare(scope.home, d.name); } else {
         if (!block || d.name.kind !== K.ObjectBindingPattern || d.initializer?.kind !== K.Identifier) stays(d, 'names are taken out of a value that is no plain name');
         for (const e of d.name.elements) {
@@ -70,6 +71,7 @@ function read(text, take) {
   };
   const visit = (n, scope) => {
     if (!READ.has(n.kind)) stays(n, `"${text.slice(start(n), n.end).split('\n')[0].slice(0, 40)}" (${K[n.kind]}) has no rule here`);
+    if (ENDED.has(n.kind)) ends.add(n.end);
     if (FUNCTIONS.has(n.kind)) {
       if (n.asteriskToken || n.modifiers?.length) stays(n, 'a function that waits, or gives its answers one by one, has no rule here');
       if (n.kind === K.FunctionDeclaration) declare(scope, n.name);
@@ -130,7 +132,7 @@ function read(text, take) {
       if (s) bound.set(u.end, { scope: s, name: u.name });
       for (const one of s?.names.get(u.name) ?? []) one.asked?.push(u);
     }
-    return take({ file, start, scopes, uses, made, arrows, bound });
+    return take({ file, start, scopes, uses, made, arrows, ends, bound });
   } finally { held.lease?.dispose?.(); }
 }
 
@@ -147,13 +149,16 @@ const within = (scope, outer) => { for (let s = scope; s; s = s.up) if (s === ou
 const beside = (one, scopes) => scopes.filter((s) => s.home === one.scope.home).flatMap((s) => (s.names.get(one.name) ?? []).filter((o) => o !== one));
 
 // Why a name of `const` or `let` is not the same to every line once it is a `var`, or null.
-function against(one, { scopes, uses }) {
+function against(one, { scopes, uses, ends }) {
   const { name, scope } = one, home = scope.home;
+  if (!home.up) return `"${name}" is made at the top of the script, where a var is a name of the page`;
   if (scope.cases) return `"${name}" is made in the middle of a switch`;
   if (beside(one, scopes).some((o) => !o.list || within(o.scope, scope) || within(scope, o.scope))) return `"${name}" is made twice in one function`;
   if (uses.some((u) => u.name === name && within(u.scope, home) && !(u.found && within(u.found, home)))) return `"${name}" is another name elsewhere in the same function`;
+  if (one.fixed && one.asked.some((u) => u.sets)) return `"${name}" is a const that is given another value`;
   if (one.asked.some((u) => u.scope.home === home && u.at < one.to)) return `"${name}" is read before it is made`;
   if (scope.loop && one.asked.some((u) => u.scope.home !== home)) return `"${name}" is made anew in each round of a loop, and a function made there keeps it`;
+  if (scope.loop && !one.set && ends.has(one.to)) return `"${name}" is made with nothing in it, in a loop, and no ";" after it`;      // the ` = void 0` would run on into the next line
   if (one.out) {
     const u = uses.find((x) => x.end === one.valueEnd), of = u.found?.names.get(one.value) ?? [];
     if (of.length !== 1 || uses.some((x) => x.found === u.found && x.name === one.value && x.sets)) return `"${name}" is taken out of "${one.value}", which may be given another value`;
@@ -168,6 +173,8 @@ export function plain(text) {
   try {
     return read(text, (all) => {
       for (const one of all.made) { const why = against(one, all); if (why) throw new Stays(one.from, why); }
+      // The browser ends a statement after an arrow by itself, where the next line begins with `(`, `[`, `+`, `-` or `/`. After a function it would go on.
+      for (const n of all.arrows) if (all.ends.has(n.end)) throw new Stays(all.start(n), 'a statement ends with an arrow and no ";"');
       const cuts = [], put = (from, to, words) => cuts.push({ from, to, words });
       // The first keeps its name, each later one is counted on, under a name the script has nowhere.
       const known = new Set(text.match(/[\w$]+/g)), order = [...all.made].sort((x, y) => x.at - y.at);

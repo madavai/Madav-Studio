@@ -66,6 +66,7 @@ The old page builder writes the inner names of every script shorter (`old-studio
 | `const { a, b } = f()` | It would be asked twice | `const one = f(); const { a, b } = one;` |
 
 - The same `const` or `let` in two blocks side by side (two loops with `i`) is no hindrance: the later one gets a name of its own (`i2`), for no script of the Studio gives a name twice in one function (`old-studio/tests/test_onename.py`).
+- Refused too, though the builder writes none of them today: a `const` that is given another value (it stopped there, a `var` would take it); a statement that ends with an arrow and no `;` (a function would run on into a next line that begins with `(` or `[`); a name made at the very top of a script (a `var` there is a name of the page).
 - `blocks-budget-burn-down.js` is the one script that stays long (0.8 KB): the first row of the table. Its source is the old lines' own, and no source was rewritten for this step.
 - **Why the bundler does not write the arrows**: it spreads each over three lines. Many older checks look for two words on one line of a script, with no `;` between them (`clipboardData … .split("\t")` in `test_grid.py`), and would go blind without turning red. So each line stays where it stood, and no `;` is put in.
 - **What proves that a shortened script is the same script**: `program` in `tools/bridge-older.mjs` reads a text as a tree and writes each inner name as the number of what makes it. The made script and its text in the page give the same, for each of them, at every run of `apps/bridge/test/shortened.test.ts`.

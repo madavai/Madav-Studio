@@ -77,7 +77,7 @@ test('the referee: the builder writes the arrows of every file of the parts itse
   for (const f of files) {
     const source = (await transform(fs.readFileSync(path.join(root, 'packages', f), 'utf8'), { loader: 'ts', target: 'es2023' })).code
       .replace(/^export (?=(?:const|let|var|function)\b)/gm, '').replace(/^(?:import|export)\b(?: \w+,?)?(?: \{[^}]*\}| \* as \w+)?(?: from)? ?(?:"[^"]*")?[^;]*;/gm, '');
-    const write = async (supported) => plain((await transform(source, { target: 'es2023', supported })).code);
+    const write = async (supported) => plain((await transform(whole(source), { target: 'es2023', supported })).code);
     const [ours, theirs] = [await write(OLDER), await write({ ...OLDER, arrow: false })];
     if (ours.why || theirs.why) continue;      // left long: held by apps/bridge/test/shortened.test.ts
     assert.equal(program(ours.text), program(theirs.text), f);
@@ -158,6 +158,54 @@ test('a name read before it is made is refused: it stopped with an error, and wo
   refused('  const from = {};\n  { const { from } = from; }', /is made twice|is read before/);
 });
 
+test('a const that is given another value is refused: that stopped with an error, and a var would take the value', () => {
+  for (const [body, right, wrong] of [
+    ['  const n = 1;\n  try { n = 2; } catch (e) { return "stopped"; }\n  return n;', '"stopped"', '2'],
+    ['  const n = 1;\n  try { n++; } catch (e) { return "stopped"; }\n  return n;', '"stopped"', '2'],
+    ['  const n = 1;\n  try { for (n in { x: 1 }); } catch (e) { return "stopped"; }\n  return n;', '"stopped"', '"x"'],
+    ['  var n = 0;\n  try { for (const i = 0; i < 3; i += 1) n += 1; } catch (e) { return "stopped"; }\n  return n;', '"stopped"', '3'],
+    ['  const n = 1, set = function() { n = 2; };\n  try { set(); } catch (e) { return "stopped"; }\n  return n;', '"stopped"', '2'],
+  ]) {
+    assert.equal(answer(whole(body)), right);
+    assert.equal(answer(blindly(whole(body))), wrong);
+    refused(body, /"[ni]" is a const that is given another value/);
+  }
+  refused('  const from = { a: 1 };\n  const { a } = from;\n  a = 2;', /"a" is a const that is given another value/);
+  assert.equal(plain(whole('  let n = 1;\n  n = 2;\n  return n;')).why, null, 'a let may be');
+});
+
+test('a statement with no ";" that would run on into the next line once it is rewritten is refused', () => {
+  // An arrow with a block cannot be called or counted with where it stands, so the browser ends the statement there. After a function it would go on.
+  for (const next of ['(2);', '[2].length;', '+2;', '-2;', '/2/g.test("2");']) {
+    const body = `  var g = 1, f = 0;\n  f = () => { return 1; }\n  ${next}\n  return typeof f;`;
+    assert.equal(answer(whole(body)), '"function"');
+    let went;
+    try { went = answer(whole(body).replace('() =>', 'function()')); } catch (e) { went = e.name; }
+    assert.notEqual(went, '"function"', `the blind rewriting is wrong here: ${next}`);
+    refused(body, /^line 4: a statement ends with an arrow and no ";"$/);
+  }
+  refused('  const f = () => { return 1; }\n  (2);', /ends with an arrow and no ";"/);
+  refused('  let x = 1;\n  const f = () => x++\n  (2);', /ends with an arrow and no ";"/);
+  refused('  const f = (a) => () => { return a; }\n  (2);', /ends with an arrow and no ";"/);
+  refused('  return () => { return 1; }', /ends with an arrow and no ";"/);
+  // The same where a name made anew in each round is written as holding nothing.
+  const round = '  const out = [];\n  for (const k in { a: 1 }) { let seen\n  [1].length; out.push(seen === undefined); }\n  return out;';
+  assert.equal(answer(whole(round)), '[true]');
+  assert.throws(() => answer(whole(round).replace('let seen', 'var seen = void 0')), { name: 'TypeError' });
+  refused(round, /^line 4: "seen" is made with nothing in it, in a loop, and no ";" after it$/);
+  assert.equal(plain(whole('  const f = () => { return 1; };\n  (2);\n  return f();')).why, null, 'with the ";" there is nothing to refuse');
+});
+
+test('a name made at the top of a script is refused: a var there is a name of the page', () => {
+  for (const text of ['const n = 1;\nthis.n === undefined;', 'let n = 1;\nthis.n === undefined;', '{ const n = 1; }\nthis.n === undefined;']) {
+    assert.equal(answer(text), 'true');
+    assert.equal(answer(blindly(text)), 'false');
+    const got = plain(text);
+    assert.match(got.why ?? 'nothing was refused', /^line 1: "n" is made at the top of the script, where a var is a name of the page$/);
+    assert.equal(got.text, text);
+  }
+});
+
 test('a name made in the middle of a switch, and a labelled block, are refused', () => {
   refused('  switch (1) { case 0: const n = 1; break; default: return typeof n; }', /"n" is made in the middle of a switch/);
   refused('  out: { const n = 1; break out; }', /has no rule here/);
@@ -165,7 +213,7 @@ test('a name made in the middle of a switch, and a labelled block, are refused',
 });
 
 test('whatever there is no rule for is refused: nothing is passed over', () => {
-  for (const body of ['  const f = async (a) => a;', '  const f = (a = 1) => a;', '  const f = (...a) => a;', '  const f = ({ a }) => a;', '  const t = `a${1}`;', '  const t = `a`;', '  const a = 1, o = { a };', '  const o = { f() {} };', '  const k = "a", o = { [k]: 1 };', '  const f = function*() {};', '  const f = async function() {};',
+  for (const body of ['  const f = async (a) => a;', '  const f = (a = 1) => a;', '  const f = (...a) => a;', '  const f = ({ a }) => a;', '  const t = `a${1}`;', '  const t = `a`;', '  const a = 1, o = { a };', '  const o = { f() {} };', '  const k = "a", o = { [k]: 1 };', '  const k = "a", o = { get [k]() { return 1; } };', '  const k = "a", o = { set [k](v) {} };', '  const f = function*() {};', '  const f = async function() {};',
     '  const f = async function() { for await (const x of []) x; };', '  for (const x of [1]) x;', '  const a = [...[1]];', '  class A {}', '  const A = class {};', '  const f = function(a = 1) {};', '  const f = function(...a) {};', '  const f = function({ a }) {};',
     '  let a, b;\n  [a, b] = [1, 2];', '  let a;\n  ({ a } = { a: 1 });', '  const a = null;\n  return a?.b;', '  const a = null ?? 1;', '  const a = 2 ** 3;', '  let a = null;\n  a ||= 1;', '  const a = 1n;', '  let o = {};\n  for (o.k in { a: 1 });', '  debugger;', '  try { } catch ({ message }) { }']) {
     vm.runInNewContext(`(function() { ${whole(body.replace(/^ {2}debugger/, '  if (0) debugger'))} })`);      // each is a script a browser reads
