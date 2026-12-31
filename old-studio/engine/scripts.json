@@ -269,6 +269,7 @@
       { "file": "deckappears.js", "never": 120 },
       { "file": "deckread-sentences-left-out.js", "never": 129 },
       { "file": "deckread.js", "never": 130 },
+      { "file": "deckin-text-web-page.js", "never": 99 },
       { "file": "deckin.js", "never": 100 },
       { "file": "opendeck.js", "never": 140 },
       { "file": "oldlinks.js" }

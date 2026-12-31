@@ -5633,6 +5633,987 @@
     };
   }
 
+  // packages/ground-reading/src/formula-file-taken.ts
+  function fileFormula(ask) {
+    var AT = ask.at, FNS = ask.engine.FNS, LATER = ask.engine.LATER, REFS = ask.engine.REFS, colAZ = ask.engine.colAZ, refSay = ask.engine.refSay, fForm = ask.engine.fForm, fmLex = ask.engine.fmLex, fmTree = ask.engine.fmTree, fmKnown = ask.engine.fmKnown, fmSingle = ask.engine.fmSingle, fmSay = ask.engine.fmSay;
+    var fmMask = ask.links.fmMask, sheetSay = ask.links.sheetSay, sheetEach = ask.links.sheetEach, runArea = ask.links.runArea, NAME1 = ask.links.NAME1, AREA_RE = ask.links.AREA_RE;
+    var SPEC = { "#all": 1, "#data": 1, "#headers": 1, "#totals": 1, "#this row": 1 };
+    function fmSpec(f, i) {
+      var n2 = f.length, j = i + 1, d = 1, inner = "", items = [], row = false, cur = null, ch;
+      for (; j < n2 && d; j++) {
+        ch = f.charAt(j);
+        if (ch === "'" && j + 1 < n2) {
+          inner += ch + f.charAt(++j);
+          continue;
+        }
+        if (ch === "[") d++;
+        else if (ch === "]" && !--d) break;
+        inner += ch;
+      }
+      if (d) return null;
+      var plain = function(t) {
+        return t.replace(/'([\s\S])/g, "$1").trim();
+      };
+      if (!/(^|[^'])\[/.test(inner)) {
+        inner = inner.trim();
+        if (inner.charAt(0) === "@") {
+          row = true;
+          inner = inner.slice(1);
+        }
+        if (plain(inner)) items.push(plain(inner));
+        return { items: items, row: row, end: j + 1 };
+      }
+      for (var k = 0; k < inner.length; k++) {
+        ch = inner.charAt(k);
+        if (cur !== null) {
+          if (ch === "'" && k + 1 < inner.length) {
+            cur += ch + inner.charAt(++k);
+            continue;
+          }
+          if (ch === "]") {
+            if (plain(cur)) items.push(plain(cur));
+            cur = null;
+          } else cur += ch;
+          continue;
+        }
+        if (ch === "[") cur = "";
+        else if (ch === "@") row = true;
+        else if (ch === ":") items.push(":");
+      }
+      return { items: items, row: row, end: j + 1 };
+    }
+    function fmTables(f, o) {
+      var mask = fmMask(f), out = "", last = 0, i = 0, why = "", n2 = mask.length;
+      while (i < n2 && !why) {
+        if (mask.charAt(i) === "'") {
+          var q = mask.indexOf("'", i + 1);
+          if (q < 0) break;
+          i = q + 1;
+          continue;
+        }
+        if (mask.charAt(i) !== "[") {
+          i++;
+          continue;
+        }
+        var a = i;
+        while (a > 0 && /[A-Za-z0-9_.\\\u00C0-\uFFFF]/.test(mask.charAt(a - 1))) a--;
+        var name = f.slice(a, i);
+        if (/[!\]]/.test(mask.charAt(a - 1)) || name && !/^[A-Za-z_\\\u00C0-\uFFFF]/.test(name)) {
+          i++;
+          continue;
+        }
+        var sp = fmSpec(f, i);
+        if (!sp) break;
+        var j = sp.end - 1, items = sp.items, row = sp.row, at2 = o.at, t = o.table ? o.table(name.toUpperCase(), at2) : null;
+        if (!name && /^[A-Za-z0-9_'\u00C0-\uFFFF]/.test(f.charAt(sp.end))) {
+          i = sp.end;
+          continue;
+        }
+        if (!t) {
+          why = name ? "name:" + name.toUpperCase() : "read";
+          break;
+        }
+        var part = {}, cols = [], rng = false, bad = false;
+        items.forEach(function(x) {
+          var lo = x.toLowerCase();
+          if (x === ":") rng = true;
+          else if (SPEC[lo]) {
+            if (lo === "#this row") row = true;
+            else part[lo] = 1;
+          } else {
+            var k = t.cols.map(function(c) {
+              return String(c).toLowerCase();
+            }).indexOf(lo);
+            if (k < 0) bad = true;
+            else cols.push(k);
+          }
+        });
+        if (bad || cols.length > 2 || cols.length === 2 && !rng) {
+          why = "name:" + (name || "TABLE").toUpperCase();
+          break;
+        }
+        var c0 = t.c0 + (cols.length ? Math.min.apply(null, cols) : 0), c1 = t.c0 + (cols.length ? Math.max.apply(null, cols) : t.cols.length - 1), d0 = t.r0 + t.head, d1 = t.r1 - t.foot, r0, r1;
+        if (row) {
+          if (!at2 || at2[0] < d0 || at2[0] > d1) {
+            why = "cell";
+            break;
+          }
+          r0 = r1 = at2[0];
+        } else if (part["#all"]) {
+          r0 = t.r0;
+          r1 = t.r1;
+        } else if (part["#headers"] || part["#totals"]) {
+          r0 = part["#headers"] ? t.r0 : part["#data"] ? d0 : d1 + 1;
+          r1 = part["#totals"] ? t.r1 : part["#data"] ? d1 : d0 - 1;
+        } else {
+          r0 = d0;
+          r1 = d1;
+        }
+        if (r1 < r0 || c1 < c0) {
+          why = "cell";
+          break;
+        }
+        if (t.filtered && /(^|[^A-Za-z0-9_.])(SUBTOTAL|AGGREGATE)\s*\(/i.test(mask)) {
+          why = "part:SUBTOTAL";
+          break;
+        }
+        var own = o.sheet && t.sheet != null ? o.sheet(t.sheet) : { own: true }, pre = own && own.own ? "" : sheetSay(t.sheet) + "!", cell = function(c, r) {
+          return "$" + colAZ(c) + (row ? "" : "$") + (r + 1);
+        };
+        out += f.slice(last, a) + pre + cell(c0, r0) + (r1 > r0 || c1 > c0 ? ":" + cell(c1, r1) : "");
+        last = i = j + 1;
+      }
+      return why ? { why: why } : { f: out + f.slice(last) };
+    }
+    function fmBeyond(f, o) {
+      var why = "", i, mask, T0 = o.table && f.indexOf("[") >= 0 ? fmTables(f, o) : null;
+      if (T0 && T0.why) return { why: T0.why, f: f };
+      if (T0) f = T0.f;
+      for (i = 0; i < 4 && o.name; i++) {
+        var any = false;
+        mask = fmMask(f).replace(/'(?:[^']|'')*'/g, function(x) {
+          return new Array(x.length + 1).join("'");
+        });
+        f = f.replace(/[A-Za-z_\\][A-Za-z0-9_.\\]*/g, function(w, at2) {
+          if (mask.substr(at2, w.length) !== w || /[A-Za-z0-9_.$!'\]\[]/.test(mask.charAt(at2 - 1)) || /^\s*[(!\[]/.test(mask.slice(at2 + w.length)) || /^(?:[A-Za-z]{1,3}[0-9]{1,7}|TRUE|FALSE)$/i.test(w)) return w;
+          var d = o.name(w.toUpperCase());
+          if (typeof d !== "string" || !d.trim()) return w;
+          d = d.trim().replace(/^=/, "");
+          any = true;
+          return new RegExp("^(?:(?:'(?:[^']|'')+'|" + NAME1 + "(?::" + NAME1 + ")?)!)?" + AREA_RE + "$|^[0-9.]+$").test(d) ? d : "(" + d + ")";
+        });
+        if (!any) break;
+        if (o.table && f.indexOf("[") >= 0) {
+          T0 = fmTables(f, o);
+          if (T0.why) return { why: T0.why, f: f };
+          f = T0.f;
+        }
+      }
+      var f0 = f;
+      if (fmMask(f).indexOf("!") < 0) return { f: f, f0: f0 };
+      f = sheetEach(f, function(a, b, area) {
+        if (why || /^\[/.test(a)) return null;
+        var L = b ? o.run ? o.run(a, b) : null : [a], out = [];
+        if (!L || !L.length) {
+          why = "sheet:" + a;
+          return null;
+        }
+        L.forEach(function(name) {
+          var s = o.sheet ? o.sheet(name) : null;
+          if (why) return;
+          if (!s) why = "sheet:" + name;
+          else if (s.circle) why = "circle";
+          else out.push(s.own ? runArea(area, b) : "'#" + s.id + (s.mark ? "~" + s.mark : "") + "'!" + runArea(area, b));
+        });
+        return why ? null : out.join(",");
+      });
+      return why ? { why: why, f: f0 } : { f: f, f0: f0 };
+    }
+    var FILE_MARK = /_xl(?:fn|ws|udf)\./gi, WHOLE = /(^|[^A-Za-z0-9_.$!])\$?(?:[A-Za-z]{1,3}:\$?[A-Za-z]{1,3}|[0-9]{1,7}:\$?[0-9]{1,7})(?![A-Za-z0-9_.(!])/;
+    function fmBare(text) {
+      var f = String(text), Q = [], i, j, d, m, re = /_xlfn\.(SINGLE|ANCHORARRAY)\(/i;
+      f = f.replace(/"(?:[^"]|"")*"|'(?:[^']|'')*'/g, function(x) {
+        return "" + (Q.push(x) - 1) + "";
+      });
+      while (m = re.exec(f)) {
+        for (i = m.index + m[0].length, d = 1, j = i; j < f.length && d; j++) d += f.charAt(j) === "(" ? 1 : f.charAt(j) === ")" ? -1 : 0;
+        if (d) break;
+        f = f.slice(0, m.index) + (/^s/i.test(m[1]) ? "@" + f.slice(i, j - 1) : f.slice(i, j - 1) + "#") + f.slice(j);
+      }
+      f = f.replace(/([(,]\s*)_xlop\.([\p{L}_][\p{L}\p{N}_.]*)(?=\s*,)/giu, function(x, a, b, at2, all) {
+        return new RegExp("_xlop\\." + b.replace(/\./g, "\\.") + "(?![\\p{L}\\p{N}_.])", "iu").test(all.slice(0, at2)) ? x : a + "[" + b + "]";
+      }).replace(/_xl(?:pm|op|eta)\./gi, "").replace(FILE_MARK, "");
+      return f.replace(/\u0001(\d+)\u0001/g, function(x, k) {
+        return Q[+k];
+      });
+    }
+    function fmCome(text, o) {
+      var f = fmBare("=" + String(text == null ? "" : text).replace(/^\s*=/, "")), said = f, lost = false, i;
+      var plain = f, keep = function(why2) {
+        return { fm: (said.indexOf("'#") >= 0 ? plain : said).slice(0, AT.read.LIMITS.fm), ff: 1, why: why2 };
+      };
+      if (f.length > AT.read.LIMITS.fm) return keep("read");
+      if (f.indexOf("'#") >= 0) return keep("sheet");
+      var far0 = fmBeyond(f, o);
+      if (far0.why) {
+        said = plain = far0.f;
+        return keep(far0.why);
+      }
+      f = far0.f;
+      plain = far0.f0;
+      if (f.length > AT.read.LIMITS.fm) return keep("read");
+      var bare = f.replace(/"(?:[^"]|"")*"/g, '""'), T = fmLex(f);
+      if (!T || !T.length) return keep(/[\[!]/.test(bare) ? "sheet" : WHOLE.test(bare) ? "column" : "read");
+      if (T.some(function(t) {
+        return t.k === "sheet" || t.k === "op" && t.v === "!";
+      })) return keep("sheet");
+      if (WHOLE.test(bare)) return keep("column");
+      var day = false, at2 = function(t) {
+        var r = o.row(t.r), c = o.col(t.c);
+        if (!(r >= 0) || !(c >= 0)) {
+          lost = true;
+          return null;
+        }
+        if (o.days && o.days(c)) day = true;
+        return { r: r, c: c, ar: t.ar, ac: t.ac };
+      };
+      var g = fmSay(f, function(t) {
+        var x = at2(t);
+        return x ? refSay(x) : null;
+      }, function(a, b) {
+        var x = at2(a), y = at2(b);
+        if (!x || !y) return null;
+        if (b.r < a.r || b.c < a.c || y.r - x.r !== b.r - a.r || y.c - x.c !== b.c - a.c) {
+          lost = lost || "order";
+          return null;
+        }
+        for (i = a.c + 1; i < b.c; i++) if (o.col(i) !== x.c + (i - a.c)) {
+          lost = lost || (o.col(i) < 0 ? true : "order");
+          return null;
+        }
+        return refSay(x) + ":" + refSay(y);
+      });
+      if (lost) return keep(lost === "order" ? "order" : "cell");
+      if (day) {
+        said = g;
+        return keep("day");
+      }
+      o.names = false;
+      said = g;
+      if (fmKnown(g)) {
+        var odd = fmOdd(fmTree(g), o);
+        if (odd) return keep("part:" + odd);
+        if (o.at) g = fmHere(f, g, o.at);
+        if (!o.arr) g = fmSingle(g);
+        return g.length > AT.read.LIMITS.fm ? keep("read") : { fm: g, ff: 0, why: "" };
+      }
+      var why = "read";
+      T.some(function(t, k) {
+        if (t.k !== "id" || t.v === "TRUE" || t.v === "FALSE") return false;
+        var fn = T[k + 1] && T[k + 1].k === "op" && T[k + 1].v === "(";
+        if (fn && Object.prototype.hasOwnProperty.call(FNS, t.v)) return false;
+        why = (fn ? "fn:" : "name:") + t.v;
+        return true;
+      });
+      return keep(why);
+    }
+    function fmHere(f, g, P) {
+      var T = fmLex(f), U = fmLex(g), L = [], out = "", last = 0;
+      if (!T || !U || T.length !== U.length) return g;
+      var is = function(t, v) {
+        return !!t && t.k === "op" && v.indexOf(t.v) >= 0;
+      }, tight = ["*", "/", "^", "%"];
+      U.forEach(function(t, i) {
+        var col = t.v === "COLUMN", a = i + 2, z, k;
+        if (t.k !== "id" || t.v !== "ROW" && !col || !is(U[i + 1], ["("])) return;
+        z = is(U[a], [")"]) ? a : U[a] && U[a].k === "ref" ? is(U[a + 1], [":"]) ? a + 3 : a + 1 : 0;
+        if (!z || !is(U[z], [")"])) return;
+        k = z === a ? P[col ? 1 : 0] - P[col ? 3 : 2] : col ? T[a].c - U[a].c : T[a].r - U[a].r;
+        if (k) L.push({ i: i, z: z, k: k, col: col });
+      });
+      L.forEach(function(x, n2) {
+        var y = L[n2 + 1], free = !is(U[x.i - 1], ["-"].concat(tight));
+        if (x.out) return;
+        if (y && free && y.i === x.z + 2 && is(U[x.z + 1], ["-"]) && y.k === x.k && y.col === x.col && !is(U[y.z + 1], tight)) {
+          y.out = true;
+          return;
+        }
+        var a = U[x.i].a, b = U[x.z].b, by = x.k, own = U[x.z + 2];
+        if (free && is(U[x.z + 1], ["+", "-"]) && own && own.k === "n" && !is(U[x.z + 3], tight)) {
+          by += U[x.z + 1].v === "-" ? -own.v : own.v;
+          own = own.b;
+        } else own = 0;
+        var say2 = g.slice(a, b) + (by ? (by > 0 ? "+" : "") + +by.toPrecision(15) : "");
+        out += g.slice(last, a) + (own || free && !U[x.z + 1] && U[x.i].a === 1 ? say2 : "(" + say2 + ")");
+        last = own || b;
+      });
+      return out + g.slice(last);
+    }
+    function fmSome(x, fn) {
+      return !!x && !!x.k && (fn(x) || fmSome(x.a, fn) || fmSome(x.b, fn) || fmSome(x.f, fn) || (x.args || []).some(function(y) {
+        return fmSome(y, fn);
+      }));
+    }
+    var ODD = { DATEDIF: [2, ["D", "M", "Y", "YM", "YD"]], WEEKDAY: [1, ["1", "2", "3", "11", "12", "13", "14", "15", "16", "17"]] };
+    function fmStays(y, o) {
+      var c = y.args[0], T, m, q;
+      if (o.stands === false) return false;
+      if (y.n === "OFFSET" || !c) return true;
+      T = c.k === "s" || c.k === "n" ? String(c.v) : c.k === "ref" && o.text ? String(o.text(c.r, c.c)) : null;
+      if (T === null || c.k === "ref" && !T) return !o.named && (!!o.all || !fmSome(c, function(x) {
+        return x.k === "s" && x.v.indexOf("!") >= 0;
+      }));
+      m = /^\s*(?:(?:'((?:[^']|'')+)'|([^'!]+))!)?([^!]+?)\s*$/.exec(T);
+      if (!m || !/^(?:\$?[A-Z]{1,3}\$?[0-9]{1,7}(?::\$?[A-Z]{1,3}\$?[0-9]{1,7})?|\$?[A-Z]{1,3}:\$?[A-Z]{1,3}|\$?[0-9]{1,7}:\$?[0-9]{1,7}|R(?:\d+|\[-?\d+\])?(?:C(?:\d+|\[-?\d+\])?)?(?::R?(?:\d+|\[-?\d+\])?(?:C(?:\d+|\[-?\d+\])?)?)?)$/i.test(m[3])) return false;
+      if (!m[1] && !m[2]) return true;
+      q = o.sheet ? o.sheet(m[1] ? m[1].replace(/''/g, "'") : m[2].trim()) : null;
+      if (!q || q.circle) return false;
+      if (q.id && o.asks) o.asks.push(q.id);
+      return true;
+    }
+    function fmPlaced(text) {
+      return fmKnown(text) && !fmSome(fmTree(text), function(y) {
+        return y.k === "fn" && LATER.indexOf(y.n) >= 0 && (REFS[y.n] === 1 || /^(CELL|SHEETS?)$/.test(y.n) || y.args.length < FNS[y.n][0] || y.args.length > FNS[y.n][1]);
+      });
+    }
+    function fmOdd(x, o) {
+      o = o || {};
+      var bad = "", text = o.text;
+      fmSome(x, function(y) {
+        if (y.k !== "fn") return false;
+        var F = FNS[y.n], c, T, u = ODD[y.n];
+        if (y.args.length < F[0] || y.args.length > F[1]) return !!(bad = y.n);
+        if (u && (c = y.args[u[0]]) && (c.k === "s" || c.k === "n") && u[1].indexOf(String(c.v).toUpperCase()) < 0) return !!(bad = y.n);
+        if (REFS[y.n] && !fmStays(y, o)) return !!(bad = y.n);
+        if (y.n === "CELL" && (o.stands === false || y.args.length < 2 || y.args[0].k !== "s" || !/^(address|col|row|contents|type)$/i.test(y.args[0].v.trim()))) return !!(bad = y.n);
+        if (/^SHEETS?$/.test(y.n) && !o.all) return !!(bad = y.n);
+        if (y.n !== "TEXT") return false;
+        c = y.args[1];
+        T = c.k === "s" || c.k === "n" ? String(c.v) : c.k === "ref" && text ? String(text(c.r, c.c)) : null;
+        if (T === null) return !!(bad = y.n);
+        T = fForm(T);
+        if (T.bad) return !!(bad = y.n);
+        if (T.names) o.names = Math.max(o.names || 0, T.names);
+        return false;
+      });
+      return bad;
+    }
+    function fmKept(text) {
+      var T = typeof text === "string" ? fmLex(text) : null, out = {}, sh = -1;
+      if (!T) return typeof text === "string" && /\[[^\]]*\][^!]*!/.test(text.replace(/"(?:[^"]|"")*"/g, '""')) ? { file: true } : out;
+      var un = T.filter(function(t, k) {
+        return t.k === "id" && T[k + 1] && T[k + 1].k === "op" && T[k + 1].v === "(" && !Object.prototype.hasOwnProperty.call(FNS, t.v);
+      })[0];
+      if (un) return { fn: un.v };
+      if (T.some(function(t, k) {
+        if (t.k === "sheet" || t.k === "op" && t.v === "!") {
+          sh = t.k === "sheet" ? k : k - 1;
+          return true;
+        }
+        return false;
+      })) {
+        var st = T[sh], nm = st && st.k === "sheet" ? text.slice(st.a + 1, st.b - 1).replace(/''/g, "'") : st && (st.k === "id" || st.k === "ref") ? text.slice(st.a, st.b) : "";
+        return /^\[/.test(nm) ? { file: true } : { sheet: nm || true };
+      }
+      if (WHOLE.test(text.replace(/"(?:[^"]|"")*"/g, '""'))) return { column: true };
+      var colon = function(x) {
+        return !!x && x.k === "op" && x.v === ":";
+      };
+      T.some(function(t, k) {
+        if (t.k !== "id" || t.v === "TRUE" || t.v === "FALSE") return false;
+        var fn = T[k + 1] && T[k + 1].k === "op" && T[k + 1].v === "(";
+        if (fn && Object.prototype.hasOwnProperty.call(FNS, t.v)) return false;
+        if (!fn && /^[A-Z]{1,3}$/.test(t.v) && (colon(T[k + 1]) || colon(T[k - 1]))) {
+          out = { column: true };
+          return false;
+        }
+        out = fn ? { fn: t.v } : { name: t.v };
+        return true;
+      });
+      if (out.fn || out.name || out.column || !fmKnown(text)) return out;
+      var odd = fmOdd(fmTree(text));
+      return odd ? { part: odd } : out;
+    }
+    return { come: fmCome, kept: fmKept, here: fmHere, bare: fmBare, placed: fmPlaced, odd: fmOdd, some: fmSome };
+  }
+
+  // packages/ground-reading/src/formula-language-workbook-writes.ts
+  function workbookLanguage(ask) {
+    var AT = ask.at, fmCome = ask.come, fmSome = ask.some, MAYBE = ask.engine.MAYBE, TONGUES = ask.engine.TONGUES, tongue = ask.engine.tongue, words = ask.engine.words, fmTree = ask.engine.fmTree, fmShift = ask.engine.fmShift, fmLive = ask.engine.fmLive, isE = ask.engine.isE, fStr = ask.engine.fStr;
+    var NAMED, EXACT;
+    var RUNG = /[A-Za-z\u00c0-\u024f]+\.?/g, TRIES = 366, FEWER = 40;
+    var SHARED = {};
+    "april august september november december jan feb mar apr jun jul aug sep sept nov dec januar februar juni juli oktober mai okt marzo abril agosto abr ago dic dom s\xE1b domingo s\xE1bado mars novembre oct".split(" ").forEach(function(n2) {
+      SHARED[n2] = 1;
+    });
+    function tongueIds() {
+      var out = [];
+      Object.keys(TONGUES).forEach(function(l) {
+        TONGUES[l][1].forEach(function(x, a) {
+          TONGUES[l][3].forEach(function(y, b) {
+            out.push(a || b ? l + "-" + a + b : l);
+          });
+        });
+      });
+      return out;
+    }
+    function allNames() {
+      if (NAMED) return;
+      NAMED = {};
+      EXACT = {};
+      ["en"].concat(tongueIds()).forEach(function(id) {
+        var q = tongue(id) || { M: AT.read.RUNS_ON[1], m: AT.read.MON.concat(["Sept"]), D: AT.read.RUNS_ON[3], d: AT.read.RUNS_ON[2] };
+        [q.M, q.m, q.D, q.d].forEach(function(l) {
+          l.forEach(function(n2) {
+            (EXACT[n2] = EXACT[n2] || {})[id] = 1;
+            n2 = low1(n2);
+            (NAMED[n2] = NAMED[n2] || {})[id] = 1;
+          });
+        });
+      });
+    }
+    function low1(w) {
+      return String(w).toLowerCase().replace(/\.$/, "");
+    }
+    function wrote(en, w) {
+      var last = 0, re = "", any = false, m;
+      en = String(en);
+      en.replace(RUNG, function(x, i) {
+        var q = NAMED[low1(x)];
+        if (!q || !q.en) return x;
+        any = true;
+        re += plainRe(en.slice(last, i)) + "([^\\s\\d]+)";
+        last = i + x.length;
+        return x;
+      });
+      m = any ? new RegExp("^" + re + plainRe(en.slice(last)) + "$").exec(w) : null;
+      return m && m.slice(1).every(function(x) {
+        return /^[^\x00-\x26\x28-\x2c\x2f-\x40\x5b-\x60\x7b-\x7f]+$/.test(x) && /[^\x00-\x40\x5b-\x60\x7b-\x7f]/.test(x);
+      }) ? m.slice(1) : null;
+    }
+    function plainRe(s) {
+      return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\d+/g, "\\d+");
+    }
+    function fmTongues(sheets) {
+      var was = AT.host;
+      try {
+        return tonguesOf(sheets);
+      } catch (e) {
+        Promise.reject(e);
+        return sheets.map(function() {
+          return { id: "en", still: [] };
+        });
+      } finally {
+        AT.host = was;
+      }
+    }
+    function tonguesOf(sheets) {
+      allNames();
+      var BY = {}, BOX = {};
+      AT.host = { turn: function() {
+        return 0;
+      }, column: function() {
+        return { why: "nocol" };
+      }, area: boxed };
+      var ALL = ["en"].concat(tongueIds()), BASE = ALL.filter(function(id) {
+        return id.length === 2;
+      }), S = sheets.map(function(g) {
+        var s = { g: g, L: [], K: {}, R: {}, line: /* @__PURE__ */ new Map(), r: -1, c: -1, fm: "", id: "" };
+        g.at.forEach(function(r, i) {
+          s.line.set(r, g.rows[i]);
+        });
+        if (g.id) BY[g.id] = s;
+        return s;
+      }), first = "";
+      S.forEach(function(s) {
+        asked(s);
+        if (!shown(s)) named(s);
+      });
+      S.forEach(function(s) {
+        if (s.id && !first) first = s.id;
+      });
+      return S.map(function(s) {
+        if (!s.id) s.id = first && first !== "?" && (!s.may || s.may[first]) && !against(s, first) ? first : "en";
+        var still = {};
+        if (s.id !== "en" && s.id !== "?") s.L.forEach(function(q) {
+          var l = q.fig || fits(s, q, s.id) ? null : names1(s, q);
+          if (l && l.some(function(w) {
+            return !knownBy(s, q, w)[s.id];
+          })) still[q.c] = 1;
+        });
+        return { id: s.id, still: Object.keys(still).map(Number) };
+      });
+      function asked(s) {
+        var had = {}, first1 = {};
+        (s.g.list || []).forEach(function(q) {
+          var t = q[2], si = q[3], o, x, w, seen, k, fig;
+          if (si != null) {
+            if (typeof t === "string") first1[si] = { t: t, r: q[0], c: q[1], on: MAYBE.test(t) };
+            else {
+              o = first1[si];
+              if (!o || !o.on) return;
+            }
+          } else if (typeof t !== "string") return;
+          if (q[4] && q[4] !== 2 || t && !MAYBE.test(t)) return;
+          w = word(s, q[0], q[1]);
+          if (!w) return;
+          k = q[1];
+          seen = had[k] || (had[k] = { by: /* @__PURE__ */ new Set(), n: 0, hit: 0 });
+          if (seen.n >= FEWER && (seen.by.has(w) || seen.by.size >= TRIES)) return;
+          fig = !!AT.read.tnum(w);
+          if (seen.n >= FEWER && fig && (none(w) || ++seen.hit > FEWER)) return;
+          seen.by.add(w);
+          seen.n++;
+          t = typeof t === "string" ? t : fmShift("=" + first1[si].t.replace(/^=/, ""), q[0] - first1[si].r, q[1] - first1[si].c);
+          o = Object.assign({ row: same, col: same, text: function(r, c) {
+            return word(s, r, c);
+          }, at: [q[0], q[1], q[0], q[1]] }, s.g.round);
+          x = fmCome(t, o);
+          if (x.ff || !o.names || q[4] === 2 && x.fm.indexOf("'#") >= 0) return;
+          var T = fmTree(x.fm), of = function(re) {
+            return fmSome(T, function(y) {
+              return y.k === "fn" && re.test(y.n);
+            });
+          };
+          s.L.push({ r: q[0], c: q[1], fm: x.fm, T: T, w: w, by: {}, fig: fig, brief: o.names > 1, clock: of(/^(TODAY|NOW)$/), cased: of(/^(UPPER|LOWER|PROPER)$/) });
+        });
+      }
+      function boxed(id, B) {
+        var s = BY[id], key = id + "|" + B.join(), g = [], r, c, l;
+        if (!s) return { why: "gone" };
+        if (BOX[key]) return BOX[key];
+        for (r = B[0]; r <= Math.min(B[1], s.g.n - 1); r++) {
+          l = [];
+          for (c = B[2]; c <= B[3]; c++) l.push(words(word(s, r, c), null));
+          g.push(l);
+        }
+        return BOX[key] = { g: g };
+      }
+      function same(i) {
+        return i;
+      }
+      function word(s, r, c) {
+        var w = (s.line.get(r) || [])[c];
+        return w == null ? "" : String(w);
+      }
+      function told(s, q, id) {
+        if (q.by[id] !== void 0) return q.by[id];
+        var K = s.K[id] || (s.K[id] = fmLive({ n: s.g.n, m: s.g.m, days: 1, tg: id, at: function(r, c) {
+          var w = word(s, r, c);
+          return r === s.r && c === s.c ? { t: w, fm: s.fm } : w;
+        } })), x;
+        s.r = q.r;
+        s.c = q.c;
+        s.fm = q.fm;
+        try {
+          x = K.at(q.r, q.c);
+          x = x ? isE(x.v) ? x.v.e : typeof x.v === "number" ? x.v : fStr(x.v) : "";
+        } catch (e) {
+          x = "";
+        }
+        s.r = s.c = -1;
+        return q.by[id] = x;
+      }
+      function fits(s, q, id) {
+        var x = told(s, q, id), n2;
+        if (typeof x !== "number") return x === q.w;
+        n2 = AT.read.tnum(q.w);
+        return !!n2 && Math.abs(n2.v - x) <= 1e-9 * Math.max(1, Math.abs(x));
+      }
+      function none(x) {
+        return x === 0 || x === "" || x === "0" || x === "#N/A" || x === "FALSE";
+      }
+      function names1(s, q) {
+        return q.fig || !/[\ue000-\uf8ff]/.test(told(s, q, "zz")) ? null : wrote(told(s, q, "en"), q.w);
+      }
+      function found(s, q) {
+        return !q.clock && !none(q.w) && none(told(s, q, "zz"));
+      }
+      function lost(s, q, id) {
+        return told(s, q, id) === told(s, q, "zz");
+      }
+      function against(s, id) {
+        return id !== "en" && !s.L.some(function(q) {
+          return found(s, q);
+        }) && s.L.some(function(q) {
+          return !q.clock && none(q.w) && none(told(s, q, "zz")) && !lost(s, q, id);
+        });
+      }
+      function knownBy(s, q, w) {
+        var out = Object.assign({}, q.cased ? NAMED[low1(w)] : EXACT[w]);
+        (q.brief ? ALL : BASE).forEach(function(id) {
+          if (fits(s, q, id)) out[id] = 1;
+        });
+        return out;
+      }
+      function most(s, by) {
+        var top = "", l;
+        ALL.forEach(function(id) {
+          if (by[id] > (by[top] || 0)) top = id;
+        });
+        if (!top) return "";
+        l = ALL.filter(function(id) {
+          return by[id] === by[top];
+        });
+        if (l.some(function(id) {
+          return id.slice(0, 2) !== top.slice(0, 2);
+        })) {
+          s.may = {};
+          l.forEach(function(id) {
+            s.may[id] = 1;
+          });
+          return "";
+        }
+        return top;
+      }
+      function shown(s) {
+        var by = {}, had = {}, strange = 0, n2 = 0;
+        s.L.forEach(function(q) {
+          (names1(s, q) || []).forEach(function(w) {
+            if (had[w]) return;
+            had[w] = 1;
+            n2++;
+            var l = Object.keys(knownBy(s, q, w));
+            if (!l.length) strange++;
+            l.forEach(function(id) {
+              by[id] = (by[id] || 0) + 1;
+            });
+          });
+        });
+        if (n2) s.id = strange > Math.max.apply(null, [0].concat(Object.keys(by).map(function(id) {
+          return by[id];
+        }))) ? "?" : most(s, by);
+        return !!s.id;
+      }
+      function asks(s, q) {
+        if (q.asks) return q.asks;
+        var out = q.asks = [], has = function(x) {
+          return fmSome(x, function(y) {
+            return y.k === "fn" && y.n === "TEXT";
+          });
+        }, put = function(w) {
+          if (/^[^\s\d]{2,}$/.test(w)) out.push(low1(w));
+        };
+        var take = function(x) {
+          var c, k, r, l, o = s, b;
+          if (x.k === "s") put(x.v);
+          else if (x.k === "ref") put(word(s, x.r, x.c));
+          else if (x.k === "far" && x.p && (o = BY[x.s])) {
+            b = x.p.b;
+            if (!b) {
+              put(word(o, x.p.a.r, x.p.a.c));
+              return;
+            }
+            x = { k: "rng", a: x.p.a, b: b };
+          }
+          if (x.k !== "rng") return;
+          c = Math.min(x.a.c, x.b.c);
+          r = x.a.all ? 0 : Math.min(x.a.r, x.b.r);
+          b = x.a.all ? o.g.n - 1 : Math.max(x.a.r, x.b.r);
+          k = (o.g.id || "") + "," + c + "," + r + "," + b;
+          if (!(l = s.R[k])) {
+            var by = {};
+            for (var z = Math.min(b, r + 2e3); r <= z; r++) by[word(o, r, c)] = 1;
+            l = s.R[k] = Object.keys(by).slice(0, 400);
+          }
+          l.forEach(put);
+        };
+        fmSome(q.T, function(x) {
+          if (x.k === "op" && (x.o === "=" || x.o === "<>")) {
+            if (has(x.a)) take(x.b);
+            else if (has(x.b)) take(x.a);
+          } else if (x.k === "fn" && x.n === "SWITCH" && has(x.args[0])) x.args.forEach(function(y, i) {
+            if (i % 2 && i < x.args.length - 1) take(y);
+          });
+          else if (x.k === "fn" && x.args.some(function(y) {
+            return y.k !== "rng" && has(y);
+          })) x.args.forEach(function(y) {
+            if (y.k === "rng" || y.k === "far" && y.p && y.p.b) take(y);
+          });
+          return false;
+        });
+        return out;
+      }
+      function named(s) {
+        var by = {}, words2 = {}, sure = {}, l, top, ids, F, brief = s.L.some(function(q) {
+          return q.brief;
+        });
+        s.L.forEach(function(q) {
+          asks(s, q).forEach(function(w) {
+            words2[w] = 1;
+          });
+        });
+        Object.keys(words2).forEach(function(w) {
+          var k = Object.keys(NAMED[w] || {}), a = k[0];
+          k.forEach(function(x) {
+            by[x] = (by[x] || 0) + 1;
+          });
+          if (a && !SHARED[w] && k.every(function(x) {
+            return x.slice(0, 2) === a.slice(0, 2);
+          })) sure[a.slice(0, 2)] = 1;
+        });
+        ids = ALL.filter(function(x) {
+          return by[x] && (brief || x.length === 2);
+        }).sort(function(a, b) {
+          return by[b] - by[a] || ALL.indexOf(a) - ALL.indexOf(b);
+        });
+        var gives = function(x) {
+          return F.some(function(q) {
+            return !lost(s, q, x);
+          });
+        }, lacks = function(x) {
+          return F.some(function(q) {
+            return lost(s, q, x) && asks(s, q).some(function(w) {
+              return !(NAMED[w] || {})[x];
+            });
+          });
+        };
+        l = Object.keys(sure);
+        if (l.length > 1) {
+          F = s.L.filter(function(q) {
+            return found(s, q);
+          });
+          l = l.filter(gives);
+          if (l.length !== 1) {
+            s.may = {};
+            return;
+          }
+        }
+        if (l.length) {
+          ids = ids.filter(function(x) {
+            return x.slice(0, 2) === l[0];
+          });
+          if (against(s, ids[0])) {
+            s.may = {};
+            return;
+          }
+          if (ids.length > 1) {
+            F = s.L.filter(function(q) {
+              return found(s, q);
+            });
+            s.id = ids.filter(gives)[0];
+          }
+          s.id = s.id || ids[0];
+          return;
+        }
+        F = s.L.filter(function(q) {
+          return found(s, q);
+        });
+        if (!ids.length) ids = ["en"];
+        if (F.length) {
+          for (var i = 0; i < ids.length; i++) if (gives(ids[i]) && !lacks(ids[i])) {
+            s.id = ids[i];
+            return;
+          }
+          if (ids.every(lacks)) {
+            s.id = BASE.filter(function(x) {
+              return F.every(function(q) {
+                return fits(s, q, x);
+              });
+            })[0] || "?";
+            return;
+          }
+        }
+        top = most(s, by);
+        if (top && against(s, top)) s.may = {};
+        else s.id = top;
+      }
+    }
+    return { tongues: fmTongues };
+  }
+
+  // packages/ground-reading/src/tabletools-pasted-cells.ts
+  function pastedCells(ask) {
+    var LIMITS = ask.LIMITS, FONT = ask.FONT, xun = ask.xun, nfCode = ask.nfCode, figWords = ask.figWords, gridTable = ask.gridTable, tnum = ask.tnum, tdate = ask.tdate, numSay = ask.numSay, r2 = ask.r2;
+    var CSS_NAMES = { black: "#000000", white: "#FFFFFF", red: "#FF0000", green: "#008000", blue: "#0000FF", yellow: "#FFFF00", gray: "#808080", grey: "#808080", silver: "#C0C0C0", orange: "#FFA500", purple: "#800080", navy: "#000080", teal: "#008080", maroon: "#800000", lime: "#00FF00", aqua: "#00FFFF", fuchsia: "#FF00FF", olive: "#808000" };
+    function cssCol(v) {
+      v = String(v || "").trim().toLowerCase();
+      var m;
+      if (m = /^#([0-9a-f]{3})$/.exec(v)) return ("#" + m[1].replace(/./g, "$&$&")).toUpperCase();
+      if (m = /^#([0-9a-f]{6})/.exec(v)) return "#" + m[1].toUpperCase();
+      if (m = /^rgba?\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})\s*(?:,\s*([0-9.]+)\s*)?\)/.exec(v)) {
+        if (m[4] !== void 0 && +m[4] === 0) return "";
+        return "#" + [m[1], m[2], m[3]].map(function(x) {
+          x = Math.min(255, +x);
+          return (x < 16 ? "0" : "") + x.toString(16);
+        }).join("").toUpperCase();
+      }
+      return CSS_NAMES[v] || "";
+    }
+    function cssIn(v) {
+      var m = /(-?\d*\.?\d+)\s*(pt|px|in|cm|mm)?/i.exec(String(v || ""));
+      if (!m) return 0;
+      var n2 = +m[1], u = (m[2] || "px").toLowerCase();
+      return u === "pt" ? n2 / 72 : u === "in" ? n2 : u === "cm" ? n2 / 2.54 : u === "mm" ? n2 / 25.4 : n2 / 96;
+    }
+    function cssDecl(text, into) {
+      var out = into || {}, s = String(text || ""), i = 0, n2 = s.length, part = "", q = "", parts = [];
+      for (; i < n2; i++) {
+        var ch = s.charAt(i);
+        if (ch === "\\" && i + 1 < n2) {
+          part += ch + s.charAt(++i);
+          continue;
+        }
+        if (q) {
+          if (ch === q) q = "";
+          part += ch;
+          continue;
+        }
+        if (ch === '"' || ch === "'") {
+          q = ch;
+          part += ch;
+          continue;
+        }
+        if (ch === ";") {
+          parts.push(part);
+          part = "";
+          continue;
+        }
+        part += ch;
+      }
+      parts.push(part);
+      parts.forEach(function(p) {
+        var k = p.indexOf(":");
+        if (k < 1) return;
+        var key = p.slice(0, k).trim().toLowerCase();
+        if (/^[a-z-]{1,40}$/.test(key)) out[key] = p.slice(k + 1).trim().replace(/\s*!important$/i, "");
+      });
+      return out;
+    }
+    function hat(tag, k) {
+      var m = new RegExp("(?:^|\\s)" + k + "\\s*=\\s*(?:\"([^\"]*)\"|'([^']*)'|([^\\s>\"']+))", "i").exec(tag);
+      return m ? xun(m[1] != null ? m[1] : m[2] != null ? m[2] : m[3]) : "";
+    }
+    function cssEdge(v) {
+      v = String(v || "").trim().toLowerCase();
+      if (!v || /^(none|0|hidden|initial|inherit|medium none)/.test(v) || /\bnone\b/.test(v)) return v ? 0 : void 0;
+      var st = /\b(solid|dashed|dotted|double|hairline)\b/.exec(v);
+      if (!st) return void 0;
+      var wm = /(\d*\.?\d+)\s*(pt|px)/.exec(v), w = wm ? wm[2] === "px" ? +wm[1] * 0.75 : +wm[1] : /\bthick\b/.test(v) ? 2.25 : /\bmedium\b/.test(v) ? 1.5 : 1;
+      var cm = /(#[0-9a-f]{3,6}|rgba?\([^)]*\))\s*$/.exec(v) || /\b([a-z]+)\s*$/.exec(v), col = cm ? cssCol(cm[1]) : "";
+      var e = { c: col && col !== "#000000" ? col : "dark" };
+      w = Math.max(0.25, Math.min(6, Math.round(w * 4) / 4));
+      if (w >= 0.75 && w <= 1) w = 1;
+      if (w !== 1) e.w = w;
+      if (st[1] === "dashed") e.d = "dash";
+      else if (st[1] === "dotted") e.d = "dot";
+      return e;
+    }
+    function pasteTable(html) {
+      html = typeof html === "string" ? html.slice(0, ask.most()) : "";
+      var lo = html.toLowerCase(), a = lo.indexOf("<table"), z = lo.lastIndexOf("</table");
+      if (a < 0) return null;
+      if (z < a) z = html.length;
+      var rules = {}, base = {};
+      html.replace(/<style\b[^>]*>([\s\S]*?)<\/style>/gi, function(m0, css) {
+        css.replace(/<!--|-->/g, " ").replace(/\/\*[\s\S]*?\*\//g, " ").replace(/([^{}]+)\{([^{}]*)\}/g, function(m1, sel, body2) {
+          sel.split(",").forEach(function(s) {
+            s = s.trim().toLowerCase();
+            var cm2 = /^(?:td|th)?\.([\w-]{1,60})$/.exec(s);
+            if (cm2) rules[cm2[1]] = cssDecl(body2, rules[cm2[1]]);
+            else if (s === "td" || s === "th" || s === "table") cssDecl(body2, base);
+          });
+          return "";
+        });
+        return "";
+      });
+      var body = html.slice(a, z), said = { rows: 0, cols: 0, live: 0, file: 0, other: 0, out: 0, merged: 0, filters: 0, lostF: 0, frozen: 0, hidR: 0, hidC: 0, lists: 0, rules: 0, lostR: 0, codes: 0, charts: 0, pivots: 0, macros: 0, links: 0, cutR: 0, cutC: 0, look: 0, pasted: 1 };
+      var colsW = [];
+      body.replace(/<col\b([^>]*)>/gi, function(m0, at3) {
+        var st2 = cssDecl(hat(at3, "style")), w = st2.width ? cssIn(st2.width) : hat(at3, "width") ? cssIn(hat(at3, "width")) : 0, sp = Math.max(1, Math.min(60, parseInt(hat(at3, "span"), 10) || 1));
+        while (sp-- > 0 && colsW.length < 200) colsW.push(w);
+        return "";
+      });
+      var grid = [], rh = [], under = {}, ri = -1, wide = 0, any = false, trRe = /<tr\b([^>]*)>([\s\S]*?)(?=<tr\b|<\/table|$)/gi, tm;
+      while ((tm = trRe.exec(body)) && ri < 2e3) {
+        ri++;
+        var trS = cssDecl(hat(tm[1], "style")), hh = trS.height ? cssIn(trS.height) : hat(tm[1], "height") ? cssIn(hat(tm[1], "height")) : 0, row = [], ci = 0, tdRe = /<t([dh])\b([^>]*)>([\s\S]*?)(?=<t[dh]\b|<\/tr|$)/gi, cm;
+        while ((cm = tdRe.exec(tm[2])) && ci < 400) {
+          while (under[ri + ":" + ci]) {
+            row[ci] = { t: "" };
+            ci++;
+          }
+          var at2 = cm[2], inner = cm[3].replace(/<\/t[dh]\s*>[\s\S]*$/i, "").replace(/<(script|style)\b[\s\S]*?(?:<\/\1\s*>|$)/gi, ""), st = cssDecl("", Object.assign({}, base));
+          hat(at2, "class").split(/\s+/).forEach(function(cl) {
+            var r = rules[cl.toLowerCase()];
+            if (r) Object.keys(r).forEach(function(k) {
+              st[k] = r[k];
+            });
+          });
+          cssDecl(hat(at2, "style"), st);
+          var text = xun(inner.replace(/<br\b[^>]*>/gi, "\n").replace(/<\/(?:p|div)\s*>/gi, "\n").replace(/<[^>]*>/g, "")).replace(/[ \t\r\f\u00a0]+/g, " ").replace(/ ?\n ?/g, "\n").trim();
+          var q = { t: text }, f = {}, fw = String(st["font-weight"] || "").toLowerCase();
+          if (cm[1].toLowerCase() === "h" || fw === "bold" || fw === "bolder" || +fw >= 600 || /^\s*(?:<(?:span|font|a|i|u|em)\b[^>]*>\s*)*<(b|strong)\b/i.test(inner)) f.b = 1;
+          if (/italic/i.test(st["font-style"] || "") || /<(i|em)\b/i.test(inner)) f.i = 1;
+          var deco = String(st["text-decoration"] || "") + " " + String(st["text-decoration-line"] || "");
+          if (/underline/i.test(deco) || /<u\b/i.test(inner)) f.u = 1;
+          if (/line-through/i.test(deco) || /<(s|strike)\b/i.test(inner)) f.s = 1;
+          var fc = /<font\b[^>]*\bcolor\s*=\s*["']?([^"'\s>]+)/i.exec(inner), col = cssCol(st.color) || (fc ? cssCol(fc[1]) : "");
+          if (col && col !== "#000000") f.c = col;
+          var bg = cssCol(st["background-color"]) || cssCol(String(st.background || "").split(/\s+/)[0]) || cssCol(hat(at2, "bgcolor"));
+          if (bg) f.fill = bg;
+          var al = String(st["text-align"] || hat(at2, "align") || "").toLowerCase();
+          if (al === "left" || al === "right" || al === "center") f.al = al;
+          var va = String(st["vertical-align"] || hat(at2, "valign") || "").toLowerCase();
+          if (va === "top") f.an = "t";
+          else if (va === "middle") f.an = "m";
+          var fs = st["font-size"] ? cssIn(st["font-size"]) * 72 : 0, fs0 = base["font-size"] ? cssIn(base["font-size"]) * 72 : 0;
+          if (fs >= 3 && fs0 && Math.abs(fs - fs0) > 0.4) f.pt = Math.min(96, Math.round(fs * 2) / 2);
+          var ff = String(st["font-family"] || "").split(",")[0].replace(/["']/g, "").trim(), ff0 = String(base["font-family"] || "").split(",")[0].replace(/["']/g, "").trim();
+          if (ff && ff0 && ff !== ff0 && FONT.test(ff)) f.font = ff;
+          if (Object.keys(f).length) {
+            q.f = f;
+          }
+          var bd = {}, all = st.border != null ? cssEdge(st.border) : void 0;
+          [["t", "top"], ["r", "right"], ["b", "bottom"], ["l", "left"]].forEach(function(s) {
+            var e = st["border-" + s[1]] != null ? cssEdge(st["border-" + s[1]]) : all;
+            if (e) bd[s[0]] = e;
+          });
+          if (Object.keys(bd).length) q.bd = bd;
+          var code = String(st["mso-number-format"] || "").replace(/^["']|["']$/g, "").replace(/\\([0-9a-f]{4})/gi, function(all2, x) {
+            return String.fromCharCode(parseInt(x, 16));
+          }).replace(/\\(.)/g, "$1"), nf = code ? nfCode(code) : null, xm = /(?:^|\s)x:num\s*=\s*["']?(-?[0-9.]+(?:[eE][-+]?[0-9]+)?)/i.exec(at2);
+          if (xm && isFinite(+xm[1])) {
+            q.t = figWords(+xm[1], nf);
+            if (nf && nf.k) q.nf = nf;
+          } else if (nf && nf.k && nf.k !== "date" && nf.k !== "text" && tnum(text) && !tnum(text).pre && !tnum(text).suf) {
+            var tn = tnum(text);
+            if (tn.pct === (nf.k === "pct")) {
+              q.nf = nf;
+              q.t = tn.pct ? numSay(ask.hundred(tn.v)) + "%" : numSay(tn.v);
+            }
+          } else if (nf && (nf.k === "date" && tdate(text) || nf.k === "text")) q.nf = nf;
+          var cs = Math.max(1, Math.min(400, parseInt(hat(at2, "colspan"), 10) || 1)), rs = Math.max(1, Math.min(2e3, parseInt(hat(at2, "rowspan"), 10) || 1));
+          if (cs > 1) q.cs = cs;
+          if (rs > 1) q.rs = rs;
+          if (cs > 1 || rs > 1) said.merged++;
+          for (var dr = 0; dr < rs; dr++) for (var dc = 0; dc < cs; dc++) if (dr || dc) under[ri + dr + ":" + (ci + dc)] = 1;
+          if (q.f || q.bd) said.look = 1;
+          if (/\S/.test(q.t)) any = true;
+          row[ci] = q;
+          ci += cs;
+        }
+        while (under[ri + ":" + ci]) {
+          row[ci] = { t: "" };
+          ci++;
+        }
+        grid.push(row);
+        rh.push(hh);
+        wide = Math.max(wide, row.length);
+      }
+      while (grid.length && !grid[grid.length - 1].some(function(q2) {
+        return q2 && (/\S/.test(q2.t) || q2.f || q2.bd);
+      })) {
+        grid.pop();
+        rh.pop();
+      }
+      if (!grid.length || !wide || !any) return null;
+      if (grid.length > LIMITS.rows) {
+        said.cutR = grid.length - LIMITS.rows;
+        grid = grid.slice(0, LIMITS.rows);
+        rh = rh.slice(0, LIMITS.rows);
+      }
+      if (wide > LIMITS.cols) {
+        said.cutC = wide - LIMITS.cols;
+        wide = LIMITS.cols;
+      }
+      grid = grid.map(function(row2) {
+        var out = [];
+        for (var j = 0; j < wide; j++) out.push(row2[j] || { t: "" });
+        return out;
+      });
+      said.rows = grid.length;
+      said.cols = wide;
+      var cw = [];
+      for (var j2 = 0; j2 < wide; j2++) cw.push(r2(Math.max(0.2, Math.min(6, colsW[j2] > 0 ? colsW[j2] : 0.67))));
+      var t = gridTable({ rows: grid, cw: cw, rh: rh.map(function(v) {
+        return v > 0.26 ? r2(Math.min(6, v)) : 0;
+      }) });
+      return { table: t, said: said };
+    }
+    return { pasteTable: pasteTable, cssDecl: cssDecl, hat: hat };
+  }
+
   // packages/ground-sheet/src/cells-cleaners.ts
   function cellsCleaners(ask) {
     var NFS = ["num", "cur", "pct", "short", "date", "acc", "text", "sci", "frac", "dur", "own"], CVS = ["scale", "bars", "hi", "icons", "top", "dup", "spark", "goal"];
@@ -12492,7 +13473,7 @@
   };
 
   // apps/bridge/src/carried/cells-table-rules.ts
-  var names = { cutCellsTableRules: { cellsSheet: cellsSheet, cellsTableRules: cellsTableRules, formulaEngine: formulaEngine, SHEET_WHY: SHEET_WHY } };
+  var names = { cutCellsTableRules: { cellsSheet: cellsSheet, cellsTableRules: cellsTableRules, fileFormula: fileFormula, formulaEngine: formulaEngine, pastedCells: pastedCells, SHEET_WHY: SHEET_WHY, workbookLanguage: workbookLanguage } };
 
   // apps/bridge/src/the-bridge.ts
   carry(typeof window !== "undefined" ? window.PORTAL = window.PORTAL || {} : globalThis.PORTAL = globalThis.PORTAL || {}, names, { "from": "apps/bridge/src/carried/cells-table-rules.ts", "carried": ["cutCellsTableRules"], "dropped": [], "where": [] });

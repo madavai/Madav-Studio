@@ -1,0 +1,21 @@
+# ground-reading
+
+What this part does: reads what comes in from outside into plain values: a file, or what was copied from another program. It holds five readers today:
+
+- a drawing file read into outlines (`src/forms-drawing-file-read.ts`);
+- cells copied from a spreadsheet, as a table with its look (`src/tabletools-pasted-cells.ts`);
+- a text or a web page read into plain slides, and which kind a file is (`src/deckin-text-web-page.ts`);
+- a file's formula taken in as the app's own, or why it keeps the figure its file saved (`src/formula-file-taken.ts`);
+- the language a workbook writes its months and days in (`src/formula-language-workbook-writes.ts`).
+
+What holds for it:
+
+- Other parts use it only through `src/index.ts`, its front door.
+- It is the ground (tier 3): it uses no part of a higher tier, and names no page, store, network, clock or chance (`test/values-alone.test.ts`). A web page's text is read by the page's own reader of markup, which is handed in.
+- Nothing of a file is ever run, and no markup of a file or of a copy is put into a page.
+- The one formula engine and the sheet's rules stand in other parts of the ground: they are handed in by name (each file's `…Ask` type), never brought in. There is no second reader of a formula here.
+- A formula that cannot be said exactly as its file meant it keeps the file's figure and says why. Never one that looks right and means another row.
+- Each reader is a function that is handed what it asks and gives its rules; a page makes one of each. Only `workbookLanguage` remembers something between two calls: the names of the months and days.
+- While it looks for a workbook's language it answers for the other sheets itself (`at.host`), and puts back who answered before, also when it stops with an error.
+- No answer changes without the owner: `test/` holds what the old Studio answered, value by value.
+- Its checks: `node --test "packages/ground-reading/test/*.test.ts"`
