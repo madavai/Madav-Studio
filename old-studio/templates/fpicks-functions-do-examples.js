@@ -317,7 +317,7 @@
     function pkWords(q, v, x, y, name) {
       if (v === '""') return [["an empty cell"]];
       if (!y && isFar(v)) {
-        var p0 = F.farPast(v);
+        var p0 = pastOf(v);
         return p0 ? [[p0.head + " \xB7 " + p0.name, true]] : [["a column that is gone"]];
       }
       if (y && (y.mine || q.k !== "cell")) return (y.mine ? [["this row\u2019s"]] : y.all ? [["all of"]] : []).concat([[name, true]]);
@@ -608,6 +608,10 @@
     var own = function(o, k) {
       return Object.prototype.hasOwnProperty.call(o, k) ? o[k] : "";
     }, F = ask.engine;
+    function pastOf(term) {
+      var m = isFar(term) ? /^'#([a-z0-9]+)'\[(.+)\]$/.exec(term) : null;
+      return m && farPast({ s: m[1], c: m[2] });
+    }
     function tabHere(name) {
       try {
         return !!(host() && I.farFind && I.farFind(name));
@@ -654,10 +658,7 @@
       others,
       namesAt: on(farNames),
       farAt: farAtTerm,
-      farPast: function(term) {
-        var m = isFar(term) ? /^'#([a-z0-9]+)'\[(.+)\]$/.exec(term) : null;
-        return m && farPast({ s: m[1], c: m[2] });
-      },
+      farPast: pastOf,
       farListed: on(farListed),
       whyAway: function(w) {
         w = String(w);

@@ -217,7 +217,7 @@ export function formulaPicks(ask: PicksAsk) {
   }
   // the words of one part of a sentence, for the card's chips and for a sentence said whole: [[words, true: the reader's own], ...]; null: nothing to say. `x`: its line of `told`, `y`: its heading, `name`: that heading's words
   function pkWords(q: Loose, v: Loose, x: Loose, y: Loose, name: Loose) {
-    if (v === '""') return [["an empty cell"]]; if (!y && isFar(v)) { var p0 = F.farPast(v); return p0 ? [[p0.head + " \u00b7 " + p0.name, true]] : [["a column that is gone"]]; }      // by its last names
+    if (v === '""') return [["an empty cell"]]; if (!y && isFar(v)) { var p0 = pastOf(v); return p0 ? [[p0.head + " \u00b7 " + p0.name, true]] : [["a column that is gone"]]; }      // by its last names
     if (y && (y.mine || q.k !== "cell")) return (y.mine ? [["this row\u2019s"]] : y.all ? [["all of"]] : []).concat([[name, true]]);
     return !x.v ? null : [[q.k === "cells" ? v.replace(/\$/g, "") : /^[$A-Z]+\d*[$:]/.test(v) ? x.v.replace(/\$/g, "") : x.v, true]];
   }
@@ -335,7 +335,8 @@ export function formulaPicks(ask: PicksAsk) {
   function farAtTerm(term: Loose) { var m = isFar(term) ? /^'#([a-z0-9]+)'\[(.+)\]$/.exec(term) : null, q = m && host() ? host().column(m[1], m[2]) : null; return m ? (q ? q.why || q : "gone") : null; }
   // what such a column holds, each once, the most met first: [[words, how many]] ([] while its rows are being read)
   function farListed(id: Loose, key: Loose) { var q = host() && host().column(id, key), n = new Map(), out: Loose[] = []; if (!q || q.why) return out; q.vals.forEach(function (v: Loose) { var t = v === null ? "" : typeof v === "number" ? numSay(v) : v; n.set(t, (n.get(t) || 0) + 1); }); n.forEach(function (k: Loose, t: Loose) { out.push([t, k]); }); return out.sort(function (a: Loose, b: Loose) { return b[1] - a[1]; }); }
-  var own = function (o: Loose, k: Loose) { return Object.prototype.hasOwnProperty.call(o, k) ? o[k] : ""; }, F: Loose = ask.engine;
+  var own = function (o: Loose, k: Loose) { return Object.prototype.hasOwnProperty.call(o, k) ? o[k] : ""; }, F: PicksAsk['engine'] = ask.engine;
+  function pastOf(term: Loose) { var m = isFar(term) ? /^'#([a-z0-9]+)'\[(.+)\]$/.exec(term) : null; return m && farPast({ s: m[1], c: m[2] }); }
   function tabHere(name: Loose) { try { return !!(host() && I.farFind && I.farFind(name)); } catch (e) { return false; } }
   var QS = SPOKEN.fnReasons(function (r: Loose, c: Loose) { return F.addr(r, c); });
   // why a cell shows the figure a file saved, in the app's words: on its hover and wherever it is said. `why`: what the formula's own
@@ -371,7 +372,7 @@ export function formulaPicks(ask: PicksAsk) {
     others: others,
     namesAt: on(farNames),
     farAt: farAtTerm,
-    farPast: function (term: Loose) { var m = isFar(term) ? /^'#([a-z0-9]+)'\[(.+)\]$/.exec(term) : null; return m && farPast({ s: m[1], c: m[2] }); },
+    farPast: pastOf,
     farListed: on(farListed),
     whyAway: function (w: Loose) { w = String(w); if (w === "rules" && F.lost()) w = "norules"; return own(WHY_AWAY, w) || (/\. /.test(w) ? w : ""); },
     lit: on(lit),
