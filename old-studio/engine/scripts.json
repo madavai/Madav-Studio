@@ -205,7 +205,7 @@
     { "script": "shell-remark", "files": [ { "file": "remark-largest-riser-fell.js" }, { "file": "remark.js" } ] },
     { "script": "shell-steptime", "files": [ { "file": "steptime.js" } ] },
     { "script": "shell-forks", "files": [ { "file": "forks.js" } ] },
-    { "script": "shell-wired", "files": [ { "file": "wired.js" } ] },
+    { "script": "shell-wired", "files": [ { "file": "wired-controllers-follow-formula.js" }, { "file": "wired.js" } ] },
     { "script": "shell-scrolly", "files": [ { "file": "scrolly.js", "viewer": 380, "why": "told by scrolling: the steps follow the reader's scroll (ST6, F10)" } ] },
     { "script": "shell-working", "files": [ { "file": "working-said-sentences.js" }, { "file": "working.js" } ] },
     { "script": "shell-ideas", "files": [ { "file": "ideas.js" } ] },

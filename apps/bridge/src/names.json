@@ -1,6 +1,6 @@
 {
   "what": "The names the old Studio's scripts hang on the shared name PORTAL. Made by node tools/bridge.mjs --write, never by hand.",
-  "count": {"names":596,"asked":596,"byName":587},
+  "count": {"names":597,"asked":597,"byName":588},
   "walks": ["workspace.js"],
   "unread": [],
   "names": {
@@ -142,6 +142,7 @@
     "cutWidgetsPlotWhetherLessMeasure": {"offers":[],"moved":["views/lib/widgets-plot-whether-less-measure.js"],"asks":["views/lib/widgets/plot.js"]},
     "cutWidgetsTablookTotalsAveragesChanges": {"offers":[],"moved":["views/lib/widgets-tablook-totals-averages-changes.js"],"asks":["views/lib/widgets/tablook.js"]},
     "cutWidgetsTimesPeriodLine": {"offers":[],"moved":["views/lib/widgets-times-period-line.js"],"asks":["views/lib/widgets/times.js"]},
+    "cutWiredControllersFollowFormula": {"offers":[],"moved":["wired-controllers-follow-formula.js"],"asks":["wired.js"]},
     "cutWorkingSaidSentences": {"offers":[],"moved":["working-said-sentences.js"],"asks":["working.js"]},
     "dashfit": {"offers":["dashfit.js"],"moved":[],"asks":["present/export.js","present/pages.js","present/paging.js","present/paper.js","present/pview.js","viewer.js","views/lib/widgets/kpi.js"]},
     "dataAgain": {"offers":["views/data.js"],"moved":[],"asks":["shell/documents.js","shell/slides.js","shell/versions.js","shell/watched.js"]},
