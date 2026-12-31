@@ -53,6 +53,7 @@ test('the largest of small figures is remarkable too, and a long name is cut', (
   const says = (F: unknown, name?: string) => m.remark.facts([{ id: 't', name, F }]).map((f) => f.said);
   assert.deepEqual(says({ rows: [{ n: 'Lyon', v: [0.4], s: ['0.4'] }, { n: 'Paris', v: [0.3] }] }, 'Cost'), ['Lyon alone is more than half of Cost: 57%.']);
   assert.deepEqual(says({ rows: [{ n: 'Lyon', v: [0] }, { n: 'Paris', v: [-2] }] }, 'Cost'), [], 'nothing above nought, nothing said');
+  assert.deepEqual(says({ rows: [{ n: 'Lyon', v: [0] }, { n: 'Paris', v: [0] }], all: { v: 5 } }, 'Cost'), [], 'a whole without a part above nought');
   assert.deepEqual(says({ m: 'c'.repeat(90), rows: [{ n: 'Lyon', v: [3] }, { n: 'Paris', v: [1] }] }), [`Lyon alone is more than half of ${'c'.repeat(80)}: 75%.`]);
 });
 
