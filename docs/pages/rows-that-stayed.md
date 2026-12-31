@@ -2,7 +2,7 @@
 
 - Kind: Guide
 
-30 rows of 10 steps stayed in the old folder. The list is made from the steps, never typed. A row leaves it when it has moved.
+34 rows of 11 steps stayed in the old folder. The list is made from the steps, never typed. A row leaves it when it has moved.
 
 ## The list
 
@@ -38,3 +38,7 @@
 | **40.** Counting: move 3 of 5 | **Row 7** (`views/lib/widgets/tablook.js`), in part | `had`, one line that only asks `figures.js`. | With step 42, which moves `figures.js`. |
 | **44.** Formulas: move 1 of 3 | **Row 1** (`editor/tabletools.js`), in part | `tbFmSet`, `tbFc`, `tbInOne` and the drawing of `tbFmBar` stay, because they need the editing screen's live state `E`, the page's elements and one step of Undo. | With step 77, the rest of `editor/tabletools.js` takes them. |
 | **44.** Formulas: move 1 of 3 | **Row 2** (`fcard.js`), in part | `fsSet` stays, because it shuts the card's list, takes the table's next press back and puts the focus. | With step 76, the rest of `fcard.js` takes it. |
+| **45.** Formulas: move 2 of 3 | **Row 3** (`fpicks.js`), in part | A formula written into a spreadsheet file (`fmOut`, `fmDayed`, `fileMeta` and what they ask) stays, because it belongs to Hand on, as the plan's own row says; with it the lines that hang the picks. | With step 107, which takes it. |
+| **45.** Formulas: move 2 of 3 | **Row 5** (`fhow.js`), in part | Two lines stay, which make it once and hand its sentences to the app's dictionary. | With step 76, which takes `fcard.js`. |
+| **45.** Formulas: move 2 of 3 | **Row 2**, one of rows 2 and 4: moved whole; the one call of each (`morefns-handed.js`, `fillfns-handed.js`) goes with the engine. Row 1, the engine, is the second pull request. | Not written on the step yet. | Not written on the step yet. |
+| **45.** Formulas: move 2 of 3 | **Row 4**, one of rows 2 and 4: moved whole; the one call of each (`morefns-handed.js`, `fillfns-handed.js`) goes with the engine. Row 1, the engine, is the second pull request. | Not written on the step yet. | Not written on the step yet. |

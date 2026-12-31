@@ -12,7 +12,8 @@ It is for agents. The owner reads his own page, which takes "In one line" and "W
 ## In one line
 
 Stage 3, the ground is drawn out, is being built: 14 of its 35 moves are merged, seven of them on 31 December, with two cuts of the sheet; nothing a person sees has changed.
-The page had grown heavier than an older check allows; on your word its limit is 6,600 KB for now, and step 310 makes the moved scripts short again and puts it back. The sheet's last cut merges next; the step that makes your list of checks whole is in review.
+The page had grown heavier than an older check allows; on your word its limit is 6,600 KB for now, and step 310 makes the moved scripts short again and puts it back.
+ The first half of the second move of Formulas is merged. Next to merge: the step that makes your list of checks whole, then the sheet's last cut.
 
 ## Which build
 
@@ -37,21 +38,27 @@ Model: `claude-fable-5-2`.
 
 ## Running
 
-Four workers build and two reviewers review; each `claude-opus-5-6` at `xhigh`. `main` is at `62647cc` and these papers.
+Workers and reviewers each `claude-opus-5-6` at `xhigh`. `main` is at `6002c69` and these papers. Order of merging: step 309 (130), then the sheet's last cut (125), then Counting (134); each later one takes `main` in and joins.
 
 - Step 309, the checks that hold less are made whole: branch `claude/step-309-the-old-checks-that-hold-less`, pull request 130 (draft, head `38eea06`), brief `docs/briefs/309-the-old-checks-that-hold-less-are-made-whole-again.md`, worker `session_01R7sWUM8UUvzJyb8T2QR1BW`.
-  It named 68 places in 40 checks and changed none; 264 faults tried, none red on the code as it is. Its reviewer `session_01R7sWUKpj7Kbe49AJFzoqc1` (since 31 December, 11:23 UTC) decides each place and posts the comment; then the worker changes exactly those.
+  Signed by its reviewer `session_01R7sWUKpj7Kbe49AJFzoqc1` on `001358b` (40 checks, 68 lines, 20 of them corrected by the reviewer; 23 rows in 22 checks stay on the list).
+  It takes `main` in once more and joins one line of `test_cells.py` that 132 also changed; the reviewer looks at that join; then GitHub green, then merge.
+  The reviewer's full report is in the coordinator's messages of 11:57 UTC; for the papers at its merge: what stays (14 rows for the last move of the shell, 3 and 1 for two later moves, 5 for the sheet's cut until 125 is merged), and one limit (`test_canvas` 40).
 - Step 41, the fourth move of Counting (ten whole files, about 2,300 lines): branch `claude/step-41-counting-move-4-of-5`, brief `docs/briefs/041-counting-move-4-of-5.md`, worker `session_01R7sWUMwMX52uYgcyCqwHy7` since 31 December, 09:38 UTC.
   Its plan is accepted: one pull request. Its counts: a nudge of a slide 29,773 as on `main`, small rises elsewhere far under their ceilings, no new script file; `ledger.js` keeps one old line; `exact()` stays asked at every call.
-- Step 45, the second move of Formulas: branch `claude/step-45-formulas-move-2-of-3`, brief `docs/briefs/045-formulas-move-2-of-3.md`, worker `session_01R7sWUMKwYnXAMmGuWuKtJV` since 31 December, 09:38 UTC.
-  Its plan is accepted, in two pull requests: first `morefns`, `fillfns`, `fpicks` and `fhow`; the engine second, on the branch ending in `-2`, after the sheet's last cut is merged. The links do not go along.
-  About 90 KB more on the page is taken; above about 120 KB it stops and reports. `values-alone.test.ts` allows the calendar and refuses the clock; its reviewer decides.
-  The first, pull request 132, is built (0 KB more before the first screen, 38 KB after) and in review: reviewer `session_01R7sWUKwe6EC5pnaB7HpcEq` since 31 December, 11:38 UTC. The engine would add 50 to 60 KB before the first screen as things are.
-- Both workers measure `beforeAppKB` (`tests/test_split.py`) and report it; neither changes the budget or the order of scripts.
+- Step 45, the second move of Formulas, in two pull requests. The first is merged: pull request 132, `6002c69` (`morefns`, `fillfns`, `fpicks`, `fhow`; signed for rows 2 to 5; its worker and reviewer are finished).
+  The engine, row 1, goes to a new worker once the sheet's last cut is on `main` (the lock allows one branch a session): branch `claude/step-45-formulas-move-2-of-3-2`. No brief yet; the step stays Building and is named here for that.
+  Its programs stand in two comments on pull request 132, "For the worker of the engine: the programs that cut it": run on that day's `main` they make it anew (247 of 247 statements the same; 473,000 formulas, 878,000 questions, none differs).
+  Measured: 45.8 KB before the first screen, no script file. Not done: tests, old programs, counts, older checks' lines, the browser. The stricter clock check of `values-alone.test.ts` refuses four of its lines (named in the first comment).
+  Open for its brief: the lines that stay (links, a workbook's formulas taken in, their languages) are inside `formula.js`; the first move of Links and the first move of Reading a file expect files of their own (`formula.for-ground-links.js`, `formula.for-ground-reading.js`).
+  Decide and make plan and brief agree.
+- Step 41's worker measures `beforeAppKB` 6,425.1 (`main` 6,404.8); pull request 134, head `155b377`, built; reviewer `session_01R7sWUKzPn8uE1H4AzPTSR4` since 31 December, 11:58 UTC decides its 47 lines in 37 files.
 - Step 43, the sheet's third and last cut, pull request 125, head `052286a`: passed, both signatures given (the cut, and the third row of the first move of Words) by its reviewer `session_01R7sWULHQyBWy5LdeWb8hbx`; worker `session_01R7sWUKobQJgTHZDWE1DygY`.
   GitHub was red and right on it: `test_split.py::test_the_page_under_its_budgets`, `beforeAppKB` 6,437.05 over 6,430 (`old-studio/tools/perf/budgets.json`). Measured: `03caa9d` 6,227.4; `main` 6,404.8 with 118 script files; this cut 119.
   The owner's answer (decision 91): the limit is 6,600 until step 310 is merged. The worker lays that one number in, the reviewer looks at that change alone, then GitHub green, then merge.
-- Step 310, the made scripts are shortened again: branch `claude/step-310-the-scripts-the-move-makes-are-shortened-again`, brief `docs/briefs/310-the-scripts-the-move-makes-are-shortened-again.md`; started once this paper is on `main`. It sends its plan first.
+- Step 310, the made scripts are shortened again: branch `claude/step-310-the-scripts-the-move-makes-are-shortened-again`, brief `docs/briefs/310-the-scripts-the-move-makes-are-shortened-again.md`, worker `session_01R7sWUJPmuZXcgTT8aEPyK5` since 31 December, 12:11 UTC.
+  Its plan is accepted: esbuild writes no template text, arrow or short object; `carry` in counted loops; a new `tools/bridge-older.mjs` writes `var` for `const`/`let` only where sure and refuses otherwise; `shrink.py` untouched. First measure 6,404.8 to 6,303.9; 69 of 70 shortened.
+  It puts the limit back to 6,430 only with 125, 134 and the engine's order decided by the coordinator. A script that stays long must stand on a short list in its test, or the check is red.
   The cause, measured by the worker of step 45: `shrink.py` gives up on words the bridge's `carry` and the bundler write, so all 70 made scripts are unshortened; written the older way, 6,404.8 becomes 6,299.8 (size only, run in no browser).
   At its merge, for the papers: the review is kept in the coordinator's scratch file `review-125.md` and in the reviewer's report; five rows of the list come off (`test_canvas.py` icons, `test_cells.py` 125, `test_keptorder.py`, `test_merged.py`, `test_twice.py`),
   and the worker of the checks' step leaves those five alone;
