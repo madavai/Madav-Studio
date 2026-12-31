@@ -169,7 +169,7 @@ Only what is new beside the chapters above. One whole file, `wired.js`, 75 lines
 | What | Where it is now | Goes with |
 |---|---|---|
 | **Every rule** (`KINDS`, `OPS`, `NIN`, `clean`, `make`, `opOf`, `words`, `value`, `follow`) | `packages/ground-formulas/src/wired.ts`, offered as one thing, `wired`. The made script: `wired-controllers-follow-formula.js` | |
-| **The one line that hangs them** (`PORTAL.wired = …`) | Still `wired.js`, right after the made script in the same tag | Step 122, the rest of `canvas/moving.js` and of `motion.js`: the last that ask for it. Step 90 takes the others (`editor/forks.js`, a controller's own values in `motion.js`) |
+| **The one line that hangs them** (`PORTAL.wired = …`) | Still `wired.js`, right after the made script in the same tag | Step 122, the rest of `canvas/moving.js`: the last that asks for it. Step 90 takes the others (`editor/forks.js`, and the one asking line of `motion.js`, 93) |
 
 No script file was added, one name that begins with `cut`, no thin line.
 
@@ -204,5 +204,9 @@ No script file was added, one name that begins with `cut`, no thin line.
 | It loads | It needs too |
 |---|---|
 | `wired.js` (`check-wired.mjs`, which `tests/test_forks.py` runs) | `wired-controllers-follow-formula.js` before it |
-| The text of `wired.js`, for "no page, no store, no clock, no chance, nothing run as a script" (`check-wired.mjs` line 16) | The text of `src/wired.ts`. With the first line alone it is green and looks at one line: ten faults laid in, none seen |
+| The text of `wired.js`, for "no page, no store, no clock, no chance, nothing run as a script" (`check-wired.mjs` line 16) | The text of `src/wired.ts` **and** of the made script. With the first line alone it is green and looks at one line. With the part's file alone it misses what is brought in from another file of the part, and `Math!.random()` |
+| Every script of the page, for a second table of typed cells (`tests/test_grid.py`) | The files of every part (`packages/*/src/`), since this step |
+
+- **A check that walks over every script is not safe because the made script is there too.** I took it to be, and the review showed `test_grid` holding less: a made script writes `"\t"` as a real tab, so a search for `.split("\t")` finds it in none of them.
+  Lay the check's own planted line into the part, not a line of your own, and see it turn red.
 

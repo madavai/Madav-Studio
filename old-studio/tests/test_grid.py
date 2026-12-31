@@ -8,6 +8,7 @@ page carries it once beside the profile and that the lines window draws through 
 Step DA2b: every grid of typed cells is PORTAL.grid in edit mode. No other script of templates/ builds a table of cell inputs (a
 field made with both `data-r` and `data-c`, or a paste split into cells by its tabs): `typed_cells` finds one, and a planted case
 proves it does."""
+import glob
 import io
 import os
 import re
@@ -43,6 +44,9 @@ class Grid(unittest.TestCase):
                     text = io.open(p, encoding="utf-8").read()
                     found += typed_cells(name, text)
                     old = text if name == GRID else old
+        for p in sorted(glob.glob(os.path.join(ROOT, "..", "packages", "*", "src", "**", "*.ts"), recursive=True)):
+            # what has moved into a part: its own file, for a made script writes a tab and a line another way
+            found += typed_cells(os.path.relpath(p, os.path.join(ROOT, "..")).replace(os.sep, "/"), io.open(p, encoding="utf-8").read())
         self.assertEqual(found, [], "a table of typed cells is PORTAL.grid in edit mode (templates/grid.js), never a second one: " + ", ".join(found))
         # planted: the grid's own cell code, were it written in another script, is found (the field and the paste)
         self.assertEqual(len(typed_cells("templates/views/lib/widgets/model.js", old)), 1, "the guard no longer knows a cell's field")
