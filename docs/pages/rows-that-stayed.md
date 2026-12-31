@@ -2,7 +2,7 @@
 
 - Kind: Guide
 
-18 rows of 5 steps stayed in the old folder. The list is made from the steps, never typed. A row leaves it when it has moved.
+21 rows of 6 steps stayed in the old folder. The list is made from the steps, never typed. A row leaves it when it has moved.
 
 ## The list
 
@@ -26,3 +26,6 @@
 | **38.** Counting: move 1 of 5 | **Row 8** (the exact adding), whole | `PORTAL.exact.on` is a live switch that `add` reads at every addition; a moved `add` would not hear it. | With step 40 (`views/lib/widgets/lines.js`). |
 | **38.** Counting: move 1 of 5 | **Row 9** (rows filtered, searched and ordered), whole | It asks `PORTAL.filters`, `names`, `ledger`, `sources` and `kpiHost`. | Right after step 41; three small rules of days of `sources.js` move only with step 136. |
 | **38.** Counting: move 1 of 5 | **Row 10** (which word a total needs), whole | It asks the reader's rule of a rate and the language in use. | After steps 48 and 37. |
+| **39.** Counting: move 2 of 5 | **Row 1**, `front` in `ingest.js` | Cutting it changes the mark of the rules, so every kept source would be worked out anew, for a function nobody asks. | With step 48. |
+| **39.** Counting: move 2 of 5 | **Row 4**, in part, `perLaid` in `sources.js` | The only piece that writes into the record it is handed, and it asks `bare` and `noted` of `ingest.js`, which have not moved; in strict a frozen record would stop it with an error where today it passes. | With step 136. |
+| **39.** Counting: move 2 of 5 | **Row 9**, a file's summary in `viewer.js` | `lay` gives `S`, `C`, `MI` and `DIM` other values for each source of a downloaded file. | With the step that moves `viewer.js`. |

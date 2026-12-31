@@ -12,7 +12,7 @@ It is for agents. The owner reads his own page, which takes "In one line" and "W
 ## In one line
 
 Stage 3, the ground is drawn out, is being built: 7 of its 35 moves are merged, in four new parts, and nothing a person sees has changed.
-Four parts are being moved side by side; two of them, step 39 and step 57, are built and in review. Of your five observations, the list of rows that stayed and "Done in part" are merged (step 305); the helpers' count is on your page and needs one mend (step 307).
+Four parts are being moved side by side; step 39 is merged, and step 35 to step 37, step 43 and step 57 are built and in review. Of your five observations, the list of rows that stayed and "Done in part" are merged (step 305); the helpers' count is on your page and needs one mend (step 307).
 
 ## Which build
 
@@ -41,12 +41,15 @@ Four workers, each `claude-opus-5-6` at `xhigh`, started on 30 December 2026, 02
 Paused on the owner's word on 30 December, 02:30 UTC (credits); restarted on his word on 31 December ("Credits are back. Continue"), each told to carry on and to push after each finished piece.
 The first worker of step 43's second cut (`session_01R7sWUKEQcdeXdDgTVN5sG4`) would not carry on without the owner's word in its own session; it had pushed nothing, is archived,
 and a second session builds its accepted plan since 31 December, 00:25 UTC.
-What was decided on the plans: step 39, rows 1 and 9 stay (the live switch and the mark of the rules; the live names of `viewer.js`); step 43, the smaller cut (the carried half, `cells.js` 144-1952), the left-out half a third cut.
+What was decided on the plans: step 43, the smaller cut (the carried half, `cells.js` 144-1952), the left-out half a third cut.
 Step 57: rows 1 and 2 are built (`2db0129`); row 3 (`register.json`) moves last, a commit of its own (decision 82): 32 older checks need a path, 6 need more, each named for the reviewer.
 Step 307 stays Building after its merge: its count of "cut" names cannot go down and cannot reach zero, and the helpers' numbers can go stale unseen (its step, "Tried"). A second worker mends both; not started yet.
-Pull request 113: the reviewer passed it and decided every older check "check behind" (the comment on the pull request); its worker applies the reviewer's lines and pushes once.
 Built and in review since 31 December, 01:10 UTC, each reviewer `claude-opus-5-6`:
-pull request 110, step 57, all three rows moved, reviewer `session_01R7sWUKtZnwS7k7PCGtqgzn`; pull request 113, step 39 (rows 1 and 9 stay, of row 4 `perLaid` stays), reviewer `session_01R7sWUJX2DUZECihZFuEcyU`;
+pull request 113, the second move of Counting, is merged (31 December, 02:11 UTC): rows 1 and 9 stay, and of row 4 `perLaid`; every other open move takes its `names.json` in with `bridge.mjs --write --with`.
+Pull request 110, step 57, reviewer `session_01R7sWUKtZnwS7k7PCGtqgzn`: not passed yet. `tests/test_budgets.py` is red because of the move (30,157 calls for one nudge of a slide, the ceiling 30,000, `main` 29,765): the work is wrong, the worker mends it.
+`main` is only 235 calls under that ceiling: every move says what it adds to a nudge.
+Pull request 115, step 35 with step 36 and step 37, and pull request 116, step 43's second cut (page +45 KB), are built; their reviewers are started with these papers.
+The walk's block SF2 is red on `main` since the first moves of Words (it finds two of the bridge's names where it looks for "Said…"): a full walk would be red until its line is decided; the reviewer of pull request 115 decides it.
 pull request 111 is merged, 31 December, 01:36 UTC: the rows that stayed, "Done in part" and the helpers' counts.
 Both moves change the same made lists: whichever merges second takes the other's `names.json`, merges `main`, and runs `bridge.mjs --write --with` (the page of the move).
 To ask the owner, not yet answered: three pairs of rules that differ (when a worker pushes; whether papers are reviewed; a critical fault "on his word").
@@ -55,7 +58,6 @@ The fourth, decision 62 against decision 80, is answered by the rulebook since p
 - Step 43, the sheet's own rules, the second cut, worker `session_01R7sWUNKmALsXTPbLFcXor9`: branch `claude/step-43-the-sheet-s-own-rules-are-drawn-out-2`, brief `docs/briefs/043-the-sheet-s-own-rules-are-drawn-out.md`.
   Its first cut is merged (pull request 103). It goes into the same made script, so that no older check is touched twice. The step is Done when both cuts are merged. The worker may propose a smaller cut where the whole is not sure.
 - Step 35, with step 36 and step 37, the last three moves of Words, worker `session_01R7sWUKaXLDPjutVYBDmH3v`: branch `claude/step-35-words-move-4-of-6`, brief `docs/briefs/035-words-move-4-of-6.md`.
-- Step 39, the second move of Counting, worker `session_01R7sWUNQNjN7GEsr2LUM7kn`: branch `claude/step-39-counting-move-2-of-5`, brief `docs/briefs/039-counting-move-2-of-5.md`.
 - Step 57, the switchboard, worker `session_01R7sWUNZHFconBXerpm41kA`: branch `claude/step-57-the-switchboard-moves`, brief `docs/briefs/057-the-switchboard-moves.md`.
 
 ## What comes next
