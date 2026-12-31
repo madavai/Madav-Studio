@@ -84,7 +84,7 @@ None.
 - Row 5 (`views/lib/widgets/lines.js`), in part: `LAG`, `monthSeen` and `back1` (the drawing gives `LAG` another value, and the three only say a month's name), and the line that makes `CUBES`, the page's book of sums (it remembers, and `cforms.js` and `reading.js` ask that very object).
   With step 81, which takes the rest of `lines.js`.
 - Row 6 (`views/lib/widgets/noted.js`), in part: `SEEN`, what a drawing run dry leaves behind (it remembers, is given another value while the page runs, and `kpi.js` writes into it). With step 82, which takes the rest of `noted.js`.
-- Row 7 (`views/lib/widgets/tablook.js`), in part: `had`, one line that only asks `figures.js`. With step 42, which moves `figures.js`.
+- Row 7 (`views/lib/widgets/tablook.js`), `had`, moved on 31 December 2026 with step 42, pull request 143, into `packages/ground-counting/src/figures.ts`; signed with step 42. The one line in `tablook.js` that asks it stays until `tablook.js` goes.
 
 ### Turned down, and why
 
