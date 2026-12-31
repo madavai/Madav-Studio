@@ -60,6 +60,7 @@
     { "script": "shell-dive", "files": [ { "file": "dive.js" } ] },
     { "script": "shell-figart", "asked": 40, "by": "mt", "files": [ { "file": "figart.js" } ] },
     { "script": "shell-anywhere", "files": [ { "file": "anywhere.js" } ] },
+    { "script": "shell-cutcellsappalone", "files": [ { "file": "cells-app-alone.js" } ] },
     { "script": "shell-chipf", "handed": 80, "why": "a chip's filter rule, asked by the motion engine", "files": [ { "file": "chipf.js" } ] },
     { "script": "shell-handle", "files": [ { "file": "handle-sentence-if-plan.js" }, { "file": "handle.js" } ] },
     { "script": "shell-stickers", "files": [ { "file": "stickers.js" } ] },
@@ -69,7 +70,6 @@
     { "script": "shell-motion", "files": [ { "file": "motion.js", "viewer": 330, "why": "the motion engine (L1)" } ] },
     { "script": "shell-cutcellstablerules", "handed": 98, "files": [ { "file": "cells-table-rules.js" } ] },
     { "script": "shell-cutcanvasmodelrounding", "handed": 99, "files": [ { "file": "canvas-model-rounding.js" } ] },
-    { "script": "shell-cutcellsappalone", "files": [ { "file": "cells-app-alone.js" } ] },
     { "script": "shell-canvas", "handed": 100, "why": "the canvas: the one drawer of a block and a strip, the mover, the step player, the thing player", "files": [ { "file": "canvas.js", "parts": [
         { "file": "formula.js", "door": true, "note": "the formula rules, PORTAL.formula (step DA4a1): a file of their own beside the canvas, read first, so the canvas finds them" },
         { "file": "cells.js", "door": true, "note": "a sheet's and a table's rules, PORTAL.cells (step TE1a, the one table engine): read right after the formula rules, so the canvas finds\nthe table's rules there and hands in what they ask of it" },
