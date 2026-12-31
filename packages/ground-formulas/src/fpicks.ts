@@ -33,7 +33,7 @@ export function formulaPicks(ask: PicksAsk) {
   //                        finds it by, `nf` how its answer is written; `room`: offered where the card has the whole panel for formulas
   //   heading(term, tables, row) -> { tab, c, mine?, run?, part? } the heading a part's cells stand under (null: they stand under none): this row's
   //                        cell (`mine`), a column from its first row to this one (`run`), only some of its rows (`part`: [from, to]); `tables`
-  //                        as PORTAL.cells.tables gives them
+  //                        as the sheet's own rule `tables` gives them
   //   column(table, c, k, row) -> a heading as a part of the kind k writes it;  fixed(term) -> its cells held by a $
   //   parts(text)       -> { k, vals } where the formula is one a card writes (a part of cells, a cell or a value is its words in the
   //                        formula: "B2:B9", "B2", "5", "\"Yes\""; a pick its value; a count its figure), else null
@@ -287,7 +287,7 @@ export function formulaPicks(ask: PicksAsk) {
     }
     return out;
   }
-  // what each function does, its example and why a formula fails stand in fpicks-functions-do-examples.js; what is asked of it here goes through the bridge
+  // what each function does, its example and why a formula fails stand with the app's words and are handed in (`PicksSaid`)
   var SPOKEN = ask.said, WHY = SPOKEN.FN_WHY, ABOUT = SPOKEN.FN_ABOUT, EG = SPOKEN.FN_EXAMPLE, WHY_AWAY = SPOKEN.FAR_WHY;
   var BEFORE: Record<string, Loose> = { "=": 1, "+": 1, "-": 1, "*": 1, "/": 1, "^": 1, "&": 1, "(": 1, ",": 1, ";": 1, ":": 1, "<": 1, ">": 1, "<=": 1, ">=": 1, "<>": 1 };
   var NAMED = /^(\$?[A-Za-z]{1,3}\$?[0-9]{1,7}(:\$?[A-Za-z]{1,3}\$?[0-9]{1,7})?|\$?[A-Za-z]{1,3}:\$?[A-Za-z]{1,3}|\$?[0-9]{1,7}:\$?[0-9]{1,7})$/;
@@ -323,7 +323,7 @@ export function formulaPicks(ask: PicksAsk) {
     return { a: n.index + n[1].length, b: caret, list: L.filter(function (x: Loose) { return x.cols.length && farLow(x.name).indexOf(farLow(n[2])) >= 0; }).map(function (x: Loose) { return { t: x.name, put: farName(x.name, "").slice(0, -1), more: 1 }; }) };
   }
   // the other data sources as tables a sentence's list offers, of the source `own` (none: a table on a slide or a dashboard): `near` a
-  // heading in common with `heads` by the one rule (PORTAL.sources.linkable), `loop` it reads `own` already, so it cannot be read back
+  // heading in common with `heads` by the one rule (`linkable` of `ask.sources()`), `loop` it reads `own` already, so it cannot be read back
   var OTHERS: Loose = null;
   function others(own1: Loose, heads: Loose) {
     var S = ask.sources(), L0 = host() ? host().list() : null, k = JSON.stringify([own1 || "", heads || 0]); if (OTHERS && OTHERS.l === L0 && OTHERS.k === k) return OTHERS.v;
@@ -340,7 +340,7 @@ export function formulaPicks(ask: PicksAsk) {
   function tabHere(name: Loose) { try { return !!(host() && I.farFind && I.farFind(name)); } catch (e) { return false; } }
   var QS = SPOKEN.fnReasons(function (r: Loose, c: Loose) { return F.addr(r, c); });
   // why a cell shows the figure a file saved, in the app's words: on its hover and wherever it is said. `why`: what the formula's own
-  // words do not say (PORTAL.sources.formulas' reason for its column: "cell", "column", "array", "day", "circle", "tongue", "other"); `still`: a cell it was worked out from
+  // words do not say (the reason the sources' `formulas` gives for its column: "cell", "column", "array", "day", "circle", "tongue", "other"); `still`: a cell it was worked out from
   // was changed here, so nobody trusts a figure that stands still; `here`: the sheet stands as it does in its file, so the formula's letters are this sheet's own; `reads`: the columns it reads, by their headings
   // (`e`: the error's word, or the error itself: one of TEXT says which part of its form it does not know)
   return {

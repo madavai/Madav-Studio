@@ -1,5 +1,26 @@
 // How each formula works, in plain words: its steps, its parts, what to do about a mistake, and the search by a reader's own words. The sentences are the words' part's;
 // here are the rules that read them. `list.said` of the answer is every sentence in its three languages, for the app's own dictionary.
+//
+//   A SENTENCE is a line of `CARDS`: { what, steps: [three], pic, tip, ask }. `what` one plain sentence; `steps` patterns; `pic` the working out with the reader's own figures; `tip`
+//   "Good to know"; `ask` words a beginner may type, in the three languages. A FUNCTION is a line of `PARTS`: its parts in order, each a word of `TAKES` (its name, what it takes);
+//   "x?" may be left out, "x*" may come again, "(x y)*" both again, "(x y?)*" the second of them where it is wanted. Its sentence and its example are the picks' (`about`, `example`). A new sentence or function is a line there;
+//   old-studio/tools/check-fhow.mjs fails when one has none, when a language is missing, when a step names a part the sentence has not, or when a function's parts are not as many as it takes.
+//   Words are [English, French, Spanish]; they are handed to the app's one list of words as they are read.
+//
+//   In a pattern: {0} part 0 in the reader's words; {when} the condition; {yes} {all} how many rows it lets through, of how many; {n0} {s0} how many figures column 0 holds, and their
+//   total; {at} the cell in hand. In `pic` also: {a0} {b0} part 0 on the first and the second row; {l0+} {l0,} the first values of column 0; {w} the first rows, those skipped marked;
+//   {op1} the sign chosen; {test} yes or no; {src} where a look-up looks; {=} the answer, {=b} the second row's. "|" parts two sentences: one whose figure is not known is left out.
+//
+//   groups            [[id, name, [cards]]] the tiles, by what they do for a person
+//   kinds             [[id, name, [functions]]] the list Every function, by what they do, the most used first
+//   read(k, q)        -> { what, steps: [[piece]], pic: [piece], tip }; a piece is { t: words of the app, said in the reader's language } or { v: the reader's own } with `no` (a row
+//                     that is skipped), `ans` (the answer) or `ask` (a part still to choose). `q`: { say(words), of(token) -> [pieces] | string | null: not known | undefined: not asked }
+//   parts(name)       -> [{ name, takes, opt, many }] the parts of a function; part(name, i): the one its value number i answers
+//   inside(text, at)  -> { n, a, args: [{ a, b }], i, whole, open } the function round the caret of a formula being typed, finished or not (no caret: the one the formula begins with):
+//                     its name, its values' letters, which the caret is in, whether it is the whole formula, how many brackets still wait to be closed
+//   used(text)        -> the names of every function in a formula, each once
+//   find(q, words(k, isFn), say) -> what the reader's words ask for, the best first: [{ k } | { n }]
+//   mend(code), kind(id) -> what to do about an error code; a sentence for what is off (words, or a pattern with {n})
 import type { Loose } from './engine.ts';
 
 // The sentences, which stand with the app's words: each a list of three, in English, French and Spanish.
@@ -14,7 +35,6 @@ export interface HowAsk { said: HowSaid; all(): string[] }
 export function howFormulasWork(ask: HowAsk) {
   var SAID = [];
   function own(o: Loose, k: Loose) { return Object.prototype.hasOwnProperty.call(o, k) ? o[k] : null; }
-  // every sentence stands in fhow-sentences-parts-remedies.js; what is asked of it here goes through the bridge
   var SPOKEN = ask.said, GROUPS = SPOKEN.HOW_GROUPS, KINDS = SPOKEN.HOW_KINDS, CARDS = SPOKEN.HOW_CARDS, TAKES = SPOKEN.HOW_TAKES, PARTS = SPOKEN.HOW_PARTS, MEND = SPOKEN.HOW_MEND, KIND = SPOKEN.HOW_KIND, FASKS = SPOKEN.HOW_ASKS, MORE = SPOKEN.HOW_MORE;
 
   // ---- the rules that read them
