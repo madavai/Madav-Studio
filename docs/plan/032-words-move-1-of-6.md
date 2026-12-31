@@ -86,7 +86,7 @@ None.
 
 - Row 2 (`brand.js`), in part: `own`, `dress`, `adminOwn`, `siteOwn`, `siteFoot`, `merged`, `texts`, `jsonEnd`, `setNames`, `accent`, `worn`, `appOf`, `split`, `setAll` and what runs as the script loads stay: they read what the browser keeps and write into the page's own texts.
   With the rest of `brand.js`.
-- Row 3 (`cells.js`, its two tables of sentences), whole: it could go, and stays by decision until `cells.js` itself moves: 27 more older checks would have needed a line, and the mark of the rules would have changed.
+- Row 3 (`cells.js`, its two tables of sentences) moved on 31 December 2026 with the sheet's third cut, pull request 125 (decision 82); its reviewer **signed**: 51 and 10 sentences, letter for letter and in order, said the same in French and Spanish in both built pages. No check holds less for it.
 
 ### Turned down, and why
 

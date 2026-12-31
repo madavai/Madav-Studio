@@ -11,9 +11,9 @@ It is for agents. The owner reads his own page, which takes "In one line" and "W
 
 ## In one line
 
-Stage 3, the ground is drawn out, is being built: 15 of its 35 moves are merged, eight of them on 31 December, with two cuts of the sheet; nothing a person sees has changed.
+Stage 3, the ground is drawn out, is being built: 16 of its 35 moves are merged, nine of them on 31 December, the sheet's own rules whole among them; nothing a person sees has changed.
 The page had grown heavier than an older check allows; on your word its limit is 6,600 KB for now, and step 310 makes the moved scripts short again and puts it back.
- The first half of the second move of Formulas is merged. The step that makes your list of checks whole is merged too: 40 older checks see the moved code again. The fourth move of Counting is merged as well. Next to merge: the sheet's last cut.
+No move is open now. Next: the formula engine, with a new worker; step 310 is being built beside it.
 
 ## Which build
 
@@ -37,40 +37,38 @@ Model: `claude-fable-5-2`.
   - Step 309 (pull request 130, `d73a73b`): 40 older checks see the moved code again, 68 lines, each decided and tried with a fault by its reviewer.
     Its reviewer's warning for step 310: a check that looks in a made script for what must NOT be there goes blind, not red, when the script is written in other words; 56 of the 68 lines read a made script.
   The fourth move of Counting (pull request 134, `aae5cd8`): ten files in `packages/ground-counting`; six rows stay in part, each for a part not there yet; eleven checks hold less and are on the list, their 15 lines ready in a comment on that pull request.
+  The sheet's third and last cut (pull request 125, `a828558`): step 43 is Done; with it the two tables of sentences of the first move of Words. `beforeAppKB` on `main` 6,457.4 of 6,600 (decision 91); 119 script files of 120.
 - The notes of each part that has moved, for whoever moves the next: `docs/reference/notes/` (`ground-figures`, `ground-counting`, `ground-words`, `ground-sheet`, `the-bridge`).
 
 ## Running
 
-Workers and reviewers each `claude-opus-5-6` at `xhigh`. `main` is at `aae5cd8` and these papers. To merge next: the sheet's last cut (125), the last move open; it takes `main` in, joins, and pushes once these papers are on `main`.
+Workers and reviewers each `claude-opus-5-6` at `xhigh`. `main` is at `a828558` and these papers. No move is open. The engine starts once its brief is on `main`; step 310 merges before it, so that it is not joined again.
 
 - Step 45, the second move of Formulas, in two pull requests. The first is merged: pull request 132, `6002c69` (`morefns`, `fillfns`, `fpicks`, `fhow`; signed for rows 2 to 5; its worker and reviewer are finished).
-  The engine, row 1, goes to a new worker once the sheet's last cut is on `main` (the lock allows one branch a session): branch `claude/step-45-formulas-move-2-of-3-2`. No brief yet; the step stays Building and is named here for that.
+  The engine, row 1, goes to a new worker (the lock allows one branch a session), now that the sheet's last cut is on `main`: branch `claude/step-45-formulas-move-2-of-3-2`. Its worker starts once these papers are on `main`.
   Its programs stand in two comments on pull request 132, "For the worker of the engine: the programs that cut it": run on that day's `main` they make it anew (247 of 247 statements the same; 473,000 formulas, 878,000 questions, none differs).
   Measured: 45.8 KB before the first screen, no script file. Not done: tests, old programs, counts, older checks' lines, the browser. The stricter clock check of `values-alone.test.ts` refuses four of its lines (named in the first comment).
-  Open for its brief: the lines that stay (links, a workbook's formulas taken in, their languages) are inside `formula.js`; the first move of Links and the first move of Reading a file expect files of their own (`formula.for-ground-links.js`, `formula.for-ground-reading.js`).
-  Decide and make plan and brief agree.
-- Step 43, the sheet's third and last cut, pull request 125, head `052286a`: passed, both signatures given (the cut, and the third row of the first move of Words) by its reviewer `session_01R7sWULHQyBWy5LdeWb8hbx`; worker `session_01R7sWUKobQJgTHZDWE1DygY`.
-  GitHub was red and right on it: `test_split.py::test_the_page_under_its_budgets`, `beforeAppKB` 6,437.05 over 6,430 (`old-studio/tools/perf/budgets.json`). Measured: `03caa9d` 6,227.4; `main` 6,404.8 with 118 script files; this cut 119.
-  The owner's answer (decision 91): the limit is 6,600 until step 310 is merged. The worker lays that one number in, the reviewer looks at that change alone, then GitHub green, then merge.
+  Decided for its brief (section 7 of `docs/briefs/045-formulas-move-2-of-3.md`): the lines that stay (links, a workbook's formulas taken in, their languages) stay inside `formula.js`, as in the moves before; no file of their own is made.
+  At its merge the rows of the first move of Links and of Reading a file, which name `formula.for-ground-links.js` and `formula.for-ground-reading.js`, are put right in the form `Take \`old-studio/templates/formula.js\`: what is left of it, ...`;
+  so are the rows of five later moves that name files the fourth move of Counting did not make (`pivot.for-ground-values.js` and the like).
 - Step 310, the made scripts are shortened again: branch `claude/step-310-the-scripts-the-move-makes-are-shortened-again`, brief `docs/briefs/310-the-scripts-the-move-makes-are-shortened-again.md`, worker `session_01R7sWUJPmuZXcgTT8aEPyK5` since 31 December, 12:11 UTC.
   Its plan is accepted: esbuild writes no template text, arrow or short object; `carry` in counted loops; a new `tools/bridge-older.mjs` writes `var` for `const`/`let` only where sure and refuses otherwise; `shrink.py` untouched. First measure 6,404.8 to 6,303.9; 69 of 70 shortened.
-  It puts the limit back to 6,430 only with 125, 134 and the engine's order decided by the coordinator. A script that stays long must stand on a short list in its test, or the check is red.
+  Draft pull request 136: 74 of 75 made scripts shortened, `beforeAppKB` 6,309.5 before the sheet's last cut.
+  It puts the limit back to 6,430 and reports built once its proofs are run again on `main` with every move in; it merges before the engine.
+  It goes through every search an old check makes in a made script by program (1,117 searches, 465 that must find nothing), lays real faults in for those that could go blind,,
+  and names the lines; its reviewer lays the faults in again by itself. A script that stays long must stand on a short list in its test, or the check is red.
   The cause, measured by the worker of step 45: `shrink.py` gives up on words the bridge's `carry` and the bundler write, so all 70 made scripts are unshortened; written the older way, 6,404.8 becomes 6,299.8 (size only, run in no browser).
-  At its merge, for the papers: the review is kept in the coordinator's scratch file `review-125.md` and in the reviewer's report; five rows of the list come off (`test_canvas.py` icons, `test_cells.py` 125, `test_keptorder.py`, `test_merged.py`, `test_twice.py`),
-  and the worker of the checks' step leaves those five alone;
-  the old fault with `apartBy3` now stands in `packages/ground-sheet/src/cells-app-alone.ts`, lines 45 and 50, to be written on its step; the page of the move says eight files of the mark where there are nine, and still names that fault under `nobodyDeclares`.
-  The step is Done when this cut is merged.
-- After each merge of a move the other open move joins `names.json` with `--write --with`; at each merge: the step's papers, the rows its reviewer handed over into `docs/reference/checks-that-hold-less.md`, the report from a branch that holds all of `main`, the owner's link,
+- After each merge of a move every other open move joins `names.json` with `--write --with`; at each merge: the step's papers, the rows its reviewer handed over into `docs/reference/checks-that-hold-less.md`, the report from a branch that holds all of `main`, the owner's link,
   archive worker and reviewer.
 - Step 310 found two blocks of the walk red on `main` itself (`6002c69`): `check-served.js` 939 and 3546, whose helper on line 419 takes the moved `kpiHost()` in a downloaded file for a name of the app.
   Looked into by that worker: green at `6fb1a73`, red at `1d1460e`, so since pull request 103 (the first cut of the sheet). The app is right: a downloaded file asks `P9.kpiHost()` only where it is there; the helper knows only the old writing.
   It needs a step of its own before the stage's walk; the owner is asked when (a prompt, closed unanswered twice by incoming messages).
 - Merged on 31 December: the second move of Counting (pull request 113), the rows that stayed and the helpers' counts (111) with their mend (120), the switchboard (110), the last three moves of Words (115), the second cut of the sheet (116), the list of checks that hold less (122),
   the first move of Formulas (124, `0f5ba2e`).
-- One nudge of a slide counts 29,773 on `main`; an older check holds 30,000. A scroll through data counts 83,392. The page has 118 script files of 120; a way to take one back is known (the first move of Formulas, "Tried").
+- One nudge of a slide counts 29,773 on `main`; an older check holds 30,000. A scroll through data counts 83,392. The page has 119 script files of 120; a way to take one back is known (the first move of Formulas, "Tried").
 - The rows of `shell/speak.js` and `shell-words.js` in `where-every-file-goes.md` name `apps/studio` as their home: a reviewer's advice, in no decision; the coordinator confirms it against the plan's rows of the shell, or asks the owner.
   No step takes what is left of `shell/speak.js` nor the new `shell-words.js` (two rows on the last move of the shell are advised); `how-the-move-goes.md`, lines 141, 217 and 219, still describe `languages.js` and `speak.js` as they were,
-  and it says eight files in the mark of the rules where there will be nine.
+  the mark of the rules and the old fault with `apartBy3` are put right there.
 - On `docs/pages/rows-that-stayed.md`, the third row of the first move of figures says "Not written on the step yet" under "Goes with": to be written on its step.
 - Open with the owner: the exact new line of `CLAUDE.md` for decision 89 (papers are tested, code and checks are reviewed), as a selectable prompt.
 
@@ -81,8 +79,8 @@ Workers and reviewers each `claude-opus-5-6` at `xhigh`. `main` is at `aae5cd8` 
   The list of checks that hold less is merged and on his page; the step that made 40 of them whole is merged (step 309, decision 87); 23 rows in 22 checks stay, each with its step.
   Step 308 (the forecast): its first page is `docs/pages/the-forecast.md`; renewed at each close of a stage. Its first part is tried; the step is Done when its first renewal is.
   From the next review on, every reviewer's brief says: sign each step by its own number (decision 85), and name in plain words each check that holds less, or say that none does (decision 83).
-  Step 32, row 3 (the two tables of sentences) stayed for the checks alone and moves (decision 82): with the third cut of the sheet, or a small step of its own once step 43's second cut is merged.
-- **The full walk**: none has run on the moves merged after `03caa9d` (Counting, Words, the bridge's safety step, the table's rules). It is due when stage 3 closes, and may be run earlier.
+  Step 32, row 3 (the two tables of sentences) has moved with the third cut of the sheet and is signed (decision 82).
+- **The full walk**: none has run on the moves merged after `03caa9d` (sixteen moves and the bridge's safety step). It is due when stage 3 closes, and may be run earlier.
 - **The owner's four answers of 31 December** are decisions 87 to 90: the checks that hold less are made whole now (step 309, merged); a worker pushes after each piece; papers are tested only; a critical fault only on his word.
   `CLAUDE.md` still says every pull request is reviewed: its exact new line is to be proposed to him.
 - **Kept on the owner's word** (31 December: "Keep them."): `docs/materials/2026-12-30-five-observations.md`, and the briefs of the second move of Counting and of the rows that stayed, though their steps are merged. They are not deleted.
