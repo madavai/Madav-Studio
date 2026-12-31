@@ -9,15 +9,11 @@
 //                         laid(own, now) -> { list: the names there are, in that order, fresh: those it does not know yet, at the end };  kept(list, own) -> that order with the names a file does not bring just now where they stood
 PORTAL.sortcard = (function () {
   "use strict";
-  var P = PORTAL, MOST = 200, RUNS = [["mon", "tue", "wed", "thu", "fri", "sat", "sun"], ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"], ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"],
-    ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"], ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"], ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"],
-    ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"], ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]];
-  function begin(names) {
-    var l = Array.from(new Set((names || []).map(String))).filter(function (t) { return P.filters.bare(t) !== ""; }), low = function (t) { return t.trim().toLowerCase().replace(/\.$/, ""); }, run = RUNS.filter(function (r) { return l.length > 1 && l.every(function (t) { return r.indexOf(low(t)) >= 0; }); })[0];
-    if (run) return l.sort(function (a, b) { return run.indexOf(low(a)) - run.indexOf(low(b)); }); var M = P.names.places([], l); return l.sort(function (a, b) { return M.get(a) - M.get(b); });
-  }
-  function laid(own, now) { var l = begin(now), has = new Set(l), had = new Set(own || []); return { list: (own || []).filter(function (t) { return has.has(t); }).concat(l.filter(function (t) { return !had.has(t); })), fresh: l.filter(function (t) { return !had.has(t); }) }; }
-  function kept(list, own) { var out = list.slice(), has = new Set(list), last = ""; (own || []).forEach(function (t) { if (!has.has(t)) { out.splice(last === "" ? 0 : out.indexOf(last) + 1, 0, t); has.add(t); } last = t; }); return out; }
+  // an own order's rules stand in sortcard-order-begun-laid.js (step 39), reached through the bridge; what a name is compared by is handed to them
+  var P = PORTAL, MOST = 200, NAMING = { filters: { bare: function (t) { return P.filters.bare(t); } }, names: { places: function (first, l) { return P.names.places(first, l); } } };
+  function begin(names) { return PORTAL.cutSortcardOrderBegunLaid.orderBegin(names, NAMING); }
+  function laid(own, now) { return PORTAL.cutSortcardOrderBegunLaid.orderLaid(own, now, NAMING); }
+  function kept(list, own) { return PORTAL.cutSortcardOrderBegunLaid.orderKept.apply(this, arguments); }
   /*app<*/
   var IC = { drop: ["M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"], grip: ["M9 6h.01", "M15 6h.01", "M9 12h.01", "M15 12h.01", "M9 18h.01", "M15 18h.01"], up: ["M12 19V5", "M6 11l6-6 6 6"], down: ["M12 5v14", "M6 13l6 6 6-6"], hand: ["M4 6h2", "M4 12h2", "M4 18h2", "M10 6h10", "M10 12h10", "M10 18h10"], turn: ["M8 4v16", "M4 16l4 4 4-4", "M16 20V4", "M12 8l4-4 4 4"], out: ["M6 6l12 12", "M18 6L6 18"], first: ["M5 4h14", "M12 20V9", "M7 14l5-5 5 5"], last: ["M5 20h14", "M12 4v11", "M7 10l5 5 5-5"], list: ["M4 5h16v14H4z", "M4 10h16", "M9 10v9"], back: ["M9 14L4 9l5-5", "M4 9h10a6 6 0 0 1 0 12h-3"] };
   var WAY = { text: [["up", "A to Z", IC.up], ["down", "Z to A", IC.down], ["own", "My own order", IC.hand], ["turn", "Turned round", IC.turn, "My own order from its end to its beginning"]], num: [["up", "Smallest first", IC.up], ["down", "Largest first", IC.down]], month: [["up", "Oldest first", IC.up], ["down", "Newest first", IC.down]] };

@@ -45,7 +45,7 @@ class Sources(unittest.TestCase):
                         self.assertTrue(told, where + " names the window Your data sources, which is deleted (step DA3b3)")
 
     def test_the_rules_name_no_screen(self):
-        src = read("templates", "sources.js")
+        src = read("templates", "sources.js") + read("..", "packages", "ground-counting", "src", "sources-columns-changes-headings.ts")
         for word in ("document.", "querySelector", "showDirectoryPicker", "localStorage", "indexedDB", "addEventListener"):
             self.assertNotIn(word, src, word)
         self.assertIn("/*@include sources.js*/", read("templates", "shell.html"))

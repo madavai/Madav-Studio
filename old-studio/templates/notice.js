@@ -29,79 +29,14 @@
   "use strict";
   var G = typeof window !== "undefined" ? window : globalThis;
   G.PORTAL = G.PORTAL || {};
-  var KINDS = ["spike", "dip", "high", "low", "breakUp", "breakDown"];
-  var SD = 2.5, AWAY = 0.2, RUN = 3, REC = 5, BEFORE = 3, HALF = 0.5, USUAL = 2, SHARE = 10;
+  // what counts as one stands in notice-counts-spike-record.js (step 39), reached through the bridge
+  var KINDS = G.PORTAL.cutNoticeCountsSpikeRecord.NOTICE_KINDS;
   var F0 = G.PORTAL.cutNoticeSentenceLanguage.NOTICE_FRAMES;      // the sentences stand in notice-sentence-language.js (step 33), reached through the bridge
   function isObj(v) { return !!v && typeof v === "object" && !Array.isArray(v); }
-  function num(v) { return typeof v === "number" && isFinite(v) ? v : null; }
   function txt(v, n) { return String(v == null ? "" : v).replace(/[\u0000-\u001f<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, n || 120); }
-
-  function series(F) {
-    if (!isObj(F) || !isObj(F.tot) || !Array.isArray(F.tot.v) || !Array.isArray(F.months)) return null;
-    var v = F.tot.v.map(num), s = Array.isArray(F.tot.s) ? F.tot.s : [], names = Array.isArray(F.names) ? F.names : F.months;
-    return { v: v, s: s, names: names, months: F.months.map(String) };
-  }
-  function find(F) { return still(F) && findAt(F, true) || findAt(F, false); }
-  function still(F) { return isObj(F) && F.late === 1 && !!F.up; }      // its last period is not over, and what it has reached is true already
-  function findAt(F, now) {
-    var S = series(F), n = S ? S.v.length - 1 : -1, x = !S ? null : now ? finds(S, n, true) : finds(S, n - (F.late > 0 ? F.late : 0));
-    if (x && /^[dwqy]$/.test(F.g)) x.g = F.g; return x;
-  }
-  // the period `L` against those before it. `waits`: it is not over and can only grow, so a rise is true already and a drop, a low and a rise broken wait. A record is none where a
-  // later period of the chart stands beyond it: then the next rule speaks, or nothing
-  function finds(S, L, waits) {
-    var v = S.v, then = v.slice(L + 1).filter(function (y) { return y != null; }); if (L < BEFORE || v[L] == null) return null;
-    var prev = v.slice(0, L).filter(function (x) { return x != null; }); if (prev.length < BEFORE) return null;
-    var at = { m: txt(S.names[L], 40), v: txt(S.s[L] != null ? S.s[L] : v[L], 40) }, x = v[L];
-    var mu = prev.reduce(function (a, b) { return a + b; }, 0) / prev.length;
-    var sd = Math.sqrt(prev.reduce(function (a, b) { return a + (b - mu) * (b - mu); }, 0) / prev.length);
-    // a per cent of an average is said where that average stands for its figures: at least half of their size, signs left out (step FF3). One small loss among gains leaves it
-    // so; gains and losses that cancel out average near nothing, and would say "44655% above" it
-    var side = Math.abs(mu) >= HALF * prev.reduce(function (a, b) { return a + Math.abs(b); }, 0) / prev.length;
-    if (mu !== 0 && side && !(waits && x < mu) && Math.abs(x - mu) > SD * sd && Math.abs(x - mu) / Math.abs(mu) >= AWAY)
-      return { kind: x > mu ? "spike" : "dip", m: at.m, v: at.v, p: (x - mu) / Math.abs(mu), n: prev.length };
-    if (prev.length >= REC) {
-      if (x > Math.max.apply(null, prev) && !then.some(function (y) { return y > x; })) return { kind: "high", m: at.m, v: at.v, p: 0, n: prev.length + 1 };
-      if (!waits && x < Math.min.apply(null, prev) && !then.some(function (y) { return y < x; })) return { kind: "low", m: at.m, v: at.v, p: 0, n: prev.length + 1 };
-    }
-    // a run of changes in one direction just before the last month, the last against it
-    var dir = 0, run = 0;
-    for (var i = L - 1; i > 0; i--) {
-      if (v[i] == null || v[i - 1] == null || v[i] === v[i - 1]) break;
-      var d = v[i] > v[i - 1] ? 1 : -1; if (dir && d !== dir) break; dir = d; run++;
-    }
-    if (run >= RUN && v[L - 1] != null && v[L] !== v[L - 1] && (v[L] > v[L - 1] ? 1 : -1) === -dir && !(waits && dir > 0))
-      return { kind: dir > 0 ? "breakUp" : "breakDown", m: at.m, v: at.v, p: 0, n: run + 1 };
-    return null;
-  }
-  // a chart's notice: its whole where the chart shows months (`time`), else the strongest of its members' (each member's months by the
-  // same rule; stronger: earlier in KINDS, then further from its average, then more months), else its whole
-  function pick(F, time) { return still(F) && pickAt(F, time, true) || pickAt(F, time, false); }      // the last period first, of the whole chart; the one before it only where nothing is said of that
-  function pickAt(F, time, now) {
-    var w = findAt(F, now); if (w && time) return w;
-    var best = null;
-    if (isObj(F) && Array.isArray(F.rows)) F.rows.forEach(function (r) {
-      if (!isObj(r) || !Array.isArray(r.v) || r.v.length !== (F.months || []).length) return;
-      var x = findAt({ months: F.months, names: F.names, late: F.late, tot: { v: r.v, s: r.s } }, now); if (!x) return; x.who = txt(r.n, 60);
-      if (!best || KINDS.indexOf(x.kind) < KINDS.indexOf(best.kind) || (x.kind === best.kind && (Math.abs(x.p) > Math.abs(best.p) || (Math.abs(x.p) === Math.abs(best.p) && x.n > best.n)))) best = x;
-    });
-    return best || w;
-  }
-  // how far into its period a day stands: [months left to its end, the day of its month (of its week), the days left there]; a month alone is a whole month
-  function into(s, g) {
-    var y = +s.slice(0, 4), m = +s.slice(5, 7), d = s.length > 7 ? +s.slice(8, 10) : 0, n = m === 2 ? (y % 4 === 0 && (y % 100 !== 0 || y % 400 === 0) ? 29 : 28) : m === 4 || m === 6 || m === 9 || m === 11 ? 30 : 31;
-    if (g === "w") { var a = m < 3 ? y - 1 : y, w = (a + Math.floor(a / 4) - Math.floor(a / 100) + Math.floor(a / 400) + [0, 3, 2, 5, 0, 3, 5, 1, 4, 6, 2, 4][m - 1] + d + 6) % 7; return [0, w, 6 - w]; }      // Monday 0 to Sunday 6
-    return [g === "q" ? 2 - (m - 1) % 3 : g === "y" ? 12 - m : 0, d || n, d ? n - d : 0];
-  }
-  function further(a, b) { return a[0] < b[0] || (a[0] === b[0] && a[2] < b[2]); }
-  function whole(a) { return a[0] === 0 && a[2] === 0; }
-  function asEarly(a, b) { return !whole(a) && (a[0] > b[0] || (a[0] === b[0] && (a[1] <= b[1] || a[2] >= b[2]))); }      // `a` ended as early as `b`, or earlier: by the day itself (the 1st of each month) or by the days left (the last working day)
-  function over(stamps, g) {
-    var P = G.PORTAL.periods, far = {}, ks, l, n; (stamps || []).forEach(function (s) {
-      s = String(s == null ? "" : s); if (!/^\d{4}-\d\d(-\d\d)?$/.test(s) || (s.length < 8 && (g === "w" || g === "d"))) return; var k = P.key(s, g), i = into(s, g); if (!far[k] || further(i, far[k])) far[k] = i; });
-    ks = Object.keys(far).sort(); if (!ks.length) return null; l = ks.pop(); if (g === "d" || whole(far[l])) return l;
-    n = ks.filter(function (k) { return asEarly(far[k], far[l]); }).length; return n >= USUAL && n * SHARE >= ks.length ? l : ks.length ? ks[ks.length - 1] : "";
-  }
+  function find(F) { return G.PORTAL.cutNoticeCountsSpikeRecord.noticeFind.apply(this, arguments); }
+  function pick(F, time) { return G.PORTAL.cutNoticeCountsSpikeRecord.noticePick.apply(this, arguments); }
+  function over(stamps, g) { return G.PORTAL.cutNoticeCountsSpikeRecord.noticeOver(stamps, g, { key: function (s, by) { return G.PORTAL.periods.key(s, by); } }); }
   function say(x, t, o) { return G.PORTAL.cutNoticeSentenceLanguage.noticeSay.apply(this, arguments); }
 
   // whether a description draws months along its axis: grouped by month, or a form over time

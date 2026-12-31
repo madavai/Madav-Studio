@@ -4,7 +4,7 @@ import fs from "node:fs"; import path from "node:path"; import { execFileSync } 
 export function kit(o) {
   const ROOT = o.root, src = (...p) => fs.readFileSync(path.join(ROOT, "templates", ...p), "utf8");
   globalThis.window = globalThis; const MINE = globalThis.PORTAL = { theme: JSON.parse(fs.readFileSync(path.join(ROOT, "themes", "house.json"), "utf8")), SIGNS: JSON.parse(/PORTAL\.SIGNS = (\{[^;]*\});/.exec(src("shell.html"))[1]) };
-  ["exact.js", "names.js", "filters-filter-said-words.js", "filters.js", "profile-findings-facts-said.js", "profile.js", "datarules-check-result-said.js", "datarules.js", "ingest.js", "sources.js", "formula.js", "cells-table-rules.js", "cells.js", "grid.js", "views/lib/widgets/ledger.js", "sheetface.js"].forEach((f) => new Function((o[f.replace(/\.js$/, "")] || ((t) => t))(src(...f.split("/"))))());
+  ["exact.js", "names.js", "filters-filter-said-words.js", "filters.js", "profile-findings-facts-said.js", "profile.js", "datarules-check-result-said.js", "datarules.js", "ingest.js", "sources-columns-changes-headings.js", "sources.js", "formula.js", "cells-table-rules.js", "cells.js", "grid.js", "views/lib/widgets/ledger.js", "sheetface.js"].forEach((f) => new Function((o[f.replace(/\.js$/, "")] || ((t) => t))(src(...f.split("/"))))());
   new Function(execFileSync(process.env.PYTHON || "python3", ["-m", "engine.parts", "canvas.js"], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 27 }))();
   const IN = PORTAL.ingest, P = IN.page, S = PORTAL.sources, X = PORTAL.cells;
   // ---- the app's own steps round the reader, each as shell/documents.js takes it: what is kept of a file (`pgFormulas`, `pgAsks`), a newer file, a Save, the button
