@@ -187,7 +187,7 @@ class Theme(unittest.TestCase):
     def test_a_theme_saved_before_changes_nothing_of_the_app(self):
         """What an older page kept of a theme's look ({ base, parts } under `theme`, a template's fonts under `tfonts`) is read
         without it: the page's rules for it are gone (templates/brand.js) and the store keeps none (functions/api/store.js)."""
-        brand = (ROOT / "templates" / "brand.js").read_text(encoding="utf-8")
+        brand = (ROOT / "templates" / "brand.js").read_text(encoding="utf-8") + (ROOT.parent / "packages" / "ground-words" / "src" / "brand-names-words-colours.ts").read_text(encoding="utf-8")
         for gone in ("tCss", "tOf", "tStep", "tShadow", "tClean", "tSound", "themeTexts", "tfGather", "famNow", "plFeed"):
             self.assertIsNone(re.search(r"\b%s\b" % gone, brand), gone)
         store = (ROOT / "functions" / "api" / "store.js").read_text(encoding="utf-8")

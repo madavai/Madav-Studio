@@ -140,7 +140,7 @@ check(!off.length, "every untidy test file (" + files.length + ") reads the same
     IN.piece = 64; await IN.tables(b.name, new Blob([b.bytes])); const small = steps; steps = 0; IN.piece = 0; await IN.tables(b.name, new Blob([b.bytes])); const one = steps; IN.progress = was;
     check(small >= Math.floor(sheetBytes / 64) && one < small / 10, "a part of a workbook ends where the piece says: a sheet of " + sheetBytes.toLocaleString("en") + " bytes read in pieces of 64 is read in " + Math.floor(sheetBytes / 64) + " parts at least (in the standard pieces: a few)", J([small, one, sheetBytes])); }
   // what the app's own download is: the rows it writes carry no address (the maker above is held to it)
-  const kh = fs.readFileSync(path.join(ROOT, "templates", "views", "lib", "kpihost.js"), "utf8"); check(/put\(top0 \+ "<row>"/.test(kh) && !/<row r=/.test(kh), "the app's own download writes its rows without a number: the books above are of its kind");
+  const kh = fs.readFileSync(path.join(ROOT, "templates", "views", "lib", "kpihost.js"), "utf8"); check(/put\(top0 \+ "<row>"/.test(kh) && !/<row r=/.test(kh + fs.readFileSync(path.join(ROOT, "..", "packages", "ground-words", "src", "kpihost-words.ts"), "utf8")), "the app's own download writes its rows without a number: the books above are of its kind");
 }
 
 // texts made at random: the delimited reader's every state, cut anywhere

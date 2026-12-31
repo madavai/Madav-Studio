@@ -48,7 +48,7 @@ class Cells(unittest.TestCase):
             self.assertRegex(t, r"function %s\([^)]*\) \{ return FORMULA\.\w+\(" % name, "%s is a thin call of PORTAL.formula" % name)
 
     def test_no_second_formula_engine(self):
-        for f in ("templates/cells.js", "templates/grid.js", "templates/gridsheet.js", "templates/sources.js", "../packages/ground-counting/src/sources-columns-changes-headings.ts", "../packages/ground-formulas/src/sources-workbook-formulas.ts", "templates/sources-columns-changes-headings.js", "templates/profile.js"):
+        for f in ("templates/cells.js", "templates/grid.js", "templates/gridsheet.js", "templates/sources.js", "../packages/ground-counting/src/sources-columns-changes-headings.ts", "../packages/ground-formulas/src/sources-workbook-formulas.ts", "templates/sources-columns-changes-headings.js", "templates/profile.js", "../packages/ground-words/src/gridsheet-french-spanish.ts", "../packages/ground-words/src/profile-findings-facts-said.ts", "templates/gridsheet-french-spanish.js", "templates/profile-findings-facts-said.js"):
             t = code(read(*f.split("/"))) + (RULES + code(read("templates", "cells-table-rules.js")) if f == "templates/cells.js" else "")
             self.assertFalse(re.search(r"\bFNS\s*=|function fmTree|function tcalc", t), "%s holds a formula engine of its own" % f)
         self.assertIn("PORTAL.formula", code(read("templates", "cells.js")))
@@ -60,7 +60,7 @@ class Cells(unittest.TestCase):
         edit = code(read("templates", "gridsheet.js"))
         self.assertFalse(re.search(r"\bs\.(rows|bands|cw|rh|co|at)\b", edit), "the grid reads a sheet through PORTAL.cells, never how it is held")
         self.assertFalse(re.search(r"\btcalc\(", edit), "the grid works no sheet out whole: a cell's result is asked when it is drawn (PORTAL.cells.shows)")
-        for f in ("templates/views/data.js", "templates/shell/documents.js", "templates/sources.js", "../packages/ground-counting/src/sources-columns-changes-headings.ts", "../packages/ground-formulas/src/sources-workbook-formulas.ts", "templates/grid.js", "templates/gridsheet.js"):
+        for f in ("templates/views/data.js", "templates/shell/documents.js", "templates/sources.js", "../packages/ground-counting/src/sources-columns-changes-headings.ts", "../packages/ground-formulas/src/sources-workbook-formulas.ts", "templates/grid.js", "templates/gridsheet.js", "../packages/ground-words/src/gridsheet-french-spanish.ts", "templates/gridsheet-french-spanish.js"):
             t = code(read(*f.split("/")))
             self.assertFalse(re.search(r"\.bands\b|sheet\(\)\.rows\b|cellsOf\([^)]*\)\.rows\b", t), "%s reads how a sheet is held" % f)
 
@@ -108,7 +108,7 @@ class Cells(unittest.TestCase):
         """Step DA4a3 (the owner, 22 December 2026: "No ceiling, 250,000 fast"): the limit of 5,000 rows by 200 columns and its sentences are
         gone from the code, the three languages and the Help."""
         self.assertFalse(re.search(r"\bLIMIT\b", code(read("templates", "cells.js")) + RULES + SHEET), "PORTAL.cells holds no limit of a sheet's own")
-        for f in ("templates/grid.js", "templates/gridsheet.js", "templates/views/data.js", "templates/shell/documents.js", "templates/sources.js", "../packages/ground-counting/src/sources-columns-changes-headings.ts", "../packages/ground-formulas/src/sources-workbook-formulas.ts", "templates/shell/languages.js", "templates/help/manual.json"):
+        for f in ("templates/grid.js", "templates/gridsheet.js", "../packages/ground-words/src/gridsheet-french-spanish.ts", "templates/gridsheet-french-spanish.js", "templates/views/data.js", "templates/shell/documents.js", "templates/sources.js", "../packages/ground-counting/src/sources-columns-changes-headings.ts", "../packages/ground-formulas/src/sources-workbook-formulas.ts", "templates/shell/languages.js", "templates/help/manual.json"):
             t = read(*f.split("/"))
             self.assertFalse(re.search(r"cells\.LIMIT|X\.LIMIT|COPY_LIMIT|A sheet holds up to|larger than a sheet holds|ds-fig-limit|cp-why", t), "%s still carries the sheet's limit or its sentence" % f)
 
@@ -133,7 +133,7 @@ class Cells(unittest.TestCase):
     def test_the_picks_and_words_of_a_formula_work_nothing_out(self):
         """step FS2: templates/fpicks.js, read with the card after the first screen, asks the one engine for what it needs (`inner`)
         and holds no rule that works a formula out; the engine holds none of its picks."""
-        p, f, shell = code(read("templates", "fpicks.js")), code(read("templates", "formula.js")), read("templates", "shell.html")
+        p, f, shell = code(read("templates", "fpicks.js") + read("..", "packages", "ground-words", "src", "fpicks-functions-do-examples.ts") + read("templates", "fpicks-functions-do-examples.js")), code(read("templates", "formula.js")), read("templates", "shell.html")
         self.assertFalse(re.search(r"\bFNS = \{|function (fmLex|fmTree|fmLive|tcalc)\b", p), "a second formula engine")
         self.assertFalse(re.search(r"\b(document|localStorage|querySelector|addEventListener|setTimeout|fetch)\b", p), "it names no page and no store")
         self.assertFalse(re.search(r"\bCARDS = |function pk[A-Z]", f), "the engine holds a pick again")
@@ -175,7 +175,7 @@ class Cells(unittest.TestCase):
     def test_the_cards_of_a_table_are_one_file(self):
         """Step TE3: the six cards stand in templates/tcards.js alone, ask their host and PORTAL.cells, name no place and hold no rule of
         a table; the menu and the tiles read one list of words."""
-        c, data = code(read("templates", "tcards.js")), code(read("templates", "views", "data.js"))
+        c, data = code(read("templates", "tcards.js") + read("..", "packages", "ground-words", "src", "tcards-french-spanish-words.ts") + read("templates", "tcards-french-spanish-words.js")), code(read("templates", "views", "data.js"))
         self.assertFalse(re.search(r"\bSH\.|PORTAL\.(shell(?!\.lang\.more)|grid|core|history)|toLocaleLowerCase|function (tnum|tfmt|nfOf|cvOf|cellOf|edgeOf)\b", c), "the cards ask their host and the rules")
         for ask in ("H.sheet()", "H.chosen()", "H.act(", "H.paint()", "X.worn(", "X.why(", "X.draws(", "X.tells(X.act("):
             self.assertIn(ask, c, "the cards ask: %s" % ask)
