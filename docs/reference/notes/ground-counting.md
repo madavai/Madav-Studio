@@ -113,3 +113,9 @@ Only what is new beside the first move above and `docs/reference/notes/ground-fi
   `packages/ground-counting/test/values-alone.test.ts` now holds every file of the part to it: no page, no store, no network, no clock, no chance.
 - **`tests/test_versions.py`** spells out the order of the scripts in `shell-versions`.
 - To try the lines without touching a check: copy `old-studio` outside the project, put them in there, and run the copy.
+
+### The time it took
+
+About two hours and a half of work in one session, 30 and 31 December 2026, with a pause between. Reading and the plan took a quarter of an hour; the eight pieces, their proof and their tests an hour. The rest was the old checks and the walk.
+What would have been quicker: the check programs that read a moved file are known within minutes when each notes what it reads (a small file under `NODE_OPTIONS=--require` that writes down every name handed to `readFile`). With that list their lines can be tried while the others still run.
+Two rounds of the 174 beside each other take an hour, most of it in five programs (`check-twotabs` alone nine minutes). `check-membernames` was red once with twenty programs on four processors: it holds a time.
