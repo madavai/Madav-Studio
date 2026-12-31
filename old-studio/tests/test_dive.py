@@ -44,7 +44,7 @@ class Dive(unittest.TestCase):
         self.assertIn(".dvs{position:fixed", read("templates", "shell.css"))
 
     def test_the_core_row(self):
-        reg = json.loads(read("templates", "register.json"))
+        reg = json.loads(read("..", "packages", "ground-switchboard", "src", "register-table.json"))
         row = [r for r in reg["core"]["rows"] if r["id"] == "dive"][0]
         self.assertEqual((row["slides"], row["dashboards"]), ("on", "on"))
         self.assertEqual(row["caps"], ["deck:dive", "dash:dive"])

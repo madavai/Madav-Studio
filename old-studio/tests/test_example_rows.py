@@ -81,7 +81,7 @@ class Rows(unittest.TestCase):
     def test_what_a_note_says_to_press_is_in_the_app(self):
         """Each piece of a way ("Edit > Chart > Create a chart") stands as a text of the page's code; the rows of each chart's cards are held
         on the chart itself by the walk ("BU1: a step the example's notes name is the app's")."""
-        code = "\n".join(p.read_text(encoding="utf-8") for p in (ROOT / "templates").rglob("*.js") if p.name not in ("languages.js", "helpview.js"))
+        code = "\n".join(p.read_text(encoding="utf-8") for p in (ROOT / "templates").rglob("*.js") if p.name not in ("languages.js", "helpview.js", "register-descriptions.js"))
         texts = {x for m in re.findall(r'"((?:[^"\\\n]|\\.)*)"|>([^<>"\n]+)<', code) for x in m} | {p["title"] for p in self.ex["pages"]}
         about = re.compile(r"^(?:then |its card |the block's card |Every How starts at )+|(?: on the title's row| on the insert bar| changes it)$")
         prose = re.compile(r"^(?:choose|click|search|point at|nothing chosen|its data source|the basket|the layers icon|.*three dots$)", re.I)

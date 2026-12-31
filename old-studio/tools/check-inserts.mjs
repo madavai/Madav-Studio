@@ -10,8 +10,8 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 let bad = 0; const check = (ok, name, said) => { console.log((ok ? "  ok    " : "  FAIL  ") + name + (ok || !said ? "" : "  (" + said + ")")); if (!ok) bad++; };
 const SRC = fs.readFileSync(path.join(ROOT, "templates", "views", "lib", "widgets", "inserts.js"), "utf8");
 // since plan step OL0 the rail's chips and their order are the core engine's one table (templates/register.json, `core`; templates/core.js)
-const W = {}; new Function("window", "globalThis", fs.readFileSync(path.join(ROOT, "templates", "core.js"), "utf8"))(W, W);
-const P = W.PORTAL; P.core.take(JSON.parse(fs.readFileSync(path.join(ROOT, "templates", "register.json"), "utf8")).core); new Function("PORTAL", SRC)(P);
+const W = {}; new Function("window", "globalThis", fs.readFileSync(path.join(ROOT, "templates", "core-switchboard.js"), "utf8"))(W, W); new Function("window", "globalThis", fs.readFileSync(path.join(ROOT, "templates", "core.js"), "utf8"))(W, W);
+const P = W.PORTAL; P.core.take(JSON.parse(fs.readFileSync(path.join(ROOT, "..", "packages", "ground-switchboard", "src", "register-table.json"), "utf8")).core); new Function("PORTAL", SRC)(P);
 const I = P.inserts, J = JSON.stringify, ks = (l) => l.map((c) => c.k + (c.soon ? "~" : "")).join(" ");
 check(!/\b(document|window|localStorage|querySelector|addEventListener)\b/.test(SRC.replace(/^\s*\/\/.*$/gm, "")), "the part names no page, no screen and no store: values only");
 

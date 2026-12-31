@@ -43,7 +43,7 @@ class FigArt(unittest.TestCase):
             self.assertIn(".fa-house{", css)
 
     def test_one_row_each(self):
-        reg = json.loads(read("templates", "register.json"))
+        reg = json.loads(read("..", "packages", "ground-switchboard", "src", "register-table.json"))
         core = reg["core"]["rows"]
         for rid in ("art", "mini"):
             row = [r for r in core if r["id"] == rid]

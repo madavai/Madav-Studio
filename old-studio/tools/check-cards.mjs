@@ -56,8 +56,8 @@ check(Object.keys(K.CARD).every((id) => K.kinds().some((k) => K.of(k, S).concat(
 check(K.of("chart", D) !== K.of("chart", D) && (() => { const a = K.of("shape", S); a.length = 0; return K.of("shape", S).length === 22; })(), "each call gives a new list: a change to one does not reach the rule");
 // the core engine's real table: what it allows today is what the pane shows
 {
-  const W = {}; new Function("window", "globalThis", fs.readFileSync(path.join(ROOT, "templates", "core.js"), "utf8"))(W, W); const P2 = W.PORTAL; P2.company = {}; new Function("PORTAL", SRC)(P2);
-  const tab = P2.core.take(JSON.parse(fs.readFileSync(path.join(ROOT, "templates", "register.json"), "utf8")).core);
+  const W = {}; new Function("window", "globalThis", fs.readFileSync(path.join(ROOT, "templates", "core-switchboard.js"), "utf8"))(W, W); new Function("window", "globalThis", fs.readFileSync(path.join(ROOT, "templates", "core.js"), "utf8"))(W, W); const P2 = W.PORTAL; P2.company = {}; new Function("PORTAL", SRC)(P2);
+  const tab = P2.core.take(JSON.parse(fs.readFileSync(path.join(ROOT, "..", "packages", "ground-switchboard", "src", "register-table.json"), "utf8")).core);
   const rowsOk = Object.values(P2.cards.CARD).every((r) => !!P2.core.row(r));
   check(rowsOk && tab.rows.length > 10, "every card's row stands in the core engine's table (templates/register.json, core)");
   const real = (row, where) => P2.core.allowed(row, where);

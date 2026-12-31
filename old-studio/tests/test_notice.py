@@ -42,7 +42,7 @@ class Notice(unittest.TestCase):
 
     def test_the_core_rows(self):
         reg = json.loads(read("templates", "register.json"))
-        rows = {r["id"]: r for r in reg["core"]["rows"]}
+        rows = {r["id"]: r for r in json.loads(read("..", "packages", "ground-switchboard", "src", "register-table.json"))["core"]["rows"]}
         self.assertNotIn("health", rows)      # health as behaviour: no row, so no switch in Admin Control (step CL7)
         for k, step in (("notice", "F21"),):
             self.assertEqual(rows[k]["slides"], "on")

@@ -69,7 +69,7 @@ class Blocks(unittest.TestCase):
         self.assertIn("blocks.js", read("templates", "editor", "parts.txt"))
         # the chip stands on a slide's bar alone, and its gallery is the app's one chooser
         # since plan step OL0 the rail's chips and their order are the core engine's one table (templates/register.json, `core`)
-        rail = sorted((r for r in json.loads(read("templates", "register.json"))["core"]["rows"] if r.get("rail")), key=lambda r: r["rail"])
+        rail = sorted((r for r in json.loads(read("..", "packages", "ground-switchboard", "src", "register-table.json"))["core"]["rows"] if r.get("rail")), key=lambda r: r["rail"])
         self.assertEqual([r["tool"] for r in rail if "slide" in r["at"]], ["text", "shape", "table", "chart", "blk", "steps", "ctl", "pic", "icon", "logo", "hand"])      # the Hand since observation 344
         self.assertIn("C.rail(kindOf(kind), sw)", read("templates", "views", "lib", "widgets", "inserts.js"))
         # step L5: the six more stand in the same gallery, the same card and the same drawing (an icon of the one picker)

@@ -37,6 +37,6 @@ class Anywhere(unittest.TestCase):
         self.assertIn("function awRows(", read("templates", "editor", "pane.js"))
         for f in ("dashpanel.js", "drawing.js"):
             self.assertIn("web: function ()", read("templates", "editor", f))
-        row = [r for r in json.loads(read("templates", "register.json"))["core"]["rows"] if r["id"] == "anywhere"]
+        row = [r for r in json.loads(read("..", "packages", "ground-switchboard", "src", "register-table.json"))["core"]["rows"] if r["id"] == "anywhere"]
         self.assertEqual(len(row), 1)
         self.assertEqual(row[0]["caps"], ["deck:anywhere", "dash:anywhere"])

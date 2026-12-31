@@ -35,7 +35,7 @@ class StepBy(unittest.TestCase):
         self.assertIn('"by"', read("templates", "views", "lib", "widgets", "dsteps.js"))
 
     def test_two_switches(self):
-        core = json.loads(read("templates", "register.json"))["core"]["rows"]
+        core = json.loads(read("..", "packages", "ground-switchboard", "src", "register-table.json"))["core"]["rows"]
         for rid in ("script", "arrows"):
             row = [r for r in core if r["id"] == rid]
             self.assertEqual(len(row), 1)
