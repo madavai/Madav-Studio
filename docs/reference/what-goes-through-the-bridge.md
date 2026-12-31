@@ -70,7 +70,7 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 | `canvas.wordsAt` | `canvas/forms.js` | 9: `cells.js`, `deckfile.js`, `editor/gestures.js` and 6 more |
 | `canvas.wordsIns` | `canvas/forms.js` | 8: `cells.js`, `deckfile.js`, `editor/shapes.js` and 5 more |
 | `cards` | `views/lib/widgets/cards.js` | 11: `editor/pane.js`, `editor/typing.js`, `shell/bar.js` and 8 more |
-| `cells` | `cells.js` | 29: `canvas/files.js`, `canvas/guides.js`, `canvas/objects.js` and 26 more |
+| `cells` | `cells.js` | 30: `canvas/files.js`, `canvas/guides.js`, `canvas/objects.js` and 27 more |
 | `chapters` | `chapters.js` | 5: `shell/bar.js`, `views/lib/kpihost.js`, `views/lib/widgets/chead.js` and 2 more |
 | `chartCards` | `chartcards.js` | 3: `editor/chartpart.js`, `views/lib/widgets/options.js`, `workspace.js` |
 | `chead` | `views/lib/widgets/chead.js` | 5: `viewer.js`, `views/lib/widgets/headdraw.js`, `views/lib/widgets/heads.js` and 2 more |
@@ -314,7 +314,7 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 | `icons.shut` | `icons.js` | 1: `canvas/objects.js` |
 | `ideabox` | `ideabox.js` | 6: `editor/ideas.js`, `shell/documents.js`, `shell/shared.js` and 3 more |
 | `ideas` | `ideas.js` | 6: `editor/ideas.js`, `ideabox.js`, `views/lib/widgets/hand.js` and 3 more |
-| `ingest` | `ingest.js` | 15: `bringin.js`, `cells.js`, `howmade.js` and 12 more |
+| `ingest` | `ingest.js` | 16: `bringin.js`, `cells.js`, `formula.js` and 13 more |
 | `ingest._ws` (only where its home stands) | `shell/settings.js` | 1: `cells.js` |
 | `inplace` | `inplace.js` | 17: `editor/dash.js`, `editor/gestures.js`, `editor/head.js` and 14 more |
 | `inserts` | `views/lib/widgets/inserts.js` | 6: `editor/head.js`, `shell/documents.js`, `sources.js` and 3 more |
@@ -374,7 +374,7 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 | `kpiLiveOf` | `views/lib/widgets/model.js` | 6: `editor/drawing.js`, `views/data.js`, `views/home.js` and 3 more |
 | `kpiNames` | `shell/documents.js`, `shell/slides.js`, `views/lib/widgets/model.js` | 1: `workspace.js` |
 | `land` | `viewer.js`, `views/lib/widgets/model.js` | 5: `canvas/moving.js`, `helpview.js`, `shell/views.js` and 2 more |
-| `late` | `shell.html` | 34: `anywhere.js`, `bringin.js`, `deckread.js` and 31 more |
+| `late` | `shell.html` | 35: `anywhere.js`, `bringin.js`, `deckread.js` and 32 more |
 | `lateTiles` | no script: the page builder or a check writes it | 3: `views/lib/widgets/heads.js`, `views/lib/widgets/reading.js`, `workspace.js` |
 | `layouts` | `layouts.js` | 3: `editor/layoutcard.js`, `shell/templates.js`, `workspace.js` |
 | `ledger` | `views/lib/widgets/ledger.js` | 31: `canvas/renderer.js`, `cells.js`, `datarules.js` and 28 more |

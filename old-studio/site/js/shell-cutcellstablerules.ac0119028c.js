@@ -29,7 +29,7 @@ holder[last] = offered[name];
 }
 }
 function formulaEngine(ask) {
-var AT = ask.at, THERE = ask.there, farOf = ask.farOf, farSay = ask.farSay, areaOf = ask.areaOf, FAR_AT = ask.FAR_AT, NAME1 = ask.NAME1, sheetSay = ask.sheetSay, farHome = ask.farHome, farSpoken = ask.farSpoken;
+var AT = ask.at, farOf = ask.farOf, farSay = ask.farSay, areaOf = ask.areaOf, FAR_AT = ask.FAR_AT, NAME1 = ask.NAME1, sheetSay = ask.sheetSay, farHome = ask.farHome, farSpoken = ask.farSpoken;
 var from = null, LIMITS, MON, DAY0, RUNS_ON, tnum, tfig, tdate, tdOf, dayNo, roundUp, apartBy3;
 function ready() {
 if (LIMITS) return;
@@ -636,7 +636,7 @@ b = f15(b);
 return a < b ? -1 : a > b ? 1 : 0;
 }
 function fUnit(t) {
-var U = (THERE.ingest || {}).units;
+var U = ask.units();
 return U ? U.at(t) : "";
 }
 function fEach(v, fn) {
@@ -714,7 +714,7 @@ return !!D && !!D.day;
 function fFig(v, x) {
 if (typeof x === "number") return x;
 if (typeof x !== "string" || !v || !v.own) return void 0;
-var U = (THERE.ingest || {}).units, u, y;
+var U = ask.units(), u, y;
 if (!U || !(u = U.at(x))) return void 0;
 if (v.unit === void 0) {
 var by = {}, w = 0, n2 = 0;
@@ -2351,7 +2351,7 @@ throw { away: "rules" };
 });
 var RULESID = "shell-formulas", AGAIN = null, CAME = [], LOST = false, TELL = null, NORULES = "Some formulas could not be read, so nothing is worked out with them. Open the app again.";
 function fmReady(must) {
-var L = THERE.late;
+var L = ask.late();
 if (BORN || !L || !L.again) return Promise.resolve();
 return L.of(RULESID).then(function() {
 return BORN ? null : AGAIN || (AGAIN = L.again(RULESID));
@@ -4772,8 +4772,8 @@ for (var i = 0; i < t.length; i++) h = Math.imul(h, 31) + t.charCodeAt(i) | 0;
 return h >>> 0;
 }
 function bodyIn(q) {
-var C = THERE.cells, R = q.rows || [];
-return C && C.rules && C.rules.tbody ? C.rules.tbody({ rows: R, head: q.head || q.fr, total: q.total }) : [0, R.length];
+var C = ask.rules(), R = q.rows || [];
+return C && C.tbody ? C.tbody({ rows: R, head: q.head || q.fr, total: q.total }) : [0, R.length];
 }
 function tcalc(q) {
 var R = Array.isArray(q.rows) ? q.rows : [], B = bodyIn(q), seed = null, H, hid, shown, wide = [], M = [];
@@ -4853,7 +4853,7 @@ if (x.v.q) y.q = x.v.q;
 if (x.v.why) y.why = x.v.why;
 }
 if (q.total && r === q.rows.length - 1 && r > 1) {
-var h = THERE.cells.rules.footOf(cell.fm, c, q.head ? 1 : 0, r - 1);
+var h = ask.rules().footOf(cell.fm, c, q.head ? 1 : 0, r - 1);
 if (h) y.fh = h;
 }
 return y;

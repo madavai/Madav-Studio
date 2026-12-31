@@ -22,7 +22,7 @@ test('the engine knows the same functions and says the same mistakes', () => {
 
 // An engine by itself, with no page round it: what it asks of the outside is what is handed in here, and nothing else.
 function alone(more: Partial<EngineAsk> = {}): Any {
-  const as = (t: Any): Any => t, E: Any = formulaEngine({ at: { host: null, read: null }, there: {}, now: () => [2026, 11, 31, 9, 30, 15], time: () => 0, farOf: () => ({}), farSay: () => '', areaOf: () => null, FAR_AT: /(?!)/, NAME1: '[A-Za-z]+', sheetSay: as, farHome: as, farSpoken: as, ...more });
+  const as = (t: Any): Any => t, E: Any = formulaEngine({ at: { host: null, read: null }, units: () => undefined, late: () => undefined, rules: () => undefined, now: () => [2026, 11, 31, 9, 30, 15], time: () => 0, farOf: () => ({}), farSay: () => '', areaOf: () => null, FAR_AT: /(?!)/, NAME1: '[A-Za-z]+', sheetSay: as, farHome: as, farSpoken: as, ...more });
   E.reads(() => READERS); return E;
 }
 const says = (E: Any, ...forms: string[]): Any[] => E.tcalc({ rows: [forms.map((fm) => ({ t: '', fm, fa: 1 }))], days: 1 })[0].map((x: Any) => x.t);
@@ -44,11 +44,25 @@ test('a long walk down a column stops when its time is up, and goes on from that
 
 test('a formula of a later function waits for the rules, is worked out once they are there, and is refused in words where they never come', async () => {
   const link = { web: () => '' }, waits = '=SUMSQ(3,4)'; let E: Any, told = 0; const cell = (): Any => E.tcalc({ rows: [[{ t: 'old', fm: waits, fa: 1 }]] })[0][0];
-  E = alone({ there: { late: { of: () => Promise.resolve(), again: () => { E.more(laterFunctions(link)); return Promise.resolve(); } } } });
+  E = alone({ late: () => ({ of: () => Promise.resolve(), again: () => { E.more(laterFunctions(link)); return Promise.resolve(); } }) });
   E.came(() => told++); assert.equal(E.born(), false); assert.equal(cell().aw, 'rules'); assert.equal(E.waited(), true); await E.ready(true); assert.equal(E.born(), true); assert.equal(told, 1); assert.equal(cell().t, '25');
   E.came(() => told++); await E.ready(); assert.equal(told, 1, 'whoever comes later is not told again');
 
-  const said: string[] = []; let asks = 0; E = alone({ there: { late: { of: () => Promise.resolve(), again: () => { asks++; return Promise.resolve(); } } } }); E.lost((w: string) => said.push(w));
+  const said: string[] = []; let asks = 0; E = alone({ late: () => ({ of: () => Promise.resolve(), again: () => { asks++; return Promise.resolve(); } }) }); E.lost((w: string) => said.push(w));
   await E.ready(); assert.deepEqual(said, [], 'no cell asked one yet'); await assert.rejects(E.ready(true), /Some formulas could not be read/); cell(); await Promise.resolve(); assert.match(said.join(), /Open the app again/); await assert.rejects(E.ready(), /nothing is worked out with them/); assert.equal(said.length, 1); assert.equal(asks, 3);
   await alone().ready(true);      // with nobody to ask for them there is nothing to wait for
+});
+
+// Three things stand on the page: how words with a unit are read, who brings the later functions, a table's own rules.
+test('what stands on the page is asked by its name where a rule needs it: with a fault where nobody hands it over, in silence where the page has not got it, as the old lines did', async () => {
+  let hand: Any; const own = { own: 1, g: [['2 days'], ['3 days'], ['x']] }, total = { rows: [[{ t: 'Units' }], [{ t: '2' }], [{ t: '3' }], [{ t: '', fm: '=SUM(A2:A3)', fa: 1 }]], total: 1, head: 1 }, plain = { rows: [[{ t: '', fm: '=1+1', fa: 1 }]] };
+  const none = (what: string): Any => { const E = alone({ [what]: undefined } as Any); E.more((H: Any) => { hand = H; return {}; }); return E; };
+  none('units'); assert.throws(() => hand.fFig(own, '2 days'), /units is not a function/); assert.throws(() => none('rules').tcalc(plain), /rules is not a function/); assert.throws(() => alone({ late: undefined } as Any).ready(true), /late is not a function/);
+
+  const E = alone(); E.more((H: Any) => { hand = H; return {}; }); assert.equal(hand.fFig(own, '2 days'), undefined, 'words are no figure without the page\'s rule of units'); assert.equal(E.tcalc(plain)[0][0].t, '2', 'the body is every row'); assert.equal(await alone().ready(), undefined);
+  assert.throws(() => E.tres(total), /footOf/, 'a total\'s own word was never asked in silence');
+
+  const asked: string[] = [], P = alone({ units: () => { asked.push('units'); return PAGE.ingest.units; }, rules: () => { asked.push('rules'); return PAGE.cells.rules as Any; } }); P.more((H: Any) => { hand = H; return {}; });
+  assert.deepEqual(asked, [], 'nothing is asked as the engine is made'); assert.equal(hand.fFig(own, 7), 7); assert.deepEqual(asked, [], 'a figure asks for no unit'); assert.equal(hand.fFig(own, '2 days'), 2); assert.deepEqual(asked, ['units']);
+  assert.equal(P.tcalc({ ...total, own: 1 })[3][0].t, '5'); assert.deepEqual(asked, ['units', 'rules']);
 });

@@ -146,7 +146,8 @@ offers: nothing
   }
   function fars(text) { var out = []; if (typeof text !== "string" || text.indexOf("'#") < 0) return out; (fmLex(text) || []).forEach(function (t) { if (t.k === "far" && t.s && !out.some(function (x) { return x[0] === t.s && x[1] === t.c; })) out.push([t.s, t.c]); }); return out; }
   // the engine: made once, handed what it asks of the outside
-  var engine = G.PORTAL.cutCellsTableRules.formulaEngine({ at: AT, there: G.PORTAL, now: function () { var d = new Date(); return [d.getFullYear(), d.getMonth(), d.getDate(), d.getHours(), d.getMinutes(), d.getSeconds()]; }, time: function () { return Date.now(); },
+  var engine = G.PORTAL.cutCellsTableRules.formulaEngine({ at: AT, units: function () { return (G.PORTAL.ingest || {}).units; }, late: function () { return G.PORTAL.late; }, rules: function () { var C = G.PORTAL.cells; return C && C.rules; },
+    now: function () { var d = new Date(); return [d.getFullYear(), d.getMonth(), d.getDate(), d.getHours(), d.getMinutes(), d.getSeconds()]; }, time: function () { return Date.now(); },
     farOf: farOf, farSay: farSay, areaOf: areaOf, FAR_AT: FAR_AT, NAME1: NAME1, sheetSay: sheetSay, farHome: farHome, farSpoken: farSpoken });
   var inner = engine.inner, on = inner.on, END = inner.END, FNS = inner.FNS, LATER = inner.LATER, LISTS = inner.LISTS, MAYBE = inner.MAYBE, REFS = inner.REFS, TONGUES = inner.TONGUES, colAZ = inner.colAZ, colNo = inner.colNo,
     fForm = inner.fForm, fStr = inner.fStr, fmJoined = inner.fmJoined, fmKnown = inner.fmKnown, fmLex = inner.fmLex, fmLive = inner.fmLive, fmSay = inner.fmSay, fmShift = inner.fmShift,

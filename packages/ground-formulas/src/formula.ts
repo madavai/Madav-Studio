@@ -15,12 +15,13 @@
 // A new function is a line of `morefns.ts` or `fillfns.ts`; only what the first screen asks is a line of `FNS` here.
 import type { Box, Failed, FnLines, Hand, Loose, Moves, One, Ref, SayOne, SayTwo, Several, Table, Tick, Tree, Work } from './engine.ts';
 
-// What stands on the page by the time a rule asks it: the engine never waits for it and works without it.
-export interface There {
-  ingest?: { units?: { at(words: string): string } | undefined } | undefined;
-  late?: { again?: (id: string) => Promise<unknown>; of(id: string): Promise<unknown> } | undefined;
-  cells?: Loose;
-}
+// What stands on the page by the time a rule asks it, each asked where it is needed, for some of it comes later and a downloaded file has not all of it. Not there: the engine works without it.
+// How a data source reads words with a unit ("2 days"): the unit of one cell's words, the one a range agrees on, and the words without it.
+export interface Units { at(words: string): string; one(by: Record<string, number>, words: number, figures: number): string; bare(words: string): string }
+// Who brings the rules of the later functions: `of` the script once it is read, `again` read once more.
+export interface Late { of(id: string): Promise<unknown>; again?: (id: string) => Promise<unknown> }
+// A table's own rules: where its body begins and ends, and a total's own word.
+export interface TableRules { tbody?: (table: Loose) => [first: number, end: number]; footOf(formula: string, column: number, first: number, last: number): string }
 // Who answers for the columns and the cells of other sources.
 export interface Host {
   list(): Loose[]; column(id: string, key: string, own: string | null): Loose; turn(): Loose;
@@ -36,7 +37,8 @@ export type Moment = [year: number, month: number, day: number, hours: number, m
 // What the engine and the links both look at.
 export interface Shared { host: Host | null; read: Readers | null }
 export interface EngineAsk {
-  at: Shared; there: There;
+  at: Shared;
+  units(): Units | undefined; late(): Late | undefined; rules(): TableRules | undefined;
   now(): Moment;                // the one place a clock is read
   time(): number;               // how late it is, for a long walk that has to stop
   // the links: a term of another source, as it is read and said
@@ -45,7 +47,7 @@ export interface EngineAsk {
 }
 
 export function formulaEngine(ask: EngineAsk) {
-  var AT = ask.at, THERE = ask.there, farOf = ask.farOf, farSay = ask.farSay, areaOf = ask.areaOf, FAR_AT = ask.FAR_AT, NAME1 = ask.NAME1, sheetSay = ask.sheetSay, farHome = ask.farHome, farSpoken = ask.farSpoken;
+  var AT = ask.at, farOf = ask.farOf, farSay = ask.farSay, areaOf = ask.areaOf, FAR_AT = ask.FAR_AT, NAME1 = ask.NAME1, sheetSay = ask.sheetSay, farHome = ask.farHome, farSpoken = ask.farSpoken;
   var from: Loose = null, LIMITS: Loose, MON: Loose, DAY0: Loose, RUNS_ON: Loose, tnum: Loose, tfig: Loose, tdate: Loose, tdOf: Loose, dayNo: Loose, roundUp: Loose, apartBy3;
   function ready(): void {
     if (LIMITS) return; var H = from();
@@ -273,7 +275,7 @@ export function formulaEngine(ask: EngineAsk) {
     if (ra === 1) { a = a.toLowerCase(); b = b.toLowerCase(); } else if (!ra && a !== b) { a = f15(a); b = f15(b); }
     return a < b ? -1 : a > b ? 1 : 0;
   }
-  function fUnit(t: string): string { var U = (THERE.ingest || {}).units; return U ? U.at(t) : ""; }
+  function fUnit(t: string): string { var U = ask.units(); return U ? U.at(t) : ""; }
   function fEach(v: Loose, fn: Loose) { if (isR(v)) (v.core || v.g).forEach(function (row: Loose) { row.forEach(function (x: Loose) { fn(x, true); }); }); else fn(v, false); }      // (the empty cells past a table's end are not told one by one: `fWider`)
   // a range of typed days ("1 Feb 2026", "14/06/2026"): the same range with each day its number, so what takes a day takes them (point D110). A range that holds one figure is a range of
   // figures, its words passed by as ever: a stray day never stands among amounts. Found once and kept with the range (`dy`); null: no such range
@@ -306,7 +308,7 @@ export function formulaEngine(ask: EngineAsk) {
   // by itself must be a figure. The first error met is the answer
   // a cell of a data source's range as a figure: "2 days" is 2 where the range agrees on its unit, by the reader's own rule (PORTAL.ingest.units), so a total is what the record holds
   function fFig(v: Loose, x: Loose) {
-    if (typeof x === "number") return x; if (typeof x !== "string" || !v || !v.own) return undefined; var U: Loose = (THERE.ingest || {}).units, u, y; if (!U || !(u = U.at(x))) return undefined;
+    if (typeof x === "number") return x; if (typeof x !== "string" || !v || !v.own) return undefined; var U: Loose = ask.units(), u, y; if (!U || !(u = U.at(x))) return undefined;
     if (v.unit === undefined) { var by: Loose = {}, w = 0, n = 0; (v.core || v.g).forEach(function (r: Loose) { r.forEach(function (c: Loose) { if (c === null || c === undefined) return; w++; if (typeof c === "number") { n++; return; } var k = typeof c === "string" ? U.at(c) : ""; if (k && k !== "?") by[k] = (by[k] || 0) + 1; }); }); v.unit = U.one(by, w, n); }
     y = u === v.unit ? tnum(U.bare(x)) : null; return y ? y.v : undefined;
   }
@@ -836,7 +838,7 @@ export function formulaEngine(ask: EngineAsk) {
   // in or hands out what formulas answer asks `ready(must)` first: a promise kept once they are there; they did not come: asked for once more, then refused in words (`must`: also where no cell asked one yet)
   var RULESID = "shell-formulas", AGAIN: Loose = null, CAME: Loose[] = [], LOST = false, TELL: Loose = null, NORULES = "Some formulas could not be read, so nothing is worked out with them. Open the app again.";
   function fmReady(must: boolean): Promise<unknown> {
-    var L: Loose = THERE.late; if (BORN || !L || !L.again) return Promise.resolve();
+    var L: Loose = ask.late(); if (BORN || !L || !L.again) return Promise.resolve();
     return L.of(RULESID).then(function () { return BORN ? null : AGAIN || (AGAIN = L.again(RULESID));
     }).then(function () { if (!BORN) { AGAIN = null; LOST = true; if (WAITED) lostSaid(); if (must || WAITED) throw new Error(NORULES); } });
   }
@@ -1589,7 +1591,7 @@ export function formulaEngine(ask: EngineAsk) {
   // a table's own number for what is by chance: made of what stands in its cells, never of what its formulas answer, so the same table gives the same figures wherever it is drawn
   function fmDice(R: Loose) { var h = R.length; R.forEach(function (row: Loose) { row.forEach(function (c: Loose) { var t = c && typeof c.fm === "string" && !c.ff ? c.fm : String((c && c.t) || ""); h = fStir(h, t.length); for (var i = 0; i < t.length; i++) h = Math.imul(h, 31) + t.charCodeAt(i) | 0; }); }); return h >>> 0; }
   // the rows between a table's heading row and its total row, by the one rule of a table's body
-  function bodyIn(q: Loose) { var C = THERE.cells, R = q.rows || []; return C && C.rules && C.rules.tbody ? C.rules.tbody({ rows: R, head: q.head || q.fr, total: q.total }) : [0, R.length]; }
+  function bodyIn(q: Loose) { var C = ask.rules(), R = q.rows || []; return C && C.tbody ? C.tbody({ rows: R, head: q.head || q.fr, total: q.total }) : [0, R.length]; }
   function tcalc(q: Loose) {
     var R = Array.isArray(q.rows) ? q.rows : [], B = bodyIn(q), seed: Loose = null, H, hid: Loose, shown: Loose, wide: Loose[] = [], M: Loose[] = []; R.forEach(function (row: Loose, r: Loose) { row.forEach(function (c: Loose, j: Loose) { if (!c) return; if (mayFill(c)) wide.push([r, j]); if (c.rs > 1 || c.cs > 1) M.push([r, j, c.rs || 1, c.cs || 1]); }); });
     var go = function (left?: Loose) { var K = fmLive({ fills: function () { return wide; }, merged: function () { return M; }, body: function () { return B; }, n: R.length, m: R.length ? R[0].length : 0, days: q.days, own: q.own, tg: q.tg, left: left, dice: function () { return seed === null ? seed = fmDice(R) : seed; }, at: function (r: Loose, c: Loose) { return R[r][c]; } });
@@ -1607,7 +1609,7 @@ export function formulaEngine(ask: EngineAsk) {
     out.rows = q.rows.map(function (row: Loose, r: Loose) { return row.map(function (cell: Loose, c: Loose) {
       var x = G[r][c]; if (!x) return cell;
       var y: Loose = {}; Object.keys(cell).forEach(function (k: Loose) { if (k !== "fm" && k !== "runs") y[k] = cell[k]; }); y.t = x.t; y.calc = 1; if (x.of) y.of = x.of; if (x.box) y.box = x.box; delete y.ol; if (x.aw) y.aw = x.aw; if (x.web) y.web = x.web; if (isE(x.v)) { y.err = x.v.e; if (x.v.q) y.q = x.v.q; if (x.v.why) y.why = x.v.why; }
-      if (q.total && r === q.rows.length - 1 && r > 1) { var h = THERE.cells.rules.footOf(cell.fm, c, q.head ? 1 : 0, r - 1); if (h) y.fh = h; } return y;      // a total typed as a formula: its column's own sum or average
+      if (q.total && r === q.rows.length - 1 && r > 1) { var h = ask.rules()!.footOf(cell.fm, c, q.head ? 1 : 0, r - 1); if (h) y.fh = h; } return y;      // a total typed as a formula: its column's own sum or average
     }); });
     return out;
   }
