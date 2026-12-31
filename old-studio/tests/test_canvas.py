@@ -290,7 +290,7 @@ class Canvas(unittest.TestCase):
                   "One slide, everything shown", "A slide per step", "Steps stand on slides", "Steps stand on slides of your own"):
             m = re.search(r'\["' + re.escape(w) + r'", "([^"]+)", "([^"]+)"\]', shell)
             self.assertTrue(m, w + " speaks French and Spanish")
-        self.assertIn('[/^Step (\\d+|[A-I])$/, ["Étape $1", "Paso $1"]]', shell)      # 2, or B where the strip says A B C (step N16)
+        self.assertIn('[/^Step (\\d+|[A-I])$/, ["Étape $1", "Paso $1"]]', (ROOT.parent / "packages" / "ground-words" / "src" / "languages.ts").read_text(encoding="utf-8"))      # 2, or B where the strip says A B C (step N16)
 
     def test_triggers_on_any_object_are_one_rule_that_owes_nothing_to_slides(self):
         """What a click on a thing does (plan step S14c; the owner's observation 25a) is one rule on plain values (PORTAL.canvas.trigger:

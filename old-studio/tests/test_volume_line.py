@@ -25,7 +25,7 @@ class VolumeLine(unittest.TestCase):
             self.assertLessEqual(read(*path).count(en), 1 if path[1] == "bringin.js" else 0, "/".join(path))
         self.assertIn("volume()", read("templates", "shell", "documents.js"))
         # French and Spanish stand beside it in the languages' table
-        row = re.search(r'\["' + re.escape(en) + r'", "([^"]+)", "([^"]+)"\]', read("templates", "shell", "languages.js"))
+        row = re.search(r'\["' + re.escape(en) + r'", "([^"]+)", "([^"]+)"\]', read("..", "packages", "ground-words", "src", "languages.ts"))
         self.assertTrue(row, "the sentence has its French and its Spanish")
         # the Help says the same words, in each language
         book = json.loads(read("templates", "help", "manual.json"))

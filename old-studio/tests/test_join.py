@@ -22,8 +22,8 @@ class Join(unittest.TestCase):
     def test_who_asks(self):
         """One joining and one hearing of the page going away: the store, the lists and the editing screen ask them, none has its own."""
         shell, head = text("templates", "shell", "slides.js"), text("templates", "editor", "head.js")
-        parts = {n: text("templates", "shell", n) for n in ("slides.js", "decks.js", "speak.js")}
-        for name, key in (("slides.js", "SL_KEY"), ("decks.js", "DK_KEY"), ("speak.js", "NT_KEY"), ("speak.js", "ST_KEY")):
+        parts = {n: text("templates", "shell", n) for n in ("slides.js", "decks.js", "speak.js", "speak.for-process-presentation.js")}
+        for name, key in (("slides.js", "SL_KEY"), ("decks.js", "DK_KEY"), ("speak.for-process-presentation.js", "NT_KEY"), ("speak.for-process-presentation.js", "ST_KEY")):
             self.assertIn("TABS.keep(%s)" % key, parts[name], "what every tab holds is kept through the one rule PORTAL.join.tabs")
             self.assertNotIn("setItem(%s" % key, "".join(parts.values()), "and written nowhere else")
         self.assertIn("TABS.over(k9, String(arguments[1]), old9)", parts["slides.js"], "a kept list written by another way (Restore) is told as a change of its own")

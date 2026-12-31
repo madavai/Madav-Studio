@@ -194,7 +194,7 @@
     { "script": "shell-forks", "files": [ { "file": "forks.js" } ] },
     { "script": "shell-wired", "files": [ { "file": "wired.js" } ] },
     { "script": "shell-scrolly", "files": [ { "file": "scrolly.js", "viewer": 380, "why": "told by scrolling: the steps follow the reader's scroll (ST6, F10)" } ] },
-    { "script": "shell-working", "files": [ { "file": "working.js" } ] },
+    { "script": "shell-working", "files": [ { "file": "working-said-sentences.js" }, { "file": "working.js" } ] },
     { "script": "shell-ideas", "files": [ { "file": "ideas.js" } ] },
     { "script": "shell-ideabox", "files": [ { "file": "ideabox.js", "never": 390 } ] },
     { "script": "shell-barplan", "files": [ { "file": "barplan.js" } ] },
@@ -227,7 +227,7 @@
       { "file": "stamp.for-object-chart.js", "viewer": 261, "why": "the line itself (cut out of stamp.js, step 31)" },
       { "file": "filelook.js", "viewer": 270, "why": "the band, the forms, the count of lines, a strip as values (U11)" }
     ] },
-    { "script": "shell-app", "files": [ { "file": "shell.js", "never": 230, "parts": [
+    { "script": "shell-app", "files": [ { "file": "shell-speak-rules.js", "never": 229 }, { "file": "shell.js", "never": 230, "parts": [
         { "file": "shell/head.js", "door": true, "note": "the router's tables, names the owner can change, the one divider, the one colour control" },
         { "file": "shell/bar.js", "door": true, "note": "the bar and its plan (no More since plan step U14)" },
         { "file": "shell/rail.js", "door": true, "note": "the rail one click from reading: the pill Add and the rail it opens (plan step RL1)" },
@@ -244,6 +244,7 @@
         { "file": "shell/decks.js", "door": true, "note": "presentations, their own cover and closing, one experience, a page of slides, Undo and Redo of slides, the pencil" },
         { "file": "shell/archive.js", "door": true, "note": "Archive and Recently deleted, saved views, what needs attention, keyboard shortcuts and help" },
         { "file": "shell/speak.js", "door": true, "note": "languages: how the app speaks one; its words (languages.js beside this) are the script `shell-words`, after the first screen (step SZ1)" },
+        { "file": "shell/speak.for-process-presentation.js", "door": true, "note": "the notes for the speaker and the story, a caption a page: each browser keeps them, a file carries them (cut out of shell/speak.js, step 37)" },
         { "file": "shell/templates.js", "door": true, "note": "a presentation brought in from a file, templates and the Templates screen, saving as a template, a slide file on any slide" },
         { "file": "shell/mine.js", "door": true, "note": "each person's own work in their object of the shared store (step SC-store with DM1)" },
         { "file": "shell/example.js", "door": true, "note": "the example every browser gets once: the fictional company's dashboards, How to and presentation (step NV1)" },
@@ -278,6 +279,7 @@
       { "file": "fpicks-functions-do-examples.js" },
       { "file": "fpicks.js" },
       { "file": "fcard.js" },
+      { "file": "fwords-french-spanish.js" },
       { "file": "fwords.js" },
       { "file": "fhow-sentences-parts-remedies.js" },
       { "file": "fhow.js" },
@@ -312,7 +314,7 @@
       { "file": "versdiff.js" },
       { "file": "verslist.js" }
     ] },
-    { "script": "shell-words", "files": [ { "file": "shell/languages.js" } ] },
+    { "script": "shell-words", "files": [ { "file": "shell/languages.js" }, { "file": "shell-words.js" } ] },
     { "script": "viewer-src", "files": [ { "file": "viewer.js", "viewer": 430, "why": "the file's own viewer: it counts under the file's filters and draws" } ] },
     { "script": "shell-help", "files": [
       { "file": "help.js", "never": 180 },
@@ -327,7 +329,7 @@
       { "file": "stand.js" },
       { "file": "chartcards.js" }
     ] },
-    { "script": "shell-present", "files": [ { "file": "present.js", "never": 80, "why": "presentations and their files", "parts": [
+    { "script": "shell-present", "files": [ { "file": "present-words-french-spanish.js", "never": 79, "why": "presentations and their files" }, { "file": "present.js", "never": 80, "parts": [
         { "file": "present/deck.js", "door": true, "note": "the deck, the organizer" },
         { "file": "present/mode.js", "door": true, "note": "a page as a slide, presentation mode, a theme's own file, a cover's animations" },
         { "file": "present/pages.js", "door": true, "note": "the house's Main around a page, the frame, a page on a phone, a dashboard as a slide" },

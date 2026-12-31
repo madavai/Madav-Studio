@@ -95,3 +95,15 @@ GitHub ran the old Studio's unit checks on `f37334d`: 208 of 208 files, none new
 Known limits: of 36 breaks the reviewer planted, the part's tests saw 31; two of the five could show, both at an edge (a table from before per cents had one meaning with a short total; a table of one row with a total).
 The bridge's list names `cells.js` for 121 names it does not ask; it stands in the part's notes. `packages/ground-figures/CLAUDE.md` says "It keeps nothing between two calls", and the new file keeps the list of money signs: the second cut puts that sentence right.
 Not tried: the full walk, a real old browser.
+
+- 31 December 2026, the second cut (the sheet itself, the half a downloaded file carries; pull request 116), its reviewer (`session_01R7sWUMJawGzydnAjSxhioz`), who did not build it: **signed** on `b87775b`.
+  Old and new compared with a program of its own: 403 names and 5 loose statements moved; 402 names and all 5 statements are the very same, in the same order; the one that differs is `THROWS`, because chance is now handed in.
+  `main`'s canvas and the new one side by side, 7.6 million questions, in English and French, as the page and as a downloaded file have it: no answer differs. In a file, "x is not defined" became "app.x is not a function".
+  Screens into the shadow roots: home, 12 dashboards, 12 data sources, the presentation: 17,369 texts and the cells' colours the same, no error; a sheet pressed through 28 steps the same. A downloaded presentation and dashboard the same.
+  Of the left-out half, 10 of 1,210 lines changed (nine writes and three reads of `hit` and `AWAY`); a downloaded file holds no text of it more than on `main`. One `hit`, one `seen`, one of each shared cache.
+  Page +45,470 bytes, a downloaded presentation +43,320, a dashboard +43,380. 117 script files, no new "cut" name, no new thin line. The mark of the rules goes from `bdc4594ad6` to `729b6ff3dc`; a kept source opens the same both ways.
+  One nudge of a slide counts 29,765, as `main`. A scroll through data counts 83,392 against 81,952 (one call more for each of 1,440 cells read), under its ceiling. Speed: no real difference.
+  Every older check "check behind", ten files; the checks that would have held less are whole with the reviewer's lines (decision 83), `check-cells` among them, which held less since the first cut.
+- Not tried by the reviewer: the pressed points, ten of the walk's blocks, all 176 check programs by hand, the full walk, a real old browser. About 2 in 100 places of the part can be broken unseen by its tests; the heaviest (a single row pasted over a merged cell) gets a story.
+- Stays, none for the checks alone: the left-out half (a downloaded file may not carry it; the third cut); the sentences; the table's styles and signs; `stayed`, 9 lines, with the third cut. The step is Done when the third cut is merged too.
+

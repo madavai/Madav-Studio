@@ -110,7 +110,8 @@ REFUSED = (
     "chooser.js",
     "gallery.js",
     "views/lib/slide.js",
-    "present",                         # presentations and their files
+    "present-words-french-spanish.js",       # presentations and their files
+    "present",
     "deckfile.js",
     "deckin.js",
     "deckcharts.js",
@@ -130,6 +131,7 @@ REFUSED = (
     "register.json",
     "core-switchboard.js",
     "core.js",
+    "shell-speak-rules.js",
     "shell",
     "ingest.js",                       # the readers and the joins
     "bringin.js",
