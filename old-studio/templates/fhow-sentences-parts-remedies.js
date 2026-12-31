@@ -2,9 +2,7 @@
 (function() {
   "use strict";
   // apps/bridge/src/index.ts
-  var isHolder = function(x) {
-    return (typeof x === "object" || typeof x === "function") && x !== null;
-  };
+  var isHolder = function(x) { return (typeof x === "object" || typeof x === "function") && x !== null };
   function carry(shared, offered, list) {
     if (!isHolder(shared)) throw new Error("The bridge (".concat(list.from, "): the old shared name is not there."));
     var offers = Object.keys(offered);
@@ -14,9 +12,7 @@
         throw new Error("The bridge (".concat(list.from, '): "').concat(name, '" is not on the list of what existed. The bridge only carries what existed: nothing new is written against it.'));
       }
     }
-    var order = list.carried.slice().sort(function(a, b) {
-      return a.split(".").length - b.split(".").length || (a < b ? -1 : a > b ? 1 : 0);
-    });
+    var order = list.carried.slice().sort(function(a, b) { return a.split(".").length - b.split(".").length || (a < b ? -1 : a > b ? 1 : 0) });
     for (var i2 = 0; i2 < order.length; i2 += 1) hang(shared, offered, list, order[i2]);
   }
   function hang(shared, offered, list, name) {
@@ -271,9 +267,7 @@
     ["money", ["Loans and savings", "Pr\xEAts et \xE9pargne", "Pr\xE9stamos y ahorro"], "PMT PV FV NPER RATE NPV IRR IPMT PPMT CUMIPMT CUMPRINC XNPV XIRR MIRR RRI PDURATION FVSCHEDULE EFFECT NOMINAL SLN DB DDB SYD VDB DOLLARDE DOLLARFR"],
     ["cell", ["What a cell holds", "Ce que contient une cellule", "Lo que contiene una celda"], "ISBLANK ISNUMBER ISTEXT ISERROR ISNA ISERR ISNONTEXT ISLOGICAL ISEVEN ISODD ISFORMULA ISREF TYPE ERROR.TYPE N T NA CELL SHEET SHEETS"]
   ];
-  var HOW_KINDS = /* @__PURE__ */ NAMES_OF.map(function(g) {
-    return [g[0], g[1], g[2].split(" ")];
-  });
+  var HOW_KINDS = /* @__PURE__ */ NAMES_OF.map(function(g) { return [g[0], g[1], g[2].split(" ")] });
   var COL = ["Choose the column: {0}.", "Choisissez la colonne : {0}.", "Elija la columna: {0}."];
   var ROWS = ["Choose which rows count: {when}.|That is {yes} of {all} rows, lit in the sheet.", "Choisissez les lignes qui comptent : {when}.|Soit {yes} lignes sur {all}, \xE9clair\xE9es dans la feuille.", "Elija qu\xE9 filas cuentan: {when}.|Son {yes} de {all} filas, iluminadas en la hoja."];
   var LOOKS = ["The app looks at its {n0} figures.", "L\u2019application regarde ses {n0} chiffres.", "La aplicaci\xF3n mira sus {n0} cifras."];

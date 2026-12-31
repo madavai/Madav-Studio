@@ -2,9 +2,7 @@
 (function() {
   "use strict";
   // apps/bridge/src/index.ts
-  var isHolder = function(x) {
-    return (typeof x === "object" || typeof x === "function") && x !== null;
-  };
+  var isHolder = function(x) { return (typeof x === "object" || typeof x === "function") && x !== null };
   function carry(shared, offered, list) {
     if (!isHolder(shared)) throw new Error("The bridge (".concat(list.from, "): the old shared name is not there."));
     var offers = Object.keys(offered);
@@ -14,9 +12,7 @@
         throw new Error("The bridge (".concat(list.from, '): "').concat(name, '" is not on the list of what existed. The bridge only carries what existed: nothing new is written against it.'));
       }
     }
-    var order2 = list.carried.slice().sort(function(a, b) {
-      return a.split(".").length - b.split(".").length || (a < b ? -1 : a > b ? 1 : 0);
-    });
+    var order2 = list.carried.slice().sort(function(a, b) { return a.split(".").length - b.split(".").length || (a < b ? -1 : a > b ? 1 : 0) });
     for (var i2 = 0; i2 < order2.length; i2 += 1) hang(shared, offered, list, order2[i2]);
   }
   function hang(shared, offered, list, name) {
@@ -39,22 +35,12 @@
 
   // packages/ground-counting/src/blocks-forecast-outlier.ts
   function zs(a) {
-    var m = a.reduce(function(s, x) {
-      return s + x;
-    }, 0) / Math.max(1, a.length), sd = Math.sqrt(a.reduce(function(s, x) {
-      return s + (x - m) * (x - m);
-    }, 0) / Math.max(1, a.length));
-    return a.map(function(x) {
-      return sd ? (x - m) / sd : 0;
-    });
+    var m = a.reduce(function(s, x) { return s + x }, 0) / Math.max(1, a.length), sd = Math.sqrt(a.reduce(function(s, x) { return s + (x - m) * (x - m) }, 0) / Math.max(1, a.length));
+    return a.map(function(x) { return sd ? (x - m) / sd : 0 });
   }
   function apart(P) {
     if (!P || P.list.length < 3) return -1;
-    var zx = zs(P.list.map(function(p) {
-      return p.x;
-    })), zy = zs(P.list.map(function(p) {
-      return p.y;
-    }));
+    var zx = zs(P.list.map(function(p) { return p.x })), zy = zs(P.list.map(function(p) { return p.y }));
     var best = -1, d0 = -1;
     P.list.forEach(function(_, i) {
       var d = zx[i] * zx[i] + zy[i] * zy[i];
@@ -66,17 +52,11 @@
     return d0 > 0 ? best : -1;
   }
   function median(a) {
-    var b = a.slice().sort(function(x, y) {
-      return x - y;
-    }), n = b.length;
+    var b = a.slice().sort(function(x, y) { return x - y }), n = b.length;
     return n ? n % 2 ? b[(n - 1) / 2] : (b[n / 2 - 1] + b[n / 2]) / 2 : 0;
   }
   function quads(P) {
-    return { x: median(P.list.map(function(p) {
-      return p.x;
-    })), y: median(P.list.map(function(p) {
-      return p.y;
-    })) };
+    return { x: median(P.list.map(function(p) { return p.x })), y: median(P.list.map(function(p) { return p.y })) };
   }
   function civil(y, m, d) {
     y += Math.floor((m - 1) / 12);

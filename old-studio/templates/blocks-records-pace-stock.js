@@ -2,9 +2,7 @@
 (function() {
   "use strict";
   // apps/bridge/src/index.ts
-  var isHolder = function(x) {
-    return (typeof x === "object" || typeof x === "function") && x !== null;
-  };
+  var isHolder = function(x) { return (typeof x === "object" || typeof x === "function") && x !== null };
   function carry(shared, offered, list) {
     if (!isHolder(shared)) throw new Error("The bridge (".concat(list.from, "): the old shared name is not there."));
     var offers = Object.keys(offered);
@@ -14,9 +12,7 @@
         throw new Error("The bridge (".concat(list.from, '): "').concat(name, '" is not on the list of what existed. The bridge only carries what existed: nothing new is written against it.'));
       }
     }
-    var order2 = list.carried.slice().sort(function(a, b) {
-      return a.split(".").length - b.split(".").length || (a < b ? -1 : a > b ? 1 : 0);
-    });
+    var order2 = list.carried.slice().sort(function(a, b) { return a.split(".").length - b.split(".").length || (a < b ? -1 : a > b ? 1 : 0) });
     for (var i2 = 0; i2 < order2.length; i2 += 1) hang(shared, offered, list, order2[i2]);
   }
   function hang(shared, offered, list, name) {
@@ -38,16 +34,12 @@
   }
 
   // packages/ground-counting/src/blocks-figures.ts
-  var fin = function(v) {
-    return typeof v === "number" && isFinite(v);
-  };
+  var fin = function(v) { return typeof v === "number" && isFinite(v) };
   function r3(v) {
     return Math.round(v * 1e3) / 1e3;
   }
   function whole(r) {
-    return fin(r.w) ? r.w : r.v.reduce(function(a, b) {
-      return a + b;
-    }, 0);
+    return fin(r.w) ? r.w : r.v.reduce(function(a, b) { return a + b }, 0);
   }
   function monthOf(key) {
     return /^(\d{4})-(\d{2})$/.exec(key);
@@ -64,9 +56,7 @@
 
   // packages/ground-counting/src/blocks-records-pace-stock.ts
   function lampOf(q, F) {
-    var rows = F.rows.slice(0, 10), n = F.months.length, fig = function(r) {
-      return n >= 1 ? r.v[n - 1] || 0 : whole(r);
-    }, out = {};
+    var rows = F.rows.slice(0, 10), n = F.months.length, fig = function(r) { return n >= 1 ? r.v[n - 1] || 0 : whole(r) }, out = {};
     if (q && q.tg > 0) {
       var tg = q.tg;
       rows.forEach(function(r) {
@@ -75,11 +65,7 @@
       });
       return { by: "tg", st: out };
     }
-    var R = rows.map(function(r, i) {
-      return { n: r.n, v: fig(r), i: i };
-    }).sort(function(a, b) {
-      return b.v - a.v || a.i - b.i;
-    }), N = R.length;
+    var R = rows.map(function(r, i) { return ({ n: r.n, v: fig(r), i: i }) }).sort(function(a, b) { return b.v - a.v || a.i - b.i }), N = R.length;
     R.forEach(function(x, j) {
       out[x.n] = j < Math.ceil(N / 3) ? "ok" : j < N - Math.floor(N / 3) ? "warn" : "bad";
     });

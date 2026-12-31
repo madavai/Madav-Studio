@@ -2,9 +2,7 @@
 (function() {
   "use strict";
   // apps/bridge/src/index.ts
-  var isHolder = function(x) {
-    return (typeof x === "object" || typeof x === "function") && x !== null;
-  };
+  var isHolder = function(x) { return (typeof x === "object" || typeof x === "function") && x !== null };
   function carry(shared, offered, list) {
     if (!isHolder(shared)) throw new Error("The bridge (".concat(list.from, "): the old shared name is not there."));
     var offers = Object.keys(offered);
@@ -14,9 +12,7 @@
         throw new Error("The bridge (".concat(list.from, '): "').concat(name, '" is not on the list of what existed. The bridge only carries what existed: nothing new is written against it.'));
       }
     }
-    var order = list.carried.slice().sort(function(a, b) {
-      return a.split(".").length - b.split(".").length || (a < b ? -1 : a > b ? 1 : 0);
-    });
+    var order = list.carried.slice().sort(function(a, b) { return a.split(".").length - b.split(".").length || (a < b ? -1 : a > b ? 1 : 0) });
     for (var i2 = 0; i2 < order.length; i2 += 1) hang(shared, offered, list, order[i2]);
   }
   function hang(shared, offered, list, name) {
@@ -57,9 +53,7 @@
     if (l < 0.07 || l < 0.15 && s < 0.5) return "black";
     if (s < 0.12) return l > 0.75 ? "light grey" : l < 0.35 ? "dark grey" : "grey";
     var h = (mx === r ? ((g - b) / d + 6) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4) * 60;
-    var n2 = BASE.filter(function(x) {
-      return h < x[0];
-    })[0][1];
+    var n2 = BASE.filter(function(x) { return h < x[0] })[0][1];
     if (n2 === "orange" && l < 0.4) return "brown";
     return (l > 0.78 ? "light " : l < 0.28 ? "dark " : "") + n2;
   }

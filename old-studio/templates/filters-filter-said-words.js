@@ -2,9 +2,7 @@
 (function() {
   "use strict";
   // apps/bridge/src/index.ts
-  var isHolder = function(x) {
-    return (typeof x === "object" || typeof x === "function") && x !== null;
-  };
+  var isHolder = function(x) { return (typeof x === "object" || typeof x === "function") && x !== null };
   function carry(shared, offered, list) {
     if (!isHolder(shared)) throw new Error("The bridge (".concat(list.from, "): the old shared name is not there."));
     var offers = Object.keys(offered);
@@ -14,9 +12,7 @@
         throw new Error("The bridge (".concat(list.from, '): "').concat(name, '" is not on the list of what existed. The bridge only carries what existed: nothing new is written against it.'));
       }
     }
-    var order2 = list.carried.slice().sort(function(a, b) {
-      return a.split(".").length - b.split(".").length || (a < b ? -1 : a > b ? 1 : 0);
-    });
+    var order2 = list.carried.slice().sort(function(a, b) { return a.split(".").length - b.split(".").length || (a < b ? -1 : a > b ? 1 : 0) });
     for (var i3 = 0; i3 < order2.length; i3 += 1) hang(shared, offered, list, order2[i3]);
   }
   function hang(shared, offered, list, name) {
@@ -38,9 +34,7 @@
   }
 
   // packages/ground-counting/src/filters.ts
-  var isObj = function(v) {
-    return !!v && typeof v === "object" && !Array.isArray(v);
-  };
+  var isObj = function(v) { return !!v && typeof v === "object" && !Array.isArray(v) };
   function filterRules(ask) {
     var FILTER_OLD2 = ask.words.FILTER_OLD, FILTER_READY2 = ask.words.FILTER_READY, FILTER_TIMES2 = ask.words.FILTER_TIMES;
     var OF = { month: 1, quarter: 3, year: 12 }, DAYS2 = { day: 1, week: 7 }, DAY = /^(\d{4})-(\d\d)-(\d\d)$/, NONE = "~", MON2 = /^\d{4}-(0[1-9]|1[0-2])$/;
@@ -691,23 +685,15 @@
 
   // packages/ground-words/src/filters-filter-said-words.ts
   var MON = /^\d{4}-(0[1-9]|1[0-2])$/;
-  var figure = function(v) {
-    return v.min !== void 0 || v.max !== void 0 || !!v.most || !!v.over;
-  };
-  var filterGone = function(n2) {
-    return n2 + (n2 === 1 ? " value it leaves out is" : " values it leaves out are") + " not in this data";
-  };
+  var figure = function(v) { return v.min !== void 0 || v.max !== void 0 || !!v.most || !!v.over };
+  var filterGone = function(n2) { return n2 + (n2 === 1 ? " value it leaves out is" : " values it leaves out are") + " not in this data" };
   var FILTER_TIMES = [["m0", "This month", { last: 1, of: "month" }], ["m1", "Last month", { last: 1, of: "month", back: 1 }], ["m3", "Last 3 months", { last: 3, of: "month" }], ["q0", "This quarter", { last: 1, of: "quarter" }], ["y0", "This year so far", { last: 1, of: "year" }], ["y1", "Last year", { last: 1, of: "year", back: 1 }]];
   var DAYS = [["d0", "Today", { last: 1, of: "day" }], ["d1", "Yesterday", { last: 1, of: "day", back: 1 }], ["w0", "This week", { last: 1, of: "week" }], ["w1", "Last week", { last: 1, of: "week", back: 1 }], ["d7", "Last 7 days", { last: 7, of: "day" }]];
-  var withDays = function() {
-    return DAYS.concat(FILTER_TIMES.slice(0, 4), [["q1", "Last quarter", { last: 1, of: "quarter", back: 1 }]], FILTER_TIMES.slice(4));
-  };
+  var withDays = function() { return DAYS.concat(FILTER_TIMES.slice(0, 4), [["q1", "Last quarter", { last: 1, of: "quarter", back: 1 }]], FILTER_TIMES.slice(4)) };
   var FILTER_READY = /* @__PURE__ */ withDays();
   var FILTER_OLD = { d0: "Newest day", d1: "The day before" };
   function period(all, on, say2) {
-    var ms = all.filter(function(m) {
-      return on && on[m];
-    });
+    var ms = all.filter(function(m) { return on && on[m] });
     if (!ms.length) ms = all;
     if (!ms.length) return "";
     var a = all.indexOf(ms[0]), b = all.indexOf(ms[ms.length - 1]);
@@ -715,28 +701,20 @@
     return ms.length <= 4 ? ms.map(say2).join(", ") : ms.length + " months";
   }
   function named(l, o) {
-    var n2 = l.map(function(x) {
-      return x === "" ? "Not given" : o.name ? o.name(x) : x;
-    });
+    var n2 = l.map(function(x) { return x === "" ? "Not given" : o.name ? o.name(x) : x });
     return n2.length > 2 ? n2.length + " chosen" : n2.join(", ");
   }
   function timeOf(v, old) {
-    var t = FILTER_READY.filter(function(x) {
-      return x[2].last === v.last && x[2].of === v.of && (x[2].back || 0) === (v.back || 0);
-    })[0];
+    var t = FILTER_READY.filter(function(x) { return x[2].last === v.last && x[2].of === v.of && (x[2].back || 0) === (v.back || 0) })[0];
     return t ? old && FILTER_OLD[t[0]] || t[1] : "Last " + v.last + " " + v.of + "s";
   }
-  var ties = function(n2, o) {
-    return o.kept > n2 ? ", " + o.kept + " with ties" : "";
-  };
+  var ties = function(n2, o) { return o.kept > n2 ? ", " + o.kept + " with ties" : "" };
   function filterSays(v, o) {
     var num = o.num || String, out = [];
     if (Array.isArray(v)) return named(v, o);
     if (v.last) return timeOf(v, o.old) + (v.in ? ", " + named(v.in, { name: o.month }) : "");
     if (v.from || v.to) {
-      var say2 = function(t) {
-        return MON.test(t) ? (o.month || String)(t) : (o.day || String)(t);
-      };
+      var say2 = function(t) { return MON.test(t) ? (o.month || String)(t) : (o.day || String)(t) };
       var a = v.from && say2(v.from);
       var z = v.to && say2(v.to);
       a = !z ? "from " + a : !a ? "up to " + z : a === z ? a : a + " to " + z;

@@ -2,9 +2,7 @@
 (function() {
   "use strict";
   // apps/bridge/src/index.ts
-  var isHolder = function(x) {
-    return (typeof x === "object" || typeof x === "function") && x !== null;
-  };
+  var isHolder = function(x) { return (typeof x === "object" || typeof x === "function") && x !== null };
   function carry(shared, offered, list) {
     if (!isHolder(shared)) throw new Error("The bridge (".concat(list.from, "): the old shared name is not there."));
     var offers = Object.keys(offered);
@@ -14,9 +12,7 @@
         throw new Error("The bridge (".concat(list.from, '): "').concat(name, '" is not on the list of what existed. The bridge only carries what existed: nothing new is written against it.'));
       }
     }
-    var order = list.carried.slice().sort(function(a, b) {
-      return a.split(".").length - b.split(".").length || (a < b ? -1 : a > b ? 1 : 0);
-    });
+    var order = list.carried.slice().sort(function(a, b) { return a.split(".").length - b.split(".").length || (a < b ? -1 : a > b ? 1 : 0) });
     for (var i2 = 0; i2 < order.length; i2 += 1) hang(shared, offered, list, order[i2]);
   }
   function hang(shared, offered, list, name) {
@@ -46,9 +42,7 @@
     return String(s == null ? "" : s).replace(/[\u0000-\u001f<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, n2 || 120);
   }
   function fill(fr, vals) {
-    return String(fr || "").replace(/\{(\w+)\}/g, function(_, k) {
-      return vals[k] != null ? String(vals[k]) : "";
-    });
+    return String(fr || "").replace(/\{(\w+)\}/g, function(_, k) { return vals[k] != null ? String(vals[k]) : "" });
   }
   function workRows(count2, lang) {
     var n2 = Math.max(0, Math.round(+count2 || 0)), sep = lang === "fr" ? "\u202F" : lang === "es" ? "." : ",";
@@ -67,9 +61,7 @@
     };
     var lines = [fill(F["work" + how.charAt(0).toUpperCase() + how.slice(1)], vals)];
     if (vals.file) lines.push(fill(vals.when ? F.workFrom : F.workFrom0, vals));
-    var fs = (Array.isArray(w.f) ? w.f : []).map(function(x) {
-      return clean(x, 80);
-    }).filter(Boolean).slice(0, 6);
+    var fs = (Array.isArray(w.f) ? w.f : []).map(function(x) { return clean(x, 80) }).filter(Boolean).slice(0, 6);
     lines.push(fs.length ? fill(w.own ? F.workOwn : F.workF, { f: fs.join(" \xB7 ") }) : fill(F.workF0, {}));
     lines = lines.filter(Boolean);
     return { head: vals.m || vals.v, lines: lines, text: lines.join(" ") };

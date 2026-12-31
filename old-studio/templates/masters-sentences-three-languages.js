@@ -2,9 +2,7 @@
 (function() {
   "use strict";
   // apps/bridge/src/index.ts
-  var isHolder = function(x) {
-    return (typeof x === "object" || typeof x === "function") && x !== null;
-  };
+  var isHolder = function(x) { return (typeof x === "object" || typeof x === "function") && x !== null };
   function carry(shared, offered, list) {
     if (!isHolder(shared)) throw new Error("The bridge (".concat(list.from, "): the old shared name is not there."));
     var offers = Object.keys(offered);
@@ -14,9 +12,7 @@
         throw new Error("The bridge (".concat(list.from, '): "').concat(name2, '" is not on the list of what existed. The bridge only carries what existed: nothing new is written against it.'));
       }
     }
-    var order2 = list.carried.slice().sort(function(a, b) {
-      return a.split(".").length - b.split(".").length || (a < b ? -1 : a > b ? 1 : 0);
-    });
+    var order2 = list.carried.slice().sort(function(a, b) { return a.split(".").length - b.split(".").length || (a < b ? -1 : a > b ? 1 : 0) });
     for (var i2 = 0; i2 < order2.length; i2 += 1) hang(shared, offered, list, order2[i2]);
   }
   function hang(shared, offered, list, name2) {
@@ -668,34 +664,20 @@
       hasAs: "La lista ya tiene este nombre, escrito {to}."
     }
   };
-  var has = function(o, k) {
-    return Object.prototype.hasOwnProperty.call(o, k);
-  };
-  var arr = function(v) {
-    return Array.isArray(v) ? v : [];
-  };
-  var name = function(v) {
-    return typeof v === "string" ? v : typeof v === "number" && isFinite(v) ? String(v) : v && typeof v === "object" && !Array.isArray(v) ? name(v.name) : "";
-  };
-  var text = function(v, n2) {
-    return name(v).replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim().slice(0, n2);
-  };
+  var has = function(o, k) { return Object.prototype.hasOwnProperty.call(o, k) };
+  var arr = function(v) { return Array.isArray(v) ? v : [] };
+  var name = function(v) { return typeof v === "string" ? v : typeof v === "number" && isFinite(v) ? String(v) : v && typeof v === "object" && !Array.isArray(v) ? name(v.name) : "" };
+  var text = function(v, n2) { return name(v).replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim().slice(0, n2) };
   function masterLang(o) {
     return o && MASTER_LANGS.indexOf(o.lang) >= 0 ? o.lang : "en";
   }
   function masterFill(t, v) {
-    return t.replace(/\{(\w+)\}/g, function(m, k) {
-      return has(v, k) ? String(v[k]) : m;
-    });
+    return t.replace(/\{(\w+)\}/g, function(m, k) { return has(v, k) ? String(v[k]) : m });
   }
   function masterSay(what, v, o) {
     o = o || {};
-    var la = masterLang(o), W = MASTER_WORDS[la], count2 = typeof o.count === "function" ? o.count : function(n2) {
-      return String(n2);
-    }, li = text(o.list, 80) || W.list;
-    var s = function(n2, forms) {
-      return masterFill(forms[n2 === 1 || la === "fr" && n2 === 0 ? 0 : 1], { n: count2(n2), list: li });
-    };
+    var la = masterLang(o), W = MASTER_WORDS[la], count2 = typeof o.count === "function" ? o.count : function(n2) { return String(n2) }, li = text(o.list, 80) || W.list;
+    var s = function(n2, forms) { return masterFill(forms[n2 === 1 || la === "fr" && n2 === 0 ? 0 : 1], { n: count2(n2), list: li }) };
     if (what === "why") {
       var h = typeof v === "string" ? v : v && v.how;
       return has(W.why, h) ? W.why[h] : "";
@@ -714,9 +696,7 @@
     if (what === "again") {
       v = v || {};
       var parts = [s(arr(v.holds).length, W.holds)];
-      var rights = new Set(arr(v.gone).map(function(p) {
-        return Array.isArray(p) ? p[1] : p;
-      })).size;
+      var rights = new Set(arr(v.gone).map(function(p) { return Array.isArray(p) ? p[1] : p })).size;
       if (rights) parts.push(s(rights, W.goneN));
       if (arr(v.anew).length) parts.push(s(v.anew.length, W.anew));
       if (arr(v.fresh).length) parts.push(s(v.fresh.length, W.fresh));

@@ -2,9 +2,7 @@
 (function() {
   "use strict";
   // apps/bridge/src/index.ts
-  var isHolder = function(x) {
-    return (typeof x === "object" || typeof x === "function") && x !== null;
-  };
+  var isHolder = function(x) { return (typeof x === "object" || typeof x === "function") && x !== null };
   function carry(shared, offered, list) {
     if (!isHolder(shared)) throw new Error("The bridge (".concat(list.from, "): the old shared name is not there."));
     var offers = Object.keys(offered);
@@ -14,9 +12,7 @@
         throw new Error("The bridge (".concat(list.from, '): "').concat(name, '" is not on the list of what existed. The bridge only carries what existed: nothing new is written against it.'));
       }
     }
-    var order = list.carried.slice().sort(function(a, b) {
-      return a.split(".").length - b.split(".").length || (a < b ? -1 : a > b ? 1 : 0);
-    });
+    var order = list.carried.slice().sort(function(a, b) { return a.split(".").length - b.split(".").length || (a < b ? -1 : a > b ? 1 : 0) });
     for (var i2 = 0; i2 < order.length; i2 += 1) hang(shared, offered, list, order[i2]);
   }
   function hang(shared, offered, list, name) {
@@ -38,9 +34,7 @@
   }
 
   // packages/ground-words/src/board-foot-words-three.ts
-  var num = function(v) {
-    return typeof v === "number" && isFinite(v) ? v : 0;
-  };
+  var num = function(v) { return typeof v === "number" && isFinite(v) ? v : 0 };
   var W = {
     en: { now: "Now", aft: "after the board", on: "Decided on", not: "Not decided" },
     fr: { now: "Maintenant", aft: "apr\xE8s le tableau", on: "D\xE9cid\xE9 le", not: "Pas d\xE9cid\xE9" },
@@ -48,9 +42,7 @@
   };
   function boardSays(f, o) {
     o = o || {};
-    var w = W[o.lang] || W.en, fmt = typeof o.fmt === "function" ? o.fmt : function(v) {
-      return String(Math.round(v));
-    }, ch = num(f && f.after) - num(f && f.now);
+    var w = W[o.lang] || W.en, fmt = typeof o.fmt === "function" ? o.fmt : function(v) { return String(Math.round(v)) }, ch = num(f && f.after) - num(f && f.now);
     return w.now + " " + fmt(num(f && f.now)) + " \xB7 " + w.aft + " " + fmt(num(f && f.after)) + ", " + (ch > 0 ? "+" : ch < 0 ? "\u2212" : "") + fmt(Math.abs(ch)) + " \xB7 " + (o.at ? w.on + " " + o.at : w.not);
   }
 

@@ -2,9 +2,7 @@
 (function() {
   "use strict";
   // apps/bridge/src/index.ts
-  var isHolder = function(x) {
-    return (typeof x === "object" || typeof x === "function") && x !== null;
-  };
+  var isHolder = function(x) { return (typeof x === "object" || typeof x === "function") && x !== null };
   function carry(shared, offered, list) {
     if (!isHolder(shared)) throw new Error("The bridge (".concat(list.from, "): the old shared name is not there."));
     var offers = Object.keys(offered);
@@ -14,9 +12,7 @@
         throw new Error("The bridge (".concat(list.from, '): "').concat(name, '" is not on the list of what existed. The bridge only carries what existed: nothing new is written against it.'));
       }
     }
-    var order = list.carried.slice().sort(function(a, b) {
-      return a.split(".").length - b.split(".").length || (a < b ? -1 : a > b ? 1 : 0);
-    });
+    var order = list.carried.slice().sort(function(a, b) { return a.split(".").length - b.split(".").length || (a < b ? -1 : a > b ? 1 : 0) });
     for (var i2 = 0; i2 < order.length; i2 += 1) hang(shared, offered, list, order[i2]);
   }
   function hang(shared, offered, list, name) {
@@ -70,27 +66,15 @@
   }
 
   // packages/ground-words/src/brand-names-words-colours.ts
-  var round = function(x) {
-    return Number(fixed(x, 0));
-  };
+  var round = function(x) { return Number(fixed(x, 0)) };
   var HEX = /^#[0-9A-Fa-f]{6}$/;
   var COLOURS = ["brand", "strong", "ink", "deep", "title", "titleOnDark"];
-  var rgbOf = function(h) {
-    return [1, 3, 5].map(function(i) {
-      return parseInt(h.slice(i, i + 2), 16);
-    });
-  };
-  var hexOf = function(c) {
-    return "#" + c.map(function(v) {
-      var k = Math.max(0, Math.min(255, Math.trunc(round(v))));
-      return (k < 16 ? "0" : "") + k.toString(16).toUpperCase();
-    }).join("");
-  };
-  var mix = function(c, to, share) {
-    return c.map(function(a, i) {
-      return a + (to[i] - a) * share;
-    });
-  };
+  var rgbOf = function(h) { return [1, 3, 5].map(function(i) { return parseInt(h.slice(i, i + 2), 16) }) };
+  var hexOf = function(c) { return "#" + c.map(function(v) {
+    var k = Math.max(0, Math.min(255, Math.trunc(round(v))));
+    return (k < 16 ? "0" : "") + k.toString(16).toUpperCase();
+  }).join("") };
+  var mix = function(c, to, share) { return c.map(function(a, i) { return a + (to[i] - a) * share }) };
   function luminance(c) {
     var lin = function(v) {
       v /= 255;
@@ -126,9 +110,7 @@
     return out;
   }
   function coloursCss(c, on, lit, strongLit) {
-    var t = function(h) {
-      return rgbOf(h).join(",");
-    };
+    var t = function(h) { return rgbOf(h).join(",") };
     var key = hexOf(darken(rgbOf(c.brand), 3.2));
     return ":root,:host{--brand:" + c.brand + ";--brand-rgb:" + t(c.brand) + ";--brand-strong:" + c.strong + ";--brand-strong-rgb:" + t(c.strong) + ";--brand-ink:" + c.ink + ";--brand-deep:" + c.deep + ";--brand-deep-rgb:" + t(c.deep) + ";--brand-title:" + c.title + ";--brand-title-dark:" + c.titleOnDark + ";--brand-key:" + key + ";--brand-key-rgb:" + t(key) + ";--on-acc:" + on + ";--brand-lit:" + lit + ";--brand-lit-rgb:" + t(lit) + ";--brand-strong-lit:" + strongLit + "}";
   }
@@ -137,9 +119,7 @@
     var t = String(text).trim();
     if (t.charAt(0) === "#") {
       var h = t.slice(1);
-      if (h.length === 3 || h.length === 4) h = h.split("").map(function(c) {
-        return c + c;
-      }).join("");
+      if (h.length === 3 || h.length === 4) h = h.split("").map(function(c) { return c + c }).join("");
       return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16), h.length === 8 ? parseInt(h.slice(6, 8), 16) / 255 : 1];
     }
     var p = (t.match(new RegExp(NUMBER, "g")) || []).map(Number);
@@ -156,14 +136,10 @@
     if (!v || typeof v !== "object" || Array.isArray(v)) return null;
     var b = v;
     if (typeof b.brand !== "string" || !HEX.test(b.brand)) return null;
-    var f = function(x) {
-      return typeof x === "string" && /^[^"\\;:<>{}()\/\u0000-\u001f]{1,60}$/.test(x) ? x : "";
-    }, lg = b.lg;
+    var f = function(x) { return typeof x === "string" && /^[^"\\;:<>{}()\/\u0000-\u001f]{1,60}$/.test(x) ? x : "" }, lg = b.lg;
     return { brand: b.brand.toUpperCase(), heading: f(b.heading), body: f(b.body), lg: lg >= 0 && lg < 8 && lg === Math.floor(lg) ? lg : -1 };
   }
-  var companyWord = function(v) {
-    return typeof v === "string" && v.replace(/\s+/g, " ").trim() ? v.replace(/\s+/g, " ").trim().slice(0, 80) : "";
-  };
+  var companyWord = function(v) { return typeof v === "string" && v.replace(/\s+/g, " ").trim() ? v.replace(/\s+/g, " ").trim().slice(0, 80) : "" };
   function plural(one, lang) {
     if (!one) return one;
     var last = one.charAt(one.length - 1), low = one.toLowerCase();
@@ -173,9 +149,7 @@
     if (/[^aeiou]y$/.test(low)) return one.slice(0, -1) + "ies";
     return one + (/(s|x|z|ch|sh)$/.test(low) ? "es" : "s");
   }
-  var termWord = function(v) {
-    return typeof v === "string" ? v.replace(/[<>{}]/g, " ").replace(/\s+/g, " ").trim().slice(0, 60) : "";
-  };
+  var termWord = function(v) { return typeof v === "string" ? v.replace(/[<>{}]/g, " ").replace(/\s+/g, " ").trim().slice(0, 60) : "" };
   function forms(v, lang) {
     if (typeof v === "string") v = { one: v };
     if (!v || typeof v !== "object") return null;
@@ -197,12 +171,8 @@
   var OPS = ["team", "projects", "chrs", "run"];
   function opsBlocks(given) {
     if (!Array.isArray(given)) return null;
-    var out = [], used = {}, line2 = function(s) {
-      return s.replace(/[<>{}]/g, " ").replace(/\s+/g, " ").trim();
-    };
-    var slug = function(s) {
-      return s.replace(/^-+|-+$/g, "");
-    };
+    var out = [], used = {}, line2 = function(s) { return s.replace(/[<>{}]/g, " ").replace(/\s+/g, " ").trim() };
+    var slug = function(s) { return s.replace(/^-+|-+$/g, "") };
     var own = 0;
     given.forEach(function(v) {
       if (typeof v === "string") {

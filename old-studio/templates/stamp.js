@@ -2,9 +2,7 @@
 (function() {
   "use strict";
   // apps/bridge/src/index.ts
-  var isHolder = function(x) {
-    return (typeof x === "object" || typeof x === "function") && x !== null;
-  };
+  var isHolder = function(x) { return (typeof x === "object" || typeof x === "function") && x !== null };
   function carry(shared, offered, list) {
     if (!isHolder(shared)) throw new Error("The bridge (".concat(list.from, "): the old shared name is not there."));
     var offers = Object.keys(offered);
@@ -14,9 +12,7 @@
         throw new Error("The bridge (".concat(list.from, '): "').concat(name, '" is not on the list of what existed. The bridge only carries what existed: nothing new is written against it.'));
       }
     }
-    var order = list.carried.slice().sort(function(a, b) {
-      return a.split(".").length - b.split(".").length || (a < b ? -1 : a > b ? 1 : 0);
-    });
+    var order = list.carried.slice().sort(function(a, b) { return a.split(".").length - b.split(".").length || (a < b ? -1 : a > b ? 1 : 0) });
     for (var i2 = 0; i2 < order.length; i2 += 1) hang(shared, offered, list, order[i2]);
   }
   function hang(shared, offered, list, name) {
@@ -39,21 +35,15 @@
 
   // packages/ground-figures/src/stamp.ts
   var MON = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-  var two = function(n2) {
-    return (n2 < 10 ? "0" : "") + n2;
-  };
+  var two = function(n2) { return (n2 < 10 ? "0" : "") + n2 };
   function rows(list, now) {
     var had = {};
-    return (Array.isArray(list) ? list : []).map(function(x) {
-      return { d: new Date(x && x.at ? x.at : NaN), name: String(x && x.name || "") };
-    }).filter(function(x) {
+    return (Array.isArray(list) ? list : []).map(function(x) { return ({ d: new Date(x && x.at ? x.at : NaN), name: String(x && x.name || "") }) }).filter(function(x) {
       var k = x.name + "|" + +x.d;
       if (isNaN(+x.d) || +x.d <= 0 || had[k]) return false;
       had[k] = 1;
       return true;
-    }).sort(function(a, b) {
-      return +b.d - +a.d;
-    }).map(function(x) {
+    }).sort(function(a, b) { return +b.d - +a.d }).map(function(x) {
       var d = x.d;
       return { t: d.getDate() + " " + MON[d.getMonth()] + (d.getFullYear() === now.getFullYear() ? "" : " " + d.getFullYear()) + ", " + two(d.getHours()) + ":" + two(d.getMinutes()), name: x.name };
     });

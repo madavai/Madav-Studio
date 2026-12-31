@@ -2,9 +2,7 @@
 (function() {
   "use strict";
   // apps/bridge/src/index.ts
-  var isHolder = function(x) {
-    return (typeof x === "object" || typeof x === "function") && x !== null;
-  };
+  var isHolder = function(x) { return (typeof x === "object" || typeof x === "function") && x !== null };
   function carry(shared, offered, list) {
     if (!isHolder(shared)) throw new Error("The bridge (".concat(list.from, "): the old shared name is not there."));
     var offers = Object.keys(offered);
@@ -14,9 +12,7 @@
         throw new Error("The bridge (".concat(list.from, '): "').concat(name, '" is not on the list of what existed. The bridge only carries what existed: nothing new is written against it.'));
       }
     }
-    var order = list.carried.slice().sort(function(a, b) {
-      return a.split(".").length - b.split(".").length || (a < b ? -1 : a > b ? 1 : 0);
-    });
+    var order = list.carried.slice().sort(function(a, b) { return a.split(".").length - b.split(".").length || (a < b ? -1 : a > b ? 1 : 0) });
     for (var i2 = 0; i2 < order.length; i2 += 1) hang(shared, offered, list, order[i2]);
   }
   function hang(shared, offered, list, name) {
@@ -82,25 +78,13 @@
   function lessIsBetter(name) {
     var s = " " + String(name || "").toLowerCase().replace(/[(\[].*?[)\]]/g, " ").replace(/[^a-z\u00e0-\u00ff\u00b0]+/g, " ").trim() + " ";
     s = s.replace(STOP, " ");
-    var words = function(x) {
-      return x.split(" ").filter(function(w) {
-        return w && !COUNT[w];
-      });
-    };
+    var words = function(x) { return x.split(" ").filter(function(w) { return w && !COUNT[w] }) };
     var of = /^(.*?)\s(?:of|de|du|des|del|d)\s(.*)$/.exec(s), l = of ? words(of[1]) : words(s);
     if (of && !l.length) return lessIsBetter(of[2]);
     if (!l.length) return false;
-    if (l.some(function(w) {
-      return GOOD[w];
-    })) return false;
-    if (l.some(function(w) {
-      return OWN[w];
-    })) return l.some(function(w) {
-      return ANY[w];
-    });
-    return !!(LAST[l[l.length - 1]] || FIRST[l[0]] || l.some(function(w) {
-      return ANY[w];
-    }));
+    if (l.some(function(w) { return GOOD[w] })) return false;
+    if (l.some(function(w) { return OWN[w] })) return l.some(function(w) { return ANY[w] });
+    return !!(LAST[l[l.length - 1]] || FIRST[l[0]] || l.some(function(w) { return ANY[w] }));
   }
 
   // apps/bridge/src/carried/views/lib/widgets-plot-whether-less-measure.ts

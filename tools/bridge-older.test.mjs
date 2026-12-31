@@ -1,8 +1,12 @@
 // A made script written in the older words (tools/bridge-older.mjs): what is rewritten answers as before, and what may not be is refused, never guessed.
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
 import { test } from 'node:test';
+import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
-import { plain, program } from './bridge-older.mjs';
+import { transform } from 'esbuild';
+import { OLDER, plain, program } from './bridge-older.mjs';
 
 const answer = (text) => JSON.stringify(vm.runInNewContext(text));
 const whole = (body) => `(function() {\n  "use strict";\n${body}\n})()`;
@@ -38,6 +42,48 @@ test('a name with nothing in it, made anew in each round or in another block, ho
   assert.equal(got.why, null);
   assert.equal(answer(got.text), '[true,true,true,1,true]');
   assert.equal(answer(blindly(text)), '[true,false,false,1,false]', 'the blind rewriting is wrong here');
+});
+
+test('an arrow is written as a function on the line it stood on, and answers as before', () => {
+  const text = whole('  const twice = (x) => x * 2, none = () => {\n    return 0;\n  };\n  const made = [1, 2].map((x) => ({ x: x, both: [x].map((y) => y + x) }));\n  const pick = made.length ? (a, b) => a + b : (a) => a;\n  return [twice(3), none(), made, pick(1, 2), [3, 1, 2].sort((a, b) => a - b), ((q) => q)(7), twice.name, twice.length];');
+  const got = plain(text);
+  assert.equal(got.why, null);
+  assert.equal(answer(got.text), answer(text));
+  assert.equal(answer(text), '[6,0,[{"x":1,"both":[2]},{"x":2,"both":[4]}],3,[1,2,3],7,"twice",1]');
+  assert.match(got.text, /var twice = function\(x\) \{ return x \* 2 \}, none = function\(\) \{\n {4}return 0;\n {2}\};/);
+  assert.equal(got.text.split('\n').length, text.split('\n').length);
+  // What an older check looks for on one line, with no end of a statement between: it still stands on one (old-studio/tests/test_grid.py and others).
+  const pasted = plain(whole('  const rows = clipboardData.getData("text").split("\\n").map((l) => l.split("\\t"));\n  h("input", { oninput: (e) => put(e), "data-r": 1, "data-c": 2 });')).text;
+  assert.match(pasted, /clipboardData[^\n]{0,400}\.split\("\\t"\)/);
+  assert.match(pasted, /"input"[^;\n]{0,200}"data-r"[^;\n]{0,80}"data-c"/);
+});
+
+test('an arrow that asks for what the function round it has, and a line that begins with one, are refused', () => {
+  const body = '  const o = { n: 1, of: function() { return [1].map((x) => x + this.n); } };\n  return o.of();';
+  assert.equal(answer(whole(body)), '[2]');
+  refused(body, /^line 3: an arrow asks for "this"$/);
+  refused('  const f = function() { return [1].map((x) => x + arguments.length); };\n  return f(1, 2);', /an arrow asks for "arguments"/);
+  refused('  (a) => a;', /a line that begins with an arrow/);
+  refused('  (a) => a, 1;', /a line that begins with an arrow/);
+  const inside = plain(whole('  const o = { n: 1, of: function() { return [1].map((x) => function() { return this === o ? x : 0; })[0](); } };\n  return o.of();'));
+  assert.equal(inside.why, null, 'a function inside an arrow has its own');
+  assert.equal(answer(inside.text), '0');
+});
+
+test('the referee: the builder writes the arrows of every file of the parts itself, and it is the same program', async () => {
+  const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+  const files = fs.readdirSync(path.join(root, 'packages'), { recursive: true }).filter((f) => /^[\w-]+[\\/]src[\\/].*\.ts$/.test(f));
+  let same = 0, arrows = 0;
+  for (const f of files) {
+    const source = (await transform(fs.readFileSync(path.join(root, 'packages', f), 'utf8'), { loader: 'ts', target: 'es2023' })).code
+      .replace(/^export (?=(?:const|let|var|function)\b)/gm, '').replace(/^(?:import|export)\b(?: \w+,?)?(?: \{[^}]*\}| \* as \w+)?(?: from)? ?(?:"[^"]*")?[^;]*;/gm, '');
+    const write = async (supported) => plain((await transform(source, { target: 'es2023', supported })).code);
+    const [ours, theirs] = [await write(OLDER), await write({ ...OLDER, arrow: false })];
+    if (ours.why || theirs.why) continue;      // left long: held by apps/bridge/test/shortened.test.ts
+    assert.equal(program(ours.text), program(theirs.text), f);
+    same += 1; arrows += (source.match(/=>/g) ?? []).length;
+  }
+  assert.ok(same > 40 && arrows > 100, `only ${same} files with ${arrows} arrows were compared`);
 });
 
 test('names taken out of a plain name: one by one, in their order, and only where that name keeps its value', () => {
@@ -119,7 +165,7 @@ test('a name made in the middle of a switch, and a labelled block, are refused',
 });
 
 test('whatever there is no rule for is refused: nothing is passed over', () => {
-  for (const body of ['  const f = (a) => a;', '  const t = `a${1}`;', '  const t = `a`;', '  const a = 1, o = { a };', '  const o = { f() {} };', '  const k = "a", o = { [k]: 1 };', '  const f = function*() {};', '  const f = async function() {};',
+  for (const body of ['  const f = async (a) => a;', '  const f = (a = 1) => a;', '  const f = (...a) => a;', '  const f = ({ a }) => a;', '  const t = `a${1}`;', '  const t = `a`;', '  const a = 1, o = { a };', '  const o = { f() {} };', '  const k = "a", o = { [k]: 1 };', '  const f = function*() {};', '  const f = async function() {};',
     '  const f = async function() { for await (const x of []) x; };', '  for (const x of [1]) x;', '  const a = [...[1]];', '  class A {}', '  const A = class {};', '  const f = function(a = 1) {};', '  const f = function(...a) {};', '  const f = function({ a }) {};',
     '  let a, b;\n  [a, b] = [1, 2];', '  let a;\n  ({ a } = { a: 1 });', '  const a = null;\n  return a?.b;', '  const a = null ?? 1;', '  const a = 2 ** 3;', '  let a = null;\n  a ||= 1;', '  const a = 1n;', '  let o = {};\n  for (o.k in { a: 1 });', '  debugger;', '  try { } catch ({ message }) { }']) {
     vm.runInNewContext(`(function() { ${whole(body.replace(/^ {2}debugger/, '  if (0) debugger'))} })`);      // each is a script a browser reads

@@ -2,9 +2,7 @@
 (function() {
   "use strict";
   // apps/bridge/src/index.ts
-  var isHolder = function(x) {
-    return (typeof x === "object" || typeof x === "function") && x !== null;
-  };
+  var isHolder = function(x) { return (typeof x === "object" || typeof x === "function") && x !== null };
   function carry(shared, offered, list) {
     if (!isHolder(shared)) throw new Error("The bridge (".concat(list.from, "): the old shared name is not there."));
     var offers = Object.keys(offered);
@@ -14,9 +12,7 @@
         throw new Error("The bridge (".concat(list.from, '): "').concat(name, '" is not on the list of what existed. The bridge only carries what existed: nothing new is written against it.'));
       }
     }
-    var order = list.carried.slice().sort(function(a, b) {
-      return a.split(".").length - b.split(".").length || (a < b ? -1 : a > b ? 1 : 0);
-    });
+    var order = list.carried.slice().sort(function(a, b) { return a.split(".").length - b.split(".").length || (a < b ? -1 : a > b ? 1 : 0) });
     for (var i3 = 0; i3 < order.length; i3 += 1) hang(shared, offered, list, order[i3]);
   }
   function hang(shared, offered, list, name) {
@@ -1356,12 +1352,8 @@
     moved: "The sheet it reads has other rows and columns than when this formula was written. Write the formula again, or bring the version that fits back under Earlier versions.",
     order: "On the page of the sheet it reads these columns do not stand side by side in this order, or one is a column of your own. Write the letters its page shows now, column by column, or name the column by its heading."
   };
-  var rowsSaid = function(n2) {
-    return n2 === 1 ? "1 row" : n2 + " rows";
-  };
-  var colsSaid = function(n2) {
-    return n2 === 1 ? "1 column" : n2 + " columns";
-  };
+  var rowsSaid = function(n2) { return n2 === 1 ? "1 row" : n2 + " rows" };
+  var colsSaid = function(n2) { return n2 === 1 ? "1 column" : n2 + " columns" };
   function fnReasons(at2) {
     return {
       few: function(q) {

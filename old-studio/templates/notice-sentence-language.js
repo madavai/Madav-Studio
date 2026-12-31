@@ -2,9 +2,7 @@
 (function() {
   "use strict";
   // apps/bridge/src/index.ts
-  var isHolder = function(x) {
-    return (typeof x === "object" || typeof x === "function") && x !== null;
-  };
+  var isHolder = function(x) { return (typeof x === "object" || typeof x === "function") && x !== null };
   function carry(shared, offered, list) {
     if (!isHolder(shared)) throw new Error("The bridge (".concat(list.from, "): the old shared name is not there."));
     var offers = Object.keys(offered);
@@ -14,9 +12,7 @@
         throw new Error("The bridge (".concat(list.from, '): "').concat(name, '" is not on the list of what existed. The bridge only carries what existed: nothing new is written against it.'));
       }
     }
-    var order = list.carried.slice().sort(function(a, b) {
-      return a.split(".").length - b.split(".").length || (a < b ? -1 : a > b ? 1 : 0);
-    });
+    var order = list.carried.slice().sort(function(a, b) { return a.split(".").length - b.split(".").length || (a < b ? -1 : a > b ? 1 : 0) });
     for (var i2 = 0; i2 < order.length; i2 += 1) hang(shared, offered, list, order[i2]);
   }
   function hang(shared, offered, list, name) {
@@ -61,17 +57,9 @@
     // (and how a quarter's and a week's short name begins: "Q4 26", "W51 26")
   };
   var FRAME_OF = { spike: "ntSpike", dip: "ntDip", high: "ntHigh", low: "ntLow", breakUp: "ntBreakUp", breakDown: "ntBreakDown" };
-  var isObj = function(v) {
-    return !!v && typeof v === "object" && !Array.isArray(v);
-  };
-  var txt = function(v, n2) {
-    return String(v == null ? "" : v).replace(/[\u0000-\u001f<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, n2);
-  };
-  var fill = function(fr, map) {
-    return String(fr || "").replace(/\{(\w+)\}/g, function(_, k) {
-      return map[k] != null ? String(map[k]) : "";
-    });
-  };
+  var isObj = function(v) { return !!v && typeof v === "object" && !Array.isArray(v) };
+  var txt = function(v, n2) { return String(v == null ? "" : v).replace(/[\u0000-\u001f<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, n2) };
+  var fill = function(fr, map) { return String(fr || "").replace(/\{(\w+)\}/g, function(_, k) { return map[k] != null ? String(map[k]) : "" }) };
   function pct(x, lang) {
     var n2 = Math.round(Math.abs(x) * 100);
     return lang === "fr" ? n2 + "\xA0%" : n2 + "%";
@@ -80,9 +68,7 @@
     if (!x || !isObj(x)) return "";
     var key = FRAME_OF[x.kind || x.k];
     if (!key) return "";
-    var frame = function(k) {
-      return o && o.frames && isObj(o.frames) && typeof o.frames[k] === "string" && o.frames[k] ? o.frames[k] : NOTICE_FRAMES[k];
-    };
+    var frame = function(k) { return o && o.frames && isObj(o.frames) && typeof o.frames[k] === "string" && o.frames[k] ? o.frames[k] : NOTICE_FRAMES[k] };
     var fr = frame(key), g = /^[dwqy]$/.test(x.g) ? x.g : "m";
     var mn = x.m;
     if (x.key && o && typeof o.month === "function") {

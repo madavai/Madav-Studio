@@ -200,7 +200,7 @@ export const droppedOf = (list, c) => c.names.filter((n) => list.names[n] && !as
 
 // A made script is strict, as the old scripts are: what may not be written stops it with an error, and is never passed over without a word. It says so inside
 // its own function, so nothing beside it becomes strict: one script of the page holds several files. (The builder's own switch says it outside.)
-const OPENS = '(function() {\n';
+const OPENS = '(() => {\n';
 function strictly(text, file) {
   if (!text.startsWith(OPENS)) throw new Error(`${file}: the builder no longer begins a script with a function of its own (${JSON.stringify(text.slice(0, 40))}), so it cannot be made strict there.`);
   return `${OPENS}  "use strict";\n${text.slice(OPENS.length)}`;

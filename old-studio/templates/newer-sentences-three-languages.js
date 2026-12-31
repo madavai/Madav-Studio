@@ -2,9 +2,7 @@
 (function() {
   "use strict";
   // apps/bridge/src/index.ts
-  var isHolder = function(x) {
-    return (typeof x === "object" || typeof x === "function") && x !== null;
-  };
+  var isHolder = function(x) { return (typeof x === "object" || typeof x === "function") && x !== null };
   function carry(shared, offered, list) {
     if (!isHolder(shared)) throw new Error("The bridge (".concat(list.from, "): the old shared name is not there."));
     var offers = Object.keys(offered);
@@ -14,9 +12,7 @@
         throw new Error("The bridge (".concat(list.from, '): "').concat(name, '" is not on the list of what existed. The bridge only carries what existed: nothing new is written against it.'));
       }
     }
-    var order2 = list.carried.slice().sort(function(a, b) {
-      return a.split(".").length - b.split(".").length || (a < b ? -1 : a > b ? 1 : 0);
-    });
+    var order2 = list.carried.slice().sort(function(a, b) { return a.split(".").length - b.split(".").length || (a < b ? -1 : a > b ? 1 : 0) });
     for (var i2 = 0; i2 < order2.length; i2 += 1) hang(shared, offered, list, order2[i2]);
   }
   function hang(shared, offered, list, name) {
@@ -517,23 +513,13 @@
   };
   function ways(o) {
     o = o || {};
-    var str = function(v) {
-      return String(v);
-    };
-    return { count: typeof o.count === "function" ? o.count : str, figure: typeof o.figure === "function" ? o.figure : function(_, v) {
-      return String(v);
-    } };
+    var str = function(v) { return String(v) };
+    return { count: typeof o.count === "function" ? o.count : str, figure: typeof o.figure === "function" ? o.figure : function(_, v) { return String(v) } };
   }
   function newerSay(f, o) {
     if (!f || KINDS.indexOf(f.kind) < 0) return null;
-    var w = ways(o), own = function(t) {
-      return { own: String(t) };
-    }, n2 = own(w.count(f.n)), many = function(k) {
-      return ONE[k][f.n === 1 ? 0 : 1];
-    };
-    var fig = function(v) {
-      return own(w.figure(f.key, v));
-    }, out = { text: [], sub: [] };
+    var w = ways(o), own = function(t) { return ({ own: String(t) }) }, n2 = own(w.count(f.n)), many = function(k) { return ONE[k][f.n === 1 ? 0 : 1] };
+    var fig = function(v) { return own(w.figure(f.key, v)) }, out = { text: [], sub: [] };
     if (f.kind === "total") {
       out.text = [own(f.label), ": ", "the total moved from ", fig(f.was), " to ", fig(f.now)];
       if (f.had !== f.has) out.sub = ["The rows went from ", own(w.count(f.had)), " to ", own(w.count(f.has))];
