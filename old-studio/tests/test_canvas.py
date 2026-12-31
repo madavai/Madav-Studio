@@ -200,7 +200,7 @@ class Canvas(unittest.TestCase):
         j = canvas.index("G.PORTAL.canvas.points = points;", i)
         self.assertLess(canvas.rindex("/*app<*/", 0, i), i)
         self.assertLess(j, canvas.index("/*>app*/", j))
-        code = "\n".join(line for line in canvas[i:j].split("\n") if not line.strip().startswith("//"))
+        code = "\n".join(line for line in (canvas[i:j] + (ROOT.parent / "packages" / "ground-reading" / "src" / "forms-drawing-file-read.ts").read_text(encoding="utf-8")).split("\n") if not line.strip().startswith("//"))
         self.assertNotRegex(code, r"\b(themes?|slides?|canvas|decks?|logo|tables?|title|document|window|PORTAL|require|import)\b")
         self.assertEqual(re.findall(r"#[0-9A-Fa-f]{6}\b", code), [])
         editor = parts.read("editor.js")
@@ -435,7 +435,7 @@ class Canvas(unittest.TestCase):
         self.assertIn('{ k: "sort", by: [{ c: c, down: !!down }] }', editor)
         self.assertNotRegex(editor, r"function tb(Sum|Total|Format|Series)\(")            # the screen keeps no rule of its own for a total, a format or a series
         # no currency's sign is typed: the app's one rule gives it (a sign that is no currency's stands in where none is given)
-        for text in (canvas, rules, *(p.read_text(encoding="utf-8") for p in sorted((ROOT.parent / "packages").glob("ground-*/src/cells*.ts"))), (ROOT.parent / "packages" / "ground-formulas" / "src" / "formula.ts").read_text(encoding="utf-8"), editor, pptx):
+        for text in (canvas, rules, *(p.read_text(encoding="utf-8") for p in sorted((ROOT.parent / "packages").glob("ground-*/src/cells*.ts"))), *(p.read_text(encoding="utf-8") for p in sorted((ROOT.parent / "packages").glob("ground-reading/src/*.ts"))), (ROOT.parent / "packages" / "ground-formulas" / "src" / "formula.ts").read_text(encoding="utf-8"), editor, pptx):
             self.assertEqual(re.findall("[\u20ac\u00a3\u00a5]", text), [])
         self.assertIn("ask.page.sign()()", rules)
         self.assertIn("sign: function () { return G.PORTAL.sign; }", canvas)

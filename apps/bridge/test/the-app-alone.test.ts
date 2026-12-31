@@ -36,7 +36,7 @@ test('the script is in no list of what a downloaded file carries, and its tag do
 });
 test('no text of these rules stands in what a file carries, nor a sentence they alone say', () => {
   const carried = inFile + read('cells-table-rules.js'), text = read(made), names = [...text.matchAll(/^ {4}function (\w+)\(/gm)].map((x) => x[1]!); assert.ok(names.length > 140);
-  assert.doesNotMatch(inFile, /cutCellsAppAlone|cellsAppAlone/); assert.deepEqual(names.filter((n) => new RegExp(`\\bfunction ${n}\\(`).test(read('cells-table-rules.js').replace(/\n {2}\/\/ packages\/ground-formulas\/src\/formula\.ts\n[\s\S]*?(?=\n {2}\/\/ packages\/)/, '')) && !/\d$/.test(n)), []);
+  assert.doesNotMatch(inFile, /cutCellsAppAlone|cellsAppAlone/); assert.deepEqual(names.filter((n) => new RegExp(`\\bfunction ${n}\\(`).test(read('cells-table-rules.js').replace(/\n {2}\/\/ packages\/ground-(?:formulas\/src\/formula|reading\/src\/formula-language-workbook-writes)\.ts\n[\s\S]*?(?=\n {2}\/\/ packages\/)/g, '')) && !/\d$/.test(n)), []);
   for (const [k, t] of Object.entries(COLUMN_WHY)) assert.ok(text.includes(JSON.stringify(t)) && !carried.includes(t), k); assert.ok(carried.includes(SHEET_WHY.merged!), 'what the sheet itself says goes along');
 });
 test('the sheet answers by the same names as before, in the same order', () => {

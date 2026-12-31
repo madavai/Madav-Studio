@@ -34,3 +34,11 @@ test('a fault while the language is looked for stops no file: it is heard as an 
   try { assert.deepEqual(tongues([{ list: [[0, 0, 'TEXT(A1,"mmmm")', null]], rows: [['mai']], at: [0], n: 1, m: 1 }]), [{ id: 'en', still: [] }]); } finally { Promise.reject = reject; }
   assert.deepEqual([at.host, heard], [{ before: true }, ['a fault']]);
 });
+test('of a long column forty formulas are read for its language, then one for each new answer in words, up to a year of them', () => {
+  const read = (n: number, word: (i: number) => string): number => {
+    let asked = 0; const at: Any = { host: null, read: { RUNS_ON: [[], [], [], []], MON: [], tnum: () => null } };
+    const { tongues } = own.workbookLanguage({ at, come: () => { asked += 1; return { fm: '', ff: 1, why: '' }; }, some: () => false, engine: { MAYBE: /TEXT/, TONGUES: {}, tongue: () => null, fmShift: String } as Any });
+    tongues([{ list: Array.from({ length: n }, (_, i) => [i, 1, `TEXT(A${i + 1},"mmmm")`, null]), rows: Array.from({ length: n }, (_, i) => ['', word(i)]), at: Array.from({ length: n }, (_, i) => i), n, m: 2 }]); return asked;
+  };
+  assert.deepEqual([read(40, () => 'mai'), read(100, () => 'mai'), read(100, (i) => `mai ${i % 50}`), read(500, (i) => `mai ${i}`)], [40, 40, 50, 366]);
+});

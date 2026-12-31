@@ -7,7 +7,7 @@ For whoever moves the next piece of this part (steps 48 and 49), and for the fir
 | Row | Moved | Stays in the old folder, and why | Goes with |
 |---|---|---|---|
 | **1**, `canvas/forms.js`, a drawing file | By hand, whole (`drawingRead`) | Nothing of the row. The rules of a form's points are asked by the drawing of forms too, and are handed in | Step 72, the rest of `forms.js` |
-| **2**, `canvas/tabletools.js`, pasted cells | By hand (`pastedCells`) | The table of 18 names of colours (`CSS_NAMES`): no part may hold a colour, and the shape check is right. It is handed in | Step 77, the rest of `tabletools.js` |
+| **2**, `canvas/tabletools.js`, pasted cells | By hand (`pastedCells`) | The table of 18 names of colours (`CSS_NAMES`): no part may hold a colour, and the shape check is right. It is handed in. The same guard meets it in `packages/object-table/src/`, its home by the plan: that step decides where the table stands | Step 77, the rest of `tabletools.js` |
 | **3**, `deckin.js`, text and web page | By hand, whole (`deckTexts`) | Nothing of the row. `read`, `beautify`, `figures`, `csv` and `pictures` were never of it | Step 105, the rest of `deckin.js` |
 | **4**, `formula.js`, a file's formula taken in | By hand, whole (`fileFormula`) | Nothing of the row. One line that asks both the engine and this piece (`dayNames`) stays with the lines that hang the names | |
 | **5**, `formula.js`, the language of a workbook | By hand, whole (`workbookLanguage`) | Nothing | |
@@ -55,8 +55,10 @@ The links and the workbook's language look at the same object, `AT`: while the l
   `check-cells.mjs` line 63, `tests/test_cells.py` (no second formula engine), `tests/test_srctabs.py` lines 98 and 132, and two of this project's own: `packages/ground-formulas/test/engine-stands-in.ts`, which makes the engine by the old line,
   and `apps/bridge/test/the-app-alone.test.ts`, for a function `found` stands in two parts.
 - **A made script holds several parts now.** A check that leaves the formula engine out of the text of `cells-table-rules.js` leaves this part out too, and then looks at this part's own files by themselves: they are handed `FNS` and `fmTree`, and may make none.
-- **Right, and holding less**: `tests/test_canvas.py` line 204 (the points name no slide and no colour) and line 438 (no sign of a currency), `tests/test_cells.py` lines 39, 136, 211 and 268, `tests/test_opendeck.py` line 34, `tests/test_daycases.py` line 29. Each reads the part's own file too.
+- **Right, and holding less**: `tests/test_canvas.py` line 204 (the points name no slide and no colour) and line 438 (no sign of a currency), `tests/test_cells.py` lines 39, 136, 211, 215 and in `second()`, `tests/test_opendeck.py` line 34, `tests/test_daycases.py` line 29. Each reads the part's own file too.
   They were found by noting every search each check makes in a text that holds a moved line, on both sides (a text that is its own class, and `re` wrapped), and by planting what each forbids: fifteen faults.
+  The review planted more and found four that stayed green: a way of writing a figure decided in a formula's reader, a second rule and a second value of the table in the pasted cells, and a reader the app alone has, carried into every downloaded file.
+  The last is seen by `apps/bridge/test/the-app-alone.test.ts` alone, not by `bridge.mjs --check`: so leave out of what it reads one file, never this whole part.
 - **A line put into a stretch a check cuts out can turn it red**: `test_canvas` reads `forms.js` from `var KINDN` to the line that hangs `points`, and refuses `PORTAL` there. So the drawing's reader is made where it is hung, after that line.
 - **A comparison in a browser says "the same" of a screen that never opened.** The editing screen was "the same" twice, and was the dashboard behind it: `slides.edit` wants `slide-` before the name. Wait for something only that screen has (`#ed-done`), and look at the picture.
 
