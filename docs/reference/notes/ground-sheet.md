@@ -167,3 +167,11 @@ Then it took every `any` away once and gave back only those that were needed. Th
 
 The carried files bring them in from `ground-words` and the old line hands them to the sheet, as it did. `ground-sheet` does not bring them in itself: its kept stories answer with the names of the sentences, and all of them would have become others.
 `colour` ("That is not a colour this sheet can use.") has no French and no Spanish in the app's list: an old fault, held as it is by the test.
+
+### The old checks, and the time
+
+- **40 files in `old-studio/tools/` load the canvas by themselves**: each needs `cells-app-alone.js` right behind `cells-table-rules.js`. `cells.js` makes both halves while it loads, so none stays green with half a sheet.
+- **26 lines in 9 files look into the text the half stood in.** One turned red; the others stayed green and held less. They were found by noting every search a check makes of a text that holds the moved words, on both sides, and by planting in the moved lines what each check forbids.
+  Count only words that stand in the moved half alone: a word the other half has too says "still looked at" when it is not.
+- **A made script writes each sign outside plain letters as a code** (`\u20AC`). A check that looks for such a sign has to read the TypeScript.
+- Two hours by the clock of the commits: 25 minutes from the start to the half and the sentences moved, half an hour to the tests and these notes, an hour and more for the proofs and the old checks.
