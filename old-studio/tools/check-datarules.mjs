@@ -14,7 +14,7 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 let bad = 0; const check = (ok, name, said) => { console.log((ok ? "  ok    " : "  FAIL  ") + name + (ok || !said ? "" : "  (" + said + ")")); if (!ok) bad++; };
 const read = (...p) => fs.readFileSync(path.join(ROOT, ...p), "utf8"), J = JSON.stringify;
 globalThis.window = globalThis; globalThis.PORTAL = {};
-const SRC = read("templates", "datarules.js"), code = SRC.replace(/^\s*\/\/.*$/gm, "");
+const SRC = read("templates", "datarules.js"), code = (SRC + read("..", "packages", "ground-counting", "src", "datarules.ts")).replace(/^\s*\/\/.*$/gm, "");
 new Function(read("templates", "exact.js"))(); new Function(read("templates", "exact.for-ground-counting.js"))();
 new Function(read("templates", "ingest.js"))();
 new Function(read("templates", "profile-findings-facts-said.js") + read("templates", "profile.js"))();
@@ -103,7 +103,7 @@ console.log("  note  the largest sample file's proposed checks: " + took);
 
 // 5. where it stands: it asks the one profile, and the page carries it once, after the profile, between the app's marks
 const SH = read("templates", "shell.html"), at = SH.indexOf("/*@include datarules.js*/");
-check(/P\.profile\.empty/.test(code) && /P\.profile\.form/.test(code) && !/EMPTYNAME|localeCompare|\.of\(/.test(code), "the names that say nothing and a value's shape are the profile's alone; no profile is worked out here (it is handed in)");
+check(/P\.profile\.empty/.test(code) && /P\.profile\.form/.test(code) && /ask\.empty\(\)/.test(code) && /ask\.form\(\)/.test(code) && !/EMPTYNAME|localeCompare|\.of\(/.test(code), "the names that say nothing and a value's shape are the profile's alone; no profile is worked out here (it is handed in)");
 check(at > SH.indexOf("/*@include profile.js*/") && at < SH.indexOf("/*@include views/data.js*/") && SH.split("/*@include datarules.js*/").length === 2 && SRC.indexOf("/*app<*/") < SRC.indexOf("(function () {") && /\}\)\(\);\n\/\*>app\*\/\n$/.test(SRC), "the page carries the checks' rules once, after the profile and before the data page, the whole part between the app's marks (not in a downloaded file)");
 
 console.log(bad ? "\n" + bad + " failed" : "\nall passed");

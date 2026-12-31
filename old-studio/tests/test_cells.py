@@ -48,7 +48,7 @@ class Cells(unittest.TestCase):
             self.assertRegex(t, r"function %s\([^)]*\) \{ return FORMULA\.\w+\(" % name, "%s is a thin call of PORTAL.formula" % name)
 
     def test_no_second_formula_engine(self):
-        for f in ("templates/cells.js", "templates/grid.js", "templates/gridsheet.js", "templates/sources.js", "../packages/ground-counting/src/sources-columns-changes-headings.ts", "../packages/ground-formulas/src/sources-workbook-formulas.ts", "templates/sources-columns-changes-headings.js", "templates/profile.js"):
+        for f in ("templates/cells.js", "templates/grid.js", "templates/gridsheet.js", "templates/sources.js", "../packages/ground-counting/src/sources-columns-changes-headings.ts", "../packages/ground-formulas/src/sources-workbook-formulas.ts", "templates/sources-columns-changes-headings.js", "templates/profile.js", "../packages/ground-counting/src/profile.ts", "templates/profile-findings-facts-said.js"):
             t = code(read(*f.split("/"))) + (RULES + code(read("templates", "cells-table-rules.js")) if f == "templates/cells.js" else "")
             self.assertFalse(re.search(r"\bFNS\s*=|function fmTree|function tcalc", t), "%s holds a formula engine of its own" % f)
         self.assertIn("PORTAL.formula", code(read("templates", "cells.js")))

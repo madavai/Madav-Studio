@@ -15,7 +15,7 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 let bad = 0; const check = (ok, name, said) => { console.log((ok ? "  ok    " : "  FAIL  ") + name + (ok || !said ? "" : "  (" + said + ")")); if (!ok) bad++; };
 const read = (...p) => fs.readFileSync(path.join(ROOT, ...p), "utf8"), S = JSON.stringify;
 globalThis.window = globalThis; globalThis.PORTAL = {};
-const SRC = read("templates", "judge.js"), code = SRC.replace(/^\s*\/\/.*$/gm, "").replace(/\s+\/\/ .*$/gm, "");
+const SRC = read("templates", "judge.js"), code = (SRC + read("..", "packages", "ground-counting", "src", "judge.ts")).replace(/^\s*\/\/.*$/gm, "").replace(/\s+\/\/ .*$/gm, "");
 for (const f of ["exact.js", "exact.for-ground-counting.js", "ingest.js", "profile-findings-facts-said.js", "profile.js", "watch.js", "sources-columns-changes-headings.js", "sources.js", "phrase.js"]) new Function(read("templates", f))();
 new Function(read("templates", "judge-rule-sentence-read.js") + SRC)();
 const J = PORTAL.judge, PR = PORTAL.profile, IN = PORTAL.ingest, SO = PORTAL.sources;
@@ -374,7 +374,7 @@ console.log("  note  the largest sample file: " + took);
 const SH = read("templates", "shell.html");
 check(SH.indexOf("judge.js") < 0 && !fs.readdirSync(path.join(ROOT, "templates", "views")).concat(fs.readdirSync(path.join(ROOT, "templates", "shell"))).some((f) => /\.js$/.test(f) && /PORTAL\.judge|P\.judge/.test(fs.readFileSync(fs.existsSync(path.join(ROOT, "templates", "views", f)) ? path.join(ROOT, "templates", "views", f) : path.join(ROOT, "templates", "shell", f), "utf8"))),
   "rules built, screen to come: no page reads the part yet, so the app is byte for byte what it was (the screen's step puts it into the page and takes this line away)");
-check(SRC.indexOf("/*app<*/") < SRC.indexOf("(function () {") && /\}\)\(\);\n\/\*>app\*\/\n$/.test(SRC) && /P\.sources\.linkable\(/.test(code) && /P\.sources\.header\(/.test(code) && /P\.sources\.tidy\(/.test(code) && /S\.heads\(/.test(code) && /P\.profile\.empty/.test(code) && /PH\.words\(/.test(code)
+check(SRC.indexOf("/*app<*/") < SRC.indexOf("(function () {") && /\}\)\(\);\n\/\*>app\*\/\n$/.test(SRC) && /tidy: S\.tidy, header: S\.header, heads: S\.heads, dayAt: S\.dayAt, linkable: S\.linkable/.test(SRC) && /ask\.sources\(\)\.linkable\(/.test(code) && /ask\.sources\(\)\.header\(/.test(code) && /ask\.sources\(\)\.tidy\(/.test(code) && /S\.heads\(/.test(code) && /P\.profile\.empty/.test(SRC) && /ask\.empty\(\)/.test(code) && /PH\.words\(/.test(code)
   && !/P\.recipes|P\.datarules|EMPTYNAME|normalize\(/.test(code) && !/function (header|tidy|linkable|stem|words)\b[^{]*\{(?! return P\.)/.test(code),
   "the whole part stands between the app's marks; what can be joined, a header as it is compared, a name as it is kept, a name that says nothing and a sentence's words are asked of the one rule each has (PORTAL.sources, PORTAL.profile, PORTAL.phrase), never written a second time; it is neither the checks nor the slides' recipes");
 

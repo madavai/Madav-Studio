@@ -11,9 +11,9 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 let bad = 0, n = 0; const check = (ok, name, said) => { n++; console.log((ok ? "  ok    " : "  FAIL  ") + name + (ok || said === undefined ? "" : "  (" + said + ")")); if (!ok) bad++; };
 const read = (...p) => fs.readFileSync(path.join(ROOT, ...p), "utf8"), J = JSON.stringify;
 globalThis.window = globalThis; globalThis.PORTAL = {};
-const SRC = read("templates", "newer.js"), code = SRC.replace(/^\s*\/\/.*$/gm, "");
+const SRC = read("templates", "newer.js"), code = (SRC + read("..", "packages", "ground-counting", "src", "newer.ts") + read("templates", "newer-sentences-three-languages.js")).replace(/^\s*\/\/.*$/gm, "");
 for (const f of ["exact.js", "exact.for-ground-counting.js", "ingest.js", "profile-findings-facts-said.js", "profile.js", "sources-columns-changes-headings.js", "sources.js", "versions-rows-columns-two.js", "versions.js"]) new Function(read("templates", f))();
-new Function("PORTAL", read("templates", "views", "lib", "widgets", "ledger.js"))(PORTAL);
+new Function("PORTAL", read("templates", "views", "lib", "widgets-ledger-figure-asked-once.js") + read("templates", "views", "lib", "widgets", "ledger.js"))(PORTAL);
 new Function(read("templates", "newer-sentences-three-languages.js") + SRC)();
 const N = PORTAL.newer, F = PORTAL.profile, S = PORTAL.sources, V = PORTAL.versions, IN = PORTAL.ingest, LG = PORTAL.ledger;
 const file = async (text) => (await IN.any("orders.csv", new TextEncoder().encode(text))).data;
@@ -206,7 +206,7 @@ check(hundred.finds.length === 80 && hundred.finds[79].n === 80, "80 findings at
 
 // ---- 6. where it stands: one way to compare, every fact the profile's, not yet read by the page
 check(/V\.match\(/.test(code) && /V\.rowKey\(/.test(code) && /V\.changed\(/.test(code) && /S\.cells\(/.test(code) && /S\.labelled\(/.test(code), "the columns, a row's words, its key and the rows by what they hold are asked of the versions' and the sources' rules");
-check(/F\.one\(/.test(code) && /F\.more\(/.test(code) && /F\.rows\(/.test(code) && /F\.alike\(/.test(code) && /F\.id\(/.test(code) && /P\.ledger\.twice\(/.test(code) && !/toPrecision|0\.75|header\(|new Set\(\)|JSON\.stringify/.test(code),
+check(/F\.one\(/.test(code) && /F\.more\(/.test(code) && /F\.rows\(/.test(code) && /F\.alike\(/.test(code) && /F\.id\(/.test(code) && /P\.ledger\.twice\b/.test(code) && /ask\.twice\(\)/.test(code) && !/toPrecision|0\.75|header\(|new Set\(\)|JSON\.stringify/.test(code),
   "the facts are asked of the one profile: a column's values, Far off, the rows it names, Look-alikes, the column that names its rows; the rows a second time of the ledger; no such rule is written here");
 check(read("templates", "shell.html").indexOf("newer.js") < 0, "not yet read by the page: its screen is a step of its own");
 

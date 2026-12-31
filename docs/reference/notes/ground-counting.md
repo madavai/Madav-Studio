@@ -215,11 +215,14 @@ The program refused eight of the ten, and would have carried `profile.js` and `d
 ### What the next one has to know
 
 - **Seven pieces joined the made script of words their old file already asked for** (`pivot-said-sentences.js` and the like), as step 44 did. So no check needed a line to load them, and the page has no script more. The three others are made scripts inside a tag that was there.
+  Both parts' names hang under one name of the bridge, and the two parts do not bring each other in. So such a made script goes only when its old file asks for neither: the step that takes the cleaners (59, 60) moves the old file's last lines, and only then does the carried file split in two, each part bringing its own.
 - **Words of `ground-words` are handed in, and only their types are brought in** (`import type * as Words`). Bringing in one word itself gave a letter of every made script of this part another name (`n` became `n2`): 15 scripts no row touched were others.
 - **`ledger.js` could not come back under its own name.** The canvas in a downloaded dashboard asks for the ledger and counts a small drawing where there is one; that file never had one. `bridge.mjs --check` was red, and right. The old line that hangs it stays, and the file goes without, as before.
 - **What stands between the marks of a downloaded file**: `profile.js` leaves out its card's half there, and `worded` with it, which the other half asks for an empty figure. So the old page stopped there in such a file ("worded is not defined"), and stops there now ("ask.worded is not a function"). It is handed in inside the marks.
 - **Never strict before**: `filters.js`, `pivot.js`, `ledger.js`, `columns.js`. Asked again with everything frozen, none answers otherwise: they write to what they made themselves.
 - **A new name for the bridge's list**: hang it once from a stand-in under the made script's name (`PORTAL.cutX = { … }`), `node tools/bridge.mjs --write`, take the stand-in away, put the carried file there, and write again. The list then grows by those names and nothing else.
+- **To show that the same things are frozen**, give the old ledger and the new one the same random work and compare each object they hand out: frozen or not, a write refused or not, the same object or a new one. Break the new one once on purpose: the comparison must see it.
+- **The page's weight before the first screen** (`beforeAppKB`, `tests/test_split.py`) grows with a made script that stands before `shell-app`: 20 KB here. Measure it before the pull request.
 - **`names.js` remembers what it has read of a name, `ledger.js` its answers, `columns.js` its columns**: each is a maker asked once by the old line. Rows 6 and 9 of the moves above ask the page for the made set; they never make a second.
 
 ### How it was proved
@@ -242,6 +245,9 @@ The program refused eight of the ten, and would have carried `profile.js` and `d
 - **Right, and holding less**: each forbids something in the text of a file that lines have left. Two kinds:
   - "No page, no store, no clock" (`check-pivot`, `check-judge`, `check-masters`, `check-profile`, `check-newer`, `check-datarules`, `check-ledger`, `check-filters`): `test/values-alone.test.ts` reads every file of the part and sees it.
   - What no other check sees: a rule written a second time instead of asked (`check-judge` 378, `check-masters` 26, `check-newer` 209, `check-datarules` 106), the word `kpiHost` (`check-filters` 9), a formula engine in the profile (`test_cells.py` 51), and the eleven files that read the whole chart engine as one text.
+
+- **A check that forbids words in a text has to read the made script too, not only the TypeScript.** The first lines read the part's file alone, and eight faults `main` sees passed them: `(T as any).rows`, `pr.cols![0]`, `new Set<string>()`, `const FNS: Record<string, number> =`.
+  In the made script the types are gone and the pattern meets again. Two more were handed in instead of written: such a check also looks at what the old file hands in, and that the part asks for it (`ask.header(`). Plant each fault in the way TypeScript would write it.
 
 ### The time it took
 

@@ -17,7 +17,7 @@ type Any = any;
 // The old scripts in a page of their own, as the page has them or as a downloaded file carries them.
 function page(file: boolean): Any {
   const box = vm.createContext({ console }); vm.runInContext('globalThis.window = globalThis; globalThis.PORTAL = { SIGNS: { EUR: "€" }, theme: {} };', box);
-  for (const t of [read('canvas-model-rounding.js'), made, file ? canvas.replace(OUT, '') : canvas, read('morefns.js'), read('names.js'), read('grid.js')]) vm.runInContext(t, box);
+  for (const t of [read('canvas-model-rounding.js'), made, file ? canvas.replace(OUT, '') : canvas, read('morefns.js'), read('names-value-named-ordered.js'), read('names.js'), read('grid.js')]) vm.runInContext(t, box);
   return vm.runInContext('PORTAL', box);
 }
 const whole = page(false), X = whole.cells;

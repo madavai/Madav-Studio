@@ -13,7 +13,7 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 let bad = 0; const check = (ok, name, said) => { console.log((ok ? "  ok    " : "  FAIL  ") + name + (ok || !said ? "" : "  (" + said + ")")); if (!ok) bad++; };
 const read = (...p) => fs.readFileSync(path.join(ROOT, ...p), "utf8"), J = JSON.stringify;
 globalThis.window = globalThis; globalThis.PORTAL = {};
-const SRC = read("templates", "masters.js"), code = SRC.replace(/^\s*\/\/.*$/gm, "").replace(/\s+\/\/ .*$/gm, "");
+const SRC = read("templates", "masters.js"), code = (SRC + read("..", "packages", "ground-counting", "src", "masters.ts") + read("templates", "masters-sentences-three-languages.js")).replace(/^\s*\/\/.*$/gm, "").replace(/\s+\/\/ .*$/gm, "");
 for (const f of ["exact.js", "exact.for-ground-counting.js", "ingest.js", "profile-findings-facts-said.js", "profile.js", "sources-columns-changes-headings.js", "sources.js"]) new Function(read("templates", f))();
 new Function(read("templates", "masters-sentences-three-languages.js") + SRC)();
 const M = PORTAL.masters, PR = PORTAL.profile, S = PORTAL.sources;
@@ -23,7 +23,7 @@ const rows = (p) => p.rows.map((r) => [r.name, r.state, r.how, r.to].concat(r.ot
 check(!/\b(document|localStorage|indexedDB|querySelector|addEventListener|Date|performance|setTimeout|requestAnimationFrame|fetch|Math\.random)\b/.test(code), "the part names no page, no screen, no store, no clock and no chance");
 check(!/masters\.js/.test(read("templates", "shell.html")) && !/PORTAL\.masters|P\.masters/.test(read("site", "index.html")) && fs.readdirSync(path.join(ROOT, "templates")).filter((f) => f.endsWith(".js") && f !== "masters.js").every((f) => !/(PORTAL|\bP)\.masters\b/.test(read("templates", f))),
   "rules built, screen to come: the page does not read the part, and no other part asks it");
-check(/P\.profile\.alike\(/.test(code) && /P\.sources\.header\(/.test(code) && /P\.profile\.empty\(/.test(code) && /P\.profile\.one\(/.test(code) && !/\[\^\\p\{L\}/.test(code) && !/not given|n\\\/a|tbd/i.test(code) && !/\.dims\b|\.sums\b|T\.rows|\.cols\[/.test(code),
+check(/P\.profile\.alike\(/.test(code) && /P\.sources\.header\(/.test(code) && /P\.profile\.empty\(/.test(code) && /P\.profile\.one\(/.test(code) && /ask\.alike\(/.test(code) && /ask\.header\(/.test(code) && /ask\.nothing\(/.test(code) && /ask\.one\(/.test(code) && !/\[\^\\p\{L\}/.test(code) && !/not given|n\\\/a|tbd/i.test(code) && !/\.dims\b|\.sums\b|T\.rows|\.cols\[/.test(code),
   "one rule of look-alikes: it asks PORTAL.profile.alike and PORTAL.sources.header, the names that say nothing and a column's values are the profile's, and it reads no row and no grouping itself");
 const before = J([PR.alike([{ name: "Kelelby Radsport", n: 1, ix: 0 }, { name: "KELELBY-RADSPORT", n: 1, ix: 1 }, { name: "Kelelby Radsport +", n: 1, ix: 2 }]), S.header("Vélos  Ostoncu, S.A.")]);
 check(before === J([[[{ name: "Kelelby Radsport", n: 1, ix: 0 }, { name: "KELELBY-RADSPORT", n: 1, ix: 1 }]], "vélosostoncusa"]), "the one rule as it stands: capitals and punctuation aside, a sign keeps two apart, an accent is kept", before);

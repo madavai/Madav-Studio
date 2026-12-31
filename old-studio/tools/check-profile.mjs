@@ -14,7 +14,7 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 let bad = 0; const check = (ok, name, said) => { console.log((ok ? "  ok    " : "  FAIL  ") + name + (ok || !said ? "" : "  (" + said + ")")); if (!ok) bad++; };
 const read = (...p) => fs.readFileSync(path.join(ROOT, ...p), "utf8"), J = JSON.stringify;
 globalThis.window = globalThis; globalThis.PORTAL = {};
-const SRC = read("templates", "profile.js"), code = SRC.replace(/^\s*\/\/.*$/gm, "");
+const SRC = read("templates", "profile.js"), code = (SRC + read("..", "packages", "ground-counting", "src", "profile.ts")).replace(/^\s*\/\/.*$/gm, "");
 new Function(read("templates", "exact.js"))(); new Function(read("templates", "exact.for-ground-counting.js"))();
 new Function(read("templates", "ingest.js"))();
 new Function(read("templates", "profile-findings-facts-said.js") + SRC)();

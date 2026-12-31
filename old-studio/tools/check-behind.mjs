@@ -91,7 +91,7 @@ const o9 = handOf(); o9.H.off(); if (h0 > 0) check(Object.values(o9.ear).every((
 const Q = read("templates", "shell", "documents.js"), q0 = Q.indexOf("  var pgRowsN = 0;"), q1 = Q.indexOf("  function pgLoad(id) {"), R5 = read("templates", "canvas", "renderer.js"); check(q0 > 0 && q1 > q0, "how a source is kept is said in one place");
 check(/key = key0 \+ kept\(\) \+/.test(R5) && R5.includes("FROM.map(PG.asKept)"), "a small drawing is remembered by it, each time it is painted");
 if (q0 > 0) {
-  new Function(read("templates", "views", "lib", "widgets", "ledger.js"))(); const marks = new Map(); let asked = 0;
+  new Function(read("templates", "views", "lib", "widgets-ledger-figure-asked-once.js") + read("templates", "views", "lib", "widgets", "ledger.js"))(); const marks = new Map(); let asked = 0;
   const rows = (m, n) => { const l = new Proxy(Array.from({ length: n || 2 }, () => [0, 1]), { get(o, k, r) { if (/^\d+$/.test(String(k))) asked++; return Reflect.get(o, k, r); } }); if (m) marks.set(l, m); return l; };
   const base = () => ({ cols: ["d0", "m0"], sums: ["m0"], labels: { d0: "Shop", m0: "Sales" }, dims: { d0: ["North", "South"] }, rows: rows("aaaaaaa1") }), data = { a: base(), b: Object.assign(base(), { rows: rows("bbbbbbb1") }), page: { of: "a" } };
   const needs = (id) => (id === "page" ? ["a"] : id === "a" && data.a.links ? ["a", "b"] : [id]), kept = new Function("PORTAL", "IN", "pagesData", "pgNeeds", Q.slice(q0, q1) + "; return pgAsKept;")({ ledger: PORTAL.ledger, sources: { loaded: (d) => Array.isArray(d.rows) } }, { mark: (r) => marks.get(r) || "" }, data, needs);
