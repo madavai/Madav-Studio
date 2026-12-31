@@ -5,9 +5,9 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 
 ## The count
 
-- **559 names** hang on the shared name.
-- **559 are still asked for** by an old script: 546 by their own name, 13 because the name they hang under is. This is what shrinks as the parts move.
-- 508 are still offered by an old script, 45 have moved. Of those that moved, **45 go through the bridge today**.
+- **562 names** hang on the shared name.
+- **562 are still asked for** by an old script: 549 by their own name, 13 because the name they hang under is. This is what shrinks as the parts move.
+- 508 are still offered by an old script, 48 have moved. Of those that moved, **48 go through the bridge today**.
 - 6 are offered by no script: the old page builder or a check writes them.
 
 ## How to read it
@@ -104,6 +104,7 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 | `cutFiltersFilterSaidWords` | moved, was `filters-filter-said-words.js` | 2: `filters.js`, `workspace.js` |
 | `cutFilterwaysWordsFrenchSpanish` | moved, was `filterways-words-french-spanish.js` | 2: `filterways.js`, `workspace.js` |
 | `cutFpicksFunctionsDoExamples` | moved, was `fpicks-functions-do-examples.js` | 2: `fpicks.js`, `workspace.js` |
+| `cutFwordsFrenchSpanish` | moved, was `fwords-french-spanish.js` | 2: `fwords.js`, `workspace.js` |
 | `cutGridsheetFrenchSpanish` | moved, was `gridsheet-french-spanish.js` | 2: `gridsheet.js`, `workspace.js` |
 | `cutHandleSentenceIfPlan` | moved, was `handle-sentence-if-plan.js` | 2: `handle.js`, `workspace.js` |
 | `cutHomeplanNumberWrittenSame` | moved, was `homeplan-number-written-same.js` | 2: `homeplan.js`, `workspace.js` |
@@ -114,10 +115,12 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 | `cutNewerSentencesThreeLanguages` | moved, was `newer-sentences-three-languages.js` | 2: `newer.js`, `workspace.js` |
 | `cutNoticeSentenceLanguage` | moved, was `notice-sentence-language.js` | 2: `notice.js`, `workspace.js` |
 | `cutPivotSaidSentences` | moved, was `pivot-said-sentences.js` | 2: `pivot.js`, `workspace.js` |
+| `cutPresentWordsFrenchSpanish` | moved, was `present-words-french-spanish.js` | 2: `present/words.js`, `workspace.js` |
 | `cutProfileFindingsFactsSaid` | moved, was `profile-findings-facts-said.js` | 2: `profile.js`, `workspace.js` |
 | `cutQuickbarSentencesThreeLanguages` | moved, was `quickbar-sentences-three-languages.js` | 2: `quickbar.js`, `workspace.js` |
 | `cutRegisterJsonSentencePatternsNames` | moved, was `register-json-sentence-patterns-names.js` | 2: `register.js`, `workspace.js` |
 | `cutShellLanguages` | moved, was `shell/languages.js` | 2: `shell-words.js`, `workspace.js` |
+| `cutShellSpeakRules` | moved, was `shell-speak-rules.js` | 2: `shell/speak.js`, `workspace.js` |
 | `cutSortcardSentencesThreeLanguages` | moved, was `sortcard-sentences-three-languages.js` | 2: `sortcard.js`, `workspace.js` |
 | `cutSourceoutSentencesFrenchSpanish` | moved, was `sourceout-sentences-french-spanish.js` | 2: `sourceout.js`, `workspace.js` |
 | `cutSourcepaperSentencesFrenchSpanish` | moved, was `sourcepaper-sentences-french-spanish.js` | 2: `sourcepaper.js`, `workspace.js` |
@@ -418,7 +421,7 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 | `sheetface` | `sheetface.js` | 4: `shell/documents.js`, `verslist.js`, `views/data.js` and 1 more |
 | `sheets` | `shell.html` | 20: `chooser.js`, `editor/hero.js`, `editor/pagefilt.js` and 17 more |
 | `sheetviews` | `sheetviews.js` | 2: `views/data.js`, `workspace.js` |
-| `shell` | `shell/bar.js` | 95: `anywhere.js`, `bringin.js`, `canvas/guides.js` and 92 more |
+| `shell` | `shell/bar.js` | 96: `anywhere.js`, `bringin.js`, `canvas/guides.js` and 93 more |
 | `shell.actions` | `shell/archive.js` | 3: `cells.js`, `shell/documents.js`, `shell/views.js` |
 | `shell.admin` | `shell/admin.js` | 2: `cells.js`, `shell/documents.js` |
 | `shell.arrange` | `shell/shared.js` | 3: `cells.js`, `shell/documents.js`, `views/home.js` |
@@ -456,7 +459,7 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 | `shell.lang` | `shell/speak.js` | 85: `anywhere.js`, `canvas/guides.js`, `canvas/moving.js` and 82 more |
 | `shell.mine` | `shell/mine.js` | 2: `cells.js`, `shell/documents.js` |
 | `shell.navPaint` | `shell/views.js` | 3: `cells.js`, `shell/documents.js`, `views/home.js` |
-| `shell.notes` | `shell/speak.js` | 11: `cells.js`, `editor/saynotes.js`, `editor/stepsby.js` and 8 more |
+| `shell.notes` | `shell/speak.for-process-presentation.js` | 11: `cells.js`, `editor/saynotes.js`, `editor/stepsby.js` and 8 more |
 | `shell.onRoute` | `present/shapes.js` | 3: `cells.js`, `shell/documents.js`, `shell/views.js` |
 | `shell.opened` | `present/shapes.js` | 2: `cells.js`, `shell/documents.js` |
 | `shell.pages` | `shell/themes.js` | 25: `canvas/renderer.js`, `cells.js`, `deckfile.js` and 22 more |
@@ -484,7 +487,7 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 | `shell.slideSize` | `shell/settings.js` | 3: `cells.js`, `present/show.js`, `shell/documents.js` |
 | `shell.slides` | `shell/templates.js` | 23: `cells.js`, `editor/ends.js`, `editor/head.js` and 20 more |
 | `shell.stored` | `shell/slides.js` | 5: `cells.js`, `editor/head.js`, `shell/documents.js` and 2 more |
-| `shell.story` | `shell/speak.js` | 6: `cells.js`, `editor/ends.js`, `present/shapes.js` and 3 more |
+| `shell.story` | `shell/speak.for-process-presentation.js` | 6: `cells.js`, `editor/ends.js`, `present/shapes.js` and 3 more |
 | `shell.tabs` | `shell/slides.js` | 9: `cells.js`, `present/deck.js`, `present/show.js` and 6 more |
 | `shell.templates` | `shell/templates.js` | 3: `cells.js`, `editor/files.js`, `shell/documents.js` |
 | `shell.themes` | `shell/themes.js` | 10: `cells.js`, `editor/dashpanel.js`, `editor/ends.js` and 7 more |
