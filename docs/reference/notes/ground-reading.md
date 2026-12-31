@@ -51,3 +51,10 @@ The links and the workbook's language look at the same object, `AT`: while the l
 
 ## Which old checks need what
 
+- **No check needed a line to load a script.** What turned red reads the text of a script and finds the engine's names in it:
+  `check-cells.mjs` line 63, `tests/test_cells.py` (no second formula engine), `tests/test_srctabs.py` lines 98 and 132, and two of this project's own: `packages/ground-formulas/test/engine-stands-in.ts`, which makes the engine by the old line,
+  and `apps/bridge/test/the-app-alone.test.ts`, for a function `found` stands in two parts.
+- **A made script holds several parts now.** A check that leaves the formula engine out of the text of `cells-table-rules.js` leaves this part out too, and then looks at this part's own files by themselves: they are handed `FNS` and `fmTree`, and may make none.
+- **Right, and holding less**: `tests/test_canvas.py` line 204 (the points name no slide and no colour) and line 438 (no sign of a currency), `tests/test_cells.py` lines 39, 136, 211 and 268, `tests/test_opendeck.py` line 34, `tests/test_daycases.py` line 29. Each reads the part's own file too.
+  They were found by noting every search each check makes in a text that holds a moved line, on both sides (a text that is its own class, and `re` wrapped), and by planting what each forbids: fifteen faults.
+- **A line put into a stretch a check cuts out can turn it red**: `test_canvas` reads `forms.js` from `var KINDN` to the line that hangs `points`, and refuses `PORTAL` there. So the drawing's reader is made where it is hung, after that line.
