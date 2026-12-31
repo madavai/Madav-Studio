@@ -160,3 +160,25 @@ The program would cut rows 2 and 8 by itself, with bare names (`set`, `only`, `j
   That proves what the part's own tests cannot: that the old file hands in the right things.
 - **The old lines beside the new ones without a page**: the old text in a `with` block whose names are questions, both sides handed the same small page. 2.4 million questions, half of them with the lines frozen.
 - **A break that never ends**: turning `i++` into `i--` hangs the breaker. Leave it out.
+
+### Which old checks need what
+
+| It loads | It needs too, before it |
+|---|---|
+| `widgets/dctl.js` (`check-dctl`, `check-dmove`, `check-chipf`) | `widgets-dctl-does-line-pass.js`, `widgets-dctl-press-mark.js`; a `window` where the check hands the script a `PORTAL` that is not the page's own |
+| `widgets/goal.js` (`check-goal`, `check-cells`, `check-tablook`) | `widgets-goal-borders-change-same.js` |
+| `widgets/tablook.js` (`check-tablook`) | `widgets-tablook-totals-averages-changes.js` |
+| `widgets/fillmap.js` (`check-chartforms`) | `widgets-fillmap-name-matched-country.js`, and a `window`: it runs in a box that has none |
+| `linked` alone, cut out of the text of `views/sheet.js` (`check-divided`) | `views/sheet-figures-joined-source.js` in its list of scripts |
+
+- **No check loads `lines.js`, `noted.js` or `times.js` by itself**: they are read as text, or run in the whole page.
+- **Read as text**: `check-figures` 56, `check-ledger` 80, `tests/test_columns.py` 46, 48 and 56, `tests/test_handle.py` 31.
+- **Two rules name the files where a thing may stand**, and a made script is a new file: `CHART_HOMES` and `TOP_READS` in `tests/test_core_engine.py` (a chart's form, and the month a controller lays on top).
+- **Right, and holding less**: `check-dctl` 130 (no page in the rules), `check-handle` 15 (one limit of a what-if), `tests/test_placed.py` (no unseen mark in what a chart draws). Each reads the part's own file too.
+- **A note can turn a check red**: `tests/test_dashreads.py` and `tests/test_pagetools.py` refuse the words `sheet-figures` in `views/sheet.js`, the name of a button that is gone. A comment that named the new file held them. The note says it without the name now.
+- `check-behind` cuts a stretch of `lines.js` out by the line "---- the lines a KPI counts". That line still stands.
+
+### The time it took
+
+About an hour and a half in one session, 31 December 2026. The nine pieces were written, cut and carried in the first half hour. The rest was proof.
+What cost most was too much at once: four check programs, three searches for questions and two browsers together put thirty programs on four processors, and one check was killed for want of memory.

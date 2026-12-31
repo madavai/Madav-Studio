@@ -43,26 +43,26 @@ export function linesRules(ask: LinesAsk) {
     return { F: {}, months: function () { return Object.keys(MI).sort(); }, now: ask.present(), names: function (k: string) { return (D.dims[k] || []).map(function (n: unknown) { return n == null ? "" : String(n); }); }, rows: rows, of: of, val: function (r: Line, k: string, x: unknown) { return k === "month" ? ask.dayIn(dayOf2(r), r[C.month!], x) : amount(r, k); }, top: newest2(), today: ask.today(),
       by: function (k: string) { var m = ruleBy(k); return function (r: Line) { return m ? amount(r, m) || 0 : 1; }; } };
   }
-  // the day of a line, and the newest one of the page (step FL2, B25): a filter of days on a tile, on a slide, and the one of another dashboard laid on this source
+  // the day of a line, and the newest one of the page: a filter of days on a tile, on a slide, and the one of another dashboard laid on this source
   function dayOf2(r: Line): number | null { var f = env.day && env.day("month"); return f ? f(r) : null; }
   function newest2(): string { var c = env.cur() || {}, l = c.every || c.rows || []; return C.month !== undefined && env.day && env.day("month") ? ask.newest(l, dayOf2, "month") : ""; }
   // the lines between two ends of days (`x`, as `settle` gives them), beside whatever months are chosen
   function daysOnly(rows: Line[], x: { lo: number; hi: number } | null | undefined): Line[] { return !x ? rows : ask.once(rows, "days|" + x.lo + "|" + x.hi, function () { return rows.filter(function (r) { var v = ask.dayIn(dayOf2(r), r[C.month!], x); return v !== null && v >= x.lo && v <= x.hi; }); }); }
   // what the one rule of a tile's own filters (the app's and a downloaded page's) asks of this page
-  var OWNIO: OwnIo = { rules: function (rows) { return ruleIo(rows); }, once: function (rows, key, work) { return ask.once(rows, key, work); },      // the same lines and filter: the same list (plan step PF4)
+  var OWNIO: OwnIo = { rules: function (rows) { return ruleIo(rows); }, once: function (rows, key, work) { return ask.once(rows, key, work); },      // the same lines and filter: the same list
     has: function (k) { return DIM[k] ? C[k] !== undefined : !!MEAS[k]; }, col: function (k) { return C[k]; }, label: function (k) { return (DIM[k] || MEAS[k])!.label; }, many: function (k) { return DIM[k]!.many; },
     find: function (k, nm) { if (k === "month") return has(MI, nm) ? nm : null; var i = D.dims[k] ? D.dims[k]!.indexOf(nm) : -1; return i < 0 ? null : i; }, called: function (k, nm) { return k === "month" ? X.monYear(nm) : nm; }, words: function (k, v) { return ruleSays(v); } };
   function ruled(rows: Line[], fs: Loose): Line[] { return ask.filterOwn(rows, fs, null, OWNIO).rows; }      // the lines a set of rules lets through (column -> rule)
-  // (step FL1b, point B29: only when it says so, `ap`; else the page's filters reach it too, and for a column both name its own counts)
+  // Whether a tile stands apart: only where it says so (`ap`). Else the page's filters reach it too, and for a column both name its own counts.
   function apart(def: Loose): boolean { return !!def.ap && Object.keys(def.f || {}).length > 0 && !def._top; }
-  // `past` ("month"): its lines whatever month stands, pressed on the page, laid on it by a controller or kept as its own filter, and under every other filter all the same, its own first (step DW1, the point F626, decision 10122): what
+  // `past` ("month"): its lines whatever month stands, pressed on the page, laid on it by a controller or kept as its own filter, and under every other filter all the same, its own first: what
   // a month before, a year before, a goal of last year and two months chosen are counted from
   // `list`: of these months alone, what ranks worked out among them all (a year before); without it, and with `each`, in each month by itself. `each` may name the periods
-  // ({ key, of(line) }, widgets/apiece.js; step R-Filter-3): then each of those by itself, or, with `run`, the year so far at each of them (`run` of what is handed back)
+  // ({ key, of(line) }, widgets/apiece.js): then each of those by itself, or, with `run`, the year so far at each of them (`run` of what is handed back)
   function own(def: Loose, past0?: string, list?: string[] | null, each?: any): Owned {
     var LENS = ask.lens(), OVER = ask.over();                         // the view a chart stands under, and what is laid on it: each is given another value from outside, never while its lines are chosen
     if (past0 && def.f && def.f[past0]) { var f0: Loose = {}; Object.keys(def.f).forEach(function (k) { if (k !== past0) f0[k] = def.f[k]; }); def = Object.assign({}, def, { f: f0 }, def.ap && !Object.keys(f0).length ? { _ap: 1 } : null); }
-    // The owner (24 December 2026, the mock of step FL1): a page's filter reaches a tile with a filter of its own too; "Stands apart"
+    // A page's filter reaches a tile with a filter of its own too; "Stands apart"
     // sets it aside, and it then counts every line under its own filters alone, as every such tile did before.
     // (a tile with no filter of its own that follows a controller by its month, plan step CT1c: `_top`, the month is laid on top of
     // the page's filters, observation 238 "Adds on top"; the controller it follows says its month, not the cockpit's)
@@ -73,7 +73,7 @@ export function linesRules(ask: LinesAsk) {
     // passed by: the slide's page filters and a click on another chart's mark narrow every other)
     if (LENS) { alone = true; var all0 = c0.every || c0.rows || []; rows = mine ? all0 : LENS.rows(all0, def.form === "slicer" || def.form === "timeline" ? but.concat(def.dims[0] || []) : def._top ? "month" : but); }
     else if (OVER && !mine) rows = OVER.rows(rows, (def.form === "slicer" || def.form === "timeline" ? but.concat(def.dims[0] || []) : but));
-    var st9 = mine || but.indexOf("month") >= 0 ? null : ask.steered(def, rows); if (st9) rows = st9;      // another chart of this page steers (plan step CT7)
+    var st9 = mine || but.indexOf("month") >= 0 ? null : ask.steered(def, rows); if (st9) rows = st9;      // another chart of this page steers
     var all9 = rows; if (list) rows = ask.once(rows, "months|" + list.join(","), function () { return all9.filter(function (r: any) { return list.indexOf(r[C.month]) >= 0; }); });
     var o9 = ask.filterOwn(rows, def.f, def.xf, OWNIO, list ? undefined : each && (each.of || each.plain) ? each : past0 || each ? C.month : undefined);
     return { rows: o9.rows, run: o9.run, dead: o9.dead, said: o9.said, miss: o9.miss, gone: o9.gone, alone: alone, apart: mine, foot: !def._top, steer: st9 ? ["Month: " + X.monYear(ask.steer()!.k) + ", steered by the pointer"] : [] };      // `foot`: a filter of its own is said under the drawing; a month a controller laid on top is not one
@@ -96,7 +96,7 @@ export function linesRules(ask: LinesAsk) {
     if (def.split && ask.isT(def.split)) { q.keys2 = a.keys2; Object.keys(q.cell).forEach(function (k) { on[k.slice(k.lastIndexOf("|") + 1)] = 1; }); q.keys2.forEach(function (b) { if (!on[b]) g2[b] = 1; }); }
     q.gap = g1; q.gap2 = g2;
   }
-  // The members a line or an area leaves empty (step HF9, point F435; decision 10031): those with no figure (`cube0` tells it, once for every form), a gap in the line
+  // The members a line or an area leaves empty: those with no figure (`cube0` tells it, once for every form), a gap in the line
   // and never a point at 0; handed on as the lens a year before hands its empty places (`q.gap`, F135), a split line's own cells as `q.gapc` ("member|part").
   // A nought typed is a figure and stays a point at 0; a part with no line at all stays as it was; of several measures beside each other each has its own. What
   // a calculation has no figure for (no month before, one side of a change empty) is a gap too
@@ -119,34 +119,34 @@ export function linesRules(ask: LinesAsk) {
     return out;
   }
   function keyFn(rows: Line[], dim: string, m: any): ((line: Line) => any) | null {
-    if (!dim) return null; if (DIM[dim] && DIM[dim]!.tm) return ask.tmFn(dim); var VDIMS = ask.VDIMS(); if (VDIMS[dim]) return VDIMS[dim]!(rows, m);      // a pivot's level of rows or columns, asked for a measure that is not a line's own figure (step PT1)
+    if (!dim) return null; if (DIM[dim] && DIM[dim]!.tm) return ask.tmFn(dim); var VDIMS = ask.VDIMS(); if (VDIMS[dim]) return VDIMS[dim]!(rows, m);      // a pivot's level of rows or columns, asked for a measure that is not a line's own figure
     var col = C[dim]!;
     if (m.people && ONCE[dim]) { var at = home(rows, dim), pc = C.person!; return function (r) { return has(at, r[pc]) ? at[r[pc]] : null; }; }
     return function (r) { return r[col]; };
   }
   // The figures of a KPI: per member of its dimension(s), and in all. keep1 / keep2: how many members to keep apart, largest
   // first; the rest are counted together as "~" (All others), counted properly (a person in two of them counts once).
-  // Asked once per list of lines and question (plan step PF4; the deep review's D1): the lines are a list the filters made once
+  // Asked once per list of lines and question: the lines are a list the filters made once
   // (`dctlKeep`), so the same lines are the same list and a figure asked of them again is the kept answer, an exact
   // copy (`CUBES`, this page's book of sums). A measure joined from another page's data (`join`) can change while the lines stay:
   // asked every time, as before.
   function cube(rows: Line[], def: Loose, keep1?: number, keep2?: number): Cube {
-    ask.did("cube");                                      // counted for the budgets (plan step PF11)
+    ask.did("cube");                                      // counted for the budgets
     var m = eff(def);
     if (!m || m.join || !Array.isArray(rows)) return cube0(rows, def, keep1, keep2);
     var q: Loose = {}; Object.keys(def || {}).forEach(function (k) { if (k !== "id") q[k] = def[k]; });
     var out = ask.CUBES.ask(rows, ask.sig(["cube", q, keep1 || 0, keep2 || 0]), function () { var c = cube0(rows, def, keep1, keep2) as Loose, o: Loose = {}; Object.keys(c).forEach(function (k) { if (k !== "m") o[k] = c[k]; }); return o; }) as Cube;
     out.m = m; return out;                                            // the measure itself, never a copy of it
   }
-  // the lines as columns (plan step PF4; the deep review's D2): a measure that is a column's plain sum (`colsum`, or
+  // the lines as columns: a measure that is a column's plain sum (`colsum`, or
   // `one`: one a line), grouped by columns of plain values, is added down the column in the lines' own order, the engine's own step
   // `(a || 0) + x`, so every sum is the same number (since plan step PF9 as whole ten-thousandths, exactly, as the exact adding adds
   // line by line); anything else (people counted once, a ratio, a formula, lines not of this page's
   // list) is counted line by line. Hands back the running sums as the line-by-line loop leaves them, or null.
   function colsOf(rows: Line[], m: Loose, dims: string[], by2: string, t1want: Want, t2want: Want): Sums | null {
-    var K = ask.columns, every = (D && D.rows) || ask.bookData(); if (!K || !K.on || !Array.isArray(every) || !rows.length) return null;      // the page's list of every line: a built-in page's `D.rows`, a block's or a file's page's own (step SP3)
+    var K = ask.columns, every = (D && D.rows) || ask.bookData(); if (!K || !K.on || !Array.isArray(every) || !rows.length) return null;      // the page's list of every line: a built-in page's `D.rows`, a block's or a file's page's own
     if (!(typeof m.colsum === "number" || m.one) || m.people) return null;
-    var XS = !m.one ? ask.exactOn() : 0;      // exact decimals (plan step PF9): the column as whole ten-thousandths
+    var XS = !m.one ? ask.exactOn() : 0;      // exact decimals: the column as whole ten-thousandths
     var v = m.one ? null : XS ? K.units(every, m.colsum) : K.figure(every, m.colsum); if (!m.one && !v) return null;
     function g(dim: string): Group | null { if (DIM[dim] && DIM[dim]!.tm) return ask.tmGroup(every!, dim); var c = C[dim]; if (typeof c !== "number") return null; var x = K.group(every!, c); return x && x.keys.every(function (k: any) { return k.indexOf("|") < 0; }) ? x : null; }
     var G1: Group | null = null, G2: Group | null = null, i: number;
@@ -208,7 +208,7 @@ export function linesRules(ask: LinesAsk) {
     }
     var want1 = k1 && keep1 && !ask.isT(by) ? function (acc: Loose) { return pick(acc, keep1); } : null, want2 = k2 && keep2 && !ask.isT(by2) ? function (acc: Loose) { return pick(acc, keep2); } : null;
     var CL = colsOf(rows, m, dims, by2, want1, want2), all: any, r1: Loose = {}, r2: Loose = {}, cell: Loose = {}, n1: Loose = {};
-    if (CL) { ask.did("cubeCols"); all = CL.all; r1 = CL.r1; r2 = CL.r2; cell = CL.cell; n1 = CL.n1; }      // counted: this pass ran down the columns (step SP3; tools/perf/large.js)
+    if (CL) { ask.did("cubeCols"); all = CL.all; r1 = CL.r1; r2 = CL.r2; cell = CL.cell; n1 = CL.n1; }      // counted: this pass ran down the columns
     else {
       var t1 = top(k1, by, keep1), t2 = top(k2, by2, keep2);
       for (i = 0; i < rows.length; i++) {
@@ -223,7 +223,7 @@ export function linesRules(ask: LinesAsk) {
     }
     var v1: Loose = {}, v2: Loose = {}, vc: Loose = {};
     Object.keys(r1).forEach(function (k) { v1[k] = m.val(r1[k]); }); Object.keys(r2).forEach(function (k) { v2[k] = m.val(r2[k]); }); Object.keys(cell).forEach(function (k) { vc[k] = m.val(cell[k]); });
-    // a blank is no 0 (step HF9, point F435): a member, a part or a whole that has lines and not one figure in them has no figure, `null`, as an average
+    // a blank is no 0: a member, a part or a whole that has lines and not one figure in them has no figure, `null`, as an average
     // of nothing has; every reader of a cube knows it so. Asked only where a 0 stands and the measure has an empty cell at all
     var of = def.op ? null : ask.pvFig(MEAS[def.m]!), none = function (M: Loose) { return Object.keys(M).some(function (k) { return M[k] === 0; }); }, sum0 = all === undefined ? null : m.val(all);
     if (of && (sum0 === 0 || none(v1) || none(v2) || none(vc)) && ask.once(rows, "empty|" + def.m, function () { return rows.some(function (r) { return ask.value(of!(r)) === null; }); })) {
@@ -232,15 +232,15 @@ export function linesRules(ask: LinesAsk) {
         if (!has(v1, a)) a = "~"; if (!has(v2, b)) b = "~"; h0 = true; h1[a] = 1; h2[b] = 1; hc[a + "|" + b] = 1; });
       ([[v1, h1], [v2, h2], [vc, hc]] as [Loose, Loose][]).forEach(function (x) { Object.keys(x[0]).forEach(function (k) { if (x[0][k] === 0 && !x[1][k]) x[0][k] = null; }); }); if (sum0 === 0 && !h0) sum0 = null;
     }
-    if (def.op && (def.form === "map" || def.form === "fmap") && none(v1)) {      // a map alone asks it of a figure worked out of two, either map alike (step R-Drawn-2, point F407): 0 out of an empty cell is no country's figure
+    if (def.op && (def.form === "map" || def.form === "fmap") && none(v1)) {      // a map alone asks it of a figure worked out of two, either map alike: 0 out of an empty cell is no country's figure
       var ha = ask.had(rows, k1, ask.pvFig(MEAS[def.m]!)), hb = ask.had(rows, k1, ask.pvFig(MEAS[def.mb]!)); Object.keys(v1).forEach(function (k) { if (ask.hollow(def.op, v1[k], ha && !ha[k] ? null : 1, hb && !hb[k] ? null : 1)) v1[k] = null; });
     }
     function order(vals: Loose, dim: string, d2: Loose): string[] {
       var sort = d2.sort, keys = Object.keys(vals).filter(function (k) { return k !== "~"; }); if (!ask.isT(dim) && !ask.plain(d2)) return ordered(rows, def, d2, dim, dim === "*" ? dims : [dim], Object.keys(vals), vals);
       if (ask.isT(dim)) keys.sort();
-      else if (sort === "data") keys.sort(ask.inData);      // as the rows have them, a new member at its own place among them (step OP1)
+      else if (sort === "data") keys.sort(ask.inData);      // as the rows have them, a new member at its own place among them
       else if (dim === "*" && ask.isT(dims[0]!) && sort !== "name") keys.sort(function (x, y) { var a = x.split(SEP)[0]!, b = y.split(SEP)[0]!; return a < b ? -1 : a > b ? 1 : ask.num(vals[y]) - ask.num(vals[x]); });
-      else if (sort === "name") keys = ask.ordered(keys, function (k: string) { return dim === "*" ? k.split(SEP).map(function (p, j) { return ask.isT(dims[j]!) ? p : X.name(dims[j]!, p); }).join(SEP) : String(X.name(dim, k)); }, dim === "*" ? function (l: string[]) { return ask.several(l, SEP, dims.map(function (d) { return ask.isT(d) ? 0 : ask.by(DIM[d]); })); } : ask.by(DIM[dim]));      // the one order of names (step VF2); a combination: its first grouping's own order, then the next one's (step FL2, D36)
+      else if (sort === "name") keys = ask.ordered(keys, function (k: string) { return dim === "*" ? k.split(SEP).map(function (p, j) { return ask.isT(dims[j]!) ? p : X.name(dims[j]!, p); }).join(SEP) : String(X.name(dim, k)); }, dim === "*" ? function (l: string[]) { return ask.several(l, SEP, dims.map(function (d) { return ask.isT(d) ? 0 : ask.by(DIM[d]); })); } : ask.by(DIM[dim]));      // the one order of names; a combination: its first grouping's own order, then the next one's
       else keys.sort(function (x, y) { return (vals[y] == null ? -Infinity : vals[y]) - (vals[x] == null ? -Infinity : vals[x]); });
       if (has(vals, "~")) keys.push("~");
       return keys;
