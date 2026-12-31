@@ -69,7 +69,8 @@ Decision 91. The first measure, by the worker of the second move of Formulas: a 
   "The home, 12 dashboards, their 12 data sources, the presentation, its show and the editing screens were opened in the Studio before and after, French and Spanish too: the same words and the same pictures.
   A dashboard and a presentation were downloaded and pressed through: the same, and lighter.
   A source with 24 formulas, kept by the one, opened in the other and back: the same figures. The page weighs 6,311 KB before the first screen, 146 KB less, and the limit of 6,430 KB holds.
-  One made script stays long, with its reason. 45 faults were laid into the parts, and the older checks see them as before."
+  One made script stays long, with its reason. 45 faults were laid into the parts. The older checks see each one that `main` sees, but two:
+  a rule of a capability, and a field for a name, where the two halves stand on either side of an arrow. They never saw those in an old script either." (The last two sentences are the reviewer's own correction of its first wording.)
   The rewriting is the same program: 75 of 76 made scripts by a second compiler, the page's text 76 of 76; 60,371 calls with every read compared in order, none differs; 35,892 names hang the same on the bridge, also with the newest browser functions taken away.
   The reviewer read the new program as an adversary and found one gap no script meets (a `const` written to, an arrow with no `;` after it): closed, with two more of the same kind the worker found.
   Known and stated in the file: a function called before a name it reads is made is not refused; no made script has one.
