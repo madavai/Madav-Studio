@@ -169,13 +169,14 @@ The program would cut rows 2 and 8 by itself, with bare names (`set`, `only`, `j
 | `widgets/goal.js` (`check-goal`, `check-cells`, `check-tablook`) | `widgets-goal-borders-change-same.js` |
 | `widgets/tablook.js` (`check-tablook`) | `widgets-tablook-totals-averages-changes.js` |
 | `widgets/fillmap.js` (`check-chartforms`) | `widgets-fillmap-name-matched-country.js`, and a `window`: it runs in a box that has none |
-| `linked` alone, cut out of the text of `views/sheet.js` (`check-divided`) | `views/sheet-figures-joined-source.js` in its list of scripts |
+| `linked` alone, cut out of the text of `views/sheet.js` (`check-divided`) | `views/lib/sheet-figures-joined-source.js` in its list of scripts |
 
 - **No check loads `lines.js`, `noted.js` or `times.js` by itself**: they are read as text, or run in the whole page.
 - **Read as text**: `check-figures` 56, `check-ledger` 80, `tests/test_columns.py` 46, 48 and 56, `tests/test_handle.py` 31.
 - **Two rules name the files where a thing may stand**, and a made script is a new file: `CHART_HOMES` and `TOP_READS` in `tests/test_core_engine.py` (a chart's form, and the month a controller lays on top).
 - **Right, and holding less**: `check-dctl` 130 (no page in the rules), `check-handle` 15 (one limit of a what-if), `tests/test_placed.py` (no unseen mark in what a chart draws). Each reads the part's own file too.
 - **A note can turn a check red**: `tests/test_dashreads.py` and `tests/test_pagetools.py` refuse the words `sheet-figures` in `views/sheet.js`, the name of a button that is gone. A comment that named the new file held them. The note says it without the name now.
+- **Every file in `views/` has to be a view** (`tests/test_portal.py`: it registers itself, and the shell knows it). A piece cut out of a view stands in `views/lib/`. The program would put it beside the view, so its row, its tag and its carried file were moved by hand.
 - `check-behind` cuts a stretch of `lines.js` out by the line "---- the lines a KPI counts". That line still stands.
 
 ### The time it took

@@ -90,7 +90,7 @@ of: o.title
 });
 }
 var names = { cutSheetFiguresJoinedSource: { sheetJoined } };
-carry(typeof window !== "undefined" ? window.PORTAL = window.PORTAL || {} : globalThis.PORTAL = globalThis.PORTAL || {}, names, { "from": "apps/bridge/src/carried/views/sheet-figures-joined-source.ts", "carried": ["cutSheetFiguresJoinedSource"], "dropped": [], "where": [] });
+carry(typeof window !== "undefined" ? window.PORTAL = window.PORTAL || {} : globalThis.PORTAL = globalThis.PORTAL || {}, names, { "from": "apps/bridge/src/carried/views/lib/sheet-figures-joined-source.ts", "carried": ["cutSheetFiguresJoinedSource"], "dropped": [], "where": [] });
 })();
 PORTAL.view("sheet",function(o,r){var a=PORTAL.kpiHost,d={},h={},e={},p=0,c=document.createElement("div");c.className="wrap sheet";function b(d,b,c){var a=document.createElement(d);if(b)a.className=b;if(c!=null)a.textContent=c;return a;}
 function g(){var a=/^#page-([a-z0-9]{4,12})$/.exec(location.hash||"");return a?a[1]:"";}

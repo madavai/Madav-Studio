@@ -177,7 +177,7 @@
       { "file": "views/lib/kpihost-words.js", "never": 329 },
       { "file": "views/lib/kpihost.js", "never": 330 }
     ] },
-    { "script": "view-sheet", "files": [ { "file": "views/sheet-figures-joined-source.js" }, { "file": "views/sheet.js" } ] },
+    { "script": "view-sheet", "files": [ { "file": "views/lib/sheet-figures-joined-source.js" }, { "file": "views/sheet.js" } ] },
     { "script": "view-data", "files": [ { "file": "views/data.js" } ] },
     { "script": "view-slide", "files": [ { "file": "views/lib/slide.js", "never": 70 } ] },
     { "script": "shell-core", "files": [ { "file": "core-switchboard.js", "never": 219 }, { "file": "core.js", "never": 220 } ] },
