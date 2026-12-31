@@ -7,6 +7,7 @@ export { workbookFormulas, type Came, type Engine, type SheetEngine, type Stood,
 export { formulaTyped, type Told, type TypedSaidAsk } from './tabletools-formula-typed-said.ts';
 export { typed, typedChanges, type ActPart, type NewPart, type Replay, type Trail, type TypedAsk } from './unsaved-sheet-typed-changes.ts';
 export { type Failed, type FnLine, type FnLines, type Hand, type One, type Rule, type Several, type Size, type Table, type Tick, type Tree, type Work } from './engine.ts';
+export { formulaEngine, type EngineAsk, type Host, type Late, type Moment, type Readers, type Shared, type TableRules, type Units } from './formula.ts';
 export { howFormulasWork, type HowAsk, type HowSaid } from './fhow.ts';
 export { fillingFunctions } from './fillfns.ts';
 export { formulaPicks, type Inner, type PicksAsk, type PicksSaid } from './fpicks.ts';

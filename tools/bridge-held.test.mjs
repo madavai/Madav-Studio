@@ -92,9 +92,9 @@ test('the real list with `handed` taken off the row of one made script, or with 
     if (!row || !/^cut[A-Z]/.test(c.names[0]) || !asker) continue;
     const its = data.page.find((s) => s.files.some((f) => f.file === asker || f.parts?.some((p) => p.file === asker)));
     const off = today(data.page.map((s) => (s === row ? { script: s.script, files: s.files } : s)));
-    assert.ok(off.length === 1 && off[0].startsWith(`${c.stands} is not in every downloaded file that carries ${asker}`), `${c.stands}: ${off}`);
+    assert.deepEqual(off.map((x) => x.split(', which asks')[0]), carried.get(c.names[0]).asks.map((x) => `${c.stands} is not in every downloaded file that carries ${x}`));
     const late = today(data.page.map((s) => (s === row ? { ...s, handed: its.handed + 0.5 } : s)));
-    assert.ok(late.length === 1 && late[0].startsWith(`${c.stands} stands after ${asker} in a downloaded file`), `${c.stands}: ${late}`);
+    assert.deepEqual(late.map((x) => x.split(' in a downloaded file')[0]), carried.get(c.names[0]).asks.map((x) => `${c.stands} stands after ${x}`));
     looked += 1;
   }
   assert.ok(looked > 0, 'there is a made script that is handed to every file');
@@ -109,7 +109,7 @@ test('the real page with `data-part` taken off one made script: red where a scri
     const asker = list.names[c.names[0]].asks[0];
     const tagged = data.page.some((s) => new RegExp(`<script id="${s.script}" data-part>`).test(html) && s.script !== its.script && s.files.some((f) => f.file === asker || f.parts?.some((p) => p.file === asker)));
     if (!tagged) assert.deepEqual(off, [], c.stands);
-    else if (carried.get(c.names[0])?.asks.length) { assert.ok(off.length === 1 && off[0].startsWith(`${c.stands} is not in every downloaded file that carries ${asker}`), `${c.stands}: ${off}`); red += 1; }
+    else if (carried.get(c.names[0])?.asks.length) { assert.deepEqual(off.map((x) => x.split(', which asks')[0]), carried.get(c.names[0]).asks.map((x) => `${c.stands} is not in every downloaded file that carries ${x}`)); red += 1; }
     else { assert.deepEqual(off, [], `${c.stands} is asked for between the marks alone`); right += 1; }
   }
   assert.ok(red > 0 && right > 0, `${red} red, ${right} rightly left out`);

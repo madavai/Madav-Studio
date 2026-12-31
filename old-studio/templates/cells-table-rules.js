@@ -33,6 +33,5606 @@
     holder[last] = offered[name];
   }
 
+  // packages/ground-formulas/src/formula.ts
+  function formulaEngine(ask) {
+    var AT = ask.at, farOf = ask.farOf, farSay = ask.farSay, areaOf = ask.areaOf, FAR_AT = ask.FAR_AT, NAME1 = ask.NAME1, sheetSay = ask.sheetSay, farHome = ask.farHome, farSpoken = ask.farSpoken;
+    var from = null, LIMITS, MON, DAY0, RUNS_ON, tnum, tfig, tdate, tdOf, dayNo, roundUp, apartBy3;
+    function ready() {
+      if (LIMITS) return;
+      var H = from();
+      LIMITS = H.LIMITS;
+      MON = H.MON;
+      DAY0 = H.DAY0;
+      RUNS_ON = H.RUNS_ON;
+      tnum = H.tnum;
+      tfig = H.tfig;
+      tdate = H.tdate;
+      tdOf = H.tdOf;
+      dayNo = H.dayNo;
+      roundUp = H.roundUp;
+      apartBy3 = H.apartBy3;
+      AT.read = H;
+    }
+    var FERR = ["#REF!", "#DIV/0!", "#NAME?", "#VALUE!", "#N/A", "#NUM!", "#CYCLE!", "#ERROR!", "#SPILL!", "#CALC!"];
+    function fE(e, q, why) {
+      var o = { e: e };
+      if (q) o.q = q;
+      if (why) o.why = why;
+      return o;
+    }
+    function isE(v) {
+      return v !== null && typeof v === "object" && typeof v.e === "string";
+    }
+    function isR(v) {
+      return v !== null && typeof v === "object" && (v.core !== void 0 || Array.isArray(v.g));
+    }
+    var MOST_CELLS = 2e6, OVER = "It names more than 2,000,000 cells, too many to go through one by one. Name fewer rows or columns.", BIG = "The answer is over 1,000,000,000,000,000, more than a cell here can hold to its last digit. Divide it by a thousand or a million inside the formula.";
+    var BROKE = "The app could not work this formula out: the fault is the app's own. The rest of the sheet stands. Try the formula written another way.", HEARD = {};
+    function fBroke(e) {
+      var k = String(e && e.message);
+      if (!HEARD[k]) {
+        HEARD[k] = 1;
+        Promise.resolve().then(function() {
+          throw e;
+        });
+      }
+      return fE("#ERROR!", null, BROKE);
+    }
+    function fWider(q, high, wide) {
+      var core = q.g, all = null, o = { core: core, high: high, wide: wide, fig: q.fig, own: q.own, tx: q.tx };
+      Object.defineProperty(o, "g", { get: function() {
+        if (all) return all;
+        if (high * wide > MOST_CELLS) throw { over: 1 };
+        var none = [], i;
+        while (none.length < wide) none.push(null);
+        all = new Array(high);
+        LOOKED += core.length;
+        for (i = 0; i < high; i++) all[i] = !core[i] ? none : core[i].length === wide ? core[i] : core[i].concat(none.slice(core[i].length));
+        return all;
+      } });
+      return o;
+    }
+    function colNo(s) {
+      var n2 = 0;
+      s = s.toUpperCase();
+      for (var i = 0; i < s.length; i++) n2 = n2 * 26 + s.charCodeAt(i) - 64;
+      return n2 - 1;
+    }
+    function colAZ(c) {
+      var s = "";
+      c++;
+      while (c > 0) {
+        s = String.fromCharCode(65 + (c - 1) % 26) + s;
+        c = Math.floor((c - 1) / 26);
+      }
+      return s;
+    }
+    var END = 1e9;
+    function refSay(r) {
+      if (r.all) return r.all === "col" ? (r.ac ? "$" : "") + colAZ(r.c) : (r.ar ? "$" : "") + (r.r + 1);
+      return (r.ac ? "$" : "") + colAZ(r.c) + (r.ar ? "$" : "") + (r.r + 1);
+    }
+    var GIVES = /\b(?:LET|LAMBDA)\s*\(/i, WORD1 = /^[\p{L}_][\p{L}\p{N}_.]*/u;
+    function fmLex(s) {
+      var out = [], i = 1, n2 = s.length, m, rest, ap, named = GIVES.test(s);
+      while (i < n2) {
+        var ch = s.charAt(i);
+        if (/\s/.test(ch)) {
+          i++;
+          continue;
+        }
+        if (out.length >= 400) return null;
+        rest = s.slice(i, i + 260);
+        if (ch === '"') {
+          var j = i + 1, t = "";
+          for (; ; ) {
+            if (j >= n2) return null;
+            if (s.charAt(j) === '"') {
+              if (s.charAt(j + 1) === '"') {
+                t += '"';
+                j += 2;
+                continue;
+              }
+              break;
+            }
+            t += s.charAt(j);
+            j++;
+          }
+          out.push({ k: "s", v: t, a: i, b: j + 1 });
+          i = j + 1;
+          continue;
+        }
+        if (ch === "'" && (m = /^'((?:[^']|'')+)'\[((?:[^\]]|\]\])+)\]/.exec(s.slice(i, i + 600)))) {
+          out.push(Object.assign({ k: "far", a: i, b: i + m[0].length }, farOf(m[1], m[2])));
+          i += m[0].length;
+          continue;
+        }
+        if (ch === "'" && (m = FAR_AT.exec(s.slice(i, i + 80))) && (ap = areaOf(m[3]))) {
+          out.push({ k: "far", a: i, b: i + m[0].length, s: m[1], c: "!", p: ap, w: m[2] || "" });
+          i += m[0].length;
+          continue;
+        }
+        if (ch === "'") {
+          var j2 = s.indexOf("'", i + 1);
+          if (j2 < 0) return null;
+          out.push({ k: "sheet", a: i, b: j2 + 1 });
+          i = j2 + 1;
+          continue;
+        }
+        if ((m = /^(\$?)([A-Za-z]{1,3})(\s*:\s*)(\$?)([A-Za-z]{1,3})(?![A-Za-z0-9_.(!$:])/.exec(rest)) || (m = /^(\$?)([0-9]{1,7})(\s*:\s*)(\$?)([0-9]{1,7})(?![A-Za-z0-9_.(!$:])/.exec(rest)) && +m[2] > 0 && +m[5] > 0) {
+          var cols = /[A-Za-z]/.test(m[2]), mid = i + m[1].length + m[2].length, whole = function(d, w, far, a, b) {
+            return cols ? { k: "ref", all: "col", ac: !!d, c: colNo(w), ar: true, r: far, a: a, b: b } : { k: "ref", all: "row", ar: !!d, r: +w - 1, ac: true, c: far, a: a, b: b };
+          };
+          out.push(whole(m[1], m[2], 0, i, mid), { k: "op", v: ":", a: mid, b: mid + m[3].length }, whole(m[4], m[5], END, mid + m[3].length, i + m[0].length));
+          i += m[0].length;
+          continue;
+        }
+        if (m = /^(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?/.exec(rest)) {
+          out.push({ k: "n", v: parseFloat(m[0]), a: i, b: i + m[0].length });
+          i += m[0].length;
+          continue;
+        }
+        if (m = /^#(?:REF!|DIV\/0!|NAME\?|VALUE!|N\/A|NUM!|CYCLE!|ERROR!|SPILL!|CALC!)/i.exec(rest)) {
+          out.push({ k: "err", v: m[0].toUpperCase(), a: i, b: i + m[0].length });
+          i += m[0].length;
+          continue;
+        }
+        if ((m = /^(\$?)([A-Za-z]{1,3})(\$?)([0-9]{1,7})(?![A-Za-z0-9_.(])/.exec(rest)) && +m[4] > 0) {
+          out.push({ k: "ref", ac: !!m[1], c: colNo(m[2]), ar: !!m[3], r: +m[4] - 1, a: i, b: i + m[0].length });
+          i += m[0].length;
+          if (s.charAt(i) === "#") {
+            out.push({ k: "op", v: "#", a: i, b: i + 1 });
+            i++;
+          }
+          continue;
+        }
+        if (named && (ch === "[" || ch === "]")) {
+          out.push({ k: "op", v: ch, a: i, b: i + 1 });
+          i++;
+          continue;
+        }
+        if (m = named ? WORD1.exec(rest) : /^[A-Za-z_][A-Za-z0-9_.]*/.exec(rest)) {
+          out.push({ k: "id", v: m[0].toUpperCase(), a: i, b: i + m[0].length });
+          i += m[0].length;
+          continue;
+        }
+        if (m = /^(?:<=|>=|<>|[-+*\/^&%=<>:!(),;{}@])/.exec(rest)) {
+          out.push({ k: "op", v: m[0], a: i, b: i + m[0].length });
+          i += m[0].length;
+          continue;
+        }
+        return null;
+      }
+      return out;
+    }
+    var TOP = { INDEX: 1, MATCH: 1, COUNTA: 1, COUNTBLANK: 1, COUNTIF: 1, COUNTIFS: 1, XLOOKUP: 1, VLOOKUP: 1, LOOKUP: 1, ROWS: 2, ROW: 2, XMATCH: 1, AVERAGEA: 1, MAXA: 1, MINA: 1, STDEVA: 1, VARA: 1, DSUM: 1, DCOUNT: 1, DCOUNTA: 1, DAVERAGE: 1, DMAX: 1, DMIN: 1, DGET: 1, N: 1 };
+    var FM_SEEN = {}, FM_N = 0;
+    var KEEPDAY = {};
+    "LARGE SMALL MAX MIN MAXA MINA MEDIAN AVERAGE AVERAGEA MODE MODE.SNGL PERCENTILE PERCENTILE.INC PERCENTILE.EXC QUARTILE QUARTILE.INC QUARTILE.EXC TRIMMEAN".split(" ").forEach(function(n2) {
+      KEEPDAY[n2] = 1;
+    });
+    var ENDS = { OFFSET: 1, INDIRECT: 1, INDEX: 1, XLOOKUP: 1 }, FAMILY = { MAP: 1, REDUCE: 1, SCAN: 1, BYROW: 1, BYCOL: 1, MAKEARRAY: 1, GROUPBY: 1, PIVOTBY: 1, LET: 1, LAMBDA: 1, HSTACK: 1, VSTACK: 1 };
+    function fmTree(text) {
+      var key = "~" + text;
+      if (FM_SEEN[key]) return FM_SEEN[key];
+      var T = fmLex(text), p = 0, deep = 0, areas = 0, scope = [], fam = 0, bad = { k: "err", v: "#ERROR!" };
+      function peek(v) {
+        var t = T[p];
+        return !!t && t.k === "op" && t.v === v;
+      }
+      function bin(next, ops) {
+        return function() {
+          var a = next();
+          while (T[p] && T[p].k === "op" && ops.indexOf(T[p].v) >= 0) {
+            var o = T[p++].v;
+            a = { k: "op", o: o, a: a, b: next() };
+          }
+          return a;
+        };
+      }
+      function prim() {
+        var t = T[p];
+        if (!t) throw 0;
+        if (++deep > 60) throw 0;
+        try {
+          if (t.k === "n" || t.k === "s" || t.k === "err") {
+            p++;
+            return { k: t.k, v: t.v };
+          }
+          if (t.k === "op" && t.v === "(") {
+            p++;
+            var e = expr(), l = [e];
+            if (areas) while (peek(",") || peek(";")) {
+              p++;
+              l.push(expr());
+            }
+            if (!peek(")")) throw 0;
+            p++;
+            return l.length > 1 ? { k: "areas", l: l } : called(e);
+          }
+          if (t.k === "op" && t.v === "{") {
+            p++;
+            return listed();
+          }
+          if (t.k === "op" && t.v === "@") {
+            p++;
+            return { k: "one", a: prim() };
+          }
+          if (t.k === "far") {
+            p++;
+            return t.s ? t.p ? { k: "far", s: t.s, c: "!", p: t.p, w: t.w } : { k: "far", s: t.s, c: t.c } : { k: "err", v: "#NAME?" };
+          }
+          if (t.k === "sheet" || t.k === "id" && T[p + 1] && T[p + 1].k === "op" && T[p + 1].v === "!") {
+            p++;
+            if (!peek("!")) throw 0;
+            p++;
+            if (!T[p] || T[p].k !== "ref") throw 0;
+            p++;
+            if (peek(":")) {
+              p++;
+              if (!T[p] || T[p].k !== "ref") throw 0;
+              p++;
+            }
+            return { k: "x" };
+          }
+          if (t.k === "ref") {
+            p++;
+            if (peek(":")) {
+              var b = T[p + 1];
+              if (b && b.k === "id" && ENDS[b.v] && !t.all) {
+                p++;
+                return { k: "span", a: { k: "ref", r: t.r, c: t.c, ar: t.ar, ac: t.ac }, b: prim() };
+              }
+              if (!b || b.k !== "ref" || b.all !== t.all) throw 0;
+              p += 2;
+              return { k: "rng", a: t, b: b };
+            }
+            if (peek("#")) {
+              p++;
+              return { k: "ref", r: t.r, c: t.c, ar: t.ar, ac: t.ac, hash: 1 };
+            }
+            return { k: "ref", r: t.r, c: t.c, ar: t.ar, ac: t.ac };
+          }
+          if (t.k === "id") {
+            p++;
+            if (peek("(")) {
+              p++;
+              if (scope.indexOf(t.v) >= 0) return called({ k: "call", f: { k: "nm", n: t.v }, args: listing() });
+              if (t.v === "LET" || t.v === "LAMBDA") return called(naming(t.v));
+              var args = [], wide = areas, own1 = fam;
+              areas = t.v === "AREAS" ? 1 : 0;
+              fam = FAMILY[t.v] ? 1 : 0;
+              if (peek(")")) {
+                p++;
+                areas = wide;
+                fam = own1;
+                return { k: "fn", n: t.v, args: args };
+              }
+              for (; ; ) {
+                if (peek(",") || peek(";") || peek(")")) args.push({ k: "nil" });
+                else args.push(expr());
+                if (peek(")")) {
+                  p++;
+                  break;
+                }
+                if (!peek(",") && !peek(";")) throw 0;
+                p++;
+                if (peek(")")) {
+                  args.push({ k: "nil" });
+                  p++;
+                  break;
+                }
+                if (args.length > 99) throw 0;
+              }
+              areas = wide;
+              fam = own1;
+              var top = TOP[t.v] || (t.v === "SUBTOTAL" && args[0] && /^(3|103)$/.test(args[0].v) || t.v === "AGGREGATE" && args[0] && args[0].v === 3 ? 1 : 0);
+              if (top) args.forEach(function(x) {
+                if (x.k === "rng" && x.a.all === "col") x.top = top;
+              });
+              if (ENDS[t.v] && peek(":")) {
+                p++;
+                return { k: "span", a: { k: "fn", n: t.v, args: args }, b: prim() };
+              }
+              return { k: "fn", n: t.v, args: args };
+            }
+            if (scope.indexOf(t.v) >= 0) return { k: "nm", n: t.v };
+            if (fam && Object.prototype.hasOwnProperty.call(FNS, t.v)) return { k: "eta", n: t.v };
+            if (t.v === "TRUE" || t.v === "FALSE") return { k: "b", v: t.v === "TRUE" };
+            return { k: "err", v: "#NAME?" };
+          }
+          throw 0;
+        } finally {
+          deep--;
+        }
+      }
+      function listing() {
+        var l = [], own1 = fam;
+        fam = 0;
+        if (peek(")")) {
+          p++;
+          fam = own1;
+          return l;
+        }
+        for (; ; ) {
+          l.push(peek(",") || peek(";") || peek(")") ? { k: "nil" } : expr());
+          if (peek(")")) {
+            p++;
+            break;
+          }
+          if (!peek(",") && !peek(";") || l.length > 99) throw 0;
+          p++;
+          if (peek(")")) {
+            l.push({ k: "nil" });
+            p++;
+            break;
+          }
+        }
+        fam = own1;
+        return l;
+      }
+      function called(x) {
+        while (peek("(") && (x.k === "call" || x.k === "fn" && x.n === "LAMBDA")) {
+          p++;
+          x = { k: "call", f: x, args: listing() };
+        }
+        return x;
+      }
+      function naming(n2) {
+        var args = [], at0 = scope.length, own1 = fam, t, bad1 = null, sep = function(i) {
+          var x = T[i];
+          return !!x && x.k === "op" && (x.v === "," || x.v === ";");
+        }, given = function(x) {
+          if (x.k === "id" && x.v !== "TRUE" && x.v !== "FALSE") return { k: "nm", n: x.v };
+          bad1 = bad1 || { k: "err", v: "#NAME?", q: ["name", text.slice(x.a, x.b)] };
+          return { k: "nm", n: "" };
+        };
+        fam = 1;
+        if (peek(")")) {
+          p++;
+          fam = own1;
+          return { k: "fn", n: n2, args: args };
+        }
+        for (; ; ) {
+          t = T[p];
+          if (!t) throw 0;
+          if (n2 === "LAMBDA" && t.k === "op" && t.v === "[") {
+            t = T[p + 1];
+            if (!t || !T[p + 2] || T[p + 2].v !== "]" || !sep(p + 3)) throw 0;
+            args.push(Object.assign(given(t), { opt: 1 }));
+            scope.push(t.v);
+            p += 4;
+            continue;
+          }
+          if ((t.k === "id" || t.k === "ref" || t.k === "s" || t.k === "n") && sep(p + 1)) {
+            args.push(given(t));
+            p += 2;
+            if (n2 === "LAMBDA") {
+              scope.push(t.v);
+              continue;
+            }
+            args.push(peek(",") || peek(";") || peek(")") ? { k: "nil" } : expr());
+            if (t.k === "id") scope.push(t.v);
+            if (sep(p)) {
+              p++;
+              continue;
+            }
+            if (!peek(")")) throw 0;
+            p++;
+            bad1 = bad1 || { k: "err", v: "#ERROR!", q: ["last"] };
+            break;
+          }
+          args.push(peek(")") ? { k: "nil" } : expr());
+          if (!peek(")")) throw 0;
+          p++;
+          break;
+        }
+        scope.length = at0;
+        fam = own1;
+        if (args.length > 255) throw 0;
+        return bad1 || { k: "fn", n: n2, args: args };
+      }
+      function listed() {
+        var g = [[]], v, sign, t;
+        for (; ; ) {
+          sign = 1;
+          while (peek("-") || peek("+")) {
+            if (T[p].v === "-") sign = -sign;
+            p++;
+          }
+          t = T[p++];
+          if (!t) throw 0;
+          if (t.k === "n") v = sign * t.v;
+          else if (sign < 0) throw 0;
+          else if (t.k === "s") v = t.v;
+          else if (t.k === "err") v = fE(t.v);
+          else if (t.k === "id" && (t.v === "TRUE" || t.v === "FALSE")) v = t.v === "TRUE";
+          else throw 0;
+          g[g.length - 1].push(v);
+          if (peek("}")) {
+            p++;
+            break;
+          }
+          if (peek(";")) g.push([]);
+          else if (!peek(",")) throw 0;
+          p++;
+        }
+        if (g.some(function(r) {
+          return r.length !== g[0].length;
+        })) throw 0;
+        return { k: "arr", g: g };
+      }
+      function post() {
+        var a = prim();
+        while (peek("%")) {
+          p++;
+          a = { k: "pct", a: a };
+        }
+        return a;
+      }
+      function un() {
+        if (peek("-") || peek("+")) {
+          var o = T[p++].v;
+          if (++deep > 60) throw 0;
+          try {
+            var a = un();
+            return o === "-" ? { k: "neg", a: a } : a;
+          } finally {
+            deep--;
+          }
+        }
+        return post();
+      }
+      var pow = bin(un, ["^"]), mul = bin(pow, ["*", "/"]), add = bin(mul, ["+", "-"]), cat = bin(add, ["&"]), expr = bin(cat, ["=", "<>", "<", ">", "<=", ">="]);
+      var tree = bad;
+      if (T && T.length) {
+        try {
+          tree = expr();
+          if (p < T.length) tree = bad;
+        } catch (x) {
+          tree = bad;
+        }
+      }
+      if (++FM_N > 4e3) {
+        FM_SEEN = {};
+        FM_N = 0;
+      }
+      FM_SEEN[key] = tree;
+      return tree;
+    }
+    function numSay(v) {
+      var x = parseFloat(v.toPrecision(15));
+      if (!x) return "0";
+      var a = Math.abs(x);
+      return a >= 1e-6 ? String(x) : x.toFixed(12).replace(/\.?0+$/, "") || "0";
+    }
+    function Tick(w) {
+      this.w = w;
+      this.on = w.length === 4;
+    }
+    Tick.prototype.toString = function() {
+      return this.w;
+    };
+    var TICKS = {};
+    function fTick(w) {
+      return TICKS[w] || (TICKS[w] = new Tick(w));
+    }
+    function isT(v) {
+      return v instanceof Tick;
+    }
+    function isTF(w) {
+      return /^(?:TRUE|FALSE)$/i.test(w);
+    }
+    function isB(v) {
+      return typeof v === "boolean" || isT(v);
+    }
+    function fDated(t) {
+      var m = /^\s*(\d{1,6}):([0-5]\d)(?::([0-5]\d))?\s*$/.exec(t);
+      return m && +m[1] > 23 ? { v: (m[1] * 3600 + m[2] * 60 + (+m[3] || 0)) / 86400, time: true } : tdate(t);
+    }
+    function fNum(v) {
+      if (isE(v)) return v;
+      if (v === null) return 0;
+      if (typeof v === "number") return v;
+      if (typeof v === "boolean") return v ? 1 : 0;
+      if (isT(v)) return v.on ? 1 : 0;
+      var s = String(v).trim(), x = s ? tnum(s) : null;
+      if (x) return x.v;
+      var d = s ? fDated(s) : null;
+      return d ? d.v : fE("#VALUE!");
+    }
+    function fStr(v) {
+      return isE(v) ? v : v === null ? "" : typeof v === "number" ? numSay(v) : typeof v === "boolean" ? v ? "TRUE" : "FALSE" : String(v);
+    }
+    function fBool(v) {
+      if (isE(v)) return v;
+      if (typeof v === "boolean") return v;
+      if (isT(v)) return v.on;
+      if (v === null) return false;
+      if (typeof v === "number") return v !== 0;
+      var s = String(v).trim().toUpperCase();
+      return s === "TRUE" ? true : s === "FALSE" ? false : fE("#VALUE!");
+    }
+    function f15(v) {
+      return v === Math.floor(v) ? v : +v.toPrecision(15);
+    }
+    function fPlus(a, b) {
+      var x = a + b;
+      return x && Math.abs(x) < 1e-14 * Math.abs(a) && f15(a) === f15(-b) ? 0 : x;
+    }
+    function fSum(x) {
+      var a = 0, top = 0, i;
+      for (i = 0; i < x.length; i++) {
+        a += x[i];
+        top = Math.max(top, Math.abs(a));
+      }
+      return a && Math.abs(a) < 1e-14 * top && fNil(x) ? 0 : a;
+    }
+    function fNil(x) {
+      x = x.map(function(v2) {
+        return +v2.toPrecision(15);
+      });
+      var d = 0, i, m, p, t = 0, v;
+      for (i = 0; i < x.length; i++) {
+        m = /^-?\d+(?:\.(\d+))?(?:e([+-]\d+))?$/.exec(String(x[i]));
+        if (!m) return false;
+        d = Math.max(d, (m[1] || "").length - (+m[2] || 0));
+      }
+      if (d > 15) return false;
+      for (p = Math.pow(10, d), i = 0; i < x.length; i++) {
+        v = Math.round(x[i] * p);
+        t += v;
+        if (Math.abs(v) > 9007199254740991 || Math.abs(t) > 9007199254740991) return false;
+      }
+      return t === 0;
+    }
+    function fHigh1(v) {
+      return v.core ? v.high : v.g.length;
+    }
+    function fWide1(v) {
+      return v.core ? v.wide : v.g[0].length;
+    }
+    function fLone(v) {
+      return isR(v) && fHigh1(v) === 1 && fWide1(v) === 1 ? v.core && !v.core.length ? null : v.g[0][0] : v;
+    }
+    function fTop(v) {
+      return isR(v) ? v.g[0][0] : v;
+    }
+    function fHas(v, is) {
+      return (v.core || v.g).some(function(r) {
+        return r.some(is);
+      });
+    }
+    function fPartOf(v, r0, r1, c0, c1) {
+      var g = v.g.slice(r0, r1 + 1), o;
+      if (c0 > 0 || c1 < fWide1(v) - 1) {
+        LOOKED += g.length;
+        g = g.map(function(r) {
+          return r.slice(c0, c1 + 1);
+        });
+      }
+      o = { g: g };
+      if (v.own) o.own = 1;
+      if (v.pl) o.pl = [v.pl[0] + r0, v.pl[1] + c0];
+      if (v.wd) o.wd = function(i, j) {
+        return v.wd(i + r0, j + c0);
+      };
+      if (v.tx) o.tx = function(i, j) {
+        return v.tx(i + r0, j + c0);
+      };
+      return o;
+    }
+    function fOne(v) {
+      return isR(v) ? v.g.length === 1 && v.g[0].length === 1 ? v.g[0][0] : fE("#VALUE!", ["cells"]) : v;
+    }
+    function fCmp(a, b) {
+      if (isT(a)) a = typeof b === "string" && isTF(b) ? a.w : a.on;
+      if (isT(b)) b = typeof a === "string" && isTF(a) ? b.w : b.on;
+      if (a === null) a = typeof b === "string" ? "" : typeof b === "boolean" ? false : 0;
+      if (b === null) b = typeof a === "string" ? "" : typeof a === "boolean" ? false : 0;
+      var ra = typeof a === "number" ? 0 : typeof a === "string" ? 1 : 2, rb = typeof b === "number" ? 0 : typeof b === "string" ? 1 : 2;
+      if (ra !== rb) return ra - rb;
+      if (ra === 1) {
+        a = a.toLowerCase();
+        b = b.toLowerCase();
+      } else if (!ra && a !== b) {
+        a = f15(a);
+        b = f15(b);
+      }
+      return a < b ? -1 : a > b ? 1 : 0;
+    }
+    function fUnit(t) {
+      var U = ask.units();
+      return U ? U.at(t) : "";
+    }
+    function fEach(v, fn) {
+      if (isR(v)) (v.core || v.g).forEach(function(row) {
+        row.forEach(function(x) {
+          fn(x, true);
+        });
+      });
+      else fn(v, false);
+    }
+    var LOOKS = /^(?:\d{1,2}-\d{1,2}-(?:\d{4}|\d{2})|\d{1,2}([.\/])\d{1,2}\1\d{2}|\d{4}-\d{1,2})$/;
+    var PARTS = /^\d{1,2}([-.\/])\d{1,2}\1\d{2}$/;
+    function fDayNo(t) {
+      var x = /\d/.test(t) && DAYISH.test(t) && !tnum(t) ? tdate(t) : null;
+      return x && (x.day || !x.time) ? x.v : null;
+    }
+    function fDays(v) {
+      if (!isR(v)) return null;
+      if (v.dy !== void 0) return v.dy;
+      var any = false, hour = false, g = v.core || v.g, to = function(one) {
+        return g.map(function(row) {
+          return row.map(function(x) {
+            var d = typeof x === "string" ? one(x) : null;
+            return d === null ? x : d;
+          });
+        });
+      };
+      if (v.fig !== void 0 ? v.fig : g.some(function(row) {
+        return row.some(function(x) {
+          return typeof x === "number";
+        });
+      })) return v.dy = null;
+      LOOKED += g.length;
+      var out = to(function(x) {
+        var d = fDayNo(x);
+        if (d === null) hour = hour || fHourNo(x) !== null;
+        else any = true;
+        return d;
+      });
+      if (!any && hour) out = to(fHourNo);
+      if (!any && !hour) return v.dy = null;
+      out = v.core ? fWider({ g: out }, v.high, v.wide) : { g: out };
+      out.day = any ? 1 : 0;
+      return v.dy = out;
+    }
+    var SPANS = /^\s*(?:(?:FY|CY)\s*'?\d{2,4}|\d{1,2}[\/.]\d{4}|(?:H|S|W|CW|KW)\s?\d{1,2}[\s-]*\d{4}|\d{4}[\s-]*(?:H|S|W|CW|KW)\s?\d{1,2})\s*$/i;
+    function fCode(x) {
+      return /\d/.test(x) && fWhen(x) === null && !SPANS.test(x);
+    }
+    function fCoded(v) {
+      if (!isR(v)) return false;
+      if (v.cd !== void 0) return v.cd;
+      if (v.fig) return v.cd = true;
+      LOOKED += v.g.length;
+      return v.cd = (v.core || v.g).some(function(row) {
+        return row.some(function(x) {
+          return typeof x === "number" ? v.fig === void 0 && !v.day : typeof x === "string" && fCode(x);
+        });
+      });
+    }
+    function fHourNo(t) {
+      var x = t.indexOf(":") > 0 && !tnum(t) ? fDated(t) : null;
+      return x && x.time && !x.day ? x.v : null;
+    }
+    function fHours(v) {
+      var D = fDays(v);
+      return D && !D.day ? D : null;
+    }
+    function fMid(x, A) {
+      return A.some(function(v) {
+        var D = fDays(v);
+        return !!D && !!D.day;
+      }) ? Math.floor(x) : x;
+    }
+    function fFig(v, x) {
+      if (typeof x === "number") return x;
+      if (typeof x !== "string" || !v || !v.own) return void 0;
+      var U = ask.units(), u, y;
+      if (!U || !(u = U.at(x))) return void 0;
+      if (v.unit === void 0) {
+        var by = {}, w = 0, n2 = 0;
+        (v.core || v.g).forEach(function(r) {
+          r.forEach(function(c) {
+            if (c === null || c === void 0) return;
+            w++;
+            if (typeof c === "number") {
+              n2++;
+              return;
+            }
+            var k = typeof c === "string" ? U.at(c) : "";
+            if (k && k !== "?") by[k] = (by[k] || 0) + 1;
+          });
+        });
+        v.unit = U.one(by, w, n2);
+      }
+      y = u === v.unit ? tnum(U.bare(x)) : null;
+      return y ? y.v : void 0;
+    }
+    function fCellDay(v, x) {
+      var d = v.cell && typeof x === "string" ? fDated(x.trim()) : null;
+      return d ? d.v : void 0;
+    }
+    function fNums(A, days) {
+      var out = [], err = null;
+      A.forEach(function(v) {
+        var D = days ? fDays(v) : fHours(v);
+        fEach(D || v, function(x, inR) {
+          var y;
+          if (err) return;
+          if (isE(x)) {
+            err = x;
+            return;
+          }
+          if (inR) {
+            if (!D) {
+              y = fFig(v, x);
+              x = y === void 0 ? fCellDay(v, x) : y;
+            }
+            if (typeof x === "number") out.push(x);
+            return;
+          }
+          if (x === null) return;
+          y = fNum(x);
+          if (isE(y)) err = y;
+          else out.push(y);
+        });
+      });
+      return err || out;
+    }
+    function fVec(v) {
+      if (!isR(v)) return [v];
+      if (v.g.length === 1) return v.g[0].slice();
+      if (v.g[0].length === 1) return v.g.map(function(r) {
+        return r[0];
+      });
+      return null;
+    }
+    function fWild(pat) {
+      return new RegExp("^" + pat.replace(/[.+^${}()|[\]\\\/-]/g, "\\$&").replace(/~\*/g, "").replace(/~\?/g, "").replace(/\*/g, "[\\s\\S]*").replace(/\?/g, "[\\s\\S]").replace(/\u0001/g, "\\*").replace(/\u0002/g, "\\?") + "$", "i");
+    }
+    function fInside(pat, s, from2) {
+      var at2 = from2, first = -1, P = pat.replace(/~\*/g, "").replace(/~\?/g, "").split("*"), i, re, m;
+      for (i = 0; i < P.length; i++) {
+        re = new RegExp(P[i].replace(/[.+^${}()|[\]\\\/-]/g, "\\$&").replace(/\?/g, "[\\s\\S]").replace(/\u0001/g, "\\*").replace(/\u0002/g, "\\?"), "ig");
+        re.lastIndex = at2;
+        m = re.exec(s);
+        if (!m) return -1;
+        if (first < 0) first = m.index;
+        at2 = m.index + m[0].length;
+      }
+      return first;
+    }
+    function fNumCrit(c) {
+      if (typeof c === "number") return true;
+      if (typeof c !== "string") return false;
+      var t = /^(<=|>=|<>|<|>|=)?([\s\S]*)$/.exec(c)[2].trim();
+      return !!t && !!tnum(t);
+    }
+    function fCrit(c, coded) {
+      if (c === null) c = "";
+      if (typeof c === "boolean") return function(v) {
+        return isB(v) && fBool(v) === c;
+      };
+      if (isT(c)) c = c.w;
+      if (typeof c !== "string") return function(v) {
+        return v !== null && !isE(v) && typeof v === typeof c && fCmp(v, c) === 0;
+      };
+      var m = /^(<=|>=|<>|<|>|=)?([\s\S]*)$/.exec(c), op = m[1] || "=", rest = m[2], x = rest.trim() ? tnum(rest.trim()) : null, d = !x && rest.trim() ? fDated(rest.trim()) : null, n2 = x ? f15(x.v) : d ? f15(d.v) : null, part = d && coded && PARTS.test(rest.trim()) ? rest.trim() : "";
+      if (n2 !== null) return function(v) {
+        if (part && typeof v === "string" && (op === "=" || op === "<>") && PARTS.test(v.trim())) return v.trim() === part === (op === "=");
+        if (d && typeof v === "string") {
+          var y = fDated(v);
+          if (y) v = y.v;
+        }
+        var ok = typeof v === "number";
+        if (ok) v = f15(v);
+        return op === "=" ? ok && v === n2 : op === "<>" ? !ok || v !== n2 : ok && (op === "<" ? v < n2 : op === ">" ? v > n2 : op === "<=" ? v <= n2 : v >= n2);
+      };
+      var re = fWild(rest);
+      return function(v) {
+        if (isE(v)) return false;
+        var s = v === null ? "" : fStr(v);
+        var no = v === null && /[*?]/.test(rest);
+        if (op === "=") return typeof v !== "number" && !no && re.test(s);
+        if (op === "<>") return typeof v === "number" || no || !re.test(s);
+        if (typeof v !== "string" && !(isT(v) && isTF(rest))) return false;
+        var k = fCmp(v, rest);
+        return op === "<" ? k < 0 : op === ">" ? k > 0 : op === "<=" ? k <= 0 : k >= 0;
+      };
+    }
+    function asks(c) {
+      return typeof c === "string" && PARTS.test(c.replace(/^\s*(?:<>|=)/, "").trim());
+    }
+    function fIfs(A, how) {
+      if (isE(A[0])) return A[0];
+      if (A.length > 2 && isE(A[2])) return A[2];
+      var one = function(r) {
+        return isR(r) && r.g[0].length === 1;
+      };
+      if (one(A[0]) && A[0].g.length >= WIDE && (A.length < 3 || one(A[2]) && A[2].g.length === A[0].g.length)) return fWhere(how === "count" ? null : A.length > 2 ? A[2] : A[0], [A[0], A[1]], how);
+      var rg = isR(A[0]) ? A[0] : { g: [[A[0]]] }, by = A.length > 2 && A[2] !== null ? isR(A[2]) ? A[2] : { g: [[A[2]]] } : rg, c = fOne(A[1]);
+      if (isE(c)) return c;
+      if (fNumCrit(c)) rg = fDays(rg) || rg;
+      by = (how === "avg" ? fDays(by) : fHours(by)) || by;
+      var test = fCrit(c, asks(c) && fCoded(rg)), sum = [], n2 = 0, err = null;
+      rg.g.forEach(function(row, i) {
+        row.forEach(function(v, j) {
+          if (!test(v)) return;
+          if (how === "count") {
+            n2++;
+            return;
+          }
+          var y = by.g[i] ? by.g[i][j] : void 0;
+          if (isE(y)) {
+            err = err || y;
+            return;
+          }
+          y = fFig(by, y);
+          if (y !== void 0) {
+            sum.push(y);
+            n2++;
+          }
+        });
+      });
+      return err || (how === "count" ? n2 : how === "sum" ? fSum(sum) : n2 ? by.day ? Math.floor(fSum(sum) / n2) : fSum(sum) / n2 : fE("#DIV/0!"));
+    }
+    function fKin(a, b) {
+      return isT(a) ? isB(b) || typeof b === "string" : isT(b) ? fKin(b, a) : typeof a === typeof b;
+    }
+    function fFind(key, vec, mode, plain) {
+      var i, best = -1, words2 = mode === 0 || typeof key !== "string" || isTF(key), wild = mode === 0 && !plain && typeof key === "string" && /[*?]/.test(key) ? fWild(key) : null;
+      for (i = 0; i < vec.length; i++) {
+        var v = vec[i];
+        if (v === null || isE(v) || !fKin(v, key) || !words2 && isT(v)) continue;
+        var k = fCmp(v, key);
+        if (k === 0 || wild && wild.test(v)) return i;
+        if (mode < 0 && k < 0 && (best < 0 || fCmp(v, vec[best]) > 0)) best = i;
+        if (mode > 0 && k > 0 && (best < 0 || fCmp(v, vec[best]) < 0)) best = i;
+      }
+      return best;
+    }
+    var LOOKED = 0, WIDE = 64;
+    var UNTIL = 0, WAIT = { wait: 1 };
+    function fWalk(o, n2, fn) {
+      for (var i = o.at || 0; i < n2; i++) {
+        fn(i);
+        if (UNTIL && (i & 1023) === 1023 && ask.time() > UNTIL) {
+          o.at = i + 1;
+          throw WAIT;
+        }
+      }
+      o.at = n2;
+    }
+    function paced(ms, fn) {
+      var was = UNTIL;
+      UNTIL = ask.time() + ms;
+      try {
+        fn();
+        return true;
+      } catch (e) {
+        if (e !== WAIT) throw e;
+        return false;
+      } finally {
+        UNTIL = was;
+      }
+    }
+    function fKey(v) {
+      return typeof v === "string" ? "s" + v.toLowerCase() : typeof v === "number" ? f15(v) : v;
+    }
+    function fPlace(rg, key) {
+      if (key === null) return -1;
+      if (!rg.ix) {
+        rg.ix = /* @__PURE__ */ new Map();
+        rg.iw = {};
+        LOOKED += rg.g.length;
+      }
+      if (rg.iw.at !== rg.g.length) fWalk(rg.iw, rg.g.length, function(i2) {
+        var v = rg.g[i2][0];
+        if (v === null || isE(v)) return;
+        (isT(v) ? [v.on, fKey(v.w)] : [fKey(v)]).forEach(function(k) {
+          if (!rg.ix.has(k)) rg.ix.set(k, i2);
+        });
+      });
+      var i = rg.ix.get(fKey(isT(key) ? key.w : key)), j = isT(key) ? rg.ix.get(key.on) : void 0;
+      if (j !== void 0 && !(i < j)) i = j;
+      return i === void 0 ? -1 : i;
+    }
+    function fBack(v) {
+      var n1, m1;
+      if (!isR(v) || v.bk) return isR(v) ? v.bk : v;
+      n1 = v.g.length;
+      m1 = v.g[0].length;
+      return v.bk = { g: n1 === 1 ? [v.g[0].slice().reverse()] : v.g.slice().reverse(), tx: v.tx && function(i, j) {
+        return n1 === 1 ? v.tx(0, m1 - 1 - j) : v.tx(n1 - 1 - i, j);
+      } };
+    }
+    function fAsDay(rg, key) {
+      if (typeof key === "string" && LOOKS.test(key) && isR(rg) && fSeek1(rg, key, 0, true) >= 0) return [rg, key];
+      var w = typeof key === "number" ? key : fWhen(key), D = w === null || !isR(rg) ? null : rg.day ? rg : fDays(rg);
+      return D ? [D, w] : [rg, key];
+    }
+    function fSameDay(rg, key) {
+      var g = typeof key === "number" ? "n" + (f15(key) || 0) : fGrain(key), v, w, a, b;
+      if (!g) return -1;
+      if (!isR(rg)) rg = { g: [[rg]] };
+      v = rg.gv || (rg.gv = fVec(rg));
+      w = rg.gw || (rg.gw = { m: /* @__PURE__ */ new Map(), l: /* @__PURE__ */ new Map() });
+      if (w.at !== v.length) {
+        if (!w.at) LOOKED += v.length;
+        fWalk(w, v.length, function(i) {
+          var x = v[i], k = typeof x === "number" ? "n" + (f15(x) || 0) : typeof x === "string" ? fGrain(x) : "", m;
+          if (!k || typeof x === "string" && rg.tx && (rg.g.length === 1 ? rg.tx(0, i) : rg.tx(i, 0))) return;
+          m = typeof x === "string" && LOOKS.test(x) ? w.l : w.m;
+          if (!m.has(k)) m.set(k, i);
+        });
+      }
+      a = w.m.get(g);
+      b = typeof key === "string" && LOOKS.test(key) ? void 0 : w.l.get(g);
+      return a === void 0 ? b === void 0 ? -1 : b : b === void 0 ? a : Math.min(a, b);
+    }
+    function fSeek(rg, key, mode, plain) {
+      var q = mode || typeof key === "number" ? fAsDay(rg, key) : [rg, key], at2 = fSeek1(q[0], q[1], mode, plain);
+      return at2 < 0 && !mode ? fSameDay(rg, key) : at2;
+    }
+    function fSeek1(rg, key, mode, plain) {
+      if (mode === 0 && isR(rg) && rg.g.length >= WIDE && rg.g[0].length === 1 && !(!plain && typeof key === "string" && /[*?]/.test(key))) return fPlace(rg, key);
+      var vec = fVec(rg);
+      LOOKED += vec.length;
+      return fFind(key, vec, mode, plain);
+    }
+    function fExact(c) {
+      if (typeof c === "number") return f15(c);
+      if (typeof c === "boolean") return "s" + c;
+      if (isT(c)) c = c.w;
+      if (typeof c !== "string") return void 0;
+      var m = /^(<=|>=|<>|<|>|=)?([\s\S]*)$/.exec(c), t = m[2].trim(), x;
+      if ((m[1] || "=") !== "=") return void 0;
+      x = t ? tnum(t) : null;
+      if (x) return f15(x.v);
+      if (t && fDated(t)) return void 0;
+      t = m[2].replace(/~[*?]/g, "");
+      return /[*?]/.test(t) ? void 0 : "s" + m[2].replace(/~([*?])/g, "$1").toLowerCase();
+    }
+    function fMet(v, tick) {
+      return tick && !isB(v) && typeof v !== "number" && !isE(v) ? "" : typeof v === "number" ? f15(v) : isE(v) ? null : "s" + fStr(v).toLowerCase();
+    }
+    function fWhere(by, P, how) {
+      var R = [], C = [], T = [], i, n2, w, err = null;
+      if (by && isE(by)) return by;
+      for (i = 0; i < P.length; i += 2) {
+        if (isE(P[i])) return P[i];
+        w = fOne(P[i + 1]);
+        if (isE(w)) return w;
+        R.push(isR(P[i]) ? fNumCrit(w) && fDays(P[i]) || P[i] : { g: [[P[i]]] });
+        C.push(w);
+      }
+      if (by && !isR(by)) by = { g: [[by]] };
+      if (by) by = (how !== "sum" ? fDays(by) : fHours(by)) || by;
+      n2 = R[0].g.length;
+      w = R[0].g[0].length;
+      if (R.concat(by || []).some(function(r2) {
+        return r2.g.length !== n2 || r2.g[0].length !== w;
+      })) return fE("#VALUE!");
+      function end(q2) {
+        return !q2 ? how === "avg" ? fE("#DIV/0!") : 0 : how === "count" ? q2.c : q2.e || (how === "sum" ? q2.s : how === "max" ? q2.hi || 0 : how === "min" ? q2.lo || 0 : q2.n ? by.day ? Math.floor(q2.s / q2.n) : q2.s / q2.n : fE("#DIV/0!"));
+      }
+      function take(q2, r2, j2) {
+        q2.c++;
+        if (!by) return;
+        var y = by.g[r2][j2];
+        if (isE(y)) q2.e = q2.e || y;
+        else if ((y = fFig(by, y)) !== void 0) {
+          q2.s += y;
+          if (!q2.n || y > q2.hi) q2.hi = y;
+          if (!q2.n || y < q2.lo) q2.lo = y;
+          q2.n++;
+        }
+      }
+      var K = C.map(fExact), rest = [], j, r, key, q;
+      if (n2 >= WIDE && w === 1 && K.some(function(k) {
+        return k !== void 0;
+      })) {
+        var sig = K.map(function(k, z) {
+          if (k !== void 0) return typeof C[z] === "boolean" ? "?" : "=";
+          rest.push(z);
+          return typeof C[z] + C[z];
+        }).join(""), had = (R[0].wh || (R[0].wh = [])).filter(function(e) {
+          return e.sig === sig && e.by === by && e.R.length === R.length && e.R.every(function(x, z) {
+            return x === R[z];
+          });
+        })[0];
+        if (had && had.at !== n2) {
+          if (!had.m) {
+            had.m = /* @__PURE__ */ new Map();
+            LOOKED += n2 * R.length;
+          }
+          T = rest.map(function(z) {
+            return fCrit(C[z], asks(C[z]) && fCoded(R[z]));
+          });
+          fWalk(had, n2, function(r2) {
+            if (!rest.every(function(z, k) {
+              return T[k](R[z].g[r2][0]);
+            })) return;
+            key = K.length === 1 ? fMet(R[0].g[r2][0], typeof C[0] === "boolean") : joined(K.map(function(k, z) {
+              return k === void 0 ? k : fMet(R[z].g[r2][0], typeof C[z] === "boolean");
+            }));
+            q = had.m.get(key);
+            if (!q) had.m.set(key, q = { s: 0, n: 0, c: 0, e: null });
+            take(q, r2, 0);
+          });
+        }
+        if (had) return end(had.m.get(K.length === 1 ? K[0] : joined(K)));
+        if (R[0].wh.length > 5) R[0].wh.shift();
+        R[0].wh.push({ sig: sig, by: by, R: R, m: null });
+      }
+      function joined(l) {
+        return l.map(function(k) {
+          return k === void 0 ? "" : typeof k + k;
+        }).join("");
+      }
+      T = C.map(function(c, z) {
+        return fCrit(c, asks(c) && fCoded(R[z]));
+      });
+      LOOKED += n2 * w * R.length;
+      var all = { s: 0, n: 0, c: 0, e: null };
+      for (r = 0; r < n2; r++) for (j = 0; j < w; j++) if (T.every(function(t, z) {
+        return t(R[z].g[r][j]);
+      })) take(all, r, j);
+      return end(all);
+    }
+    function fIfsOf(how) {
+      return function(A) {
+        var by = how === "count" ? null : A[0], P = by === null && how === "count" ? A : A.slice(1);
+        return P.length % 2 ? fE("#ERROR!") : fWhere(by, P, how);
+      };
+    }
+    function fOrder(v) {
+      var rg = fDays(v) || (isR(v) ? v : { g: [[v]] });
+      if (rg.rk) return rg;
+      if (!rg.rw) {
+        rg.rw = { l: [] };
+        LOOKED += rg.g.length;
+      }
+      fWalk(rg.rw, rg.g.length, function(i) {
+        rg.g[i].forEach(function(x) {
+          var y = fFig(rg, x);
+          if (y !== void 0) rg.rw.l.push(y);
+          else if (isE(x)) rg.re = rg.re || x;
+        });
+      });
+      rg.rk = rg.rw.l.sort(function(a, b) {
+        return a - b;
+      });
+      return rg;
+    }
+    function fRank(x, rg, up) {
+      var L = fOrder(rg).rk, cut = function(over) {
+        var lo = 0, hi = L.length, mid;
+        while (lo < hi) {
+          mid = lo + hi >> 1;
+          if (over ? L[mid] <= x : L[mid] < x) lo = mid + 1;
+          else hi = mid;
+        }
+        return lo;
+      }, a = cut(false), b = cut(true);
+      return a === b ? fE("#N/A") : up ? a + 1 : L.length - b + 1;
+    }
+    function fRound(x, d) {
+      var k = Math.pow(10, Math.max(-15, Math.min(15, Math.trunc(d)))), a = Math.round(Math.abs(x) * k + 1e-9) / k;
+      return x < 0 ? -a : a;
+    }
+    var FORMS = {}, FORM_N = 0;
+    var TONGUES = {
+      fr: ["janvier f\xE9vrier mars avril mai juin juillet ao\xFBt septembre octobre novembre d\xE9cembre", ["janv. f\xE9vr. mars avr. mai juin juil. ao\xFBt sept. oct. nov. d\xE9c."], "lundi mardi mercredi jeudi vendredi samedi dimanche", ["lun. mar. mer. jeu. ven. sam. dim."]],
+      es: ["enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre", ["ene feb mar abr may jun jul ago sep oct nov dic", "ene feb mar abr may jun jul ago sept oct nov dic", "ene. feb. mar. abr. may. jun. jul. ago. sep. oct. nov. dic.", "ene. feb. mar. abr. may. jun. jul. ago. sept. oct. nov. dic."], "lunes martes mi\xE9rcoles jueves viernes s\xE1bado domingo", ["lun mar mi\xE9 jue vie s\xE1b dom", "lun. mar. mi\xE9. jue. vie. s\xE1b. dom."]],
+      de: ["Januar Februar M\xE4rz April Mai Juni Juli August September Oktober November Dezember", ["Jan Feb Mrz Apr Mai Jun Jul Aug Sep Okt Nov Dez", "Jan Feb M\xE4r Apr Mai Jun Jul Aug Sep Okt Nov Dez", "Jan. Feb. M\xE4rz Apr. Mai Juni Juli Aug. Sept. Okt. Nov. Dez."], "Montag Dienstag Mittwoch Donnerstag Freitag Samstag Sonntag", ["Mo Di Mi Do Fr Sa So", "Mo. Di. Mi. Do. Fr. Sa. So."]]
+    }, TONGUE = {}, NONE = function(n2) {
+      return Array.from({ length: n2 }, function(x, i) {
+        return new Array(4).join(String.fromCharCode(57344 + n2 + i));
+      });
+    };
+    TONGUE.zz = { M: NONE(12), m: NONE(13), D: NONE(7), d: NONE(8) };
+    var MAYBE = /TEXT\s*\(/i;
+    function fForm(code) {
+      var key = "~" + code, had = FORMS[key], S, i, c, m, run, bad = "", names2 = false;
+      if (had) return had;
+      if (++FORM_N > 500) {
+        FORMS = {};
+        FORM_N = 1;
+      }
+      function sec() {
+        return { t: [], date: false, fig: false, gen: false, word: false, ap: false, loose: "" };
+      }
+      var out = [S = sec()], put = function(k, v) {
+        S.t.push({ k: k, v: v });
+      };
+      for (i = 0; i < code.length && !bad; ) {
+        c = code.charAt(i);
+        run = code.slice(i);
+        if (c === ";") {
+          out.push(S = sec());
+          i++;
+        } else if (c === '"') {
+          m = code.indexOf('"', i + 1);
+          if (m < 0) bad = run;
+          else {
+            put("l", code.slice(i + 1, m));
+            i = m + 1;
+          }
+        } else if (c === "\\") {
+          put("l", code.charAt(i + 1));
+          i += 2;
+        } else if (c === "_") {
+          put("l", " ");
+          i += 2;
+        } else if (c === "*") i += 2;
+        else if (c === "[") {
+          m = /^\[([^\]]*)\]/.exec(run);
+          if (!m) {
+            bad = run;
+            break;
+          }
+          i += m[0].length;
+          if (/^(h+|m+|s+)$/i.test(m[1])) {
+            put("e", m[1].charAt(0).toLowerCase());
+            S.date = true;
+          } else if (/^\$/.test(m[1])) {
+            c = /^\$([^-]*)(?:-([0-9a-f]+))?$/i.exec(m[1]);
+            if (!c || c[2] && (parseInt(c[2], 16) & 1023) !== 9 && !c[1]) bad = m[0];
+            else put("l", c[1]);
+          } else if (!/^(black|blue|cyan|green|magenta|red|white|yellow|color ?\d+)$/i.test(m[1])) bad = m[0];
+        } else if (m = /^general/i.exec(run)) {
+          put("g");
+          S.gen = true;
+          i += 7;
+        } else if (m = /^(am\/pm|a\/p)/i.exec(run)) {
+          put("ap", m[0]);
+          S.ap = S.date = true;
+          i += m[0].length;
+        } else if (/^e[+-]0/i.test(run) && S.fig) bad = run;
+        else if (m = /^[A-Za-z\u00c0-\u024f]+/.exec(run)) {
+          put("w", m[0]);
+          if (/^[dmyhs]+$/i.test(m[0])) S.date = true;
+          else S.loose = S.loose || m[0];
+          i += m[0].length;
+        } else if (/[0#?]/.test(c)) {
+          put("n", c);
+          S.fig = true;
+          i++;
+        } else if (c === "." || c === "," || c === "%") {
+          put(c);
+          i++;
+        } else if (c === "@") {
+          put("@");
+          S.word = true;
+          i++;
+        } else {
+          put("l", c);
+          i++;
+        }
+      }
+      out.forEach(function(S2) {
+        if (bad) return;
+        var whole = S2.t.map(function(x) {
+          return x.k === "n" ? x.v : x.k === "." || x.k === "," ? x.k : x.k === "l" && x.v === " " ? " " : x.k === "w" ? "" : "|";
+        }).join("");
+        if (S2.fig) {
+          S2.t.forEach(function(x) {
+            if (bad) return;
+            if (x.k === "e" || x.k === "ap" || x.k === "w" && /^([dmyhs])\1+$/i.test(x.v)) bad = x.v;
+            if (x.k === "w") x.k = "l";
+          });
+          m = /[0#?]\/[0#?]/.exec(code) || /# #+0/.exec(whole) || /\.[0#?]*,[0#?]/.exec(whole) || /\.0*#+0/.exec(whole) || whole.indexOf(".") < 0 && /,0{1,2}(?![0#?,])/.exec(whole);
+          if (m && !bad) bad = m[0];
+          S2.date = false;
+          return;
+        }
+        if (S2.loose && !S2.word) {
+          bad = S2.loose;
+          return;
+        }
+        if (!S2.date) return;
+        var L = [];
+        S2.t.forEach(function(x) {
+          if (x.k !== "w") {
+            L.push(x);
+            return;
+          }
+          (x.v.match(/d+|m+|y+|h+|s+/gi) || []).forEach(function(r) {
+            L.push({ k: r.charAt(0).toLowerCase(), v: r.length });
+          });
+        });
+        var at2 = L.filter(function(x) {
+          return /^[dmyhse]$/.test(x.k);
+        }), of = function(x) {
+          return x && (x.k === "e" ? x.v : x.k);
+        };
+        at2.forEach(function(x, j) {
+          if (x.k === "m" && x.v < 3 && (of(at2[j - 1]) === "h" || of(at2[j + 1]) === "s")) x.k = "i";
+        });
+        S2.t = L;
+        if (L.some(function(x) {
+          return (x.k === "d" || x.k === "m") && x.v > 2;
+        })) names2 = L.some(function(x) {
+          return (x.k === "d" || x.k === "m") && x.v === 3;
+        }) ? 2 : names2 || 1;
+      });
+      return FORMS[key] = bad ? { bad: bad } : { secs: out, names: names2 };
+    }
+    function fMomentSay(x, S, L) {
+      if (x < 0 || x >= 2958466) return fE("#VALUE!");
+      var days = Math.floor(x + 1e-9), all = Math.round((x - days) * 86400), two = function(n2) {
+        return (n2 < 10 ? "0" : "") + n2;
+      };
+      if (all > 86399) all = 86399;
+      if (!S.t.some(function(q) {
+        return q.k === "s" || q.k === "e" && q.v === "s";
+      })) all = Math.min(86399, Math.floor((x - days) * 1440 + 1e-6) * 60);
+      var dt = new Date(DAY0 + days * 864e5), Mo = dt.getUTCMonth(), D = dt.getUTCDate(), wd = (dt.getUTCDay() + 6) % 7, H = Math.floor(all / 3600), Mi = Math.floor(all / 60) % 60, tot = days * 86400 + all, num = function(n2, q) {
+        return q.v > 1 ? two(n2) : String(n2);
+      };
+      return S.t.map(function(q) {
+        if (q.k === "l") return q.v;
+        if (q.k === "ap") return H < 12 ? q.v.split("/")[0] : q.v.split("/")[1];
+        if (q.k === "e") return String(Math.floor(tot / (q.v === "h" ? 3600 : q.v === "m" ? 60 : 1)));
+        if (q.k === "h") return num(S.ap ? H % 12 || 12 : H, q);
+        if (q.k === "i") return num(S.t.some(function(y) {
+          return y.k === "e" && y.v === "m";
+        }) ? 0 : Mi, q);
+        if (q.k === "s") return num(all % 60, q);
+        if (q.k === "d") return q.v > 2 ? q.v > 3 ? (L ? L.D : RUNS_ON[3])[wd] : (L ? L.d : RUNS_ON[2])[wd] : num(D, q);
+        if (q.k === "m") return q.v === 3 ? (L ? L.m : MON)[Mo] : q.v === 5 ? (L ? L.M : MON)[Mo].charAt(0) : q.v > 3 ? (L ? L.M : RUNS_ON[1])[Mo] : num(Mo + 1, q);
+        return q.k === "y" ? q.v > 2 ? String(dt.getUTCFullYear()) : two(dt.getUTCFullYear() % 100) : q.k === "g" || q.k === "@" ? "" : q.k;
+      }).join("");
+    }
+    function fFigSay(a, S) {
+      var T = S.t, dot = -1, last = -1, i, per = 0, by = 1, group = false, dec = [], many = 0;
+      T.forEach(function(x, j) {
+        if (x.k === "%") per++;
+        else if (x.k === "." && dot < 0) dot = j;
+        else if (x.k === "n") {
+          last = j;
+          if (dot < 0) many++;
+          else dec.push(x.v);
+        }
+      });
+      T.forEach(function(x, j) {
+        if (x.k !== ",") return;
+        var on2 = T.slice(j + 1, dot < 0 || j > dot ? T.length : dot).some(function(y) {
+          return y.k === "n";
+        }), had = T.slice(0, j).some(function(y) {
+          return y.k === "n";
+        });
+        if (!had) return;
+        if (on2) group = true;
+        else by *= 1e3;
+      });
+      var body = roundUp(+(a * Math.pow(100, per) / by).toPrecision(15), Math.min(15, dec.length)).split("."), I = body[0] === "0" ? "" : body[0], D = (body[1] || "").split(""), first = true, left = Math.max(many, I.length), n2 = 0;
+      for (i = D.length - 1; i >= 0 && D[i] === "0" && dec[i] !== "0"; i--) D[i] = dec[i] === "?" ? " " : "";
+      var digits2 = function(upto, sign) {
+        var o = "";
+        for (; left > upto; left--) {
+          var d = left <= I.length ? I.charAt(I.length - left) : sign === "0" ? "0" : sign === "?" ? " " : "";
+          o += d + (d && d !== " " && group && left > 1 && (left - 1) % 3 === 0 ? "," : "");
+        }
+        return o;
+      };
+      var s = T.map(function(x, j) {
+        if (x.k === "l") return x.v;
+        if (x.k === "%") return "%";
+        if (x.k === "g") return numSay(a);
+        if (x.k === "@") return numSay(a);
+        if (x.k === ".") return j !== dot ? "." : (many ? "" : digits2(0, "#")) + (last < 0 ? "" : ".");
+        if (x.k === ",") return S.fig && j > 0 && T.slice(0, j).some(function(y) {
+          return y.k === "n";
+        }) ? "" : ",";
+        if (dot >= 0 && j > dot) return D[n2++] || "";
+        var q = many--;
+        return digits2(q - 1, x.v);
+      }).join("");
+      return { t: s, none: !/[1-9]/.test(body.join("")) };
+    }
+    function fText(v, f, L) {
+      f = String(f);
+      var F = fForm(f), S, x, y;
+      if (F.bad) {
+        x = fE("#VALUE!");
+        x.form = F.bad;
+        return x;
+      }
+      S = F.secs;
+      if (!f) return "";
+      if (isB(v)) return fStr(v);
+      x = typeof v === "number" ? v : v === null ? 0 : fNum(v);
+      if (isE(v)) return v;
+      if (isE(x) || S[0].word && S.length === 1) {
+        S = S.length > 3 ? S[3] : S.filter(function(q) {
+          return q.word;
+        })[0];
+        return S ? S.t.map(function(q) {
+          return q.k === "l" || q.k === "w" ? q.v : q.k === "@" ? fStr(v) : "";
+        }).join("") : fStr(v);
+      }
+      if (S[0].date) return fMomentSay(x, S[0], L);
+      S = S.filter(function(q, i) {
+        return i < 3 && !(q.word && i);
+      });
+      var neg = x < 0, own = S.length > 1 && neg;
+      y = fFigSay(Math.abs(x), own ? S[1] : !x && S.length > 2 ? S[2] : S[0]);
+      return (neg && !own && !y.none ? "-" : "") + y.t;
+    }
+    function fNow() {
+      var d = ask.now();
+      return dayNo(d[0], d[1], d[2]) + (d[3] * 3600 + d[4] * 60 + d[5]) / 86400;
+    }
+    function fToday() {
+      return Math.floor(fNow());
+    }
+    function fEdge(x, way) {
+      return x.length ? x.reduce(function(a, b) {
+        return (b - a) * way > 0 ? b : a;
+      }) : 0;
+    }
+    function fInt(v) {
+      var x = fNum(v);
+      return isE(x) ? x : Math.trunc(x + (x < 0 ? -1e-9 : 1e-9));
+    }
+    var FNS = {
+      SUM: [1, 99, function(A) {
+        var x = fNums(A);
+        return isE(x) ? x : fSum(x);
+      }],
+      AVERAGE: [1, 99, function(A) {
+        var x = fNums(A, true);
+        return isE(x) ? x : x.length ? fMid(fSum(x) / x.length, A) : fE("#DIV/0!");
+      }],
+      MIN: [1, 99, function(A) {
+        var x = fNums(A, true);
+        return isE(x) ? x : fEdge(x, -1);
+      }],
+      MAX: [1, 99, function(A) {
+        var x = fNums(A, true);
+        return isE(x) ? x : fEdge(x, 1);
+      }],
+      COUNT: [1, 99, function(A) {
+        var n2 = 0;
+        A.forEach(function(v) {
+          var D = fDays(v);
+          fEach(D || v, function(x, inR) {
+            if ((inR && !D ? fFig(v, x) !== void 0 || fCellDay(v, x) !== void 0 : typeof x === "number") || !inR && x !== null && !isE(x) && !isE(fNum(x))) n2++;
+          });
+        });
+        return n2;
+      }, "raw"],
+      COUNTA: [1, 99, function(A) {
+        var n2 = 0;
+        A.forEach(function(v) {
+          fEach(v, function(x) {
+            if (x !== null && x !== "") n2++;
+          });
+        });
+        return n2;
+      }, "raw"],
+      IF: [2, 3, function(A, ev, T) {
+        var c = fLone(ev(A[0]));
+        if (isR(c)) return T.pick([c, ev(A[1]), A.length > 2 ? ev(A[2]) : false], function(L) {
+          var t = fBool(L[0]);
+          return isE(t) ? t : t ? 1 : 2;
+        }, A);
+        c = fBool(c);
+        return isE(c) ? c : c ? ev(A[1]) : A.length > 2 ? ev(A[2]) : false;
+      }, "lazy"],
+      AND: [1, 99, function(A) {
+        return fAll(A, true);
+      }],
+      OR: [1, 99, function(A) {
+        return fAll(A, false);
+      }],
+      ROUND: [1, 2, function(A) {
+        var x = fNum(A[0]), d = A.length > 1 ? fNum(A[1]) : 0;
+        return isE(x) ? x : isE(d) ? d : fRound(x, d);
+      }],
+      ABS: [1, 1, function(A) {
+        var x = fNum(A[0]);
+        return isE(x) ? x : Math.abs(x);
+      }],
+      SUMIF: [2, 3, function(A) {
+        return fIfs(A, "sum");
+      }, "raw"],
+      COUNTIF: [2, 2, function(A) {
+        return fIfs(A, "count");
+      }, "raw"],
+      AVERAGEIF: [2, 3, function(A) {
+        return fIfs(A, "avg");
+      }, "raw"],
+      IFERROR: [2, 2, function(A, ev, T) {
+        var x = ASWAS ? fOne(ev(A[0])) : fLone(ev(A[0]));
+        return isR(x) ? T.pick([x, fHas(x, isE) ? ev(A[1]) : null], function(L) {
+          return isE(L[0]) ? 1 : 0;
+        }, A) : isE(x) ? ev(A[1]) : x;
+      }, "lazy"],
+      VLOOKUP: [3, 4, function(A) {
+        var key = fOne(A[0]), rg = A[1], col = fInt(fOne(A[2])), near = A.length > 3 && A[3] !== null ? fBool(fOne(A[3])) : true;
+        if (isE(key)) return key;
+        if (isE(rg)) return rg;
+        if (!isR(rg)) return fE("#VALUE!");
+        if (isE(col)) return col;
+        if (isE(near)) return near;
+        if (col < 1 || col > rg.g[0].length) return fE("#REF!", ["col", col, rg.g[0].length]);
+        var once = !near && rg.g.length >= WIDE && !(typeof key === "string" && /[*?]/.test(key)), at2 = once ? fPlace(rg, key) : -1;
+        if (at2 < 0 && !(once && typeof key === "string" && !fGrain(key))) at2 = fSeek(rg.c1 || (rg.c1 = { g: rg.g.map(function(r) {
+          return [r[0]];
+        }), tx: rg.tx }), key, near ? -1 : 0);
+        return at2 < 0 ? fE("#N/A") : rg.g[at2][col - 1];
+      }, "raw"],
+      XLOOKUP: [3, 6, function(A, ev, T) {
+        var key = fLone(ev(A[0]));
+        if (isR(key)) {
+          var rest = [{ k: "is", v: T.cells(A[1], ev(A[1])) }, { k: "is", v: ev(A[2]) }].concat(A.slice(3));
+          return fEach1([key], function(L) {
+            return fTop(FNS.XLOOKUP[2]([{ k: "is", v: L[0] }].concat(rest), ev, T));
+          });
+        }
+        var look = T.cells(A[1], ev(A[1])), ret = ev(A[2]), mode = A.length > 4 && A[4].k !== "nil" ? fInt(fOne(ev(A[4]))) : 0, way = A.length > 5 && A[5].k !== "nil" ? fInt(fOne(ev(A[5]))) : 1;
+        if (isE(key)) return key;
+        if (isE(look)) return look;
+        if (isE(ret)) return ret;
+        if (isE(mode)) return mode;
+        if (isE(way)) return way;
+        if ([-1, 0, 1, 2].indexOf(mode) < 0 || [-2, -1, 1, 2].indexOf(way) < 0) return fE("#VALUE!");
+        if (isR(look) && look.g.length > 1 && look.g[0].length > 1 || !isR(ret) && isR(look) && look.g.length * look.g[0].length !== 1) return fE("#VALUE!");
+        var at2 = fSeek(way < 0 ? fBack(look) : look, key, mode === 2 ? 0 : mode, mode === 0);
+        if (at2 >= 0 && way < 0 && isR(look)) at2 = Math.max(look.g.length, look.g[0].length) - 1 - at2;
+        if (at2 < 0) return A.length > 3 && A[3].k !== "nil" ? ev(A[3]) : fE("#N/A", mode !== 2 && typeof key === "string" && /[*?]/.test(key) ? ["wild"] : void 0);
+        if (!isR(ret)) return ret;
+        var down = !isR(look) || look.g[0].length === 1;
+        if (down ? at2 >= fHigh1(ret) : at2 >= fWide1(ret)) return fE("#VALUE!");
+        if (ASWAS) return down ? ret.g[at2][0] : ret.g[0][at2];
+        return fLone(down ? fPartOf(ret, at2, at2, 0, fWide1(ret) - 1) : fPartOf(ret, 0, look.g.length === 1 && look.g[0].length > 1 ? fHigh1(ret) - 1 : 0, at2, at2));
+      }, "lazy", "_xlfn.XLOOKUP"],
+      INDEX: [2, 3, function(A) {
+        var rg = isR(A[0]) ? A[0] : { g: [[A[0]]] }, r = fInt(fOne(A[1])), c = A.length > 2 && A[2] !== null ? fInt(fOne(A[2])) : null;
+        if (isE(r)) return r;
+        if (isE(c)) return c;
+        if (!isE(A[0]) && (r === 0 && !fNum(fOne(A[1])) && (c === null || c >= 0) || c === 0 && r > 0 && !fNum(fOne(A[2])))) {
+          if (ASWAS) return fE("#VALUE!", ["before"]);
+          if (r > fHigh1(rg)) return fE("#REF!", ["row", r, fHigh1(rg)]);
+          if (c > fWide1(rg)) return fE("#REF!", ["col", c, fWide1(rg)]);
+          return fLone(fPartOf(rg, r ? r - 1 : 0, r ? r - 1 : fHigh1(rg) - 1, c ? c - 1 : 0, c ? c - 1 : fWide1(rg) - 1));
+        }
+        if (c === null) {
+          if (rg.g.length === 1 && rg.g[0].length > 1) {
+            c = r;
+            r = 1;
+          } else c = 1;
+        }
+        if (r < 1 || c < 1) return fE("#VALUE!");
+        if (isE(A[0]) && (r > 1 || c > 1)) return fE("#REF!");
+        if (r > rg.g.length) return fE("#REF!", ["row", r, rg.g.length]);
+        if (c > rg.g[0].length) return fE("#REF!", ["col", c, rg.g[0].length]);
+        return rg.g[r - 1][c - 1];
+      }, "raw"],
+      MATCH: [2, 3, function(A) {
+        var key = fOne(A[0]), flat2 = !isR(A[1]) || A[1].g.length === 1 || A[1].g[0].length === 1, how = A.length > 2 && A[2] !== null ? fInt(fOne(A[2])) : 1;
+        if (isE(key)) return key;
+        if (isE(A[1])) return A[1];
+        if (!flat2) return fE("#N/A");
+        if (isE(how)) return how;
+        var at2 = fSeek(A[1], key, how > 0 ? -1 : how < 0 ? 1 : 0);
+        return at2 < 0 ? fE("#N/A") : at2 + 1;
+      }, "raw"],
+      TEXT: [2, 2, function(A, ev) {
+        return fText(A[0], fStr(A[1]), ev && ev.tg);
+      }],
+      // `tg`: the names of the workbook's language
+      CONCAT: [1, 99, function(A) {
+        var s = "", err = null;
+        A.forEach(function(v) {
+          fEach(v, function(x) {
+            if (isE(x)) err = err || x;
+            else s += fStr(x);
+          });
+        });
+        return err || s;
+      }, null, "_xlfn.CONCAT"],
+      LEFT: [1, 2, function(A) {
+        var n2 = A.length > 1 ? fInt(A[1]) : 1;
+        return isE(n2) ? n2 : n2 < 0 ? fE("#VALUE!") : fStr(A[0]).slice(0, n2);
+      }],
+      RIGHT: [1, 2, function(A) {
+        var n2 = A.length > 1 ? fInt(A[1]) : 1, s = fStr(A[0]);
+        return isE(n2) ? n2 : n2 < 0 ? fE("#VALUE!") : n2 ? s.slice(-n2) : "";
+      }],
+      MID: [3, 3, function(A) {
+        var a = fInt(A[1]), n2 = fInt(A[2]);
+        return isE(a) ? a : isE(n2) ? n2 : a < 1 || n2 < 0 ? fE("#VALUE!") : fStr(A[0]).substr(a - 1, n2);
+      }],
+      LEN: [1, 1, function(A) {
+        return fStr(A[0]).length;
+      }],
+      TODAY: [0, 0, function() {
+        return fToday();
+      }],
+      DATE: [3, 3, function(A) {
+        var y = fInt(A[0]), m = fInt(A[1]), d = fInt(A[2]);
+        if (isE(y)) return y;
+        if (isE(m)) return m;
+        if (isE(d)) return d;
+        if (y >= 0 && y < 1900) y += 1900;
+        if (!(y >= 0 && y <= 9999) || Math.abs(m) > 12e4 || Math.abs(d) > 4e6) return fE("#NUM!");
+        var v = Math.round((Date.UTC(y, m - 1, d) - DAY0) / 864e5);
+        return v >= 0 && v <= 2958465 ? v : fE("#NUM!");
+      }]
+    };
+    var N15C = Object.keys(FNS);
+    function fYmd(v) {
+      var d = new Date(DAY0 + Math.floor(v + 1e-9) * 864e5);
+      return [d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()];
+    }
+    function fDay(y, m, d) {
+      var v = Math.round((Date.UTC(y, m, d) - DAY0) / 864e5);
+      return v >= 0 && v <= 2958465 ? v : fE("#NUM!");
+    }
+    function fDate1(A, fn) {
+      var x = fNum(A[0]);
+      return isE(x) ? x : x < 0 || x >= 2958466 ? fE("#NUM!") : fn(fYmd(x), x);
+    }
+    function fMonths(A, end) {
+      var x = fNum(A[0]), k = fInt(A[1]);
+      if (isE(x)) return x;
+      if (isE(k)) return k;
+      if (x < 0) return fE("#NUM!");
+      var p = fYmd(x), last = new Date(Date.UTC(p[0], p[1] + k + 1, 0)).getUTCDate();
+      return fDay(p[0], p[1] + k, end ? last : Math.min(p[2], last));
+    }
+    function fUpDown(A, up) {
+      var x = fNum(A[0]), d = A.length > 1 ? fNum(A[1]) : 0;
+      if (isE(x)) return x;
+      if (isE(d)) return d;
+      var k = Math.pow(10, Math.max(-15, Math.min(15, Math.trunc(d)))), a = Math.abs(x) * k, r = (up ? Math.ceil(a - 1e-9) : Math.floor(a + 1e-9)) / k;
+      return x < 0 ? -r : r;
+    }
+    function fIs(test) {
+      return [1, 1, function(A) {
+        return test(fOne(A[0]));
+      }, "is"];
+    }
+    var MORE = {
+      ROUNDUP: [1, 2, function(A) {
+        return fUpDown(A, true);
+      }, "one"],
+      ROUNDDOWN: [1, 2, function(A) {
+        return fUpDown(A, false);
+      }, "one"],
+      INT: [1, 1, function(A) {
+        var x = fNum(A[0]);
+        return isE(x) ? x : Math.floor(x + 1e-9);
+      }, "one"],
+      MOD: [2, 2, function(A) {
+        var a = fNum(A[0]), b = fNum(A[1]);
+        return isE(a) ? a : isE(b) ? b : b === 0 ? fE("#DIV/0!") : a - b * Math.floor(a / b);
+      }, "one"],
+      POWER: [2, 2, function(A) {
+        var a = fNum(A[0]), b = fNum(A[1]);
+        if (isE(a)) return a;
+        if (isE(b)) return b;
+        var p = Math.pow(a, b);
+        return isFinite(p) ? p : fE("#NUM!");
+      }, "one"],
+      SQRT: [1, 1, function(A) {
+        var x = fNum(A[0]);
+        return isE(x) ? x : x < 0 ? fE("#NUM!") : Math.sqrt(x);
+      }, "one"],
+      MEDIAN: [1, 99, function(A) {
+        var x = fNums(A, true);
+        if (isE(x)) return x;
+        if (!x.length) return fE("#NUM!");
+        x.sort(function(a, b) {
+          return a - b;
+        });
+        var h = x.length >> 1;
+        return x.length % 2 ? x[h] : fMid((x[h - 1] + x[h]) / 2, A);
+      }],
+      PRODUCT: [1, 99, function(A) {
+        var x = fNums(A);
+        return isE(x) ? x : x.reduce(function(a, b) {
+          return a * b;
+        }, 1);
+      }],
+      COUNTBLANK: [1, 99, function(A) {
+        var n2 = 0;
+        A.forEach(function(v) {
+          if (v && v.core) n2 += v.high * v.wide - v.core.reduce(function(k, r) {
+            return k + r.length;
+          }, 0);
+          fEach(v, function(x) {
+            if (x === null || x === "") n2++;
+          });
+        });
+        return n2;
+      }, "raw"],
+      NOT: [1, 1, function(A) {
+        var b = fBool(A[0]);
+        return isE(b) ? b : !b;
+      }, "one"],
+      IFS: [2, 98, function(A, ev, T) {
+        for (var i = 0; i + 1 < A.length; i += 2) {
+          var c = fLone(ev(A[i]));
+          if (isR(c)) return T.pick(A.slice(i, A.length - (A.length - i) % 2).map(function(x, k) {
+            return k ? ev(x) : c;
+          }), function(L) {
+            for (var k = 0; k < L.length; k += 2) {
+              var t = fBool(L[k]);
+              if (isE(t)) return t;
+              if (t) return k + 1;
+            }
+            return fE("#N/A");
+          }, A.slice(i));
+          c = fBool(c);
+          if (isE(c)) return c;
+          if (c) return ev(A[i + 1]);
+        }
+        return fE("#N/A");
+      }, "lazy", "_xlfn.IFS"],
+      ISBLANK: fIs(function(v) {
+        return v === null;
+      }),
+      ISNUMBER: fIs(function(v) {
+        return typeof v === "number";
+      }),
+      ISTEXT: fIs(function(v) {
+        return typeof v === "string";
+      }),
+      TRIM: [1, 1, function(A) {
+        return fStr(A[0]).replace(/ +/g, " ").trim();
+      }, "one"],
+      UPPER: [1, 1, function(A) {
+        return fStr(A[0]).toUpperCase();
+      }, "one"],
+      LOWER: [1, 1, function(A) {
+        return fStr(A[0]).toLowerCase();
+      }, "one"],
+      PROPER: [1, 1, function(A) {
+        return fStr(A[0]).toLowerCase().replace(/(^|[^a-z\u00df-\u00ff])([a-z\u00df-\u00ff])/g, function(m, a, b) {
+          return a + b.toUpperCase();
+        });
+      }, "one"],
+      SUBSTITUTE: [3, 4, function(A) {
+        var s = fStr(A[0]), a = fStr(A[1]), n2 = A.length > 3 ? fInt(A[3]) : 0, i, at2 = -1;
+        if (isE(n2)) return n2;
+        if (A.length > 3) {
+          if (n2 < 1) return fE("#VALUE!");
+          if (!a) return s;
+          for (i = 0; i < n2; i++) {
+            at2 = s.indexOf(a, i ? at2 + a.length : 0);
+            if (at2 < 0) return s;
+          }
+          return (s.slice(0, at2) + fStr(A[2]) + s.slice(at2 + a.length)).slice(0, LIMITS.long);
+        }
+        return a ? s.split(a).join(fStr(A[2])).slice(0, LIMITS.long) : s;
+      }, "one"],
+      FIND: [2, 3, function(A) {
+        var k = A.length > 2 ? fInt(A[2]) : 1;
+        if (isE(k)) return k;
+        if (k < 1) return fE("#VALUE!");
+        var at2 = fStr(A[1]).indexOf(fStr(A[0]), k - 1);
+        return at2 < 0 ? fE("#VALUE!") : at2 + 1;
+      }, "one"],
+      VALUE: [1, 1, function(A) {
+        return fNum(A[0]);
+      }, "one"],
+      TEXTJOIN: [3, 99, function(A) {
+        var sep = fStr(fOne(A[0])), skip = fBool(fOne(A[1])), out = [], err = null;
+        if (isE(sep)) return sep;
+        if (isE(skip)) return skip;
+        A.slice(2).forEach(function(v) {
+          fEach(v && v.core && !skip ? { g: v.g } : v, function(x) {
+            if (isE(x)) {
+              err = err || x;
+              return;
+            }
+            var t = fStr(x);
+            if (t || !skip) out.push(t);
+          });
+        });
+        return err || out.join(sep).slice(0, LIMITS.long);
+      }, null, "_xlfn.TEXTJOIN"],
+      YEAR: [1, 1, function(A) {
+        return fDate1(A, function(p) {
+          return p[0];
+        });
+      }, "one"],
+      MONTH: [1, 1, function(A) {
+        return fDate1(A, function(p) {
+          return p[1] + 1;
+        });
+      }, "one"],
+      DAY: [1, 1, function(A) {
+        return fDate1(A, function(p) {
+          return p[2];
+        });
+      }, "one"],
+      WEEKDAY: [1, 2, function(A) {
+        var how = A.length > 1 ? fInt(A[1]) : 1;
+        if (isE(how)) return how;
+        if ([1, 2, 3, 11, 12, 13, 14, 15, 16, 17].indexOf(how) < 0) return fE("#NUM!");
+        return fDate1(A, function(p, x) {
+          var w = new Date(DAY0 + Math.floor(x + 1e-9) * 864e5).getUTCDay();
+          return how === 1 ? w + 1 : how === 3 ? (w + 6) % 7 : (w + 7 - (how > 10 ? (how - 10) % 7 : 1)) % 7 + 1;
+        });
+      }, "one"],
+      DAYS: [2, 2, function(A) {
+        var b = fInt(A[0]), a = fInt(A[1]);
+        return isE(b) ? b : isE(a) ? a : b - a;
+      }, "one", "_xlfn.DAYS"],
+      DATEDIF: [3, 3, function(A) {
+        var a = fInt(A[0]), b = fInt(A[1]), u = fStr(A[2]).toUpperCase();
+        if (isE(a)) return a;
+        if (isE(b)) return b;
+        if (a < 0 || b < a) return fE("#NUM!");
+        if (u === "D") return b - a;
+        if (["M", "Y", "YM", "YD"].indexOf(u) < 0) return fE("#NUM!");
+        var p = fYmd(a), q = fYmd(b), m = (q[0] - p[0]) * 12 + q[1] - p[1] - (q[2] < p[2] ? 1 : 0);
+        if (u === "YD") return b - fDay(q[0] - (q[1] < p[1] || q[1] === p[1] && q[2] < p[2] ? 1 : 0), p[1], p[2]);
+        return u === "M" ? m : u === "YM" ? m % 12 : Math.floor(m / 12);
+      }, "one"],
+      EDATE: [2, 2, function(A) {
+        return fMonths(A, false);
+      }, "one"],
+      EOMONTH: [2, 2, function(A) {
+        return fMonths(A, true);
+      }, "one"],
+      SUMIFS: [3, 99, fIfsOf("sum"), "raw"],
+      COUNTIFS: [2, 98, fIfsOf("count"), "raw"],
+      AVERAGEIFS: [3, 99, fIfsOf("avg"), "raw"],
+      RANK: [2, 3, function(A) {
+        var x = fOne(A[0]), up = A.length > 2 && A[2] !== null ? fNum(fOne(A[2])) : 0;
+        if (isE(x)) return x;
+        x = x === null ? fE("#N/A") : fNum(x);
+        return isE(x) ? x : isE(A[1]) ? A[1] : isE(up) ? up : fRank(x, isR(A[1]) ? A[1] : { g: [[A[1]]] }, up !== 0);
+      }, "raw"]
+    };
+    Object.keys(MORE).forEach(function(k) {
+      FNS[k] = MORE[k];
+    });
+    function fTidy(v) {
+      return isFinite(v) ? +v.toPrecision(15) : fE("#NUM!");
+    }
+    function fFigs(A, fn) {
+      var x = A.map(fNum), i;
+      for (i = 0; i < x.length; i++) if (isE(x[i])) return x[i];
+      return fn(x[0] || 0, x[1] || 0, x[2] || 0, x[3] || 0, x[4] || 0, x);
+    }
+    function f1(fn) {
+      return [1, 1, function(A) {
+        return fFigs(A, fn);
+      }, "one"];
+    }
+    function f2(least, most, fn) {
+      return [least, most, function(A) {
+        return fFigs(A, fn);
+      }, "one"];
+    }
+    function fKth(way) {
+      return [2, 2, function(A) {
+        var L = fOrder(A[0]), k = fInt(fOne(A[1])), n2 = L.rk.length;
+        return L.re || (isE(k) ? k : k < 1 || k > n2 ? fE("#NUM!") : L.rk[way > 0 ? n2 - k : k - 1]);
+      }, "raw"];
+    }
+    function fPart(v, k) {
+      var L = fOrder(v), n2 = L.rk.length, p, lo;
+      if (L.re) return L.re;
+      if (isE(k)) return k;
+      if (!n2 || k < 0 || k > 1) return fE("#NUM!");
+      p = k * (n2 - 1);
+      lo = Math.floor(p + 1e-12);
+      return lo + 1 < n2 ? L.rk[lo] + Math.max(0, p - lo) * (L.rk[lo + 1] - L.rk[lo]) : L.rk[n2 - 1];
+    }
+    function fSpread(whole, root) {
+      return [1, 99, function(A) {
+        var x = fNums(A), n2 = x.length, mid, v;
+        if (isE(x)) return x;
+        if (n2 < (whole ? 1 : 2)) return fE("#DIV/0!");
+        mid = x.reduce(function(a, b) {
+          return a + b;
+        }, 0) / n2;
+        v = x.reduce(function(a, b) {
+          return a + (b - mid) * (b - mid);
+        }, 0) / (whole ? n2 : n2 - 1);
+        return root ? Math.sqrt(v) : v;
+      }];
+    }
+    function fStep(x, s, up) {
+      if (!x) return 0;
+      if (!s) return up ? 0 : fE("#DIV/0!");
+      if (x > 0 && s < 0) return fE("#NUM!");
+      var k = x / s, n2 = Math.round(k);
+      if (Math.abs(k - n2) > 1e-10 * Math.max(1, Math.abs(k))) n2 = up ? Math.ceil(k) : Math.floor(k);
+      return fTidy(n2 * s);
+    }
+    function fEven(odd) {
+      return f1(function(x) {
+        var a = Math.abs(x), n2 = 2 * Math.ceil((a - odd) / 2) + odd;
+        return x < 0 ? -n2 : n2;
+      });
+    }
+    function fParity(odd) {
+      return [1, 1, function(A) {
+        var x = isB(A[0]) ? fE("#VALUE!") : fNum(A[0]);
+        return isE(x) ? x : Math.abs(Math.trunc(x)) % 2 === odd;
+      }, "one"];
+    }
+    var HIGH = "";
+    function fHigh() {
+      if (!HIGH) {
+        var b = new Uint8Array(128), i;
+        for (i = 0; i < 128; i++) b[i] = 128 + i;
+        HIGH = new TextDecoder("windows-1252").decode(b);
+      }
+      return HIGH;
+    }
+    function fCut(A, after) {
+      var s = fStr(A[0]), d = fStr(A[1]), k = A.length > 2 && A[2] !== null ? fInt(A[2]) : 1, low = A.length > 3 ? fNum(A[3]) : 0, end = A.length > 4 ? fNum(A[4]) : 0, S, D, P = [], i = 0, p;
+      if (isE(k)) return k;
+      if (isE(low)) return low;
+      if (isE(end)) return end;
+      if (!k || Math.abs(k) > s.length) return fE("#VALUE!");
+      if (!d) return after === k > 0 ? s : "";
+      S = low ? s.toLowerCase() : s;
+      D = low ? d.toLowerCase() : d;
+      while ((i = S.indexOf(D, i)) >= 0) {
+        P.push([i, i + d.length]);
+        i += d.length;
+      }
+      if (end) {
+        if (k > 0) P.push([s.length, s.length]);
+        else P.unshift([0, 0]);
+      }
+      p = P[k > 0 ? k - 1 : P.length + k];
+      return p ? after ? s.slice(p[1]) : s.slice(0, p[0]) : A.length > 5 && A[5] !== null ? A[5] : fE("#N/A");
+    }
+    function fPlain(A) {
+      var s = fStr(A[0]).replace(/\s/g, ""), d = A.length > 1 && fStr(A[1]).charAt(0) || ".", g = A.length > 2 && fStr(A[2]).charAt(0) || ",", m = /^(.*?)(%*)$/.exec(s), P = m[1].split(d);
+      if (!s) return 0;
+      s = P[0].split(g).join("") + (P.length > 1 ? "." + P[1] : "");
+      return P.length > 2 || !/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(s) ? fE("#VALUE!") : fTidy(+s / Math.pow(100, m[2].length));
+    }
+    function fMoment(at2) {
+      return f1(function(x) {
+        return x < 0 ? fE("#NUM!") : at2(Math.round((x - Math.floor(x)) * 86400) % 86400);
+      });
+    }
+    function fYear1(y) {
+      return Math.round((Date.UTC(y, 0, 1) - DAY0) / 864e5);
+    }
+    function fWeek(x, how) {
+      var first = how === 1 || how === 17 ? 1 : how === 2 ? 2 : how >= 11 && how <= 16 ? how - 9 : 0, y;
+      x = Math.floor(x);
+      if (x < 0 || !first && how !== 21) return fE("#NUM!");
+      if (how === 21) {
+        x += 3 - (x + 5) % 7;
+        y = fYear1(fYmd(x)[0]);
+        return Math.floor((x - y) / 7) + 1;
+      }
+      y = fYear1(fYmd(x)[0]);
+      return Math.floor((x - y + (y + 7 - first) % 7) / 7) + 1;
+    }
+    function fWorks(x) {
+      x -= 2;
+      return Math.floor(x / 7) * 5 + Math.min(5, (x % 7 + 7) % 7 + 1);
+    }
+    function fDaysOff(v) {
+      if (v === void 0 || v === null) return [];
+      var rg = isR(v) ? v : { g: [[v]] }, l;
+      if (rg.off) return rg.off;
+      if (!rg.ow) {
+        rg.ow = { l: [], e: null };
+        LOOKED += rg.g.length;
+      }
+      fWalk(rg.ow, rg.g.length, function(i) {
+        rg.g[i].forEach(function(x) {
+          if (x === null || x === "") return;
+          x = fNum(x);
+          if (isE(x)) {
+            rg.ow.e = rg.ow.e || x;
+            return;
+          }
+          x = Math.floor(x);
+          if (x % 7 > 1) rg.ow.l.push(x);
+        });
+      });
+      l = rg.ow.l;
+      return rg.off = rg.ow.e || l.sort(function(a, b) {
+        return a - b;
+      }).filter(function(x, i) {
+        return !i || x !== l[i - 1];
+      });
+    }
+    function fUnder(L, x) {
+      var lo = 0, hi = L.length, mid;
+      while (lo < hi) {
+        mid = lo + hi >> 1;
+        if (L[mid] < x) lo = mid + 1;
+        else hi = mid;
+      }
+      return lo;
+    }
+    function fDays2(A, fn) {
+      var a = fInt(fOne(A[0])), b = fInt(fOne(A[1])), H = fDaysOff(A[2]);
+      return isE(a) ? a : isE(b) ? b : isE(H) ? H : fn(a, b, H);
+    }
+    function fOn(x, n2) {
+      var w = (x + 5) % 7;
+      if (!n2) return x;
+      if (n2 > 0) {
+        if (w > 4) {
+          x -= w - 4;
+          w = 4;
+        }
+        return x + n2 + 2 * Math.floor((w + n2) / 5);
+      }
+      if (w > 4) {
+        x += 7 - w;
+        w = 0;
+      }
+      return x + n2 - 2 * Math.floor((4 - w - n2) / 5);
+    }
+    function fGrow(r, n2) {
+      return r ? Math.expm1(n2 * Math.log1p(r)) / r : n2;
+    }
+    function fLeft(r, n2, pmt, pv, fv, t) {
+      return pv * Math.pow(1 + r, n2) + pmt * (1 + r * (t ? 1 : 0)) * fGrow(r, n2) + fv;
+    }
+    function fSolve(f, r) {
+      if (r <= -1) return fE("#NUM!");
+      for (var i = 0; i < 100; i++) {
+        var y = f(r), h = 1e-6 * Math.max(1, Math.abs(r)), to = r - y * 2 * h / (f(r + h) - f(r - h));
+        if (y === 0) return r;
+        if (!isFinite(to)) return fE("#NUM!");
+        if (to <= -1) {
+          r = (r - 1) / 2;
+          continue;
+        }
+        if (Math.abs(to - r) < 1e-12 * Math.max(1, Math.abs(to))) return to;
+        r = to;
+      }
+      return fE("#NUM!");
+    }
+    function fLine(rg) {
+      return rg.g.length === 1 || rg.g[0].length === 1;
+    }
+    function fNear(rg, key) {
+      var q = fAsDay(rg, key);
+      rg = q[0];
+      key = q[1];
+      var k = typeof key, L, lo = 0, hi, mid;
+      if (!rg.nr) {
+        if (!rg.nw) {
+          rg.nw = { v: fVec(rg), t: {} };
+          LOOKED += rg.g.length;
+        }
+        fWalk(rg.nw, rg.nw.v.length, function(i) {
+          var v = rg.nw.v[i];
+          if (v !== null && !isE(v)) {
+            var t = rg.nw.t;
+            if (isT(v)) {
+              (t.tick || (t.tick = [])).push([v.w, i]);
+              v = v.on;
+            }
+            (t[typeof v] || (t[typeof v] = [])).push([v, i]);
+          }
+        });
+        rg.nr = rg.nw.t;
+        if (rg.nr.tick) rg.nr.tick = rg.nr.tick.concat(rg.nr.string || []);
+        Object.keys(rg.nr).forEach(function(t) {
+          rg.nr[t].sort(function(a, b) {
+            return fCmp(a[0], b[0]) || a[1] - b[1];
+          });
+        });
+      }
+      if (isT(key)) {
+        key = rg.nr["boolean"] ? key.on : key.w;
+        k = typeof key;
+      }
+      L = k === "string" && isTF(key) && rg.nr.tick || rg.nr[k] || [];
+      hi = L.length;
+      if (hi && fCmp(L[hi - 1][0], key) <= 0) return L.z === void 0 ? L.z = L.reduce(function(z, x) {
+        return Math.max(z, x[1]);
+      }, -1) : L.z;
+      while (lo < hi) {
+        mid = lo + hi >> 1;
+        if (fCmp(L[mid][0], key) <= 0) lo = mid + 1;
+        else hi = mid;
+      }
+      return lo ? L[lo - 1][1] : -1;
+    }
+    function fSpan(k) {
+      return [1, 1, function(A, ev, T) {
+        var B = T.box(A[0]), v;
+        if (B) return B[k + 1] - B[k] + 1;
+        v = T.many(A[0]);
+        return isE(v) ? v : !isR(v) ? 1 : k ? v.g[0].length : v.g.length;
+      }, "lazy"];
+    }
+    function fHere(k) {
+      return [0, 1, function(A, ev, T) {
+        if (!A.length) return T.at()[k ? 1 : 0] + 1;
+        var v = T.lines(A[0], k);
+        return ASWAS ? fTop(v) : v;
+      }, "lazy"];
+    }
+    var XL = "_xlfn.", MOST = {
+      MAXIFS: [3, 99, fIfsOf("max"), "raw", XL + "MAXIFS"],
+      MINIFS: [3, 99, fIfsOf("min"), "raw", XL + "MINIFS"],
+      SUMPRODUCT: [1, 99, function(A, ev, T) {
+        return T.prod(A);
+      }, "lazy"],
+      SUBTOTAL: [2, 99, function(A, ev, T) {
+        return T.sub(A);
+      }, "lazy"],
+      LARGE: fKth(1),
+      SMALL: fKth(-1),
+      PERCENTILE: [2, 2, function(A) {
+        return fPart(A[0], fNum(fOne(A[1])));
+      }, "raw"],
+      QUARTILE: [2, 2, function(A) {
+        var q = fInt(fOne(A[1]));
+        return fPart(A[0], isE(q) ? q : q / 4);
+      }, "raw"],
+      MODE: [1, 99, function(A) {
+        var x = fNums(A, true), M = /* @__PURE__ */ new Map(), best = null, n2 = 1;
+        if (isE(x)) return x;
+        x.forEach(function(v) {
+          M.set(v, (M.get(v) || 0) + 1);
+        });
+        M.forEach(function(c, v) {
+          if (c > n2) {
+            n2 = c;
+            best = v;
+          }
+        });
+        return best === null ? fE("#N/A") : best;
+      }],
+      "STDEV": fSpread(false, true),
+      "STDEV.S": fSpread(false, true).concat(null, XL + "STDEV.S"),
+      "STDEVP": fSpread(true, true),
+      "STDEV.P": fSpread(true, true).concat(null, XL + "STDEV.P"),
+      "VAR": fSpread(false),
+      "VAR.S": fSpread(false).concat(null, XL + "VAR.S"),
+      "VARP": fSpread(true),
+      "VAR.P": fSpread(true).concat(null, XL + "VAR.P"),
+      GEOMEAN: [1, 99, function(A) {
+        var x = fNums(A);
+        return isE(x) ? x : !x.length || x.some(function(v) {
+          return v <= 0;
+        }) ? fE("#NUM!") : fTidy(Math.exp(x.reduce(function(a, b) {
+          return a + Math.log(b);
+        }, 0) / x.length));
+      }],
+      IFNA: [2, 2, function(A, ev, T) {
+        var no = function(v) {
+          return isE(v) && v.e === "#N/A";
+        }, x = fLone(ev(A[0]));
+        return isR(x) ? T.pick([x, fHas(x, no) ? ev(A[1]) : null], function(L) {
+          return no(L[0]) ? 1 : 0;
+        }, A) : no(x) ? ev(A[1]) : x;
+      }, "lazy", XL + "IFNA"],
+      SWITCH: [3, 99, function(A, ev, T) {
+        var x = fLone(ev(A[0])), i, v, all = function() {
+          return T.pick([x].concat(A.slice(1).map(ev)), function(L) {
+            if (isE(L[0])) return L[0];
+            for (var k = 1; k + 1 < L.length; k += 2) {
+              if (isE(L[k])) return L[k];
+              if (fSameAt(A, k, L[0], L[k], T)) return k + 1;
+            }
+            return k < L.length ? k : fE("#N/A");
+          }, A);
+        };
+        if (isE(x)) return x;
+        if (isR(x)) return all();
+        for (i = 1; i + 1 < A.length; i += 2) {
+          v = fLone(ev(A[i]));
+          if (isR(v)) return ASWAS ? fE("#VALUE!", ["before"]) : all();
+          if (isE(v)) return v;
+          if (fSameAt(A, i, x, v, T)) return ev(A[i + 1]);
+        }
+        return i < A.length ? ev(A[i]) : fE("#N/A");
+      }, "lazy", XL + "SWITCH"],
+      CHOOSE: [2, 99, function(A, ev, T) {
+        var k = fLone(ev(A[0]));
+        if (isR(k)) return T.pick([k].concat(A.slice(1).map(ev)), function(L) {
+          var i = fInt(L[0]);
+          return isE(i) ? i : i < 1 || i >= L.length ? fE("#VALUE!") : i;
+        }, A);
+        k = fInt(k);
+        return isE(k) ? k : k < 1 || k >= A.length ? fE("#VALUE!") : ev(A[k]);
+      }, "lazy"],
+      XOR: [1, 99, function(A) {
+        var x = fTests(A);
+        return isE(x) ? x : x.filter(Boolean).length % 2 === 1;
+      }, null, XL + "XOR"],
+      ISERROR: fIs(isE),
+      ISNA: fIs(function(v) {
+        return isE(v) && v.e === "#N/A";
+      }),
+      ISEVEN: fParity(0),
+      ISODD: fParity(1),
+      NA: [0, 0, function() {
+        return fE("#N/A");
+      }],
+      HLOOKUP: [3, 4, function(A) {
+        var key = fOne(A[0]), rg = A[1], row = fInt(fOne(A[2])), near = A.length > 3 && A[3] !== null ? fBool(fOne(A[3])) : true, at2;
+        if (isE(key)) return key;
+        if (isE(rg)) return rg;
+        if (!isR(rg)) return fE("#VALUE!");
+        if (isE(row)) return row;
+        if (isE(near)) return near;
+        if (row < 1) return fE("#VALUE!");
+        if (row > rg.g.length) return fE("#REF!", ["row", row, rg.g.length]);
+        at2 = fSeek(rg.l1 || (rg.l1 = { g: [rg.g[0]], tx: rg.tx }), key, near ? -1 : 0);
+        return at2 < 0 ? fE("#N/A") : rg.g[row - 1][at2];
+      }, "raw"],
+      LOOKUP: [2, 3, function(A, ev, T) {
+        var key = fLone(ev(A[0]));
+        if (isR(key)) {
+          var rest = A.slice(1).map(function(x) {
+            return { k: "is", v: T.many(x) };
+          });
+          return fEach1([key], function(L) {
+            return FNS.LOOKUP[2]([{ k: "is", v: L[0] }].concat(rest), ev, T);
+          });
+        }
+        var rg = T.cells(A[1], T.many(A[1])), to = A.length > 2 ? T.many(A[2]) : null, g, wide, at2;
+        if (isE(key)) return key;
+        if (isE(rg)) return rg;
+        if (isE(to)) return to;
+        if (!isR(rg)) rg = { g: [[rg]] };
+        g = rg.g;
+        if (!fLine(rg)) {
+          if (to) return fE("#N/A");
+          wide = g[0].length > g.length;
+          at2 = fNear(wide ? { g: [g[0]] } : rg.c1 || (rg.c1 = { g: g.map(function(r) {
+            return [r[0]];
+          }) }), key === null ? 0 : key);
+          return at2 < 0 ? fE("#N/A") : wide ? g[g.length - 1][at2] : g[at2][g[0].length - 1];
+        }
+        at2 = fNear(rg, key === null ? 0 : key);
+        if (at2 < 0) return fE("#N/A");
+        to = to === null ? rg : isR(to) ? to : { g: [[to]] };
+        if (!fLine(to)) return fE("#N/A");
+        at2 = to.g.length === 1 ? to.g[0][at2] : (to.g[at2] || [])[0];
+        return at2 === void 0 ? fE("#N/A") : at2;
+      }, "lazy"],
+      ROW: fHere(0),
+      COLUMN: fHere(2),
+      ROWS: fSpan(0),
+      COLUMNS: fSpan(2),
+      CEILING: f2(2, 2, function(x, s) {
+        return fStep(x, s, true);
+      }),
+      FLOOR: f2(2, 2, function(x, s) {
+        return fStep(x, s, false);
+      }),
+      MROUND: f2(2, 2, function(x, s) {
+        return !x || !s ? 0 : x * s < 0 ? fE("#NUM!") : fTidy(Math.floor(x / s + 0.5 + 1e-10) * s);
+      }),
+      TRUNC: [1, 2, function(A) {
+        return fUpDown(A, false);
+      }, "one"],
+      SIGN: f1(function(x) {
+        return x > 0 ? 1 : x < 0 ? -1 : 0;
+      }),
+      EVEN: fEven(0),
+      ODD: fEven(1),
+      EXP: f1(Math.exp),
+      LN: f1(function(x) {
+        return x > 0 ? Math.log(x) : fE("#NUM!");
+      }),
+      LOG10: f1(function(x) {
+        return x > 0 ? fTidy(Math.log10(x)) : fE("#NUM!");
+      }),
+      LOG: f2(1, 2, function(x, b, c, d, e, all) {
+        if (all.length < 2) b = 10;
+        return x <= 0 || b <= 0 ? fE("#NUM!") : b === 1 ? fE("#DIV/0!") : fTidy(Math.log(x) / Math.log(b));
+      }),
+      PI: [0, 0, function() {
+        return Math.PI;
+      }],
+      SEARCH: [2, 3, function(A) {
+        var k = A.length > 2 ? fInt(A[2]) : 1, s = fStr(A[1]), at2;
+        if (isE(k)) return k;
+        if (k < 1 || k > Math.max(1, s.length)) return fE("#VALUE!");
+        at2 = fInside(fStr(A[0]), s, k - 1);
+        return at2 < 0 ? fE("#VALUE!") : at2 + 1;
+      }, "one"],
+      REPLACE: [4, 4, function(A) {
+        var s = fStr(A[0]), a = fInt(A[1]), n2 = fInt(A[2]);
+        return isE(a) ? a : isE(n2) ? n2 : a < 1 || n2 < 0 ? fE("#VALUE!") : s.slice(0, a - 1) + fStr(A[3]) + s.slice(a - 1 + n2);
+      }, "one"],
+      EXACT: [2, 2, function(A) {
+        return fStr(A[0]) === fStr(A[1]);
+      }, "one"],
+      REPT: [2, 2, function(A) {
+        var s = fStr(A[0]), n2 = fInt(A[1]);
+        return isE(n2) ? n2 : n2 < 0 || s.length * n2 > 32767 ? fE("#VALUE!") : s ? s.repeat(n2) : "";
+      }, "one"],
+      CHAR: [1, 1, function(A) {
+        var n2 = fInt(A[0]);
+        return isE(n2) ? n2 : n2 < 1 || n2 > 255 ? fE("#VALUE!") : n2 < 128 ? String.fromCharCode(n2) : fHigh().charAt(n2 - 128);
+      }, "one"],
+      CODE: [1, 1, function(A) {
+        var c = fStr(A[0]).charAt(0), at2 = c ? fHigh().indexOf(c) : 0;
+        return !c ? fE("#VALUE!") : c < "\x80" ? c.charCodeAt(0) : at2 < 0 ? 63 : 128 + at2;
+      }, "one"],
+      CLEAN: [1, 1, function(A) {
+        return fStr(A[0]).replace(/[\u0000-\u001f]/g, "");
+      }, "one"],
+      TEXTBEFORE: [2, 6, function(A) {
+        return fCut(A, false);
+      }, "one", XL + "TEXTBEFORE"],
+      TEXTAFTER: [2, 6, function(A) {
+        return fCut(A, true);
+      }, "one", XL + "TEXTAFTER"],
+      NUMBERVALUE: [1, 3, fPlain, "one", XL + "NUMBERVALUE"],
+      NOW: [0, 0, function() {
+        return fNow();
+      }],
+      TIME: [3, 3, function(A) {
+        var h = fInt(A[0]), m = fInt(A[1]), s = fInt(A[2]), t;
+        if (isE(h)) return h;
+        if (isE(m)) return m;
+        if (isE(s)) return s;
+        t = h * 3600 + m * 60 + s;
+        return Math.max(h, m, s) > 32767 || t < 0 ? fE("#NUM!") : t % 86400 / 86400;
+      }, "one"],
+      HOUR: fMoment(function(s) {
+        return Math.floor(s / 3600);
+      }),
+      MINUTE: fMoment(function(s) {
+        return Math.floor(s / 60) % 60;
+      }),
+      SECOND: fMoment(function(s) {
+        return s % 60;
+      }),
+      WEEKNUM: f2(1, 2, function(x, how, c, d, e, all) {
+        return fWeek(x, all.length < 2 ? 1 : Math.trunc(how));
+      }),
+      ISOWEEKNUM: f1(function(x) {
+        return fWeek(x, 21);
+      }).concat(XL + "ISOWEEKNUM"),
+      WORKDAY: [2, 3, function(A) {
+        return fDays2(A, function(x, n2, H) {
+          var to, i;
+          if (x < 0) return fE("#NUM!");
+          to = fOn(x, n2);
+          if (n2 > 0) for (i = fUnder(H, x + 1); i < H.length && H[i] <= to; i++) to = fOn(to, 1);
+          if (n2 < 0) for (i = fUnder(H, x) - 1; i >= 0 && H[i] >= to; i--) to = fOn(to, -1);
+          return to < 0 || to > 2958465 ? fE("#NUM!") : to;
+        });
+      }, "raw"],
+      NETWORKDAYS: [2, 3, function(A) {
+        return fDays2(A, function(a, b, H) {
+          if (a < 0 || b < 0) return fE("#NUM!");
+          var lo = Math.min(a, b), hi = Math.max(a, b), n2 = fWorks(hi) - fWorks(lo - 1) - fUnder(H, hi + 1) + fUnder(H, lo);
+          return a > b ? -n2 : n2;
+        });
+      }, "raw"],
+      PMT: f2(3, 5, function(r, n2, pv, fv, t) {
+        return !n2 || r <= -1 ? fE("#NUM!") : -(pv * Math.pow(1 + r, n2) + fv) / ((1 + r * (t ? 1 : 0)) * fGrow(r, n2));
+      }),
+      PV: f2(3, 5, function(r, n2, pmt, fv, t) {
+        return r <= -1 ? fE("#NUM!") : -fLeft(r, n2, pmt, 0, fv, t) / Math.pow(1 + r, n2);
+      }),
+      FV: f2(3, 5, function(r, n2, pmt, pv, t) {
+        return r <= -1 ? fE("#NUM!") : -fLeft(r, n2, pmt, pv, 0, t);
+      }),
+      NPER: f2(3, 5, function(r, pmt, pv, fv, t) {
+        if (!r) return pmt ? -(pv + fv) / pmt : fE("#NUM!");
+        var z = pmt * (1 + r * (t ? 1 : 0)), n2 = Math.log((z - fv * r) / (z + pv * r)) / Math.log(1 + r);
+        return isFinite(n2) ? n2 : fE("#NUM!");
+      }),
+      RATE: f2(3, 6, function(n2, pmt, pv, fv, t, all) {
+        return n2 <= 0 ? fE("#NUM!") : fSolve(function(r) {
+          return fLeft(r, n2, pmt, pv, fv, t);
+        }, all.length > 5 ? all[5] : 0.1);
+      }),
+      NPV: [2, 99, function(A) {
+        var r = fNum(fOne(A[0])), x = fNums(A.slice(1));
+        return isE(r) ? r : isE(x) ? x : r === -1 ? fE("#DIV/0!") : x.reduce(function(s, v, i) {
+          return s + v / Math.pow(1 + r, i + 1);
+        }, 0);
+      }],
+      IRR: [1, 2, function(A) {
+        var x = fNums([A[0]]), g = A.length > 1 && A[1] !== null ? fNum(fOne(A[1])) : 0.1;
+        return isE(x) ? x : isE(g) ? g : fEdge(x, 1) <= 0 || fEdge(x, -1) >= 0 ? fE("#NUM!") : fSolve(function(r) {
+          return x.reduce(function(s, v, i) {
+            return s + v / Math.pow(1 + r, i);
+          }, 0);
+        }, g);
+      }]
+    };
+    Object.keys(MOST).forEach(function(k) {
+      FNS[k] = MOST[k];
+    });
+    var FILLS = "LET LAMBDA MAP REDUCE SCAN BYROW BYCOL MAKEARRAY ISOMITTED GROUPBY PIVOTBY PERCENTOF FILTER SORT SORTBY UNIQUE SEQUENCE TRANSPOSE TAKE DROP CHOOSECOLS CHOOSEROWS VSTACK HSTACK TOCOL TOROW WRAPROWS WRAPCOLS EXPAND TEXTSPLIT RANDARRAY FREQUENCY MODE.MULT MMULT TREND GROWTH LINEST";
+    var LATER = ("XMATCH OFFSET INDIRECT ADDRESS AREAS FORMULATEXT HYPERLINK AVERAGEA MAXA MINA STDEVA VARA MODE.SNGL RANK.EQ RANK.AVG PERCENTILE.INC PERCENTILE.EXC QUARTILE.INC QUARTILE.EXC PERCENTRANK PERCENTRANK.INC PERCENTRANK.EXC CORREL PEARSON RSQ SLOPE INTERCEPT STEYX FORECAST FORECAST.LINEAR COVARIANCE.P COVARIANCE.S COVAR TRIMMEAN HARMEAN AVEDEV DEVSQ SKEW KURT STANDARDIZE NORM.DIST NORM.INV NORM.S.DIST NORM.S.INV CONFIDENCE.NORM BINOM.DIST POISSON.DIST NORMDIST NORMINV NORMSDIST NORMSINV CONFIDENCE BINOMDIST POISSON DATEVALUE TIMEVALUE DAYS360 YEARFRAC NETWORKDAYS.INTL WORKDAY.INTL IPMT PPMT CUMIPMT CUMPRINC SLN SYD DB DDB VDB EFFECT NOMINAL XNPV XIRR MIRR RRI PDURATION FVSCHEDULE DOLLARDE DOLLARFR RAND RANDBETWEEN SUMSQ SUMXMY2 SUMX2MY2 SUMX2PY2 SERIESSUM QUOTIENT GCD LCM FACT COMBIN COMBINA PERMUT AGGREGATE CEILING.MATH FLOOR.MATH ROMAN ARABIC BASE DECIMAL CONVERT SIN COS TAN ASIN ACOS ATAN ATAN2 SINH COSH TANH RADIANS DEGREES SQRTPI CONCATENATE FIXED DOLLAR T N UNICHAR UNICODE VALUETOTEXT ARRAYTOTEXT REGEXTEST REGEXEXTRACT REGEXREPLACE ENCODEURL TRUE FALSE ISERR ISLOGICAL ISNONTEXT ISFORMULA ISREF TYPE ERROR.TYPE SHEET SHEETS CELL DSUM DCOUNT DCOUNTA DAVERAGE DMAX DMIN DGET " + FILLS).split(" "), BORN = 0, WAITED = false, REFS = { OFFSET: 1, INDIRECT: 1 };
+    LATER.forEach(function(k) {
+      FNS[k] = [0, 99, function() {
+        WAITED = true;
+        if (LOST) lostSaid();
+        throw { away: "rules" };
+      }, "lazy", null, null, "later"];
+    });
+    var RULESID = "shell-formulas", AGAIN = null, CAME = [], LOST = false, TELL = null, NORULES = "Some formulas could not be read, so nothing is worked out with them. Open the app again.";
+    function fmReady(must) {
+      var L = ask.late();
+      if (BORN || !L || !L.again) return Promise.resolve();
+      return L.of(RULESID).then(function() {
+        return BORN ? null : AGAIN || (AGAIN = L.again(RULESID));
+      }).then(function() {
+        if (!BORN) {
+          AGAIN = null;
+          LOST = true;
+          if (WAITED) lostSaid();
+          if (must || WAITED) throw new Error(NORULES);
+        }
+      });
+    }
+    function lostSaid() {
+      var fn = TELL;
+      TELL = null;
+      if (fn) Promise.resolve().then(function() {
+        fn(NORULES);
+      });
+    }
+    function fmMore(fn) {
+      var L = fn(HAND());
+      Object.keys(L).forEach(function(k) {
+        FNS[k] = L[k];
+      });
+      BORN++;
+      var l = CAME;
+      CAME = [];
+      if (l.length) Promise.resolve().then(function() {
+        l.forEach(function(fn1) {
+          fn1();
+        });
+      });
+      return WAITED;
+    }
+    function fTests(A) {
+      var out = [], err = null;
+      A.forEach(function(v) {
+        fEach(v, function(x, inR) {
+          if (err) return;
+          if (isE(x)) {
+            err = x;
+            return;
+          }
+          if (inR && typeof x !== "number" && !isB(x)) return;
+          if (x === null) return;
+          var b = fBool(x);
+          if (isE(b)) err = b;
+          else out.push(b);
+        });
+      });
+      return err || (out.length ? out : fE("#VALUE!"));
+    }
+    function fAll(A, every) {
+      var x = fTests(A);
+      return isE(x) ? x : x.indexOf(!every) < 0 ? every : !every;
+    }
+    var EVERY = {}, TAKES = { IRR: [1], LARGE: [1], SMALL: [1], PERCENTILE: [1], QUARTILE: [1], SUMIF: [1, 0, 1], AVERAGEIF: [1, 0, 1], COUNTIF: [1], RANK: [0, 1], MATCH: [0, 1], VLOOKUP: [0, 1], HLOOKUP: [0, 1], XLOOKUP: [0, 1], LOOKUP: [0, 1] };
+    "SUM AVERAGE MIN MAX COUNT MEDIAN PRODUCT MODE STDEV STDEV.S STDEVP STDEV.P VAR VAR.S VARP VAR.P GEOMEAN AND OR XOR CONCAT".split(" ").forEach(function(n2) {
+      EVERY[n2] = 1;
+    });
+    function fTakes(n2, i) {
+      var t = FNS[n2][5];
+      if (t) return t === 1 || (typeof t === "function" ? t(i) : !!t[i]);
+      return EVERY[n2] === 1 || (n2 === "NPV" ? i > 0 : n2 === "TEXTJOIN" ? i > 1 : n2 === "COUNTIFS" ? i % 2 === 0 : /^(SUM|AVERAGE|MAX|MIN)IFS$/.test(n2) ? !i || i % 2 === 1 : !!(TAKES[n2] || [])[i]);
+    }
+    function fmHas(q) {
+      var R = q && Array.isArray(q.rows) ? q.rows : [];
+      for (var i = 0; i < R.length; i++) for (var j = 0; j < R[i].length; j++) if (R[i][j] && typeof R[i][j].fm === "string" && !R[i][j].ff) return true;
+      return false;
+    }
+    function fmColumns(q) {
+      var out = {}, wide = q && q.rows && q.rows[0] ? q.rows[0].length - 1 : 0, walk = function(x) {
+        if (!x || typeof x !== "object") return;
+        if (x.k === "ref") out[x.c] = 1;
+        if (x.k === "rng") for (var c = Math.min(x.a.c, x.b.c), z = Math.max(x.a.c, x.b.c); c <= (x.a.all ? Math.min(z, wide) : z); c++) out[c] = 1;
+        if (x.k !== "rng") [x.a, x.b].concat(x.args || []).forEach(walk);
+      };
+      if (fmHas(q)) q.rows.forEach(function(r) {
+        r.forEach(function(c) {
+          if (typeof c.fm === "string" && !c.ff) walk(fmTree(c.fm));
+        });
+      });
+      return out;
+    }
+    function fSign(o, c) {
+      return o === "=" ? c === 0 : o === "<>" ? c !== 0 : o === "<" ? c < 0 : o === ">" ? c > 0 : o === "<=" ? c <= 0 : c >= 0;
+    }
+    function fOp(o, a, b) {
+      if (isE(a)) return a;
+      if (isE(b)) return b;
+      if (o === "&") return fStr(a) + fStr(b);
+      if (CMPS[o] === 1) {
+        if (typeof a === "string" && typeof b === "string" && o !== "=" && o !== "<>") {
+          var da = fDated(a), db = da && fDated(b);
+          if (db) {
+            a = da.v;
+            b = db.v;
+          }
+        }
+        return fSign(o, fCmp(a, b));
+      }
+      a = fNum(a);
+      if (isE(a)) return a;
+      b = fNum(b);
+      if (isE(b)) return b;
+      if (o === "+") return fPlus(a, b);
+      if (o === "-") return fPlus(a, -b);
+      if (o === "*") return a * b;
+      if (o === "/") return b === 0 ? fE("#DIV/0!") : a / b;
+      var p = Math.pow(a, b);
+      return isFinite(p) ? p : fE("#NUM!");
+    }
+    var ASWAS = false;
+    var CMPS = { "=": 1, "<>": 1, "<": 1, ">": 1, "<=": 1, ">=": 1 };
+    var READ = /* @__PURE__ */ new Map();
+    function fTyped(v) {
+      if (typeof v !== "string" || v.length > 40 || !/\d/.test(v)) return null;
+      var x = READ.get(v);
+      if (x === void 0) {
+        x = tnum(v) ? null : fDated(v);
+        if (READ.size > 5e3) READ.clear();
+        READ.set(v, x);
+      }
+      return x;
+    }
+    function isQ(t) {
+      return /q/i.test(t);
+    }
+    function fWhen(v) {
+      var x = fTyped(v);
+      return x ? x.v : null;
+    }
+    function fGrain(v) {
+      var x = fTyped(v);
+      return !x || /q/i.test(v) ? "" : (x.day || x.time ? "n" : "m") + (f15(x.v) || 0);
+    }
+    function fSameAt(A, i, a, b, T) {
+      return fOpAt({ o: "=", a: A[0], b: A[i] }, a, b, T.name(A[0], a), T.name(A[i], b)) === true;
+    }
+    function fOpAt(x, a, b, na, nb) {
+      var o = x.o, s = typeof a === "string", t = typeof b === "string", d, as = function(y, v, n2) {
+        return n2 || (y.k === "s" || y.k === "arr") && (LOOKS.test(v) || !fGrain(v) || fDayNo(v) === null) ? null : fWhen(v);
+      };
+      if (CMPS[o] !== 1 || !s && !t) return fOp(o, a, b);
+      if (isE(a)) return a;
+      if (isE(b)) return b;
+      if (s && t && (na || nb)) return fOp(o, a, b);
+      if (s && t) {
+        if ((o === "=" || o === "<>") && a !== b && !(LOOKS.test(a) && LOOKS.test(b)) && (d = fGrain(a)) && fGrain(b) === d) return o === "=";
+      } else if (typeof a === "number") {
+        d = as(x.b, b, nb);
+        if (d !== null) b = d;
+      } else if (typeof b === "number") {
+        d = as(x.a, a, na);
+        if (d !== null) a = d;
+      }
+      return fOp(o, a, b);
+    }
+    function fEach1(L, fn) {
+      if (ASWAS) for (var i = 0; i < L.length; i++) {
+        if (isE(L[i])) return L[i];
+        if (isR(L[i])) return fE("#VALUE!", ["before"]);
+      }
+      return fEachOf(L, fn);
+    }
+    function fEachOf(L, fn) {
+      var n2 = 1, m = 1, g = [], i, j, row, at2 = function(v) {
+        if (!isR(v)) return v;
+        var r = v.g[v.g.length === 1 ? 0 : i], x = r && r[r.length === 1 ? 0 : j];
+        return x === void 0 ? fE("#N/A") : x;
+      };
+      if (!L.some(isR)) return fn(L, 0, 0);
+      L.forEach(function(v) {
+        if (isR(v)) {
+          n2 = Math.max(n2, fHigh1(v));
+          m = Math.max(m, fWide1(v));
+        }
+      });
+      if (n2 * m > MOST_CELLS) throw { over: 1 };
+      LOOKED += n2 * m;
+      for (i = 0; i < n2; i++) {
+        row = [];
+        for (j = 0; j < m; j++) row.push(fn(L.map(at2), i, j));
+        g.push(row);
+      }
+      return { g: g };
+    }
+    var ONES = { ROUND: 1, ABS: 1, TEXT: 1, LEFT: 1, RIGHT: 1, MID: 1, LEN: 1, DATE: 1 };
+    function fSingle(n2, F) {
+      return F[3] === "one" || F[3] === "is" || ONES[n2] === 1;
+    }
+    var LIFTS = { INDEX: [0, 1, 1], WORKDAY: [1, 1], NETWORKDAYS: [1, 1], VALUETOTEXT: [1] };
+    function fLifts(n2, i, F) {
+      return fSingle(n2, F) || (LIFTS[n2] ? !!LIFTS[n2][i] : F[3] !== "lazy" && n2 !== "TEXTJOIN" && FILLED[n2] !== 1 && (F[5] ? F[5] !== 1 : !!TAKES[n2] || /IFS$/.test(n2)) && !fTakes(n2, i));
+    }
+    var FILLED = {}, ONE1 = [1, 1], ALL1 = [END, END];
+    FILLS.split(" ").forEach(function(n2) {
+      FILLED[n2] = 1;
+    });
+    function fMost(L) {
+      return L.reduce(function(a, b) {
+        return [Math.max(a[0], b[0]), Math.max(a[1], b[1])];
+      }, ONE1);
+    }
+    function fLit(x, none) {
+      return !x || x.k === "nil" ? none : x.k === "n" ? Math.max(1, Math.abs(Math.trunc(x.v))) : END;
+    }
+    function fTimes(a) {
+      return a[0] * a[1] >= END ? END : a[0] * a[1];
+    }
+    function fSize(x, B, env) {
+      var k = x.k, A = x.args, of = function(y) {
+        return fSize(y, B, env);
+      }, F, a, b;
+      if (k === "rng") return B(x);
+      if (k === "far") return !x.p ? [END, 1] : x.p.b ? B({ k: "rng", a: x.p.a, b: x.p.b }) : ONE1;
+      if (k === "nm") {
+        for (a = env; a; a = a.up) if (a.n === x.n) return a.s;
+        return ONE1;
+      }
+      if (k === "eta") return ONE1;
+      if (k === "span") return ALL1;
+      if (k === "call") return fCallSize(x.f, x.args.map(of), B, env, 0);
+      if (k === "fn" && x.n === "LET") {
+        a = env;
+        for (b = 0; b + 1 < A.length; b += 2) a = { n: A[b].n, s: fSize(A[b + 1], B, a), f: A[b + 1], e: a, up: a };
+        return A.length % 2 ? fSize(A[A.length - 1], B, a) : ONE1;
+      }
+      if (k === "fn" && (x.n === "LAMBDA" || x.n === "ISOMITTED" || x.n === "PERCENTOF")) return ONE1;
+      if (k === "ref") return x.hash ? ALL1 : ONE1;
+      if (k === "arr") return [x.g.length, x.g[0].length];
+      if (k === "op") return fMost([of(x.a), of(x.b)]);
+      if (k === "neg" || k === "pct") return of(x.a);
+      if (k !== "fn") return ONE1;
+      F = Object.prototype.hasOwnProperty.call(FNS, x.n) ? FNS[x.n] : null;
+      if (!F || !A.length || A.length < F[0] || A.length > F[1]) return ONE1;
+      if (x.n === "MAP" || x.n === "BYROW" || x.n === "BYCOL" || x.n === "SCAN" || x.n === "REDUCE") {
+        a = x.n === "MAP" ? fMost(A.slice(0, -1).map(of)) : of(A[x.n === "SCAN" || x.n === "REDUCE" ? 1 : 0] || A[0]);
+        if (x.n === "BYROW") return [a[0], 1];
+        if (x.n === "BYCOL") return [1, a[1]];
+        if (x.n !== "REDUCE") return a;
+        b = A[0].k === "nil" ? ONE1 : of(A[0]);
+        return fTimes(b) > 1 || !A[2] || fTimes(fCallSize(A[2], [ONE1, ONE1], B, env, 0)) > 1 ? ALL1 : ONE1;
+      }
+      if (F[7] && B !== fRough) return F[7](A, of, fLit);
+      if (FILLED[x.n]) return ALL1;
+      if (x.n === "IF" || x.n === "IFS" || x.n === "IFERROR" || x.n === "IFNA" || x.n === "SWITCH" || x.n === "CHOOSE") return fMost(A.map(of));
+      if (x.n === "ROW") return [of(A[0])[0], 1];
+      if (x.n === "COLUMN") return [1, of(A[0])[1]];
+      if (x.n === "LOOKUP") return of(A[0]);
+      if (x.n === "XLOOKUP") {
+        if (A.length < 3) return ONE1;
+        a = of(A[1]);
+        b = of(A[2]);
+        return fMost([of(A[0]), a[1] > 1 ? [b[0], 1] : [1, b[1]], A[3] ? of(A[3]) : ONE1]);
+      }
+      if (x.n === "INDEX") {
+        a = of(A[0]);
+        b = fMost(A.slice(1).map(of));
+        return fMost([b, [A[1] && (A[1].k === "nil" || A[1].v === 0) ? a[0] : 1, A[2] && A[2].v === 0 ? a[1] : 1]]);
+      }
+      if (x.n === "OFFSET") {
+        a = of(A[0]);
+        return [fLit(A[3], a[0]), fLit(A[4], a[1])];
+      }
+      if (x.n === "INDIRECT") return A[0].k === "s" && A[0].v.indexOf(":") < 0 ? ONE1 : ALL1;
+      if (x.n === "REGEXEXTRACT") return A[2] && A[2].k !== "nil" && A[2].v !== 0 ? ALL1 : fMost(A.slice(0, 2).map(of));
+      return fMost(A.filter(function(y, i) {
+        return fLifts(x.n, i, F);
+      }).map(of));
+    }
+    function fCallSize(f, S, B, env, deep) {
+      var e = env, i, body;
+      if (deep > 20) return ALL1;
+      if (f.k === "nm") {
+        while (e && e.n !== f.n) e = e.up;
+        return e && e.f ? fCallSize(e.f, S, B, e.e, deep + 1) : ALL1;
+      }
+      if (f.k === "eta") return ONE1;
+      if (f.k !== "fn" || f.n !== "LAMBDA" || !f.args.length) return ALL1;
+      body = f.args[f.args.length - 1];
+      for (i = 0; i < f.args.length - 1; i++) e = { n: f.args[i].n, s: S[i] || ONE1, up: e };
+      return fSize(body, B, e);
+    }
+    function fRough(x) {
+      return x.a.all ? ALL1 : x.a.r === x.b.r && x.a.c === x.b.c && x.a.ar === x.b.ar && x.a.ac === x.b.ac ? ONE1 : [2, 2];
+    }
+    var FILLSAID = /* @__PURE__ */ new Map(), MAYFILL = null, WIDE1 = ["", false];
+    function fmWide(text) {
+      if (text !== WIDE1[0]) WIDE1 = [text, wide0(text)];
+      return WIDE1[1];
+    }
+    function asWas(q) {
+      return !q.fa && fmBefore(q.fm);
+    }
+    function newly(q) {
+      var T = fmTree(q.fm);
+      if (T.nu === void 0) T.nu = newWay(T);
+      return T.nu || !!q.fa && fmBefore(q.fm);
+    }
+    function byCells(q, box, err) {
+      if (typeof q.fm !== "string" || q.ff || asWas(q)) return false;
+      if (box || err === "#SPILL!") return true;
+      var T = fmTree(q.fm);
+      return newWay(T) || T.k !== "fn" && many1(T) || lifted(T, false, true, LISTED);
+    }
+    var LISTED = function() {
+      return true;
+    };
+    LISTED.rows = true;
+    function mayFill(q) {
+      return typeof q.fm === "string" && !q.ff && fmWide(q.fm) && !asWas(q);
+    }
+    var BEFORES = /* @__PURE__ */ new Map(), WAS1 = ["", false];
+    function fmBefore(text) {
+      if (text === WAS1[0]) return WAS1[1];
+      var key, had, T;
+      WAS1 = [text, false];
+      if (typeof text !== "string" || !/[:'(]/.test(text)) return false;
+      key = fmShape(text);
+      had = BEFORES.get(key);
+      if (had === void 0) {
+        T = fmTree(text);
+        had = !newWay(T) && ((T.k !== "fn" || T.n !== "ROW" && T.n !== "COLUMN") && many1(T) || lifted(T, false, true));
+        if (BEFORES.size > 4e3) BEFORES.clear();
+        BEFORES.set(key, had);
+      }
+      return WAS1[1] = had;
+    }
+    function many1(x) {
+      return fTimes(fSize(x, fRough)) > 1;
+    }
+    function newWay(x) {
+      return x.k === "arr" || x.k === "one" || x.k === "span" || x.k === "call" || !!x.hash || (x.k === "fn" ? !!FILLED[x.n] || x.args.some(newWay) : x.k === "op" ? newWay(x.a) || newWay(x.b) : x.k === "neg" || x.k === "pct" ? newWay(x.a) : false);
+    }
+    var CHOOSES = { IF: function(i) {
+      return !i;
+    }, IFERROR: function(i) {
+      return !i;
+    }, IFNA: function(i) {
+      return !i;
+    }, CHOOSE: function(i) {
+      return !i;
+    }, IFS: function(i) {
+      return i % 2 === 0;
+    }, SWITCH: function(i, n2) {
+      return !i || i % 2 === 1 && i < n2 - 1;
+    } };
+    function lifted(x, each, top, hit) {
+      var at2 = function(y) {
+        return many1(y) && (!hit || hit(y));
+      };
+      if (x.k === "op") return !each && (at2(x.a) || at2(x.b)) || lifted(x.a, each, false, hit) || lifted(x.b, each, false, hit);
+      if (x.k === "neg" || x.k === "pct") return !each && at2(x.a) || lifted(x.a, each, false, hit);
+      if (x.k !== "fn") return false;
+      var n2 = x.n, A = x.args, F = Object.prototype.hasOwnProperty.call(FNS, n2) ? FNS[n2] : null, on2;
+      if (n2 === "ROW" || n2 === "COLUMN") return !each && !top && (!hit || !!hit.rows) && A.length > 0 && many1(A[0]);
+      if (n2 === "LOOKUP" && A.length && at2(A[0])) return true;
+      if (CELLWISE[n2]) return A.some(function(y) {
+        return lifted(y, true, false, hit);
+      });
+      on2 = each && !!F && fSingle(n2, F);
+      if (on2) return A.some(function(y) {
+        return lifted(y, true, false, hit);
+      });
+      if (n2 === "INDEX" && !hit && A.slice(1).some(function(y) {
+        return y.k !== "n" || y.v < 1;
+      })) return true;
+      if ((n2 === "XLOOKUP" || n2 === "INDEX" || n2 === "REGEXEXTRACT") && !hit && many1(x)) return true;
+      if (CHOOSES[n2] ? A.some(function(y, i) {
+        return CHOOSES[n2](i, A.length) && at2(y);
+      }) : !!F && A.some(function(y, i) {
+        return fLifts(n2, i, F) && at2(y);
+      })) return true;
+      return A.some(function(y) {
+        return lifted(y, false, false, hit);
+      });
+    }
+    function fmSingle(g) {
+      if (!fmBefore(g)) return g;
+      var T = fmTree(g), L = [], h = g, one = function(y) {
+        if (y.k === "rng") L.push(Math.min(y.a.a, y.b.a));
+        else if (y.k === "fn" && CHOOSES[y.n]) y.args.forEach(function(z, i) {
+          if (!CHOOSES[y.n](i, y.args.length) || y.n.slice(0, 3) === "IFE" || y.n === "IFNA") one(z);
+        });
+        return false;
+      };
+      one(T);
+      lifted(T, false, true, one);
+      L.sort(function(a, b) {
+        return b - a;
+      }).forEach(function(i, k, l) {
+        if (i !== l[k - 1]) h = h.slice(0, i) + "@" + h.slice(i);
+      });
+      T = fmTree(h);
+      return L.length && !many1(T) && !lifted(T, false, true) ? h : g;
+    }
+    function fmShape(text) {
+      var N = [];
+      return text.replace(/[1-9]\d*/g, function(d) {
+        var i = d === "1" ? -1 : N.indexOf(d);
+        if (d === "1") return "1";
+        if (i < 0) i = N.push(d) - 1;
+        return "~" + i + "~";
+      });
+    }
+    function wide0(text) {
+      if (!MAYFILL) MAYFILL = new RegExp("[:#{]|(?:^|[^A-Za-z0-9_.])(?:" + (FILLS + " OFFSET INDIRECT REGEXEXTRACT").replace(/\./g, "\\.").split(" ").join("|") + ")\\(", "i");
+      if (typeof text !== "string" || !MAYFILL.test(text)) return false;
+      var key = fmShape(text), had = FILLSAID.get(key), T, S;
+      if (had !== void 0) return had;
+      T = fmTree(text);
+      S = T.k === "fn" && (T.n === "ROW" || T.n === "COLUMN") ? ONE1 : fSize(T, fRough);
+      if (FILLSAID.size > 4e3) FILLSAID.clear();
+      FILLSAID.set(key, S[0] * S[1] > 1);
+      return S[0] * S[1] > 1;
+    }
+    function inDays(y) {
+      if (typeof y !== "string" || y.charAt(0) !== "~") return y;
+      var m = /^~\d{4}([-\/.])/.exec(y);
+      return m ? "2026" + m[1] + "01" + m[1] + "01" : "1 " + (/[^~\d\s.]{4,}/.test(y) ? "March" : "Mar") + " 2026";
+    }
+    function fDayWords(v, like) {
+      if (v < 0) return numSay(v);
+      var t = String(typeof like === "string" ? like : "").trim(), m, f = "d mmm yyyy", two = function(a, x) {
+        return a.length > 1 && !/^[1-9]\d$/.test(a) ? x + x : x;
+      };
+      if (t.charAt(0) === "~") {
+        t = t.slice(1);
+        m = /^\d{4}([-\/.])\d{1,2}$/.exec(t);
+        if (fText(v, "d") === "1") return fText(v, m ? "yyyy" + m[1] + "mm" : /[^\d\s.]{4,}/.test(t) ? "mmmm yyyy" : "mmm yyyy");
+        t = inDays("~" + t);
+      }
+      if (t === ":n") f = "dd/mm/yyyy";
+      else if (t === ":l" || /^\d{1,2} [^\d\s.]{4,} \d{4}$/.test(t)) f = "d mmmm yyyy";
+      else if (m = /^\d{4}([-\/.])(\d{1,2})\1(\d{1,2})$/.exec(t)) f = "yyyy" + m[1] + (m[2].length + m[3].length > 3 ? "mm" + m[1] + "dd" : "m" + m[1] + "d");
+      else if ((m = /^(\d{1,2})([-\/.])(\d{1,2})\2(\d{4}|\d{2})$/.exec(t)) && !(+m[1] <= 12 && +m[3] > 12)) f = (m[1].length + m[3].length > 3 ? "dd" + m[2] + "mm" : "d" + m[2] + "m") + m[2] + (m[4].length > 2 ? "yyyy" : "yy");
+      return fText(v, v - Math.floor(v) > 1e-9 ? f + " hh:mm" : f);
+    }
+    function fWords(v, cell) {
+      if (isE(v)) return v.e;
+      if (typeof v === "number") return cell && cell.nf && cell.nf.k === "pct" ? numSay(v * 100) + "%" : numSay(v);
+      return fStr(v).slice(0, LIMITS.long);
+    }
+    var MOST_CALLS = 250;
+    var KINDOF = { ISNUMBER: 1, ISTEXT: 1, ISNONTEXT: 1, TYPE: 1, T: 1 }, HANDS = { INDEX: 1, XLOOKUP: 1, VLOOKUP: 1, HLOOKUP: 1, LOOKUP: 1, CHOOSE: 1, IF: 1, IFERROR: 1, IFNA: 1 };
+    var TRIED = 200, DEEP = 200, EVS = 1500, HOLD = 4e3, CLOCK = { TODAY: 1, NOW: 1 }, CELLWISE = { SUMPRODUCT: 1, LOOKUP: 1 }, EYED = { SUBTOTAL: 1, AGGREGATE: 1 }, TOTALS = /(?:subtotal|aggregate)\s*\(/i;
+    function words(t, nf) {
+      var h = nf && nf.h;
+      if (nf && nf.k === "text") return String(t || "") || null;
+      if (typeof t === "string" && t.length < 16 && /^-?\d+(?:\.\d+)?$/.test(t)) return +t;
+      t = String(t || "").trim();
+      if (!t) return null;
+      if (nf && nf.k === "date") {
+        var d = tdOf(t);
+        if (d) return d.v;
+      }
+      var x = nf ? tfig({ t: t, nf: nf }) : tnum(t);
+      if (x) return h && nf.k === "pct" && x.pct ? +(x.v * 100).toPrecision(15) : x.v;
+      if ((t.length === 4 || t.length === 5) && isTF(t)) return fTick(t);
+      return FERR.indexOf(t) >= 0 ? fE(t) : t;
+    }
+    function fmLive(src) {
+      var n2 = 0, m = 0, get = null, days = false, val = /* @__PURE__ */ new Map(), st = /* @__PURE__ */ new Map(), by1 = /* @__PURE__ */ new Map(), byR = [], rg = /* @__PURE__ */ new Map(), agg = /* @__PURE__ */ new Map(), run = /* @__PURE__ */ new Map(), stamp2 = 0, cur = -1, curId = 0, deep = 0, evs = 0, dr = 0, dc = 0, era = 0, turns = [], own = null, FR = /* @__PURE__ */ new Map(), seen = null, S0 = null, ends = null, pr = 0, pc = 0, eyes = [], dice = [], rolls = 0, stay = false, link = "", reach = false, born = BORN, due = false, turned = 0, CD = null, CD0 = null, LD = /* @__PURE__ */ new Map(), owed = [], OW = /* @__PURE__ */ new Set(), SL = [], far1 = 0, PB = 0, marks = 0, env = null, calls = 0, LW = /* @__PURE__ */ new WeakMap(), rings = 0, RINGED = /* @__PURE__ */ new Map();
+      function open(s) {
+        var at0 = s.at;
+        n2 = s.n;
+        m = s.m;
+        get = function(r, c) {
+          return r >= 0 && r < n2 && c >= 0 && c < m ? at0(r, c) : "";
+        };
+        days = !!s.days;
+        own = s.own || null;
+        ev.tg = tongue(s.tg);
+        S0 = s;
+        ends = bodyOf();
+        ends[1] = n2 - ends[1];
+        if (CD) CD0 = CD;
+        CD = null;
+      }
+      function wipe() {
+        marks++;
+        LD = /* @__PURE__ */ new Map();
+        CD = CD0 = null;
+        owed = [];
+        OW.clear();
+        FR = /* @__PURE__ */ new Map();
+        val = /* @__PURE__ */ new Map();
+        st = /* @__PURE__ */ new Map();
+        by1 = /* @__PURE__ */ new Map();
+        byR = [];
+        rg = /* @__PURE__ */ new Map();
+        agg = /* @__PURE__ */ new Map();
+        run = /* @__PURE__ */ new Map();
+        eyes = [];
+        dice = [];
+        era++;
+      }
+      function lost(c) {
+        turns[c] = (turns[c] || 0) + 1;
+        return 1;
+      }
+      function note1(i) {
+        if (cur < 0) return;
+        var L = by1.get(i);
+        if (L) L.push(cur, curId);
+        else by1.set(i, [cur, curId]);
+      }
+      function noteR(c, r0, r1) {
+        if (cur < 0) return;
+        (byR[c] || (byR[c] = [])).push(r0, r1, cur, curId);
+      }
+      function farHere(x) {
+        if (!x.p || x.B !== void 0) return x;
+        var a = x.p.a, b = x.p.b || a, r0 = a.all ? 0 : rowOf(a), r1 = a.all ? END : rowOf(b), c0 = colOf(a), c1 = colOf(b);
+        if (r0 < 0 || r1 < 0 || c0 < 0 || c1 < 0) return { k: "far", s: x.s, c: "!", p: x.p, w: x.w, B: null, dyn: x.dyn };
+        var B = [Math.min(r0, r1), Math.max(r0, r1), Math.min(c0, c1), Math.max(c0, c1)];
+        return { k: "far", s: x.s, c: "!" + B.join(","), p: x.p, w: x.w, B: B, dyn: x.dyn };
+      }
+      function tabs() {
+        return farNote({ s: own || "", c: "#tabs", tabs: 1 });
+      }
+      function tabsNow() {
+        var l = own && AT.host ? AT.host.list() : [], me = l.filter(function(x) {
+          return x.id === own;
+        })[0];
+        return JSON.stringify(me && me.book ? l.filter(function(x) {
+          return x.book === me.book;
+        }).sort(function(x, y) {
+          return x.no - y.no;
+        }).map(function(x, i) {
+          return [String(x.tab || ""), i + 1, x.id === own, x.id];
+        }) : []);
+      }
+      function farAt(x) {
+        return x.tabs ? tabsNow() : AT.host && (x.B ? AT.host.area && AT.host.area(x.s, x.B, own, x.w || "") : AT.host.column(x.s, x.c, own)) || { why: AT.host || !x.p ? "gone" : "file" };
+      }
+      function farNote(x) {
+        x = farHere(x);
+        if (x.p && !x.B) return { why: "gone" };
+        var key = x.s + "|" + x.c + (x.w ? "|" + x.w : ""), e = FR.get(key), q = farAt(x);
+        if (!e) FR.set(key, e = { x: x, q: q.why || q, l: [] });
+        if (x.dyn) e.dyn = reach = true;
+        if (cur >= 0) e.l.push(cur, curId);
+        return q;
+      }
+      function farRange(x) {
+        x = farHere(x);
+        if (x.p && !x.B) return fE("#REF!");
+        var q = farNote(x);
+        if (q.why === "loop") return fE("#CYCLE!");
+        if (q.why === "gone" && x.p) return fE("#REF!", "", "tabgone");
+        if (q.why === "moved" || q.why === "order") return fE("#REF!", "", q.told || q.why);
+        if (q.why) throw { away: q.why };
+        if (x.B) {
+          if (!q.rg) {
+            q.rg = { g: q.g.length ? q.g : [[null]] };
+            LOOKED += q.g.length;
+          }
+          if (x.dyn && x.B[1] < END && q.rg.g.length < x.B[1] - x.B[0] + 1) return q.rw || (q.rw = fWider(q.rg, x.B[1] - x.B[0] + 1, x.B[3] - x.B[2] + 1));
+          return q.rg;
+        }
+        if (!q.rg) {
+          if (!q.gw) {
+            q.gw = { g: [] };
+            LOOKED += q.vals.length;
+          }
+          fWalk(q.gw, q.vals.length, function(i) {
+            var v = q.vals[i];
+            q.gw.g.push([typeof v === "string" ? words(v, null) : v]);
+          });
+          q.rg = { g: q.gw.g };
+          if (!q.rg.g.length) q.rg.g.push([null]);
+        }
+        return q.rg;
+      }
+      function farNow() {
+        if (born !== BORN) {
+          born = BORN;
+          due = false;
+          if (val.size) wipe();
+        }
+        if (!FR.size || !AT.host) return;
+        var t = AT.host.turn(), hit = [], todo = 0;
+        if (t === seen) return;
+        seen = t;
+        FR.forEach(function(e, key) {
+          var q = farAt(e.x);
+          if ((q.why || q) !== e.q) {
+            hit.push(e);
+            todo += e.l.length / 2;
+            FR.delete(key);
+          }
+        });
+        if (!hit.length) return;
+        if (todo > 500) {
+          wipe();
+          return;
+        }
+        agg.forEach(function(e, key) {
+          if (e.far) agg.delete(key);
+        });
+        touch([].concat.apply([], hit.map(function(e) {
+          var b = [], i;
+          for (i = 0; i < e.l.length; i += 2) {
+            var x = val.get(e.l[i]), r = Math.floor(e.l[i] / m), c = e.l[i] - r * m;
+            if (x && x.id === e.l[i + 1]) b.push({ r0: r, r1: r, c0: c, c1: c });
+          }
+          return b;
+        })));
+      }
+      function may() {
+        if (CD) return CD;
+        var l = S0.fills ? S0.fills() : [], D;
+        if (CD0 && CD0.l === l && CD0.size === n2 + "," + m) return CD = CD0;
+        D = { l: l, size: n2 + "," + m, n: 0, by: /* @__PURE__ */ new Map(), of: /* @__PURE__ */ new Map() };
+        CD = D;
+        CD0 = null;
+        l.forEach(function(p) {
+          var q = get(p[0], p[1]), B, k, e, wr = dr, wc = dc;
+          if (typeof q === "string" || typeof q.fm !== "string" || q.ff || asWas(q)) return;
+          dr = q.sh ? q.sh[0] : 0;
+          dc = q.sh ? q.sh[1] : 0;
+          try {
+            B = fSize(fmTree(q.fm), function(x) {
+              var b = x.a.all ? null : box2(x);
+              return b ? [b[1] - b[0] + 1, b[3] - b[2] + 1] : x.a.all === "col" ? [END, Math.abs(x.a.c - x.b.c) + 1] : x.a.all ? [Math.abs(x.a.r - x.b.r) + 1, END] : ONE1;
+            });
+          } finally {
+            dr = wr;
+            dc = wc;
+          }
+          if (B[0] * B[1] < 2) return;
+          k = { r: p[0], c: p[1], i: p[0] * m + p[1], h: B[0], w: B[1], sup: null, ring: 0 };
+          D.n++;
+          D.of.set(k.i, k);
+          e = D.by.get(k.c);
+          if (!e) D.by.set(k.c, e = { l: [], h: 1, w: 1, at: 0 });
+          e.l.push(k);
+          e.h = Math.max(e.h, k.h);
+          e.w = Math.max(e.w, k.w);
+        });
+        D.by.forEach(function(e) {
+          e.l.sort(function(a, b) {
+            return a.r - b.r;
+          });
+        });
+        return D;
+      }
+      function reachOf(k) {
+        return [k.r, Math.min(n2 - 1, k.r + k.h - 1), k.c, Math.min(m - 1, k.c + k.w - 1)];
+      }
+      function settle(r0, r1, c0, c1, first) {
+        may().by.forEach(function(e, c) {
+          if (c > c1 || c + e.w <= c0) return;
+          while (e.at < e.l.length && val.has(e.l[e.at].i)) e.at++;
+          if (e.at >= e.l.length) return;
+          var lo = e.at, hi = e.l.length, mid, k;
+          while (lo < hi) {
+            mid = lo + hi >> 1;
+            if (e.l[mid].r + e.h <= r0) lo = mid + 1;
+            else hi = mid;
+          }
+          for (; lo < e.l.length && (k = e.l[lo]).r <= r1; lo++) {
+            if (val.has(k.i) || k.r + k.h <= r0 || c + k.w <= c0 || first && !(k.r < first.r || k.r === first.r && c < first.c)) continue;
+            if (!first && k.r >= r0 && c >= c0 && c <= c1 && !(k.r === r0 && c === c0 && r1 === r0 && c1 === c0)) {
+              if (!st.has(k.i)) one(k.r, k.c);
+              continue;
+            }
+            if (OW.has(k.i)) {
+              if (!first) owed.push([k, [r0, r1, c0, c1]]);
+              continue;
+            }
+            if (st.has(k.i)) {
+              if (!first && PB && st.get(k.i) <= PB) throw { loop: 1 };
+              if (!first && (k.r !== r0 || c !== c0 || r1 > r0 || c1 > c0)) {
+                (k.sup || (k.sup = [])).push([r0, r1, c0, c1]);
+                SL.push(k);
+              }
+              continue;
+            }
+            var was = PB, a0 = SL.length, a1 = owed.length;
+            PB = stamp2;
+            try {
+              one(k.r, k.c);
+            } catch (x) {
+              if (!x || !(x.loop || x.deep)) throw x;
+              while (SL.length > a0) {
+                mid = SL.pop();
+                if (mid.sup) mid.sup.pop();
+              }
+              owed.splice(a1).forEach(function(q) {
+                if (!owed.some(function(y) {
+                  return y[0] === q[0];
+                })) OW.delete(q[0].i);
+              });
+              if (x.deep) {
+                x.base = x.base === void 0 ? PB : x.base;
+                throw x;
+              }
+              owed.push([k, first ? null : [r0, r1, c0, c1]]);
+              OW.add(k.i);
+            } finally {
+              PB = was;
+            }
+          }
+        });
+      }
+      function fromRow(L, r) {
+        var lo = 0, hi = L.length, mid;
+        while (lo < hi) {
+          mid = lo + hi >> 1;
+          if (L[mid][1] < r) lo = mid + 1;
+          else hi = mid;
+        }
+        return lo;
+      }
+      function liesOver(r, c, known) {
+        if (!known) {
+          if (!may().n) return null;
+          settle(r, r, c, c);
+        }
+        var L = LD.get(c), i;
+        if (!L) return null;
+        i = fromRow(L, r);
+        return L[i] && L[i][0] <= r ? L[i][2] : null;
+      }
+      function pieceOf(k, r, c) {
+        var x = val.get(k.i), v = x.ar.g[r - k.r][c - k.c], q;
+        if (v === void 0) v = fE("#N/A");
+        if (v === null) return 0;
+        if (typeof v === "number") {
+          if (!isFinite(v) || Math.abs(v) > 1e15) return fE("#NUM!", null, isFinite(v) ? BIG : "");
+          q = get(r, c);
+          return typeof q !== "string" && q.nf && q.nf.k === "text" ? numSay(v) : v || 0;
+        }
+        return typeof v === "string" ? v.slice(0, LIMITS.long) : isR(v) ? fE("#VALUE!", ["cells"]) : v;
+      }
+      function dayOfPiece(k, r, c) {
+        var x = val.get(k.i), f = daysOf(x.ar);
+        return f ? f(r - k.r, c - k.c) : x.w;
+      }
+      function wordsOf(k, r, c, v) {
+        var w = typeof v === "number" && dayOfPiece(k, r, c), q = get(r, c);
+        return w && !(typeof q !== "string" && q.nf) ? fDayWords(v, w === "dt" ? true : w) : fWords(v, typeof q === "string" ? null : q);
+      }
+      function daysOf(v) {
+        return v.wd || (v.pl ? function(i, j) {
+          return dayWay(v.pl[0] + i, v.pl[1] + j);
+        } : null);
+      }
+      function wayAt(v, i, j) {
+        var r = fHigh1(v) === 1 ? 0 : i, c = fWide1(v) === 1 ? 0 : j, x = (v.g[r] || [])[c], d;
+        if (x === null) return void 0;
+        if (typeof x === "string") return fDayCell({ t: x });
+        d = typeof x === "number" ? daysOf(v) : null;
+        return d ? d(r, c) : false;
+      }
+      function opDays(x, a, b, out) {
+        if (!isR(out)) return out;
+        if (x.o !== "+" && x.o !== "-") {
+          out.wd = function() {
+            return false;
+          };
+          return out;
+        }
+        var one1 = function(v, y) {
+          return isR(v) ? 0 : v === null ? void 0 : typeof v === "string" ? fDayCell({ t: v }) : typeof v === "number" ? like(y) : false;
+        }, wa = one1(a, x.a), wb = one1(b, x.b);
+        out.wd = function(i, j) {
+          var p = isR(a) ? wayAt(a, i, j) : wa, q = isR(b) ? wayAt(b, i, j) : wb;
+          return !!p !== !!q && (p || x.o === "+") ? inDays(p || q) : !p && !q && (p === void 0 || q === void 0) ? void 0 : false;
+        };
+        return out;
+      }
+      function dayIn(v) {
+        var d = daysOf(v), w = false, k = 0, i, j, x, z, f = null;
+        for (i = 0; i < v.g.length && k < 400; i++) for (j = 0; j < v.g[i].length && k < 400; j++) {
+          x = v.g[i][j];
+          if (typeof x === "number") {
+            k++;
+            z = d && d(i, j);
+            if (z === void 0 && d) continue;
+            if (!z) {
+              if (!x && v.pl && may().n && bareAt(v.pl[0] + i, v.pl[1] + j)) continue;
+              return false;
+            }
+            w = w || z;
+            continue;
+          }
+          if (typeof x !== "string" || !x) continue;
+          k++;
+          z = fDayCell({ t: x });
+          if (z && f === null) f = !!(fDays(v) || {}).day;
+          if (z && f) w = w || z;
+        }
+        return w;
+      }
+      function laidDay(r, c) {
+        var w = dayWay(r, c), q, k, x, v;
+        if (w) return w;
+        q = get(r, c);
+        k = typeof q !== "string" && typeof q.fm === "string" ? (val.get(r * m + c) || {}).k : liesOver(r, c);
+        x = k && val.get(k.i);
+        v = x && x.ar ? (x.ar.g[r - k.r] || [])[c - k.c] : null;
+        return typeof v === "string" ? fDayCell({ t: v }) : false;
+      }
+      function dayWay(r, c) {
+        if (far1 > 40) return false;
+        far1++;
+        try {
+          return dayWay0(r, c);
+        } finally {
+          far1--;
+        }
+      }
+      function dayWay0(r, c) {
+        var q = r < n2 && c < m ? get(r, c) : null, z;
+        if (q === null) return false;
+        if (typeof q === "string" || typeof q.fm !== "string") {
+          if (typeof q !== "string" && q.t) return q.nf ? fDayCell(q) : false;
+          z = !q || typeof q !== "string" ? liesOver(r, c) : null;
+          return z ? dayOfPiece(z, r, c) : false;
+        }
+        if (q.nf) return fDayCell(q);
+        z = val.get(r * m + c);
+        return !q.ff && !!z && z.w ? z.w : false;
+      }
+      function sized(e, h, w) {
+        e.size = [h, w];
+        return e;
+      }
+      function lay(k, v) {
+        var h = fHigh1(v), w = fWide1(v), r = k.r, c = k.c, y, z, i, j, q, L;
+        for (j = c; j < Math.min(m, c + w); j++) noteR(j, r, r + h - 1);
+        settle(r, Math.min(n2, r + h) - 1, c, Math.min(m, c + w) - 1, k);
+        q = wayOf(k, h, w);
+        if (q) return sized(fE("#SPILL!", q), h, w);
+        if (k.ring || rings && RINGED.get(k.i) === st.get(k.i) || (k.sup || []).some(function(b) {
+          return b[0] < r + h && b[1] >= r && b[2] < c + w && b[3] >= c;
+        })) return fE("#CYCLE!");
+        y = [r, r + h - 1, k];
+        for (j = c; j < c + w; j++) {
+          L = LD.get(j);
+          if (!L) LD.set(j, L = []);
+          L.splice(fromRow(L, r), 0, y);
+        }
+        return null;
+      }
+      function wayOf(k, h, w) {
+        var r = k.r, c = k.c, r1 = Math.min(n2, r + h), c1 = Math.min(m, c + w), i, j, q, best = null, L, foot = n2 - ends[1];
+        if (ends[1] && r < foot && r + h > foot) {
+          best = ["foot", r + h - foot, Math.max(0, c + w - m)];
+          r1 = foot;
+        }
+        var near = function(a, x) {
+          if (!best || best[0] === "foot" || a[1] < best[1] || a[1] === best[1] && a[2] < best[2]) best = a.concat(x || []);
+        };
+        if (S0.taken) {
+          q = S0.taken(r, r1 - 1, c, c1 - 1);
+          if (q) near(["cell", q[0], q[1]], [q[2]]);
+        } else for (i = r; i < r1 && !(best && best[0] === "cell"); i++) for (j = c; j < c1; j++) {
+          if (i === r && j === c) continue;
+          q = get(i, j);
+          if (typeof q === "string" ? q !== "" : q.t !== "" && q.t != null || typeof q.fm === "string") {
+            near(["cell", i, j], [typeof q === "string" ? q : String(q.t || q.fm)]);
+            break;
+          }
+        }
+        (S0.merged ? S0.merged() : []).forEach(function(g) {
+          if (g[0] < r1 && g[0] + g[2] > r && g[1] < c1 && g[1] + g[3] > c) near(["merge", Math.max(g[0], r), Math.max(g[1], c)]);
+        });
+        for (j = c; j < c1; j++) {
+          L = LD.get(j);
+          i = L ? fromRow(L, r) : 0;
+          if (L && L[i] && L[i][0] < r1) near(["lies", Math.max(L[i][0], r), j], [L[i][2].r, L[i][2].c]);
+        }
+        return best || (r + h > n2 || c + w > m ? ["room", Math.max(0, r + h - n2), Math.max(0, c + w - m)] : null);
+      }
+      function forget(i, x) {
+        if (!x.k) return null;
+        marks++;
+        var k = x.k, D = CD || CD0, e = D && D.by.get(k.c), y = D && D.of.get(i), j, L, z;
+        if (e) e.at = 0;
+        if (y) {
+          y.ring = 0;
+          y.sup = null;
+        }
+        if (x.box) for (j = k.c; j < k.c + x.box[1]; j++) {
+          L = LD.get(j);
+          z = L ? fromRow(L, k.r) : 0;
+          if (L && L[z] && L[z][2] === k) L.splice(z, 1);
+        }
+        return reachOf(k);
+      }
+      function after() {
+        SL = [];
+        for (var A, V, ringed = {}; owed.length; ) {
+          A = owed;
+          owed = [];
+          OW.clear();
+          A.forEach(function(q) {
+            if (!val.has(q[0].i)) need(q[0].r, q[0].c);
+          });
+          V = A.filter(function(q) {
+            var x = val.get(q[0].i), b = q[1];
+            return x && x.box && b && !ringed[q[0].i] && b[0] < q[0].r + x.box[0] && b[1] >= q[0].r && b[2] < q[0].c + x.box[1] && b[3] >= q[0].c;
+          }).sort(function(a, b) {
+            return a[0].i - b[0].i;
+          });
+          if (!V.length) continue;
+          A = V[0][0];
+          ringed[A.i] = 1;
+          touch([{ r0: A.r, r1: A.r, c0: A.c, c1: A.c }]);
+          Object.keys(ringed).forEach(function(i) {
+            var k = may().of.get(+i);
+            if (k) k.ring = 1;
+          });
+          owed = V.concat(owed);
+        }
+      }
+      function pick(V, which, X) {
+        var S = V.map(function(v, k) {
+          return typeof v === "number" && X && X[k] ? like(X[k]) : false;
+        }), P = [], n1 = 1, m1 = 1, at1 = function(v, i, j) {
+          return !isR(v) ? null : [fHigh1(v) === 1 ? 0 : i, fWide1(v) === 1 ? 0 : j];
+        }, D = V.map(function(v) {
+          return isR(v) ? daysOf(v) : null;
+        }), out;
+        V.forEach(function(v) {
+          if (isR(v)) {
+            n1 = Math.max(n1, fHigh1(v));
+            m1 = Math.max(m1, fWide1(v));
+          }
+        });
+        out = fEach1(V, function(L) {
+          var k = which(L);
+          P.push(isE(k) ? -1 : k);
+          return isE(k) ? k : L[k];
+        });
+        if (isR(out)) out.wd = function(i, j) {
+          var k = P[i * m1 + j], a;
+          if (k < 0) return false;
+          if (!D[k]) return S[k];
+          a = at1(V[k], i, j);
+          return a[0] < fHigh1(V[k]) && a[1] < fWide1(V[k]) && D[k](a[0], a[1]);
+        };
+        return out;
+      }
+      function one(r, c, known) {
+        var cell = get(r, c), lies;
+        if ((typeof cell === "string" ? !cell : !cell.t && typeof cell.fm !== "string") && (lies = liesOver(r, c, known))) return pieceOf(lies, r, c);
+        if (typeof cell === "string") return own && r < ends[0] ? cell || null : words(cell, null);
+        if (typeof cell.fm !== "string" || cell.ff) return own && r < ends[0] ? cell.t || null : words(cell.t, cell.nf);
+        var i = r * m + c, x = val.get(i);
+        if (x) return x.v;
+        if (st.has(i)) {
+          if (PB && st.get(i) <= PB) throw { loop: 1 };
+          if (may().n) ringOf(st.get(i));
+          return fE("#CYCLE!");
+        }
+        var tree = fmTree(cell.fm), ar = null, k = may().n ? CD.of.get(i) || null : null, was = cur, wasId = curId, wr = dr, wc = dc, wp = pr, wq = pc, wl = rolls, ws = stay, wk = link, wf = reach, wb = ASWAS, wn = env, wx = calls, id = ++stamp2, v, w = false, aw = "", more = null;
+        ASWAS = asWas(cell);
+        env = null;
+        calls = 0;
+        st.set(i, id);
+        if (k) k.sup = null;
+        cur = i;
+        curId = id;
+        pr = r;
+        pc = c;
+        rolls = 0;
+        stay = !!cell.t;
+        link = "";
+        reach = false;
+        deep++;
+        if (cell.sh) {
+          dr = cell.sh[0];
+          dc = cell.sh[1];
+        } else dr = dc = 0;
+        try {
+          try {
+            if (deep > DEEP || evs > EVS) throw { deep: [r, c] };
+            v = ev(tree);
+            lies = loneWay(v);
+            v = tree.k === "fn" && (tree.n === "ROW" || tree.n === "COLUMN") ? fTop(v) : fLone(v);
+            if (v && v.lam) v = fE("#CALC!", ["lambda"]);
+            if (isR(v)) {
+              if (k) ar = v;
+              v = k ? null : fE("#VALUE!", [ASWAS ? "before" : "cells"]);
+            }
+            if (days && typeof v === "number" && v || ar) w = !ar && lies || like(tree);
+          } catch (e) {
+            if (e && e.over) v = fE("#NUM!", null, OVER);
+            else if (e && e.turns) v = fE("#NUM!", ["turns"]);
+            else if (e instanceof Error) v = fBroke(e);
+            else {
+              if (!e || !(e.away || e.stay)) {
+                st.delete(i);
+                throw e;
+              }
+              aw = e.away || "";
+              if (aw === "rules") due = true;
+              v = words(cell.t, cell.nf);
+              if (v === null) v = "";
+              if (k && cell.ol) ar = { g: cell.ol.map(function(l) {
+                return l.map(function(t) {
+                  return words(t, null);
+                });
+              }) };
+            }
+          }
+          if (due && !aw) {
+            aw = "rules";
+            ar = k && cell.ol ? { g: cell.ol.map(function(l) {
+              return l.map(function(t) {
+                return words(t, null);
+              });
+            }) } : null;
+            v = words(cell.t, cell.nf);
+            if (v === null) v = "";
+          }
+          if (ar) {
+            lies = fLone(ar);
+            if (isR(lies)) lies = null;
+            else ar = null;
+            lies = ar ? rings && ringIn(ar) ? fE("#CYCLE!") : lay(k, ar) : null;
+            if (lies) {
+              v = lies;
+              ar = null;
+            }
+          }
+          if (rings && !ar && RINGED.get(i) === id) {
+            v = fE("#CYCLE!");
+            w = false;
+          }
+        } catch (e) {
+          st.delete(i);
+          throw e;
+        } finally {
+          if (link || reach) more = { web: link || void 0, far: reach || void 0 };
+          cur = was;
+          curId = wasId;
+          dr = wr;
+          dc = wc;
+          pr = wp;
+          pc = wq;
+          rolls = wl;
+          stay = ws;
+          link = wk;
+          reach = wf;
+          ASWAS = wb;
+          env = wn;
+          calls = wx;
+          deep--;
+        }
+        if (ar) {
+          val.set(i, { v: null, t: null, id: id, w: w, k: k, ar: ar, box: [fHigh1(ar), fWide1(ar)] });
+          v = pieceOf(k, r, c);
+          st.delete(i);
+          Object.assign(val.get(i), { v: v }, aw ? { aw: aw } : null, more);
+          return v;
+        }
+        if (v === null) v = 0;
+        else if (typeof v === "number") {
+          if (!isFinite(v) || Math.abs(v) > 1e15) v = fE("#NUM!", null, isFinite(v) ? BIG : "");
+          else if (!v) v = 0;
+        } else if (typeof v === "string") v = v.slice(0, LIMITS.long);
+        if (cell.nf && cell.nf.k === "text") {
+          if (typeof v === "number") v = numSay(v);
+          else if (isT(v)) v = v.w;
+        }
+        st.delete(i);
+        val.set(i, aw ? { v: v, t: String(cell.t || ""), id: id, aw: aw } : { v: v, t: null, id: id, w: w });
+        if (k) val.get(i).k = k;
+        if (more) Object.assign(val.get(i), more);
+        return v;
+      }
+      function ringOf(from2) {
+        rings++;
+        st.forEach(function(id, j) {
+          if (id >= from2) RINGED.set(j, id);
+        });
+      }
+      function ringIn(ar) {
+        return ar.g.some(function(l) {
+          return l.some(function(y) {
+            return isE(y) && y.e === "#CYCLE!";
+          });
+        });
+      }
+      function like(x) {
+        return fDayLike(
+          x,
+          function(y) {
+            var r = rowOf(y), c = colOf(y), o = r >= 0 && r < n2 && c >= 0 && c < m ? get(r, c) : null, z;
+            if (o === null) return false;
+            if (o === "" || typeof o !== "string" && !o.t && typeof o.fm !== "string") return laidDay(r, c);
+            if (typeof o === "string") return fDayCell({ t: o });
+            if (o.nf || typeof o.fm !== "string" || o.ff) return fDayCell(o);
+            z = val.get(r * m + c);
+            return !z ? false : z.w ? z.w === "dt" ? true : z.w : z.k ? laidDay(r, c) : false;
+          },
+          function(y) {
+            var v = fOne(ev(y.args[0]));
+            return y.n === "IF" ? fBool(v) === true ? 0 : 1 : isE(v) ? 1 : 0;
+          },
+          function(y, x1) {
+            var o = get(rowOf(y), colOf(y));
+            return typeof o !== "string" && !!(o.nf || typeof o.fm === "string") || (o === "" || !o.t) && !!dayWay(rowOf(y), colOf(y)) || !!(fDays(ev(x1)) || {}).day;
+          },
+          function(y) {
+            return REFS[y.n] ? real(y) : FNS[y.n][6] ? FNS[y.n][6](y.args, ev, T) : null;
+          },
+          function(y) {
+            var q;
+            if (y.k !== "nm") return LW.get(y) || false;
+            q = nameOf1(y.n);
+            return !q ? false : q.k === "is" ? q.w || (typeof q.v === "string" ? fDayCell({ t: q.v }) : isR(q.v) && !!(fDays(q.v) || {}).day) : q;
+          }
+        );
+      }
+      function need(r, c) {
+        var stack = [[r, c]], p, v;
+        for (; ; ) {
+          p = stack[stack.length - 1];
+          st.delete(p[0] * m + p[1]);
+          PB = p[2] || 0;
+          try {
+            v = one(p[0], p[1]);
+            stack.pop();
+            if (!stack.length) return v;
+          } catch (e) {
+            if (e && e.loop && stack.length > 1) {
+              do {
+                p = stack.pop();
+                st.delete(p[0] * m + p[1]);
+              } while (stack.length > 1 && stack[stack.length - 1][2] === p[2]);
+              v = p[0] * m + p[1];
+              OW.add(v);
+              owed.push([may().of.get(v) || { r: p[0], c: p[1], i: v }, null]);
+              continue;
+            }
+            if (!e || !e.deep) {
+              PB = 0;
+              stack.forEach(function(q) {
+                st.delete(q[0] * m + q[1]);
+              });
+              throw e;
+            }
+            st.set(p[0] * m + p[1], ++stamp2);
+            stack.push(e.deep.concat(e.base === void 0 ? p[2] || 0 : stamp2));
+          } finally {
+            PB = 0;
+          }
+        }
+      }
+      function at2(r, c) {
+        if (!(r >= 0 && c >= 0 && c < m)) return fE("#REF!");
+        note1(r * m + c);
+        if (r >= n2) return fE("#REF!");
+        var v = one(r, c);
+        return v === "" && S0.quiet && S0.quiet(c) ? null : v;
+      }
+      function rowOf(t) {
+        return t.ar ? t.r : t.r + dr;
+      }
+      function colOf(t) {
+        return t.ac ? t.c : t.c + dc;
+      }
+      function bodyOf() {
+        var b = S0.body ? S0.body() : [0, n2];
+        return [b[0], b[1]];
+      }
+      function boxOf(x) {
+        if (x.a.all) {
+          var D = bodyOf(), col = x.a.all === "col", a = col ? colOf(x.a) : rowOf(x.a), b = col ? colOf(x.b) : rowOf(x.b);
+          if (a < 0 || b < 0) return null;
+          return col ? [x.top ? 0 : D[0], (x.top === 2 ? n2 : D[1]) - 1, Math.min(a, b), Math.max(a, b), END] : [Math.min(a, b), Math.max(a, b), 0, m - 1];
+        }
+        return box2(x);
+      }
+      function noteB(B) {
+        for (var j = B[2]; j <= Math.min(B[3], m - 1); j++) noteR(j, B[0], B[4] || B[1]);
+      }
+      function box2(x) {
+        var ar = rowOf(x.a), br = rowOf(x.b), ac = colOf(x.a), bc = colOf(x.b);
+        return ar < 0 || br < 0 || ac < 0 || bc < 0 ? null : [Math.min(ar, br), Math.max(ar, br), Math.min(ac, bc), Math.max(ac, bc)];
+      }
+      function dayAt(r, c) {
+        var q = get(r, c);
+        if (!q || typeof q !== "string" && !q.t && typeof q.fm !== "string") return !!dayWay(r, c);
+        if (typeof q === "string") return false;
+        if (q.nf) return q.nf.k === "date";
+        if (typeof q.fm !== "string" || q.ff) return false;
+        return days ? !!(val.get(r * m + c) || {}).w : !!like(fmTree(q.fm));
+      }
+      function bareAt(r, c) {
+        var q = get(r, c), k = (typeof q === "string" ? q : q.t || typeof q.fm === "string") ? (val.get(r * m + c) || {}).k : liesOver(r, c, true), x = k && val.get(k.i);
+        return !!x && !!x.ar && (x.ar.g[r - k.r] || [])[c - k.c] === null;
+      }
+      function inR(r, c, known) {
+        var v = one(r, c, known);
+        return (v === "" || isE(v) && v.e !== "#CYCLE!") && S0.quiet && S0.quiet(c) ? null : v;
+      }
+      function range(x) {
+        var B = boxOf(x);
+        if (!B) return fE("#REF!");
+        var r0 = B[0], r1 = B[1], c0 = B[2], c1 = B[3], i, j;
+        if (x.loose && (r1 >= n2 || c1 >= m)) return past(B);
+        if (c1 >= m) return fE("#REF!");
+        noteB(B);
+        if (r1 >= n2) return fE("#REF!");
+        if (r1 < r0) {
+          for (i = [], j = c0; j <= c1; j++) i.push(null);
+          return { g: [i] };
+        }
+        var wide = (r1 - r0 + 1) * (c1 - c0 + 1) >= WIDE, key = wide ? r0 + "," + r1 + "," + c0 + "," + c1 : "", had = wide ? rg.get(key) : null;
+        if (had) return had.v;
+        var g = [], was = cur, fig = false, v;
+        cur = -1;
+        if (may().n) settle(r0, r1, c0, c1);
+        i = 0;
+        try {
+          for (i = r0; i <= r1; i++) {
+            var row = [];
+            for (j = c0; j <= c1; j++) {
+              v = inR(i, j, true);
+              if (!fig && typeof v === "number" && !dayAt(i, j) && !(v === 0 && may().n && bareAt(i, j))) fig = true;
+              row.push(v);
+            }
+            g.push(row);
+          }
+        } finally {
+          cur = was;
+        }
+        var out = own ? { g: g, fig: fig, own: 1, pl: [r0, c0] } : { g: g, fig: fig, pl: [r0, c0] };
+        out.tx = function(i2, j2) {
+          return wordy(r0 + i2, c0 + j2);
+        };
+        if (wide && rg.size < HOLD) rg.set(key, { v: out, b: [[r0, r1, c0, c1]] });
+        return out;
+      }
+      function past(B) {
+        var r0 = B[0], c0 = B[2], z = Math.min(B[1], n2 - 1), y = Math.min(B[3], m - 1), on2 = z >= r0 && y >= c0, key = "+" + r0 + "," + B[1] + "," + c0 + "," + B[3], had = rg.get(key), q;
+        noteB(B);
+        if (had) return had.v;
+        q = on2 ? range({ a: held(r0, c0), b: held(z, y) }) : { g: [] };
+        if (isE(q)) return q;
+        q = fWider(q, B[1] - r0 + 1, B[3] - c0 + 1);
+        if (rg.size < HOLD) rg.set(key, { v: q, b: [[r0, B[1], c0, B[3]]] });
+        return q;
+      }
+      function held(r, c) {
+        return { k: "ref", r: r, c: c, ar: true, ac: true };
+      }
+      function nameOf1(n1) {
+        for (var e = env; e; e = e.up) if (e.n === n1) return e.x;
+        return null;
+      }
+      function bound(x) {
+        if (x.k === "nm") return nameOf1(x.n) || { k: "err", v: "#NAME?" };
+        if (x.k === "nil") return { k: "is", v: null };
+        if (x.k === "ref" || x.k === "rng" || x.k === "far" || x.k === "span" || x.k === "fn" && REFS[x.n]) {
+          x = real(x);
+          if (x.k !== "fn") return x;
+        }
+        var v = ev(x), w = false;
+        if (v && v.lam) return { k: "is", v: v };
+        if (typeof v === "number" || isR(v)) w = like(x);
+        return { k: "is", v: v, w: w };
+      }
+      function let1(x) {
+        var A = x.args, was1 = env, i, v;
+        if (A.length % 2 === 0) return fE("#ERROR!", ["last"]);
+        try {
+          for (i = 0; i + 1 < A.length; i += 2) env = { n: A[i].n, x: bound(A[i + 1]), up: env };
+          v = ev(A[i]);
+          if (typeof v === "number" || isR(v)) LW.set(x, like(A[i]));
+          return v;
+        } finally {
+          env = was1;
+        }
+      }
+      function lam1(x) {
+        var v = fE("#CALC!", ["lambda"]), A = x.args;
+        v.lam = x.k === "eta" ? { nat: x.n } : { ps: A.slice(0, -1), body: A[A.length - 1], env: env };
+        return v;
+      }
+      function call1(f, A, want) {
+        var L = f && f.lam, was1 = env, e, i, v;
+        if (!L) return isE(f) ? f : fE("#VALUE!", ["nofn"]);
+        if (L.nat) {
+          v = ev({ k: "fn", n: L.nat, args: A });
+          if (want && typeof v === "number") wayTo(want, !!KEEPDAY[L.nat] && A.every(function(y) {
+            return y.k === "is" && (isR(y.v) ? dayIn(y.v) : like(y));
+          }));
+          return v;
+        }
+        if (A.length > L.ps.length || L.ps.slice(A.length).some(function(q) {
+          return !q.opt;
+        })) return fE("#VALUE!", ["called", L.ps.length, A.length]);
+        if (calls > MOST_CALLS) throw { turns: 1 };
+        e = L.env;
+        for (i = 0; i < L.ps.length; i++) e = { n: L.ps[i].n, x: A[i] || { k: "nil", om: 1 }, up: e };
+        calls++;
+        env = e;
+        try {
+          v = ev(L.body);
+          if (want && (typeof v === "number" || isR(v))) wayTo(want, like(L.body));
+          return v;
+        } finally {
+          env = was1;
+          calls--;
+        }
+      }
+      function wayTo(want, w) {
+        if (want.k) LW.set(want, w);
+        else want.w = w;
+      }
+      function callOf(x) {
+        var f = x.f.k === "nm" ? (nameOf1(x.f.n) || {}).v : ev(x.f);
+        return call1(f, x.args.map(function(y) {
+          return y.k === "nil" ? y : bound(y);
+        }), x);
+      }
+      function endOf(x) {
+        var y = x, v, B, r, c;
+        if (x.k === "fn" && REFS[x.n]) y = real(x);
+        if (y.k === "err") return y;
+        B = boxAt(y);
+        if (B) return B;
+        if (y.k === "span") return endOf(real(y));
+        if (y.k !== "fn") return null;
+        y = realArgs(y);
+        if (y.n === "INDEX") {
+          B = boxAt(y.args[0]);
+          if (!B) return null;
+          r = fInt(fOne(ev(y.args[1] || { k: "nil" })));
+          c = y.args[2] ? fInt(fOne(ev(y.args[2]))) : null;
+          if (isE(r) || isE(c)) return isE(r) ? r : c;
+          if (c === null) {
+            if (B[0] === B[1] && B[3] > B[2]) {
+              c = r;
+              r = 1;
+            } else c = 1;
+          }
+          if (r < 0 || c < 0 || r > B[1] - B[0] + 1 || c > B[3] - B[2] + 1) return fE("#REF!");
+          return [r ? B[0] + r - 1 : B[0], r ? B[0] + r - 1 : B[1], c ? B[2] + c - 1 : B[2], c ? B[2] + c - 1 : B[3]];
+        }
+        B = boxAt(y.args[2] || { k: "nil" });
+        if (!B) return null;
+        r = B[0] < B[1];
+        v = { g: [] };
+        for (c = r ? B[0] : B[2]; c <= (r ? B[1] : B[3]); c++) {
+          if (r) v.g.push([c + 1]);
+          else (v.g[0] = v.g[0] || []).push(c + 1);
+        }
+        v = fTop(ev({ k: "fn", n: "XLOOKUP", args: y.args.slice(0, 2).concat([{ k: "is", v: v }], y.args.slice(3)) }));
+        return typeof v !== "number" ? isE(v) ? v : fE("#REF!") : r ? [v - 1, v - 1, B[2], B[3]] : [B[0], B[1], v - 1, v - 1];
+      }
+      function spanned(x) {
+        var a = endOf(x.a), b = endOf(x.b), no = isE(a) || a && a.k === "err" ? a : isE(b) || b && b.k === "err" ? b : null;
+        if (no) return no.k === "err" ? no : { k: "err", v: no.e, q: no.q };
+        if (!a || !b) return { k: "err", v: "#REF!" };
+        return { k: "rng", a: held(Math.min(a[0], b[0]), Math.min(a[2], b[2])), b: held(Math.max(a[1], b[1]), Math.max(a[3], b[3])) };
+      }
+      function real(x) {
+        if (x && x.k === "nm") return nameOf1(x.n) || { k: "err", v: "#NAME?" };
+        if (x && x.k === "span") return spanned(x);
+        if (x && x.hash) return whole1(x);
+        if (!x || x.k !== "fn" || !REFS[x.n]) return x;
+        var F = FNS[x.n], y;
+        if (F[6] === "later") return F[2]();
+        if (x.args.length < F[0] || x.args.length > F[1]) return x;
+        y = F[6](x.args, ev, T);
+        return isE(y) ? { k: "err", v: y.e, why: y.why } : y;
+      }
+      function whole1(x) {
+        var r = rowOf(x), c = colOf(x), v = at2(r, c), y = val.get(r * m + c);
+        if (isE(v) && !(y && y.box)) return { k: "err", v: v.e, why: v.why, q: v.q };
+        if (!y || !y.k) return { k: "err", v: "#REF!", q: ["hash", r, c] };
+        return y.box ? { k: "rng", a: held(r, c), b: held(r + y.box[0] - 1, c + y.box[1] - 1) } : { k: "rng", a: held(r, c), b: held(r, c) };
+      }
+      var PART = { IF: 1, IFS: 1, IFERROR: 1, IFNA: 1, SWITCH: 1, CHOOSE: 1 };
+      function realArgs(x) {
+        if (x.rf === void 0) x.rf = x.args.some(function(y) {
+          return y.k === "nm" || !PART[x.n] && (y.hash === 1 || y.k === "span" || y.k === "fn" && REFS[y.n] === 1);
+        });
+        return x.rf ? { k: "fn", n: x.n, args: x.args.map(real) } : x;
+      }
+      function die() {
+        var d = S0.dice ? S0.dice() : 1, k, a, b;
+        if (cur >= 0 && dice[dice.length - 1] !== curId) dice.push(cur, curId);
+        if (d === null) {
+          if (stay) throw { stay: 1 };
+          d = 1;
+        }
+        k = ++rolls;
+        a = fStir(fStir(fStir(d >>> 0, pr + 1), pc + 1), k);
+        b = fStir(a, k + 77);
+        return ((a >>> 5) * 67108864 + (b >>> 6)) / 9007199254740992;
+      }
+      function raw1(r, c) {
+        if (r < n2 && c < m) note1(r * m + c);
+        var q = get(r, c);
+        return typeof q !== "string" && typeof q.fm === "string" ? { fm: q.sh ? fmShift(q.fm, q.sh[0], q.sh[1]) : q.fm } : { fm: "" };
+      }
+      function running(x) {
+        var a = x.args[0];
+        if (x.n !== "SUM" || x.args.length !== 1 || a.k !== "rng" || a.a.all || !a.a.ar || a.b.ar) return null;
+        var B = boxOf(a);
+        if (!B || B[2] !== B[3] || B[1] >= n2 || B[3] >= m || rowOf(a.b) < rowOf(a.a)) return null;
+        var c = B[2], key = c + "," + B[0], q = run.get(key), was = cur, v;
+        noteR(c, B[0], B[1]);
+        if (!q) run.set(key, q = { c: c, r0: B[0], v: [], bad: -1, e: null });
+        if (q.unit) return null;
+        cur = -1;
+        try {
+          while (q.v.length <= B[1] - B[0] && q.bad < 0) {
+            v = inR(B[0] + q.v.length, c);
+            if (isE(v)) {
+              q.bad = q.v.length;
+              q.e = v;
+            } else if (own && typeof v === "string" && fUnit(v)) {
+              q.unit = 1;
+              break;
+            } else q.v.push((q.v.length ? q.v[q.v.length - 1] : 0) + (typeof v === "number" ? v : 0));
+          }
+        } finally {
+          cur = was;
+        }
+        if (q.unit) return null;
+        return q.bad >= 0 && q.bad <= B[1] - B[0] ? q.e : q.v[B[1] - B[0]];
+      }
+      function parts(x) {
+        var L = [], ok = true, walk = function(y) {
+          if (y.k === "op") {
+            L.push("(" + y.o);
+            walk(y.a);
+            walk(y.b);
+            L.push(")");
+          } else if (y.k === "neg" || y.k === "pct") {
+            L.push(y.k);
+            walk(y.a);
+          } else if (y.k !== "rng" && y.k !== "n" && y.k !== "s" && y.k !== "b" && y.k !== "nil" && y.k !== "far" && y.k !== "arr") ok = false;
+          else L.push(y);
+        };
+        x.args.forEach(function(y) {
+          walk(y);
+          L.push(",");
+        });
+        return ok ? L : null;
+      }
+      function rangesOf(x, k) {
+        return (CELLWISE[x.n] ? parts(x) : x.args).filter(function(y) {
+          return y.k === k;
+        });
+      }
+      function many(x) {
+        var F;
+        if (x.hash) return ev(x);
+        if (x.k === "op") {
+          F = [many(x.a), many(x.b)];
+          return fEachOf(F, function(L, i, j) {
+            return opAt(x, F, L, i, j);
+          });
+        }
+        if (x.k === "neg" || x.k === "pct") return fEachOf([many(x.a)], function(L) {
+          var a = fNum(L[0]);
+          return isE(a) ? a : x.k === "neg" ? -a : a / 100;
+        });
+        if (x.k === "fn") x = REFS[x.n] ? real(x) : realArgs(x);
+        F = x.k === "fn" && Object.prototype.hasOwnProperty.call(FNS, x.n) ? FNS[x.n] : null;
+        if (F && (x.n === "ROW" || x.n === "COLUMN") && x.args.length === 1) return lines(x.args[0], x.n === "ROW" ? 0 : 2);
+        if (!F || !fSingle(x.n, F) || x.args.length < F[0] || x.args.length > F[1]) return ev(x);
+        return fEachOf(x.args.map(function(y, i) {
+          var v = many(y);
+          return i || !KINDOF[x.n] ? v : told(y, v);
+        }), function(L) {
+          if (F[3] !== "is") {
+            for (var i = 0; i < L.length; i++) if (isE(L[i])) return L[i];
+          }
+          return F[2](L, ev);
+        });
+      }
+      function nameAt(y, s, v, i, j) {
+        if (typeof s !== "string" || !/\d/.test(s)) return false;
+        if (isR(v)) return !!v.tx && v.tx(fHigh1(v) === 1 ? 0 : i, fWide1(v) === 1 ? 0 : j);
+        if (y.k === "nm") y = nameOf1(y.n) || y;
+        return y.k === "ref" && wordy(rowOf(y), colOf(y));
+      }
+      function wordy(r, c) {
+        var q = get(r, c);
+        return typeof q !== "string" && (q.nf || {}).k === "text" || !!own && r < ends[0];
+      }
+      function opAt(x, V, L, i, j) {
+        return CMPS[x.o] === 1 && (typeof L[0] === "string" || typeof L[1] === "string") ? fOpAt(x, L[0], L[1], nameAt(x.a, L[0], V[0], i, j), nameAt(x.b, L[1], V[1], i, j)) : fOp(x.o, L[0], L[1]);
+      }
+      function boxAt(x) {
+        return x.k === "rng" ? boxOf(x) : x.k === "ref" ? boxOf({ a: x, b: x }) : null;
+      }
+      function aside(x, fn) {
+        if (x.k !== "fn" || x.n !== "HSTACK" || !x.args.length || !x.args.every(boxAt)) return null;
+        var L = x.args.map(fn), e = L.filter(isE)[0];
+        if (e) return e;
+        return { own: L[0].own, g: (L[0].core || L[0].g).map(function(row, r) {
+          return L.reduce(function(s, v) {
+            return s.concat((v.core || v.g)[r]);
+          }, []);
+        }) };
+      }
+      function lines(x, k) {
+        var B = boxAt(x), g = [], i;
+        if (!B) return x.k === "err" ? fE(x.v) : x.k === "ref" || x.k === "rng" ? fE("#REF!") : fE("#VALUE!");
+        if (k) {
+          g.push([]);
+          for (i = B[2]; i <= B[3]; i++) g[0].push(i + 1);
+        } else for (i = B[0]; i <= B[1]; i++) g.push([i + 1]);
+        return { g: g };
+      }
+      var SUBS = ["AVERAGE", "COUNT", "COUNTA", "MAX", "MIN", "PRODUCT", "STDEV", "STDEVP", "SUM", "VAR", "VARP"];
+      function eye() {
+        if (cur >= 0) eyes.push(cur, curId);
+      }
+      function isSub(r, c, too) {
+        var q = get(r, c);
+        return typeof q !== "string" && typeof q.fm === "string" && !q.ff && (too ? TOTALS : /subtotal\s*\(/i).test(q.fm);
+      }
+      function seen1(x, hide, totals, errors) {
+        var B = boxAt(x), v, key, q;
+        eye();
+        if (!B && (v = aside(x, function(y) {
+          return seen1(y, hide, totals, errors);
+        }))) return hide || totals || errors ? v : ev(x);
+        if (!B && x.k !== "far") return null;
+        if (!B) {
+          v = ev(x);
+          return isE(v) || !errors ? isR(v) || isE(v) ? v : { g: [[v]] } : { g: (isR(v) ? v.core || v.g : [[v]]).map(function(r) {
+            return r.map(function(y) {
+              return isE(y) ? null : y;
+            });
+          }) };
+        }
+        v = ev(x);
+        if (isE(v) && x.k === "rng") return v;
+        if (!isR(v)) v = { g: [[v]] };
+        if (!hide && !totals && !errors) return v;
+        key = "g" + (hide ? 1 : 0) + (totals ? 1 : 0) + (errors ? 1 : 0);
+        if (v[key] && v[key].now === turned) return v[key];
+        LOOKED += (v.core || v.g).length;
+        q = { own: v.own, now: turned, g: (v.core || v.g).map(function(row, r) {
+          return hide && S0.left && B[0] + r < n2 && S0.left(B[0] + r) ? [] : row.map(function(y, c) {
+            return errors && isE(y) || totals && isSub(B[0] + r, B[2] + c, true) ? null : y;
+          });
+        }) };
+        return v[key] = q;
+      }
+      function pairAt() {
+        return S0.pair && cur >= 0 ? S0.pair(Math.floor(cur / m), cur % m) : null;
+      }
+      function paired(two, r0, r1) {
+        var L = two.map(function(c) {
+          var v = range({ k: "rng", a: held(r0, c), b: held(r1, c) }), D = isE(v) ? null : fHours(v) || v;
+          return !D ? [] : (D.core || D.g).map(function(row) {
+            return D === v ? fFig(v, row[0]) : row[0];
+          });
+        });
+        return L[0].map(function(x, i) {
+          return typeof x === "number" && typeof L[1][i] === "number" && L[1][i] !== 0;
+        });
+      }
+      function sub(A) {
+        var k = fInt(fOne(ev(A[0]))), hand = k > 100, F, L = [], i, B, v;
+        if (isE(k)) return k;
+        F = SUBS[(hand ? k - 100 : k) - 1];
+        if (!F) return fE("#VALUE!");
+        eye();
+        var foot = S0.passes && cur >= 0 ? S0.passes(Math.floor(cur / m), cur % m) : null;
+        var two = pairAt(), part = function(x) {
+          var B2 = boxAt(x), v2, on2;
+          if (!B2) {
+            v2 = aside(x, part) || ev(x);
+            return isE(v2) || x.k === "far" || x.k === "fn" && x.n === "HSTACK" && x.args.every(boxAt) ? v2 : fE("#VALUE!");
+          }
+          v2 = x.k === "rng" ? range(x) : x.loose ? ev(x) : at2(B2[0], B2[2]);
+          if (isE(v2) && x.k === "rng") return v2;
+          if (!isR(v2)) v2 = { g: [[v2]] };
+          if ((v2.core || v2.g).length >= WIDE) LOOKED += (v2.core || v2.g).length;
+          on2 = two ? paired(two, B2[0], B2[1]) : null;
+          return { own: v2.own, g: (v2.core || v2.g).map(function(row, r) {
+            if (on2 && !on2[r]) return [];
+            var out = S0.left && B2[0] + r < n2 ? S0.left(B2[0] + r) : 0;
+            return out === 1 || hand && out || foot && foot(B2[0] + r) ? [] : row.map(function(x2, c) {
+              return isSub(B2[0] + r, B2[2] + c) ? null : x2;
+            });
+          }) };
+        };
+        for (i = 1; i < A.length; i++) {
+          v = part(A[i]);
+          if (isE(v)) return v;
+          L.push(v);
+        }
+        return FNS[F][2](L);
+      }
+      function prod(A) {
+        var out = asked(A), L, n3, m2, i, j, z, p, v, sum = 0;
+        if (out !== null) return out;
+        L = A.map(many);
+        for (z = 0; z < L.length; z++) {
+          if (isE(L[z])) return L[z];
+          L[z] = !isR(L[z]) ? { g: [[L[z]]] } : fHours(L[z]) || L[z];
+        }
+        n3 = L[0].g.length;
+        m2 = L[0].g[0].length;
+        if (L.some(function(q) {
+          return q.g.length !== n3 || q.g[0].length !== m2;
+        })) return fE("#VALUE!");
+        LOOKED += n3 * m2;
+        for (i = 0; i < n3; i++) for (j = 0; j < m2; j++) {
+          for (p = 1, z = 0; z < L.length; z++) {
+            v = L[z].g[i][j];
+            if (isE(v)) return v;
+            p *= typeof v === "number" ? v : 0;
+          }
+          sum += p;
+        }
+        return sum;
+      }
+      function asked(A) {
+        var Q = [], K = [], ok = true, by1n = 1, wide = function(x) {
+          return x.k === "rng" || x.k === "far";
+        }, n3, had, sig, i, z, R, v, p, key;
+        var take = function(x, strict) {
+          if (x.k === "op" && x.o === "*") {
+            take(x.a, true);
+            take(x.b, true);
+            return;
+          }
+          if (x.k === "neg" && x.a.k === "neg") {
+            take(x.a.a, true);
+            return;
+          }
+          if (x.k === "op" && x.o === "=" && strict && wide(x.a) !== wide(x.b)) {
+            v = wide(x.a) ? x.b : x.a;
+            if (/^(ref|n|s|b)$/.test(v.k)) {
+              Q.push({ x: wide(x.a) ? x.a : x.b, by: v });
+              return;
+            }
+          }
+          if (wide(x)) Q.push({ x: x, strict: strict });
+          else if (x.k === "n" && strict) by1n *= x.v;
+          else ok = false;
+        };
+        A.forEach(function(x) {
+          take(x, false);
+        });
+        if (!ok || !Q.some(function(q) {
+          return q.by;
+        })) return null;
+        R = Q.map(function(q) {
+          var v2 = wide(q.x) && q.x.k === "rng" ? range(q.x) : farRange(q.x);
+          return !q.by && fHours(v2) || v2;
+        });
+        n3 = isR(R[0]) ? R[0].g.length : 0;
+        if (n3 < WIDE || R.some(function(r) {
+          return !isR(r) || r.g.length !== n3 || r.g[0].length !== 1;
+        })) return null;
+        for (i = 0; i < Q.length; i++) if (Q[i].by) {
+          v = ev(Q[i].by);
+          if (isE(v)) return v;
+          K.push(v);
+        }
+        sig = Q.map(function(q) {
+          return q.by ? "=" : q.strict ? "*" : ",";
+        }).join("");
+        had = (R[0].pd || (R[0].pd = [])).filter(function(e) {
+          return e.sig === sig && e.R.every(function(r, z2) {
+            return r === R[z2];
+          });
+        })[0];
+        if (!had) {
+          had = { sig: sig, R: R, m: /* @__PURE__ */ new Map(), e: null };
+          if (R[0].pd.length > 5) R[0].pd.shift();
+          R[0].pd.push(had);
+          LOOKED += n3 * R.length;
+        }
+        if (had.at !== n3) {
+          fWalk(had, n3, function(i2) {
+            if (had.e) return;
+            for (key = "", p = 1, z = 0; z < R.length; z++) {
+              v = R[z].g[i2][0];
+              if (isE(v)) {
+                had.e = v;
+                break;
+              }
+              if (Q[z].by) key += met(v) + "";
+              else if (typeof v === "number") p *= v;
+              else if (Q[z].strict) {
+                v = fNum(v);
+                if (isE(v)) {
+                  had.e = v;
+                  break;
+                }
+                p *= v;
+              } else p = 0;
+            }
+            if (!had.e) had.m.set(key, (had.m.get(key) || 0) + p);
+          });
+        }
+        if (had.e) return had.e;
+        var keys = [""];
+        K.forEach(function(v2, z2) {
+          z2 = Q.filter(function(q) {
+            return q.by;
+          })[z2];
+          z2 = alsoDay(R[Q.indexOf(z2)], v2, z2);
+          var like2 = v2 === null ? ["", "n0", "s", "bfalse", "tfalse"] : v2 === 0 || v2 === "" || v2 === false ? [met(v2), ""] : [met(v2)];
+          if (isT(v2)) like2.push("b" + v2.on, "s" + v2.w.toLowerCase());
+          if (isT(v2) && !v2.on) like2.push("");
+          if (typeof v2 === "boolean") like2.push("t" + v2);
+          if (typeof v2 === "string" && isTF(v2)) like2.push("t" + v2.toLowerCase());
+          like2 = like2.concat(z2);
+          keys = [].concat.apply([], keys.map(function(k) {
+            return like2.map(function(l) {
+              return k + l + "";
+            });
+          }));
+        });
+        return by1n * keys.reduce(function(s, k) {
+          return s + (had.m.get(k) || 0);
+        }, 0);
+      }
+      function alsoDay(rg2, v, q) {
+        var w = typeof v === "number" ? v : fWhen(v), L, o = { o: "=", a: q.x, b: q.by }, n1 = nameAt(q.by, v);
+        if (w === null || n1) return [];
+        if (!rg2.dl) {
+          rg2.dl = { m: /* @__PURE__ */ new Map() };
+          LOOKED += rg2.g.length;
+        }
+        if (rg2.dl.at !== rg2.g.length) fWalk(rg2.dl, rg2.g.length, function(i) {
+          var x = rg2.g[i][0], k = typeof x !== "string" ? null : fWhen(x), l;
+          if (k === null || rg2.tx && rg2.tx(i, 0)) return;
+          k = f15(k);
+          x = x.toLowerCase();
+          l = rg2.dl.m.get(k);
+          if (!l) rg2.dl.m.set(k, [x]);
+          else if (l.indexOf(x) < 0) l.push(x);
+        });
+        L = (rg2.dl.m.get(f15(w)) || []).filter(function(x) {
+          return x !== String(v).toLowerCase() && fOpAt(o, x, v, false, n1) === true;
+        }).map(met);
+        return typeof v === "string" && fOpAt(o, w, v, false, n1) === true ? L.concat(met(w)) : L;
+      }
+      function met(v) {
+        return isT(v) ? "t" + v.on : v === null ? "" : typeof v === "number" ? "n" + (f15(v) || 0) : typeof v === "boolean" ? "b" + v : "s" + v.toLowerCase();
+      }
+      function cells(y, v) {
+        if (isR(v) || !(y.k === "ref" || y.k === "far" && y.p && !y.p.b)) return v;
+        var plain = y.k === "ref" && typeof v === "string" && wordy(rowOf(y), colOf(y));
+        return { g: [[v]], cell: plain ? 0 : 1, tx: plain ? function() {
+          return true;
+        } : void 0, own: own && y.k === "ref" ? 1 : void 0 };
+      }
+      var T = { call: function(f, L, want, W) {
+        return call1(f, L.map(function(v, i) {
+          return { k: "is", v: v, w: W ? W[i] : false };
+        }), want);
+      }, pick: pick, days: daysOf, dayIn: dayIn, like: like, said: wayTo, many: many, cells: cells, name: nameAt, lines: lines, box: boxAt, at: function() {
+        return [pr, pc];
+      }, sub: sub, prod: prod, real: real, farBox: function(x) {
+        return farHere(x).B;
+      }, held: held, die: die, raw: raw1, far: farRange, own: function() {
+        return own;
+      }, web: function(u) {
+        link = u;
+      }, seen: seen1, tabs: tabs, size: function() {
+        return [n2, m];
+      } };
+      function kept(x) {
+        if (CLOCK[x.n] || !x.args.length) return "";
+        var key = x.n, wide = false, L = CELLWISE[x.n] ? parts(x) : x.args, i, a;
+        if (!L) return "";
+        for (i = 0; i < L.length; i++) {
+          a = L[i];
+          if (typeof a === "string") {
+            key += "|" + a;
+            continue;
+          }
+          while (a.k === "neg" || a.k === "pct") {
+            key += "|" + a.k;
+            a = a.a;
+            if (a.k !== "n") a = { k: "" };
+          }
+          if (a.k === "rng") {
+            var B = boxOf(a);
+            if (!B) return "";
+            var r0 = B[0], r1 = B[1], c0 = B[2], c1 = B[3];
+            if (r1 >= n2 || c1 >= m) return "";
+            if ((r1 - r0 + 1) * (c1 - c0 + 1) >= WIDE) wide = true;
+            key += "|" + r0 + "," + r1 + "," + c0 + "," + c1;
+          } else if (a.k === "far") {
+            wide = true;
+            key += "|" + (a.p ? a.s + (a.w ? "~" + a.w : "") + farHere(a).c : farSay(a));
+          } else if (a.k === "n" || a.k === "b") key += "|" + a.k + a.v;
+          else if (a.k === "s") key += "|s" + a.v.length + ":" + a.v;
+          else if (a.k === "nil") key += "|";
+          else if (a.k === "arr") key += "|a" + JSON.stringify(a.g);
+          else if (a.k === "fn" && a.n === "HSTACK" && (B = kept(a))) {
+            wide = true;
+            key += "|(" + B + ")";
+          } else return "";
+        }
+        return wide ? key : "";
+      }
+      function kindOf1(t) {
+        var d = fWhen(t);
+        return d === null || isQ(t) ? null : d;
+      }
+      function told(y, v) {
+        var from2 = y && y.k === "nm" ? nameOf1(y.n) || y : y, d;
+        if (typeof v === "string") {
+          if (!from2 || !(from2.k === "ref" || from2.k === "far" || from2.k === "one" || from2.k === "fn" && HANDS[from2.n] === 1) || (d = kindOf1(v)) === null) return v;
+          return nameAt(y, v, v, 0, 0) ? v : d;
+        }
+        if (!isR(v) || from2 && from2.k !== "rng" && from2.k !== "far" && !v.pl) return v;
+        if (v.td) return v.td;
+        var any = false, g = (v.core || v.g).map(function(row, i) {
+          return row.map(function(x, j) {
+            var z = typeof x === "string" ? kindOf1(x) : null;
+            if (z === null || v.tx && v.tx(i, j)) return x;
+            any = true;
+            return z;
+          });
+        });
+        return v.td = !any ? v : v.core ? fWider({ g: g }, v.high, v.wide) : { g: g };
+      }
+      function ev(x) {
+        evs++;
+        try {
+          return ev1(x);
+        } finally {
+          evs--;
+        }
+      }
+      function ev1(x) {
+        var k = x.k, a, b;
+        if (k === "n" || k === "s" || k === "b" || k === "is") return x.v;
+        if (k === "nil") return null;
+        if (k === "err") return fE(x.v, x.q || null, x.why);
+        if (k === "x") return fE("#REF!");
+        if (k === "arr") return { g: x.g };
+        if (k === "one") return mine1(x.a);
+        if (k === "nm" || k === "span") return ev(real(x));
+        if (k === "eta") return lam1(x);
+        if (k === "call") return callOf(x);
+        if (x.hash) return ev(whole1(x));
+        if (k === "ref") {
+          if (x.loose && (x.r >= n2 || x.c >= m)) {
+            if (x.c < m) note1(x.r * m + x.c);
+            return null;
+          }
+          return at2(rowOf(x), colOf(x));
+        }
+        if (k === "rng") return range(x);
+        if (k === "far") {
+          a = farRange(x);
+          return x.p && !x.p.b && isR(a) ? a.g[0][0] : a;
+        }
+        if (k === "neg" || k === "pct") {
+          a = fLone(ev(x.a));
+          if (isR(a)) return fEach1([a], function(L) {
+            var v = fNum(L[0]);
+            return isE(v) ? v : k === "neg" ? -v : v / 100;
+          });
+          a = fNum(a);
+          return isE(a) ? a : k === "neg" ? -a : a / 100;
+        }
+        if (k === "op") {
+          a = fLone(ev(x.a));
+          if (isE(a) && (x.wide === void 0 ? x.wide = fTimes(fSize(x.b, fRough)) > 1 : x.wide) === false) return a;
+          b = fLone(ev(x.b));
+          return isR(a) || isR(b) ? opDays(x, a, b, fEach1([a, b], function(L, i, j) {
+            return opAt(x, [a, b], L, i, j);
+          })) : opAt(x, [a, b], [a, b], 0, 0);
+        }
+        if (k === "fn") {
+          var F = Object.prototype.hasOwnProperty.call(FNS, x.n) ? FNS[x.n] : null;
+          if (!F) return fE("#NAME?");
+          if (x.n === "LAMBDA" && x.args.length) return lam1(x);
+          if (x.args.length < F[0]) return fE("#ERROR!", ["few", x.n, F[0]]);
+          if (x.args.length > F[1]) return fE("#ERROR!", ["many", x.n, F[1]]);
+          if (REFS[x.n]) return ev(real(x));
+          if (x.n === "LET") return let1(x);
+          var x00 = x;
+          x = realArgs(x);
+          var sum = running(x);
+          if (sum !== null) return sum;
+          var key = kept(x), had, out, ways = null, two = x.n === "SUBTOTAL" ? pairAt() : null;
+          if (key && ASWAS) key = "b" + key;
+          if (key && two) key = "/" + two + "/" + key;
+          had = key ? agg.get(key) : null;
+          if (had) {
+            rangesOf(x, "rng").forEach(function(y) {
+              noteB(boxOf(y));
+            });
+            if (had.far) rangesOf(x, "far").forEach(farNote);
+            if (EYED[x.n]) eye();
+            if (had.ways) had.ways.forEach(function(q) {
+              LW.set(q[0], q[1]);
+            });
+            return had.v;
+          }
+          try {
+            if (F[3] === "lazy") out = F[2](x.args, ev, T, x00);
+            else {
+              var A = x.args.map(ev), up = null;
+              if (KINDOF[x.n]) A[0] = told(x.args[0], A[0]);
+              var run1 = function(A2) {
+                var z, bad = null;
+                if (F[3] !== "raw" && F[3] !== "is") {
+                  for (z = 0; z < A2.length && !bad; z++) {
+                    if (isE(A2[z])) {
+                      bad = A2[z];
+                      break;
+                    }
+                    if (!isR(A2[z]) || fSingle(x.n, F)) {
+                      A2[z] = fOne(A2[z]);
+                      if (isE(A2[z])) bad = A2[z];
+                    }
+                  }
+                }
+                return bad || F[2](A2, ev, T, x00);
+              };
+              x.args.forEach(function(y, i) {
+                if (fTakes(x.n, i)) A[i] = cells(y, A[i]);
+                else if (!ASWAS && isR(A[i]) && fLifts(x.n, i, F)) {
+                  A[i] = fLone(A[i]);
+                  if (isR(A[i])) (up = up || []).push(i);
+                }
+              });
+              if (FILLED[x.n]) x.args.forEach(function(y, i) {
+                var q = A[i], w;
+                if (isR(q) && !q.wd && !q.pl && (y.k === "op" || y.k === "fn" || y.k === "nm" || y.k === "call") && (w = like(y))) q.wd = function() {
+                  return w;
+                };
+              });
+              if (KEEPDAY[x.n]) x00.args.forEach(function(y, i) {
+                if (!y.hash && (y.k !== "fn" || FAMILY[y.n])) return;
+                var w = isR(A[i]) && dayIn(A[i]);
+                if (w) (ways = ways || []).push([y, w]);
+                else LW.delete(y);
+              });
+              if (ways) ways.forEach(function(q) {
+                LW.set(q[0], q[1]);
+              });
+              out = up ? fEachOf(up.map(function(i) {
+                return A[i];
+              }), function(L) {
+                var B = A.slice();
+                up.forEach(function(i, z) {
+                  B[i] = L[z];
+                });
+                return fTop(run1(B));
+              }) : run1(A);
+            }
+          } catch (e) {
+            if (!e || !e.over) throw e;
+            out = fE("#NUM!", null, OVER);
+          }
+          if (key && agg.size < HOLD) agg.set(key, { v: out, b: rangesOf(x, "rng").map(boxOf).concat(two ? two.map(function(c) {
+            return [0, n2 - 1, c, c];
+          }) : []), far: rangesOf(x, "far").length > 0, eye: EYED[x.n] === 1, ways: ways });
+          return out;
+        }
+        return fE("#ERROR!");
+      }
+      function mine1(x) {
+        x = real(x);
+        var B = x.k === "rng" ? boxOf(x) : null, F1 = x.k === "far" && x.p && x.p.b ? farHere(x).B : null, v, r, c, b = B || F1;
+        if (x.k === "rng" && !B) return fE("#REF!");
+        if (!b) {
+          v = ev(x);
+          return fTop(v);
+        }
+        r = b[0] === b[1] ? b[0] : pr;
+        c = b[2] === b[3] ? b[2] : pc;
+        if (r < b[0] || r > b[1] || c < b[2] || c > b[3]) return fE("#VALUE!", ["mine"]);
+        if (B) return at2(r, c);
+        v = farRange(x);
+        return isR(v) ? (v.g[r - b[0]] || [])[c - b[2]] || null : v;
+      }
+      function ask2(r, c) {
+        farNow();
+        if (!(r >= 0 && r < n2 && c >= 0 && c < m)) return null;
+        var cell = get(r, c);
+        if (typeof cell === "string" || typeof cell.fm !== "string" || cell.ff) return null;
+        var i = r * m + c, x = val.get(i);
+        for (var t1 = 0; !x && t1 < 9; t1++) {
+          cur = -1;
+          deep = 0;
+          evs = 0;
+          dr = dc = 0;
+          need(r, c);
+          if (owed.length) after();
+          x = val.get(i);
+        }
+        if (!x) return { v: fE("#CYCLE!"), t: "#CYCLE!" };
+        if (x.t === null && x.box) x.t = wordsOf(x.k, r, c, x.v);
+        if (x.t === null) x.t = x.w && typeof x.v === "number" ? fDayWords(x.v, x.w) : fWords(x.v, cell);
+        return isT(x.v) ? Object.assign({}, x, { v: x.v.w }) : x;
+      }
+      function over1(r, c) {
+        farNow();
+        if (!(r >= 0 && r < n2 && c >= 0 && c < m) || !may().n) return null;
+        var q = get(r, c), k, v, x, t1;
+        if (typeof q === "string" ? q : q.t || typeof q.fm === "string") return null;
+        for (t1 = 0; t1 < 9; t1++) {
+          cur = -1;
+          deep = 0;
+          evs = 0;
+          dr = dc = 0;
+          k = whole(function() {
+            return liesOver(r, c);
+          });
+          if (!owed.length) break;
+          after();
+        }
+        if (!k) return null;
+        v = pieceOf(k, r, c);
+        x = val.get(k.i);
+        t1 = { v: isT(v) ? v.w : v, t: wordsOf(k, r, c, v), at: [k.r, k.c] };
+        if (x.aw) t1.aw = x.aw;
+        return t1;
+      }
+      function lying(near, cols) {
+        farNow();
+        if (!may().n) return [];
+        var out = [];
+        may().by.forEach(function(e, c) {
+          if (cols && (c > cols[1] || c + e.w <= cols[0])) return;
+          var lo = 0, hi = near ? e.l.length : 0, mid, k, x;
+          while (lo < hi) {
+            mid = lo + hi >> 1;
+            if (e.l[mid].r + e.h <= near[0]) lo = mid + 1;
+            else hi = mid;
+          }
+          for (; lo < e.l.length && (!near || e.l[lo].r <= near[1]); lo++) {
+            k = e.l[lo];
+            if (near && k.r + k.h <= near[0]) continue;
+            x = val.get(k.i) || (ask2(k.r, k.c), val.get(k.i));
+            if (x && x.box) out.push([k.r, k.c, x.box[0], x.box[1]]);
+          }
+        });
+        return out;
+      }
+      function touch(boxes) {
+        var todo = (boxes || []).map(function(b2) {
+          return [b2.r0, b2.r1, b2.c0, b2.c1];
+        }), gone = 0, work = 0, D = dice;
+        if (D.length && todo.length) {
+          dice = [];
+          for (var y = 0; y < D.length; y += 2) {
+            var z = val.get(D[y]), zr = Math.floor(D[y] / m);
+            if (z && z.id === D[y + 1]) todo.push([zr, zr, D[y] - zr * m, D[y] - zr * m]);
+          }
+        }
+        function drop(i, id) {
+          var x2 = val.get(i), f;
+          if (!x2 || x2.id !== id) return;
+          val.delete(i);
+          f = forget(i, x2);
+          if (f) todo.push(f);
+          var r2 = Math.floor(i / m), c2 = i - r2 * m;
+          gone += lost(c2);
+          todo.push([r2, r2, c2, c2]);
+        }
+        function over(L2, b2) {
+          for (var k2 = 0; k2 < L2.length; k2++) if (L2[k2][0] <= b2[1] && L2[k2][1] >= b2[0] && L2[k2][2] <= b2[3] && L2[k2][3] >= b2[2]) return true;
+          return false;
+        }
+        function out(i, c2) {
+          var x2 = val.get(i), f;
+          if (!x2) return;
+          val.delete(i);
+          gone += lost(c2);
+          f = forget(i, x2);
+          if (f) todo.push(f);
+        }
+        todo.slice().forEach(function(b2) {
+          may().by.forEach(function(e, c3) {
+            if (c3 < b2[2] || c3 > b2[3]) return;
+            var lo = 0, hi = e.l.length, mid;
+            while (lo < hi) {
+              mid = lo + hi >> 1;
+              if (e.l[mid].r < b2[0]) lo = mid + 1;
+              else hi = mid;
+            }
+            for (; lo < e.l.length && e.l[lo].r <= b2[1]; lo++) {
+              work++;
+              todo.push(reachOf(e.l[lo]));
+            }
+          });
+          if ((b2[1] - b2[0] + 1) * (b2[3] - b2[2] + 1) <= val.size) {
+            for (var r2 = b2[0]; r2 <= b2[1]; r2++) for (var c2 = b2[2]; c2 <= b2[3]; c2++) out(r2 * m + c2, c2);
+          } else {
+            var mine = [];
+            val.forEach(function(x2, i) {
+              var r1 = Math.floor(i / m), c1 = i - r1 * m;
+              if (r1 >= b2[0] && r1 <= b2[1] && c1 >= b2[2] && c1 <= b2[3]) mine.push(i);
+            });
+            mine.forEach(function(i) {
+              out(i, i % m);
+            });
+          }
+        });
+        while (todo.length) {
+          var b = todo.pop(), c, k, L, w;
+          if (work > 4e6) {
+            gone += val.size;
+            wipe();
+            return gone;
+          }
+          if (by1.size) {
+            if ((b[1] - b[0] + 1) * (b[3] - b[2] + 1) <= by1.size) {
+              for (var r = b[0]; r <= b[1]; r++) for (c = b[2]; c <= b[3]; c++) {
+                L = by1.get(r * m + c);
+                work++;
+                if (L) {
+                  by1.delete(r * m + c);
+                  for (k = 0; k < L.length; k += 2) drop(L[k], L[k + 1]);
+                }
+              }
+            } else {
+              var hit = [];
+              by1.forEach(function(L1, i) {
+                var r1 = Math.floor(i / m), c1 = i - r1 * m;
+                if (r1 >= b[0] && r1 <= b[1] && c1 >= b[2] && c1 <= b[3]) hit.push(i);
+              });
+              work += by1.size;
+              hit.forEach(function(i) {
+                var L1 = by1.get(i);
+                by1.delete(i);
+                for (var q = 0; q < L1.length; q += 2) drop(L1[q], L1[q + 1]);
+              });
+            }
+          }
+          for (c = b[2]; c <= b[3]; c++) {
+            L = byR[c];
+            if (!L || !L.length) continue;
+            w = 0;
+            work += L.length / 4;
+            for (k = 0; k < L.length; k += 4) {
+              var x = val.get(L[k + 2]);
+              if (!x || x.id !== L[k + 3]) continue;
+              if (L[k] <= b[1] && L[k + 1] >= b[0]) {
+                drop(L[k + 2], L[k + 3]);
+                continue;
+              }
+              L[w] = L[k];
+              L[w + 1] = L[k + 1];
+              L[w + 2] = L[k + 2];
+              L[w + 3] = L[k + 3];
+              w += 4;
+            }
+            L.length = w;
+          }
+          if (rg.size) rg.forEach(function(e, key) {
+            if (over(e.b, b)) rg.delete(key);
+          });
+          if (agg.size) agg.forEach(function(e, key) {
+            if (over(e.b, b)) agg.delete(key);
+          });
+          run.forEach(function(q) {
+            if (q.c < b[2] || q.c > b[3] || b[1] < q.r0) return;
+            var k2 = Math.max(0, b[0] - q.r0);
+            if (q.v.length > k2) q.v.length = k2;
+            if (q.bad >= k2) q.bad = -1;
+          });
+          work += rg.size + agg.size + run.size;
+        }
+        return gone;
+      }
+      function looked() {
+        var L = eyes, b = [], i, x, r;
+        eyes = [];
+        agg.forEach(function(e, key) {
+          if (e.eye) agg.delete(key);
+        });
+        for (i = 0; i < L.length; i += 2) {
+          x = val.get(L[i]);
+          r = Math.floor(L[i] / m);
+          if (x && x.id === L[i + 1]) b.push({ r0: r, r1: r, c0: L[i] - r * m, c1: L[i] - r * m });
+        }
+        if (b.length > 500) wipe();
+        else if (b.length) touch(b);
+      }
+      function whole(fn) {
+        for (; ; ) {
+          try {
+            return fn();
+          } catch (e) {
+            if (!e || !e.deep) throw e;
+            deep = 0;
+            evs = 0;
+            need(e.deep[0], e.deep[1]);
+          }
+        }
+      }
+      var LONE1 = false;
+      function loneWay(v) {
+        return isR(v) && v.wd && !v.core && fHigh1(v) === 1 && fWide1(v) === 1 && typeof v.g[0][0] === "number" ? v.wd(0, 0) || false : false;
+      }
+      function tried(x) {
+        var v = ev(x);
+        LONE1 = loneWay(v);
+        return x.k === "fn" && (x.n === "ROW" || x.n === "COLUMN") ? fTop(v) : fLone(v);
+      }
+      function afresh(text, r, c, nf) {
+        var S1 = Object.assign({}, S0, { at: function(a, b) {
+          return a === r && b === c ? { t: "", fm: text, nf: nf || void 0, fa: 1 } : S0.at(a, b);
+        }, fills: function() {
+          return (S0.fills ? S0.fills() : []).filter(function(p) {
+            return p[0] !== r || p[1] !== c;
+          }).concat(fmWide(text) ? [[r, c]] : []);
+        }, taken: null }), K = fmLive(S1), x = K.at(r, c), out, q, j;
+        if (!x) return { aw: "", v: "", t: "" };
+        out = { aw: x.aw || "", v: x.v, t: x.t };
+        if (isE(x.v) && x.v.q && x.v.e === "#SPILL!") out.no = x.v;
+        if (x.box) {
+          out.box = x.box;
+          out.rows = [];
+          for (q = 0; q < Math.min(x.box[0], TRIED); q++) {
+            out.rows.push([]);
+            for (j = 0; j < Math.min(x.box[1], 50); j++) out.rows[q].push(q || j ? K.over(r + q, c + j).t : x.t);
+          }
+        }
+        return out;
+      }
+      function trial(text, r, c, nf) {
+        farNow();
+        if (may().n && CD.of.get(r * m + c)) return afresh(text, r, c, nf);
+        var i = r * m + c, was = val.get(i), v, cell = { t: "", fm: text, nf: nf || void 0, fa: 1 }, real2 = get, own2 = false, aw = "", w = false, ar = null, no, x0;
+        cur = -1;
+        deep = 0;
+        evs = 0;
+        dr = dc = 0;
+        pr = r;
+        pc = c;
+        rolls = 0;
+        stay = false;
+        val.delete(i);
+        st.set(i, ++stamp2);
+        get = function(a, b) {
+          if (a !== r || b !== c) return real2(a, b);
+          own2 = true;
+          return cell;
+        };
+        try {
+          v = whole(function() {
+            var x = tried(fmTree(text));
+            if (isR(x)) {
+              ar = x;
+              x = null;
+            }
+            if (days && typeof x === "number" || ar) w = !ar && LONE1 || like(fmTree(text));
+            return x;
+          });
+        } catch (e) {
+          if (e && e.over) v = fE("#NUM!", null, OVER);
+          else if (e && e.turns) v = fE("#NUM!", ["turns"]);
+          else if (e instanceof Error) v = fBroke(e);
+          else {
+            if (!e || !e.away) throw e;
+            v = "\u2026";
+            aw = e.away;
+          }
+        } finally {
+          get = real2;
+          st.delete(i);
+          if (was) val.set(i, was);
+          if (own2) touch([{ r0: r, r1: r, c0: c, c1: c }]);
+        }
+        if (due && !aw) {
+          v = "\u2026";
+          aw = "rules";
+          ar = null;
+        }
+        if (ar) {
+          x0 = { r: r, c: c, i: i, h: Infinity, w: Infinity };
+          val.set(i, { k: x0, ar: ar, w: w });
+          st.delete(i);
+          settle(r, Math.min(n2, r + fHigh1(ar)) - 1, c, Math.min(m, c + fWide1(ar)) - 1, x0);
+          no = wayOf(x0, fHigh1(ar), fWide1(ar));
+          no = no ? sized(fE("#SPILL!", no), fHigh1(ar), fWide1(ar)) : null;
+          own2 = { aw: "", v: pieceOf(x0, r, c), box: [fHigh1(ar), fWide1(ar)], rows: ar.g.slice(0, TRIED).map(function(l, a) {
+            return l.slice(0, 50).map(function(y, b) {
+              return wordsOf(x0, r + a, c + b, pieceOf(x0, r + a, c + b));
+            });
+          }) };
+          own2.t = own2.rows[0][0];
+          if (no) own2.no = no;
+          if (was) val.set(i, was);
+          else val.delete(i);
+          if (isT(own2.v)) own2.v = own2.v.w;
+          owed = [];
+          OW.clear();
+          return own2;
+        }
+        if (v === null) v = 0;
+        else if (typeof v === "number" && (!isFinite(v) || Math.abs(v) > 1e15)) v = fE("#NUM!", null, isFinite(v) ? BIG : "");
+        return { aw: aw, v: isT(v) ? v.w : v, t: w && typeof v === "number" ? fDayWords(v, w) : fWords(v, cell) };
+      }
+      function found(key, look) {
+        var r = key.r0, yes = 0, V = null, end = function(r2) {
+          return { r: r2, c: look.c, ar: true, ac: true };
+        };
+        return { more: function(most) {
+          farNow();
+          cur = -1;
+          deep = 0;
+          evs = 0;
+          dr = dc = 0;
+          if (!V) V = whole(function() {
+            return look.far ? farRange(look.far) : range({ a: end(look.r0), b: end(look.r1) });
+          });
+          if (isE(V)) {
+            r = key.r1 + 1;
+            return true;
+          }
+          for (; r <= key.r1 && most > 0; r++, most--) if (fPlace(V, need(r, key.c)) >= 0) yes++;
+          return r > key.r1;
+        }, sum: function() {
+          return { yes: yes, no: r - key.r0 - yes };
+        } };
+      }
+      open(src);
+      function read(r0, r1, c0, c1) {
+        farNow();
+        cur = -1;
+        deep = 0;
+        evs = 0;
+        dr = dc = 0;
+        var g = [], i, j, row, t1;
+        for (t1 = 0; t1 < 9; t1++) {
+          g = [];
+          for (i = r0; i <= r1; i++) {
+            row = [];
+            for (j = c0; j <= c1; j++) row.push(i < n2 && j < m ? need(i, j) : null);
+            g.push(row);
+          }
+          if (!owed.length) break;
+          after();
+        }
+        return g;
+      }
+      function named() {
+        var out = [];
+        FR.forEach(function(e) {
+          if (!e.dyn) return;
+          for (var i = 0; i < e.l.length; i += 2) {
+            var x = val.get(e.l[i]), c = e.l[i] % m;
+            if (x && x.id === e.l[i + 1] && !out.some(function(y) {
+              return y.c === c && y.to === e.x.s;
+            })) out.push({ c: c, to: e.x.s });
+          }
+        });
+        return out;
+      }
+      return {
+        at: ask2,
+        over: over1,
+        lying: lying,
+        mark: function() {
+          farNow();
+          return marks;
+        },
+        read: read,
+        named: named,
+        found: found,
+        trial: trial,
+        touch: touch,
+        size: function() {
+          return val.size;
+        },
+        turn: function(c) {
+          farNow();
+          return era + ":" + (turns[c] || 0);
+        },
+        src: function(s) {
+          turned++;
+          var same = s.m === m, was = S0, e = ends;
+          open(s);
+          if (!same) wipe();
+          else if (e[0] !== ends[0] || e[1] !== ends[1]) {
+            touch([{ r0: 0, r1: 0, c0: 0, c1: m - 1 }, { r0: n2 - 1, r1: END, c0: 0, c1: m - 1 }]);
+            looked();
+          } else if (eyes.length && !(s.alike && s.alike(was))) looked();
+          return same;
+        }
+      };
+    }
+    function fStir(a, b) {
+      var h = Math.imul(a ^ Math.imul(b + 1013904242, 625341585), 1540483477);
+      h ^= h >>> 13;
+      h = Math.imul(h, 461845907);
+      return (h ^ h >>> 16) >>> 0;
+    }
+    function fmDice(R) {
+      var h = R.length;
+      R.forEach(function(row) {
+        row.forEach(function(c) {
+          var t = c && typeof c.fm === "string" && !c.ff ? c.fm : String(c && c.t || "");
+          h = fStir(h, t.length);
+          for (var i = 0; i < t.length; i++) h = Math.imul(h, 31) + t.charCodeAt(i) | 0;
+        });
+      });
+      return h >>> 0;
+    }
+    function bodyIn(q) {
+      var C = ask.rules(), R = q.rows || [];
+      return C && C.tbody ? C.tbody({ rows: R, head: q.head || q.fr, total: q.total }) : [0, R.length];
+    }
+    function tcalc(q) {
+      var R = Array.isArray(q.rows) ? q.rows : [], B = bodyIn(q), seed = null, H, hid, shown, wide = [], M = [];
+      R.forEach(function(row, r) {
+        row.forEach(function(c, j) {
+          if (!c) return;
+          if (mayFill(c)) wide.push([r, j]);
+          if (c.rs > 1 || c.cs > 1) M.push([r, j, c.rs || 1, c.cs || 1]);
+        });
+      });
+      var go = function(left) {
+        var K = fmLive({ fills: function() {
+          return wide;
+        }, merged: function() {
+          return M;
+        }, body: function() {
+          return B;
+        }, n: R.length, m: R.length ? R[0].length : 0, days: q.days, own: q.own, tg: q.tg, left: left, dice: function() {
+          return seed === null ? seed = fmDice(R) : seed;
+        }, at: function(r, c) {
+          return R[r][c];
+        } });
+        return R.map(function(row, r) {
+          return row.map(function(cell, c) {
+            var x = K.at(r, c) || (wide.length ? K.over(r, c) : null), y;
+            if (!x) return null;
+            y = { v: x.v, t: x.t };
+            if (x.aw) y.aw = x.aw;
+            else if (x.web) y.web = x.web;
+            if (x.box) y.box = x.box;
+            if (x.at) y.of = x.at;
+            if (q.days && x.w && !x.box && !x.at && typeof x.v === "number") y.day = x.w;
+            return y;
+          });
+        });
+      };
+      if (!(q.hr && q.hr.length || q.fr && q.fl && q.fl.length) || !R.some(function(row) {
+        return row.some(function(c) {
+          return typeof c.fm === "string" && !c.ff && TOTALS.test(c.fm);
+        });
+      })) return go();
+      H = from();
+      hid = H.thid(q).r;
+      shown = H.tshow(Object.assign(tdone(q, go(function(r) {
+        return hid[r] ? 2 : 0;
+      })), { hr: void 0 })).rows;
+      return go(function(r) {
+        return !shown[r] ? 1 : hid[r] ? 2 : 0;
+      });
+    }
+    function tres(q) {
+      return fmHas(q) ? tdone(q, tcalc(q)) : q;
+    }
+    function tdone(q, G) {
+      var out = {};
+      Object.keys(q).forEach(function(k) {
+        out[k] = q[k];
+      });
+      out.rows = q.rows.map(function(row, r) {
+        return row.map(function(cell, c) {
+          var x = G[r][c];
+          if (!x) return cell;
+          var y = {};
+          Object.keys(cell).forEach(function(k) {
+            if (k !== "fm" && k !== "runs") y[k] = cell[k];
+          });
+          y.t = x.t;
+          y.calc = 1;
+          if (x.of) y.of = x.of;
+          if (x.box) y.box = x.box;
+          delete y.ol;
+          if (x.aw) y.aw = x.aw;
+          if (x.web) y.web = x.web;
+          if (isE(x.v)) {
+            y.err = x.v.e;
+            if (x.v.q) y.q = x.v.q;
+            if (x.v.why) y.why = x.v.why;
+          }
+          if (q.total && r === q.rows.length - 1 && r > 1) {
+            var h = ask.rules().footOf(cell.fm, c, q.head ? 1 : 0, r - 1);
+            if (h) y.fh = h;
+          }
+          return y;
+        });
+      });
+      return out;
+    }
+    function spilt(q, t) {
+      var a = q && q[0] !== "room" && q[0] !== "foot" && q[0] !== "none" ? colAZ(q[2]) + (q[1] + 1) : "";
+      return !q ? "" : a ? a + " " + t("is in the way") : q[0] === "none" ? "" : q[1] ? q[1] + " " + t(q[1] === 1 ? "row is missing" : "rows are missing") : q[2] + " " + t(q[2] === 1 ? "column is missing" : "columns are missing");
+    }
+    function tput(q) {
+      if (!fmHas(q)) return false;
+      var G = tcalc(q), any = false;
+      q.rows.forEach(function(row, r) {
+        row.forEach(function(cell, c) {
+          var x = G[r][c], ol;
+          if (!x || x.aw || x.of) return;
+          if (x.box) {
+            ol = G.slice(r, r + x.box[0]).map(function(l) {
+              return l.slice(c, c + x.box[1]).map(function(y) {
+                return y ? y.t : "";
+              });
+            });
+            if (JSON.stringify(ol) !== JSON.stringify(cell.ol)) {
+              cell.ol = ol;
+              any = true;
+            }
+          } else if (cell.ol) {
+            delete cell.ol;
+            any = true;
+          }
+          if (cell.runs) {
+            delete cell.runs;
+            any = true;
+          }
+          if (cell.t !== x.t) {
+            cell.t = x.t;
+            any = true;
+          }
+        });
+      });
+      return any;
+    }
+    function fmSay(text, one, two, far) {
+      var T = fmLex(text);
+      if (!T) return text;
+      var out = "", last = 0, i = 0;
+      while (i < T.length) {
+        var t = T[i];
+        if (far && t.k === "far" && t.p) {
+          var fs = far(t);
+          if (typeof fs === "string") {
+            out += text.slice(last, t.a) + fs;
+            last = t.b;
+          }
+          i++;
+          continue;
+        }
+        if (t.k !== "ref" || !far && i > 0 && T[i - 1].k === "op" && T[i - 1].v === "!") {
+          i++;
+          continue;
+        }
+        var rng = T[i + 1] && T[i + 1].k === "op" && T[i + 1].v === ":" && T[i + 2] && T[i + 2].k === "ref", end = rng ? T[i + 2] : t, say2 = rng ? two(t, end, T, i) : one(t);
+        if (typeof say2 === "string") {
+          out += text.slice(last, t.a) + say2;
+          last = end.b;
+          var k = i + (rng ? 3 : 1);
+          if (say2 === "#REF!" && T[k] && T[k].k === "op" && T[k].v === "#") {
+            last = T[k].b;
+            i++;
+          }
+        }
+        i += rng ? 3 : 1;
+      }
+      return (out + text.slice(last)).slice(0, LIMITS.fm);
+    }
+    function fmShift(text, dr, dc) {
+      var mv = function(t) {
+        var r = t.ar ? t.r : t.r + dr, c = t.ac ? t.c : t.c + dc;
+        return r < 0 || c < 0 ? null : { r: r, c: c, ar: t.ar, ac: t.ac, all: t.all };
+      };
+      return fmSay(
+        text,
+        function(t) {
+          var x = mv(t);
+          return x ? refSay(x) : "#REF!";
+        },
+        function(a, b) {
+          var x = mv(a), y = mv(b);
+          return x && y ? refSay(x) + ":" + refSay(y) : "#REF!";
+        },
+        function(t) {
+          var x = mv(t.p.a), y = t.p.b ? mv(t.p.b) : null;
+          return x && (y || !t.p.b) ? farSay({ s: t.s, w: t.w, p: { a: x, b: y } }) : "#REF!";
+        }
+      );
+    }
+    function fmTurned(text, sr, sc, tr, tc, box) {
+      var among = function(t) {
+        return !box || !t.all && t.r >= box.r0 && t.r <= box.r1 && t.c >= box.c0 && t.c <= box.c1;
+      };
+      var mv = function(t) {
+        if (t.ar && t.ac) return t;
+        var r = tr + t.c - sc, c = tc + t.r - sr;
+        if (t.all === "col") return r < 0 ? null : { r: r, c: t.r, ar: false, ac: true, all: "row" };
+        if (t.all) return c < 0 ? null : { r: t.c, c: c, ar: true, ac: false, all: "col" };
+        return r < 0 || c < 0 ? null : { r: r, c: c, ar: t.ac, ac: t.ar };
+      };
+      return fmSay(text, function(t) {
+        if (!among(t)) return null;
+        var x = mv(t);
+        return x ? refSay(x) : "#REF!";
+      }, function(a, b) {
+        if (!among(a) || !among(b)) return null;
+        var x = mv(a), y = mv(b);
+        return x && y ? refSay(x) + ":" + refSay(y) : "#REF!";
+      });
+    }
+    function wholeTo(a, b, n0, m0, to) {
+      var col = a.all === "col", x = col ? a.c : a.r, y = col ? b.c : b.r, S, end = function(t, i) {
+        return refSay({ all: t.all, r: i, c: i, ar: t.ar, ac: t.ac });
+      };
+      if (Math.max(x, y) >= (col ? m0 : n0)) return null;
+      S = to(Math.min(x, y), Math.max(x, y), col);
+      return S ? end(a, S[0]) + ":" + end(b, S[1]) : "#REF!";
+    }
+    function fmSnap(q) {
+      return (q.rows || []).map(function(r) {
+        return r.slice();
+      });
+    }
+    function fmGrown(text, r, by) {
+      var say2 = fmSay(text, function() {
+        return null;
+      }, function(a, b) {
+        var e = b.r >= a.r ? b : a;
+        if (a.all || e.r !== r) return null;
+        var z = refSay({ r: r + by, c: e.c, ar: e.ar, ac: e.ac });
+        return e === b ? refSay(a) + ":" + z : z + ":" + refSay(b);
+      });
+      return say2 === text ? null : say2;
+    }
+    function fmFollow(q, was, sort) {
+      var R = q.rows || [], n2 = R.length, m = n2 ? R[0].length : 0, n0 = was.length, m0 = n0 ? was[0].length : 0, now = typeof Map === "function" ? /* @__PURE__ */ new Map() : null, i, j, any = false;
+      if (!now || !n0) return false;
+      for (i = 0; i < n2; i++) for (j = 0; j < m; j++) now.set(R[i][j], [i, j]);
+      var most = function(list) {
+        var cnt = {}, best = -1, bn = 0;
+        list.forEach(function(v) {
+          cnt[v] = (cnt[v] || 0) + 1;
+          if (cnt[v] > bn) {
+            bn = cnt[v];
+            best = v;
+          }
+        });
+        return best;
+      };
+      var rm = [], cm = [], home = typeof Map === "function" ? /* @__PURE__ */ new Map() : null;
+      for (i = 0; i < n0; i++) {
+        var hits = [];
+        for (j = 0; j < m0; j++) {
+          var p = now.get(was[i][j]);
+          if (p) hits.push(p[0]);
+          home.set(was[i][j], [i, j]);
+        }
+        rm.push(hits.length ? most(hits) : n2 === n0 ? i : -1);
+      }
+      for (j = 0; j < m0; j++) {
+        var hit2 = [];
+        for (i = 0; i < n0; i++) {
+          var p2 = now.get(was[i][j]);
+          if (p2) hit2.push(p2[1]);
+        }
+        cm.push(hit2.length ? most(hit2) : m === m0 ? j : -1);
+      }
+      if (n2 === n0 && m === m0 && rm.every(function(v, k) {
+        return v === k;
+      }) && cm.every(function(v, k) {
+        return v === k;
+      })) return false;
+      var span = function(a, b, map) {
+        var lo = a, hi = b, k, mn = Infinity, mx = -1, cnt = 0;
+        while (lo <= b && map[lo] < 0) lo++;
+        while (hi >= a && map[hi] < 0) hi--;
+        if (lo > hi) return null;
+        for (k = lo; k <= hi; k++) if (map[k] >= 0) {
+          cnt++;
+          mn = Math.min(mn, map[k]);
+          mx = Math.max(mx, map[k]);
+        }
+        return mx - mn + 1 === cnt ? [mn, mx] : [Math.min(map[lo], map[hi]), Math.max(map[lo], map[hi])];
+      };
+      for (i = 0; i < n2; i++) for (j = 0; j < m; j++) {
+        var cell = R[i][j];
+        if (typeof cell.fm !== "string") continue;
+        var h = home.get(cell), ownR = h ? h[0] : -1;
+        var text = sort ? ownR >= 0 ? fmSorted(cell.fm, ownR, i, n0, m0) : cell.fm : fmSay(cell.fm, function(t) {
+          if (t.r >= n0 || t.c >= m0) return null;
+          var r = rm[t.r], c = cm[t.c];
+          return r < 0 || c < 0 ? "#REF!" : refSay({ r: r, c: c, ar: t.ar, ac: t.ac });
+        }, function(a, b) {
+          if (a.all) return wholeTo(a, b, n0, m0, function(x, y, col) {
+            return span(x, y, col ? cm : rm);
+          });
+          if (a.r >= n0 || a.c >= m0 || b.r >= n0 || b.c >= m0) return null;
+          var rs = span(Math.min(a.r, b.r), Math.max(a.r, b.r), rm), cs = span(Math.min(a.c, b.c), Math.max(a.c, b.c), cm);
+          if (!rs || !cs) return "#REF!";
+          return refSay({ r: rs[0], c: cs[0], ar: a.ar, ac: a.ac }) + ":" + refSay({ r: rs[1], c: cs[1], ar: b.ar, ac: b.ac });
+        });
+        if (text !== cell.fm) {
+          cell.fm = text;
+          any = true;
+        }
+      }
+      return any;
+    }
+    function fmSorted(text, r, to, n0, m0) {
+      var mine = function(t) {
+        return t.r === r && !t.ar && t.c < m0 && r < n0;
+      }, say2 = function(t) {
+        return refSay({ r: to, c: t.c, ar: t.ar, ac: t.ac });
+      };
+      return r === to ? text : fmSay(text, function(t) {
+        return mine(t) ? say2(t) : null;
+      }, function(a, b) {
+        return mine(a) && mine(b) ? say2(a) + ":" + say2(b) : null;
+      });
+    }
+    function pieceAt(P, i) {
+      var lo = 0, hi = P.length - 1, mid;
+      while (lo < hi) {
+        mid = lo + hi >> 1;
+        if (P[mid][1] < i) lo = mid + 1;
+        else hi = mid;
+      }
+      return P[lo];
+    }
+    function wentTo(P, i) {
+      var p = P ? pieceAt(P, i) : null;
+      return !p || i < p[0] || i > p[1] ? i : p[2] === null ? -1 : i + p[2];
+    }
+    function stays(P, a, b) {
+      var p = pieceAt(P, a), q = pieceAt(P, b), lo = p[2] === null ? p[1] + 1 : a, hi = q[2] === null ? q[0] - 1 : b;
+      return lo > hi ? null : [wentTo(P, lo), wentTo(P, hi)];
+    }
+    function fmSlid(text, q, n0, m0) {
+      return fmMoved(text, q.col ? null : q.P, q.col ? q.P : null, n0, m0, function(t) {
+        var x = q.col ? t.r : t.c;
+        return x >= q.x0 && x <= q.x1;
+      });
+    }
+    var LISTS = /^(SUM|AVERAGE|MIN|MAX|COUNT|COUNTA|MEDIAN|PRODUCT|STDEV(\.[SP]|P)?|VAR(\.[SP]|P)?|GEOMEAN|HARMEAN|SUMSQ|DEVSQ|AVEDEV|AND|OR|XOR|SUBTOTAL|AGGREGATE)$/, PLACED = /^(OFFSET|AREAS|ISREF|CELL|SHEET|SHEETS|ROW|COLUMN)$/;
+    function fmLooked(text, cols, n0, m0, more) {
+      return fmJoined(fmSay(text, function(t) {
+        return t.r >= n0 ? null : refSay({ r: t.r, c: wentTo(cols, t.c), ar: t.ar, ac: t.ac });
+      }, function(a, b, T, i) {
+        if (a.all === "row" || !a.all && (a.r >= n0 || b.r >= n0)) return null;
+        var lo = Math.min(a.c, b.c), hi = Math.max(a.c, b.c), L = [], c, k, d = 0, z = Math.max(m0, cols && cols.length ? cols[cols.length - 1][1] + 1 : 0), fn = "", one = false, op = function(x, l) {
+          return !!x && x.k === "op" && l.indexOf(x.v) >= 0;
+        };
+        var add = function(k2) {
+          cnt++;
+          if (L.length && L[L.length - 1][1] === k2 - 1) L[L.length - 1][1] = k2;
+          else L.push([k2, k2]);
+        }, cnt = 0;
+        for (c = lo; c <= hi; c++) {
+          if (c >= z && hi > c && L.length) {
+            cnt += hi - c + 1;
+            if (L[L.length - 1][1] === c - 1) L[L.length - 1][1] = hi;
+            else L.push([c, hi]);
+            break;
+          }
+          add(wentTo(cols, c));
+          if (more) more(c, lo, hi).forEach(add);
+        }
+        var say2 = function(q) {
+          return refSay({ all: a.all, r: a.r, c: q[0], ar: a.ar, ac: a.ac }) + ":" + refSay({ all: b.all, r: b.r, c: q[1], ar: b.ar, ac: b.ac });
+        };
+        if (L.length === 1) return say2(L[0]);
+        for (k = i - 1; k >= 0; k--) {
+          if (op(T[k], [")"])) d++;
+          else if (op(T[k], ["("]) && --d < 0) {
+            fn = T[k - 1] && T[k - 1].k === "id" ? T[k - 1].v : "";
+            break;
+          }
+        }
+        one = op(T[i - 1], ["(", ","]) && op(T[i + 3], [")", ","]);
+        k = [Math.min.apply(null, L.map(function(q) {
+          return q[0];
+        })), Math.max.apply(null, L.map(function(q) {
+          return q[1];
+        }))];
+        return PLACED.test(fn) || one && LISTS.test(fn) && k[1] - k[0] === cnt - 1 ? say2(k) : "HSTACK(" + L.map(say2).join(",") + ")";
+      }));
+    }
+    function fmJoined(text) {
+      if (text.indexOf("HSTACK(") < 0) return text;
+      var one = "(?:(?:'(?:[^']|'')+'|" + NAME1 + ")!)?\\$?[A-Z]{1,3}(?:\\$?\\d+)?:\\$?[A-Z]{1,3}(?:\\$?\\d+)?", P = /^(.*!)?(\$?)([A-Z]+)(\$?\d*):(\$?)([A-Z]+)(\$?\d*)$/;
+      return text.replace(new RegExp('"(?:[^"]|"")*"|HSTACK\\((' + one + "(?:," + one + ")+)\\)", "g"), function(m, l) {
+        if (!l) return m;
+        var out = [];
+        l.match(new RegExp(one, "g")).forEach(function(x) {
+          var q = P.exec(x), w = out[out.length - 1];
+          if (w && [1, 2, 4, 5, 7].every(function(i) {
+            return w[i] === q[i];
+          }) && colNo(q[3]) === colNo(w[6]) + 1) {
+            w[6] = q[6];
+            return;
+          }
+          out.push(q);
+        });
+        out = out.map(function(w) {
+          return (w[1] || "") + w[2] + w[3] + w[4] + ":" + w[5] + w[6] + w[7];
+        });
+        return out.length > 1 ? "HSTACK(" + out.join(",") + ")" : out[0];
+      });
+    }
+    var COUNTING = /^(OFFSET|INDIRECT|COLUMN|ADDRESS|CELL|FORMULATEXT)$/;
+    function fmCounting(text) {
+      var T = fmLex(text) || [], i, k, d, fn, end = function(t) {
+        return !!t && (t.k === "id" || t.k === "op" && t.v === ")");
+      };
+      for (i = 0; i < T.length; i++) {
+        if (T[i].k === "id" && COUNTING.test(String(T[i].v).toUpperCase())) return true;
+        if (T[i].k === "op" && T[i].v === ":" && (end(T[i - 1]) || end(T[i + 1]))) return true;
+        if (T[i].k !== "ref" || T[i].all !== "row") continue;
+        for (k = i - 1, d = 0, fn = ""; k >= 0; k--) {
+          if (T[k].k !== "op") continue;
+          if (T[k].v === ")") d++;
+          else if (T[k].v === "(" && --d < 0) {
+            fn = T[k - 1] && T[k - 1].k === "id" ? String(T[k - 1].v).toUpperCase() : "";
+            break;
+          }
+        }
+        if (!LISTS.test(fn)) return true;
+      }
+      return false;
+    }
+    function fmMoved(text, rows, cols, n0, m0, only) {
+      var to = wentTo;
+      var span = function(a, b, P) {
+        if (!P) return [a, b];
+        if (P.still) return stays(P, a, b);
+        var lo = a, hi = b, k, mn = Infinity, mx = -1, cnt = 0;
+        for (k = 0; k < P.length; k++) if (P[k][2] === null && lo >= P[k][0] && lo <= P[k][1]) lo = P[k][1] + 1;
+        for (k = P.length - 1; k >= 0; k--) if (P[k][2] === null && hi >= P[k][0] && hi <= P[k][1]) hi = P[k][0] - 1;
+        if (lo > hi) return null;
+        for (k = 0; k < P.length; k++) {
+          var x = Math.max(lo, P[k][0]), y = Math.min(hi, P[k][1]);
+          if (P[k][2] === null || x > y) continue;
+          cnt += y - x + 1;
+          mn = Math.min(mn, x + P[k][2]);
+          mx = Math.max(mx, y + P[k][2]);
+        }
+        return mx - mn + 1 === cnt ? [mn, mx] : [Math.min(to(P, lo), to(P, hi)), Math.max(to(P, lo), to(P, hi))];
+      };
+      return fmSay(text, function(t) {
+        if (t.r >= n0 || t.c >= m0 || only && !only(t)) return null;
+        var r = to(rows, t.r), c = to(cols, t.c);
+        return r < 0 || c < 0 ? "#REF!" : refSay({ r: r, c: c, ar: t.ar, ac: t.ac });
+      }, function(a, b) {
+        if (a.all) return only ? null : wholeTo(a, b, n0, m0, function(x, y, col) {
+          return span(x, y, col ? cols : rows);
+        });
+        if (a.r >= n0 || a.c >= m0 || b.r >= n0 || b.c >= m0 || only && !(only(a) && only(b))) return null;
+        var rs = span(Math.min(a.r, b.r), Math.max(a.r, b.r), rows), cs = span(Math.min(a.c, b.c), Math.max(a.c, b.c), cols);
+        if (!rs || !cs) return "#REF!";
+        return refSay({ r: rs[0], c: cs[0], ar: a.ar, ac: a.ac }) + ":" + refSay({ r: rs[1], c: cs[1], ar: b.ar, ac: b.ac });
+      });
+    }
+    function fmCarried(text, b, dr, dc, n0, m0) {
+      var over = { r0: b.r0 + dr, r1: b.r1 + dr, c0: b.c0 + dc, c1: b.c1 + dc }, is = function(t, x) {
+        return t.r >= x.r0 && t.r <= x.r1 && t.c >= x.c0 && t.c <= x.c1;
+      }, say2 = function(t) {
+        return refSay({ r: t.r + dr, c: t.c + dc, ar: t.ar, ac: t.ac });
+      };
+      var all = function(t, z) {
+        var col = t.all === "col", d = col ? dc : dr, full = function(x) {
+          return col ? x.r0 <= 0 && x.r1 >= n0 - 1 : x.c0 <= 0 && x.c1 >= m0 - 1;
+        }, inn = function(x) {
+          return full(x) && [t, z].every(function(e) {
+            var i = col ? e.c : e.r;
+            return i >= (col ? x.c0 : x.r0) && i <= (col ? x.c1 : x.r1);
+          });
+        }, go = function(e) {
+          return refSay({ all: e.all, r: e.r + d, c: e.c + d, ar: e.ar, ac: e.ac });
+        };
+        return !(n0 > 0) ? null : inn(b) ? go(t) + ":" + go(z) : inn(over) ? "#REF!" : null;
+      };
+      return fmSay(text, function(t) {
+        return is(t, b) ? say2(t) : is(t, over) ? "#REF!" : null;
+      }, function(t, z) {
+        return t.all ? all(t, z) : is(t, b) && is(z, b) ? say2(t) + ":" + say2(z) : is(t, over) && is(z, over) && !is(t, b) && !is(z, b) ? "#REF!" : null;
+      });
+    }
+    function fmKnown(text) {
+      if (typeof text !== "string" || !/^=./.test(text)) return false;
+      var ok = true, walk = function(x) {
+        if (!x || !ok) return;
+        if (x.k === "x" || x.k === "err" && (x.v === "#ERROR!" || x.v === "#NAME?") || x.k === "fn" && !Object.prototype.hasOwnProperty.call(FNS, x.n)) {
+          ok = false;
+          return;
+        }
+        walk(x.a && x.a.k ? x.a : null);
+        walk(x.b && x.b.k ? x.b : null);
+        walk(x.f && x.f.k ? x.f : null);
+        (x.args || []).forEach(walk);
+      };
+      walk(fmTree(text));
+      return ok;
+    }
+    function tongue(id) {
+      var q, k;
+      if (!id || id === "en" || id === "?") return null;
+      if (TONGUE[id]) return TONGUE[id];
+      q = TONGUES[id.slice(0, 2)];
+      if (!q) return null;
+      k = id.slice(3);
+      return TONGUE[id] = { M: q[0].split(" "), m: q[1][+k.charAt(0) || 0].split(" "), D: q[2].split(" "), d: q[3][+k.charAt(1) || 0].split(" ") };
+    }
+    function fmHeaded(text, r, name) {
+      if (typeof text !== "string" || !/^=./.test(text)) return "";
+      var any = false;
+      var out = fmSay(text, function(t) {
+        var n2 = t.r === r ? String(name(t.c) || "") : "";
+        if (!n2) return null;
+        any = true;
+        return "[" + n2.replace(/\]/g, "]]") + "]";
+      }, function() {
+        return null;
+      });
+      return any ? out.slice(1) : "";
+    }
+    function fmRanks(text, r) {
+      var T = fmLex(text) || [];
+      return T.some(function(t, i) {
+        if (t.k !== "ref" || t.all) return false;
+        var b = T[i + 1] && T[i + 1].v === ":" && T[i + 2];
+        return !t.ar && t.r !== r || !!(b && b.k === "ref" && t.ar !== b.ar);
+      });
+    }
+    function fmSteps(text, r) {
+      var T = fmLex(text) || [], own = false, far = false, run = false;
+      T.forEach(function(t, i) {
+        if (t.k !== "ref" || t.all) return;
+        var z = T[i + 1] && T[i + 1].v === ":" && T[i + 2], a = T[i - 1] && T[i - 1].v === ":" && T[i - 2];
+        if (z && z.k === "ref") {
+          if (t.ar !== z.ar && (t.ar ? z : t).r === r) run = true;
+          return;
+        }
+        if (a && a.k === "ref") return;
+        if (!t.ar) {
+          if (t.r === r) own = true;
+          else far = true;
+        }
+      });
+      return run || own && far;
+    }
+    function fmDated(q, r, c) {
+      var R = q.rows || [];
+      var y = datedAt(function(i, j) {
+        return R[i] && R[i][j];
+      }, R.length, r, c), o = R[r] && R[r][c];
+      if (!y && o && typeof o.fm === "string" && !o.ff && newly(o)) y = (tcalc(Object.assign({}, q, { days: 1 }))[r][c] || {}).day;
+      return y === "dt" ? y : !!y;
+    }
+    function datedAt(get, n2, r, c) {
+      var cellAt = function(i, j) {
+        var o = i >= 0 && i < n2 ? get(i, j) : null;
+        return typeof o === "string" ? { t: o } : o && typeof o === "object" ? o : null;
+      }, cell = cellAt(r, c);
+      if (!cell || typeof cell.fm !== "string" || cell.ff) return false;
+      var tree = function(o, deep) {
+        return fDayLike(fmTree(o.fm), function(x) {
+          var y = deep < 20 ? cellAt(x.r, x.c) : null;
+          return !y ? false : y.nf || typeof y.fm !== "string" || y.ff ? fDayCell(y) : tree(y, deep + 1);
+        }, null, function(p, x1) {
+          var y = cellAt(p.r, p.c), i, z;
+          if (y.nf || typeof y.fm === "string") return true;
+          for (i = x1.a.all ? 1 : Math.min(x1.a.r, x1.b.r); i <= Math.min(n2 - 1, Math.max(x1.a.r, x1.b.r)); i++) {
+            z = cellAt(i, p.c);
+            if (z && z.t && tnum(z.t)) return false;
+          }
+          return true;
+        });
+      };
+      return tree(cell, 0);
+    }
+    var DAYISH = /[A-Za-z\u00c0-\u00ff]|\d[-\/.]\d+[-\/.]\d|\d{4}[-\/.]\d|\d[-\/.]\d{4}/;
+    function fDayCell(o) {
+      if (o.nf) return o.nf.k === "date" && ":" + (o.nf.p || "d");
+      var t = o.t, x = t && /\d/.test(t) && DAYISH.test(t) && !tnum(t) ? tdate(t) : null;
+      return !!x && (x.day || !x.time) && (x.day ? "" : "~") + String(t);
+    }
+    function fDayLike(x, of, took, pure, real, named) {
+      var n2 = 0, is = function(x2) {
+        if (!x2 || n2++ > 200) return false;
+        var L, y;
+        if (x2.hash || x2.k === "fn" && !FAMILY[x2.n]) {
+          y = named ? named(x2) : false;
+          if (y) return y;
+          if (x2.hash) return false;
+        }
+        if (x2.k === "nm" || x2.k === "call" || x2.k === "fn" && FAMILY[x2.n]) {
+          y = named ? named(x2) : null;
+          return y && y.k ? is(y) : y || false;
+        }
+        if (x2.k === "fn") {
+          if (x2.n === "TODAY" || x2.n === "DATE" || x2.n === "NOW") return true;
+          if (/^(EDATE|EOMONTH|WORKDAY(\.INTL)?|DATEVALUE)$/.test(x2.n)) return is(x2.args[0]) || true;
+          if (x2.n === "IF" || x2.n === "IFERROR") {
+            L = x2.args.slice(x2.n === "IF" ? 1 : 0).map(is);
+            y = L.filter(Boolean)[0];
+            return !y ? false : took ? L[took(x2)] || false : y;
+          }
+          if (/^(LARGE|SMALL|MAXIFS|MINIFS|AVERAGEIFS|PERCENTILE(\.INC|\.EXC)?|QUARTILE(\.INC|\.EXC)?|TRIMMEAN)$/.test(x2.n)) return is(x2.args[0]);
+          if (x2.n === "AVERAGEIF") return is(x2.args[2] || x2.args[0]);
+          if (REFS[x2.n] || FNS[x2.n] && typeof FNS[x2.n][6] === "function") {
+            y = real ? real(x2) : null;
+            return !!y && y.k !== "fn" && is(y);
+          }
+          return /^(MINA?|MAXA?|MEDIAN|AVERAGEA?|MODE(\.SNGL)?)$/.test(x2.n) && x2.args.length > 0 && x2.args.every(is) && is(x2.args[0]);
+        }
+        if (x2.k === "one") return is(x2.a);
+        if (x2.k === "ref") return of(x2);
+        if (x2.k === "rng") {
+          L = x2.a.all === "col" ? 1 : Math.min(x2.a.r, x2.b.r);
+          for (var i = L, z = Math.min(L + 999, Math.max(x2.a.r, x2.b.r)); i <= z; i++) {
+            y = of(L = { k: "ref", r: i, c: x2.a.c, ar: x2.a.ar || !!x2.a.all, ac: x2.a.ac });
+            if (y) return !pure || pure(L, x2) ? y : false;
+          }
+          return false;
+        }
+        if (x2.k !== "op" || x2.o !== "+" && x2.o !== "-") return false;
+        y = sum(x2);
+        return y[0] === 1 && inDays(y[1]);
+      };
+      function sum(x2) {
+        if (!x2 || x2.k !== "op" || x2.o !== "+" && x2.o !== "-") {
+          var z = is(x2);
+          return z ? [1, z] : [0, false];
+        }
+        var A = sum(x2.a), B = sum(x2.b);
+        return [A[0] + (x2.o === "+" ? B[0] : -B[0]), A[1] || B[1]];
+      }
+      return x && x.k === "fn" && x.n === "NOW" ? "dt" : is(x);
+    }
+    function HAND() {
+      return {
+        fE: fE,
+        isE: isE,
+        isR: isR,
+        isB: isB,
+        isT: isT,
+        fNum: fNum,
+        fStr: fStr,
+        fBool: fBool,
+        fOne: fOne,
+        fInt: fInt,
+        fNums: fNums,
+        fSum: fSum,
+        fEach: fEach,
+        fVec: fVec,
+        fDays: fDays,
+        fFig: fFig,
+        fCellDay: fCellDay,
+        fWhen: fWhen,
+        fGrain: fGrain,
+        fOrder: fOrder,
+        fPart: fPart,
+        fRank: fRank,
+        fWalk: fWalk,
+        fUnder: fUnder,
+        fDaysOff: fDaysOff,
+        fSolve: fSolve,
+        fTidy: fTidy,
+        fCmp: fCmp,
+        fCrit: fCrit,
+        fSeek: fSeek,
+        fBack: fBack,
+        fFigs: fFigs,
+        fYmd: fYmd,
+        fDay: fDay,
+        fRound: fRound,
+        fNow: fNow,
+        fMid: fMid,
+        fText: fText,
+        fGrow: fGrow,
+        fLeft: fLeft,
+        fTests: fTests,
+        fSpread: fSpread,
+        fStep: fStep,
+        fLone: fLone,
+        fHigh: fHigh1,
+        fWide: fWide1,
+        fPartOf: fPartOf,
+        fEachOf: fEachOf,
+        keepDay: KEEPDAY,
+        fF15: f15,
+        fKey: fKey,
+        most: MOST_CELLS,
+        FNS: FNS,
+        FERR: FERR,
+        numSay: numSay,
+        colAZ: colAZ,
+        colNo: colNo,
+        refSay: refSay,
+        sheetSay: sheetSay,
+        tree: fmTree,
+        lex: fmLex,
+        home: farHome,
+        spoken: farSpoken,
+        host: function() {
+          return AT.host;
+        },
+        limits: function() {
+          return LIMITS;
+        },
+        tnum: function(t) {
+          return tnum(t);
+        },
+        tdate: function(t) {
+          return tdate(t);
+        },
+        tdOf: function(t, p) {
+          return tdOf(t, p);
+        },
+        looked: function(k) {
+          LOOKED += k;
+        }
+      };
+    }
+    var formula = {
+      hour: function(t) {
+        return fHourNo(String(t)) !== null;
+      },
+      code: function(t) {
+        return fCode(String(t));
+      },
+      part: function(t) {
+        return PARTS.test(String(t).trim());
+      },
+      // whether typed words are an hour, a code
+      dayOf: function(t) {
+        t = String(t);
+        var n2 = fDayNo(t);
+        return n2 === null ? null : { v: n2, m: tdate(t).day ? 0 : 1, q: isQ(t) ? 1 : 0 };
+      },
+      // typed words that are a day (m: a month, q: a quarter) and its number, as every function reads them (point D110)
+      day: function(t) {
+        return typeof t === "string" && /\d/.test(t) && !tnum(t) && !!tdate(t);
+      },
+      // whether words are a day or a month
+      known: fmKnown,
+      ranks: fmRanks,
+      steps: fmSteps,
+      shift: fmShift,
+      snap: fmSnap,
+      follow: fmFollow,
+      dated: fmDated,
+      names: N15C,
+      errors: FERR,
+      addr: function(r, c) {
+        return colAZ(c) + (r + 1);
+      },
+      at: function(s) {
+        var m = /^\s*\$?([A-Za-z]{1,3})\$?([0-9]{1,7})\s*$/.exec(String(s || ""));
+        return m && +m[2] > 0 ? [+m[2] - 1, colNo(m[1])] : null;
+      }
+    };
+    function on(f) {
+      return function() {
+        ready();
+        return f.apply(null, arguments);
+      };
+    }
+    return {
+      reads: function(fn) {
+        from = fn;
+        LIMITS = null;
+      },
+      headed: on(fmHeaded),
+      tcalc: on(tcalc),
+      tres: on(tres),
+      tput: on(tput),
+      has: on(fmHas),
+      columns: on(fmColumns),
+      live: on(fmLive),
+      moved: on(fmMoved),
+      viewed: on(fmLooked),
+      counting: on(fmCounting),
+      grown: on(fmGrown),
+      went: wentTo,
+      stays: stays,
+      sorted: on(fmSorted),
+      turned: on(fmTurned),
+      slid: on(fmSlid),
+      carried: on(fmCarried),
+      spilt: spilt,
+      wide: on(fmWide),
+      before: on(fmBefore),
+      fills: mayFill,
+      asWas: asWas,
+      newly: newly,
+      byCells: on(byCells),
+      single: on(fmSingle),
+      byWhy: function(v) {
+        return v.why === BIG || v.why === OVER;
+      },
+      known: on(formula.known),
+      ranks: on(formula.ranks),
+      steps: on(formula.steps),
+      shift: on(formula.shift),
+      snap: on(formula.snap),
+      follow: on(formula.follow),
+      dated: on(formula.dated),
+      day: on(formula.day),
+      dayOf: on(formula.dayOf),
+      hour: on(formula.hour),
+      code: on(formula.code),
+      part: on(formula.part),
+      looks: function(t) {
+        return LOOKS.test(String(t).trim());
+      },
+      names: formula.names,
+      errors: formula.errors,
+      addr: on(formula.addr),
+      at: on(formula.at),
+      lex: on(fmLex),
+      say: on(fmSay),
+      ref: on(refSay),
+      colNo: on(colNo),
+      colAZ: on(colAZ),
+      numSay: on(numSay),
+      all: Object.keys(FNS),
+      after: LATER,
+      looked: function() {
+        return LOOKED;
+      },
+      more: on(fmMore),
+      waited: function() {
+        return WAITED;
+      },
+      born: function() {
+        return BORN > 0;
+      },
+      ready: fmReady,
+      came: function(fn) {
+        if (!BORN) CAME.push(fn);
+      },
+      lost: function(fn) {
+        if (fn) {
+          TELL = fn;
+          if (LOST && WAITED) lostSaid();
+        }
+        return LOST && !BORN;
+      },
+      later: function(text) {
+        return new RegExp("(?:^|[^A-Za-z0-9_.])(?:" + LATER.join("|").replace(/\./g, "\\.") + ")\\(", "i").test(text);
+      },
+      paced: paced,
+      // what the lines that stay in the old file ask, and the picks: the engine's own rules, handed on as they are
+      inner: { on: on, limits: function() {
+        ready();
+        return LIMITS;
+      }, tnum: function(t) {
+        return tnum(t);
+      }, END: END, FNS: FNS, LATER: LATER, LISTS: LISTS, MAYBE: MAYBE, REFS: REFS, TONGUES: TONGUES, colAZ: colAZ, colNo: colNo, fForm: fForm, fStr: fStr, fmJoined: fmJoined, fmKnown: fmKnown, fmLex: fmLex, fmLive: fmLive, fmSay: fmSay, fmShift: fmShift, fmSingle: fmSingle, fmTree: fmTree, isE: isE, numSay: numSay, refSay: refSay, tongue: tongue, words: words }
+    };
+  }
+
   // packages/ground-sheet/src/cells-cleaners.ts
   function cellsCleaners(ask) {
     var NFS = ["num", "cur", "pct", "short", "date", "acc", "text", "sci", "frac", "dur", "own"], CVS = ["scale", "bars", "hi", "icons", "top", "dup", "spark", "goal"];
@@ -2087,7 +7687,7 @@
       });
       return kept(y);
     }
-    function typed(t, w, s, of) {
+    function typed2(t, w, s, of) {
       t = t == null ? "" : String(t);
       var fm = t.trim(), q;
       if (!/^=./.test(fm)) return plain(t, w);
@@ -2111,7 +7711,7 @@
         text2 = F().shift(String(text2).trim(), 0, dc);
         dc = 0;
       }
-      var q = typed(text2, w, s, of);
+      var q = typed2(text2, w, s, of);
       if (isFm(q) && (dr || dc)) q.sh = [dr, dc];
       return q;
     }
@@ -2243,7 +7843,7 @@
       (Array.isArray(o.fm) ? o.fm : []).forEach(function(q2) {
         if (!Array.isArray(q2) || typeof q2[2] !== "string" || !/^=./.test(q2[2].trim())) return;
         poke(q2[0], q2[1], function(x) {
-          var y = typed(q2[2], x, null, x);
+          var y = typed2(q2[2], x, null, x);
           y.t = x.t;
           if (q2[3] === 1) y.ff = 1;
           return y;
@@ -3596,7 +9196,7 @@
     }
     function put(s, a) {
       var r = whole(a.at && a.at[0], 0, s.n - 1), c = whole(a.at && a.at[1], 0, s.m - 1), g = open(s);
-      var q0 = typed(entry(s, r, c, a.t), wears(val(s, r, c)), s, a.asis ? {} : null), b = a.was || s;
+      var q0 = typed2(entry(s, r, c, a.t), wears(val(s, r, c)), s, a.asis ? {} : null), b = a.was || s;
       if (isFm(q0) && r < b.n && c < b.m && isFm(val(b, r, c)) && toKept(s, F().home(raw(b, r, c))) === q0.fm) {
         if (s.ko && b.tr === s.tr && s.ko === b.ko) q0.fm = fmOf(b, val(b, r, c));
         q0.t = val(b, r, c).t;
@@ -3638,7 +9238,7 @@
       if (!got) return put(s, { at: [r, c], t: a.text == null ? "" : String(a.text).replace(/[\r\n]+$/, "") });
       var B = got.cells.slice(0, got.rows), w = B[0].length, D = places1(s, runs(s), r, B.length), z = D ? D[D.length - 1] : r + B.length - 1, s1 = grown(s, z + 1, c + w), g = open(s1), i, j, y;
       see(B.length * w);
-      for (i = 0; i < B.length; i++) for (y = D ? D[i] : r + i, j = 0; j < w; j++) set(g, y, c + j, typed(entry(s1, y, c + j, B[i][j]), y < s.n && c + j < s.m ? wears(val(s, y, c + j)) : void 0, s1));
+      for (i = 0; i < B.length; i++) for (y = D ? D[i] : r + i, j = 0; j < w; j++) set(g, y, c + j, typed2(entry(s1, y, c + j, B[i][j]), y < s.n && c + j < s.m ? wears(val(s, y, c + j)) : void 0, s1));
       hit = [{ r0: r, r1: z, c0: c, c1: c + w - 1 }];
       return done(g);
     }
@@ -6372,7 +11972,7 @@
           if (r < Math.min(z, 50)) continue;
         }
         g = g || open(to);
-        set(g, z, c, typed(t ? "" : auto, wears(val(to, z, c)), to));
+        set(g, z, c, typed2(t ? "" : auto, wears(val(to, z, c)), to));
         hits.push({ r0: z, r1: z, c0: c, c1: c });
       }
       return g ? { s: done(g), hit: hits } : null;
@@ -6452,7 +12052,7 @@
         c0 = k ? s.co.indexOf(to.co[c]) : -1;
         if (c0 < 0 || (to.tn || {})[to.co[c]] === (s.tn || {})[to.co[c]] || TR().footOf(raw(s, z0, c0), c0, 1, z0 - 1) !== k || averaged(s, c0) !== (k === "avg") || averaged(to, c) === (k === "avg")) continue;
         g = g || open(to);
-        set(g, z, c, typed(TR().footAs(t, k === "avg" ? "sum" : "avg"), wears(val(to, z, c)), to));
+        set(g, z, c, typed2(TR().footAs(t, k === "avg" ? "sum" : "avg"), wears(val(to, z, c)), to));
         hits.push({ r0: z, r1: z, c0: c, c1: c });
       }
       return g ? { s: done(g), hit: hits } : null;
@@ -6517,7 +12117,7 @@
         t = F().grown(fmSeen(s, v), q[0] - 1, q[1]);
         if (t !== null) {
           g = g || open(s);
-          set(g, r, c, typed(t, wears(v), s, v));
+          set(g, r, c, typed2(t, wears(v), s, v));
         }
       }
       return g ? done(g) : s;
@@ -6527,7 +12127,7 @@
       for (c = 0; c < s.m; c++) {
         v = val(s, r, c);
         see(1);
-        if (isFm(v)) set(g, r, c, typed(fmSeen(s, v), wears(v), to, v));
+        if (isFm(v)) set(g, r, c, typed2(fmSeen(s, v), wears(v), to, v));
       }
       return done(g);
     }
@@ -6622,7 +12222,7 @@
       eff: eff,
       same: same,
       clad: clad,
-      typed: typed,
+      typed: typed2,
       plain: plain,
       inches: inches,
       places: places,
@@ -6892,7 +12492,7 @@
   };
 
   // apps/bridge/src/carried/cells-table-rules.ts
-  var names = { cutCellsTableRules: { cellsSheet: cellsSheet, cellsTableRules: cellsTableRules, SHEET_WHY: SHEET_WHY } };
+  var names = { cutCellsTableRules: { cellsSheet: cellsSheet, cellsTableRules: cellsTableRules, formulaEngine: formulaEngine, SHEET_WHY: SHEET_WHY } };
 
   // apps/bridge/src/the-bridge.ts
   carry(typeof window !== "undefined" ? window.PORTAL = window.PORTAL || {} : globalThis.PORTAL = globalThis.PORTAL || {}, names, { "from": "apps/bridge/src/carried/cells-table-rules.ts", "carried": ["cutCellsTableRules"], "dropped": [], "where": [] });

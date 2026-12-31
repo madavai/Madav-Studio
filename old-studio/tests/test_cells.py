@@ -36,7 +36,7 @@ class Cells(unittest.TestCase):
     def test_the_formula_rules_are_one_file_read_first(self):
         self.assertEqual(parts.names("canvas.js")[0], "../formula.js", "the formula rules are the canvas's first part")
         self.assertTrue(parts.read("canvas.js").startswith(read("templates", "formula.js")))
-        f = code(read("templates", "formula.js"))
+        f = code(read("templates", "formula.js") + read("..", "packages", "ground-formulas", "src", "formula.ts"))
         self.assertIn("G.PORTAL.formula = {", f)
         self.assertFalse(re.search(r"\b(document|localStorage|querySelector|addEventListener|setTimeout|fetch)\b", f), "the formula rules name no page and no store")
 
@@ -50,8 +50,8 @@ class Cells(unittest.TestCase):
 
     def test_no_second_formula_engine(self):
         for f in ("templates/cells.js", "templates/grid.js", "templates/gridsheet.js", "templates/sources.js", "../packages/ground-counting/src/sources-columns-changes-headings.ts", "../packages/ground-formulas/src/sources-workbook-formulas.ts", "templates/sources-columns-changes-headings.js", "templates/profile.js", "../packages/ground-counting/src/profile.ts", "../packages/ground-words/src/gridsheet-french-spanish.ts", "../packages/ground-words/src/profile-findings-facts-said.ts", "templates/gridsheet-french-spanish.js", "templates/profile-findings-facts-said.js"):
-            t = code(read(*f.split("/"))) + (RULES + code(read("templates", "cells-table-rules.js")) + code(read("templates", "cells-app-alone.js")) if f == "templates/cells.js" else "")
-            self.assertFalse(re.search(r"\bFNS\s*=|function fmTree|function tcalc", t), "%s holds a formula engine of its own" % f)
+            t = code(read(*f.split("/"))) + (RULES + SHEET + ALONE + code(re.sub(r"\n  // packages/ground-formulas/src/formula\.ts\n.*?(?=\n  // packages/)", "", read("templates", "cells-table-rules.js"), flags=re.S)) + code(read("templates", "cells-app-alone.js")) if f == "templates/cells.js" else "")
+            self.assertFalse(re.search(r"\bFNS(?:: [^=\n]+)?\s*=|function fmTree|function tcalc", t), "%s holds a formula engine of its own" % f)
         self.assertIn("PORTAL.formula", code(read("templates", "cells.js")))
 
     def test_how_a_sheet_is_held_is_the_rules_own(self):
@@ -123,10 +123,10 @@ class Cells(unittest.TestCase):
         self.assertIn("X.more(", fn)
 
     def test_one_engine_works_a_sheet_out_when_asked(self):
-        f, cells = code(read("templates", "formula.js")), code(read("templates", "cells.js")) + RULES + SHEET + ALONE
+        f, cells = code(read("templates", "formula.js") + read("..", "packages", "ground-formulas", "src", "formula.ts")), code(read("templates", "cells.js")) + RULES + SHEET + ALONE
         self.assertIn("live: on(fmLive)", f)
         self.assertIn("moved: on(fmMoved)", f)
-        self.assertRegex(f, r"function tcalc\(q\) \{\s*var R = [^\n]*\n\s*var go = function \(left\) \{ var K = fmLive\(", "the table's tcalc is the same rules, asked for every cell")
+        self.assertRegex(f, r"function tcalc\(q: Loose\) \{\s*var R = [^\n]*\n\s*var go = function \(left\?: Loose\) \{ var K = fmLive\(", "the table's tcalc is the same rules, asked for every cell")
         self.assertIn("F().live(", cells)
         self.assertIn("F().moved(", cells)
         self.assertFalse(re.search(r"\b(?:F|formula)\(\)\.(tcalc|tres|follow|snap)\(", cells), "the sheet's rules work no sheet out whole and ask no cell where it went")
@@ -134,10 +134,10 @@ class Cells(unittest.TestCase):
     def test_the_picks_and_words_of_a_formula_work_nothing_out(self):
         """step FS2: templates/fpicks.js, read with the card after the first screen, asks the one engine for what it needs (`inner`)
         and holds no rule that works a formula out; the engine holds none of its picks."""
-        p, f, shell = code(read("templates", "fpicks.js") + read("..", "packages", "ground-formulas", "src", "fpicks.ts") + read("..", "packages", "ground-words", "src", "fpicks-functions-do-examples.ts") + read("templates", "fpicks-functions-do-examples.js")), code(read("templates", "formula.js")), read("templates", "shell.html")
+        p, f, shell = code(read("templates", "fpicks.js") + read("..", "packages", "ground-formulas", "src", "fpicks.ts") + read("..", "packages", "ground-words", "src", "fpicks-functions-do-examples.ts") + read("templates", "fpicks-functions-do-examples.js")), code(read("templates", "formula.js") + read("..", "packages", "ground-formulas", "src", "formula.ts")), read("templates", "shell.html")
         self.assertFalse(re.search(r"\bFNS(?:: [^=\n]+)? = \{|function (fmLex|fmTree|fmLive|tcalc)\b", p), "a second formula engine")
         self.assertFalse(re.search(r"\b(document|localStorage|querySelector|addEventListener|setTimeout|fetch)\b", p), "it names no page and no store")
-        self.assertFalse(re.search(r"\bCARDS = |function pk[A-Z]", f), "the engine holds a pick again")
+        self.assertFalse(re.search(r"\bCARDS(?:: [^=\n]+)? = |function pk[A-Z]", f), "the engine holds a pick again")
         self.assertIn("/*@include fpicks.js*/\n/*@include fcard-headings-values-part.js*/\n/*@include fcard-first-rows-tried.js*/\n/*@include fcard.js*/", shell)
 
     def test_the_card_that_builds_a_formula_is_one_file(self):
@@ -212,7 +212,7 @@ class Cells(unittest.TestCase):
         for f, t in self.scripts().items():
             if f not in ("templates/cells-table-rules.js", "templates/canvas/tabletools.js", "templates/canvas/sheetbook.js", "templates/tcards.js"):      # (sheetbook.js: the workbook's reader, moved out of tabletools.js by step WB1, not a line changed)
                 self.assertNotRegex(t, r"k === \"(acc|sci|frac|dur)\"", "%s decides how a figure is written" % f)
-        self.assertNotRegex(SHEET, r"k === [\"'](acc|sci|frac|dur)[\"']", "the sheet decides how a figure is written")
+        self.assertNotRegex(SHEET + code(read("..", "packages", "ground-formulas", "src", "formula.ts")), r"k === [\"'](acc|sci|frac|dur)[\"']", "the sheet or the formula engine decides how a figure is written")
         self.assertEqual(len(re.findall(r"\bfunction laid\(", read("templates", "canvas", "tables.js"))), 1, "accounting and an angle are laid by one rule")
 
     def test_the_rules_file_is_read_with_the_canvas(self):
@@ -267,6 +267,8 @@ class Cells(unittest.TestCase):
             for f in sorted(src):
                 if f not in ("templates/cells-table-rules.js", "templates/canvas/tables.js", "templates/canvas/tabletools.js") and re.search(r"\bfunction %s\(" % name, src[f]):
                     out.append("%s holds a second %s" % (f, name))
+            if re.search(r"\bfunction %s[(<]" % name, code(read("..", "packages", "ground-formulas", "src", "formula.ts"))):
+                out.append("packages/ground-formulas/src/formula.ts holds a second %s" % name)
             if re.search(r"\bfunction %s\(" % name, SHEET):
                 out.append("packages/ground-sheet/src/cells.ts holds a second %s" % name)
             if re.search(r"\bfunction %s\(" % name, ALONE):

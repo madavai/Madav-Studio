@@ -96,8 +96,8 @@ class FileFormulas(unittest.TestCase):
     """Step MS1b: a workbook's formulas come in alive, by one rule and one way of keeping them."""
 
     def test_one_rule_and_one_way_of_keeping(self):
-        rules = code(read("templates", "formula.js"))
-        self.assertEqual(len(re.findall(r"function fmCome\(", rules)), 1)
+        rules = code(read("templates", "formula.js") + read("..", "packages", "ground-formulas", "src", "formula.ts"))
+        self.assertEqual(len(re.findall(r"function fmCome[(<]", rules)), 1)
         lines = json.loads(read("tests", "sheets_cases.json"))["formulas"]["lines"]
         self.assertGreaterEqual(len(lines), 22)
         for why in ("fn:", "name:", "sheet", "cell", "column", "read"):
@@ -131,10 +131,10 @@ class BetweenSheets(unittest.TestCase):
     """Step WB1b (points D97, D98, D99): formulas from one sheet of a workbook to another, by one rule and one term of the engine."""
 
     def test_one_term_one_rule_and_its_cases(self):
-        rules = code(read("templates", "formula.js"))
-        for one in ("function fmBeyond(", "function fmTables(", "function farHere(", "function farAreas(", "var FAR_AT ="):
-            self.assertEqual(rules.count(one), 1, one)
-        self.assertIn("AWAY.area(x.s, x.B, own, x.w || \"\")", rules)      # another sheet's cells are asked of the place that knows the sources, as a column is
+        rules = code(read("templates", "formula.js") + read("..", "packages", "ground-formulas", "src", "formula.ts"))
+        for one in ("function fmBeyond[(<]", "function fmTables[(<]", "function farHere[(<]", "function farAreas[(<]", r"var FAR_AT(?:: [^=\n]+)? ="):
+            self.assertEqual(len(re.findall(one, rules)), 1, one)
+        self.assertIn("AT.host.area(x.s, x.B, own, x.w || \"\")", rules)      # another sheet's cells are asked of the place that knows the sources, as a column is
         between = json.loads(read("tests", "sheets_cases.json"))["between"]
         self.assertGreaterEqual(len(between["lines"]), 44)
         for why in ("sheet:", "sheet", "circle", "name:", "cell", "read", "part:", "fn:"):

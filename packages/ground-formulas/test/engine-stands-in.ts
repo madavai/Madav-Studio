@@ -1,10 +1,11 @@
-// The one formula engine, for the tests of the rules that are handed to it: the old Studio's own file (`old-studio/templates/formula.js`), run in a box of its own, for the
-// engine has not moved yet. It is handed how a figure and a day are read as the canvas hands it, and the clock and the chance are held still. The rules under test are this part's.
+// The one formula engine, for the tests of this part: its own (`src/formula.ts`), made by the lines of the old Studio that make it on the page
+// (`old-studio/templates/formula.js`), for those that read a term of another source and a workbook's formula still stand there. They run in a box of their own and are handed how
+// a figure and a day are read as the canvas hands it; the clock and the chance are held still.
 import fs from 'node:fs';
 import vm from 'node:vm';
 import { figuresDates } from '@madav-studio/ground-figures';
 import { FAR_WHY, FN_ABOUT, FN_EXAMPLE, FN_WHY, fnReasons, HOW_ASKS, HOW_CARDS, HOW_GROUPS, HOW_KIND, HOW_KINDS, HOW_MEND, HOW_MORE, HOW_PARTS, HOW_TAKES } from '@madav-studio/ground-words';
-import { fillingFunctions, formulaPicks, howFormulasWork, laterFunctions } from '../src/index.ts';
+import { fillingFunctions, formulaEngine, formulaPicks, howFormulasWork, laterFunctions } from '../src/index.ts';
 
 type Any = any;
 const RUNS_ON = [
@@ -17,10 +18,14 @@ const read = figuresDates({ NFS: ['num', 'pct', 'cur', 'short', 'date', 'acc', '
 const box = vm.createContext({ console, TextDecoder, PORTAL: {} });
 vm.runInContext(`globalThis.window = globalThis; (function () { var s = 1, D = Date, at = D.UTC(2026, 11, 31, 9, 30, 15); globalThis.seed = function (n) { s = n; }; Math.random = function () { s = (s * 1103515245 + 12345) % 2147483648; return s / 2147483648; };
   globalThis.Date = function (a, b, c, d, e, f, g) { var n = arguments.length; return n === 0 ? new D(at) : n === 1 ? new D(a) : new D(a, b, c || 1, d || 0, e || 0, f || 0, g || 0); }; Date.UTC = D.UTC; Date.now = function () { return at; }; Date.prototype = D.prototype; })();`, box);
+(box as Any).PORTAL.cutCellsTableRules = { formulaEngine };
 vm.runInContext(fs.readFileSync(new URL('../../../old-studio/templates/formula.js', import.meta.url), 'utf8'), box);
 
 export const F: Any = (box as Any).PORTAL.formula;
-F.reads(() => ({ LIMITS: { cell: 600, long: 32767, fm: 1000 }, MON: read.MON, DAY0: read.DAY0, RUNS_ON, tnum: read.tnum, tfig: read.tfig, tdate: read.tdate, tdOf: read.tdOf, dayNo: read.dayNo, roundUp: read.roundUp, apartBy3: read.apartBy3 }));
+export const READERS = { LIMITS: { cell: 600, long: 32767, fm: 1000 }, MON: read.MON, DAY0: read.DAY0, RUNS_ON, tnum: read.tnum, tfig: read.tfig, tdate: read.tdate, tdOf: read.tdOf, dayNo: read.dayNo, roundUp: read.roundUp, apartBy3: read.apartBy3 };
+F.reads(() => READERS);
+// The page's shared name in that box, and its chance begun anew: for the questions to the engine's own rules.
+export const page: Any = (box as Any).PORTAL, still = (): void => (box as Any).seed(7);
 // The rules are handed over as the page does it: the later functions first, then those that fill several cells. A link the app opens is one with an address of the web.
 F.more(laterFunctions({ web: (address) => (/^(?:https?:\/\/|mailto:)/.test(address) ? address : /^[\w-]+(?:\.[\w-]+)*\.[a-z]{2,}(?:\/|$)/i.test(address) ? `https://${address}` : '') }));
 F.more(fillingFunctions);

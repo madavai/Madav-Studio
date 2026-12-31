@@ -94,7 +94,7 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 | `cutBrandNamesWordsColours` | moved, was `brand-names-words-colours.js` | 2: `brand.js`, `workspace.js` |
 | `cutCanvasModelRounding` | moved, was `canvas/model-rounding.js` | 2: `canvas/model.js`, `workspace.js` |
 | `cutCellsAppAlone` | moved, was `cells-app-alone.js` | 2: `cells.js`, `workspace.js` |
-| `cutCellsTableRules` | moved, was `cells-table-rules.js` | 2: `cells.js`, `workspace.js` |
+| `cutCellsTableRules` | moved, was `cells-table-rules.js` | 3: `cells.js`, `formula.js`, `workspace.js` |
 | `cutCoreSwitchboard` | moved, was `core-switchboard.js` | 2: `core.js`, `workspace.js` |
 | `cutDatarulesCheckResultSaid` | moved, was `datarules-check-result-said.js` | 2: `datarules.js`, `workspace.js` |
 | `cutDeckreadSentencesLeftOut` | moved, was `deckread-sentences-left-out.js` | 2: `deckread.js`, `workspace.js` |

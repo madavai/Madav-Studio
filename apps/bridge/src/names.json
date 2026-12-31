@@ -74,7 +74,7 @@
     "cutBrandNamesWordsColours": {"offers":[],"moved":["brand-names-words-colours.js"],"asks":["brand.js"]},
     "cutCanvasModelRounding": {"offers":[],"moved":["canvas/model-rounding.js"],"asks":["canvas/model.js"]},
     "cutCellsAppAlone": {"offers":[],"moved":["cells-app-alone.js"],"asks":["cells.js"]},
-    "cutCellsTableRules": {"offers":[],"moved":["cells-table-rules.js"],"asks":["cells.js"]},
+    "cutCellsTableRules": {"offers":[],"moved":["cells-table-rules.js"],"asks":["cells.js","formula.js"]},
     "cutCoreSwitchboard": {"offers":[],"moved":["core-switchboard.js"],"asks":["core.js"]},
     "cutDatarulesCheckResultSaid": {"offers":[],"moved":["datarules-check-result-said.js"],"asks":["datarules.js"]},
     "cutDeckreadSentencesLeftOut": {"offers":[],"moved":["deckread-sentences-left-out.js"],"asks":["deckread.js"]},
