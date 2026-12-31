@@ -1,6 +1,6 @@
 # 44. Formulas: move 1 of 3
 
-- State: Building
+- State: Done
 - When: Now
 - Agreed: 29 December 2026, "yes"
 - Stage: 3. The ground is drawn out
@@ -110,4 +110,6 @@ None.
   `test_optrows.py` (36), `test_tables.py` (29, 44), `test_ticks.py` (26).
   Two rows of the second move of Counting come off the list with this merge: `test_srctabs.py` (line 80) and `check-sources.mjs` (line 651).
 - Not checked by the reviewer: all 176 check programs (about 60 were run), the full walk, `test_totalacts` to its end.
+- Signed again on `b16af85`, 31 December 2026, and merged (pull request 124, `0f5ba2e`): the 21 older checks are byte for byte what the reviewer decided; the three gaps are closed (every break it named turns the part's tests red; 107 of its 2,833 breaks are unseen now, 300 before).
+  Two small breaks still change an answer with no check seeing them: `fcard-headings-values-part.ts` line 61 and `sources-workbook-formulas.ts` line 73. The eleven checks above are written into `docs/reference/checks-that-hold-less.md`.
 
