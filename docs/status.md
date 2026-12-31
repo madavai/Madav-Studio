@@ -50,13 +50,14 @@ Four workers run, of five started on 31 December 2026, 05:08 UTC, from `main` at
   the `apartBy3` line leaves `nobodyDeclares` and the fault is thrown the same from its new place (to be written on its step); `tools/doors.test.mjs` lines 166 and 212 wait for the reviewer.
   Formulas: all seven rows by hand, rows 1 and 2 in part; row 6 may join the made script `sources.js` already asks, if the program takes a carried file of two parts as it is and the two parts do not bring each other in.
   Counting: no row stays whole; of rows 5 and 6 a few names that draw or remember stay. It runs `test_budgets.py` whole, since the chart engine is asked on every draw.
+- Step 306 is built: pull request 122, reviewer `session_01R7sWULtg2FMVddZwMCt9pL` since 06:14 UTC. Its worker read all 146 changed old check files and found 44 checks that hold less, in 57 rows; 31 of them have a cause that no step makes whole.
+  The heaviest: a second rule for totals, covered cells or kept formulas inside the table's rules is seen by no check. The worker of the sheet's third cut was told to name the lines that make those four whole.
 - Merged on 31 December: the second move of Counting (pull request 113), the rows that stayed and the helpers' counts (111) with their mend (120, `aa8c9e1`), the switchboard (110), the last three moves of Words (115),
   the second cut of the sheet (116). Their workers and reviewers are archived, those of 116 with these papers.
 - One nudge of a slide counts 29,773 on `main`; an older check holds 30,000. A scroll through data counts 83,392 since the sheet's second cut. Every move says what it adds.
 - The rows of `shell/speak.js` and `shell-words.js` in `where-every-file-goes.md` name `apps/studio` as their home: a reviewer's advice, in no decision; the coordinator confirms it against the plan's rows of the shell, or asks the owner.
   No step takes what is left of `shell/speak.js` nor the new `shell-words.js` (two rows on the last move of the shell are advised); `how-the-move-goes.md`, lines 141, 217 and 219, still describe `languages.js` and `speak.js` as they were.
 - On `docs/pages/rows-that-stayed.md`, the third row of the first move of figures says "Not written on the step yet" under "Goes with": to be written on its step.
-- To ask the owner, not yet answered: three pairs of rules that differ (when a worker pushes; whether papers are reviewed; a critical fault "on his word").
 
 ## What comes next
 
@@ -106,6 +107,19 @@ Handed over by `session_01R7sWUJKD4cro9jt2mD1big` to `session_01R7sWUKkZaWXZGhYb
 
 - The Studio's link: on 30 December he asked what is new in it (nothing a person sees, by design) and was offered a renewal with today's build, ahead of the rule (decision 56: after a stage has closed).
   He has not answered, and nothing waits for it. On his yes: renew it as "The Studio's link" says in `docs/reference/how-the-move-goes.md`, "What every coordinator of the move does".
+
+### Make the checks that hold less whole now?
+
+The reading found 31 old checks that test less since the moves and that no step makes whole again. Each needs about one line that points it at the moved code. A reviewer decides every line.
+
+- **Now, in one small step** (recommended). For: every coming move is then held by whole checks; the lines are known and tried. Against: about a day of one worker and one reviewer, and stage 3 closes that much later. Risk to the Studio: none, only checks change.
+- **Later, with the step that writes each check again**. For: no time taken from the moves now. Against: the next twenty moves run with 31 checks that would miss a fault in the moved code.
+
+### Three pairs of rules that say different things
+
+- A worker pushes once at the end, or after each finished piece (recommended: after each piece, to its own branch, with no pull request until it is ready).
+- Papers pull requests are reviewed, or only tested by GitHub (recommended: only tested; they change nothing of the Studio).
+- A highly critical fault is mended earlier only on his word, or the coordinator may decide (recommended: only on his word).
 
 ## Questions waiting for their step
 
