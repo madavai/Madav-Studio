@@ -1052,18 +1052,7 @@
         if (any) b.x = y;
       });
     }
-    var GROW = {
-      line: "Save the new column first: its formula reads the rows in the order of the data source.",
-      full: "A data source holds up to twelve columns of your own. Remove one first.",
-      only: "This column is worked out by its formula: a value is not typed in it. Change the formula, and every row follows.",
-      one: "A formula here reads columns, not one cell: a newer file has another value there. Type the figure itself, or use the whole column.",
-      self: "A formula cannot read its own column.",
-      far: "A formula here reads the columns of this data source. To use another one, join the two by a column they both have.",
-      bad: "This formula cannot be read: look at its quotes and brackets.",
-      none: "This formula reads a column that is not there.",
-      table: "Here a column is made: the look of the others is changed in Edit.",
-      fills: "This formula fills several cells; a column needs one answer for each row."
-    };
+    var GROW = ask.GROW;
     function keyed(t, r, z, name) {
       var T = F().lex(t), out = "=", at2 = 1, i, a, b, w, no = "";
       if (!T) return { why: GROW.bad };
@@ -2270,7 +2259,7 @@
         var x = T.mix ? {} : T.like.x, nf = T.mix || !T.like.nf || T.like.nf.k === "date" ? null : T.like.nf, trim = function(v) {
           return parseFloat(v.toPrecision(15));
         }, two = (nf ? nf.k === "pct" : x.pct) ? 2 : 0;
-        var say = function(v, d) {
+        var say2 = function(v, d) {
           if ((!nf || nf.d == null && nf.k !== "cur") && !x.pre && !x.suf) while (d > two && +v.toFixed(d - 1) === +v.toFixed(d)) d--;
           d = Math.max(0, d - two);
           var y = { v, d, pre: x.pre || "", suf: x.suf || "", pct: !!x.pct, grp: true };
@@ -2285,7 +2274,7 @@
           r1 /= 10;
           a++;
         }
-        o.say = { sum: say(o.sum, T.d), avg: say(o.avg, top - a), lo: say(o.lo, T.d), hi: say(o.hi, T.d) };
+        o.say = { sum: say2(o.sum, T.d), avg: say2(o.avg, top - a), lo: say2(o.lo, T.d), hi: say2(o.hi, T.d) };
         return o;
       }
       return { more: more2, sum };
@@ -2443,7 +2432,7 @@
           total++;
         }
       }
-      function line(k) {
+      function line2(k) {
         var q = B[k], at2 = s.at[k];
         if (!q.l) {
           q.l = [];
@@ -2499,7 +2488,7 @@
             q = ((k + j * dir) % K + K) % K;
             if (!B[q]) return null;
             if (!B[q].n) continue;
-            l = line(q);
+            l = line2(q);
             if (j) return rc(l[dir > 0 ? 0 : l.length - 1]);
             i = dir > 0 ? under2(l, own ? v : v + 1) : under2(l, own ? v + 1 : v) - 1;
             if (i >= 0 && i < l.length) return rc(l[i]);
@@ -2509,7 +2498,7 @@
         place: function(r, c) {
           var k = bandOf(s, r), v = r * s.m + c, l, i, n2 = 0;
           if (!B[k] || !B[k].n) return 0;
-          l = line(k);
+          l = line2(k);
           i = under2(l, v);
           if (l[i] !== v) return 0;
           for (var j = 0; j < k; j++) n2 += B[j] ? B[j].n : 0;
@@ -2518,7 +2507,7 @@
         within: function(b) {
           var out = [];
           for (var k = bandOf(s, b.r0); k < K && s.at[k] <= b.r1; k++) if (B[k] && B[k].n) {
-            var l = line(k);
+            var l = line2(k);
             for (var i = under2(l, b.r0 * s.m), v; i < l.length && l[i] < (b.r1 + 1) * s.m; i++) {
               v = rc(l[i]);
               if (v[1] >= b.c0 && v[1] <= b.c1) out.push(v);
@@ -2530,7 +2519,7 @@
           return K;
         },
         cells: function(k) {
-          return B[k] && B[k].n ? line(k).map(rc) : [];
+          return B[k] && B[k].n ? line2(k).map(rc) : [];
         }
       };
     }
@@ -3190,7 +3179,7 @@
     };
     TIDIES.once = function(s, a) {
       var cols2 = tidyCols(s, a), R = tidyRows(s, a), P = ask.page, by = /* @__PURE__ */ new Map(), of = /* @__PURE__ */ new Map(), r = R[0], drops = {}, K = runs(s);
-      var line = function(i) {
+      var line2 = function(i) {
         see(cols2.length);
         return cols2.map(function(c) {
           return spaced(flat2(String(under1(s, i, c))));
@@ -3226,7 +3215,7 @@
             }
             if (most <= 0) return false;
             most -= cols2.length;
-            var x = line(r);
+            var x = line2(r);
             if (x.every(P.empty)) continue;
             var h = P.mix(x), b = by.get(h);
             if (b === void 0) {
@@ -3234,7 +3223,7 @@
               continue;
             }
             var l = typeof b === "number" ? [b] : b, f = -1;
-            for (var i = 0; i < l.length && f < 0; i++) if (alike1(line(l[i]), x)) f = l[i];
+            for (var i = 0; i < l.length && f < 0; i++) if (alike1(line2(l[i]), x)) f = l[i];
             if (f >= 0) of.set(r, f);
             else by.set(h, l.concat([r]));
           }
@@ -3246,7 +3235,7 @@
             var q = at2.get(f);
             if (!q) {
               if (eg.length >= EGS) return;
-              at2.set(f, q = { words: line(f), rows: [f], more: 0 });
+              at2.set(f, q = { words: line2(f), rows: [f], more: 0 });
               eg.push(q);
             }
             if (q.rows.length < 4) q.rows.push(i);
@@ -3664,8 +3653,22 @@
     };
   }
 
+  // packages/ground-words/src/cells-sentences.ts
+  var COLUMN_WHY = {
+    line: "Save the new column first: its formula reads the rows in the order of the data source.",
+    full: "A data source holds up to twelve columns of your own. Remove one first.",
+    only: "This column is worked out by its formula: a value is not typed in it. Change the formula, and every row follows.",
+    one: "A formula here reads columns, not one cell: a newer file has another value there. Type the figure itself, or use the whole column.",
+    self: "A formula cannot read its own column.",
+    far: "A formula here reads the columns of this data source. To use another one, join the two by a column they both have.",
+    bad: "This formula cannot be read: look at its quotes and brackets.",
+    none: "This formula reads a column that is not there.",
+    table: "Here a column is made: the look of the others is changed in Edit.",
+    fills: "This formula fills several cells; a column needs one answer for each row."
+  };
+
   // apps/bridge/src/carried/cells-app-alone.ts
-  var names = { cutCellsAppAlone: { cellsAppAlone } };
+  var names = { cutCellsAppAlone: { cellsAppAlone, COLUMN_WHY } };
 
   // apps/bridge/src/the-bridge.ts
   carry(typeof window !== "undefined" ? window.PORTAL = window.PORTAL || {} : globalThis.PORTAL = globalThis.PORTAL || {}, names, { "from": "apps/bridge/src/carried/cells-app-alone.ts", "carried": ["cutCellsAppAlone"], "dropped": [], "where": [] });

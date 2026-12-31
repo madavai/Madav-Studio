@@ -4,6 +4,7 @@ export {
   basics, colours, coloursCss, companyWord, contrast, darken, emblem, OPS, opsBlocks, plural, rgbaOf, rgbOf, terms,
   type Basics, type Colours, type Forms, type OpsBlock, type Rgb, type Term,
 } from './brand-names-words-colours.ts';
+export { COLUMN_WHY, SHEET_WHY } from './cells-sentences.ts';
 export { checkFound, checkSaid, checksHead, type Check, type CheckWays } from './datarules-check-result-said.ts';
 export { LEFT_OUT } from './deckread-sentences-left-out.ts';
 export { colourCalled } from './dyes-colour-name-shade.ts';

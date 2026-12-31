@@ -16,6 +16,7 @@ import type { Act, Box, Change, cellsSheet, Pieces, Sheet, SheetAsk } from './ce
 export type MadeSheet = ReturnType<typeof cellsSheet>;
 // What the old script hands in: the same homes the sheet was handed, and what the page holds.
 export interface AppAloneAsk extends Pick<SheetAsk, 'canvas' | 'formula' | 'rules' | 'SAY' | 'TIDIES'> {
+  readonly GROW: Readonly<Record<string, string>>;                     // what is said of a column made by a formula, and of data that is kept
   readonly white: string;                                               // the colour of words on a cell where the one asked for cannot be read
   readonly page: {
     exact(): Loose | undefined; ingest(): Loose | undefined;          // the two the sheet asks too: exact adding, and the units of a file's figures
@@ -312,9 +313,7 @@ export function cellsAppAlone(SHEET: MadeSheet, ask: AppAloneAsk) {
   //   keyed(t, r, z, name) -> { t } | { why }: the formula of row r (0 the headings, z the last row of data) as a column keeps it, no cell in it but columns by `name(c)`:
   //                    {k} this row's value, {k<} the row above's, {k:} the whole column, {k^} from the first row down to this one
   //   unkeyed(t, z, at)  the same as the formula of the first row of a sheet, `at(k)` the column's place there; null where one is gone;  keysOf(t) the columns it reads
-  var GROW = { line: "Save the new column first: its formula reads the rows in the order of the data source.", full: "A data source holds up to twelve columns of your own. Remove one first.", only: "This column is worked out by its formula: a value is not typed in it. Change the formula, and every row follows.",
-    one: "A formula here reads columns, not one cell: a newer file has another value there. Type the figure itself, or use the whole column.", self: "A formula cannot read its own column.", far: "A formula here reads the columns of this data source. To use another one, join the two by a column they both have.",
-    bad: "This formula cannot be read: look at its quotes and brackets.", none: "This formula reads a column that is not there.", table: "Here a column is made: the look of the others is changed in Edit.", fills: "This formula fills several cells; a column needs one answer for each row." };
+  var GROW = ask.GROW;
   function keyed(t: Raw, r: number, z: number, name: Raw) {
     var T = F().lex(t), out = "=", at = 1, i, a, b, w, no = ""; if (!T) return { why: GROW.bad };
     var one = function (x: Raw) { return x.r === r && !x.ar ? "" : x.r === r - 1 && !x.ar && r > 0 ? "<" : null; }, put = function (c: number, how: string) { var k = name(c); if (k == null) { no = no || GROW.none; return ""; } return "{" + k + how + "}"; };

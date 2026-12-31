@@ -19,18 +19,8 @@ offers: nothing
   "use strict";
   var G = typeof window !== "undefined" ? window : globalThis;
   G.PORTAL = G.PORTAL || {};
-  var SAY = { least: "A sheet keeps at least one row and one column.", colour: "That is not a colour this sheet can use.", merged: "A merged cell is in the way: split it first.",
-    under: "What was pasted under a merged cell was left out.", cur: "A currency is its three letters (USD, EUR, GBP…).", ends: "The header and the total row always show: choose rows under the header row.", keep: "A table keeps at least one column showing.",
-    hideRow: "A merged cell reaches across rows: split it before hiding rows.", hideCol: "A merged cell reaches across these columns: split it before hiding them.", filter: "A filter needs a header row and a row under it.", filterTall: "Rows with a merged cell across them are not filtered: split it first.",
-    mergeLeft: "Cells across rows are not merged while a filter is on: clear the filter first.", left: "Rows the filter leaves out stand among these: clear the filter first.",
-    low: "The headings of this sheet stand under other rows, so its rows are not sorted, filtered or cleared of duplicates here.",
-    sortTall: "Rows with a merged cell across them are not sorted: split it first.", sortLone: "A formula here reads another row by its place, among typed cells: sorted, it would be wrong. Give it a column of its own first.", sortFew: "Nothing to sort: it takes two rows or more under the header row.",
-    groupTall: "Rows with a merged cell across them are not grouped: split it first.", groupFew: "It takes two rows or more under the header row to group them.", list: "A list needs one value at the least: write them with commas between them.",
-    apart: "Drop them clear of where they stand, or above or below in the same columns.", one: "Several ranges are chosen: choose one to copy, move or fill it.", worked: "This column is worked out from the others: it is changed in its card.", cols: "Choose at least one column.", sign: "Type the sign the words are split at.",
-    foot: "The total row stays the last row.", tieNone: "Choose rows under the headings to group them.", tieCross: "These would cut through a group that stands there: ungroup it first.", tieSame: "These are a group already.", tieDeep: "Groups stand seven deep at the most.", tieLeft: "The other columns are folded away: open a group first.", tieAll: "It holds every column that shows: show another one first.", tieMerged: "A merged cell stands half in it: split it first, or choose all of it.",
-    tieBy: "The rows are grouped by a column: take that off first.", tieSort: "Rows grouped by hand keep their places: ungroup them first.", untie: "No group is chosen.", stands: "Something stands where the total would go: nothing was written over.", summed: "Its total stands there already.", oneRow: "Here a look goes on whole columns: a newer file could not keep that of one row.", rowLook: "A newer file keeps the look of a column, not of a row: choose columns, or the row of headings.", inHand: "This cell holds something: choose the figures, or the empty cell under or beside them.", noFigures: "No figures there: choose figures, or the empty cell under or beside them.", footTyped: "This is the total row: a figure typed here is no row of the data.",
-    places: "This formula counts the columns as the source keeps them, not as they show now.", fileSays: "The file says {a} here; the app\u2019s own formula says the figure that shows.",
-    lies: "This cell belongs to the answer of {a}. Change the formula there.", liesMove: "The answer of {a} lies over these columns: move them all together.", liesPut: "The answer of {a} lies over these columns: put the new one before or after them.", liesSort: "The answer of {a} lies over these rows, beside words typed there: give it columns of its own first.", copied: "The copies answer as the formula they come from does, the way it was written. \u201cWork it out anew\u201d in the panel for formulas changes them.", liesBy: "This column is the answer of {a} and stands in its own order: use SORT in the formula." }, TIDIES = {};
+  // the sentences of why something cannot be done (packages/ground-words, src/cells-sentences.ts); the acts that tidy columns, which the rules of the app alone fill
+  var SAY = G.PORTAL.cutCellsTableRules.SHEET_WHY, TIDIES = {};
   function C() { return G.PORTAL.canvas; }
   function F() { return G.PORTAL.formula; }
   function TR() { return G.PORTAL.cells.rules; }                    // a table's rules (below): the one cleaner of a cell and of a table's values
@@ -114,7 +104,7 @@ offers: nothing
   // The rules a downloaded file leaves out: a script of their own (cells-app-alone.js), which the page alone reads, before the canvas. They are made once, here, of the
   // made sheet: what the two remember together stands there once. What they answer is hung beside the rest, and what the sheet itself asks of them is handed to it
   var ALONE = G.PORTAL.cutCellsAppAlone.cellsAppAlone(SHEET, {
-    canvas: C, formula: F, rules: TR, SAY: SAY, TIDIES: TIDIES, white: "#FFFFFF",
+    canvas: C, formula: F, rules: TR, SAY: SAY, GROW: G.PORTAL.cutCellsAppAlone.COLUMN_WHY, TIDIES: TIDIES, white: "#FFFFFF",
     page: {
       exact: function () { return G.PORTAL.exact; }, ingest: function () { return G.PORTAL.ingest; },
       empty: function (t) { return G.PORTAL.profile.empty(t); }, written: function (t) { return G.PORTAL.profile.written(t); }, alike: function (l) { return G.PORTAL.profile.alike(l); },
