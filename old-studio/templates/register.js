@@ -18,9 +18,12 @@
 //     description, for a capability that is no chart form: "What if: two sliders" sets what to true) }
 //   `say` is the words the sentence and the library use: a verb for a follower or a Then ("grows"), a clause for a driver or a When
 //   ("the slide comes in"), "this …" for a block, "the …" for a controller, an adverb for an easing.
-// The register (templates/register.json): { frames: { en|fr|es: the fixed frames of the sentences }, data: { kind: { en, fr, es, w } }
+// The register, whole as `take` lays it together (its descriptions from templates/register.json, its words from packages/ground-words, the core engine's
+// one table from packages/ground-switchboard): { frames: { en|fr|es: the fixed frames of the sentences }, data: { kind: { en, fr, es, w } }
 // (the data kinds a capability may need, `w` how telling each is), phrase: { en|fr|es: { by, of, in, last, target, top, mo, skip: [the
-// small words the phrase box reads a sentence by] } (plan step L6; PORTAL.phrase), caps: [descriptions] }.
+// small words the phrase box reads a sentence by] } (plan step L6; PORTAL.phrase), caps: [descriptions], core: the one table }.
+//
+// Made by packages/ground-switchboard (src/register.ts) and hung here: KINDS to cleanAll, expected, guard, words. The others stand below.
 //
 //   KINDS, BEATS, SRC          the kinds of capability; a preview's beats; where each kind's list stands in the code (for the guard)
 //   clean(d, data), take(raw) -> the register cleaned (held as PORTAL.register.reg), cleanAll(raw)

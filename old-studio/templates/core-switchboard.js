@@ -168,8 +168,8 @@
       return out;
     }
     function now() {
-      var c = ask.company();
-      return c && isObj(c.admin) ? c.admin : {};
+      var c = ask.company(), a = c && c.admin;
+      return !!a && typeof a === "object" && !Array.isArray(a) ? a : {};
     }
     function startsOff(id, s, tab) {
       var r = row(id, tab);

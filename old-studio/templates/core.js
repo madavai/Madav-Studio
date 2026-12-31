@@ -1,8 +1,9 @@
 // The core engine's one table (PORTAL.core; plan step OL0 of docs/plan-editor.md, section 17; the owner's observations 249 to 253):
 // "I call this the core engine. Any capability works one way. Now, whether we allow that capability on the dashboard, data sources, or
 // slides can vary, but the codebase, the way the solution is rendered on the screen, and the controls should be unified." Which surface
-// offers a capability is the only thing that may differ, and it stands in ONE place: the list `core` of templates/register.json, beside
-// the descriptions (`caps`). A row is a process (the owner's word: "against a process, you have dashboard and slides"): what Settings >
+// offers a capability is the only thing that may differ, and it stands in ONE place: the table of packages/ground-switchboard
+// (src/register-table.json), laid beside the descriptions (`caps` of templates/register.json) as they are taken in.
+// A row is a process (the owner's word: "against a process, you have dashboard and slides"): what Settings >
 // Admin Control shows as a row and what every place that offers a capability asks. These rules are pure: values in, values out; no
 // page, no screen, no element, no clock and no store. tools/check-core.mjs checks them; tests/test_core.py runs it.
 //

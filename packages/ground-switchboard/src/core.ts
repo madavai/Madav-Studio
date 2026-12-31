@@ -108,7 +108,8 @@ export function switchboard(ask: SwitchboardAsk) {
     });
     return out;
   }
-  function now(): Raw { var c = ask.company(); return c && isObj(c.admin) ? c.admin : {}; }
+  // One call to the outside, and none beside it: a key pressed on a slide asks this some 400 times, and the calls of a press have a ceiling (old-studio/tests/test_budgets.py). So it looks at the switches itself, as `isObj` would.
+  function now(): Raw { var c = ask.company(), a = c && c.admin; return !!a && typeof a === "object" && !Array.isArray(a) ? a : {}; }
   // a row's switch starts on, but for the surfaces of its `offAt`; the kept list names the surfaces whose switch was moved from there
   function startsOff(id: string, s: Surface, tab?: Table | null): boolean { var r = row(id, tab); return !!(r && r.offAt && r.offAt.indexOf(s) >= 0); }
   function off(id: string, s?: string | null, sw?: Raw, tab?: Table | null): boolean { s = surface(s); var l = (sw || now())[id]; return (Array.isArray(l) && l.indexOf(s) >= 0) !== startsOff(id, s as Surface, tab); }

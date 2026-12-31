@@ -36,6 +36,9 @@ For whoever takes out what is left of `core.js`, `register.js` and `register.jso
 - **A value file of a part** (`import TABLE from './register-table.json' with { type: 'json' }`) is taken by the types, the tests and the builder. The builder keeps a row on its line, so the page did not grow by an indentation.
 - **Take the table's shape along.** The file keeps `core` round its groups and rows. So an old check that reads `["core"]["rows"]` needs another path and nothing else: 32 of 38 did.
 - **`take` lays the rows into a register that brings a `core` without them.** What is handed in goes before. A register with no `core` at all gives an empty table, as before.
+- **A question handed in is one call more, and calls are counted.** `tests/test_budgets.py` holds how many functions one press of a key may call: 30,000 for a nudge on a slide, and `main` stood at 29,765.
+  The first form of `now` asked for the company and then called `isObj`, as the old line did, and the nudge counted 30,157: one call more, 392 times. The reviewer found it. `now` looks at the switches itself since then, and the count is `main`'s again.
+  This check names no script, so no search finds it. Run it, whole and alone, for every piece that is asked often.
 - **None of the three files goes into a downloaded file**, and none is one of the files of the mark of the rules.
 - **Who asks while the page loads**: `brand.js` alone, and only `clean`, where switches are kept in the browser. The table is empty until `register.take`; nobody asks for a capability before it.
   To record it, wait until no question comes for some seconds. A fixed wait cut the list off on a busy machine, and looked like a difference.
@@ -49,7 +52,7 @@ For whoever takes out what is left of `core.js`, `register.js` and `register.jso
 
 - 16 programs and unit checks load one of the two by themselves; all are red at once, as they load, none in silence.
 - **Right, and holding less**, each with a line that makes it whole: `tools/check-core.mjs` and `tools/check-register.mjs` (no page, no clock: the text of the two old files), `tests/test_bringin.py` (a word that is gone), `tests/test_filefoot.py` (words that are gone, in the register's text),
-  `tests/test_slice.py` (the names that never go into a downloaded file), and in `check-core.mjs` the search for `"core": {` in the page, which the theme's sections answer alone now.
+  `tests/test_slice.py` (the names that never go into a downloaded file), `tests/test_example_rows.py` (whether a note's words stand in the code: a made script that holds a row's name answers for the code), and in `check-core.mjs` the search for `"core": {` in the page, which the theme's sections answer alone now.
 - **`tests/test_core_engine.py` reads all scripts and plants faults in a copy.** The table is laid back where it reads its files (`tree`), in one place, and every planted fault works as before.
 
 ## How it was proved
