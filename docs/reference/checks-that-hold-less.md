@@ -100,13 +100,15 @@ A part gets what it uses handed in, so a name the types would refuse can come in
 | `old-studio/tests/test_tables.py` | That one rule draws and lays a table on a slide and on a dashboard: a second one in the moved words of a table's formula is not seen. | Step 44 | Lines 29 and 44 also read `editor-tabletools-formula-typed-said.js`. | no step yet |
 | `old-studio/tests/test_ticks.py` | That the old lists of values to tick stay deleted from the editing screen: the moved words of a table's formula are not looked through. | Step 44 | Line 26 also reads `editor-tabletools-formula-typed-said.js`. | no step yet |
 
-Where a check looks for `var`, a `=` or a function with the names it is given, it reads the made script of the piece beside the part's file: a `.ts` writes types and `const`.
+Where a check looks for `var`, a `=`, a word between quotes, `new Set()`, an index (`a[1]`) or a function with the names it is given, it reads the made script of the piece beside the part's file: a `.ts` writes types, `const`, `!` and single quotes.
 The step of a row of the shell or the show follows the decision of the reviewer of step 37 (31 December 2026): whole when the rest has moved. No step says it yet: who builds step 127 or step 145 looks here.
 
 ## The lines for the one small step
 
-40 checks, 59 places, as they stand on `main` at `8d8a49f`. Every path stands in `old-studio/`. In the line named, the words after `-` become the words after `+`; nothing else changes. This part goes with its rows.
-Tried on 31 December 2026, through the bridge and with the page built: with the fault laid in, the check as it is stays green, and with its new line it is red; with the new lines and no fault it is green. With all of them in and no fault, every unit test file named here is green from its first to its last test, and so is every program.
+43 checks, 73 places, as they stand on `main` at `699f347`. Every path stands in `old-studio/`. In the line named, the words after `-` become the words after `+`; nothing else changes. This part goes with its rows.
+Tried on 31 December 2026 by step 309, through the bridge and with the page built: with the fault laid in, the check as it is stays green, and with its new line it is red; with the new lines and no fault it is green, with `main`'s count.
+No line of a check is changed before the reviewer of step 309 has decided it. Which lines are written otherwise than they were tried in step 306, and why, stands in the pull request of step 309.
+`test_twice.py`, `test_merged.py`, `test_keptorder.py` and line 125 of `test_cells.py` wait for the third cut of step 43, which changes them too.
 
 ```diff
 tools/check-datarules.mjs:17
@@ -115,11 +117,11 @@ tools/check-datarules.mjs:17
 
 tools/check-exact.mjs:70
 - "kpihost.js")
-+ "kpihost.js") + read("..", "packages", "ground-words", "src", "kpihost-words.ts")
++ "kpihost.js") + read("..", "packages", "ground-words", "src", "kpihost-words.ts") + read("templates", "views", "lib", "kpihost-words.js")
 
 tools/check-figures.mjs:43
 - !/a\[1\]\+\+/.test(kh)
-+ !/a\[1\]\+\+/.test(kh + read("..", "packages", "ground-words", "src", "kpihost-words.ts"))
++ !/a\[1\]\+\+/.test(kh + read("..", "packages", "ground-words", "src", "kpihost-words.ts") + read("templates", "views", "lib", "kpihost-words.js"))
 
 tools/check-filters.mjs:9
 - read("filters.js")
@@ -142,26 +144,26 @@ tools/check-judge.mjs:18
 
 tools/check-masters.mjs:16
 - code = SRC.replace
-+ code = (SRC + read("..", "packages", "ground-words", "src", "masters-sentences-three-languages.ts")).replace
++ code = (SRC + read("..", "packages", "ground-words", "src", "masters-sentences-three-languages.ts") + read("templates", "masters-sentences-three-languages.js")).replace
 
 tools/check-newer.mjs:14
 - code = SRC.replace
-+ code = (SRC + read("..", "packages", "ground-words", "src", "newer-sentences-three-languages.ts")).replace
++ code = (SRC + read("..", "packages", "ground-words", "src", "newer-sentences-three-languages.ts") + read("templates", "newer-sentences-three-languages.js")).replace
 
 tools/check-panel.mjs:121
 - T(...f.split("/")).split(k)
-+ (T(...f.split("/")) + (f === "tcards.js" ? T("..", "..", "packages", "ground-words", "src", "tcards-french-spanish-words.ts") : "")).split(k)
++ (T(...f.split("/")) + (f === "tcards.js" ? T("..", "..", "packages", "ground-words", "src", "tcards-french-spanish-words.ts") + T("tcards-french-spanish-words.js") : "")).split(k)
 tools/check-panel.mjs:182
 - !/h\("input"/.test(T("tguide.js"))
-+ !/h\("input"/.test(T("tguide.js") + T("..", "..", "packages", "ground-words", "src", "tguide-sentences-search-words.ts"))
++ !/h\("input"/.test(T("tguide.js") + T("..", "..", "packages", "ground-words", "src", "tguide-sentences-search-words.ts") + T("tguide-sentences-search-words.js"))
 
 tools/check-parts.mjs:143
 - !/<row r=/.test(kh)
 + !/<row r=/.test(kh + fs.readFileSync(path.join(ROOT, "..", "packages", "ground-words", "src", "kpihost-words.ts"), "utf8"))
 
 tools/check-sources.mjs:651
-- "templates", "sources.js"), "utf8");
-+ "templates", "sources.js"), "utf8") + fs.readFileSync(path.join(ROOT, "..", "packages", "ground-counting", "src", "sources-columns-changes-headings.ts"), "utf8");
+- "sources-workbook-formulas.ts"), "utf8");
++ "sources-workbook-formulas.ts"), "utf8") + fs.readFileSync(path.join(ROOT, "templates", "sources-columns-changes-headings.js"), "utf8");
 
 tests/test_away.py:62
 - read("templates", *p.split("/"))
@@ -169,7 +171,7 @@ tests/test_away.py:62
 
 tests/test_brand.py:101
 - "brand.js"), encoding="utf-8").read()
-+ "brand.js"), encoding="utf-8").read() + io.open(os.path.join(ROOT, "..", "packages", "ground-words", "src", "brand-names-words-colours.ts"), encoding="utf-8").read()
++ "brand.js"), encoding="utf-8").read() + io.open(os.path.join(ROOT, "..", "packages", "ground-words", "src", "brand-names-words-colours.ts"), encoding="utf-8").read() + io.open(os.path.join(ROOT, "templates", "brand-names-words-colours.js"), encoding="utf-8").read()
 
 tests/test_canvas.py:39
 - parts.read("canvas.js")
@@ -180,13 +182,31 @@ tests/test_canvas.py:40
 tests/test_canvas.py:43
 - \bvar %s = 
 + \b(?:var|let|const) %s = 
+tests/test_canvas.py:96
+- parts.read(f)
++ parts.read(f) + (parts.read("editor-tabletools-formula-typed-said.js") if f == "editor.js" else "")
 tests/test_canvas.py:127
 - parts.read("canvas.js")
 + parts.read("canvas.js") + parts.read("../../packages/ground-figures/src/guides-units.ts") + parts.read("../../packages/ground-figures/src/model-rounding.ts") + parts.read("canvas-guides-units.js") + parts.read("canvas-model-rounding.js")
+tests/test_canvas.py:155
+- parts.read("editor.js")
++ parts.read("editor.js") + parts.read("editor-tabletools-formula-typed-said.js")
+tests/test_canvas.py:369
+- parts.read("editor.js")
++ parts.read("editor.js") + parts.read("editor-tabletools-formula-typed-said.js")
 tests/test_canvas.py:392
 - parts.read("canvas.js")
 + parts.read("canvas.js") + parts.read("../../packages/ground-figures/src/guides-units.ts") + parts.read("../../packages/ground-figures/src/model-rounding.ts") + parts.read("canvas-guides-units.js") + parts.read("canvas-model-rounding.js")
+tests/test_canvas.py:431
+- parts.read("editor.js")
++ parts.read("editor.js") + parts.read("editor-tabletools-formula-typed-said.js")
+tests/test_canvas.py:468
+- parts.read("editor.js")
++ parts.read("editor.js") + parts.read("editor-tabletools-formula-typed-said.js")
 
+tests/test_cards.py:28
+- parts.read("editor.js")
++ parts.read("editor.js") + parts.read("editor-tabletools-formula-typed-said.js")
 tests/test_cards.py:52
 - parts.read("views/lib/widgets.js")
 + parts.read("views/lib/widgets.js") + parts.read("../../packages/ground-words/src/plot-whether-less-measure.ts") + parts.read("../../packages/ground-counting/src/beside-figures-several-measures.ts")
@@ -199,10 +219,10 @@ tests/test_cards.py:83
 
 tests/test_cells.py:51
 - "templates/profile.js")
-+ "templates/profile.js", "../packages/ground-words/src/gridsheet-french-spanish.ts", "../packages/ground-words/src/profile-findings-facts-said.ts")
++ "templates/profile.js", "../packages/ground-words/src/gridsheet-french-spanish.ts", "../packages/ground-words/src/profile-findings-facts-said.ts", "templates/gridsheet-french-spanish.js", "templates/profile-findings-facts-said.js")
 tests/test_cells.py:63
 - "templates/gridsheet.js")
-+ "templates/gridsheet.js", "../packages/ground-words/src/gridsheet-french-spanish.ts")
++ "templates/gridsheet.js", "../packages/ground-words/src/gridsheet-french-spanish.ts", "templates/gridsheet-french-spanish.js")
 tests/test_cells.py:111
 - "templates/gridsheet.js", 
 + "templates/gridsheet.js", "../packages/ground-words/src/gridsheet-french-spanish.ts", 
@@ -211,7 +231,7 @@ tests/test_cells.py:125
 + + SHEET + RULES
 tests/test_cells.py:136
 - code(read("templates", "fpicks.js"))
-+ code(read("templates", "fpicks.js") + read("..", "packages", "ground-words", "src", "fpicks-functions-do-examples.ts"))
++ code(read("templates", "fpicks.js") + read("..", "packages", "ground-words", "src", "fpicks-functions-do-examples.ts") + read("templates", "fpicks-functions-do-examples.js"))
 tests/test_cells.py:178
 - code(read("templates", "tcards.js"))
 + code(read("templates", "tcards.js") + read("..", "packages", "ground-words", "src", "tcards-french-spanish-words.ts"))
@@ -223,6 +243,10 @@ tests/test_core_engine.py:891
 - \bvar DRAW
 + \b(?:var|let|const) DRAW
 
+tests/test_dlook.py:45
+- parts.names("editor.js")
++ parts.names("editor.js") + ["../editor-tabletools-formula-typed-said.js"]
+
 tests/test_doors.py:52
 - ("templates", "brand.js"))
 + ("templates", "brand.js"), ("..", "packages", "ground-words", "src", "brand-names-words-colours.ts"))
@@ -233,10 +257,13 @@ tests/test_dsteps.py:43
 tests/test_dsteps.py:43
 - parts.read("cells-table-rules.js")
 + parts.read("cells-table-rules.js") + parts.read("../../packages/ground-figures/src/guides-units.ts") + parts.read("../../packages/ground-figures/src/model-rounding.ts")
+tests/test_dsteps.py:61
+- parts.read("views/lib/widgets.js"), parts.read("editor.js")
++ parts.read("views/lib/widgets.js") + parts.read("../../packages/ground-words/src/plot-whether-less-measure.ts") + parts.read("../../packages/ground-counting/src/beside-figures-several-measures.ts") + parts.read("views/lib/widgets-plot-whether-less-measure.js") + parts.read("views/lib/widgets-beside-figures-several-measures.js"), parts.read("editor.js") + parts.read("editor-tabletools-formula-typed-said.js")
 
 tests/test_eyes.py:32
 - parts.read("views/lib/widgets.js")
-+ parts.read("views/lib/widgets.js") + parts.read("../../packages/ground-words/src/plot-whether-less-measure.ts") + parts.read("../../packages/ground-counting/src/beside-figures-several-measures.ts")
++ parts.read("views/lib/widgets.js") + parts.read("../../packages/ground-words/src/plot-whether-less-measure.ts") + parts.read("../../packages/ground-counting/src/beside-figures-several-measures.ts") + parts.read("views/lib/widgets-plot-whether-less-measure.js") + parts.read("views/lib/widgets-beside-figures-several-measures.js")
 
 tests/test_filefoot.py:70
 - ("brand.js", read("templates", "brand.js"))
@@ -246,17 +273,29 @@ tests/test_frame.py:81
 - "editor.js")}
 + "editor.js")}; texts["views/lib/widgets.js"] += parts.read("../../packages/ground-words/src/plot-whether-less-measure.ts") + parts.read("../../packages/ground-counting/src/beside-figures-several-measures.ts")
 
+tests/test_icons.py:83
+- parts.read(f)
++ parts.read(f) + (parts.read("editor-tabletools-formula-typed-said.js") if f == "editor.js" else "")
+
 tests/test_keptorder.py:32
 - read("..", "packages", "ground-sheet", "src", "cells.ts")
 + read("..", "packages", "ground-sheet", "src", "cells.ts") + read("..", "packages", "ground-sheet", "src", "cells-table-rules.ts") + read("..", "packages", "ground-sheet", "src", "cells-cleaners.ts") + read("..", "packages", "ground-figures", "src", "cells-figures-dates.ts")
+
+tests/test_menu.py:69
+- + parts.read("editor.js")
++ + parts.read("editor.js") + parts.read("editor-tabletools-formula-typed-said.js")
 
 tests/test_merged.py:19
 - ROOT.parent / "packages" / "ground-sheet" / "src" / "cells.ts"))
 + *(ROOT.parent / "packages" / p for p in ("ground-sheet/src/cells.ts", "ground-sheet/src/cells-table-rules.ts", "ground-sheet/src/cells-cleaners.ts", "ground-figures/src/cells-figures-dates.ts"))))
 
+tests/test_motion.py:91
+- if f.endswith(".js"))
++ if f.endswith(".js")) + read("templates", "editor-tabletools-formula-typed-said.js")
+
 tests/test_newer.py:28
 - read("templates", "newer.js").splitlines()
-+ (read("templates", "newer.js") + read("..", "packages", "ground-words", "src", "newer-sentences-three-languages.ts")).splitlines()
++ (read("templates", "newer.js") + read("..", "packages", "ground-words", "src", "newer-sentences-three-languages.ts") + read("templates", "newer-sentences-three-languages.js")).splitlines()
 
 tests/test_oldnames.py:25
 - "ls-files"]
@@ -269,6 +308,9 @@ tests/test_opendeck.py:35
 tests/test_optrows.py:36
 - "views/lib/widgets.js", 
 + "views/lib/widgets.js", "../../packages/ground-words/src/plot-whether-less-measure.ts", "../../packages/ground-counting/src/beside-figures-several-measures.ts", 
+tests/test_optrows.py:36
+- "editor.js", 
++ "editor.js", "editor-tabletools-formula-typed-said.js", 
 
 tests/test_placed.py:16
 - DRAWS = ["templates/viewer.js"]
@@ -294,15 +336,17 @@ tests/test_sourceout.py:23
 + name, out + read("..", "..", "packages", "ground-words", "src", "sourceout-sentences-french-spanish.ts"))
 tests/test_sourceout.py:31
 - read("sourcepaper.js"), r
-+ read("sourcepaper.js") + "".join(read("..", "..", "packages", "ground-words", "src", f) for f in ("sourceout-sentences-french-spanish.ts", "sourcepaper-sentences-french-spanish.ts")), r
-
-tests/test_srctabs.py:60
-- read("templates", "sources.js")
-+ read("templates", "sources.js") + read("..", "packages", "ground-counting", "src", "sources-columns-changes-headings.ts")
++ read("sourcepaper.js") + "".join(read("..", "..", "packages", "ground-words", "src", f) for f in ("sourceout-sentences-french-spanish.ts", "sourcepaper-sentences-french-spanish.ts")) + read("sourceout-sentences-french-spanish.js") + read("sourcepaper-sentences-french-spanish.js"), r
 
 tests/test_tables.py:26
 - parts.read("views/lib/widgets.js")
 + parts.read("views/lib/widgets.js") + parts.read("../../packages/ground-words/src/plot-whether-less-measure.ts") + parts.read("../../packages/ground-counting/src/beside-figures-several-measures.ts") + parts.read("views/lib/widgets-plot-whether-less-measure.js") + parts.read("views/lib/widgets-beside-figures-several-measures.js")
+tests/test_tables.py:29
+- parts.read("editor.js")
++ parts.read("editor.js") + parts.read("editor-tabletools-formula-typed-said.js")
+tests/test_tables.py:44
+- parts.read("editor.js")
++ parts.read("editor.js") + parts.read("editor-tabletools-formula-typed-said.js") + parts.read("../../packages/ground-formulas/src/tabletools-formula-typed-said.ts")
 tests/test_tables.py:55
 - parts.read("views/lib/widgets.js")
 + parts.read("views/lib/widgets.js") + parts.read("../../packages/ground-words/src/plot-whether-less-measure.ts") + parts.read("../../packages/ground-counting/src/beside-figures-several-measures.ts") + parts.read("views/lib/widgets-plot-whether-less-measure.js") + parts.read("views/lib/widgets-beside-figures-several-measures.js")
@@ -312,7 +356,7 @@ tests/test_tables.py:65
 
 tests/test_tabs.py:29
 - eng, "a new
-+ eng + parts.read("../../packages/ground-words/src/plot-whether-less-measure.ts") + parts.read("../../packages/ground-counting/src/beside-figures-several-measures.ts"), "a new
++ eng + parts.read("../../packages/ground-words/src/plot-whether-less-measure.ts") + parts.read("../../packages/ground-counting/src/beside-figures-several-measures.ts") + parts.read("views/lib/widgets-plot-whether-less-measure.js") + parts.read("views/lib/widgets-beside-figures-several-measures.js"), "a new
 
 tests/test_theme.py:190
 - (ROOT / "templates" / "brand.js").read_text(encoding="utf-8")
@@ -321,6 +365,9 @@ tests/test_theme.py:190
 tests/test_ticks.py:26
 - "views/lib/widgets.js", 
 + "views/lib/widgets.js", "../../packages/ground-words/src/plot-whether-less-measure.ts", "../../packages/ground-counting/src/beside-figures-several-measures.ts", 
+tests/test_ticks.py:26
+- "editor.js", 
++ "editor.js", "editor-tabletools-formula-typed-said.js", 
 
 tests/test_twice.py:28
 - read("..", "packages", "ground-sheet", "src", "cells.ts")
