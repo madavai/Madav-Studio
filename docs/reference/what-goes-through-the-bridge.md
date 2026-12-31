@@ -5,9 +5,9 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 
 ## The count
 
-- **593 names** hang on the shared name.
-- **593 are still asked for** by an old script: 584 by their own name, 9 because the name they hang under is. This is what shrinks as the parts move.
-- 508 are still offered by an old script, 79 have moved. Of those that moved, **79 go through the bridge today**.
+- **594 names** hang on the shared name.
+- **594 are still asked for** by an old script: 585 by their own name, 9 because the name they hang under is. This is what shrinks as the parts move.
+- 508 are still offered by an old script, 80 have moved. Of those that moved, **80 go through the bridge today**.
 - 6 are offered by no script: the old page builder or a check writes them.
 
 ## How to read it
@@ -159,6 +159,7 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 | `cutWidgetsPlotWhetherLessMeasure` | moved, was `views/lib/widgets-plot-whether-less-measure.js` | 2: `views/lib/widgets/plot.js`, `workspace.js` |
 | `cutWidgetsTablookTotalsAveragesChanges` | moved, was `views/lib/widgets-tablook-totals-averages-changes.js` | 2: `views/lib/widgets/tablook.js`, `workspace.js` |
 | `cutWidgetsTimesPeriodLine` | moved, was `views/lib/widgets-times-period-line.js` | 2: `views/lib/widgets/times.js`, `workspace.js` |
+| `cutWiredControllersFollowFormula` | moved, was `wired-controllers-follow-formula.js` | 2: `wired.js`, `workspace.js` |
 | `cutWorkingSaidSentences` | moved, was `working-said-sentences.js` | 2: `working.js`, `workspace.js` |
 | `dashfit` | `dashfit.js` | 8: `present/export.js`, `present/pages.js`, `present/paging.js` and 5 more |
 | `dataAgain` | `views/data.js` | 5: `shell/documents.js`, `shell/slides.js`, `shell/versions.js` and 2 more |
