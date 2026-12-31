@@ -18,314 +18,32 @@ A part gets what it uses handed in, so a name the types would refuse can come in
 
 ## The list
 
-**For the one small step the owner decided on 31 December 2026 (decision 87): every row whose last cell says `no step yet`.** Its lines, each tried, stand under "The lines for the one small step".
+The others that stood here were made whole by step 309 (decision 87) and by the third cut of step 43, and stand under "Seen whole again".
 
 | The check | What it no longer holds | The move that caused it | What makes it whole | The step that does it |
 |---|---|---|---|---|
 | `old-studio/tests/test_assist.py` | That the name of the assistant's secret key stands nowhere in the app's frame: the moved speaker is not looked through. | Step 37 | When the rest of the shell has moved and the check reads `packages/ground-words/src/speak.ts` too. | Step 145 |
-| `old-studio/tests/test_away.py` | That a window shuts by the one shared rule: the moved grouping of a dive is not looked through for a rule of its own. | Step 38 | Line 62 also reads `packages/ground-counting/src/dive-grouping-comes-next.ts` for `dive.js`. | no step yet |
-| `old-studio/tests/test_brand.py` | That a slide of a file is found by the presentation's own order and never by a shape's name: the moved names, words and colours are not looked through. | Step 32 | Line 101 also reads `packages/ground-words/src/brand-names-words-colours.ts`. | no step yet |
-| `old-studio/tests/test_canvas.py` | That deleted things of the canvas stay deleted, that some rules stand once and that no sign of money is written in: the canvas's lengths and its rounding are not looked through. | Step 30 | Its reading of the canvas (lines 39, 127 and 392) also takes `guides-units.ts` and `model-rounding.ts` of `packages/ground-figures/src/`, and their made scripts `canvas-guides-units.js` and `canvas-model-rounding.js`. | no step yet |
-| `old-studio/tests/test_canvas.py` | That the canvas's icons and lists are not written a second time inside a function of the table's rules: with `const` it is not seen there, for the check looks for `var`. At the top of the piece it is seen. | Step 43 | Line 43 takes `const` and `let` too. | no step yet |
-| `old-studio/tests/test_canvas.py` | That the reader of a presentation has no forms, plan or icons of its own: the moved names, words and colours of the company are not looked through. | Step 32 | Line 40 also reads `packages/ground-words/src/brand-names-words-colours.ts`. | no step yet |
 | `old-studio/tests/test_canvas.py` | That deleted names of the shell and the show stay deleted: the moved speaker and the show's words are not looked through. | Step 37 | When the rest of the shell and the show has moved and the check reads `speak.ts` and `present-words.ts` of `packages/ground-words/src/` too. | Step 145 |
-| `old-studio/tests/test_cards.py` | That the canvas asks for no old colour of a chart (`q.c2`, `q.a2`): the canvas's lengths and rounding are not looked through. | Step 30 | Line 59 also reads `guides-units.ts` and `model-rounding.ts` of `packages/ground-figures/src/`. | no step yet |
-| `old-studio/tests/test_cards.py` | That a dashboard's engine keeps no look and no docked pane of its own: ten pieces of the chart are not looked through. | Step 34, step 39 and step 40 | Lines 52 and 83 also read `packages/ground-words/src/plot-whether-less-measure.ts` and nine files of `packages/ground-counting/src/`: `beside-figures-several-measures.ts`, `dctl-does-line-pass.ts`, `dctl-press-mark.ts`, `fillmap-name-matched-country.ts`, `goal-borders-change-same.ts`, `lines-let-through-sums.ts`, `noted-period-over-whether.ts`, `tablook-totals-averages-changes.ts` and `times-period-line.ts`. | no step yet |
-| `old-studio/tests/test_cells.py` | That no rule works a whole sheet out by itself: the table's rules are not looked through for it. | Step 43 | Line 125 also takes `RULES`, which the file already has. | no step yet |
-| `old-studio/tests/test_cells.py` | That the grid, the profile, the picks of a formula and the table's cards hold no formula engine, no table's rule and no old limit of their own: the words that left those files are not looked through. | Step 33 and step 34 | Lines 51, 63, 111, 136 and 178 also read `gridsheet-french-spanish.ts`, `profile-findings-facts-said.ts`, `fpicks-functions-do-examples.ts` and `tcards-french-spanish-words.ts` of `packages/ground-words/src/`, each the piece of its own file. | no step yet |
-| `old-studio/tests/test_core_engine.py` | That no second table says which drawer draws which kind, where it stands inside a function of a moved piece: there the made script keeps `const`, and the check looks for `var`. At the top of a piece it is seen, for the bridge writes `var` there. | Step 30, and every move since | Its lines 412 and 891, the searches that begin with `var`, take `const` and `let` too. | no step yet |
 | `old-studio/tests/test_dashreads.py` | That a dashboard is made in one place: the moved speaker is not looked through. | Step 37 | When the rest of the shell has moved and the check reads `packages/ground-words/src/speak.ts` too. | Step 145 |
 | `old-studio/tests/test_deckfile.py` | That the numbers of a downloaded slide's shapes are given by one rule: the show's moved words are not looked through. | Step 37 | When the rest of the show has moved and the check reads `packages/ground-words/src/present-words.ts` too. | Step 127 |
 | `old-studio/tests/test_dlook.py` | That the app's frame never wears a dashboard's theme: the moved speaker is not looked through. | Step 37 | When the rest of the shell has moved and the check reads `packages/ground-words/src/speak.ts` too. | Step 145 |
-| `old-studio/tests/test_doors.py` | That the company's emblem is read and rewritten, never searched as text: the moved names, words and colours are not looked through. | Step 32 | Line 52, the list of what is looked through, also names `packages/ground-words/src/brand-names-words-colours.ts`. | no step yet |
-| `old-studio/tests/test_dsteps.py` | That a step strip is drawn by one rule: a second one in the canvas's lengths or rounding is not seen. | Step 30 | Line 43 also reads `guides-units.ts` and `model-rounding.ts` of `packages/ground-figures/src/`. | no step yet |
-| `old-studio/tests/test_dsteps.py` | That the chart's engine draws and plays nothing of the steps: ten pieces of the chart are not looked through. | Step 34, step 39 and step 40 | Lines 43 and 61 also read `packages/ground-words/src/plot-whether-less-measure.ts` and nine files of `packages/ground-counting/src/`: `beside-figures-several-measures.ts`, `dctl-does-line-pass.ts`, `dctl-press-mark.ts`, `fillmap-name-matched-country.ts`, `goal-borders-change-same.ts`, `lines-let-through-sums.ts`, `noted-period-over-whether.ts`, `tablook-totals-averages-changes.ts` and `times-period-line.ts`, and their made scripts `widgets-plot-whether-less-measure.js` and `widgets-beside-figures-several-measures.js` of `old-studio/templates/views/lib/`. | no step yet |
-| `old-studio/tests/test_eyes.py` | That the list of the eye is not made a second time in the engine: ten pieces of the chart are not looked through. | Step 34, step 39 and step 40 | Line 32 also reads `packages/ground-words/src/plot-whether-less-measure.ts` and nine files of `packages/ground-counting/src/`: `beside-figures-several-measures.ts`, `dctl-does-line-pass.ts`, `dctl-press-mark.ts`, `fillmap-name-matched-country.ts`, `goal-borders-change-same.ts`, `lines-let-through-sums.ts`, `noted-period-over-whether.ts`, `tablook-totals-averages-changes.ts` and `times-period-line.ts`. | no step yet |
 | `old-studio/tests/test_eyes.py` | That the list of the eye is opened by one rule of the shell: the moved speaker is not looked through. | Step 37 | When the rest of the shell has moved and the check reads `packages/ground-words/src/speak.ts` too. | Step 145 |
 | `old-studio/tests/test_filefoot.py` | That deleted words of a file's foot stay deleted: the moved speaker is not looked through. | Step 37 | When the rest of the shell has moved and the check reads `packages/ground-words/src/speak.ts` too. | Step 145 |
-| `old-studio/tests/test_filefoot.py` | That deleted words of a file's foot stay deleted from the company's settings too: the moved names, words and colours are not looked through. | Step 32 | Line 70 also reads `packages/ground-words/src/brand-names-words-colours.ts`. | no step yet |
-| `old-studio/tests/test_frame.py` | That the component's old window (`openPart`) stays deleted: ten pieces of the chart are not looked through. | Step 34, step 39 and step 40 | Line 81 also reads `packages/ground-words/src/plot-whether-less-measure.ts` and nine files of `packages/ground-counting/src/`: `beside-figures-several-measures.ts`, `dctl-does-line-pass.ts`, `dctl-press-mark.ts`, `fillmap-name-matched-country.ts`, `goal-borders-change-same.ts`, `lines-let-through-sums.ts`, `noted-period-over-whether.ts`, `tablook-totals-averages-changes.ts` and `times-period-line.ts`. | no step yet |
 | `old-studio/tests/test_handon.py` | That nobody cuts a dashboard's tab into pages by itself: the moved speaker and the show's words are not looked through. | Step 37 | When the rest of the shell and the show has moved and the check reads `speak.ts` and `present-words.ts` of `packages/ground-words/src/` too. | Step 145 |
 | `old-studio/tests/test_headdraw.py` | That a deleted row of the shell stays deleted: the moved speaker is not looked through. | Step 37 | When the rest of the shell has moved and the check reads `packages/ground-words/src/speak.ts` too. | Step 145 |
 | `old-studio/tests/test_homeplan.py` | That deleted parts of the home stay deleted: the moved speaker is not looked through. | Step 37 | When the rest of the shell has moved and the check reads `packages/ground-words/src/speak.ts` too. | Step 145 |
 | `old-studio/tests/test_join.py` | That what every tab holds is written in one place (`setItem(` with the key of a kept list): the moved speaker is not looked through. | Step 37 | When the rest of the shell has moved and line 28 reads `packages/ground-words/src/speak.ts` too. | Step 145 |
-| `old-studio/tests/test_keptorder.py` | That the sheet's calculator is asked in two places and its two rules of a kept formula stand once: a further one inside the table's rules is not seen. | Step 43 | Line 32 also reads `packages/ground-sheet/src/cells-table-rules.ts` and `cells-cleaners.ts`, and `packages/ground-figures/src/cells-figures-dates.ts`. | no step yet |
 | `old-studio/tests/test_layouts.py` | That the old ways to begin a slide stay deleted: the moved speaker is not looked through. | Step 37 | When the rest of the shell has moved and the check reads `packages/ground-words/src/speak.ts` too. | Step 145 |
 | `old-studio/tests/test_menu.py` | That the old rows of themes stay deleted: the moved speaker is not looked through. | Step 37 | When the rest of the shell has moved and the check reads `packages/ground-words/src/speak.ts` too. | Step 145 |
-| `old-studio/tests/test_merged.py` | That one rule says what a covered cell says: a second one inside the table's rules is not seen. | Step 43 | Line 19 also reads `packages/ground-sheet/src/cells-table-rules.ts` and `cells-cleaners.ts`, and `packages/ground-figures/src/cells-figures-dates.ts`. | no step yet |
-| `old-studio/tests/test_newer.py` | That what is new in a file keeps no set of its own: one in the moved sentences is not seen. | Step 33 | Line 28 also reads `packages/ground-words/src/newer-sentences-three-languages.ts`. | no step yet |
-| `old-studio/tests/test_oldnames.py` | The old short name and the first company's name in a note beside the moved lines. A word the app shows is still seen, for it reaches the made script; a note does not. | Step 30, and every move since | Line 25 lists the parts too, as `tests/test_names.py` does since step 37: `git ls-files . ../packages/*/src/*`. | no step yet |
-| `old-studio/tests/test_opendeck.py` | That the old way to ask for a presentation (`PORTAL.brand.deck`) stays deleted: the moved names, words and colours are not looked through. | Step 32 | Line 35 also reads `packages/ground-words/src/brand-names-words-colours.ts`. | no step yet |
-| `old-studio/tests/test_optrows.py` | That a chart's old rows of options stay deleted: ten pieces of the chart are not looked through. | Step 34, step 39 and step 40 | Line 36 also reads `packages/ground-words/src/plot-whether-less-measure.ts` and nine files of `packages/ground-counting/src/`: `beside-figures-several-measures.ts`, `dctl-does-line-pass.ts`, `dctl-press-mark.ts`, `fillmap-name-matched-country.ts`, `goal-borders-change-same.ts`, `lines-let-through-sums.ts`, `noted-period-over-whether.ts`, `tablook-totals-averages-changes.ts` and `times-period-line.ts`. | no step yet |
-| `old-studio/tests/test_placed.py` | That no drawing puts the unseen mark into a word, which would leave the app with a figure: one piece of the chart is not looked through. | Step 34 | Line 16, the list of what is looked through, also names `packages/ground-words/src/plot-whether-less-measure.ts`. | no step yet |
 | `old-studio/tests/test_portal.py` | That nothing opens a new tab of the browser: the moved speaker is not looked through. | Step 37 | When the rest of the shell has moved and the check reads `packages/ground-words/src/speak.ts` too. | Step 145 |
 | `old-studio/tests/test_presenting.py` | That the show moves by the one rule of touch, and keeps no rest and no spotlight of its own: the show's moved words are not looked through. | Step 37 | When the rest of the show has moved and the check reads `packages/ground-words/src/present-words.ts` too. | Step 127 |
-| `old-studio/tests/test_rails.py` | That the chart's engine makes no rail of its own: ten pieces of the chart are not looked through. | Step 34, step 39 and step 40 | Line 101 also reads `packages/ground-words/src/plot-whether-less-measure.ts` and nine files of `packages/ground-counting/src/`: `beside-figures-several-measures.ts`, `dctl-does-line-pass.ts`, `dctl-press-mark.ts`, `fillmap-name-matched-country.ts`, `goal-borders-change-same.ts`, `lines-let-through-sums.ts`, `noted-period-over-whether.ts`, `tablook-totals-averages-changes.ts` and `times-period-line.ts`. | no step yet |
-| `old-studio/tests/test_sheetface.py` | That the sheet's own file holds no second of seven rules: its moved words are not looked through. | Step 33 | Line 67 also reads `packages/ground-words/src/gridsheet-french-spanish.ts`. | no step yet |
 | `old-studio/tests/test_shrink.py` | That every script of the page can be made short: a made script is let through and stays long. Read and measured, no fault laid in. | Step 30, and every move since | When the page builder that shortens is written again, or it follows a made script. | Step 165 |
-| `old-studio/tests/test_slice.py` | That four cut pieces are on the list of what may never go into a downloaded file: taken off that list, nobody would notice. | Step 34 and step 37 | Line 47 also names `register-json-sentence-patterns-names.js`, `views/lib/kpihost-words.js`, `shell-speak-rules.js` and `present-words-french-spanish.js`. | no step yet |
-| `old-studio/tests/test_slice.py` | That an older way to finish a chart stays deleted: ten pieces of the chart are not looked through. | Step 34, step 39 and step 40 | Line 78 also reads `packages/ground-words/src/plot-whether-less-measure.ts` and nine files of `packages/ground-counting/src/`: `beside-figures-several-measures.ts`, `dctl-does-line-pass.ts`, `dctl-press-mark.ts`, `fillmap-name-matched-country.ts`, `goal-borders-change-same.ts`, `lines-let-through-sums.ts`, `noted-period-over-whether.ts`, `tablook-totals-averages-changes.ts` and `times-period-line.ts`. | no step yet |
 | `old-studio/tests/test_slice.py` | That the show has no second rule for how a dashboard is laid: the show's moved words are not looked through. | Step 37 | When the rest of the show has moved and the check reads `packages/ground-words/src/present-words.ts` too. | Step 127 |
-| `old-studio/tests/test_sourceout.py` | That what leaves a data source is written by the one writer and asks for no filter by itself: its moved words are not looked through. | Step 34 | Lines 23 and 31 also read `sourceout-sentences-french-spanish.ts` and `sourcepaper-sentences-french-spanish.ts` of `packages/ground-words/src/`. | no step yet |
-| `old-studio/tests/test_srctabs.py` | That one rule says what stands beside a file's tab: a second one in the moved rules of a data source is not seen. | Step 39 | Line 60 also reads `packages/ground-counting/src/sources-columns-changes-headings.ts`. | no step yet |
-| `old-studio/tests/test_tables.py` | That one rule draws a chart from a table: a second one in the canvas's lengths or rounding is not seen. | Step 30 | Line 65 also reads `guides-units.ts` and `model-rounding.ts` of `packages/ground-figures/src/`. | no step yet |
-| `old-studio/tests/test_tables.py` | That the chart's engine has no second rule of a drawn table: ten pieces of the chart are not looked through. | Step 34, step 39 and step 40 | Lines 26 and 55 also read `packages/ground-words/src/plot-whether-less-measure.ts` and nine files of `packages/ground-counting/src/`: `beside-figures-several-measures.ts`, `dctl-does-line-pass.ts`, `dctl-press-mark.ts`, `fillmap-name-matched-country.ts`, `goal-borders-change-same.ts`, `lines-let-through-sums.ts`, `noted-period-over-whether.ts`, `tablook-totals-averages-changes.ts` and `times-period-line.ts`, and their made scripts `widgets-plot-whether-less-measure.js` and `widgets-beside-figures-several-measures.js` of `old-studio/templates/views/lib/`. | no step yet |
-| `old-studio/tests/test_tabs.py` | That a new tab of a dashboard is never held aside (`LIVE.newtab`): ten pieces of the chart are not looked through. | Step 34, step 39 and step 40 | Line 29 also reads `packages/ground-words/src/plot-whether-less-measure.ts` and nine files of `packages/ground-counting/src/`: `beside-figures-several-measures.ts`, `dctl-does-line-pass.ts`, `dctl-press-mark.ts`, `fillmap-name-matched-country.ts`, `goal-borders-change-same.ts`, `lines-let-through-sums.ts`, `noted-period-over-whether.ts`, `tablook-totals-averages-changes.ts` and `times-period-line.ts`. | no step yet |
-| `old-studio/tests/test_theme.py` | That ten deleted rules of an older theme stay deleted: the moved names, words and colours are not looked through. | Step 32 | Line 190 also reads `packages/ground-words/src/brand-names-words-colours.ts`. | no step yet |
-| `old-studio/tests/test_ticks.py` | That the old lists of values to tick stay deleted: ten pieces of the chart are not looked through. | Step 34, step 39 and step 40 | Line 26 also reads `packages/ground-words/src/plot-whether-less-measure.ts` and nine files of `packages/ground-counting/src/`: `beside-figures-several-measures.ts`, `dctl-does-line-pass.ts`, `dctl-press-mark.ts`, `fillmap-name-matched-country.ts`, `goal-borders-change-same.ts`, `lines-let-through-sums.ts`, `noted-period-over-whether.ts`, `tablook-totals-averages-changes.ts` and `times-period-line.ts`. | no step yet |
-| `old-studio/tests/test_twice.py` | That a sheet asks the reader's one word for a total, and that one rule says what adds up: a second one inside the table's rules is not seen. | Step 43 | Line 28 also reads `packages/ground-sheet/src/cells-table-rules.ts` and `cells-cleaners.ts`, and `packages/ground-figures/src/cells-figures-dates.ts`. | no step yet |
-| `old-studio/tools/check-datarules.mjs` | That a data rule keeps no list of empty names and no order of its own: one in the moved words is not seen. | Step 32 | Line 17 also reads `packages/ground-words/src/datarules-check-result-said.ts` into `code`. | no step yet |
-| `old-studio/tools/check-exact.mjs` | That the chart's host rounds no figure by a rule of its own: its moved words are not looked through. | Step 34 | Line 70 also reads `packages/ground-words/src/kpihost-words.ts` into `host`. | no step yet |
-| `old-studio/tools/check-figures.mjs` | That the chart's host counts no average by itself: its moved words are not looked through. | Step 34 | Line 43 also reads `packages/ground-words/src/kpihost-words.ts` where it looks for `a[1]++`. | no step yet |
-| `old-studio/tools/check-filters.mjs` | That the rules of a filter do not ask for the chart's host (`kpiHost`): the moved words of a filter are not looked through. | Step 32 | Line 9 also reads `packages/ground-words/src/filters-filter-said-words.ts`. | no step yet |
-| `old-studio/tools/check-grid.mjs` | That a sheet's rows are drawn by one rule: a second one in the sheet's moved words is not counted. | Step 33 | Line 168 also counts `function rowsOf(` in `packages/ground-words/src/gridsheet-french-spanish.ts`. | no step yet |
-| `old-studio/tools/check-history.mjs` | That three old ways of a dashboard's Undo stay deleted (`fxLast`, `state.hist`, and a step kept as one whole text, `backTo(JSON.parse(`): ten pieces of the chart are not looked through. | Step 34, step 39 and step 40 | Lines 76 and 112 also read `packages/ground-words/src/plot-whether-less-measure.ts` and nine files of `packages/ground-counting/src/`: `beside-figures-several-measures.ts`, `dctl-does-line-pass.ts`, `dctl-press-mark.ts`, `fillmap-name-matched-country.ts`, `goal-borders-change-same.ts`, `lines-let-through-sums.ts`, `noted-period-over-whether.ts`, `tablook-totals-averages-changes.ts` and `times-period-line.ts`. | no step yet |
-| `old-studio/tools/check-judge.mjs` | That a business rule compares names by the one shared rule: one of its own in the moved sentence is not seen. | Step 33 | Line 18 also reads `packages/ground-words/src/judge-rule-sentence-read.ts` into `code`. | no step yet |
 | `old-studio/tools/check-judge.mjs` | That no part of the shell asks for the business rules, which are not offered yet: the moved speaker is not looked through. | Step 37 | When the rest of the shell has moved and the check reads `packages/ground-words/src/speak.ts` too. | Step 145 |
-| `old-studio/tools/check-masters.mjs` | That matching names asks the profile what is empty, and never reads a data source's rows itself: a list of its own in the moved sentences is not seen. | Step 33 | Line 16 also reads `packages/ground-words/src/masters-sentences-three-languages.ts` into `code`. | no step yet |
-| `old-studio/tools/check-newer.mjs` | That what is new in a file is told by the shared rules: a rounding, a share or a set of its own in the moved sentences is not seen. | Step 33 | Line 14 also reads `packages/ground-words/src/newer-sentences-three-languages.ts` into `code`. | no step yet |
-| `old-studio/tools/check-panel.mjs` | That what helps over a table's cards makes no field of its own to find a setting: its moved sentences are not looked through. | Step 34 | Line 182 also reads `packages/ground-words/src/tguide-sentences-search-words.ts` where it looks for `h("input"`. | no step yet |
-| `old-studio/tools/check-panel.mjs` | That a table's cards hold two typed figures (`big: "typed"`) and no more: a further one in their moved words is not counted. | Step 34 | Line 121 also counts in `packages/ground-words/src/tcards-french-spanish-words.ts`. | no step yet |
-| `old-studio/tools/check-parts.mjs` | That the app's own download writes its rows without a number: the moved words of the chart's host are not looked through. | Step 34 | Line 143 also reads `packages/ground-words/src/kpihost-words.ts` where it looks for `<row r=`. | no step yet |
-| `old-studio/tools/check-sources.mjs` | That a data source's places are walked by one walk: a second walk in the moved rules is not counted. | Step 39 | Line 651 also reads `packages/ground-counting/src/sources-columns-changes-headings.ts` into `src9`. | no step yet |
-| `old-studio/tests/test_canvas.py` | That the editing screen writes no colour, no sign of money, no unit, no style of a table and no second rule of a table's figures or of the lines that things meet: the moved words of a table's formula are not looked through. | Step 44 | Where lines 95, 155, 369, 431 and 468 read `editor.js`, they also read `editor-tabletools-formula-typed-said.js`. | no step yet |
-| `old-studio/tests/test_cards.py` | That a thing's cards, its brush and its rows of look are made in one place on the editing screen: the moved words of a table's formula are not looked through. | Step 44 | Line 28 also reads `editor-tabletools-formula-typed-said.js`. | no step yet |
-| `old-studio/tests/test_dlook.py` | That a table's file on the editing screen never names the rule of a dashboard's look: the moved words of a table's formula are not looked through. | Step 44 | Line 47 also looks at `editor-tabletools-formula-typed-said.js`. | no step yet |
-| `old-studio/tests/test_dsteps.py` | That the steps are written once on the editing screen: a second writing in the moved words of a table's formula is not seen. | Step 44 | Line 61 also reads `editor-tabletools-formula-typed-said.js`. | no step yet |
-| `old-studio/tests/test_frame.py` | That the old names of the deleted frame stay deleted from the editing screen: the moved words of a table's formula are not looked through. | Step 44 | Its list of texts (`sources`) also takes `editor-tabletools-formula-typed-said.js`. | no step yet |
-| `old-studio/tests/test_icons.py` | That the editing screen keeps no list of icons of its own: the moved words of a table's formula are not looked through. | Step 44 | Line 86 also looks at `editor-tabletools-formula-typed-said.js`. | no step yet |
-| `old-studio/tests/test_menu.py` | That the old rows of themes stay deleted from the editing screen: the moved words of a table's formula are not looked through. | Step 44 | Line 69 also reads `editor-tabletools-formula-typed-said.js`, into `ed` and into `whole`. | no step yet |
-| `old-studio/tests/test_motion.py` | That the card Motion and the card of a click are made once: a second one in the moved words of a table's formula is not counted. | Step 44 | Line 91 also reads `editor-tabletools-formula-typed-said.js`. | no step yet |
-| `old-studio/tests/test_optrows.py` | That a chart's old rows of options stay deleted from the editing screen: the moved words of a table's formula are not looked through. | Step 44 | Line 36 also reads `editor-tabletools-formula-typed-said.js`. | no step yet |
-| `old-studio/tests/test_tables.py` | That one rule draws and lays a table on a slide and on a dashboard: a second one in the moved words of a table's formula is not seen. | Step 44 | Lines 29 and 44 also read `editor-tabletools-formula-typed-said.js`. | no step yet |
-| `old-studio/tests/test_ticks.py` | That the old lists of values to tick stay deleted from the editing screen: the moved words of a table's formula are not looked through. | Step 44 | Line 26 also reads `editor-tabletools-formula-typed-said.js`. | no step yet |
 
-Where a check looks for `var`, a `=` or a function with the names it is given, it reads the made script of the piece beside the part's file: a `.ts` writes types and `const`.
+Where a check looks for `var`, a `=`, a word between quotes, `new Set()`, an index (`a[1]`), a name after a point, a function's name with its bracket or what stands before `===`, it reads the made script of the piece beside the part's file: a `.ts` also writes types, `const`, single quotes, `x!.`, `function f<T>(` and a cast.
+The other way round, a made script writes `€` as `\u20AC` and sets a short function on several lines. So a check for a sign, or for a line as it is written, reads the part's file too.
 The step of a row of the shell or the show follows the decision of the reviewer of step 37 (31 December 2026): whole when the rest has moved. No step says it yet: who builds step 127 or step 145 looks here.
-
-## The lines for the one small step
-
-40 checks, 59 places, as they stand on `main` at `8d8a49f`. Every path stands in `old-studio/`. In the line named, the words after `-` become the words after `+`; nothing else changes. This part goes with its rows.
-Tried on 31 December 2026, through the bridge and with the page built: with the fault laid in, the check as it is stays green, and with its new line it is red; with the new lines and no fault it is green. With all of them in and no fault, every unit test file named here is green from its first to its last test, and so is every program.
-
-```diff
-tools/check-datarules.mjs:17
-- code = SRC.replace
-+ code = (SRC + read("..", "packages", "ground-words", "src", "datarules-check-result-said.ts")).replace
-
-tools/check-exact.mjs:70
-- "kpihost.js")
-+ "kpihost.js") + read("..", "packages", "ground-words", "src", "kpihost-words.ts")
-
-tools/check-figures.mjs:43
-- !/a\[1\]\+\+/.test(kh)
-+ !/a\[1\]\+\+/.test(kh + read("..", "packages", "ground-words", "src", "kpihost-words.ts"))
-
-tools/check-filters.mjs:9
-- read("filters.js")
-+ (read("filters.js") + read("../../packages/ground-words/src/filters-filter-said-words.ts"))
-
-tools/check-grid.mjs:168
-- (SRC + SHEET).split("function rowsOf(")
-+ (SRC + SHEET + read("..", "packages", "ground-words", "src", "gridsheet-french-spanish.ts")).split("function rowsOf(")
-
-tools/check-history.mjs:76
-- script("views/lib/widgets.js")
-+ script("views/lib/widgets.js") + script("../../packages/ground-words/src/plot-whether-less-measure.ts") + script("../../packages/ground-counting/src/beside-figures-several-measures.ts")
-tools/check-history.mjs:112
-- script("views/lib/widgets.js")
-+ script("views/lib/widgets.js") + script("../../packages/ground-words/src/plot-whether-less-measure.ts") + script("../../packages/ground-counting/src/beside-figures-several-measures.ts")
-
-tools/check-judge.mjs:18
-- code = SRC.replace
-+ code = (SRC + read("..", "packages", "ground-words", "src", "judge-rule-sentence-read.ts")).replace
-
-tools/check-masters.mjs:16
-- code = SRC.replace
-+ code = (SRC + read("..", "packages", "ground-words", "src", "masters-sentences-three-languages.ts")).replace
-
-tools/check-newer.mjs:14
-- code = SRC.replace
-+ code = (SRC + read("..", "packages", "ground-words", "src", "newer-sentences-three-languages.ts")).replace
-
-tools/check-panel.mjs:121
-- T(...f.split("/")).split(k)
-+ (T(...f.split("/")) + (f === "tcards.js" ? T("..", "..", "packages", "ground-words", "src", "tcards-french-spanish-words.ts") : "")).split(k)
-tools/check-panel.mjs:182
-- !/h\("input"/.test(T("tguide.js"))
-+ !/h\("input"/.test(T("tguide.js") + T("..", "..", "packages", "ground-words", "src", "tguide-sentences-search-words.ts"))
-
-tools/check-parts.mjs:143
-- !/<row r=/.test(kh)
-+ !/<row r=/.test(kh + fs.readFileSync(path.join(ROOT, "..", "packages", "ground-words", "src", "kpihost-words.ts"), "utf8"))
-
-tools/check-sources.mjs:651
-- "templates", "sources.js"), "utf8");
-+ "templates", "sources.js"), "utf8") + fs.readFileSync(path.join(ROOT, "..", "packages", "ground-counting", "src", "sources-columns-changes-headings.ts"), "utf8");
-
-tests/test_away.py:62
-- read("templates", *p.split("/"))
-+ read("templates", *p.split("/")) + (read("..", "packages", "ground-counting", "src", "dive-grouping-comes-next.ts") if p == "dive.js" else "")
-
-tests/test_brand.py:101
-- "brand.js"), encoding="utf-8").read()
-+ "brand.js"), encoding="utf-8").read() + io.open(os.path.join(ROOT, "..", "packages", "ground-words", "src", "brand-names-words-colours.ts"), encoding="utf-8").read()
-
-tests/test_canvas.py:39
-- parts.read("canvas.js")
-+ parts.read("canvas.js") + parts.read("../../packages/ground-figures/src/guides-units.ts") + parts.read("../../packages/ground-figures/src/model-rounding.ts") + parts.read("canvas-guides-units.js") + parts.read("canvas-model-rounding.js")
-tests/test_canvas.py:40
-- (TEMPLATES / "brand.js").read_text(encoding="utf-8")
-+ (TEMPLATES / "brand.js").read_text(encoding="utf-8") + (ROOT.parent / "packages" / "ground-words" / "src" / "brand-names-words-colours.ts").read_text(encoding="utf-8")
-tests/test_canvas.py:43
-- \bvar %s = 
-+ \b(?:var|let|const) %s = 
-tests/test_canvas.py:127
-- parts.read("canvas.js")
-+ parts.read("canvas.js") + parts.read("../../packages/ground-figures/src/guides-units.ts") + parts.read("../../packages/ground-figures/src/model-rounding.ts") + parts.read("canvas-guides-units.js") + parts.read("canvas-model-rounding.js")
-tests/test_canvas.py:392
-- parts.read("canvas.js")
-+ parts.read("canvas.js") + parts.read("../../packages/ground-figures/src/guides-units.ts") + parts.read("../../packages/ground-figures/src/model-rounding.ts") + parts.read("canvas-guides-units.js") + parts.read("canvas-model-rounding.js")
-
-tests/test_cards.py:52
-- parts.read("views/lib/widgets.js")
-+ parts.read("views/lib/widgets.js") + parts.read("../../packages/ground-words/src/plot-whether-less-measure.ts") + parts.read("../../packages/ground-counting/src/beside-figures-several-measures.ts")
-tests/test_cards.py:59
-- parts.read("cells-table-rules.js")
-+ parts.read("cells-table-rules.js") + parts.read("../../packages/ground-figures/src/guides-units.ts") + parts.read("../../packages/ground-figures/src/model-rounding.ts")
-tests/test_cards.py:83
-- parts.read("views/lib/widgets.js")
-+ parts.read("views/lib/widgets.js") + parts.read("../../packages/ground-words/src/plot-whether-less-measure.ts") + parts.read("../../packages/ground-counting/src/beside-figures-several-measures.ts")
-
-tests/test_cells.py:51
-- "templates/profile.js")
-+ "templates/profile.js", "../packages/ground-words/src/gridsheet-french-spanish.ts", "../packages/ground-words/src/profile-findings-facts-said.ts")
-tests/test_cells.py:63
-- "templates/gridsheet.js")
-+ "templates/gridsheet.js", "../packages/ground-words/src/gridsheet-french-spanish.ts")
-tests/test_cells.py:111
-- "templates/gridsheet.js", 
-+ "templates/gridsheet.js", "../packages/ground-words/src/gridsheet-french-spanish.ts", 
-tests/test_cells.py:125
-- + SHEET
-+ + SHEET + RULES
-tests/test_cells.py:136
-- code(read("templates", "fpicks.js"))
-+ code(read("templates", "fpicks.js") + read("..", "packages", "ground-words", "src", "fpicks-functions-do-examples.ts"))
-tests/test_cells.py:178
-- code(read("templates", "tcards.js"))
-+ code(read("templates", "tcards.js") + read("..", "packages", "ground-words", "src", "tcards-french-spanish-words.ts"))
-
-tests/test_core_engine.py:412
-- \bvar KINDS
-+ \b(?:var|let|const) KINDS
-tests/test_core_engine.py:891
-- \bvar DRAW
-+ \b(?:var|let|const) DRAW
-
-tests/test_doors.py:52
-- ("templates", "brand.js"))
-+ ("templates", "brand.js"), ("..", "packages", "ground-words", "src", "brand-names-words-colours.ts"))
-
-tests/test_dsteps.py:43
-- parts.read("views/lib/widgets.js")
-+ parts.read("views/lib/widgets.js") + parts.read("../../packages/ground-words/src/plot-whether-less-measure.ts") + parts.read("../../packages/ground-counting/src/beside-figures-several-measures.ts") + parts.read("views/lib/widgets-plot-whether-less-measure.js") + parts.read("views/lib/widgets-beside-figures-several-measures.js")
-tests/test_dsteps.py:43
-- parts.read("cells-table-rules.js")
-+ parts.read("cells-table-rules.js") + parts.read("../../packages/ground-figures/src/guides-units.ts") + parts.read("../../packages/ground-figures/src/model-rounding.ts")
-
-tests/test_eyes.py:32
-- parts.read("views/lib/widgets.js")
-+ parts.read("views/lib/widgets.js") + parts.read("../../packages/ground-words/src/plot-whether-less-measure.ts") + parts.read("../../packages/ground-counting/src/beside-figures-several-measures.ts")
-
-tests/test_filefoot.py:70
-- ("brand.js", read("templates", "brand.js"))
-+ ("brand.js", read("templates", "brand.js") + read("..", "packages", "ground-words", "src", "brand-names-words-colours.ts"))
-
-tests/test_frame.py:81
-- "editor.js")}
-+ "editor.js")}; texts["views/lib/widgets.js"] += parts.read("../../packages/ground-words/src/plot-whether-less-measure.ts") + parts.read("../../packages/ground-counting/src/beside-figures-several-measures.ts")
-
-tests/test_keptorder.py:32
-- read("..", "packages", "ground-sheet", "src", "cells.ts")
-+ read("..", "packages", "ground-sheet", "src", "cells.ts") + read("..", "packages", "ground-sheet", "src", "cells-table-rules.ts") + read("..", "packages", "ground-sheet", "src", "cells-cleaners.ts") + read("..", "packages", "ground-figures", "src", "cells-figures-dates.ts")
-
-tests/test_merged.py:19
-- ROOT.parent / "packages" / "ground-sheet" / "src" / "cells.ts"))
-+ *(ROOT.parent / "packages" / p for p in ("ground-sheet/src/cells.ts", "ground-sheet/src/cells-table-rules.ts", "ground-sheet/src/cells-cleaners.ts", "ground-figures/src/cells-figures-dates.ts"))))
-
-tests/test_newer.py:28
-- read("templates", "newer.js").splitlines()
-+ (read("templates", "newer.js") + read("..", "packages", "ground-words", "src", "newer-sentences-three-languages.ts")).splitlines()
-
-tests/test_oldnames.py:25
-- "ls-files"]
-+ "ls-files", ".", "../packages/*/src/*"]
-
-tests/test_opendeck.py:35
-- read("templates", "brand.js")
-+ read("templates", "brand.js") + read("..", "packages", "ground-words", "src", "brand-names-words-colours.ts")
-
-tests/test_optrows.py:36
-- "views/lib/widgets.js", 
-+ "views/lib/widgets.js", "../../packages/ground-words/src/plot-whether-less-measure.ts", "../../packages/ground-counting/src/beside-figures-several-measures.ts", 
-
-tests/test_placed.py:16
-- DRAWS = ["templates/viewer.js"]
-+ DRAWS = ["templates/viewer.js", "../packages/ground-words/src/plot-whether-less-measure.ts"]
-
-tests/test_rails.py:101
-- parts.read("views/lib/widgets.js")
-+ parts.read("views/lib/widgets.js") + parts.read("../../packages/ground-words/src/plot-whether-less-measure.ts") + parts.read("../../packages/ground-counting/src/beside-figures-several-measures.ts")
-
-tests/test_sheetface.py:67
-- sheet, "a second
-+ sheet + text("..", "packages", "ground-words", "src", "gridsheet-french-spanish.ts"), "a second
-
-tests/test_slice.py:47
-- "register-descriptions.js", 
-+ "register-descriptions.js", "register-json-sentence-patterns-names.js", "views/lib/kpihost-words.js", "shell-speak-rules.js", "present-words-french-spanish.js", 
-tests/test_slice.py:78
-- widgets, "the finished
-+ widgets + parts.read("../../packages/ground-words/src/plot-whether-less-measure.ts") + parts.read("../../packages/ground-counting/src/beside-figures-several-measures.ts"), "the finished
-
-tests/test_sourceout.py:23
-- name, out)
-+ name, out + read("..", "..", "packages", "ground-words", "src", "sourceout-sentences-french-spanish.ts"))
-tests/test_sourceout.py:31
-- read("sourcepaper.js"), r
-+ read("sourcepaper.js") + "".join(read("..", "..", "packages", "ground-words", "src", f) for f in ("sourceout-sentences-french-spanish.ts", "sourcepaper-sentences-french-spanish.ts")), r
-
-tests/test_srctabs.py:60
-- read("templates", "sources.js")
-+ read("templates", "sources.js") + read("..", "packages", "ground-counting", "src", "sources-columns-changes-headings.ts")
-
-tests/test_tables.py:26
-- parts.read("views/lib/widgets.js")
-+ parts.read("views/lib/widgets.js") + parts.read("../../packages/ground-words/src/plot-whether-less-measure.ts") + parts.read("../../packages/ground-counting/src/beside-figures-several-measures.ts") + parts.read("views/lib/widgets-plot-whether-less-measure.js") + parts.read("views/lib/widgets-beside-figures-several-measures.js")
-tests/test_tables.py:55
-- parts.read("views/lib/widgets.js")
-+ parts.read("views/lib/widgets.js") + parts.read("../../packages/ground-words/src/plot-whether-less-measure.ts") + parts.read("../../packages/ground-counting/src/beside-figures-several-measures.ts") + parts.read("views/lib/widgets-plot-whether-less-measure.js") + parts.read("views/lib/widgets-beside-figures-several-measures.js")
-tests/test_tables.py:65
-- parts.read("cells-table-rules.js")
-+ parts.read("cells-table-rules.js") + parts.read("../../packages/ground-figures/src/guides-units.ts") + parts.read("../../packages/ground-figures/src/model-rounding.ts")
-
-tests/test_tabs.py:29
-- eng, "a new
-+ eng + parts.read("../../packages/ground-words/src/plot-whether-less-measure.ts") + parts.read("../../packages/ground-counting/src/beside-figures-several-measures.ts"), "a new
-
-tests/test_theme.py:190
-- (ROOT / "templates" / "brand.js").read_text(encoding="utf-8")
-+ (ROOT / "templates" / "brand.js").read_text(encoding="utf-8") + (ROOT.parent / "packages" / "ground-words" / "src" / "brand-names-words-colours.ts").read_text(encoding="utf-8")
-
-tests/test_ticks.py:26
-- "views/lib/widgets.js", 
-+ "views/lib/widgets.js", "../../packages/ground-words/src/plot-whether-less-measure.ts", "../../packages/ground-counting/src/beside-figures-several-measures.ts", 
-
-tests/test_twice.py:28
-- read("..", "packages", "ground-sheet", "src", "cells.ts")
-+ read("..", "packages", "ground-sheet", "src", "cells.ts") + read("..", "packages", "ground-sheet", "src", "cells-table-rules.ts") + read("..", "packages", "ground-sheet", "src", "cells-cleaners.ts") + read("..", "packages", "ground-figures", "src", "cells-figures-dates.ts")
-```
 
 ## Held by another check now
 
@@ -333,10 +51,10 @@ These old checks look at less too, and the fault is seen elsewhere. They are not
 
 | The check | What it no longer sees | Step | What sees it now |
 |---|---|---|---|
-| `check-board.mjs`, `check-datarules.mjs`, `check-fhow.mjs`, `check-figs.mjs`, `check-filters.mjs`, `check-handle.mjs`, `check-judge.mjs`, `check-masters.mjs`, `check-newer.mjs`, `check-pivot.mjs`, `check-profile.mjs` | That the piece asks for no page, no store, no clock and no chance: they read the old file alone (the word `kpiHost` of `check-filters.mjs` stands on the list) | 32 and 33 | `packages/ground-words/test/values-alone.test.ts` |
+| `check-board.mjs`, `check-datarules.mjs`, `check-fhow.mjs`, `check-figs.mjs`, `check-filters.mjs`, `check-handle.mjs`, `check-judge.mjs`, `check-masters.mjs`, `check-newer.mjs`, `check-pivot.mjs`, `check-profile.mjs` | That the piece asks for no page, no store, no clock and no chance: they read the old file alone (for the word `kpiHost`, `check-filters.mjs` is whole again since step 309) | 32 and 33 | `packages/ground-words/test/values-alone.test.ts` |
 | `test_cells.py`, lines 136, 227 and 287 | That the picks of a formula ask for no store, that the sheet asks late for its neighbours, and that the table's rules stand once | 33 and 43 | The same test of the words, `packages/ground-sheet/test/cells-table-rules.test.ts` (no page, no shared name), and `test_core_engine.py` |
 | `check-history.mjs`, `test_cards.py`, `test_menu.py`, `test_optrows.py` line 39 | A second stack of Undo, a second rule of a look (`boxStyle`, `lookRead`, `lookWrite`), a second list of themes (`thDrop`), a list of a chart's forms of its own (`wg-fpop`) | 30, 34, 37 and 39 | `test_core_engine.py`, which reads the made scripts |
-| `test_frame.py`, its old names (`portal.studio` and the others) | That they stay deleted from the moved pieces | 34, 37 and 39 | The same file's check of the built page |
+| `test_frame.py`, its old names (`portal.studio` and the others) | That they stay deleted from the moved pieces | 34, 37, 39 and 44 | The same file's check of the built page |
 | `test_chartforms.py`, line 32 | That the map's rules ask for no store, no page and no clock | 40 | `packages/ground-counting/test/values-alone.test.ts` |
 
 ## Seen whole again
@@ -351,9 +69,58 @@ Named before as holding less, and looked at again on 31 December 2026:
 | `test_filefoot.py` for the register, `test_slice.py` for the switchboard | 57 | planted |
 | `test_example_rows.py` | 57 | read: none of the 117 names a note tells a person to press stands in the moved words alone |
 | `check-cells.mjs` | 43, whole since its second cut | planted |
+| `test_canvas.py` line 43, `test_cells.py` lines 125 and 131, `test_keptorder.py`, `test_merged.py`, `test_twice.py`, for the table's rules | 43, whole since its third cut | planted |
 | `test_blocks.py`, `check-dive.mjs` | 38 | planted |
-| `check-exact.mjs` | 31 | planted: for the lines of step 31; for step 34 it stands on the list |
+| `check-exact.mjs` | 31 | planted: for the lines of step 31; for step 34 see below |
 | `test_names.py` | 37 | planted: it reads every file of `packages/*/src/` |
+
+### Made whole by step 309
+
+On 31 December 2026, 41 old checks. In each line named, the check also reads the piece that had left its file. Each was tried through the bridge with the page built: red with a fault laid into the piece, green without one, with the same count of right answers as before. A reviewer who did not write the lines decided each. Whole for the moves named here: some of them still stand on the list for another one.
+
+| The check | The moves | Where it reads the piece again |
+|---|---|---|
+| `test_away.py` | 38 | line 62 |
+| `test_brand.py` | 32 | line 101 |
+| `test_canvas.py` | 30, 32 and 44 | lines 39, 40, 96, 127, 155, 369, 392, 431 and 468 |
+| `test_cards.py` | 30, 34, 39, 40 and 44 | lines 28, 52, 59 and 83 |
+| `test_cells.py` | 33 and 34 | lines 51, 63, 111, 136 and 178 |
+| `test_core_engine.py` | 30, and every move since | lines 412 and 891 |
+| `test_dlook.py` | 44 | line 45 |
+| `test_doors.py` | 32 | line 52 |
+| `test_dsteps.py` | 30, 34, 39, 40 and 44 | lines 43 and 61 |
+| `test_eyes.py` | 34, 39 and 40 | line 32 |
+| `test_filefoot.py` | 32 | line 70 |
+| `test_frame.py` | 34, 39 and 40 | line 81 |
+| `test_icons.py` | 44 | line 83 |
+| `test_menu.py` | 44 | line 69 |
+| `test_motion.py` | 44 | line 91 |
+| `test_newer.py` | 33 | line 28 |
+| `test_oldnames.py` | 30, and every move since | line 25 |
+| `test_opendeck.py` | 32 | line 35 |
+| `test_optrows.py` | 34, 39, 40 and 44 | line 36 |
+| `test_placed.py` | 34 | line 16 |
+| `test_rails.py` | 34, 39 and 40 | line 101 |
+| `test_sheetface.py` | 33 | line 67 |
+| `test_slice.py` | 34, 37, 39 and 40 | lines 47 and 78 |
+| `test_sourceout.py` | 34 | lines 23 and 31 |
+| `test_srctabs.py` | 39 | line 80, which step 44 had already changed |
+| `test_tables.py` | 30, 34, 39, 40 and 44 | lines 26, 29, 44, 55 and 65 |
+| `test_tabs.py` | 34, 39 and 40 | line 29 |
+| `test_theme.py` | 32 | line 190 |
+| `test_ticks.py` | 34, 39, 40 and 44 | line 26 |
+| `check-datarules.mjs` | 32 | line 17 |
+| `check-exact.mjs` | 34 | line 70 |
+| `check-figures.mjs` | 34 | line 43 |
+| `check-filters.mjs` | 32 | line 9 |
+| `check-grid.mjs` | 33 | line 168 |
+| `check-history.mjs` | 34, 39 and 40 | lines 76 and 112 |
+| `check-judge.mjs` | 33 | line 18 |
+| `check-masters.mjs` | 33 | line 16 |
+| `check-newer.mjs` | 33 | line 14 |
+| `check-panel.mjs` | 34 | lines 121 and 182 |
+| `check-parts.mjs` | 34 | line 143 |
+| `check-sources.mjs` | 39 | line 651 |
 
 ## How the list was made
 

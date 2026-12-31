@@ -49,7 +49,7 @@ class Emblem(unittest.TestCase):
         self.assertIn("PORTAL.filelook.logoSrc(x.src) : \"\"; }", themes)
 
     def test_no_search_for_bad_words_stands_in_for_the_rule(self):
-        for name in (("functions", "api", "store.js"), ("templates", "brand.js")):
+        for name in (("functions", "api", "store.js"), ("templates", "brand.js"), ("..", "packages", "ground-words", "src", "brand-names-words-colours.ts")):
             text = read(*name)
             self.assertNotIn("<script[\\s\\S]*?<\\/script", text, "%s: the emblem is read and rewritten, never searched" % name[-1])
         self.assertRegex(read("templates", "brand.js"), r"function clean\(svg\) \{ return emClean\(svg\); \}")

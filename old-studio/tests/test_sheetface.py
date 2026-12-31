@@ -64,7 +64,7 @@ class SheetFace(unittest.TestCase):
         self.assertNotIn("function sheetEdit(", grid)
         for one in ("rowsOf", "headCell", "headSet", "filterList", "edgeDrag", "dropMark", "field"):
             self.assertEqual(len(re.findall(r"function %s\(" % one, grid)), 1)
-            self.assertNotIn("function %s(" % one, sheet, "a second %s in the sheet's own file" % one)
+            self.assertNotIn("function %s(" % one, sheet + text("..", "packages", "ground-words", "src", "gridsheet-french-spanish.ts") + text("templates", "gridsheet-french-spanish.js"), "a second %s in the sheet's own file" % one)
 
     def test_no_file_carries_the_rules(self):
         from engine.build import slice as playing

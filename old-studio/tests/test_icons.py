@@ -80,7 +80,7 @@ class IconPicker(unittest.TestCase):
         """No place keeps a gallery of icons of its own: the editing screen, the band and the home go through PORTAL.icons (the format
         ribbon's Insert, which no page showed, was swept out by plan step D4: the ribbon chooses no icon)."""
         for f in ("editor.js", "views/home.js"):      # the format ribbon is deleted since plan step OL2
-            t = parts.read(f)
+            t = parts.read(f) + (parts.read("editor-tabletools-formula-typed-said.js") if f == "editor.js" else "")
             if True:
                 self.assertIn("icons.open(", t.replace("IC_.open(", "icons.open(").replace("I.open(", "icons.open("), f)
             self.assertNotRegex(t, r"\bICON_NAMES\b|\bC\.ICONS\b|\bCV\.ICONS\b", f)

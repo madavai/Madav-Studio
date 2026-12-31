@@ -36,8 +36,8 @@ class Canvas(unittest.TestCase):
         """The shapes' families, the arrowheads, the limits and the buttons' drawings are the canvas's; the format ribbon reads them
         there; the icons are the one icon picker's (templates/icons.js, step S11c), never a gallery of the canvas or the ribbon. a presentation program's forms (`preset`), a shape's outline (`geom`) and numbers as Python writes them are the
         canvas's; the page's reader of a slide reads them there. Nothing is written twice."""
-        canvas = parts.read("canvas.js")
-        brand = (TEMPLATES / "brand.js").read_text(encoding="utf-8")
+        canvas = parts.read("canvas.js"); self.assertNotRegex(parts.read("../../packages/ground-figures/src/guides-units.ts") + parts.read("../../packages/ground-figures/src/model-rounding.ts") + parts.read("canvas-guides-units.js") + parts.read("canvas-model-rounding.js"), r"\b(?:var|let|const) (?:ICONS|ICON_NAMES) = ")
+        brand = (TEMPLATES / "brand.js").read_text(encoding="utf-8") + (ROOT.parent / "packages" / "ground-words" / "src" / "brand-names-words-colours.ts").read_text(encoding="utf-8")
         shell = parts.read("shell.js")
         for name in ("ICONS", "ICON_NAMES"):
             self.assertNotRegex(canvas + (TEMPLATES / "cells-table-rules.js").read_text(encoding="utf-8") + (TEMPLATES / "cells-app-alone.js").read_text(encoding="utf-8"), r"\b(?:var|let|const) %s = " % name, name)
@@ -93,7 +93,7 @@ class Canvas(unittest.TestCase):
         css = (TEMPLATES / "shell.css").read_text(encoding="utf-8")
         self.assertIn("/* ---- the editing screen (templates/editor.js", css)
         for f in ("editor.js", "panel.js"):
-            js = parts.read(f)
+            js = parts.read(f) + (parts.read("editor-tabletools-formula-typed-said.js") if f == "editor.js" else "")
             self.assertEqual(sorted(set(re.findall(r"#[0-9A-Fa-f]{6}\b", js)) - {"#FFFFFF"}), [], f)
             self.assertNotRegex(js, "|".join(WORDS) + r"|Focus\.pptx", f)
 
@@ -124,7 +124,7 @@ class Canvas(unittest.TestCase):
         the New slide window and the seven layouts are out of the codebase; the theme is the shell's one dropdown; the description pane
         reads a description pasted as people paste it, and its folder is handed on (a comment had swallowed `into`)."""
         app = parts.read("shell.js")
-        canvas = parts.read("canvas.js")
+        canvas = parts.read("canvas.js") + parts.read("../../packages/ground-figures/src/guides-units.ts") + parts.read("../../packages/ground-figures/src/model-rounding.ts") + parts.read("canvas-guides-units.js") + parts.read("canvas-model-rounding.js")
         home = (TEMPLATES / "views" / "home.js").read_text(encoding="utf-8")
         assist = (TEMPLATES / "assist.js").read_text(encoding="utf-8")
         for gone in ('id: "ns-win"', '"ns-layouts"', '"slide-make"', "C.LAYOUTS", "C.sampled(", "C.layout("):
@@ -152,7 +152,7 @@ class Canvas(unittest.TestCase):
         self.assertIn("function snap(d)", code)
         self.assertNotRegex(code, r"\b(themes?|slides?|canvas|decks?|shapes?|logo|tables?|title|document|window|PORTAL)\b")
         self.assertEqual(re.findall(r"#[0-9A-Fa-f]{6}\b", code), [])
-        editor = parts.read("editor.js")
+        editor = parts.read("editor.js") + parts.read("editor-tabletools-formula-typed-said.js")
         self.assertGreaterEqual(editor.count("C.snap("), 4)          # a place drawn, a move, one thing sized, several sized as one
         self.assertNotRegex(editor, r"function (lines|meet|guides)\(")   # the screen's former rule of its own is gone
 
@@ -366,7 +366,7 @@ class Canvas(unittest.TestCase):
         self.assertNotIn("tableStyleId", pptx)                                           # the cells' own properties, never a named table style
         for name in ("firstRow", "lastRow", "firstCol", "lastCol", "bandRow", "bandCol", "lnL", "lnR", "lnT", "lnB", "gradFill"):
             self.assertIn(name, pptx)
-        editor = parts.read("editor.js")
+        editor = parts.read("editor.js") + parts.read("editor-tabletools-formula-typed-said.js")
         # (step TE4a) the editing screen's own gallery and look cards are deleted: a table's cards are the one set of every table (templates/tcards.js),
         # whose gallery is drawn from the one engine's list of styles by its own answer of how a cell is drawn
         self.assertNotIn("C.tlook(", editor); self.assertNotIn("C.TSTYLES", editor)
@@ -389,7 +389,7 @@ class Canvas(unittest.TestCase):
         by value (`tlook`); the renderer, the presentation writer and the editing screen read them there. What a fill writes and the
         order a sort gives are two rules on plain words (`series`, the app's alone, and `order`), that name nothing of slides, themes
         or tables, so any other grid of words can ask them. No rule types a currency's sign: the app's one rule gives it."""
-        canvas = parts.read("canvas.js")
+        canvas = parts.read("canvas.js") + parts.read("../../packages/ground-figures/src/guides-units.ts") + parts.read("../../packages/ground-figures/src/model-rounding.ts") + parts.read("canvas-guides-units.js") + parts.read("canvas-model-rounding.js")
         i = canvas.index("function seriesOf(d)")
         j = canvas.index("G.PORTAL.canvas.series = seriesOf;", i)
         self.assertNotIn("/*>app*/", canvas[canvas.rindex("/*app<*/", 0, i):j])      # the fill is the app's alone, as `snap` and `join` are
@@ -428,7 +428,7 @@ class Canvas(unittest.TestCase):
         for name in ('vert="vert270"', 'vert="vert"', "buAutoNum", "buChar", "marL"):   # direction, lists and margins as the presentation format's own
             self.assertIn(name, pptx)
         self.assertNotIn(".bar", pptx[pptx.index("    function table(q) {"):pptx.index("    function table(q) {") + 9000])      # data bars have no twin there
-        editor = parts.read("editor.js")
+        editor = parts.read("editor.js") + parts.read("editor-tabletools-formula-typed-said.js") + parts.read("../../packages/ground-formulas/src/tabletools-formula-typed-said.ts")
         for call in ("C.series(", "C.tsay(", "C.tbody("):
             self.assertIn(call, editor, call)
         self.assertNotIn("C.order(", editor)                                             # (step TE4a) a sort is the one engine's act, asked through the screen's one act on a table
@@ -465,7 +465,7 @@ class Canvas(unittest.TestCase):
         for name in ("export function unit(name", "export function inUnit(v", "export function ofUnit(f"):
             self.assertIn(name, code)
         self.assertNotRegex(code, r"\b(themes?|slides?|canvas|decks?|shapes?|logo|tables?|title|document|window|PORTAL|ruler)\b")
-        editor = parts.read("editor.js")
+        editor = parts.read("editor.js") + parts.read("editor-tabletools-formula-typed-said.js")
         for call in ("C.unit(", "C.inUnit(", "C.ofUnit("):
             self.assertIn(call, editor, call)
         self.assertNotRegex(editor, r'\+ " in"')                         # no length is said in inches by a script of its own

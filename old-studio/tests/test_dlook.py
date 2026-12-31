@@ -42,7 +42,7 @@ class DashLook(unittest.TestCase):
         # (step DT3) are the one other place of the screen that names the rule: they draw their samples by it, never by a rule of their own
         dash = ed.split("// ---- one panel and one formatting model on a dashboard")[1].split("// ---- a table on a dashboard as on a slide")[0]
         self.assertNotIn("dlook", dash, "the screen decides nothing about a dashboard's look: it asks the engine")
-        for name in parts.names("editor.js"):
+        for name in parts.names("editor.js") + ["../editor-tabletools-formula-typed-said.js"]:
             if name != "sections.js":
                 self.assertNotIn("dlook", read("templates", "editor", name), "%s names the rule of a dashboard's look: only a theme's sections do" % name)
         sect = read("templates", "editor", "sections.js")

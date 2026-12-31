@@ -88,7 +88,7 @@ class Motion(unittest.TestCase):
         self.assertNotIn("E.dash", fits)
         self.assertIn("q.tile || ownSlide()", fits)
         # one Motion card and one When … then card: a tile's are the slide's own makers, never a second card
-        whole = "".join(read("templates", "editor", f) for f in sorted(os.listdir(os.path.join(ROOT, "templates", "editor"))) if f.endswith(".js"))
+        whole = "".join(read("templates", "editor", f) for f in sorted(os.listdir(os.path.join(ROOT, "templates", "editor"))) if f.endswith(".js")) + read("templates", "editor-tabletools-formula-typed-said.js")
         self.assertEqual(whole.count("function motionSec("), 1)
         self.assertEqual(whole.count("function clickSec("), 1)
         panel = read("templates", "editor", "dashpanel.js")

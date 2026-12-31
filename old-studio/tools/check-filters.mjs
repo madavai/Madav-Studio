@@ -6,7 +6,7 @@ import { fileURLToPath } from "url";
 const T = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "templates"), read = (f) => fs.readFileSync(path.join(T, f), "utf8");
 let bad = 0; const J = JSON.stringify, check = (ok, name, said) => { console.log((ok ? "  ok    " : "  FAIL  ") + name + (ok || said === undefined ? "" : "  (" + J(said) + ")")); if (!ok) bad++; };
 const G = {}; new Function("PORTAL", "window", read("exact.js") + read("exact.for-ground-counting.js"))(G, { PORTAL: G }); new Function("PORTAL", "window", read("filters-filter-said-words.js") + read("filters.js"))(G, { PORTAL: G }); const F = G.filters, is = (a, b, name) => check(J(a) === J(b), name, a);
-check(!/document|localStorage|Date|window|innerHTML|kpiHost/.test(read("filters.js").replace(/^\s*\/\/.*$/gm, "")), "it reads no page, no store and no clock");
+check(!/document|localStorage|Date|window|innerHTML|kpiHost/.test((read("filters.js") + read("../../packages/ground-words/src/filters-filter-said-words.ts")).replace(/^\s*\/\/.*$/gm, "")), "it reads no page, no store and no clock");
 
 // ---- one cleaner
 is(F.clean(["b", "a", "b", null, {}]), ["b", "a"], "a plain list stays a list, each name once"); is(F.clean([]), null, "an empty list is no filter");

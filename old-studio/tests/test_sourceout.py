@@ -20,7 +20,7 @@ class SourceOut(unittest.TestCase):
         """The window asks the sheet what shows; it never works that out from how the page is filtered or sorted, and the page has no second way out."""
         out, page = read("sourceout.js"), read("views", "data.js")
         for name in ("api.state", ".filters", "F.shown("):
-            self.assertNotIn(name, out)
+            self.assertNotIn(name, out + read("..", "..", "packages", "ground-words", "src", "sourceout-sentences-french-spanish.ts") + read("sourceout-sentences-french-spanish.js"))
         self.assertEqual(page.count("PORTAL.srcout.open("), 1)
         self.assertNotRegex(page, r"\bP\.sheet\(|\bpages\.sheet\(")
 
@@ -28,7 +28,7 @@ class SourceOut(unittest.TestCase):
         """Words that begin as a formula does are held back by the canvas's one rule, wherever text with commas is written for a source."""
         host = read("views", "lib", "kpihost.js")
         self.assertIn("PORTAL.canvas.csvText(v)", host)
-        self.assertNotRegex(read("sourceout.js") + read("sourcepaper.js"), r'text/csv|join\(","\)')
+        self.assertNotRegex(read("sourceout.js") + read("sourcepaper.js") + "".join(read("..", "..", "packages", "ground-words", "src", f) for f in ("sourceout-sentences-french-spanish.ts", "sourcepaper-sentences-french-spanish.ts")) + read("sourceout-sentences-french-spanish.js") + read("sourcepaper-sentences-french-spanish.js"), r'text/csv|join\(","\)')
 
     def test_words_in_three_languages(self):
         """Every sentence the window and the preview can say stands in the lists their files hand in."""

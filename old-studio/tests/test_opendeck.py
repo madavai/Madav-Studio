@@ -32,7 +32,7 @@ class OpenDeck(unittest.TestCase):
     def test_one_reading_not_two(self):
         # a presentation file is opened by one script; every other place asks it, or the theme's cover and closing reader it stands on
         self.assertNotIn("DOMParser().parseFromString(t, \"application/xml\")", read("templates", "deckin.js"))
-        self.assertNotIn("PORTAL.brand.deck", read("templates", "brand.js"))
+        self.assertNotIn("PORTAL.brand.deck", read("templates", "brand.js") + read("..", "packages", "ground-words", "src", "brand-names-words-colours.ts") + read("templates", "brand-names-words-colours.js"))
         for f in ("shell/templates.js", "deckin.js", "opendeck.js", "editor/files.js"):
             s = read("templates", *f.split("/"))
             self.assertNotIn("sldIdLst", s, f)

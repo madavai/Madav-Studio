@@ -23,10 +23,10 @@ class DashTables(unittest.TestCase):
 
     def test_a_slide_and_a_dashboard_ask_the_one_rule(self):
         self.assertIn("tables.js", parts.names("views/lib/widgets.js"))
-        eng = parts.read("views/lib/widgets.js")
+        eng = parts.read("views/lib/widgets.js") + parts.read("../../packages/ground-words/src/plot-whether-less-measure.ts") + parts.read("views/lib/widgets-plot-whether-less-measure.js") + "".join(parts.read("../../packages/ground-counting/src/" + f + ".ts") + parts.read("views/lib/widgets-" + f + ".js") for f in ("beside-figures-several-measures", "dctl-does-line-pass", "dctl-press-mark", "fillmap-name-matched-country", "goal-borders-change-same", "lines-let-through-sums", "noted-period-over-whether", "tablook-totals-averages-changes", "times-period-line"))
         self.assertIn("PORTAL.tables.drawn(", eng, "the dashboard's drawn table asks the one rule")
         self.assertNotIn("Math.round(hpx / 38)", eng, "no second rule of a drawn table in the engine")
-        ed = parts.read("editor.js")
+        ed = parts.read("editor.js") + parts.read("editor-tabletools-formula-typed-said.js")
         self.assertIn("P.tables.drawn(", ed, "a slide's drawn table asks the one rule")
         self.assertIn("P.tables.inPlace(", ed, "the screen types a tile's table in place by the one rule")
         self.assertIn("PORTAL.tables.kept(", eng, "the engine keeps what is typed in place by the one rule")
@@ -41,7 +41,7 @@ class EveryTableCapability(unittest.TestCase):
     values are the one rule of a slide and a dashboard (PORTAL.tables.link, linkGet, linkPut, beside, linkTile, linkObjs)."""
 
     def test_no_table_capability_is_hidden_on_a_dashboard(self):
-        ed = parts.read("editor.js")
+        ed = parts.read("editor.js") + parts.read("editor-tabletools-formula-typed-said.js") + parts.read("../../packages/ground-formulas/src/tabletools-formula-typed-said.ts")
         for gone in ("E.dt ? undefined", 'E.mode === "slide" && !E.dt', "when: function () { return !E.dt; }", "when: function () { return !!E.dt; }",
                      '!fixed && !main && !E.dt', '["size", "arrange", "click"].indexOf', "!E.pg && !E.dt && !E.dk"):
             self.assertNotIn(gone, ed, "a table capability held back on a dashboard by a check of its own: " + gone)
@@ -52,7 +52,7 @@ class EveryTableCapability(unittest.TestCase):
             self.assertIn(asked, ed, "the screen asks the one rule: " + asked)
         for gone in ("tbPlace(", "function dtSecs(", "P.tables.cards("):
             self.assertNotIn(gone, ed, "a table's second allowance is gone from the screen: " + gone)
-        rule = parts.read("views/lib/widgets.js")
+        rule = parts.read("views/lib/widgets.js") + parts.read("../../packages/ground-words/src/plot-whether-less-measure.ts") + parts.read("views/lib/widgets-plot-whether-less-measure.js") + "".join(parts.read("../../packages/ground-counting/src/" + f + ".ts") + parts.read("views/lib/widgets-" + f + ".js") for f in ("beside-figures-several-measures", "dctl-does-line-pass", "dctl-press-mark", "fillmap-name-matched-country", "goal-borders-change-same", "lines-let-through-sums", "noted-period-over-whether", "tablook-totals-averages-changes", "times-period-line"))
         for gone in ('OWN = { slide', 'TILE = { slide', "function cards(p, ids)"):
             self.assertNotIn(gone, rule, "a table's second allowance table is gone from its rule: " + gone)
 
@@ -62,6 +62,6 @@ class EveryTableCapability(unittest.TestCase):
         self.assertIn("PORTAL.canvas.chartTile(", eng)
         self.assertIn("PORTAL.tables.linkTile(", eng)
         self.assertIn("PORTAL.tables.link(d.lk)", eng, "a linked chart tile is cleaned by the one rule")
-        cv = parts.read("canvas.js") + parts.read("cells-table-rules.js") + parts.read("cells-app-alone.js")
+        cv = parts.read("canvas.js") + parts.read("cells-table-rules.js") + parts.read("cells-app-alone.js") + parts.read("../../packages/ground-figures/src/guides-units.ts") + parts.read("../../packages/ground-figures/src/model-rounding.ts") + parts.read("canvas-guides-units.js") + parts.read("canvas-model-rounding.js")
         self.assertIn("function chartTile(", cv)
         self.assertEqual(cv.count("function linkedOf("), 1, "one rule draws a chart from a table")
