@@ -1,11 +1,12 @@
 // A made script written in the older words, so that the old page builder shortens it (old-studio/engine/build/shrink.py). That one reads the words the
-// old scripts are written in and leaves a script long where it meets any other. The builder of the made scripts writes most of them the older way by
-// its own switch (OLDER). `const` and `let` it cannot, so `plain` writes them as `var`, and `const { a, b } = SHEET` as `var a = SHEET.a, b = SHEET.b`.
-// An arrow the builder would spread over three lines. `plain` writes `(x) => x.a` as `function(x) { return x.a }`, where it stood: many older checks look for two words
-// on one line of a script, with nothing that ends a statement between them, and would no longer see them.
-// Made twice in one function, in two blocks side by side, the later one gets a name of its own: a `var` belongs to the whole function, and no old script gives one twice
-// (old-studio/tests/test_onename.py). `plain` never guesses. It reads the script as a tree, and where one name would not be the same to every line that reads it, or a word
-// stands there that it has no rule for, the whole script stays as it came and `why` says the reason. Used by tools/bridge.mjs; held by tools/bridge-older.test.mjs.
+// old scripts are written in and leaves a script long where it meets any other. The builder of the made scripts writes two of them the older way by its own
+// switch (OLDER). The others `plain` writes: `const` and `let` as `var`, `const { a, b } = SHEET` as `var a = SHEET.a, b = SHEET.b`, and `(x) => x.a` as
+// `function(x) { return x.a }`, on the line it stood on. (The builder could write an arrow too, over three lines. Many older checks look for two words on one line
+// of a script, with nothing that ends a statement between them, and would no longer see them.)
+// Made twice in one function, in two blocks side by side, the later one gets a name of its own: a `var` belongs to the whole function, and no old script gives one
+// twice (old-studio/tests/test_onename.py).
+// `plain` never guesses. It reads the script as a tree, and where one name would not be the same to every line that reads it, or a word stands there that it has no
+// rule for, the whole script stays as it came and `why` says the reason. Used by tools/bridge.mjs; held by tools/bridge-older.test.mjs.
 // Not seen: a function called before a name it reads is made. That stopped with an error, and would read nothing now (the builder does the same at a script's top).
 import { NodeFlags, SyntaxKind as K } from 'typescript/ast';
 import { API } from 'typescript/sync';
