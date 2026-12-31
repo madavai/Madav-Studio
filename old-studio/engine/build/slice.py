@@ -121,6 +121,7 @@ REFUSED = (
     "present-words-french-spanish.js",       # presentations and their files
     "present",
     "deckfile.js",
+    "deckin-text-web-page.js",
     "deckin.js",
     "deckcharts.js",
     "deckappears.js",

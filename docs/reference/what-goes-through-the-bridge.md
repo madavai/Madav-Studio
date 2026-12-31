@@ -5,9 +5,9 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 
 ## The count
 
-- **597 names** hang on the shared name.
-- **597 are still asked for** by an old script: 588 by their own name, 9 because the name they hang under is. This is what shrinks as the parts move.
-- 505 are still offered by an old script, 86 have moved. Of those that moved, **86 go through the bridge today**.
+- **598 names** hang on the shared name.
+- **598 are still asked for** by an old script: 589 by their own name, 9 because the name they hang under is. This is what shrinks as the parts move.
+- 505 are still offered by an old script, 87 have moved. Of those that moved, **87 go through the bridge today**.
 - 6 are offered by no script: the old page builder or a check writes them.
 
 ## How to read it
@@ -93,10 +93,11 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 | `cutBoardFootWordsThree` | moved, was `board-foot-words-three.js` | 2: `board.js`, `workspace.js` |
 | `cutBrandNamesWordsColours` | moved, was `brand-names-words-colours.js` | 2: `brand.js`, `workspace.js` |
 | `cutCanvasModelRounding` | moved, was `canvas/model-rounding.js` | 2: `canvas/model.js`, `workspace.js` |
-| `cutCellsAppAlone` | moved, was `cells-app-alone.js` | 2: `cells.js`, `workspace.js` |
-| `cutCellsTableRules` | moved, was `cells-table-rules.js` | 3: `cells.js`, `formula.js`, `workspace.js` |
+| `cutCellsAppAlone` | moved, was `cells-app-alone.js` | 3: `canvas/forms.js`, `cells.js`, `workspace.js` |
+| `cutCellsTableRules` | moved, was `cells-table-rules.js` | 4: `canvas/tabletools.js`, `cells.js`, `formula.js` and 1 more |
 | `cutCoreSwitchboard` | moved, was `core-switchboard.js` | 2: `core.js`, `workspace.js` |
 | `cutDatarulesCheckResultSaid` | moved, was `datarules-check-result-said.js` | 2: `datarules.js`, `workspace.js` |
+| `cutDeckinTextWebPage` | moved, was `deckin-text-web-page.js` | 2: `deckin.js`, `workspace.js` |
 | `cutDeckreadSentencesLeftOut` | moved, was `deckread-sentences-left-out.js` | 2: `deckread.js`, `workspace.js` |
 | `cutDiveGroupingComesNext` | moved, was `dive-grouping-comes-next.js` | 2: `dive.js`, `workspace.js` |
 | `cutDyesColourNameShade` | moved, was `dyes-colour-name-shade.js` | 2: `dyes.js`, `workspace.js` |
