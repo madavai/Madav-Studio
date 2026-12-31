@@ -1,6 +1,6 @@
 # 48. Reading a file: move 2 of 3
 
-- State: Ready
+- State: Building
 - When: Next
 - Agreed: 29 December 2026, "yes"
 - Stage: 3. The ground is drawn out
@@ -12,13 +12,13 @@ One small move for "Reading a file" (`packages/ground-reading`): 1 file moved. A
 
 The move list:
 
-1. Take `old-studio/templates/ingest.js`, the rest of the file (about 2,934 lines): Reads any file of figures into plain values, also in the background, and keeps the browser's saved files. Step 39 took stretches out of this file before: the lines are those of the file as it was
-read. First cut out, each into a file of its own in the old folder, for a later step: lines 2854-3004, 3075-3241 into `old-studio/templates/ingest.for-ground-keeping.js`; lines 939-950, 2107-2558 into `old-studio/templates/ingest.for-ground-values.js`. Left behind, not moved:
-lines 970-1534, five fixed readers that nothing in the app calls.
+1. Take `old-studio/templates/ingest.js`: what is left of it for this part, the readers that turn any file of figures into plain values, also in the background. No step took a stretch out of this file before.
+   What stays in the old file, each until its own step, and no file of its own is made for it: the browser's saved files and unsaved typing, for Keeping (lines 3393-3543, 3615-3781 of the file as it is on 31 December 2026);
+   the cleaners of values (lines 945-956, 1514-1593, 2623-3097); front page totals, a piece of Counting that step 39 left (lines 1190-1225). Left behind, not moved: five fixed readers that nothing in the app calls (lines 1039-1513, 1594-1683).
    Put into `packages/ground-reading/src/ingest.ts`.
    This file changed after it was read: find the stretch by what it does, not by the line numbers.
 
-"The rest of the file" is what is left once the stretches of other parts are cut out. Those stretches stay in the old folder, each as a file of its own, until their own steps. The line numbers are from the reading. The new names are proposals: a clearer name is written on this
+What is left of the file for this part is what remains once the stretches of other parts are set aside. Those stretches stay in the old file until their own steps. The line numbers are from the reading. The new names are proposals: a clearer name is written on this
 step.
 
 ## Why you want it
