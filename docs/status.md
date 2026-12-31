@@ -68,6 +68,8 @@ Four workers run, of five started on 31 December 2026, 05:08 UTC, from `main` at
   From the next review on, every reviewer's brief says: sign each step by its own number (decision 85), and name in plain words each check that holds less, or say that none does (decision 83).
   Step 32, row 3 (the two tables of sentences) stayed for the checks alone and moves (decision 82): with the third cut of the sheet, or a small step of its own once step 43's second cut is merged.
 - **The full walk**: none has run on the moves merged after `03caa9d` (Counting, Words, the bridge's safety step, the table's rules). It is due when stage 3 closes, and may be run earlier.
+- **The owner's four answers of 31 December** are decisions 87 to 90: the checks that hold less are made whole now (step 309, after step 306 is merged; its brief is not written); a worker pushes after each piece; papers are tested only; a critical fault only on his word.
+  `CLAUDE.md` still says every pull request is reviewed: its exact new line is to be proposed to him.
 - **Kept on the owner's word** (31 December: "Keep them."): `docs/materials/2026-12-30-five-observations.md`, and the briefs of the second move of Counting and of the rows that stayed, though their steps are merged. They are not deleted.
 - **After the five that run**, as their "Waits for" allow: the fourth move of Counting, the second of Formulas, then the rest of stage 3; most of it waits in a chain behind Formulas. Each worker sends its plan in ten lines before it cuts.
 
@@ -107,19 +109,6 @@ Handed over by `session_01R7sWUJKD4cro9jt2mD1big` to `session_01R7sWUKkZaWXZGhYb
 
 - The Studio's link: on 30 December he asked what is new in it (nothing a person sees, by design) and was offered a renewal with today's build, ahead of the rule (decision 56: after a stage has closed).
   He has not answered, and nothing waits for it. On his yes: renew it as "The Studio's link" says in `docs/reference/how-the-move-goes.md`, "What every coordinator of the move does".
-
-### Make the checks that hold less whole now?
-
-The reading found 31 old checks that test less since the moves and that no step makes whole again. Each needs about one line that points it at the moved code. A reviewer decides every line.
-
-- **Now, in one small step** (recommended). For: every coming move is then held by whole checks; the lines are known and tried. Against: about a day of one worker and one reviewer, and stage 3 closes that much later. Risk to the Studio: none, only checks change.
-- **Later, with the step that writes each check again**. For: no time taken from the moves now. Against: the next twenty moves run with 31 checks that would miss a fault in the moved code.
-
-### Three pairs of rules that say different things
-
-- A worker pushes once at the end, or after each finished piece (recommended: after each piece, to its own branch, with no pull request until it is ready).
-- Papers pull requests are reviewed, or only tested by GitHub (recommended: only tested; they change nothing of the Studio).
-- A highly critical fault is mended earlier only on his word, or the coordinator may decide (recommended: only on his word).
 
 ## Questions waiting for their step
 

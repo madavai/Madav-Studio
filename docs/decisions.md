@@ -117,3 +117,9 @@ A big one, hard to undo or long discussed, has a page with its reasons in `docs/
 85. 30 December 2026: where several steps come in one pull request (decision 75), "The reviewer signs each step by its own number, with what was tried for that step".
 86. 30 December 2026: the status page carries "An honest forecast: at today's pace, when does stage 3 close, and when does the whole move end?", brought up to date when a stage closes (step 308).
     All five: `docs/materials/2026-12-30-five-observations.md`. The coordinator's answer named no risk to stability in any of them.
+
+87. 31 December 2026: the old checks that hold less since the moves and that no step makes whole are made whole now, in one small step: "Now, one small step". Risk named: none to the Studio, only checks change; about a day of one worker and one reviewer (step 309).
+88. 31 December 2026: a worker pushes to its own branch after each finished piece, with no pull request until its step is ready: "After each piece". It replaces "pushes once" for the time before the pull request is open.
+89. 31 December 2026: a papers pull request (status, plan, briefs, decisions, the report) is tested by GitHub and merged by the coordinator without a reviewer: "Papers: tested only". Every pull request that changes code or a check is reviewed, with no exception.
+    `CLAUDE.md`, "Every pull request is tested and reviewed at full strength, with no exception", still says more than this: its line changes only on his yes to the exact words.
+90. 31 December 2026: a highly critical fault found on the way is mended earlier only on the owner's word: "Only on my word".
