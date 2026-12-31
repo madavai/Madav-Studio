@@ -1,0 +1,80 @@
+// The reader as the app has it: the old script `ingest.js`, which still holds the rules of a record read before, made with the reader of this part; and beside it the two
+// scripts whose rules the reader asks, how a name shows (`names.js`) and what a source shows of its cells (`sources.js`), each with its made script. When those rules have
+// moved into a part, this one file changes; the kept questions and answers (`old/ingest.json`) stay as they are.
+import fs from 'node:fs';
+import type { ReaderAsk } from '../src/index.ts';
+
+type Any = any;
+export type Reader = (ask: ReaderAsk) => object;
+const old = (f: string): string => fs.readFileSync(new URL(`../../../old-studio/templates/${f}`, import.meta.url), 'utf8');
+const TERMS: Record<string, Record<string, [string, string]>> = { chr: { en: ['CHR', 'CHRs'], fr: ['demande', 'demandes'], es: ['solicitud', 'solicitudes'] }, coe: { en: ['CoE', 'CoEs'], fr: ['pôle', 'pôles'], es: ['centro', 'centros'] } };
+// A clock that stands still: 31 December 2026.
+export const Still = function (this: unknown, ...a: number[]): Date { return a.length ? new (Date as Any)(...a) : new Date(Date.UTC(2026, 11, 31, 12)); } as unknown as DateConstructor;
+Object.assign(Still, { UTC: Date.UTC, parse: Date.parse, now: () => Date.UTC(2026, 11, 31, 12) });
+
+export function page(reader: Reader | null, ingest: string = old('ingest.js')): Any {
+  const P: Any = {
+    company: {}, currency: (s: Any) => (/^[A-Z]{3}$/.test((s && s.currency) || '') ? s.currency : 'EUR'), SIGNS: { EUR: '€', USD: '$', GBP: '£', JPY: '¥' },
+    words: (s: Any, lang?: string) => String(s == null ? '' : s).replace(/\{(_?)([A-Za-z]+)(\+?)\}/g, (m, _mid, k: string, many: string) => { const t = TERMS[k]; return t ? t[lang || 'en']![many ? 1 : 0] : m; }),
+  };
+  if (reader) P.cutIngestFilePlainValues = { fileReader: reader };
+  const window = { PORTAL: P };
+  const run = (text: string) => { new Function('PORTAL', 'window', 'Date', text)(P, window, Still); };
+  for (const f of ['exact.js', 'exact.for-ground-counting.js', 'names-value-named-ordered.js', 'names.js', 'filters-filter-said-words.js', 'filters.js']) run(old(f));
+  run(ingest);
+  for (const f of ['sources-columns-changes-headings.js', 'sources.js']) run(old(f));
+  return P;
+}
+
+// One kept question: a file (its name, its text or its bytes; `t2` a newer one) or the words of a cell, and how it is asked.
+export interface Question { n?: string; t?: string; b?: string; t2?: string; how: string; map?: Any; at?: [number, number]; to?: string; v?: Any; w?: string; eu?: boolean; op?: string; x?: number }
+
+export async function answer(P: Any, q: Question): Promise<unknown> {
+  const IN = P.ingest, PG = IN.page, enc = (t: string) => new TextEncoder().encode(t), name = q.n || '';
+  const bytes = () => (q.b !== undefined ? new Uint8Array(Buffer.from(q.b, 'base64')) : enc(q.t || '')), map = q.map && JSON.parse(JSON.stringify(q.map));
+  if (q.how === 'tables' || q.how === 'any' || q.how === 'sheets' || q.how === 'read') return IN[q.how](name, bytes(), map);
+  if (q.how === 'team' || q.how === 'plan' || q.how === 'chr' || q.how === 'inc') return IN.kinds[q.how].read(name, bytes(), map);
+  if (q.how === 'form') return [IN.form.kind(q.v), IN.form.fig(q.v), IN.form.of(q.v)];
+  if (q.how === 'cell') {
+    const v = q.v;
+    return [IN.units.at(v), IN.units.bare(v), IN.units.one([v, q.w], !!q.eu), IN.day(v, q.eu), PG.kindOf(q.w, [v, v, q.w], v, !!q.eu), IN.totalWord(v), PG.rated(String(v), { op: q.op, per: q.eu === true, typed: q.eu === false }), PG.namesAt([[v, 'b'], [q.w, v]]), PG.coined(v, { k: 'cur', c: 'EUR' }, 'USD')];
+  }
+  // the life of a source: read, laid as the app lays it, asked, one cell changed and saved, another table of its sheet counted, a newer file laid over it
+  const g = (await IN.sheets(name, bytes(), map))[0], out: unknown[] = [];
+  if (!g || !g.data) return g;
+  const put = async (f: () => unknown) => { try { out.push(await f()); } catch (e) { out.push({ stopped: e && (e as Error).message }); } };
+  const laid = (): Any => {
+    const d = { ...g.data }, G = g.notes && g.notes.grid;
+    if (G) Object.assign(d, { typed: G.rows, sheet: { v: 2, n: G.n, ...(G.at && G.at.some((r: number, k: number) => r !== k) ? { at: G.at } : {}), ...(G.wr ? { wr: G.wr } : {}), ...(G.nf ? { nf: G.nf } : {}), ...(G.mg ? { mg: G.mg } : {}) }, source: { ...d.source, whole: true } });
+    return d;
+  };
+  const light = (d: Any) => Object.fromEntries(Object.entries(d).filter(([k]) => !['rows', 'typed', 'sheet'].includes(k))), csv = (l: Any[]) => l.map((r) => r.map((w: Any) => `"${String(w).replace(/"/g, '""')}"`).join(',')).join('\n');
+  await put(() => PG.bides(laid())); await put(() => PG.bides(laid(), true)); await put(() => PG.tabled(laid().source.tables, (r: number) => (r > 3 ? r - 1 : r === 3 ? -1 : r), (c: number) => c)); await put(() => PG.faces(laid())); await put(() => PG.named(laid(), g.notes.grid));
+  await put(() => g.data.cols.map((k: string) => PG.under(laid(), k))); await put(() => { const over: unknown[] = []; PG.over(laid(), (...a: unknown[]) => over.push(a)); return over; });
+  await put(() => PG.left([g, { of: 'page', data: g.data, sheet: 'x' }], g));
+  const t: Any[] | undefined = laid().typed;
+  if (t) {
+    await put(() => { const d = laid(); return PG.shown(d, d.typed, P.sources.headAt(d), d.sheet, g.data); });
+    const next = t.map((r) => r.slice()); if (q.at && next[q.at[0]]) next[q.at[0]][q.at[1]] = q.to;
+    await put(() => IN.retyped('s.csv', enc(csv(next)), { old: light(laid()), head: P.sources.headAt(laid()) }));
+    await put(() => { const l = PG.rowsIn(name, t.map((r) => r.slice()), undefined, undefined, { typed: t, source: g.data.source, sheet: laid().sheet }); return l; });
+    await put(() => IN.rowsOut(t.map((r) => r.slice()), 0)); await put(() => PG.twoHeads(t.map((r) => r.slice()), ','));
+    if (laid().source.tables) for (const k of [0, 1, -1]) await put(() => IN.counted(laid(), k));
+  }
+  await put(async () => { const n = (await IN.sheets(name, q.t2 !== undefined ? enc(q.t2) : bytes(), { kinds: g.data.kinds, bides: PG.bides(laid()), line: g.data.source.line }))[0], d = PG.align(laid(), n.data, false, n.notes).data; return [n.notes, d, q.t2 !== undefined ? PG.add(laid(), d) : 0]; });
+  return out;
+}
+
+// An answer as a text, with what JSON cannot say said: a hole of a list, what a list wears beside its cells, a set, a map, a value that is not there.
+export function said(x: unknown): string {
+  const w = (v: Any): Any => {
+    if (v === undefined) return { is: 'undefined' }; if (typeof v === 'number' && (!Number.isFinite(v) || Object.is(v, -0))) return { is: Object.is(v, -0) ? '-0' : String(v) }; if (typeof v === 'function') return { is: 'function' };
+    if (typeof v !== 'object' || v === null) return v; if (v instanceof Map) return { is: 'map', of: [...v].map(w) }; if (v instanceof Set) return { is: 'set', of: [...v].map(w) }; if (v instanceof RegExp) return { is: String(v) };
+    if (Array.isArray(v)) { const l = Array.from({ length: v.length }, (_, i) => (i in v ? w(v[i]) : { is: 'hole' })), more = Object.keys(v).filter((k) => !/^\d+$/.test(k)); return more.length ? { is: 'list', of: l, more: Object.fromEntries(more.map((k) => [k, w((v as Any)[k])])) } : l; }
+    const o: Any = Object.fromEntries(Object.keys(v).map((k) => [k, w(v[k])])); if ('match' in v && !Object.keys(v).includes('match')) o['(match)'] = w(v.match); return o;
+  };
+  return JSON.stringify(w(x));
+}
+export async function asked(P: Any, q: Question): Promise<string> {
+  try { return said(await answer(P, q)); } catch (x) { const e = x as Any; return `stopped: ${e && e.message}${e && e.unreadable ? ' (refused)' : ''}${e && e.match ? said(e.match) : ''}`; }
+}

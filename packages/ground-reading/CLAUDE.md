@@ -1,7 +1,9 @@
 # ground-reading
 
-What this part does: reads what comes in from outside into plain values: a file, or what was copied from another program. It holds five readers today:
+What this part does: reads what comes in from outside into plain values: a file, or what was copied from another program. It holds six readers today:
 
+- any file of figures (a workbook, a text with any delimiter, a web page, a list in JSON) read into plain values (`src/ingest.ts`), in three files that ask each other:
+  its cells (`src/ingest-cells.ts`), what a cell means (`src/ingest-figures.ts`), a table of it as a record (`src/ingest-tables.ts`);
 - a drawing file read into outlines (`src/forms-drawing-file-read.ts`);
 - cells copied from a spreadsheet, as a table with its look (`src/tabletools-pasted-cells.ts`);
 - a text or a web page read into plain slides, and which kind a file is (`src/deckin-text-web-page.ts`);
@@ -15,7 +17,10 @@ What holds for it:
 - Nothing of a file is ever run, and no markup of a file or of a copy is put into a page.
 - The one formula engine and the sheet's rules stand in other parts of the ground: they are handed in by name (each file's `…Ask` type), never brought in. There is no second reader of a formula here.
 - A formula that cannot be said exactly as its file meant it keeps the file's figure and says why. Never one that looks right and means another row.
-- Each reader is a function that is handed what it asks and gives its rules; a page makes one of each. Only `workbookLanguage` remembers something between two calls: the names of the months and days.
+- Each reader is a function that is handed what it asks and gives its rules; a page makes one of each. Two remember something between two calls: `workbookLanguage` the names of the
+  months and days; `fileReader` what a cell's words were found to mean while one file is read (`forgetCells` lets it go), and the sheet it read last (`bestT`).
 - While it looks for a workbook's language it answers for the other sheets itself (`at.host`), and puts back who answered before, also when it stops with an error.
+- `fileReader` is made twice in the app: by the page, and by the reader beside the page (a worker), which starts from the text of the same script and has no page round it. So nothing may stand in it that only a page has.
+- Its rules have a twin in the page builder (`old-studio/engine/ingest/table.py`): a rule changed here is changed there too. A change here is another mark of the rules (`RULED`).
 - No answer changes without the owner: `test/` holds what the old Studio answered, value by value.
 - Its checks: `node --test "packages/ground-reading/test/*.test.ts"`

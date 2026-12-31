@@ -66,3 +66,50 @@ The links and the workbook's language look at the same object, `AT`: while the l
 
 About an hour and three quarters in one session, 31 December 2026, by the clock of the commits. The five pieces stood, carried and compared, after twenty minutes. The kept questions, the older checks and the walk took the rest, most of it waiting for one round of the old check programs after another.
 What would have been quicker: to look for the engine's names in the text of the made scripts (`FNS`, `fmTree`) before the first round, for that is all the older checks met.
+
+## Move 2 of 3 (step 48), its first pull request: the rules of reading
+
+Only what is new beside the first move above. One old file, `ingest.js`; the second pull request takes reading in parts and the reader beside the page.
+
+### What moved, and what stays
+
+| What | Where it is now | Goes with |
+|---|---|---|
+| **The cells of a file** (text, web page, JSON, workbook), **what a cell means** (figures, units, money, months, days, how it shows), **a table as a record** (`anyRead` and what it asks): 291 of the old file's 491 names | `packages/ground-reading/src/ingest-cells.ts`, `ingest-figures.ts`, `ingest-tables.ts`, made by `fileReader` (`ingest.ts`). The made script is `ingest-file-plain-values.js` | |
+| **Reading in parts, the queue, the reader beside the page** | Still `ingest.js`, every line as it was | This step's second pull request |
+| **A record: a newer file, rows added, a kind changed, another table counted** | Still `ingest.js` | Step 59, row 7 |
+| **The browser's store, unsaved typing** | Still `ingest.js` | Step 50, row 9 |
+| **Five fixed readers**, and **`front`** (front page totals), which only counts what one of them read and which nobody asks for | Still `ingest.js` | Left behind (decision 22) |
+
+**Five small rules went along though they stood in the stretches of others**, for the reader cannot run without them: `has`, `pgLow`, `I_MON3` (in the stretch of step 59) and `blank`, `stem` (among the fixed readers).
+Each stands once, in this part; the old file reads it back (`has = READS.has`). Whoever takes step 59 finds them here, not in the old file. `test/ingest.test.ts` holds it.
+
+### How the reader beside the page gets the moved rules
+
+- The page starts it from the text of its script `shell-ingest`. The made script stands **in that same tag, before `ingest.js`**, so the text holds both, read once. Nothing of `worker()` was changed.
+- A made script finds the shared name without a page: it asks `window`, and where there is none `globalThis`, and the first line of the worker's text is `var PORTAL = …`. A copy of a page's script in a tag of its own would not have reached the worker.
+- What the reader asks of the page is asked each time (`words`, `names`, `sources`): beside the page two of the three are not there, and it goes on as it always did.
+
+### What the next one has to know
+
+- **`bestT` was declared by nobody**, so it was a name of the page. A made script is strict and would have stopped there. It stands once in the closed function of the tables, **beside the rules and not inside `anyRead`**: a reading inside a reading shares it, as before.
+- **Step 59 hands five functions to `fileReader`** (`pgBare`, `pgFile`, `pgOthers`, `pgKept`, `figForm`): the reader asks them of a record that was read before. When they stand in `ground-values`, the old line hands them over from there. That part asks about fifty names of this one.
+- **The names the old file takes back stand at its very top** (`var READS = …`), for lines further down run while it loads. A name that is given another value later is not among them: what a reading was told of its columns stands in one object both sides look at (`MATCH.told`, `MATCH.seen`).
+- **The bridge's list found one more who asks**: `currency`. The old line reached it through a name of its own (`var P = PORTAL`), and the list had not seen it.
+- `new Date((n - 25569) * 86400000)` became `new Date(Date.UTC(1970, 0, 1) + (n - 25569) * 86400000)`: the same day, in the form `test/values-alone.test.ts` allows. The year of today is handed in (`year`).
+- **No refusal of the program was met**: `--dry` says 0 refused, and the file was cut by hand all the same, for most of it stays. The made script was carried at the first try, because its name was put on the bridge's list first, by a line laid into a stand-in.
+
+### How it was proved
+
+- The TypeScript was made from the old lines by a program that adds types alone; the types of what a function is handed came from **noting what the old checks really hand it** (every function of the old file told its parameters while 120 checks ran). 287 of the 291 statements are the very same with the types off; four differ in how they ask the page.
+- Old and new beside each other, each in a box of its own: 1,500,000 words of cells, 1,800 made files asked in 23 ways, 21 untidy files, 1,200 sources followed through their life. No answer differs; a fault laid in was seen.
+- In a browser, both builds, with the reader beside the page and without: the same values, the same steps told, the same refusals.
+- **To break one place at a time in a large file, write all breaks into one script and switch them on by a number.** 13,669 places were tried so, without building anything anew. Note for each question which places would give another value at all, and ask only those.
+
+### Which old checks need what
+
+- **They load `ingest.js` by itself**: `ingest-file-plain-values.js` before it, in the same list or the same text. `ingest.js` makes the reader as it loads, so each is red at once and none stays green with half a reader.
+- **They break a line of the reader on purpose** (`check-cellrules`, `-headfigs`, `-headrow`, `-kindpressed`, `-misread`, `-nextfile`, `-printed`, `-twotables`): the made script writes the same line over three lines, and leaves out brackets that say nothing. So they are handed the part's own lines with the types taken off
+  (`stripTypeScriptTypes` of Node puts white space where a type stood), and look for a line whatever white space stands in it. No line they look for had to change. 111 such lines were looked up.
+- **`check-tablepressed` passes over its own fault without a word** where it does not find the line (`if (code.split(A1).length === 2)`): look that it does.
+- **In a made script a name can be another one** (`names2`, `has2`): the bridge's own `names` stands above it. A check that looks for a name in brackets reads the TypeScript.
