@@ -2,7 +2,7 @@
 
 - Kind: Guide
 
-40 rows of 12 steps stayed in the old folder. The list is made from the steps, never typed. A row leaves it when it has moved.
+42 rows of 12 steps stayed in the old folder. The list is made from the steps, never typed. A row leaves it when it has moved.
 
 ## The list
 
@@ -11,7 +11,7 @@
 | **30.** Figures and dates: move 1 of 2 | **Row 3**, a file's number format | Its values would be there before the whole canvas; it asks the page's currency signs and four names of `cells.js` and `formula.js`. Row 4 moved on 30 December 2026, with the first cut of the sheet (pull request 103): what row 3 still needs stands in `docs/reference/notes/ground-sheet.md`. | Not written on the step yet. |
 | **30.** Figures and dates: move 1 of 2 | **Row 5**, one of rows 5 and 6: units of length and the clock's figures | They need the live state `E` of the editing screen. | With the editing screen's step; row 6 is more a tool than the ground. |
 | **30.** Figures and dates: move 1 of 2 | **Row 6**, one of rows 5 and 6: units of length and the clock's figures | They need the live state `E` of the editing screen. | With the editing screen's step; row 6 is more a tool than the ground. |
-| **30.** Figures and dates: move 1 of 2 | **Row 7**, a figure or a day written by a form | Five values others use, one set while the script loads; it asks the formula engine's readers and errors. | With the step that moves `formula.js`. |
+| **30.** Figures and dates: move 1 of 2 | **Row 7**, a figure or a day written by a form (how TEXT writes), moved on 31 December 2026 with the formula engine, pull request 139, and its home changed (decision 93) | It stands inside `packages/ground-formulas/src/formula.ts`, not in `packages/ground-figures`; signed with step 45, row 1. | Not written on the step yet. |
 | **30.** Figures and dates: move 1 of 2 | **Row 10**, a period written in words | `PART` is a value others use; it asks `GROUPS`, `key`, `of` and `PARTS`. | With the rest of `periods.js`, as one. |
 | **32.** Words: move 1 of 6 | **Row 2** (`brand.js`), in part | `own`, `dress`, `adminOwn`, `siteOwn`, `siteFoot`, `merged`, `texts`, `jsonEnd`, `setNames`, `accent`, `worn`, `appOf`, `split`, `setAll` and what runs as the script loads stay: they read what the browser keeps and write into the page's own texts. | With the rest of `brand.js`. |
 | **32.** Words: move 1 of 6 | **Row 3** (`cells.js`, its two tables of sentences) moved on 31 December 2026 with the sheet's third cut, pull request 125 (decision 82); its reviewer **signed** | 51 and 10 sentences, letter for letter and in order, said the same in French and Spanish in both built pages. No check holds less for it. | Not written on the step yet. |
@@ -46,5 +46,7 @@
 | **44.** Formulas: move 1 of 3 | **Row 2** (`fcard.js`), in part | `fsSet` stays, because it shuts the card's list, takes the table's next press back and puts the focus. | With step 76, the rest of `fcard.js` takes it. |
 | **45.** Formulas: move 2 of 3 | **Row 3** (`fpicks.js`), in part | A formula written into a spreadsheet file (`fmOut`, `fmDayed`, `fileMeta` and what they ask) stays, because it belongs to Hand on, as the plan's own row says; with it the lines that hang the picks. | With step 107, which takes it. |
 | **45.** Formulas: move 2 of 3 | **Row 5** (`fhow.js`), in part | Two lines stay, which make it once and hand its sentences to the app's dictionary. | With step 76, which takes `fcard.js`. |
-| **45.** Formulas: move 2 of 3 | **Row 2**, one of rows 2 and 4: moved whole; the one call of each (`morefns-handed.js`, `fillfns-handed.js`) goes with the engine. Row 1, the engine, is the second pull request. | Not written on the step yet. | Not written on the step yet. |
-| **45.** Formulas: move 2 of 3 | **Row 4**, one of rows 2 and 4: moved whole; the one call of each (`morefns-handed.js`, `fillfns-handed.js`) goes with the engine. Row 1, the engine, is the second pull request. | Not written on the step yet. | Not written on the step yet. |
+| **45.** Formulas: move 2 of 3 | **Row 2**, one of rows 2 and 4 | The one call of each (`morefns-handed.js`, `fillfns-handed.js`) stays, because it must run when the later script has been read, and a part reaches no shared name. | With step 167, which takes the bridge away. |
+| **45.** Formulas: move 2 of 3 | **Row 4**, one of rows 2 and 4 | The one call of each (`morefns-handed.js`, `fillfns-handed.js`) stays, because it must run when the later script has been read, and a part reaches no shared name. | With step 167, which takes the bridge away. |
+| **45.** Formulas: move 2 of 3 | **Row 1** (`formula.js`), in part | A term that names another source or tab stays, because it belongs to Links. | With step 54, which takes it. |
+| **45.** Formulas: move 2 of 3 | **Row 1** (`formula.js`), in part | A file's formula taken in, why one keeps the file's figure, and the language a workbook writes its months in stay, because they belong to Reading a file. | With step 47, which takes them. |

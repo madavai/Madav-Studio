@@ -14,7 +14,7 @@ The move list:
 
 1. Take `old-studio/templates/anywhere.js`, lines 28-79 (about 52 lines): a description cleaned, written into an address and read back.
    Put into `packages/ground-links/src/anywhere-description-cleaned-written.ts`.
-2. Take `old-studio/templates/formula.for-ground-links.js`: a term that names another source or tab. Step 45 cut it out of `formula.js` (lines 103-232 of that file as it was read).
+2. Take `old-studio/templates/formula.js`: what is left of it, a term that names another source or tab. Step 45 left it there and made no file of its own for it (lines 103-232 of that file as it was read).
    Put into `packages/ground-links/src/formula-term-names-another.ts`.
    This file changed after it was read: find the stretch by what it does, not by the line numbers.
 3. Take `old-studio/templates/shell/archive.js`, lines 313-344 (about 32 lines): saved view.
