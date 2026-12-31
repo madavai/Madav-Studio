@@ -110,3 +110,10 @@ A big one, hard to undo or long discussed, has a page with its reasons in `docs/
     To put it right: "Mend FX23 first". Step 294 is built now; then the full walk runs until it passes clean; nothing more is merged until then, and the reviews that run finish and wait.
 81. 29 December 2026: the bridge gets a small safety step before the next moves: "First". Every script the bridge makes becomes strict, so that a wrong write fails loudly as in the old code, and a check holds that a made script is carried into a downloaded file wherever the script that asks for it is.
     It is step 302, built alone right after "Words" is merged, and reviewed like a move. The risk named to him: it changes all 13 scripts the bridge has made so far. The next moves wait for it.
+
+82. 30 December 2026: a row of a move never stays behind only to save work on checks: "A row never stays only to save work on checks. If that is the only reason, it moves." A step with rows that stayed is "Done in part", and every such row stands on one list (step 305).
+83. 30 December 2026: an old check that holds less after a move is named, never passed over: "A reviewer who sees that a check would hold less says so in plain words on the step." Every such check stands on one list, with the step that makes it whole again (step 306).
+84. 30 December 2026: the move's temporary helpers, the names that begin with "cut" and the thin lines, are counted on the status page: "Both must be zero before the move is called finished." (step 307).
+85. 30 December 2026: where several steps come in one pull request (decision 75), "The reviewer signs each step by its own number, with what was tried for that step".
+86. 30 December 2026: the status page carries "An honest forecast: at today's pace, when does stage 3 close, and when does the whole move end?", brought up to date when a stage closes (step 308).
+    All five: `docs/materials/2026-12-30-five-observations.md`. The coordinator's answer named no risk to stability in any of them.
