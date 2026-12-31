@@ -186,6 +186,9 @@ No script file was added, one name that begins with `cut`, no thin line.
 - **It never asked the engine, and does not now.** `value` and `follow` are handed the reader (`calc`) at each question by who asks, who takes `PORTAL.canvas.tcalc` at that moment. That the engine stands in the same part changes nothing: bringing it in would need a second engine, or the made one at another moment.
 - **A dragged controller**: 41 moves of the pointer over a wired result are 238,000 calls of the page, 14,286 of them of these rules. `tests/test_budgets.py` drags no controller, so it would not see one call more. The part's own test holds the count (one question for a moved input, 62 for a moved result).
 - **Whoever wants controllers to follow each other in a downloaded file** gives both scripts of the tag `shell-wired` their `data-part`, or their place in the one list for a dashboard. That is a change a person sees, so it is the owner's.
+- **On a dashboard no wired controller follows, before the move as after it.** The page hands its controllers to the mover by a fixed list of names (`views/lib/widgets/kpi.js`, `movePaint`; `dmove.js`, `thing`), and `wf` is not on it, so `wire` in `canvas/moving.js` never sees a model there.
+  An old fault, told to the coordinator. Whoever moves those lines (steps 90 and 122) keeps it as it is, or has its step.
+- **A quick drag on a crowded machine loses its last move**, and the two sides then look different. Give each move 150 ms before its words are read on a dashboard: a tile is drawn 90 ms after the controller has moved.
 
 ### How it was proved
 
