@@ -1,0 +1,49 @@
+{
+  "ntDays": [
+    [["lost",{}],[]],
+    [["month",{}],null],
+    [["when",{"none":1}],[]]
+  ],
+  "ntBases": [
+    [[{"m":"lost","mb":"far"},{}],[""]],
+    [[{"m":"far","mb":"far"},{}],["far"]]
+  ],
+  "ntGrow": [
+    [[{"m":"ids"},{}],[true,[]]],
+    [[{"m":"far"},{}],[false,[]]],
+    [[{"m":"diff"},{}],[true,[]]],
+    [[{"m":"avg"},{}],[false,[]]],
+    [[{"m":"lost"},{}],[false,[]]],
+    [[{"m":"mean"},{}],[false,[]]],
+    [[{"m":"count"},{}],[true,[]]],
+    [[{"m":"kinds"},{}],[true,[]]],
+    [[{"m":"whole"},{}],[false,[]]],
+    [[{"m":"dip"},{"none":1}],[false,[]]],
+    [[{"m":"dip","op":"sub"},{}],[false,[]]],
+    [[{"m":"dip","per":"hours"},{}],[false,[]]],
+    [[{"m":"dip"},{}],[false,["24 ntgrow|dip"]]],
+    [[{"m":"plan"},{}],[false,["24 ntgrow|plan"]]],
+    [[{"m":"hours"},{}],[true,["24 ntgrow|hours"]]],
+    [[{"m":"dipOf"},{}],[false,["24 ntgrow|dipOf"]]]
+  ],
+  "ntLast": [
+    [[[],"month","",{"day":1}],[{},["0 ntlast|month|"]]],
+    [["all","month","",{"day":1,"lag":1}],[{},["24 ntlast|month|"]]],
+    [["all","kind","",{}],[{"d":"d<null","w":"w<null","m":"m<null","q":"q<null","y":"y<null"},["24 ntlast|kind|"]]]
+  ],
+  "ntOver": [
+    [[[],{"none":1}],[{},[]]],
+    [[["lost"],{"free":1,"day":1}],[{},[]]],
+    [[["lost"],{}],[{"month":{"":{"d":"d<2026-03","w":"w<2026-03","m":"m<2026-03","q":"q<2026-03","y":"y<2026-03"}},"when":{"":{"d":"d<2026-03-01","w":"w<2026-03-01","m":"m<2026-03-01","q":"q<2026-03-01","y":"y<2026-03-01"}}},["24 ntlast|month|","9 ntlast|when|"]]],
+    [[["mean","whole"],{}],[{"month":{"":{"d":"d<2026-03","w":"w<2026-03","m":"m<2026-03","q":"q<2026-03","y":"y<2026-03"}},"when":{"":{"d":"d<2026-03-01","w":"w<2026-03-01","m":"m<2026-03-01","q":"q<2026-03-01","y":"y<2026-03-01"}}},["24 ntlast|month|","9 ntlast|when|"]]]
+  ],
+  "ntStamps": [
+    [[[7],"month","",{}],["2024-12"]],
+    [[[0,3,18],"kind","price",{}],["Tea"]],
+    [[[9,21,23],"kind","price",{}],["Coffee"]],
+    [[[3,17],"when","",{"day":1}],["2025-01-06"]]
+  ],
+  "ntLeast": [
+    [[[""]],""]
+  ]
+}

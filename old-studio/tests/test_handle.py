@@ -28,7 +28,8 @@ class Handle(unittest.TestCase):
         forms = read("templates", "views", "lib", "widgets", "forms.js")
         for name in ("function hdBind(", "function steerBind(", "PORTAL.handle.pour(", "PORTAL.handle.says(", 'coreOk("pour")', 'coreOk("handle")', 'coreOk("steer")'):
             self.assertIn(name.replace("PORTAL.handle.pour(", "H0.pour("), forms)
-        self.assertIn("steered(def, rows)", read("templates", "views", "lib", "widgets", "lines.js"))
+        self.assertIn("steered: steered,", read("templates", "views", "lib", "widgets", "lines.js"))
+        self.assertIn("ask.steered(def, rows)", read("..", "packages", "ground-counting", "src", "lines-let-through-sums.ts"))
         self.assertIn("hdFigs(def, q)", read("templates", "views", "lib", "widgets", "kpi.js"))
         self.assertIn('"portal.plans"', forms)
 

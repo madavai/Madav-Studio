@@ -12,7 +12,7 @@ new Function("window", "globalThis", read("handle-sentence-if-plan.js") + SRC)(W
 const H = W.PORTAL.handle, J = JSON.stringify;
 check(!/\b(document|localStorage|querySelector|addEventListener|Date|Math\.random|setTimeout)\b/.test(SRC.replace(/^\s*\/\/.*$/gm, "")), "the rule names no page, no screen, no store, no clock and no chance");
 const DC = fs.readFileSync(path.join(ROOT, "templates/views/lib/widgets/dctl.js"), "utf8");
-check(J(H.LIM) === J([-50, 50]) && /WHAT = \[-50, 50\]/.test(DC), "the handle's limits are the dashboard's what-if limits (-50 to 50)");
+check(J(H.LIM) === J([-50, 50]) && /WHAT = \[-50, 50\]/.test(DC) && /Math\.max\(-50, Math\.min\(50, v\)\)/.test(fs.readFileSync(path.join(ROOT, "..", "packages", "ground-counting", "src", "dctl-does-line-pass.ts"), "utf8")), "the handle's limits are the dashboard's what-if limits (-50 to 50)");
 check(H.by(100, 120) === 20 && H.by(100, 300) === 50 && H.by(100, 10) === -50 && H.by(0, 50) === 0 && H.by(80, 90) === 13, "by: the per cent a dragged mark stands for, whole, within the limits; a figure of zero gives nothing");
 check(J(H.marks({ North: 12, "": 5, South: 0, "<b>": 3, East: 90 })) === J({ North: 12, b: 3, East: 50 }), "marks: by name, no empty name, no zero, clamped, no markup", J(H.marks({ North: 12, "": 5, South: 0, "<b>": 3, East: 90 })));
 const q = { keys: ["a", "b", "c"], v: { a: 100, b: 200, c: null } }, nm = { a: "North", b: "South", c: "East" };

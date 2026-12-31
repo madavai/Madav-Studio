@@ -19,39 +19,9 @@ offers on PORTAL: fillMap
 //   draw(R, P, o)       o { choice, width, height, label, colour, fmt, full, tip(node, head, lines), act(node, k), on(k), lit(k), mark(node, k, v), litting,
 //                       many(n): how a country with several names is said } -> its node
 PORTAL.fillMap = (function () {
-  var N = 5, NS = "http://www.w3.org/2000/svg", TINT = [28, 46, 64, 82, 100];
-  var ALSO = { CN: "chine|mainland china|pr china|p r china|prc", VA: "vatican|holy see|cite du vatican|ciudad del vaticano|vaticano|saint siege|santa sede", HK: "hong kong sar", BA: "bosnia|bosnie", TT: "trinidad", PS: "state of palestine", IE: "republic of ireland|eire", ZA: "rsa", SA: "ksa|arabia saudi", NZ: "nueva zelandia", GR: "el", GB: "uk|u k|britain|great britain|grande bretagne|gran bretana", KR: "korea|coree|corea|republic of korea", CZ: "republique tcheque", NL: "holland|hollande|holanda", TR: "turkiye", AE: "uae|eau|emirates",
-    US: "ee uu|eeuu|e e u u|etats unis d amerique|u s a|u s", CD: "dr congo|drc|dem rep congo|rd congo|congo kinshasa", CG: "congo brazzaville", MM: "burma|birmanie|birmania", SZ: "swaziland", MK: "macedonia", CV: "cape verde|cabo verde", CI: "ivory coast", VN: "viet nam", IR: "iran|islamic republic of iran", SY: "syria", RU: "russia", TW: "taiwan" };
-  function plain(t) { t = String(t == null ? "" : t).toLowerCase(); try { t = t.normalize("NFD").replace(/[\u0300-\u036f]/g, ""); } catch (e) {} return t.replace(/&/g, " and ").replace(/[\u2000-\u206f\u3000]/g, " ").replace(/[^a-z0-9\u00df-\uffff]+/g, " ").trim(); }
-  function ready(d) {
-    var at = {}, two = {}, list = d.countries.map(function (c, i) { return { i: i, a2: c[0], a3: c[1], part: c[2], names: c.slice(3, 6), d: c[6], box: c[7].map(function (v) { return v / 10; }) }; });
-    function say(name, i, sure) { var k = plain(name); if (!k) return; if (at[k] === undefined || sure) { at[k] = i; if (sure) delete two[k]; } else if (at[k] !== i) two[k] = 1; }
-    d.countries.forEach(function (c, i) { c.slice(3, 6).concat(c[8] || []).forEach(function (n) { say(n, i); }); });
-    list.forEach(function (c) { if (c.a2) (ALSO[c.a2] || "").split("|").forEach(function (n) { say(n, c.i, true); }); }); list.forEach(function (c) { say(c.a3, c.i, true); say(c.a2, c.i, true); });
-    return { list: list, parts: d.continents, find: function (name) {      // as written; else with its last part first ("Korea, Republic of"), without its article, with "St." in full
-      function one(k) { return Object.prototype.hasOwnProperty.call(at, k) && !two[k] ? at[k] : -1; }
-      var k = plain(name), i = one(k), s = String(name == null ? "" : name), c = s.lastIndexOf(","); if (i >= 0 || two[k]) return i;
-      if (c > 0) i = one(plain(s.slice(c + 1) + " " + s.slice(0, c)));
-      return i >= 0 ? i : one(k.replace(/^(the|la|le|les|l|el|los|las) /, "").replace(/^st /, "saint "));
-    } };
-  }
-  function of(v) { v = v && typeof v === "object" ? v : {}; return { at: v.at === "world" || /^[0-5]$/.test(String(v.at)) ? String(v.at) : "figs", st: v.st === "even" ? "even" : "" }; }
-  function clean(v) { var o = of(v), out = {}; if (o.at !== "figs") out.at = o.at; if (o.st) out.st = o.st; return Object.keys(out).length ? out : null; }
-  function asked(v) { return JSON.stringify(v || 0).indexOf('"form":"fmap"') >= 0; }
-  function placed(rows, find, add, over) {
-    var by = {}, on = [], lost = [];
-    rows.forEach(function (r) { var i = find(r[1]), c; if (i < 0) { lost.push(r); return; } if (r[2] == null) return; c = by[i]; if (!c) on.push(c = by[i] = { i: i, v: null, ks: [], names: [] }); c.v = c.v === null ? r[2] : over ? null : add(c.v, r[2]); c.ks.push(r[0]); c.names.push(r[1]); });
-    if (over) on.forEach(function (c) { if (c.ks.length > 1) c.v = add(c.ks); });
-    return { on: on, lost: lost };
-  }
-  function steps(values, even) {
-    var s = values.slice().sort(function (a, b) { return a - b; }), own = s.filter(function (v, i) { return !i || v !== s[i - 1]; }), out = [], i;
-    if (!s.length) return out; if (own.length <= N) return own.map(function (v) { return [v, v]; });      // few figures: a step each
-    if (even) { var lo = s[0], w = (s[s.length - 1] - lo) / N; for (i = 0; i < N; i++) out.push([lo + w * i, i === N - 1 ? s[s.length - 1] : lo + w * (i + 1)]); return out; }
-    for (i = 0; i < N; i++) { var a = own[Math.floor(own.length * i / N)], b = own[Math.floor(own.length * (i + 1) / N) - 1]; out.push([a, b]); }      // as many different figures in each
-    return out;
-  }
-  function at(st, v) { for (var i = st.length - 1; i > 0; i--) if (v >= st[i][0]) return i; return 0; }
+  // a name matched to its country and the five steps stand in views/lib/widgets-fillmap-name-matched-country.js (step 40), reached through the bridge
+  var CUT = PORTAL.cutWidgetsFillmapNameMatchedCountry, N = CUT.FILL_COUNT, ready = CUT.fillReady, of = CUT.fillOf, clean = CUT.fillClean, asked = CUT.fillAsked, placed = CUT.fillPlaced, steps = CUT.fillSteps, at = CUT.fillAt;
+  var NS = "http://www.w3.org/2000/svg", TINT = [28, 46, 64, 82, 100];
   function view(R, o, on, W, H) {
     var want = o.at === "figs" ? on.map(function (c) { return R.list[c.i]; }) : o.at === "world" ? [] : R.list.filter(function (c) { return c.part === +o.at; });
     if (!want.length) return [0, 0, W, H];

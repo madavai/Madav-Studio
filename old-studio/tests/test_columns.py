@@ -43,7 +43,8 @@ class Columns(unittest.TestCase):
     def test_the_engine_asks_once_and_keeps_one_loop(self):
         ln = read("templates", "views", "lib", "widgets", "lines.js")
         self.assertIn("var CUBES = PORTAL.ledger.book(", ln)
-        self.assertRegex(ln, r"function cube\(rows, def, keep1, keep2\) \{[\s\S]{0,400}CUBES\.ask\(")
+        ln += read("..", "packages", "ground-counting", "src", "lines-let-through-sums.ts")
+        self.assertRegex(ln, r"function cube\(rows: Line\[\], def: Loose, keep1\?: number, keep2\?: number\): Cube \{[\s\S]{0,400}CUBES\.ask\(")
         self.assertRegex(ln, r"m\.join")                            # a measure joined from another page is never a kept sum
         self.assertEqual(len(re.findall(r"function cube0\(", ln)), 1)
         # plan step PF12: a block's measure is joined (never a kept sum) when it reads another page's data through `ids` alone
@@ -53,7 +54,8 @@ class Columns(unittest.TestCase):
         self.assertIn("colsum: C.hours", model)
         # the filters make the same list for the same filters (step CL8: a page's own list is the block's, in the host of a dashboard
         # made from a file; the built-in pages' `explore.js` left the code)
-        self.assertIn("LG.once(rows, key, work)", read("templates", "views", "lib", "widgets", "dctl.js"))
+        self.assertIn("PASS.dctlKeep(rows, C, F, skip, PORTAL.ledger && PORTAL.ledger.once)", read("templates", "views", "lib", "widgets", "dctl.js"))
+        self.assertIn("return once(rows, key, work);", read("..", "packages", "ground-counting", "src", "dctl-does-line-pass.ts"))
         self.assertIn('PORTAL.ledger.once(B.every, "page|"', read("templates", "views", "lib", "kpihost.js"))
 
     @unittest.skipUnless(browser(), "Node, Playwright or its browser is not installed")

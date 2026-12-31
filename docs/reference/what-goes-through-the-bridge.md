@@ -5,9 +5,9 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 
 ## The count
 
-- **579 names** hang on the shared name.
-- **579 are still asked for** by an old script: 570 by their own name, 9 because the name they hang under is. This is what shrinks as the parts move.
-- 508 are still offered by an old script, 65 have moved. Of those that moved, **65 go through the bridge today**.
+- **588 names** hang on the shared name.
+- **588 are still asked for** by an old script: 579 by their own name, 9 because the name they hang under is. This is what shrinks as the parts move.
+- 508 are still offered by an old script, 74 have moved. Of those that moved, **74 go through the bridge today**.
 - 6 are offered by no script: the old page builder or a check writes them.
 
 ## How to read it
@@ -128,6 +128,7 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 | `cutQuickbarSentencesThreeLanguages` | moved, was `quickbar-sentences-three-languages.js` | 2: `quickbar.js`, `workspace.js` |
 | `cutRegisterDescriptions` | moved, was `register-descriptions.js` | 2: `register.js`, `workspace.js` |
 | `cutRegisterJsonSentencePatternsNames` | moved, was `register-json-sentence-patterns-names.js` | 2: `register.js`, `workspace.js` |
+| `cutSheetJoinedSource` | moved, was `views/lib/sheet-joined-source.js` | 2: `views/sheet.js`, `workspace.js` |
 | `cutSheetfaceColumnFormulaWorked` | moved, was `sheetface-column-formula-worked.js` | 2: `sheetface.js`, `workspace.js` |
 | `cutShellSpeakRules` | moved, was `shell-speak-rules.js` | 2: `shell/speak.js`, `workspace.js` |
 | `cutSortcardOrderBegunLaid` | moved, was `sortcard-order-begun-laid.js` | 2: `sortcard.js`, `workspace.js` |
@@ -144,7 +145,15 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 | `cutVersdiffTwoStatesSheet` | moved, was `versdiff-two-states-sheet.js` | 2: `versdiff.js`, `workspace.js` |
 | `cutVersionsRowsColumnsTwo` | moved, was `versions-rows-columns-two.js` | 2: `versions.js`, `workspace.js` |
 | `cutWidgetsBesideFiguresSeveralMeasures` | moved, was `views/lib/widgets-beside-figures-several-measures.js` | 2: `views/lib/widgets/beside.js`, `workspace.js` |
+| `cutWidgetsDctlDoesLinePass` | moved, was `views/lib/widgets-dctl-does-line-pass.js` | 2: `views/lib/widgets/dctl.js`, `workspace.js` |
+| `cutWidgetsDctlPressMark` | moved, was `views/lib/widgets-dctl-press-mark.js` | 2: `views/lib/widgets/dctl.js`, `workspace.js` |
+| `cutWidgetsFillmapNameMatchedCountry` | moved, was `views/lib/widgets-fillmap-name-matched-country.js` | 2: `views/lib/widgets/fillmap.js`, `workspace.js` |
+| `cutWidgetsGoalBordersChangeSame` | moved, was `views/lib/widgets-goal-borders-change-same.js` | 2: `views/lib/widgets/goal.js`, `workspace.js` |
+| `cutWidgetsLinesLetThroughSums` | moved, was `views/lib/widgets-lines-let-through-sums.js` | 2: `views/lib/widgets/lines.js`, `workspace.js` |
+| `cutWidgetsNotedPeriodOverWhether` | moved, was `views/lib/widgets-noted-period-over-whether.js` | 2: `views/lib/widgets/noted.js`, `workspace.js` |
 | `cutWidgetsPlotWhetherLessMeasure` | moved, was `views/lib/widgets-plot-whether-less-measure.js` | 2: `views/lib/widgets/plot.js`, `workspace.js` |
+| `cutWidgetsTablookTotalsAveragesChanges` | moved, was `views/lib/widgets-tablook-totals-averages-changes.js` | 2: `views/lib/widgets/tablook.js`, `workspace.js` |
+| `cutWidgetsTimesPeriodLine` | moved, was `views/lib/widgets-times-period-line.js` | 2: `views/lib/widgets/times.js`, `workspace.js` |
 | `cutWorkingSaidSentences` | moved, was `working-said-sentences.js` | 2: `working.js`, `workspace.js` |
 | `dashfit` | `dashfit.js` | 8: `present/export.js`, `present/pages.js`, `present/paging.js` and 5 more |
 | `dataAgain` | `views/data.js` | 5: `shell/documents.js`, `shell/slides.js`, `shell/versions.js` and 2 more |

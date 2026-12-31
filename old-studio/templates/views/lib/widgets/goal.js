@@ -31,63 +31,12 @@ uses on PORTAL plot.js: plot
 //   draw(x)        the figure drawn. x: { v, full: said on hover, sub, small, how, chg: { c: change's (none: its words alone), on: its words, tip }, r: rate's, said: "18,000 under 830,000", why: why
 //                  there is no colour, lack: a line under it all, what last year has no figure in, at: how far along the bar the figure and its goal stand [0..1, 0..1], line: [figures], goal: the line's own height, ends: [first, last] }
 PORTAL.goal = (function () {
-  var NS = "http://www.w3.org/2000/svg", B = [100, 90], WORD = { g: "On goal", a: "Nearly", r: "Behind" };
+  var NS = "http://www.w3.org/2000/svg";
   var SIGN = { g: ["M5 12.5l4.5 4.5L19 7.5"], a: ["M5 12h14"], r: ["M12 4l9 16H3z", "M12 10v4", "M12 17h.01"] };
+  // how near a goal is, its borders, a change and the same months a year before stand in views/lib/widgets-goal-borders-change-same.js (step 40), reached through the bridge
+  var RULES = PORTAL.cutWidgetsGoalBordersChangeSame.goalRules({ less: function (name) { return PORTAL.plot && PORTAL.plot.less && PORTAL.plot.less(name); } }),
+    clean = RULES.clean, on = RULES.on, has = RULES.has, kind = RULES.kind, low = RULES.low, met = RULES.met, reach = RULES.reach, rate = RULES.rate, share = RULES.share, edge = RULES.edge, from = RULES.from, write = RULES.write, borders = RULES.borders, some = RULES.some, months = RULES.months, lacks = RULES.lacks, prior = RULES.prior, out = RULES.out, change = RULES.change, blank = RULES.blank, against = RULES.against;
   function num(v) { return typeof v === "number" && isFinite(v); }
-  function borders(b) { var g = Array.isArray(b) ? +b[0] : NaN, a = Array.isArray(b) ? +b[1] : NaN; return g > 0 && g <= 1000 && a > 0 && a <= g ? [g, a] : B.slice(); }
-  function clean(d) {
-    var o = {}, b = borders(d.gb); if (d.form !== "figure" && d.form !== "spark") return o;
-    if (d.gk === "year") o.gk = "year"; else if (d.gk === "col" && d.gm) { o.gk = "col"; o.gm = String(d.gm); } else if (d.gk === "type" && !num(d.target)) o.gk = "type";
-    if (b[0] !== B[0] || b[1] !== B[1]) o.gb = b;
-    if (d.gs === "ring" || d.gs === "line" || d.gs === "words") o.gs = d.gs;
-    if (d.cw === "year" || d.cw === "month" || d.cw === "none") o.cw = d.cw;
-    if (d.sm) o.sm = 1; return o;
-  }
-  function has(d) { return d.gk === "col" || d.gk === "year" || num(d.target); }
-  function kind(d) { return d.gk || (num(d.target) ? "type" : "none"); }
-  function low(d, name) { return has(d) ? !!d.limit : !!(PORTAL.plot && PORTAL.plot.less && PORTAL.plot.less(name)); }
-  function on(d) { return (d.form === "figure" || d.form === "spark") && (has(d) || !!(d.gk || d.gs || d.cw || d.sm)); }
-  function met(v, g, low) { return low ? v <= g : v >= g; }
-  function reach(v, g, low) { return g > 0 && v > 0 ? (low ? g / v : v / g) * 100 : null; }
-  function rate(v, g, low, b) {
-    if (!num(v) || !num(g)) return null;
-    var p = reach(v, g, low), c = borders(b), t = p == null ? (met(v, g, low) ? "g" : "r") : p >= c[0] - 1e-9 ? "g" : p >= c[1] - 1e-9 ? "a" : "r";
-    return { tone: t, word: WORD[t], pct: p, shown: p == null ? null : p < 100 ? Math.min(99, Math.round(p)) : Math.round(p), off: Math.abs(v - g), over: v > g };
-  }
-  function share(v, g, pct) { var p = v / g * 100; return (p < 0 ? "\u2212" : "") + pct(Math.abs(p)); }
-  // a goal, or how far off it is, as it is said: with its decimals where the measure's own way would round them away (0.75, never 1; 2,400.5, never 2,401); a short form
-  // (1.5K, 2M) stays short (F163, F232)
-  function write(v, fmt) {
-    var a = Math.abs(v), own = fmt(a), z = fmt(0); if (Math.abs(a - Math.round(a)) < 1e-9 || !/\d/.test(z) || /\d\s?[kKMB](?![a-z])/.test(own)) return fmt(v);
-    var t = (+a.toFixed(2) || +a.toPrecision(1)).toLocaleString("en-US", { maximumFractionDigits: 9 }); return own.indexOf(t) >= 0 ? fmt(v) : (v < 0 ? "-" : "") + z.replace(/\d+(\.\d+)?/, t);
-  }
-  // a border as it may be said: with two decimals at most, else rounded to the better side, so that the figure said has the colour the words give it
-  function edge(v, low, fmt) {
-    var e = Math.abs(v * 100 - Math.round(v * 100)) < 1e-6 ? 100 : Math.abs(v) >= 1000 ? 100 : 10; return write((low ? Math.floor(v * e + 1e-6) : Math.ceil(v * e - 1e-6)) / e, fmt);
-  }
-  function from(g, low, b) { return borders(b).map(function (x) { return low ? g / (x / 100) : g * x / 100; }); }
-  function back(m) { return (+m.slice(0, 4) - 1) + m.slice(4); }
-  function prior(shown, first) {
-    var l = shown.slice().sort(); if (!l.length) return { why: "none" };
-    var a = l[0], z = l[l.length - 1]; if ((+z.slice(0, 4) - +a.slice(0, 4)) * 12 + (+z.slice(5) - +a.slice(5)) > 11) return { why: "long" };
-    return !first || back(a) < first ? { why: "none" } : { list: l.map(back) };
-  }
-  function some(asked, all) { return asked && !all.every(function (m) { return asked.indexOf(m) >= 0; }) ? asked : null; }
-  function months(asked, shown, had) { return !asked ? shown : shown.concat(asked.filter(function (m) { return /^\d{4}-\d\d$/.test(m) && shown.indexOf(m) < 0 && had.indexOf(back(m)) >= 0; })).sort(); }
-  function lacks(asked, list, v, say) {
-    var l = asked ? list.map(back).filter(function (m) { return !num(v[m]); }) : [], n = l.length;
-    return !n || n === list.length ? "" : "No figure in " + (n > 3 ? n + " of the months a year before" : l.map(say).join(", "));
-  }
-  function out(list, lacks) { return !!(list && lacks && list.some(function (m) { return lacks.indexOf(m) >= 0; })); }
-  function change(a, b, low) {
-    if (!num(a) || !num(b) || !a) return null;
-    var r = (b - a) / Math.abs(a), d = r > 0.0005 ? 1 : r < -0.0005 ? -1 : 0; return { pct: Math.abs(r * 100), dir: d, tone: !d ? "" : (d > 0) === !low ? "g" : "r" };
-  }
-  function blank(an, bn, a) { return "No figure in " + (a == null ? an : bn); }
-  function against(a, b, low, x) {
-    if (a == null || b == null) return { out: 1, on: blank(x.a, x.b, a) };
-    var c = change(a, b, low); return c && { c: c, on: x.on, tip: x.tip };
-  }
   function chip(h, a, b, an, bn) {
     if (a == null || b == null) return h("div", { cls: "wg-spchg flat", title: bn + " on " + an }, [h("span", { text: blank(an, bn, a) })]);
     var c = change(a, b); if (!c) return null; var up = c.dir > 0, dn = c.dir < 0;

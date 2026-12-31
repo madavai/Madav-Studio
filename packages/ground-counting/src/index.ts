@@ -12,3 +12,12 @@ export { PLAY_KEYS, PLAY_SPEEDS, PLAY_USUAL, playClean, playFrame, playKeyOf, pl
 export { diffCompare, diffLooks, type Ask, type Box, type Difference, type Look, type Slices } from './versdiff-two-states-sheet.ts';
 export { alikeFaces, changedRows, inOrder, matchHeads, ownFormula, rowKey, sortedWay, type Changed, type Matched } from './versions-rows-columns-two.ts';
 export { sourcesRules, type Brief, type Division, type Edits, type Pairs, type SourceAsk } from './sources-columns-changes-headings.ts';
+export { dctlKeep, dctlLevers, dctlPass, dctlWithin, type Once } from './dctl-does-line-pass.ts';
+export { dctlJoin, dctlOnly, dctlSet, type Pair } from './dctl-press-mark.ts';
+export { FILL_COUNT, fillAsked, fillAt, fillClean, fillOf, fillPlaced, fillReady, fillSteps, type Borders, type Country, type Placed, type Ready } from './fillmap-name-matched-country.ts';
+export { goalRules, type GoalChange, type Rated } from './goal-borders-change-same.ts';
+export { linesRules, type Cube, type Group, type LinesAsk, type Owned } from './lines-let-through-sums.ts';
+export { notedRules, type NotedAsk } from './noted-period-over-whether.ts';
+export { sheetJoined, type JoinedAsk, type JoinedMeasure } from './sheet-joined-source.ts';
+export { tableChange, tableCount, tableCounts, tableMoved, tableSeen, tableWhole, type Change, type Column } from './tablook-totals-averages-changes.ts';
+export { timesRules, type Grouped, type TimesAsk } from './times-period-line.ts';

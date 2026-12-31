@@ -110,7 +110,7 @@ check(pp && pp.pts.length === 4 && pp.pts[1].x === 8 && pp.pts[2].x === 8 && pp.
   check(J(s0.hid) === J(["cb-b"]) && J(s1.hid) === "[]" && s1.did === "toggle" && s2.did === "go" && J(s2.go) === J({ go: "tab", to: "North" }), "the canvas's one rule acts on tiles as it is: what a toggle names starts hidden, a click shows it, a click that goes says the tab", J([s0, s1, s2]));
 }
 // 9. a tile follows a controller by itself (plan step CT1c): by what it shows alone, by the motion engine's own state and wear
-new Function("PORTAL", W("dctl.js"))(globalThis.PORTAL);
+new Function("PORTAL", W("../widgets-dctl-does-line-pass.js") + W("../widgets-dctl-press-mark.js") + W("dctl.js"))(globalThis.PORTAL);
 const ctlT = { id: "kc1", type: "kpi", form: "text", kind: "ctl", ob: { k: "ctl", ck: "slider", lo: 0, hi: 100, at: 0 } }, stepT = { id: "kc2", type: "kpi", form: "text", kind: "ctl", ob: { k: "ctl", ck: "stepper", lo: 3, hi: 10, at: 5 } };
 const blkT = { id: "k7", type: "kpi", form: "text", kind: "block", bk: { bk: "race", cmp: "yr" } }, linked = { id: "k8", type: "kpi", form: "text", kind: "lchart" };
 const byC = (id, f) => ({ by: { d: "ctl", id: id }, f: f.map((p) => (p === "fade" ? { p: p, a: 0, b: 100 } : { p: p })) });

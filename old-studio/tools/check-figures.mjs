@@ -38,7 +38,7 @@ check(J(F.labels([5, null, 3], "own")) === J([{ i: 0, v: 5 }, { i: 2, v: 3 }]), 
 check(J(F.labels(oct, "stack")) === J([{ i: -1, total: true }]) && J(F.labels([9], "one")) === J([{ i: -1, total: true }]), "stacked or not split: the group's own figure is its total, at the top of its stack");
 
 // asked where it counts
-const forms = read("templates", "views", "lib", "widgets", "coldraw.js"), kh = read("templates", "views", "lib", "kpihost.js"), ing = read("templates", "ingest.js"), sh = read("templates", "views", "sheet.js");
+const forms = read("templates", "views", "lib", "widgets", "coldraw.js"), kh = read("templates", "views", "lib", "kpihost.js"), ing = read("templates", "ingest.js"), sh = read("templates", "views", "sheet.js") + read("..", "packages", "ground-counting", "src", "sheet-joined-source.ts");
 check(/PORTAL\.figures\.labels\(/.test(forms) && /split && !stacked \? "own"/.test(forms), "the engine's columns, lines and areas ask the label rule");
 check(/PORTAL\.figures\.mean\(a, now\(\)\.of\(r\[REC\]\)\)/.test(kh) && /val: PORTAL\.figures\.meanOf/.test(kh) && !/a\[1\]\+\+/.test(kh), "an averaged measure asks the averaging rule");
 check(/row\.push\(x === null \? null : entire\(x\)\)/.test(ing) && /typeof o\[k\] === "number" \? o\[k\] : null/.test(ing), "a file's reader keeps a blank as null, also for a newer file");
@@ -53,7 +53,7 @@ check(parts.indexOf("figures.js") >= 0 && parts.indexOf("figures.js") < parts.in
   check(J(F.had(rows, key, of)) === J({ Jan: 1, Mar: 1, May: 1 }) && F.had(rows, key, null) === null, "the members that hold a figure: an empty cell and a word are no figure, a nought is one", J(F.had(rows, key, of)));
   // step R-Drawn-2, point F407: a 0 worked out of an empty cell is no country's figure on a map; a true 0 is one, and so is what is left where one part alone is empty
   check(F.hollow("sub", 0, null, null) && F.hollow("pct", 0, null, 5) && F.hollow("mul", 0, null, 5) && F.hollow("mul", 0, 5, null) && !F.hollow("mul", 0, 0, 5) && !F.hollow("sub", 0, 0, 0) && !F.hollow("sub", -5, null, 5) && !F.hollow("sub", 0, 5, 5) && !F.hollow("pct", null, 5, null), "a 0 worked out of an empty cell is no figure; a true 0 is one");
-  const W = (f) => read("templates", "views", "lib", "widgets", f), view = read("templates", "viewer.js"), draw = W("coldraw.js"), eng = W("lines.js");
+  const W = (f) => read("templates", "views", "lib", "widgets", f), view = read("templates", "viewer.js"), draw = W("coldraw.js"), eng = W("lines.js") + read("..", "packages", "ground-counting", "src", "lines-let-through-sums.ts");
   check(/x\[0\]\[k\] === 0 && !x\[1\]\[k\]\) x\[0\]\[k\] = null/.test(eng) && /if \(sum0 === 0 && !h0\) sum0 = null/.test(eng) && !/figures\.blank/.test(eng + view + W("tablook.js") + W("cforms.js")), "the cube says it of a member, a part and a whole, and no form tells it by itself");
   const at = view.indexOf("  function sums(rows, key, mk) {"), sums = new Function("S", "C", "PORTAL", view.slice(at, view.indexOf("\n  }\n", at) + 4) + "; return sums;")({ meas: { g: { sum: "g" } } }, { g: 2 }, { exact: { add: (a, b) => (a || 0) + (b || 0) } });
   check(J(sums([["Jan", 0, 4], ["Feb", 0, null], ["Mar", 0, 0], ["Mar", 0, null], ["Apr", 0, null], ["Apr", 0, null]], key, "g")) === J({ Jan: 4, Feb: null, Mar: 0, Apr: null }), "a downloaded page the same: lines and no figure in them add up to none, a nought is a figure", J(sums([["Feb", 0, null], ["Mar", 0, 0]], key, "g")));

@@ -22,33 +22,10 @@
   //   noted(it, L)   `it` { id, kpi }, `L` as `figs` takes it -> { g, time, months, names, tot: { v, s }, rows, late (how many of its last periods are not over), up (it can only grow) }, or null
   //   ntOver(keys)   { month: { "": { d, w, m, q, y }, m0: ... }, ... } the last period that is over, a date field and a measure each ("": by every row): what a downloaded page is told
   var SEEN = null;
-  function ntDays(k) { return k === "month" ? null : (D.dims || {})[k] || []; }
-  // the measures a chart's figure is worked out from, each as it stands by itself; "" one whose rows hold no figure of their own (people, IDs, rows counted): every row counts
-  function ntBases(d) { return [d.m].concat(d.op ? d.mb : d.per || []).map(function (k) { var m = MEAS[k]; if (m && m.way) { k = m.base; m = MEAS[k]; } return m && !m.way && pvFig(m) ? k : ""; }).filter(function (k, i, a) { return a.indexOf(k) === i; }); }
-  // the last period over, by each period, of the lines that hold a figure of the measure `b`
-  function ntLast(rows, k, b) {
-    return PORTAL.ledger.once(rows, "ntlast|" + k + "|" + b, function () { var l = ntStamps(rows, k, b ? pvFig(MEAS[b]) : null), o = {}; ["d", "w", "m", "q", "y"].forEach(function (g) { var p = PORTAL.notice.over(l, g); if (p !== null) o[g] = p; }); return o; });
-  }
-  // whether a chart's figure can only grow until its period ends: a count, or a sum of a measure whose rows hold nothing below nought anywhere in the source; never an average, a rate, a
-  // smallest or largest, a figure worked out from others. What such a figure has reached in a period that is not over is true already
-  function ntGrow(d) {
-    var m = MEAS[d.m], f, all, val = PORTAL.figures.value; if (!m || d.op || (d.per && d.per.length) || m.made || m.join) return false; if (m.way) return m.way === "count" || m.way === "diff"; if (m.ratio || m.avg) return false;
-    if (m.people || m.ids || m.one || m.count || d.m === "rows") return true; f = pvFig(m); all = bookData(); if (!f || !m.sum || !all) return false;
-    return PORTAL.ledger.once(all, "ntgrow|" + d.m, function () { var i, n = all.length, c = typeof m.colsum === "number" ? m.colsum : typeof m.of === "function" ? null : m.col;
-      if (typeof c === "number") { for (i = 0; i < n; i++) if (all[i][c] < 0) return { up: false }; } else for (i = 0; i < n; i++) if (val(f(all[i])) < 0) return { up: false }; return { up: true }; }).up;      // (its plain column, the same figure: no call a row, of 250,000)
-  }
-  function ntOver(keys) {
-    var out = {}, all = bookData(), some; if (!all || !PORTAL.notice || !PORTAL.periods) return out;
-    ["month"].concat(DIMS.map(function (x) { return x.key; })).forEach(function (k) { if (out[k] || C[k] === undefined || !tmOwn(k)) return; some = ntSpan({}, k) || all; out[k] = {}; [""].concat(keys).forEach(function (b) { if (!b || (MEAS[b] && !MEAS[b].way && pvFig(MEAS[b]))) out[k][b] = ntLast(some, k, b); }); });
-    return out;
-  }
-  // the days, else the months, that lines with a figure (`fig`) hold in a date field, each once
-  function ntStamps(rows, k, fig) {
-    var f = tmDays(k), col = C[k], names = ntDays(k), seen = {}, i, n, v, val = PORTAL.figures.value; for (i = 0; i < rows.length; i++) { n = f ? f(rows[i]) : null; v = n == null ? rows[i][col] : "d" + Math.floor(n); if (v != null && seen[v] === undefined && (!fig || val(fig(rows[i])) !== null)) seen[v] = 1; }
-    return Object.keys(seen).map(function (x) { return f && x.charAt(0) === "d" ? PORTAL.periods.day(+x.slice(1)) : names ? String(names[x]) : x; });
-  }
-  // what is asked of several measures: the first of them that ends ends it. "" nothing is over, null no bound
-  function ntLeast(l) { return l.reduce(function (a, b) { return b == null ? a : a === null || b < a ? b : a; }, null); }
+  // which period is over and whether a figure can only grow stand in views/lib/widgets-noted-period-over-whether.js (step 40), reached through the bridge: made once an engine
+  var NT = PORTAL.cutWidgetsNotedPeriodOverWhether.notedRules({ C: C, D: D, DIMS: DIMS, MEAS: MEAS, pvFig: pvFig, tmOwn: tmOwn, tmDays: tmDays, bookData: bookData, ntSpan: ntSpan, value: PORTAL.figures.value, once: PORTAL.ledger.once,
+    ready: function () { return !!(PORTAL.notice && PORTAL.periods); }, over: function (l, g) { return PORTAL.notice.over(l, g); }, day: function (n) { return PORTAL.periods.day(n); } }),
+    ntDays = NT.ntDays, ntBases = NT.ntBases, ntLast = NT.ntLast, ntGrow = NT.ntGrow, ntOver = NT.ntOver, ntLeast = NT.ntLeast;
   function noted(it, L, mark) {      // (`mark`: what the asker lays on the description as `pin` does, a month a controller lays on top)
     var d = it && it.kpi ? clean(copy(it.kpi)) : null, was = [LENS, DRY, SEEN], got = SEEN = {}; if (!d || !MEAS[d.m]) { SEEN = was[2]; return null; }
     if (it.id) d.id = String(it.id); if (mark) mark(d); if (L !== false) LENS = L || lensMake(); DRY = true;

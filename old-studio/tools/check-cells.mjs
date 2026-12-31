@@ -57,7 +57,7 @@ new Function(script("canvas-model-rounding.js"))(); new Function(script("cells-t
 new Function(read("templates", "exact.js"))(); new Function(read("templates", "exact.for-ground-counting.js"))(); new Function(read("templates", "names.js"))();
 new Function(read("templates", "profile-findings-facts-said.js") + read("templates", "profile.js"))();
 new Function(read("templates", "grid.js"))();
-new Function(read("templates", "views", "lib", "widgets", "goal.js"))();      // how near a goal is: asked by the colour By goal (step GF1b)
+new Function(read("templates", "views", "lib", "widgets-goal-borders-change-same.js") + read("templates", "views", "lib", "widgets", "goal.js"))();      // how near a goal is: asked by the colour By goal (step GF1b)
 const X = PORTAL.cells, FM = PORTAL.formula, CV = PORTAL.canvas;
 check(!/\b(document|localStorage|querySelector|addEventListener|performance|setTimeout|fetch)\b|\bDate\.now\b|\bnew Date\(\s*\)/.test(code), "the part names no page, no screen, no store and no clock (the table's rules count a day from the date they are handed, step TE1a: never today's)");
 check(/PORTAL\.formula/.test(code) && !/\b(FNS|fmTree|fmLex|tcalc)\b/.test(code), "never a second formula engine: the sheet asks PORTAL.formula and holds none of its rules");
