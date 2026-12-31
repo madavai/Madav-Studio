@@ -26,7 +26,7 @@ For whoever moves the next pieces of this part (steps 34 to 37), or another part
 
 | Row | Why |
 |---|---|
-| **32, 3**, `cells.js`, its two tables of sentences | They could go, and stay by decision until `cells.js` itself moves. Nearly every old check loads the canvas by itself: 27 more of them would have needed a line for fifteen lines of sentences, and the mark of the rules (`RULED`) would have changed. |
+| **32, 3**, `cells.js`, its two tables of sentences | Moved with the third cut of the sheet (step 43), as `src/cells-sentences.ts`. They had stayed by decision until then, for the lines of 27 older checks. |
 | **32, 2**, `brand.js` in part | What the browser keeps and the page's own texts: `own`, `dress`, `adminOwn`, `siteOwn`, `merged`, `texts`, `accent`, `split` and what runs as it loads. They need the page, and two values that change (`BUILT`, `ACC`). The cleaners of a web address (`address`, `siteClean`) are no words. |
 | **33, 5**, `judge.js` lines 460-644 | The sentence of a rule is put together and read back by the rule's own cleaner, tables and finders (`loose`, `lite`, `BY`, `OPS`, `colOf`, `pairOf`, `cond`, `why`), which belong to counting, and by `PORTAL.phrase`. Half of it changes a rule (`choose`, `more`, `less`). It goes with `judge.js`. |
 

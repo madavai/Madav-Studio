@@ -13,7 +13,7 @@ const read = (f) => fs.readFileSync(path.join(ROOT, f), "utf8"), J = JSON.string
 const parts = (dir) => read(path.join(dir, "parts.txt")).split("\n").map((l) => l.trim()).filter((l) => l && !l.startsWith("#")).map((n) => read(path.join(dir, n))).join("\n");
 const G = { PORTAL: {} }; G.window = G; G.self = G; G.globalThis = G;
 for (const f of ["templates/motion.js", "templates/camera.js", "templates/scenes.js", "templates/travel.js"]) new Function("window", "globalThis", read(f))(G, G);
-new Function("PORTAL", "window", "self", read("templates/cells-table-rules.js") + parts("templates/canvas"))(G.PORTAL, G, G);
+new Function("PORTAL", "window", "self", read("templates/cells-table-rules.js") + read("templates/cells-app-alone.js") + parts("templates/canvas"))(G.PORTAL, G, G);
 const P = G.PORTAL, CAM = P.camera, SC = P.scenes, TV = P.travel, C = P.canvas, M = P.motion, S = { w: 10, h: 5.625 };
 
 // ---- the camera

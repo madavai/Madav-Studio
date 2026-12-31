@@ -14,11 +14,9 @@
     { "what": "templates/shell.html: a script's tag, its id, its place on the page, and what stands beside the files in it", "why": "Between the scripts stand data blocks, the marks of the page and lines of code of its own. A new script gets its tag there by hand; the check says when the two orders differ." },
     { "what": "templates/shell.html: the four stylesheets", "why": "They are no scripts, and two of them stand on the page twice, once for the shell and once for the pages." },
     { "what": "templates/shell/views.js: the ids of the scripts marked asked; engine/build/split.py: the ids shell-app and shell-words", "why": "views.js decides while the app runs whether a file holds what asks for one. split.py says which scripts wait for the first screen. Both name a script's id, never a file, so a file that moves does not touch them (tests/test_slice.py and tests/test_split.py hold them)." },
-    { "what": "engine/build/portal.py: RULED, the eight files whose text marks the rules", "why": "It says which files hold the rules a kept source was worked out by, no order and no place. The step that moves one of the eight decides on it." }
+    { "what": "engine/build/portal.py: RULED, the nine files whose text marks the rules", "why": "It says which files hold the rules a kept source was worked out by, no order and no place. The step that moves one of the nine decides on it." }
   ],
-  "nobodyDeclares": [
-    { "in": "cells.js", "name": "apartBy3", "why": "step 293" }
-  ],
+  "nobodyDeclares": [],
   "page": [
     { "script": "shell-endless", "handed": 10, "why": "what moves without an end moves only while it is in view (observation 476, SP4), the app's and a file's one watcher", "files": [ { "file": "endless.js" } ] },
     { "script": "shell-presenting", "files": [ { "file": "presenting.js", "viewer": 10, "why": "is it presented? the app's and a file's one question (FX22)" } ] },
@@ -64,6 +62,7 @@
     { "script": "shell-dive", "files": [ { "file": "dive.js" } ] },
     { "script": "shell-figart", "asked": 40, "by": "mt", "files": [ { "file": "figart.js" } ] },
     { "script": "shell-anywhere", "files": [ { "file": "anywhere.js" } ] },
+    { "script": "shell-cutcellsappalone", "files": [ { "file": "cells-app-alone.js" } ] },
     { "script": "shell-chipf", "handed": 80, "why": "a chip's filter rule, asked by the motion engine", "files": [ { "file": "chipf.js" } ] },
     { "script": "shell-handle", "files": [ { "file": "handle-sentence-if-plan.js" }, { "file": "handle.js" } ] },
     { "script": "shell-stickers", "files": [ { "file": "stickers.js" } ] },

@@ -1,0 +1,18 @@
+{
+ "SHEET_WHY": {
+  "count": 51,
+  "prints": {
+   "en": "408ad100cbe1b860d4c543326a42394b4e96ff96a73f7c5571d5c264b054d99b",
+   "fr": "92d5009ab59233621cedc1a31256790221de750d841ee4e4fc23ae2d52beb926",
+   "es": "10113775ccf7728bfdf7ca39edc20131ce448482bb81c5a6f5869bbf95c85d4f"
+  }
+ },
+ "COLUMN_WHY": {
+  "count": 10,
+  "prints": {
+   "en": "ae4e5f57909b976440b40a88bc70ee04680dfda9bc2f9e9c82cc07215c26dcde",
+   "fr": "fa67bedb30b522a4b5132946c6426f620d7b6dd73f9bc8ef130870d03727706f",
+   "es": "0ec8170bee1c8c0367b5e17ab74b9e3038e947200957cdb37a849eb8c967bb76"
+  }
+ }
+}
