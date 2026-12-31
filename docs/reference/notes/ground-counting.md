@@ -121,3 +121,42 @@ Only what is new beside the first move above and `docs/reference/notes/ground-fi
 About two hours and a half of work in one session, 30 and 31 December 2026, with a pause between. Reading and the plan took a quarter of an hour; the eight pieces, their proof and their tests an hour. The rest was the old checks and the walk.
 What would have been quicker: the check programs that read a moved file are known within minutes when each notes what it reads (a small file under `NODE_OPTIONS=--require` that writes down every name handed to `readFile`). With that list their lines can be tried while the others still run.
 Two rounds of the 174 beside each other take an hour, most of it in five programs (`check-twotabs` alone nine minutes). `check-membernames` was red once with twenty programs on four processors: it holds a time.
+
+## Move 3 of 5 (step 40)
+
+Only what is new beside the two moves above.
+
+### What moved, and what stays
+
+| Row | Moved | Stays in the old folder, and why | Goes with |
+|---|---|---|---|
+| **1, 2**, `widgets/dctl.js` | By hand, whole: `pass`, `within`, `keep`, `levers`; `set`, `only`, `join` | Nothing of the rows. The limits of a what-if (-50 to 50) stand in the part too, for the controller asks them | |
+| **3**, `widgets/fillmap.js` | By hand, whole, with the three small cleaners between (`of`, `clean`, `asked`) | Nothing of the row | |
+| **4**, `widgets/goal.js` | By hand, whole: 22 rules, one function makes them (`goalRules`) | `NS`, `SIGN`: the drawing's | `goal.js`, stage 4 |
+| **5**, `widgets/lines.js` | By hand: from the lines a chart counts to the end of `cube0`, one function an engine (`linesRules`) | `LAG`, `back1`, `monthSeen`: the drawing gives `LAG` another value, and they only say a month's name. `CUBES`, the page's book of sums: it remembers, and three files ask the very object. It is handed in | `lines.js`, stage 4 |
+| **6**, `widgets/noted.js` | By hand: seven rules, one function an engine (`notedRules`) | `SEEN`: what a drawing run dry leaves behind, set in four places | `noted.js`, stage 4 |
+| **7**, `widgets/tablook.js` | By hand | `had`: one line that only asks `figures.js` | Step 41, `figures.js` |
+| **8**, `widgets/times.js` | By hand, whole (`timesRules`) | Nothing of the row | |
+| **9**, `views/sheet.js` | By hand, whole (`sheetJoined`) | Nothing of the row | |
+
+The program would cut rows 2 and 8 by itself, with bare names (`set`, `only`, `join`), and refuses the others: a helper of the closed function, a value others use, a stretch inside a function.
+
+### What the next one has to know
+
+- **The chart engine is one function that runs once for each page** (`PORTAL.widgets(env)`). A rule of it moves as a function that makes the rules once an engine, handed that engine's columns, lists and measures.
+  What other files give another value (`LENS`, `OVER`, `STEER`, `LAG`) is a question, and so is a list that is filled later (`VDIMS`). `LIVE`, the engines' shared object, was asked by none of the nine rows.
+- **Strict stops where the old line passed over a write.** The kept sums are frozen (`share` in `ledger.js`), and `yearPut` writes into them: loose, nothing happened; strict, the chart drawn a year back would stop with an error.
+  It looks first now (`Object.isFrozen`), and answers as before. No check of the old Studio sees it. Whoever moves a piece that writes into what `cube` gave looks for the same: `blanks` is safe, `derive` (step 41) has to be read for it.
+- **Which files of the engine are strict**: `order.js` and `partcol.js` alone. `views/sheet.js` is not.
+- **`var x = MADE.x;` in place of the old functions** makes no thin line and no further call. It holds only where nothing asks earlier: a function is there before the first line runs, such a name is not.
+  `tmFn` and `tmGroup` had to stay thin lines, for `lines.js` stands before `times.js` and hands them on as it loads.
+- **Hand the one function, never its home.** `PORTAL.ledger` handed to `dctlKeep` put `dctl.js` behind two names of the bridge's list it never asked; `PORTAL.ledger && PORTAL.ledger.once` did not.
+- **What stands in the same joined script is handed as it is** (`PORTAL.figures.value`), so a question asked for every line of a page costs no call more. What another script hangs is asked each time (`PORTAL.kpiHost.dayIn`).
+- **`node tools/move.mjs 40 --only mark` writes "(moved, step 40)" behind the rows of `lines.js`, `noted.js` and `tablook.js` again**, of which something stays, and leaves the first of the two stretches of `dctl.js` without it. Four places in `where-every-file-goes.md` are put right by hand after it.
+
+### How it was proved
+
+- **The example the Studio ships is a test of its own**: 12 dashboards and 20 slides. Each dashboard's engine answers in the browser (`PORTAL.kpiLiveOf().eng[<page>]`: `figs`, `sums`, `noted`, `pin`), so made-up charts can be asked of both builds, with everything real round the moved lines.
+  That proves what the part's own tests cannot: that the old file hands in the right things.
+- **The old lines beside the new ones without a page**: the old text in a `with` block whose names are questions, both sides handed the same small page. 2.4 million questions, half of them with the lines frozen.
+- **A break that never ends**: turning `i++` into `i--` hangs the breaker. Leave it out.
