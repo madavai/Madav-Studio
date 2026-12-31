@@ -1,33 +1,36 @@
 // Made by tools/bridge.mjs from apps/bridge/src/carried/newer-sentences-three-languages.ts: not written by hand. It hangs what the moved part offers on the old shared name.
-(() => {
+(function() {
   "use strict";
   // apps/bridge/src/index.ts
-  var isHolder = (x) => (typeof x === "object" || typeof x === "function") && x !== null;
+  var isHolder = function(x) { return (typeof x === "object" || typeof x === "function") && x !== null };
   function carry(shared, offered, list) {
-    if (!isHolder(shared)) throw new Error(`The bridge (${list.from}): the old shared name is not there.`);
-    for (const name of Object.keys(offered)) {
+    if (!isHolder(shared)) throw new Error("The bridge (".concat(list.from, "): the old shared name is not there."));
+    var offers = Object.keys(offered);
+    for (var i = 0; i < offers.length; i += 1) {
+      var name = offers[i];
       if (!list.carried.includes(name) && !list.dropped.includes(name)) {
-        throw new Error(`The bridge (${list.from}): "${name}" is not on the list of what existed. The bridge only carries what existed: nothing new is written against it.`);
+        throw new Error("The bridge (".concat(list.from, '): "').concat(name, '" is not on the list of what existed. The bridge only carries what existed: nothing new is written against it.'));
       }
     }
-    const order2 = [...list.carried].sort((a, b) => a.split(".").length - b.split(".").length || (a < b ? -1 : a > b ? 1 : 0));
-    hang: for (const name of order2) {
-      if (!Object.prototype.hasOwnProperty.call(offered, name) || offered[name] === void 0) {
-        throw new Error(`The bridge (${list.from}): "${name}" is still asked for by an old script, and the moved part does not offer it.`);
-      }
-      const steps = name.split(".");
-      const last = steps.pop();
-      let holder = shared;
-      for (const [i, step] of steps.entries()) {
-        const next = holder[step];
-        if (!isHolder(next) && list.where.includes(name)) continue hang;
-        if (!isHolder(next)) {
-          throw new Error(`The bridge (${list.from}): "${name}" cannot be hung, because "${steps.slice(0, i + 1).join(".")}" is not there yet. What offers it must stand earlier in the page.`);
-        }
-        holder = next;
-      }
-      holder[last] = offered[name];
+    var order2 = list.carried.slice().sort(function(a, b) { return a.split(".").length - b.split(".").length || (a < b ? -1 : a > b ? 1 : 0) });
+    for (var i2 = 0; i2 < order2.length; i2 += 1) hang(shared, offered, list, order2[i2]);
+  }
+  function hang(shared, offered, list, name) {
+    if (!Object.prototype.hasOwnProperty.call(offered, name) || offered[name] === void 0) {
+      throw new Error("The bridge (".concat(list.from, '): "').concat(name, '" is still asked for by an old script, and the moved part does not offer it.'));
     }
+    var steps = name.split(".");
+    var last = steps.pop();
+    var holder = shared;
+    for (var i = 0; i < steps.length; i += 1) {
+      var next = holder[steps[i]];
+      if (!isHolder(next) && list.where.includes(name)) return;
+      if (!isHolder(next)) {
+        throw new Error("The bridge (".concat(list.from, '): "').concat(name, '" cannot be hung, because "').concat(steps.slice(0, i + 1).join("."), '" is not there yet. What offers it must stand earlier in the page.'));
+      }
+      holder = next;
+    }
+    holder[last] = offered[name];
   }
 
   // packages/ground-counting/src/newer.ts
@@ -53,7 +56,7 @@
       var ok = !!d && typeof d === "object" && Array.isArray(d.cols) && Array.isArray(d.rows);
       d = ok ? d : { cols: [], rows: [] };
       var L = d.labels || {};
-      return { d, cols: d.cols, n: d.rows.length, head: d.cols.map(function(k) {
+      return { d: d, cols: d.cols, n: d.rows.length, head: d.cols.map(function(k) {
         return String(L[k] == null ? k : L[k]);
       }) };
     }
@@ -118,7 +121,7 @@
         for (var p = 0; p < pairs.length && idP < 0; p++) if (F.id && fb[p].kind === "dim" && fa[p].kind === "dim" && F.id(fb[p]) && F.id(fa[p])) idP = p;
         var jobs = [];
         pairs.forEach(function(q, p2) {
-          var cb = fb[p2], ca = fa[p2], at2 = q[1], key = A.cols[at2], w = { p: p2, at: at2, key, label: A.head[at2], flags: null, months: null, vals: [], like: [], rv: [], rl: [], rt: [] }, never;
+          var cb = fb[p2], ca = fa[p2], at2 = q[1], key = A.cols[at2], w = { p: p2, at: at2, key: key, label: A.head[at2], flags: null, months: null, vals: [], like: [], rv: [], rl: [], rt: [] }, never;
           if (cb.kind === "month" && ca.kind === "month") {
             jobs.push(function() {
               var hadM = {};
@@ -376,7 +379,7 @@
               });
               if (news.length) put({
                 kind: "far",
-                key,
+                key: key,
                 label: A.head[at2],
                 n: news.length,
                 low: m.far.low,
@@ -390,7 +393,7 @@
             }
             if (ca.kind === "sum" && B.n && ca.sum !== null && cb.sum !== null && ca.sum !== cb.sum && !wordy(A.d, key) && !wordy(B.d, B.cols[atB])) {
               var share = cb.sum ? (ca.sum - cb.sum) / Math.abs(cb.sum) : null, more = (A.n - B.n) / B.n;
-              if (share === null || ca.sum < 0 !== cb.sum < 0 || Math.abs(share - more) > MOVED) put({ kind: "total", key, label: A.head[at2], n: 1, was: cb.sum, now: ca.sum, had: B.n, has: A.n, examples: [] });
+              if (share === null || ca.sum < 0 !== cb.sum < 0 || Math.abs(share - more) > MOVED) put({ kind: "total", key: key, label: A.head[at2], n: 1, was: cb.sum, now: ca.sum, had: B.n, has: A.n, examples: [] });
             }
           }
         });
@@ -447,7 +450,7 @@
         return D;
       });
     }
-    return { KINDS: KINDS2, ACTS, MOVED, compare, acts };
+    return { KINDS: KINDS2, ACTS: ACTS, MOVED: MOVED, compare: compare, acts: acts };
   }
 
   // packages/ground-words/src/newer-sentences-three-languages.ts
@@ -510,13 +513,13 @@
   };
   function ways(o) {
     o = o || {};
-    const str = (v) => String(v);
-    return { count: typeof o.count === "function" ? o.count : str, figure: typeof o.figure === "function" ? o.figure : (_, v) => String(v) };
+    var str = function(v) { return String(v) };
+    return { count: typeof o.count === "function" ? o.count : str, figure: typeof o.figure === "function" ? o.figure : function(_, v) { return String(v) } };
   }
   function newerSay(f, o) {
     if (!f || KINDS.indexOf(f.kind) < 0) return null;
-    const w = ways(o), own = (t) => ({ own: String(t) }), n2 = own(w.count(f.n)), many = (k) => ONE[k][f.n === 1 ? 0 : 1];
-    const fig = (v) => own(w.figure(f.key, v)), out = { text: [], sub: [] };
+    var w = ways(o), own = function(t) { return ({ own: String(t) }) }, n2 = own(w.count(f.n)), many = function(k) { return ONE[k][f.n === 1 ? 0 : 1] };
+    var fig = function(v) { return own(w.figure(f.key, v)) }, out = { text: [], sub: [] };
     if (f.kind === "total") {
       out.text = [own(f.label), ": ", "the total moved from ", fig(f.was), " to ", fig(f.now)];
       if (f.had !== f.has) out.sub = ["The rows went from ", own(w.count(f.had)), " to ", own(w.count(f.has))];
@@ -534,9 +537,9 @@
   }
   function newerLine(d, o) {
     if (!d || d.first) return ["The first file: there is none before it to compare with."];
-    let out = [];
-    (Array.isArray(d.finds) ? d.finds : []).forEach((f) => {
-      const s = newerSay(f, o);
+    var out = [];
+    (Array.isArray(d.finds) ? d.finds : []).forEach(function(f) {
+      var s = newerSay(f, o);
       if (!s) return;
       if (out.length) out.push(", ");
       out = out.concat(s.text);
@@ -546,7 +549,7 @@
 
   // apps/bridge/src/carried/newer-sentences-three-languages.ts
   var names = {
-    cutNewerSentencesThreeLanguages: { newerRules, NEWER_WORDS, newerLine, newerSay }
+    cutNewerSentencesThreeLanguages: { newerRules: newerRules, NEWER_WORDS: NEWER_WORDS, newerLine: newerLine, newerSay: newerSay }
   };
 
   // apps/bridge/src/the-bridge.ts

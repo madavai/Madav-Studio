@@ -1,33 +1,36 @@
 // Made by tools/bridge.mjs from apps/bridge/src/carried/fillfns.ts: not written by hand. It hangs what the moved part offers on the old shared name.
-(() => {
+(function() {
   "use strict";
   // apps/bridge/src/index.ts
-  var isHolder = (x) => (typeof x === "object" || typeof x === "function") && x !== null;
+  var isHolder = function(x) { return (typeof x === "object" || typeof x === "function") && x !== null };
   function carry(shared, offered, list) {
-    if (!isHolder(shared)) throw new Error(`The bridge (${list.from}): the old shared name is not there.`);
-    for (const name of Object.keys(offered)) {
+    if (!isHolder(shared)) throw new Error("The bridge (".concat(list.from, "): the old shared name is not there."));
+    var offers = Object.keys(offered);
+    for (var i = 0; i < offers.length; i += 1) {
+      var name = offers[i];
       if (!list.carried.includes(name) && !list.dropped.includes(name)) {
-        throw new Error(`The bridge (${list.from}): "${name}" is not on the list of what existed. The bridge only carries what existed: nothing new is written against it.`);
+        throw new Error("The bridge (".concat(list.from, '): "').concat(name, '" is not on the list of what existed. The bridge only carries what existed: nothing new is written against it.'));
       }
     }
-    const order = [...list.carried].sort((a, b) => a.split(".").length - b.split(".").length || (a < b ? -1 : a > b ? 1 : 0));
-    hang: for (const name of order) {
-      if (!Object.prototype.hasOwnProperty.call(offered, name) || offered[name] === void 0) {
-        throw new Error(`The bridge (${list.from}): "${name}" is still asked for by an old script, and the moved part does not offer it.`);
-      }
-      const steps = name.split(".");
-      const last = steps.pop();
-      let holder = shared;
-      for (const [i, step] of steps.entries()) {
-        const next = holder[step];
-        if (!isHolder(next) && list.where.includes(name)) continue hang;
-        if (!isHolder(next)) {
-          throw new Error(`The bridge (${list.from}): "${name}" cannot be hung, because "${steps.slice(0, i + 1).join(".")}" is not there yet. What offers it must stand earlier in the page.`);
-        }
-        holder = next;
-      }
-      holder[last] = offered[name];
+    var order = list.carried.slice().sort(function(a, b) { return a.split(".").length - b.split(".").length || (a < b ? -1 : a > b ? 1 : 0) });
+    for (var i3 = 0; i3 < order.length; i3 += 1) hang(shared, offered, list, order[i3]);
+  }
+  function hang(shared, offered, list, name) {
+    if (!Object.prototype.hasOwnProperty.call(offered, name) || offered[name] === void 0) {
+      throw new Error("The bridge (".concat(list.from, '): "').concat(name, '" is still asked for by an old script, and the moved part does not offer it.'));
     }
+    var steps = name.split(".");
+    var last = steps.pop();
+    var holder = shared;
+    for (var i = 0; i < steps.length; i += 1) {
+      var next = holder[steps[i]];
+      if (!isHolder(next) && list.where.includes(name)) return;
+      if (!isHolder(next)) {
+        throw new Error("The bridge (".concat(list.from, '): "').concat(name, '" cannot be hung, because "').concat(steps.slice(0, i + 1).join("."), '" is not there yet. What offers it must stand earlier in the page.'));
+      }
+      holder = next;
+    }
+    holder[last] = offered[name];
   }
 
   // packages/ground-formulas/src/fillfns.ts
@@ -69,7 +72,7 @@
       return out;
     }
     function made(T, g, v, at) {
-      var D = T.days(v), o = { g };
+      var D = T.days(v), o = { g: g };
       o.wd = D ? function(i, j) {
         var p = at(i, j);
         return p ? D(p[0], p[1]) : false;
@@ -229,7 +232,7 @@
       return of(A[0]);
     }];
     function alike(g, w) {
-      return { g, wd: function() {
+      return { g: g, wd: function() {
         return w;
       } };
     }
@@ -340,7 +343,7 @@
           }
           off += down ? high(V[k]) : wide(V[k]);
         }
-        var out = { g };
+        var out = { g: g };
         if (!down && V.every(function(v) {
           return v.fig !== void 0;
         })) {
@@ -566,7 +569,7 @@
         for (l = [], k = 0; k < b.length; k++) l.push(a[i][k] * b[k][j]);
         g[i].push(H.fSum(l));
       }
-      return { g };
+      return { g: g };
     }, "raw", null, 1, null, function(A, of) {
       return [of(A[0])[0], A[1] ? of(A[1])[1] : 1];
     }];
@@ -667,11 +670,11 @@
         vb = 1 / n;
         for (i = 0; i < p; i++) for (j = 0; j < p; j++) if (used[i] && used[j]) vb += mx[i] * mx[j] * S(i, j);
       }
-      return { m, b: withB ? my - m.reduce(function(a, v, i2) {
+      return { m: m, b: withB ? my - m.reduce(function(a, v, i2) {
         return a + v * mx[i2];
       }, 0) : 0, se: m.map(function(v, i2) {
         return used[i2] ? Math.sqrt(s2 * S(i2, i2)) : 0;
-      }), seb: withB ? Math.sqrt(s2 * vb) : null, r2: tot ? reg / tot : 1, sey: Math.sqrt(s2), f: nused && left ? reg / nused / s2 : null, df, reg, rest: left };
+      }), seb: withB ? Math.sqrt(s2 * vb) : null, r2: tot ? reg / tot : 1, sey: Math.sqrt(s2), f: nused && left ? reg / nused / s2 : null, df: df, reg: reg, rest: left };
     }
     function known(Y, X, grow) {
       var y = figs(Y), x = X === null || X === void 0 ? null : figs(X), down, l, c, i;
@@ -754,7 +757,7 @@
           return r[j];
         }));
       })];
-      return { g };
+      return { g: g };
     }
     function widest(A, of) {
       return A.slice(0, 3).reduce(function(s, x) {
@@ -775,9 +778,9 @@
       F = fit(q.y, q.X, withB);
       w = F.m.length + 1;
       g = [F.m.slice().reverse().concat(F.b)];
-      if (!more) return { g };
+      if (!more) return { g: g };
       g.push(F.se.slice().reverse().concat(withB ? F.seb : na), pad([F.r2, F.sey]), pad([F.f === null ? fE("#NUM!") : F.f, F.df]), pad([F.reg, F.rest]));
-      return { g };
+      return { g: g };
     }, "raw", null, 1, null, function(A, of) {
       var a = A[1] ? of(A[1]) : [1, 1];
       return [A[3] ? 5 : 1, Math.min(END, Math.max(a[0] >= END ? 1 : a[0], a[1]) + 1)];
@@ -804,7 +807,7 @@
         return l.some(Boolean);
       });
       T.said(x, W[0][0]);
-      return { g, wd: on ? function(i, j) {
+      return { g: g, wd: on ? function(i, j) {
         return W[i][j];
       } : function() {
         return false;
@@ -963,9 +966,9 @@
     function linesOf(top, m, deep) {
       var out = [], subs = Math.abs(deep) - 1;
       (function go(q) {
-        var t = q.deep && q.deep < m && q.deep <= subs ? { q, sub: 1 } : q.deep === 0 && deep && m ? { q, all: 1 } : null;
+        var t = q.deep && q.deep < m && q.deep <= subs ? { q: q, sub: 1 } : q.deep === 0 && deep && m ? { q: q, all: 1 } : null;
         if (q.deep === m) {
-          out.push({ q });
+          out.push({ q: q });
           return;
         }
         if (t && deep < 0) out.push(t);
@@ -1015,7 +1018,7 @@
       }
       if (!ix.length) return none();
       H.looked(n * (wide(V) + (R ? wide(R) : 0) + (C ? wide(C) : 0)));
-      return { R, C, V, F: F.g[0], n, h, head, ix, show: h === 2 || h === 3 || h === null && head && (R && wide(R) > 1 || C && wide(C) > 1) };
+      return { R: R, C: C, V: V, F: F.g[0], n: n, h: h, head: head, ix: ix, show: h === 2 || h === 3 || h === null && head && (R && wide(R) > 1 || C && wide(C) > 1) };
     }
     function named(f) {
       return f.lam.nat || "CUSTOM";
@@ -1096,7 +1099,7 @@
       });
       room(g.length, m + w * k);
       D = T.days(Q.R);
-      return { g, wd: function(i, j) {
+      return { g: g, wd: function(i, j) {
         if (j >= m) return !!of[i] && figs1(of[i], j - m)[1];
         var q = from[i];
         return !!D && !!q && j < q.deep && j < m && D(q.at, j);
@@ -1179,7 +1182,7 @@
       });
       Dr = Q.R ? T.days(Q.R) : null;
       Dc = Q.C ? T.days(Q.C) : null;
-      return { g, wd: function(i2, j) {
+      return { g: g, wd: function(i2, j) {
         var q = from[i2], x;
         if (j >= side && !(q && q.head !== void 0)) return !!W[i2] && W[i2][j];
         if (!q) return false;
@@ -1195,7 +1198,7 @@
   }
 
   // apps/bridge/src/carried/fillfns.ts
-  var names = { cutFillfns: { fillingFunctions } };
+  var names = { cutFillfns: { fillingFunctions: fillingFunctions } };
 
   // apps/bridge/src/the-bridge.ts
   carry(typeof window !== "undefined" ? window.PORTAL = window.PORTAL || {} : globalThis.PORTAL = globalThis.PORTAL || {}, names, { "from": "apps/bridge/src/carried/fillfns.ts", "carried": ["cutFillfns"], "dropped": [], "where": [] });

@@ -1,33 +1,36 @@
 // Made by tools/bridge.mjs from apps/bridge/src/carried/shell-speak-rules.ts: not written by hand. It hangs what the moved part offers on the old shared name.
-(() => {
+(function() {
   "use strict";
   // apps/bridge/src/index.ts
-  var isHolder = (x) => (typeof x === "object" || typeof x === "function") && x !== null;
+  var isHolder = function(x) { return (typeof x === "object" || typeof x === "function") && x !== null };
   function carry(shared, offered, list) {
-    if (!isHolder(shared)) throw new Error(`The bridge (${list.from}): the old shared name is not there.`);
-    for (const name of Object.keys(offered)) {
+    if (!isHolder(shared)) throw new Error("The bridge (".concat(list.from, "): the old shared name is not there."));
+    var offers = Object.keys(offered);
+    for (var i = 0; i < offers.length; i += 1) {
+      var name = offers[i];
       if (!list.carried.includes(name) && !list.dropped.includes(name)) {
-        throw new Error(`The bridge (${list.from}): "${name}" is not on the list of what existed. The bridge only carries what existed: nothing new is written against it.`);
+        throw new Error("The bridge (".concat(list.from, '): "').concat(name, '" is not on the list of what existed. The bridge only carries what existed: nothing new is written against it.'));
       }
     }
-    const order = [...list.carried].sort((a, b) => a.split(".").length - b.split(".").length || (a < b ? -1 : a > b ? 1 : 0));
-    hang: for (const name of order) {
-      if (!Object.prototype.hasOwnProperty.call(offered, name) || offered[name] === void 0) {
-        throw new Error(`The bridge (${list.from}): "${name}" is still asked for by an old script, and the moved part does not offer it.`);
-      }
-      const steps = name.split(".");
-      const last = steps.pop();
-      let holder = shared;
-      for (const [i, step] of steps.entries()) {
-        const next = holder[step];
-        if (!isHolder(next) && list.where.includes(name)) continue hang;
-        if (!isHolder(next)) {
-          throw new Error(`The bridge (${list.from}): "${name}" cannot be hung, because "${steps.slice(0, i + 1).join(".")}" is not there yet. What offers it must stand earlier in the page.`);
-        }
-        holder = next;
-      }
-      holder[last] = offered[name];
+    var order = list.carried.slice().sort(function(a, b) { return a.split(".").length - b.split(".").length || (a < b ? -1 : a > b ? 1 : 0) });
+    for (var i2 = 0; i2 < order.length; i2 += 1) hang(shared, offered, list, order[i2]);
+  }
+  function hang(shared, offered, list, name) {
+    if (!Object.prototype.hasOwnProperty.call(offered, name) || offered[name] === void 0) {
+      throw new Error("The bridge (".concat(list.from, '): "').concat(name, '" is still asked for by an old script, and the moved part does not offer it.'));
     }
+    var steps = name.split(".");
+    var last = steps.pop();
+    var holder = shared;
+    for (var i = 0; i < steps.length; i += 1) {
+      var next = holder[steps[i]];
+      if (!isHolder(next) && list.where.includes(name)) return;
+      if (!isHolder(next)) {
+        throw new Error("The bridge (".concat(list.from, '): "').concat(name, '" cannot be hung, because "').concat(steps.slice(0, i + 1).join("."), '" is not there yet. What offers it must stand earlier in the page.'));
+      }
+      holder = next;
+    }
+    holder[last] = offered[name];
   }
 
   // packages/ground-words/src/speak.ts
@@ -37,7 +40,7 @@
     return day.toLocaleDateString({ fr: "fr-FR", es: "es-ES" }[lang] || "en-GB", { day: "numeric", month: "long", year: "numeric" });
   }
   function speaker(ways) {
-    const LX = LANGUAGE_AT, now = ways.now;
+    var LX = LANGUAGE_AT, now = ways.now;
     var MONS = { Jan: ["janv.", "ene"], Feb: ["f\xE9vr.", "feb"], Mar: ["mars", "mar"], Apr: ["avr.", "abr"], May: ["mai", "may"], Jun: ["juin", "jun"], Jul: ["juil.", "jul"], Aug: ["ao\xFBt", "ago"], Sep: ["sept.", "sep"], Oct: ["oct.", "oct"], Nov: ["nov.", "nov"], Dec: ["d\xE9c.", "dic"] };
     ["janvier enero", "f\xE9vrier febrero", "mars marzo", "avril abril", "mai mayo", "juin junio", "juillet julio", "ao\xFBt agosto", "septembre septiembre", "octobre octubre", "novembre noviembre", "d\xE9cembre diciembre"].forEach(function(x, i) {
       MONS["January February March April May June July August September October November December".split(" ")[i]] = x.split(" ");
@@ -295,13 +298,13 @@
     function skips(cur) {
       return cur.length > 170 && !long(cur) && cur.search(SAID) < 0 && !Object.prototype.hasOwnProperty.call(DICT, cur.trim());
     }
-    return { take, more, again: dictNow, say: tFull, hover, skips, said, word: wordIn, given: function(x) {
+    return { take: take, more: more, again: dictNow, say: tFull, hover: hover, skips: skips, said: said, word: wordIn, given: function(x) {
       return GIVEN.test(x);
     }, own: inOwn, at: inPlace };
   }
 
   // apps/bridge/src/carried/shell-speak-rules.ts
-  var names = { cutShellSpeakRules: { LANGUAGE_AT, LANGUAGES, longDay, speaker } };
+  var names = { cutShellSpeakRules: { LANGUAGE_AT: LANGUAGE_AT, LANGUAGES: LANGUAGES, longDay: longDay, speaker: speaker } };
 
   // apps/bridge/src/the-bridge.ts
   carry(typeof window !== "undefined" ? window.PORTAL = window.PORTAL || {} : globalThis.PORTAL = globalThis.PORTAL || {}, names, { "from": "apps/bridge/src/carried/shell-speak-rules.ts", "carried": ["cutShellSpeakRules"], "dropped": [], "where": [] });

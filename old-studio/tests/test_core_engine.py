@@ -111,7 +111,7 @@ START_WORDS = ("tp-tile", "tp-start", "cz-card")
 CARD_AWAY = {T + "win.js": 1, T + "shell/head.js": 1, T + "shell/rail.js": 1, T + "editor/hero.js": 1, T + "shell/archive.js": 1, T + "views/lib/kpihost.js": 2, T + "canvas/tabletools.js": 1}
 # a dialog that is no window and no small card: the show's list of slides, a presented slide's bar of filters, the two panels at the side
 CARD_ROLE = (T + "present/show.js", T + "views/lib/slide.js", T + "shell/archive.js")
-CARD_DIALOG = re.compile(r"""\b(?:el|h|mk)\(\s*["']\w+["']\s*,\s*\{(?![^{}]*aria-modal)[^{}]*\brole["']?\s*:\s*["']dialog["']""")
+CARD_DIALOG = re.compile(r"""\b(?:el|h|mk)\(\s*["']\w+["']\s*,\s*\{(?:(?![^{}]*aria-modal)[^{}]*|(?!(?:[^{}]|\{[^{}]*\})*aria-modal)(?:[^{}]|\{[^{}]*\})*)\brole["']?\s*:\s*["']dialog["']""")
 # what has one maker each, by the class only it gives: the panel Saved views, the gallery of transitions
 ONE_MAKER = (("wg-svr", T + "views/lib/widgets/svpanel.js", "the panel Saved views is PORTAL.sviews.open's"), ("pz-tr", T + "present/shapes.js", "the gallery of transitions is PORTAL.shell.present.look.gallery's"))
 INSERTS = T + "views/lib/widgets/inserts.js"
@@ -409,7 +409,7 @@ def b_file(f, s, cards):
     c, out, stacks, seen = code(s), [], [], set()
     made = tuple(sorted(set(m.group(1) for m in ASSIGN.finditer(s))))
     if f != CARDS:
-        if re.search(r"\b(?:var|let|const) KINDS\s*=\s*\{[^}]*\b(HEAD|TAIL|LOOK)\b", s):
+        if re.search(r"\b(?:var|let|const) KINDS\s*=\s*\{(?:\{[^{}]*\}|[^}])*?\b(HEAD|TAIL|LOOK)\b", s):
             out.append("(b) %s holds a table of cards by kind (`KINDS`): the one card table is %s" % (f, CARDS))
         for m in LIST.finditer(s):
             hit = set(re.findall(r'"([\w-]+)', m.group(0))) & set(cards)
@@ -480,7 +480,7 @@ def says_own(f, s):
 
 # the browser's own drag of a thing (what a file dropped does is bringin.js's one drop zone), and a drag by the pointer that moves the
 # rows or the tiles of a list itself: one put before another, the others making way, or a row marked as dragged
-DRAGS = re.compile(r"""\bdataTransfer\.setData\(|\bsetDragImage\(|\bdraggable\s*=\s*(?:true|["']true)|\bdraggable["']?\s*[:,]\s*[^,}\n]*["']true["']|addEventListener\(\s*["']dragover["']""")
+DRAGS = re.compile(r"""\bdataTransfer\.setData\(|\bsetDragImage\(|\bdraggable\s*=\s*(?:true|["']true)|\bdraggable["']?\s*[:,]\s*(?:\{[^{}\n]*\}|[^,}\n])*["']true["']|addEventListener\(\s*["']dragover["']""")
 ROWS = re.compile(r"""translateY\(|classList\.(?:add|toggle)\(\s*["'](?:drag|over|over-[ab]|\w+-(?:drag|before|after))["']""")
 PAGEROW = re.compile(r"""class:\s*["']pz-(?:row|drow|jump|nmb|dsec)\b""")
 
@@ -528,7 +528,7 @@ def rule_b(src, al):
                 out.append("(b) %s:%d measures the marks to carry them itself: a step's view is walked by the canvas's one walk, `viewWalk` (%s)" % (f, line(s, m.start()), WALK_HOME))
     # a row answered by a surface of its own, outside the table's rules (audit AU2: a second allowance table under another name)
     rows = "|".join(sorted((r["id"] for r in table(src)), key=len, reverse=True))
-    own = re.compile(r'[\w.]+\s*[!=]==?\s*"(?:' + rows + r')"[^;{}]{0,40}?"(?:slides|dashboards)"|"(?:slides|dashboards)"[^;{}]{0,40}?[\w.]+\s*[!=]==?\s*"(?:' + rows + r')"')
+    own = re.compile(r'[\w.]+\s*[!=]==?\s*"(?:' + rows + r')"(?:\{[^;{}]*\}|[^;{}]){0,40}?"(?:slides|dashboards)"|"(?:slides|dashboards)"(?:\{[^;{}]*\}|[^;{}]){0,40}?[\w.]+\s*[!=]==?\s*"(?:' + rows + r')"')
     let = set(x["file"] for e in al.values() for x in e.get("answers", []))
     for f, s in scripts(src, al):
         if f != CORE and f not in let:
@@ -656,13 +656,13 @@ def namers(f, s):
     ranges = functions(c)
     if f not in WRITES:
         out += [(line(s, m.start()), "makes a node writable") for m in re.finditer(r'setAttribute\("contenteditable",\s*"true"\)|\.contentEditable\s*=\s*"true"', s) if c[m.start()] != " "]
-    for m in re.finditer(r'([\w.]+)\s*=\s*(?:el|h)\("input",\s*\{([^}]*)\}', s):
+    for m in re.finditer(r'([\w.]+)\s*=\s*(?:el|h)\("input",\s*\{((?:\{[^{}]*\}|[^}])*)\}', s):
         if c[m.start()] == " " or re.search(r'type:\s*"(?!text)', m.group(2)):
             continue
         v, inside = re.escape(m.group(1)), [r for r in ranges if r[1] < m.start() < r[2]]
         a, b = max((r[1], r[2]) for r in inside) if inside else (0, len(s))
         body = s[a:b]
-        says = re.findall(r'"aria-label":\s*([^,}]*)', m.group(2)) + re.findall(r"(?<![\w.])" + v + r'\.setAttribute\("aria-label",\s*([^;]*);', body)
+        says = re.findall(r'"aria-label":\s*((?:\{[^{}]*\}|[^,}])*)', m.group(2)) + re.findall(r"(?<![\w.])" + v + r'\.setAttribute\("aria-label",\s*([^;]*);', body)
         named = any(re.search(r"\b[Nn]ame\b", x) and not re.search(r"\bnew\b", x) for x in says)
         if re.search(r"\.(?:replaceWith|replaceChild)\(" + v + r"\b", body):
             out.append((line(s, m.start()), "puts a field of its own where a text stood (`%s`)" % m.group(1)))
@@ -712,7 +712,7 @@ READING = T + "views/lib/widgets/reading.js"
 OPT_KIND = re.compile(r'\.kind\s*===?\s*"(?:pick|multi)"')
 OPT_FIELD = re.compile(r"""["']#?wg-f-(?!(?:from|said|title)["'])[a-z0-9][a-z0-9-]*["']""")
 IDEA_TILE = re.compile(r"\bforTile\(")
-IDEA_ABOUT = re.compile(r'\.as\(\{\s*form:\s*"bars"[^{}]*\}\s*,\s*"map"\)')
+IDEA_ABOUT = re.compile(r'\.as\(\{\s*form:\s*"bars"(?:[^{}]|\{[^{}]*\})*\}\s*,\s*"map"\)')
 FORM_LIST = re.compile(r"""["'][^"'\n]*(?<![\w-])wg-(?:hforms|fpop)(?![\w-])""")
 
 

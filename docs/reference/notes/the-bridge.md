@@ -1,4 +1,4 @@
-# Notes from the bridge's safety step (step 302)
+# Notes from the bridge's safety step (step 302) and from step 310
 
 For whoever moves the next part, or changes the bridge. What the bridge does is on `docs/reference/how-the-move-goes.md`, "How a part is put on the bridge"; here is only what was learned.
 
@@ -44,3 +44,31 @@ A name that has moved, that nobody asks for any more and that no carried file na
 
 `exact.js` is one of the files of `RULED`, so any change of the bridge's own text changes the mark of the rules (`PORTAL.RULES`), and each kept source with a formula is worked out once more when it is opened. No figure differs.
 Whoever changes `apps/bridge/src/index.ts` or how the scripts are made says it in the pull request.
+
+## The made scripts are shortened (step 310)
+
+The old page builder writes the inner names of every script shorter (`old-studio/engine/build/shrink.py`), and leaves a script long where it meets one word it cannot read. `carry` and the bundler wrote such words into every made script, so all of them went into the page long.
+
+| Who | What it does now |
+|---|---|
+| The bundler (`OLDER` in `tools/bridge-older.mjs`, handed to esbuild) | Writes texts with places in them and objects written short the older way. |
+| `carry` (`apps/bridge/src/index.ts`) | Is written in counted loops, with no list spread out and no labelled loop: it stands in every made script. |
+| `plain` (`tools/bridge-older.mjs`) | Writes `const` and `let` as `var`, which the bundler cannot; `const { a, b } = SHEET` as `var a = SHEET.a, b = SHEET.b`; and `(x) => x.a` as `function(x) { return x.a }`, on the line it stood on. |
+
+**`plain` refuses, and never guesses.** One name or word it has no rule for, and the whole script stays as it came. What a moved piece holds most easily, and how it is written so that the script is short:
+
+| What stays long | Why | Written so, it is short |
+|---|---|---|
+| A name made in a loop and kept by a function made there: `for (let j = 0; ...) out.push(list.map((x) => x[j]))` | One `var` would hold the last round for all of them | The body of the loop as a function that is handed `j` |
+| A name that is also a `var`, a parameter or a function of the same function, or a name from outside it | It would take the other one's place | Another name |
+| `for (const x of list)`, `[...list]`, `{ ...one }`, a class, a parameter with a value of its own, `?.`, `??` | The old page builder does not read them | As the old scripts write it |
+| An arrow that asks for `this` or `arguments` | It has none of its own, a function has | The value handed in under a name |
+| `const { a, b } = f()` | It would be asked twice | `const one = f(); const { a, b } = one;` |
+
+- The same `const` or `let` in two blocks side by side (two loops with `i`) is no hindrance: the later one gets a name of its own (`i2`), for no script of the Studio gives a name twice in one function (`old-studio/tests/test_onename.py`).
+- Refused too, though the builder writes none of them today: a `const` that is given another value (it stopped there, a `var` would take it); a statement that ends with an arrow and no `;` (a function would run on into a next line that begins with `(` or `[`); a name made at the very top of a script (a `var` there is a name of the page).
+- `blocks-budget-burn-down.js` is the one script that stays long (0.8 KB): the first row of the table. Its source is the old lines' own, and no source was rewritten for this step.
+- **Why the bundler does not write the arrows**: it spreads each over three lines. Many older checks look for two words on one line of a script, with no `;` between them (`clipboardData … .split("\t")` in `test_grid.py`), and would go blind without turning red. So each line stays where it stood, and no `;` is put in.
+- **What proves that a shortened script is the same script**: `program` in `tools/bridge-older.mjs` reads a text as a tree and writes each inner name as the number of what makes it. The made script and its text in the page give the same, for each of them, at every run of `apps/bridge/test/shortened.test.ts`.
+- **What a shortened script does say otherwise**: a sentence the browser writes by itself names the script's own variables (`d.made is not a function` where it said `app.made is not a function`). It was so for every old script. No script of the Studio reads such a sentence.
+- A function's text (`String(f)`) is the older way too: a check that compares it with the source as it was written is behind.

@@ -1,33 +1,36 @@
 // Made by tools/bridge.mjs from apps/bridge/src/carried/fpicks-functions-do-examples.ts: not written by hand. It hangs what the moved part offers on the old shared name.
-(() => {
+(function() {
   "use strict";
   // apps/bridge/src/index.ts
-  var isHolder = (x) => (typeof x === "object" || typeof x === "function") && x !== null;
+  var isHolder = function(x) { return (typeof x === "object" || typeof x === "function") && x !== null };
   function carry(shared, offered, list) {
-    if (!isHolder(shared)) throw new Error(`The bridge (${list.from}): the old shared name is not there.`);
-    for (const name of Object.keys(offered)) {
+    if (!isHolder(shared)) throw new Error("The bridge (".concat(list.from, "): the old shared name is not there."));
+    var offers = Object.keys(offered);
+    for (var i = 0; i < offers.length; i += 1) {
+      var name = offers[i];
       if (!list.carried.includes(name) && !list.dropped.includes(name)) {
-        throw new Error(`The bridge (${list.from}): "${name}" is not on the list of what existed. The bridge only carries what existed: nothing new is written against it.`);
+        throw new Error("The bridge (".concat(list.from, '): "').concat(name, '" is not on the list of what existed. The bridge only carries what existed: nothing new is written against it.'));
       }
     }
-    const order = [...list.carried].sort((a, b) => a.split(".").length - b.split(".").length || (a < b ? -1 : a > b ? 1 : 0));
-    hang: for (const name of order) {
-      if (!Object.prototype.hasOwnProperty.call(offered, name) || offered[name] === void 0) {
-        throw new Error(`The bridge (${list.from}): "${name}" is still asked for by an old script, and the moved part does not offer it.`);
-      }
-      const steps = name.split(".");
-      const last = steps.pop();
-      let holder = shared;
-      for (const [i, step] of steps.entries()) {
-        const next = holder[step];
-        if (!isHolder(next) && list.where.includes(name)) continue hang;
-        if (!isHolder(next)) {
-          throw new Error(`The bridge (${list.from}): "${name}" cannot be hung, because "${steps.slice(0, i + 1).join(".")}" is not there yet. What offers it must stand earlier in the page.`);
-        }
-        holder = next;
-      }
-      holder[last] = offered[name];
+    var order = list.carried.slice().sort(function(a, b) { return a.split(".").length - b.split(".").length || (a < b ? -1 : a > b ? 1 : 0) });
+    for (var i3 = 0; i3 < order.length; i3 += 1) hang(shared, offered, list, order[i3]);
+  }
+  function hang(shared, offered, list, name) {
+    if (!Object.prototype.hasOwnProperty.call(offered, name) || offered[name] === void 0) {
+      throw new Error("The bridge (".concat(list.from, '): "').concat(name, '" is still asked for by an old script, and the moved part does not offer it.'));
     }
+    var steps = name.split(".");
+    var last = steps.pop();
+    var holder = shared;
+    for (var i = 0; i < steps.length; i += 1) {
+      var next = holder[steps[i]];
+      if (!isHolder(next) && list.where.includes(name)) return;
+      if (!isHolder(next)) {
+        throw new Error("The bridge (".concat(list.from, '): "').concat(name, '" cannot be hung, because "').concat(steps.slice(0, i + 1).join("."), '" is not there yet. What offers it must stand earlier in the page.'));
+      }
+      holder = next;
+    }
+    holder[last] = offered[name];
   }
 
   // packages/ground-formulas/src/fpicks.ts
@@ -40,10 +43,10 @@
     var OPS2 = [["=", "is", "="], ["<>", "is not", "\u2260"], [">", "is more than", ">"], [">=", "is at least", "\u2265"], ["<", "is less than", "<"], ["<=", "is at most", "\u2264"], ["~", "is between", "\u2026"]];
     function when(i, two, of) {
       var on2 = two ? [i] : void 0;
-      return [{ k: "col", name: "The heading", join: two ? "and where" : "where", of, on: on2 }, { k: "pick", name: "Compared", list: OPS2, on: on2 }, { k: "val", name: "With", row: 1, of: i, on: on2 }, { k: "val", name: "And", join: "and", row: 1, of: i, on: [i + 1, "~"] }];
+      return [{ k: "col", name: "The heading", join: two ? "and where" : "where", of: of, on: on2 }, { k: "pick", name: "Compared", list: OPS2, on: on2 }, { k: "val", name: "With", row: 1, of: i, on: on2 }, { k: "val", name: "And", join: "and", row: 1, of: i, on: [i + 1, "~"] }];
     }
     function where(k, name, say2, one, find) {
-      return { k, g: "By headings", name, say: say2, more: one ? 5 : 4, find, parts: (one ? [{ k: "col", name: one }] : []).concat(when(one ? 1 : 0, false, one ? 0 : void 0), when(one ? 5 : 4, true, 0)) };
+      return { k: k, g: "By headings", name: name, say: say2, more: one ? 5 : 4, find: find, parts: (one ? [{ k: "col", name: one }] : []).concat(when(one ? 1 : 0, false, one ? 0 : void 0), when(one ? 5 : 4, true, 0)) };
     }
     var PCT = { k: "pct", d: 1 };
     var CARDS = [
@@ -172,7 +175,7 @@
       var is = function(i2, k2) {
         return !!a[i2] && (a[i2].k === k2 || k2 === "rng" && a[i2].k === "far");
       }, k = x.k === "fn" ? IFS[x.n] : null, v, y, i, part = function(r, c) {
-        return refSay({ all: r.a.all, r: r.a.r, c, ar: r.a.ar, ac: r.a.ac }) + ":" + refSay({ all: r.b.all, r: r.b.r, c, ar: r.b.ar, ac: r.b.ac });
+        return refSay({ all: r.a.all, r: r.a.r, c: c, ar: r.a.ar, ac: r.a.ac }) + ":" + refSay({ all: r.b.all, r: r.b.r, c: c, ar: r.b.ar, ac: r.b.ac });
       };
       if (x.k === "op" && x.o === "/" && x.a.k === "ref" && x.b.k === "fn" && x.b.n === "SUM" && x.b.args.length === 1 && isCol(x.b.args[0])) return { k: "share", vals: [termOf(x.a), termOf(x.b.args[0])] };
       if (x.k !== "fn") return null;
@@ -187,11 +190,11 @@
       if (y.k === "fn" && y.n === "INDEX" && y.args.length === 2 && isCol(y.args[0]) && y.args[1].k === "fn" && y.args[1].n === "MATCH" && (v = y.args[1].args).length === 3 && isCol(v[1]) && v[2].k === "n" && !v[2].v && termOf(v[0]) && !isCol(v[0])) return { k: "find", vals: [termOf(y.args[0]), termOf(v[1]), termOf(v[0]), y === x ? null : T[1]] };
       if (k && /S$/.test(x.n)) {
         v = condsOf(a, k === "countif" ? 0 : 1);
-        return !v || k !== "countif" && !is(0, "rng") ? null : { k, vals: k === "countif" ? v : [T[0]].concat(v) };
+        return !v || k !== "countif" && !is(0, "rng") ? null : { k: k, vals: k === "countif" ? v : [T[0]].concat(v) };
       }
       if (k) {
         v = is(0, "rng") && a.length === (k === "countif" ? 2 : 3) && (k === "countif" || is(2, "rng")) ? condsOf(a.slice(0, 2), 0) : null;
-        return v ? { k, vals: k === "countif" ? v : [T[2]].concat(v) } : null;
+        return v ? { k: k, vals: k === "countif" ? v : [T[2]].concat(v) } : null;
       }
       if (x.n === "IFERROR" && a.length === 2 && is(1, "s") && !a[1].v && is(0, "op") && a[0].o === "-" && a[0].b.k === "n" && a[0].b.v === 1) {
         y = a[0].a;
@@ -226,15 +229,15 @@
       (tabs || []).forEach(function(q, i) {
         if (out || q.far || c < q.c0 || c > q.c1) return;
         if (!p[2]) {
-          if (a.r === r && !a.ar && r >= q.a && r <= q.b) out = { tab: i, c, mine: true };
+          if (a.r === r && !a.ar && r >= q.a && r <= q.b) out = { tab: i, c: c, mine: true };
           return;
         }
         if (a.all) {
-          out = { tab: i, c, all: true };
+          out = { tab: i, c: c, all: true };
           return;
         }
         if (a.r < q.a || b.r > q.b) return;
-        out = { tab: i, c };
+        out = { tab: i, c: c };
         if (a.ar && !b.ar && a.r === q.a && b.r === r) out.run = true;
         else if (a.r !== q.a || b.r !== q.b) out.part = [a.r + 1, b.r + 1];
       });
@@ -242,7 +245,7 @@
     }
     function pkLetter(k, all, c, r, a) {
       if (k === "col" || k === "cells") return void 0;
-      return all !== "col" ? null : k === "run" ? pkColumn({ a, b: 0 }, c, "run", r) : colAZ(c) + (r + 1);
+      return all !== "col" ? null : k === "run" ? pkColumn({ a: a, b: 0 }, c, "run", r) : colAZ(c) + (r + 1);
     }
     function pkColumn(q, c, k, r) {
       var C = colAZ(c);
@@ -262,7 +265,7 @@
       var x = fmTree(farHome(text)), a = x.args || [], T = a.map(termOf), is = function(i2, k) {
         return !!a[i2] && (a[i2].k === k || k === "rng" && a[i2].k === "far");
       }, P = function(k, vals) {
-        return { k, vals };
+        return { k: k, vals: vals };
       }, i;
       if (x.k === "ref") return P("look", [termOf(x)]);
       if (i = byHeads(x, a, T)) return i;
@@ -353,22 +356,22 @@
         if (!pkAsked(q, v) || q.k === "else" && x === null) return;
         if (q.join) out.push({ t: q.join });
         if (x == null || x === "") {
-          out.push({ v: "\u2026", i });
+          out.push({ v: "\u2026", i: i });
           return;
         }
         if (q.k === "pick") {
           var o = q.list.filter(function(y) {
             return y[0] === x;
           })[0];
-          out.push({ t: o ? o[1] : "\u2026", i });
+          out.push({ t: o ? o[1] : "\u2026", i: i });
           return;
         }
         var m = q.k === "cells" && !isAll(x) ? /^([^:]+):([^:]+)$/.exec(x) : null;
         if (m) {
-          out.push({ v: m[1], i });
+          out.push({ v: m[1], i: i });
           out.push({ t: "to" });
-          out.push({ v: m[2], i });
-        } else out.push({ v: q.k === "num" ? String(x) : pkShown(x), i });
+          out.push({ v: m[2], i: i });
+        } else out.push({ v: q.k === "num" ? String(x) : pkShown(x), i: i });
       });
       if (c.end) out.push({ t: c.end });
       return out;
@@ -482,7 +485,7 @@
         }
         var key = [box.r0, box.r1, box.c0, box.c1].join();
         if (seen[key] == null) seen[key] = n2++ % 4;
-        out.push({ a: t.a, b: e.b, box, n: seen[key] });
+        out.push({ a: t.a, b: e.b, box: box, n: seen[key] });
         i += rng ? 3 : 1;
       }
       return out;
@@ -517,7 +520,7 @@
       }
       var out = text.slice(0, a) + name + text.slice(b);
       if (out.length > limits().fm) return null;
-      return { text: out, caret: a + name.length, span: { a, b: a + name.length } };
+      return { text: out, caret: a + name.length, span: { a: a, b: a + name.length } };
     }
     function pkHold(text, caret) {
       var T = /^=/.test(text) ? fmLex(text) : null, i, t, e, say2;
@@ -548,7 +551,7 @@
         q = L.filter(function(x) {
           return farLow(x.name) === farLow(m[1].replace(/''/g, "'"));
         })[0];
-        return q ? { a, b: caret, list: q.cols.filter(function(c) {
+        return q ? { a: a, b: caret, list: q.cols.filter(function(c) {
           return farLow(c.label).indexOf(farLow(m[2].replace(/\]\]/g, "]"))) >= 0;
         }).map(function(c) {
           return { t: c.label, put: farName(q.name, c.label) };
@@ -574,7 +577,7 @@
       })).offers.forEach(function(o) {
         near[o.id] = 1;
       });
-      OTHERS = { l: L0, k };
+      OTHERS = { l: L0, k: k };
       return OTHERS.v = L.map(function(q) {
         return { far: q.id, name: q.name, r: -1, a: 0, b: 0, c0: 0, c1: q.cols.length - 1, heads: q.cols.map(function(c) {
           return c.label;
@@ -623,7 +626,7 @@
       return F.addr(r, c);
     });
     return {
-      quote,
+      quote: quote,
       cards: CARDS,
       parts: on(pkRead),
       write: on(pkWrite),
@@ -646,7 +649,7 @@
       rise: on(pkRise),
       insert: on(pkInsert),
       nameOf: pkName,
-      isAll,
+      isAll: isAll,
       hold: on(pkHold),
       asked: pkAsked,
       heading: on(pkHeading),
@@ -654,8 +657,8 @@
       letter: on(pkLetter),
       fixed: on(pkFixed),
       full: on(pkFull),
-      isFar,
-      others,
+      isFar: isFar,
+      others: others,
       namesAt: on(farNames),
       farAt: farAtTerm,
       farPast: pastOf,
@@ -1349,114 +1352,114 @@
     moved: "The sheet it reads has other rows and columns than when this formula was written. Write the formula again, or bring the version that fits back under Earlier versions.",
     order: "On the page of the sheet it reads these columns do not stand side by side in this order, or one is a column of your own. Write the letters its page shows now, column by column, or name the column by its heading."
   };
-  var rowsSaid = (n2) => n2 === 1 ? "1 row" : n2 + " rows";
-  var colsSaid = (n2) => n2 === 1 ? "1 column" : n2 + " columns";
+  var rowsSaid = function(n2) { return n2 === 1 ? "1 row" : n2 + " rows" };
+  var colsSaid = function(n2) { return n2 === 1 ? "1 column" : n2 + " columns" };
   function fnReasons(at2) {
     return {
-      few: (q) => {
+      few: function(q) {
         return q[1] + (q[2] === 1 ? " needs at least 1 part." : " needs at least " + q[2] + " parts.");
       },
-      many: (q) => {
+      many: function(q) {
         return q[1] + (q[2] === 0 ? " takes no parts." : q[2] === 1 ? " takes 1 part, not more." : " takes " + q[2] + " parts at the most.");
       },
-      row: (q) => {
+      row: function(q) {
         return q[1] < 1 ? "" : "It asks for row " + q[1] + " of cells that have " + (q[2] === 1 ? "1 row." : q[2] + " rows.");
       },
-      col: (q) => {
+      col: function(q) {
         return q[1] < 1 ? "" : "It asks for column " + q[1] + " of cells that have " + (q[2] === 1 ? "1 column." : q[2] + " columns.");
       },
-      cells: () => {
+      cells: function() {
         return "It names several cells where one belongs.";
       },
-      wild: () => {
+      wild: function() {
         return "Nothing was found: here * and ? stand for themselves. With 2 as its fifth part they stand for any letters.";
       },
-      wild3: () => {
+      wild3: function() {
         return "Nothing was found: here * and ? stand for themselves. With 2 as its third part they stand for any letters.";
       },
-      pat: () => {
+      pat: function() {
         return "The pattern looks ahead, behind or back at what it found. That could run without an end, so it is not worked out.";
       },
-      patread: () => {
+      patread: function() {
         return "The pattern cannot be read.";
       },
-      patlong: () => {
+      patlong: function() {
         return "The pattern is too long.";
       },
       // an answer of several cells (step FN2): what is in its way, or why there is none; the names a formula gives itself, and functions of one's own
-      cell: (q) => {
-        const a = at2(q[1], q[2]), t = String(q[3] == null ? "" : q[3]);
+      cell: function(q) {
+        var a = at2(q[1], q[2]), t = String(q[3] == null ? "" : q[3]);
         return t && !/\S/.test(t) ? "There is something in the way: " + a + " holds only a space." : "There is something in the way: " + a + " holds \u201C" + t.replace(/\s+/g, " ").slice(0, 40).replace(/\. /g, ".\xA0") + (t.length > 40 ? "\u2026" : "") + "\u201D.";
       },
       // (what to do about it is `mend`'s; a stop inside the words is no end of the sentence)
-      merge: (q) => {
+      merge: function(q) {
         return "There is something in the way: " + at2(q[1], q[2]) + " is a merged cell.";
       },
-      lies: (q) => {
+      lies: function(q) {
         return "There is something in the way: " + at2(q[1], q[2]) + " belongs to the answer of " + at2(q[3], q[4]) + ".";
       },
-      foot: (q) => {
+      foot: function(q) {
         return "The Total row is in the way: the answer needs " + rowsSaid(q[1]) + " more.";
       },
-      room: (q) => {
+      room: function(q) {
         return "It needs " + (q[1] && q[2] ? rowsSaid(q[1]) + " and " + colsSaid(q[2]) : q[1] ? rowsSaid(q[1]) : colsSaid(q[2])) + " more than the table has.";
       },
-      none: () => {
+      none: function() {
         return "Its answer holds nothing.";
       },
-      norow: () => {
+      norow: function() {
         return 'No row passes the test. Give a third part for what to show then, such as "None".';
       },
-      hash: (q) => {
+      hash: function(q) {
         return at2(q[1], q[2]) + " holds no formula that fills cells.";
       },
-      mine: () => {
+      mine: function() {
         return "The cells after @ have none in this formula\u2019s own row or column.";
       },
-      sides: (q) => {
+      sides: function(q) {
         return "The test has " + rowsSaid(q[2]) + ", the list " + rowsSaid(q[1]) + ": both have to be as long.";
       },
-      before: () => {
+      before: function() {
         return "This formula stands as it was written. Open its cell and press Enter, and it works out all its cells.";
       },
-      name: (q) => {
+      name: function(q) {
         return "\u201C" + q[1] + "\u201D is no name here: a name is a word, never the address of a cell.";
       },
-      last: () => {
+      last: function() {
         return "What is to be worked out is missing: it is the last part, after the names.";
       },
-      lambda: () => {
+      lambda: function() {
         return "This is a function, not a value. Give it its parts in brackets: LAMBDA(x,x*2)(5).";
       },
-      called: (q) => {
+      called: function(q) {
         return "This function takes " + (q[1] === 1 ? "1 part" : q[1] + " parts") + ", and " + q[2] + (q[2] === 1 ? " was given." : " were given.");
       },
-      nofn: () => {
+      nofn: function() {
         return "Its last part has to be a function: LAMBDA(x,x*2), or a name such as SUM.";
       },
-      nested: () => {
+      nested: function() {
         return "Its function answers several cells where one belongs.";
       },
-      turns: () => {
+      turns: function() {
         return "The function calls itself more than 250 times: give it an end.";
       },
-      depth: (q) => {
+      depth: function(q) {
         return "Totals in between need more than one column to group by: here there is " + (q[1] === 1 ? "1." : q[1] + ".");
       },
-      order: (q) => {
+      order: function(q) {
         return "It can be put in order by columns 1 to " + q[1] + ", below zero the other way round.";
       },
-      longs: () => {
+      longs: function() {
         return "The lists have to be as long as each other.";
       },
-      beside: () => {
+      beside: function() {
         return "Put the functions side by side: HSTACK(SUM,COUNT).";
       }
     };
   }
 
   // apps/bridge/src/carried/fpicks-functions-do-examples.ts
-  var names = { cutFpicksFunctionsDoExamples: { FN_WHY, FN_ABOUT, FN_EXAMPLE, FAR_WHY, fnReasons, formulaPicks } };
+  var names = { cutFpicksFunctionsDoExamples: { FN_WHY: FN_WHY, FN_ABOUT: FN_ABOUT, FN_EXAMPLE: FN_EXAMPLE, FAR_WHY: FAR_WHY, fnReasons: fnReasons, formulaPicks: formulaPicks } };
 
   // apps/bridge/src/the-bridge.ts
   carry(typeof window !== "undefined" ? window.PORTAL = window.PORTAL || {} : globalThis.PORTAL = globalThis.PORTAL || {}, names, { "from": "apps/bridge/src/carried/fpicks-functions-do-examples.ts", "carried": ["cutFpicksFunctionsDoExamples"], "dropped": [], "where": [] });
