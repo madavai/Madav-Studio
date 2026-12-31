@@ -290,6 +290,9 @@ Moved here from the status file on 31 December 2026, on the owner's word, each w
 - **The coordinator's session** has the Madav-Studio repository alone and never adds a second; it tells the owner first whether it was told "The locks are on" (decision 59).
 - **Each worker sends its plan in ten lines before it cuts**, and its coordinator answers it.
 - **Every reviewer's brief says**: sign each step by its own number, with what was tried for that step (decision 85), and name in plain words each check that holds less, or say that none does (decision 83).
+- **Before merging any pull request that changes `docs/status-report.html`**: fetch, and `git merge-base --is-ancestor origin/main origin/<the branch>` must succeed. If it does not: take `main` in, run `node tools/report.mjs`, commit, push, and wait for the new run.
+  Never use GitHub's "re-run" for it: it tests the same merge as the first run, and a page with older numbers passes. Then merge on green, with no other merge in between. Keep every pull request on `main` (the reviewer of step 307, 31 December 2026, tried).
+- **A reviewer posts its own "Check behind" comment and sends the worker its lines itself**, at the coordinator's word (since 31 December 2026), and reports to the coordinator only that both are done, with which lines are its own. The reviewer still changes no file.
 - **The status file is never committed while its shape check is red.** Run the check and read its answer before the commit, not in one chain with it.
 - **Rows that stay** (before step 305 is built): they stay untouched and are written on their step under "Rows that stay", with what they should go with. None has a step number of its own.
 - **Before each of stages 4 to 11 begins**, its details are read back to the owner (decision 44).
