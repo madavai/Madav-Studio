@@ -1,33 +1,36 @@
 // Made by tools/bridge.mjs from apps/bridge/src/carried/fhow-sentences-parts-remedies.ts: not written by hand. It hangs what the moved part offers on the old shared name.
-(() => {
+(function() {
   "use strict";
   // apps/bridge/src/index.ts
-  var isHolder = (x) => (typeof x === "object" || typeof x === "function") && x !== null;
+  var isHolder = function(x) { return (typeof x === "object" || typeof x === "function") && x !== null };
   function carry(shared, offered, list) {
-    if (!isHolder(shared)) throw new Error(`The bridge (${list.from}): the old shared name is not there.`);
-    for (const name of Object.keys(offered)) {
+    if (!isHolder(shared)) throw new Error("The bridge (".concat(list.from, "): the old shared name is not there."));
+    var offers = Object.keys(offered);
+    for (var i = 0; i < offers.length; i += 1) {
+      var name = offers[i];
       if (!list.carried.includes(name) && !list.dropped.includes(name)) {
-        throw new Error(`The bridge (${list.from}): "${name}" is not on the list of what existed. The bridge only carries what existed: nothing new is written against it.`);
+        throw new Error("The bridge (".concat(list.from, '): "').concat(name, '" is not on the list of what existed. The bridge only carries what existed: nothing new is written against it.'));
       }
     }
-    const order = [...list.carried].sort((a, b) => a.split(".").length - b.split(".").length || (a < b ? -1 : a > b ? 1 : 0));
-    hang: for (const name of order) {
-      if (!Object.prototype.hasOwnProperty.call(offered, name) || offered[name] === void 0) {
-        throw new Error(`The bridge (${list.from}): "${name}" is still asked for by an old script, and the moved part does not offer it.`);
-      }
-      const steps = name.split(".");
-      const last = steps.pop();
-      let holder = shared;
-      for (const [i, step] of steps.entries()) {
-        const next = holder[step];
-        if (!isHolder(next) && list.where.includes(name)) continue hang;
-        if (!isHolder(next)) {
-          throw new Error(`The bridge (${list.from}): "${name}" cannot be hung, because "${steps.slice(0, i + 1).join(".")}" is not there yet. What offers it must stand earlier in the page.`);
-        }
-        holder = next;
-      }
-      holder[last] = offered[name];
+    var order = list.carried.slice().sort(function(a, b) { return a.split(".").length - b.split(".").length || (a < b ? -1 : a > b ? 1 : 0) });
+    for (var i2 = 0; i2 < order.length; i2 += 1) hang(shared, offered, list, order[i2]);
+  }
+  function hang(shared, offered, list, name) {
+    if (!Object.prototype.hasOwnProperty.call(offered, name) || offered[name] === void 0) {
+      throw new Error("The bridge (".concat(list.from, '): "').concat(name, '" is still asked for by an old script, and the moved part does not offer it.'));
     }
+    var steps = name.split(".");
+    var last = steps.pop();
+    var holder = shared;
+    for (var i = 0; i < steps.length; i += 1) {
+      var next = holder[steps[i]];
+      if (!isHolder(next) && list.where.includes(name)) return;
+      if (!isHolder(next)) {
+        throw new Error("The bridge (".concat(list.from, '): "').concat(name, '" cannot be hung, because "').concat(steps.slice(0, i + 1).join("."), '" is not there yet. What offers it must stand earlier in the page.'));
+      }
+      holder = next;
+    }
+    holder[last] = offered[name];
   }
 
   // packages/ground-formulas/src/fhow.ts
@@ -74,7 +77,7 @@
         return told(s, q);
       }).filter(function(s) {
         return s.length;
-      }), pic, tip: q.say(c.tip[0]) };
+      }), pic: pic, tip: q.say(c.tip[0]) };
     }
     function shape(n2) {
       var t = own(PARTS, n2), l = [];
@@ -92,7 +95,7 @@
           var may = /\?$/.test(k), x;
           k = k.replace("?", "");
           x = own(TAKES, k);
-          out.push({ k, name: x ? x[0][0] : "", takes: x ? x[1][0] : "", opt: g.opt || may, many: g.many });
+          out.push({ k: k, name: x ? x[0][0] : "", takes: x ? x[1][0] : "", opt: g.opt || may, many: g.many });
         });
       });
       return out;
@@ -156,7 +159,7 @@
       });
       return { n: hit.n, a: hit.a, args: hit.args.map(function(y) {
         return { a: y.a, b: y.b, t: text.slice(y.a, y.b).trim() };
-      }), i: x, whole: hit.a === 1 && (hit.un || hit.e === text.trim().length - 1) ? true : false, open, quote: q };
+      }), i: x, whole: hit.a === 1 && (hit.un || hit.e === text.trim().length - 1) ? true : false, open: open, quote: q };
     }
     function used(text) {
       var l = [], t = String(text || "").replace(/"[^"]*"|'[^']*'/g, " "), m, re = /([A-Za-z][A-Za-z0-9.]*)\(/g;
@@ -180,7 +183,7 @@
             if (y.length > 2) big++;
           }
         });
-        l.push({ x, i, n: n2, big, name });
+        l.push({ x: x, i: i, n: n2, big: big, name: name });
       });
       var all = l.filter(function(y) {
         return y.n === w.length;
@@ -222,12 +225,12 @@
       kinds: KINDS.map(function(g) {
         return [g[0], g[1][0], g[2]];
       }),
-      read,
-      parts,
-      part,
-      inside,
-      used,
-      find,
+      read: read,
+      parts: parts,
+      part: part,
+      inside: inside,
+      used: used,
+      find: find,
       asks: function(k) {
         var c = own(CARDS, k);
         return c ? c.ask : own(FASKS, k) || "";
@@ -264,7 +267,7 @@
     ["money", ["Loans and savings", "Pr\xEAts et \xE9pargne", "Pr\xE9stamos y ahorro"], "PMT PV FV NPER RATE NPV IRR IPMT PPMT CUMIPMT CUMPRINC XNPV XIRR MIRR RRI PDURATION FVSCHEDULE EFFECT NOMINAL SLN DB DDB SYD VDB DOLLARDE DOLLARFR"],
     ["cell", ["What a cell holds", "Ce que contient une cellule", "Lo que contiene una celda"], "ISBLANK ISNUMBER ISTEXT ISERROR ISNA ISERR ISNONTEXT ISLOGICAL ISEVEN ISODD ISFORMULA ISREF TYPE ERROR.TYPE N T NA CELL SHEET SHEETS"]
   ];
-  var HOW_KINDS = /* @__PURE__ */ NAMES_OF.map((g) => [g[0], g[1], g[2].split(" ")]);
+  var HOW_KINDS = /* @__PURE__ */ NAMES_OF.map(function(g) { return [g[0], g[1], g[2].split(" ")] });
   var COL = ["Choose the column: {0}.", "Choisissez la colonne : {0}.", "Elija la columna: {0}."];
   var ROWS = ["Choose which rows count: {when}.|That is {yes} of {all} rows, lit in the sheet.", "Choisissez les lignes qui comptent : {when}.|Soit {yes} lignes sur {all}, \xE9clair\xE9es dans la feuille.", "Elija qu\xE9 filas cuentan: {when}.|Son {yes} de {all} filas, iluminadas en la hoja."];
   var LOOKS = ["The app looks at its {n0} figures.", "L\u2019application regarde ses {n0} chiffres.", "La aplicaci\xF3n mira sus {n0} cifras."];
@@ -1091,7 +1094,7 @@
 
   // apps/bridge/src/carried/fhow-sentences-parts-remedies.ts
   var names = {
-    cutFhowSentencesPartsRemedies: { HOW_GROUPS, HOW_KINDS, HOW_CARDS, HOW_TAKES, HOW_PARTS, HOW_MEND, HOW_KIND, HOW_ASKS, HOW_MORE, howFormulasWork }
+    cutFhowSentencesPartsRemedies: { HOW_GROUPS: HOW_GROUPS, HOW_KINDS: HOW_KINDS, HOW_CARDS: HOW_CARDS, HOW_TAKES: HOW_TAKES, HOW_PARTS: HOW_PARTS, HOW_MEND: HOW_MEND, HOW_KIND: HOW_KIND, HOW_ASKS: HOW_ASKS, HOW_MORE: HOW_MORE, howFormulasWork: howFormulasWork }
   };
 
   // apps/bridge/src/the-bridge.ts

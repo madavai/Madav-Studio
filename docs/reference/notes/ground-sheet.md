@@ -44,7 +44,7 @@ Nothing. `cells.js` said `"use strict"` inside its own closed function, so these
 ## What the next one has to know
 
 - **A made script inside the canvas is no way out.** `cells.js` could be carried where it stands, as a part of the canvas, and no old check would need a line. But the old page builder cannot shorten a script that holds the bridge's code, so the whole canvas would grow by 106 KB, on the page and in every downloaded file.
-  As a script by itself the page and each downloaded file grew by 20 KB: its names are no longer shortened, and it brings the bridge's 2 KB.
+  As a script by itself the page and each downloaded file grew by 20 KB: its names were no longer shortened, and it brought the bridge's 2 KB. (Since step 310 a made script is shortened: `the-bridge.md`.)
 - **The second cut can join the same made script**: its carried file names `cells` beside `cutCellsTableRules`, and `cells.js` goes. Then the checks that load the canvas need no second line. Two checks then hold no longer that `cells.js` is the canvas's second part: `tests/test_cells.py` line 217 and `tests/test_parts.py` line 35.
 - **What the second cut meets**, counted on 29 December 2026: about 615 names; some 40 caches; `hit` and `seen`, given another value by 33 functions; `AWAY`, given its value by the half that a downloaded file leaves out.
   - That half (from `/*app<*/` on, about 1,200 lines) asks 134 names of the other, and is asked for 30. It cannot stand in the script a downloaded file carries, and as a second made script it would bring caches of its own. So it has to be a function that is handed the first half's names, called by an old line.

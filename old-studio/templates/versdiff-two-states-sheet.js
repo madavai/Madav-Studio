@@ -1,33 +1,36 @@
 // Made by tools/bridge.mjs from apps/bridge/src/carried/versdiff-two-states-sheet.ts: not written by hand. It hangs what the moved part offers on the old shared name.
-(() => {
+(function() {
   "use strict";
   // apps/bridge/src/index.ts
-  var isHolder = (x) => (typeof x === "object" || typeof x === "function") && x !== null;
+  var isHolder = function(x) { return (typeof x === "object" || typeof x === "function") && x !== null };
   function carry(shared, offered, list2) {
-    if (!isHolder(shared)) throw new Error(`The bridge (${list2.from}): the old shared name is not there.`);
-    for (const name of Object.keys(offered)) {
+    if (!isHolder(shared)) throw new Error("The bridge (".concat(list2.from, "): the old shared name is not there."));
+    var offers = Object.keys(offered);
+    for (var i = 0; i < offers.length; i += 1) {
+      var name = offers[i];
       if (!list2.carried.includes(name) && !list2.dropped.includes(name)) {
-        throw new Error(`The bridge (${list2.from}): "${name}" is not on the list of what existed. The bridge only carries what existed: nothing new is written against it.`);
+        throw new Error("The bridge (".concat(list2.from, '): "').concat(name, '" is not on the list of what existed. The bridge only carries what existed: nothing new is written against it.'));
       }
     }
-    const order2 = [...list2.carried].sort((a, b) => a.split(".").length - b.split(".").length || (a < b ? -1 : a > b ? 1 : 0));
-    hang: for (const name of order2) {
-      if (!Object.prototype.hasOwnProperty.call(offered, name) || offered[name] === void 0) {
-        throw new Error(`The bridge (${list2.from}): "${name}" is still asked for by an old script, and the moved part does not offer it.`);
-      }
-      const steps = name.split(".");
-      const last = steps.pop();
-      let holder = shared;
-      for (const [i, step] of steps.entries()) {
-        const next = holder[step];
-        if (!isHolder(next) && list2.where.includes(name)) continue hang;
-        if (!isHolder(next)) {
-          throw new Error(`The bridge (${list2.from}): "${name}" cannot be hung, because "${steps.slice(0, i + 1).join(".")}" is not there yet. What offers it must stand earlier in the page.`);
-        }
-        holder = next;
-      }
-      holder[last] = offered[name];
+    var order2 = list2.carried.slice().sort(function(a, b) { return a.split(".").length - b.split(".").length || (a < b ? -1 : a > b ? 1 : 0) });
+    for (var i3 = 0; i3 < order2.length; i3 += 1) hang(shared, offered, list2, order2[i3]);
+  }
+  function hang(shared, offered, list2, name) {
+    if (!Object.prototype.hasOwnProperty.call(offered, name) || offered[name] === void 0) {
+      throw new Error("The bridge (".concat(list2.from, '): "').concat(name, '" is still asked for by an old script, and the moved part does not offer it.'));
     }
+    var steps = name.split(".");
+    var last = steps.pop();
+    var holder = shared;
+    for (var i = 0; i < steps.length; i += 1) {
+      var next = holder[steps[i]];
+      if (!isHolder(next) && list2.where.includes(name)) return;
+      if (!isHolder(next)) {
+        throw new Error("The bridge (".concat(list2.from, '): "').concat(name, '" cannot be hung, because "').concat(steps.slice(0, i + 1).join("."), '" is not there yet. What offers it must stand earlier in the page.'));
+      }
+      holder = next;
+    }
+    holder[last] = offered[name];
   }
 
   // packages/ground-counting/src/versions-rows-columns-two.ts
@@ -172,7 +175,7 @@
     });
     if (u0) U = U.slice(u0);
     out.out.rows = U.length;
-    out.rows = { from, near, gone: U, moved: stood.filter(function(x, i2) {
+    out.rows = { from: from, near: near, gone: U, moved: stood.filter(function(x, i2) {
       return !still[i2];
     }).map(function(x) {
       return x[1];
@@ -202,7 +205,7 @@
     return P.sources.ownKey(c);
   }
   function frame(d, P) {
-    var S = P.sources, k = d.sheet && typeof d.sheet === "object" ? d.sheet : {}, T = Array.isArray(d.typed) && d.typed.length ? d.typed : null, L = d.labels || {}, by = {}, had = {}, f = { d, k, T, n: T ? T.length : S.rowsOf(d) + 1, h: T ? S.headAt(d) : 0, look: d.look || {} };
+    var S = P.sources, k = d.sheet && typeof d.sheet === "object" ? d.sheet : {}, T = Array.isArray(d.typed) && d.typed.length ? d.typed : null, L = d.labels || {}, by = {}, had = {}, f = { d: d, k: k, T: T, n: T ? T.length : S.rowsOf(d) + 1, h: T ? S.headAt(d) : 0, look: d.look || {} };
     f.at = T ? S.rowsAt(d) : null;
     f.head = T ? list(T[f.h]).map(String) : d.cols.map(function(c) {
       return String(L[c] == null ? c : L[c]);
@@ -274,7 +277,7 @@
       var id = r + "|" + f.file[c], x;
       if (f.file[c] === void 0) return;
       x = o.C.get(id);
-      if (!x) o.C.set(id, x = { r, c: f.file[c] });
+      if (!x) o.C.set(id, x = { r: r, c: f.file[c] });
       x[k] = v;
     };
     list(f.k.wr).forEach(function(q) {
@@ -294,7 +297,7 @@
       if (q[1] < 0) return;
       Object.keys(at).forEach(function(c) {
         var id = q[1] + "|" + c;
-        o.C.set(id, Object.assign(o.C.get(id) || {}, { r: q[1], c, f: at[c].f || 0, nf: at[c].nf || (o.W[c] || {}).nf || 0, bd: at[c].bd || 0 }));
+        o.C.set(id, Object.assign(o.C.get(id) || {}, { r: q[1], c: c, f: at[c].f || 0, nf: at[c].nf || (o.W[c] || {}).nf || 0, bd: at[c].bd || 0 }));
       });
     });
     o.eff = function(r, c) {
@@ -365,7 +368,7 @@
       back[pair[c]] = c;
     });
     var add = function(name, off, kind, v) {
-      var k = (off ? 1 : 0) + name, x = items[k] = items[k] || { name, off: !!off, cols: [], cells: [], rows: [], more: [] };
+      var k = (off ? 1 : 0) + name, x = items[k] = items[k] || { name: name, off: !!off, cols: [], cells: [], rows: [], more: [] };
       if (kind) x[kind].push(v);
     };
     var C = {};
@@ -710,16 +713,16 @@
         return a - b;
       }).forEach(function(r) {
         var q = R[r], z = steps[steps.length - 1];
-        if (q.out && !q.end) steps.push({ k: "out", r, n: q.out.length });
+        if (q.out && !q.end) steps.push({ k: "out", r: r, n: q.out.length });
         if (q.in) {
           if (z && !q.out && z.k === "in" && z.r + z.n === r) z.n++;
-          else steps.push({ k: "in", r, n: 1 });
+          else steps.push({ k: "in", r: r, n: 1 });
         }
-        if (q.moved) steps.push({ k: "moved", r });
+        if (q.moved) steps.push({ k: "moved", r: r });
         if (q.cells) B.order.forEach(function(c) {
-          if (q.cells[c]) steps.push({ k: "cell", r, key: c });
+          if (q.cells[c]) steps.push({ k: "cell", r: r, key: c });
         });
-        if (q.out && q.end) steps.push({ k: "out", r, n: q.out.length });
+        if (q.out && q.end) steps.push({ k: "out", r: r, n: q.out.length });
       });
       L.forEach(function(l) {
         var b = l.boxes[0];
@@ -728,7 +731,7 @@
       return {
         counts: e,
         looks: L,
-        steps,
+        steps: steps,
         row: function(r) {
           return R[r] || null;
         },
@@ -754,7 +757,7 @@
   }
 
   // apps/bridge/src/carried/versdiff-two-states-sheet.ts
-  var names = { cutVersdiffTwoStatesSheet: { diffCompare, diffLooks } };
+  var names = { cutVersdiffTwoStatesSheet: { diffCompare: diffCompare, diffLooks: diffLooks } };
 
   // apps/bridge/src/the-bridge.ts
   carry(typeof window !== "undefined" ? window.PORTAL = window.PORTAL || {} : globalThis.PORTAL = globalThis.PORTAL || {}, names, { "from": "apps/bridge/src/carried/versdiff-two-states-sheet.ts", "carried": ["cutVersdiffTwoStatesSheet"], "dropped": [], "where": [] });

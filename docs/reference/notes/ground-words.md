@@ -165,7 +165,7 @@ None of the five said `"use strict"` but `working.js`. The pieces write only to 
 
 ### Size
 
-`shell-words` grew by 63 KB (6 in a hundred): each accent is written as a sign, and a made script is not shortened. A downloaded presentation grew by 70 KB of 6.6 MB, a downloaded dashboard by nothing.
+`shell-words` grew by 63 KB (6 in a hundred): each accent is written as a sign, and a made script was not shortened then (it is since step 310, `the-bridge.md`). A downloaded presentation grew by 70 KB of 6.6 MB, a downloaded dashboard by nothing.
 
 ### Which old checks need what
 

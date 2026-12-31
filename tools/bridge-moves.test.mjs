@@ -73,7 +73,7 @@ test('a carried piece that writes to a protected figure stops with the same erro
   assert.deepEqual(await buildIn(dir), []);
   assert.equal(page(dir, THREE, ASK), before, 'the made script stops the same way');
   const script = fs.readFileSync(path.join(dir, OLD, 'marks.js'), 'utf8');
-  assert.match(script, /^\/\/ Made by [^\n]*\n\(\(\) => \{\n  "use strict";\n/, 'it says so first of all in its own function');
+  assert.match(script, /^\/\/ Made by [^\n]*\n\(function\(\) \{\n  "use strict";\n/, 'it says so first of all in its own function');
   put(dir, `${OLD}/marks.js`, script.replace('  "use strict";\n', ''));
   assert.match(page(dir, THREE, ASK), /^5 \| kept: 5/, 'without it the write is lost, and nothing says so');
   assert.match((await bridgeProblems(dir)).join('\n'), /marks\.js is not what apps\/bridge\/src\/carried\/ builds today/, 'and the check is red for it');

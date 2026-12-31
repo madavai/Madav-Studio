@@ -1,33 +1,36 @@
 // Made by tools/bridge.mjs from apps/bridge/src/carried/judge-rule-sentence-read.ts: not written by hand. It hangs what the moved part offers on the old shared name.
-(() => {
+(function() {
   "use strict";
   // apps/bridge/src/index.ts
-  var isHolder = (x) => (typeof x === "object" || typeof x === "function") && x !== null;
+  var isHolder = function(x) { return (typeof x === "object" || typeof x === "function") && x !== null };
   function carry(shared, offered, list) {
-    if (!isHolder(shared)) throw new Error(`The bridge (${list.from}): the old shared name is not there.`);
-    for (const name of Object.keys(offered)) {
+    if (!isHolder(shared)) throw new Error("The bridge (".concat(list.from, "): the old shared name is not there."));
+    var offers = Object.keys(offered);
+    for (var i = 0; i < offers.length; i += 1) {
+      var name = offers[i];
       if (!list.carried.includes(name) && !list.dropped.includes(name)) {
-        throw new Error(`The bridge (${list.from}): "${name}" is not on the list of what existed. The bridge only carries what existed: nothing new is written against it.`);
+        throw new Error("The bridge (".concat(list.from, '): "').concat(name, '" is not on the list of what existed. The bridge only carries what existed: nothing new is written against it.'));
       }
     }
-    const order2 = [...list.carried].sort((a, b) => a.split(".").length - b.split(".").length || (a < b ? -1 : a > b ? 1 : 0));
-    hang: for (const name of order2) {
-      if (!Object.prototype.hasOwnProperty.call(offered, name) || offered[name] === void 0) {
-        throw new Error(`The bridge (${list.from}): "${name}" is still asked for by an old script, and the moved part does not offer it.`);
-      }
-      const steps = name.split(".");
-      const last = steps.pop();
-      let holder = shared;
-      for (const [i, step] of steps.entries()) {
-        const next = holder[step];
-        if (!isHolder(next) && list.where.includes(name)) continue hang;
-        if (!isHolder(next)) {
-          throw new Error(`The bridge (${list.from}): "${name}" cannot be hung, because "${steps.slice(0, i + 1).join(".")}" is not there yet. What offers it must stand earlier in the page.`);
-        }
-        holder = next;
-      }
-      holder[last] = offered[name];
+    var order2 = list.carried.slice().sort(function(a, b) { return a.split(".").length - b.split(".").length || (a < b ? -1 : a > b ? 1 : 0) });
+    for (var i3 = 0; i3 < order2.length; i3 += 1) hang(shared, offered, list, order2[i3]);
+  }
+  function hang(shared, offered, list, name) {
+    if (!Object.prototype.hasOwnProperty.call(offered, name) || offered[name] === void 0) {
+      throw new Error("The bridge (".concat(list.from, '): "').concat(name, '" is still asked for by an old script, and the moved part does not offer it.'));
     }
+    var steps = name.split(".");
+    var last = steps.pop();
+    var holder = shared;
+    for (var i = 0; i < steps.length; i += 1) {
+      var next = holder[steps[i]];
+      if (!isHolder(next) && list.where.includes(name)) return;
+      if (!isHolder(next)) {
+        throw new Error("The bridge (".concat(list.from, '): "').concat(name, '" cannot be hung, because "').concat(steps.slice(0, i + 1).join("."), '" is not there yet. What offers it must stand earlier in the page.'));
+      }
+      holder = next;
+    }
+    holder[last] = offered[name];
   }
 
   // packages/ground-counting/src/judge.ts
@@ -134,7 +137,7 @@
         h.cols.forEach(function(c) {
           if (isObj(c)) by[c.key] = c;
         });
-        tabs[h.id] = { heads: h, table: tab, by };
+        tabs[h.id] = { heads: h, table: tab, by: by };
         hs.push(h);
       });
       if (me) {
@@ -145,7 +148,7 @@
           offers[f.id] = f;
         });
       }
-      return { me, mine, tabs, hs, offers, W: JUDGE_WORDS2[lang(o)], l: lang(o) };
+      return { me: me, mine: mine, tabs: tabs, hs: hs, offers: offers, W: JUDGE_WORDS2[lang(o)], l: lang(o) };
     }
     function pairOf(L, src, a, b) {
       var f = L.offers[src], on = f ? f.on : [];
@@ -303,7 +306,7 @@
           col = old;
         }
         if (!col) {
-          col = { key: "r" + ++s.n, label, by: x.do };
+          col = { key: "r" + ++s.n, label: label, by: x.do };
           s.cols.push(col);
         }
         by[ask.sources().header(col.label)] = col;
@@ -313,7 +316,7 @@
         });
         then.push(x.do === "mark" ? { do: "mark", to: col.key } : { do: x.do, to: col.key, v: x.v });
       });
-      var out = { id: was ? was.id : "u" + ++s.n, name: r.name, when: r.when, then }, kept, got;
+      var out = { id: was ? was.id : "u" + ++s.n, name: r.name, when: r.when, then: then }, kept, got;
       if (r.off) out.off = 1;
       if (was) s.list[s.list.indexOf(was)] = out;
       else s.list.push(out);
@@ -399,12 +402,12 @@
         return span(v, true);
       };
       return {
-        key,
-        kind,
+        key: key,
+        kind: kind,
         names: names2,
         n: rows.length,
-        ix,
-        when,
+        ix: ix,
+        when: when,
         fig: function(i) {
           var v = cell(i);
           return fin(v) ? v : null;
@@ -438,7 +441,7 @@
           var p = base === "empty" ? !said3 : base === "is" ? t === lv : base === "in" ? set["k" + t] === 1 : base === "has" ? t.indexOf(lv) >= 0 : base === "starts" ? t.slice(0, lv.length) === lv : t.slice(t.length - lv.length) === lv;
           return p !== neg;
         });
-        return { rd, blank: blank2, fn: function(i) {
+        return { rd: rd, blank: blank2, fn: function(i) {
           var x = rd.ix(i);
           return x < 0 ? blank2 : ok[x];
         } };
@@ -464,7 +467,7 @@
         var of = function(v) {
           return (v === null ? base === "empty" : pos(v)) !== neg;
         };
-        return { rd, blank: blank2, of, fn: function(i) {
+        return { rd: rd, blank: blank2, of: of, fn: function(i) {
           return of(rd.fig(i));
         } };
       }
@@ -481,7 +484,7 @@
       } : function(r) {
         return r[0] >= a[0] && r[1] <= b[1];
       };
-      return { rd, blank: blank2, fn: function(i) {
+      return { rd: rd, blank: blank2, fn: function(i) {
         var r = rd.when(i);
         return (r === null ? base === "empty" : pos(r)) !== neg;
       } };
@@ -505,7 +508,7 @@
           if (v !== null) sum.set(k, (sum.get(k) || 0) + v);
         }
       }
-      return ctx.cache[id] = { first, sum, T };
+      return ctx.cache[id] = { first: first, sum: sum, T: T };
     }
     function compile(c, ctx) {
       var L = ctx.L, T = ctx.T, emp = ctx.emp, p, ra, F, keys, ok, inner, neg, blank2;
@@ -516,7 +519,7 @@
       var seen = function(id2, label2, show) {
         if (!ctx.reads.some(function(r) {
           return r.id === id2;
-        })) ctx.reads.push({ id: id2, label: label2, show });
+        })) ctx.reads.push({ id: id2, label: label2, show: show });
       };
       if (BY[c.op][2] === "src") {
         ra = reader(T, c.col);
@@ -606,7 +609,7 @@
       } };
     }
     function context(T, o) {
-      return { T, L: lite(o, T), cache: {}, reads: [], emp: ask.empty() };
+      return { T: T, L: lite(o, T), cache: {}, reads: [], emp: ask.empty() };
     }
     function sayWhy(b, W) {
       return fill(W.why[b.why] || "", { a: b.a || "", b: has(W.op, String(b.b)) ? W.op[b.b] : b.b || "" });
@@ -640,7 +643,7 @@
             c.vs.push(x.do === "mark" ? 1 : x.v);
             c.at[k] = c.vs.length;
           }
-          return { c, v: c.at[k] };
+          return { c: c, v: c.at[k] };
         });
         for (i = 0; i < n2; i++) if (b.fn(i)) {
           hit++;
@@ -653,9 +656,9 @@
             }
           }
         }
-        rules.push({ id: r.id, off: false, n: hit, wrote, why: "" });
+        rules.push({ id: r.id, off: false, n: hit, wrote: wrote, why: "" });
       });
-      return { n: n2, rules, cols: s.cols.map(function(k) {
+      return { n: n2, rules: rules, cols: s.cols.map(function(k) {
         var c = cols[k.key], out = { key: c.key, label: c.label, by: c.by, kind: "dim", n: c.n, rules: c.rules }, i, vals = new Array(n2), figs = c.by === "set" && c.vs.length > 0 && c.vs.every(fin);
         if (figs) {
           out.kind = "sum";
@@ -730,7 +733,7 @@
       return LEX[l] || (LEX[l] = { and: stems(W.and), or: stems(W.or), then: stems(W.then), when: stems(W.when), to: stems(W.to), by: stems(W.by), ops: OPS2.map(function(p) {
         return { s: stems(W.op[p[0]]), op: p[0] };
       }), dos: DOS.map(function(k) {
-        return { s: stems(W.does[k]), k };
+        return { s: stems(W.does[k]), k: k };
       }) });
     }
     var QUOTED = /^"((?:[^"]|"")*)"$/;
@@ -1210,7 +1213,7 @@
           not.push(raw(p - 1, p));
           continue;
         }
-        seq.push({ c });
+        seq.push({ c: c });
         if (deep && /\)/.test(gap(p - 1, p))) {
           seq.push(")");
           deep = 0;
@@ -1274,12 +1277,12 @@
         } else then.push(dd.k === "mark" ? { do: "mark", as: unq(raw(p, qq)) } : { do: "group", v: unq(raw(p, qq)) });
         p = qq;
       }
-      var asRead = { when: whenT, then }, out = ask.loose(asRead), y = deepOk ? why(asRead, o) : W.why.deep;
+      var asRead = { when: whenT, then: then }, out = ask.loose(asRead), y = deepOk ? why(asRead, o) : W.why.deep;
       return { rule: ask.flat(out.when).length || out.then.length ? out : null, not: not.filter(function(x) {
         return x;
       }), why: y, ok: !y && !not.length && end < ws.length };
     }
-    return { OPS: OPS2, DOS, LANGS, KEY, MOST, span, heads, blank, more, less, why, keep, draft, drop, move, turn, rename, run, tryOn, line: line2, say: say2, choices, choose, read };
+    return { OPS: OPS2, DOS: DOS, LANGS: LANGS, KEY: KEY, MOST: MOST, span: span, heads: heads, blank: blank, more: more, less: less, why: why, keep: keep, draft: draft, drop: drop, move: move, turn: turn, rename: rename, run: run, tryOn: tryOn, line: line2, say: say2, choices: choices, choose: choose, read: read };
   }
 
   // packages/ground-words/src/judge-rule-sentence-read.ts
@@ -1339,7 +1342,7 @@
 
   // apps/bridge/src/carried/judge-rule-sentence-read.ts
   var names = {
-    cutJudgeRuleSentenceRead: { judgeRules, JUDGE_WORDS }
+    cutJudgeRuleSentenceRead: { judgeRules: judgeRules, JUDGE_WORDS: JUDGE_WORDS }
   };
 
   // apps/bridge/src/the-bridge.ts

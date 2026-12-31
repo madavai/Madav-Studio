@@ -126,7 +126,7 @@ check(TAB && TAB.rows.length === RAW.core.rows.length && TAB.groups.length === R
   check(/PORTAL\.brand\.admin\.set\(C\.set\(sw\(\), r\.id, s\[0\], on\)\)/.test(ADM) && /new CustomEvent\("portal:core"/.test(ADM) && /G\.PORTAL\.core\.clean\(am \|\| b\.admin\)/.test(read("templates", "brand.js")) && /\["admin", "portal\.admin"\]/.test(read("templates", "workspace.js")),
     "a switch turned is kept as the company's `admin` (cleaned by the one rule), told to what stands open, and is a part of the backup");
   const page = fs.existsSync(path.join(ROOT, "site", "index.html")) ? createRequire(import.meta.url)("./whole.js").whole(path.join(ROOT, "site", "index.html")) : "";      // the one file (plan step PF6)
-  check(!page || (page.search(/\bmade = \{\s*SURFACES,\s*PAGES,/) > 0 && page.search(/\.cutCoreSwitchboard\.switchboard\(\{/) > 0 && page.search(/\.core ?= ?([\w$]+); ?[\w$]+\.core\.tab ?= ?null/) > 0 && page.search(/"core": ?\{/) > 0 && page.search(/\bcore: \{\s*groups: \[/) > 0 && page.indexOf('id="set-admin"') < 0 && /PORTAL\.shell\.admin ?= ?\{ ?open:/.test(page)), "the built page carries the table, its rules and Admin Control");
+  check(!page || (page.search(/\b[\w$]+ ?= ?\{\s*SURFACES: ?[\w$]+,\s*PAGES: ?[\w$]+,/) > 0 && page.search(/\.cutCoreSwitchboard\.switchboard\(\{/) > 0 && page.search(/\.core ?= ?([\w$]+); ?[\w$]+\.core\.tab ?= ?null/) > 0 && page.search(/"core": ?\{/) > 0 && page.search(/\bcore: ?\{\s*groups: ?\[/) > 0 && page.indexOf('id="set-admin"') < 0 && /PORTAL\.shell\.admin ?= ?\{ ?open:/.test(page)), "the built page carries the table, its rules and Admin Control");
 }
 
 // 6. the third surface, Data (step DA0 of the data build, docs/plan-data.md Part A; decision 9000; the owner: "Third column, but not all

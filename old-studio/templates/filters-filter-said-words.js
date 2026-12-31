@@ -1,37 +1,40 @@
 // Made by tools/bridge.mjs from apps/bridge/src/carried/filters-filter-said-words.ts: not written by hand. It hangs what the moved part offers on the old shared name.
-(() => {
+(function() {
   "use strict";
   // apps/bridge/src/index.ts
-  var isHolder = (x) => (typeof x === "object" || typeof x === "function") && x !== null;
+  var isHolder = function(x) { return (typeof x === "object" || typeof x === "function") && x !== null };
   function carry(shared, offered, list) {
-    if (!isHolder(shared)) throw new Error(`The bridge (${list.from}): the old shared name is not there.`);
-    for (const name of Object.keys(offered)) {
+    if (!isHolder(shared)) throw new Error("The bridge (".concat(list.from, "): the old shared name is not there."));
+    var offers = Object.keys(offered);
+    for (var i = 0; i < offers.length; i += 1) {
+      var name = offers[i];
       if (!list.carried.includes(name) && !list.dropped.includes(name)) {
-        throw new Error(`The bridge (${list.from}): "${name}" is not on the list of what existed. The bridge only carries what existed: nothing new is written against it.`);
+        throw new Error("The bridge (".concat(list.from, '): "').concat(name, '" is not on the list of what existed. The bridge only carries what existed: nothing new is written against it.'));
       }
     }
-    const order2 = [...list.carried].sort((a, b) => a.split(".").length - b.split(".").length || (a < b ? -1 : a > b ? 1 : 0));
-    hang: for (const name of order2) {
-      if (!Object.prototype.hasOwnProperty.call(offered, name) || offered[name] === void 0) {
-        throw new Error(`The bridge (${list.from}): "${name}" is still asked for by an old script, and the moved part does not offer it.`);
-      }
-      const steps = name.split(".");
-      const last = steps.pop();
-      let holder = shared;
-      for (const [i, step] of steps.entries()) {
-        const next = holder[step];
-        if (!isHolder(next) && list.where.includes(name)) continue hang;
-        if (!isHolder(next)) {
-          throw new Error(`The bridge (${list.from}): "${name}" cannot be hung, because "${steps.slice(0, i + 1).join(".")}" is not there yet. What offers it must stand earlier in the page.`);
-        }
-        holder = next;
-      }
-      holder[last] = offered[name];
+    var order2 = list.carried.slice().sort(function(a, b) { return a.split(".").length - b.split(".").length || (a < b ? -1 : a > b ? 1 : 0) });
+    for (var i3 = 0; i3 < order2.length; i3 += 1) hang(shared, offered, list, order2[i3]);
+  }
+  function hang(shared, offered, list, name) {
+    if (!Object.prototype.hasOwnProperty.call(offered, name) || offered[name] === void 0) {
+      throw new Error("The bridge (".concat(list.from, '): "').concat(name, '" is still asked for by an old script, and the moved part does not offer it.'));
     }
+    var steps = name.split(".");
+    var last = steps.pop();
+    var holder = shared;
+    for (var i = 0; i < steps.length; i += 1) {
+      var next = holder[steps[i]];
+      if (!isHolder(next) && list.where.includes(name)) return;
+      if (!isHolder(next)) {
+        throw new Error("The bridge (".concat(list.from, '): "').concat(name, '" cannot be hung, because "').concat(steps.slice(0, i + 1).join("."), '" is not there yet. What offers it must stand earlier in the page.'));
+      }
+      holder = next;
+    }
+    holder[last] = offered[name];
   }
 
   // packages/ground-counting/src/filters.ts
-  var isObj = (v) => !!v && typeof v === "object" && !Array.isArray(v);
+  var isObj = function(v) { return !!v && typeof v === "object" && !Array.isArray(v) };
   function filterRules(ask) {
     var FILTER_OLD2 = ask.words.FILTER_OLD, FILTER_READY2 = ask.words.FILTER_READY, FILTER_TIMES2 = ask.words.FILTER_TIMES;
     var OF = { month: 1, quarter: 3, year: 12 }, DAYS2 = { day: 1, week: 7 }, DAY = /^(\d{4})-(\d\d)-(\d\d)$/, NONE = "~", MON2 = /^\d{4}-(0[1-9]|1[0-2])$/;
@@ -132,7 +135,7 @@
       };
     }
     function rank(v, rows, o) {
-      var W = {}, ids = /* @__PURE__ */ new Map(), io = { F: {}, rows, months: function() {
+      var W = {}, ids = /* @__PURE__ */ new Map(), io = { F: {}, rows: rows, months: function() {
         return [];
       }, val: function(r) {
         return o.val(o.at(r));
@@ -246,7 +249,7 @@
       Object.keys(X).forEach(function(k) {
         X0[k] = X[k];
       });
-      if (!late.length) return { F, X, F0, X0, T };
+      if (!late.length) return { F: F, X: X, F0: F0, X0: X0, T: T };
       var left = io.rows.filter(function(r) {
         for (var k in F) if (!F[k][io.of(r, k)]) return false;
         return inside(X, function(m, x) {
@@ -298,7 +301,7 @@
       put.forEach(function(f) {
         f();
       });
-      return { F, X, F0, X0, T };
+      return { F: F, X: X, F0: F0, X0: X0, T: T };
     }
     function passes(W, io) {
       var s = settle(W, io), ks = Object.keys(s.F), xs = Object.keys(s.X).length;
@@ -386,7 +389,7 @@
             if (id === void 0) ids.set(x, id = ids.size);
             m[i] = id;
           }
-          tops.push({ n: W[k].top, m, by: fill(by), tot: new Float64Array(ids.size), seen: new Uint8Array(ids.size) });
+          tops.push({ n: W[k].top, m: m, by: fill(by), tot: new Float64Array(ids.size), seen: new Uint8Array(ids.size) });
           return;
         }
         var x9 = fill(function(r) {
@@ -404,7 +407,7 @@
           ix.set(v, j);
         });
         for (i = 0; i < n2; i++) g[i] = some9[i] ? ix.get(x9[i]) : -1;
-        figs.push({ v: W[k], all, g, x: x9, here: [] });
+        figs.push({ v: W[k], all: all, g: g, x: x9, here: [] });
       });
       if (!fine && n2 <= FEW) {
         var so = [], y0 = "";
@@ -593,7 +596,7 @@
         said2.push(io.label(k) + ": " + (names2.length <= 2 ? names2.join(", ") : names2.length + " " + io.many(k)));
       });
       var ks = Object.keys(fr).filter(io.has).sort(), r1 = rows;
-      if (per && per.run) return { rows: r1, said: said2, dead, miss, gone, run: function(keys, V) {
+      if (per && per.run) return { rows: r1, said: said2, dead: dead, miss: miss, gone: gone, run: function(keys, V) {
         var W = {}, gone9 = [];
         ks.forEach(function(k) {
           W[k] = fr[k];
@@ -653,7 +656,7 @@
           });
         });
       });
-      return { rows, said: said2, dead, miss, gone };
+      return { rows: rows, said: said2, dead: dead, miss: miss, gone: gone };
     }
     function times(all, now) {
       return FILTER_TIMES2.map(function(t) {
@@ -677,43 +680,43 @@
     function same(a, b) {
       return sig(a) === sig(b);
     }
-    return { ends, filters: { TYPED, called, AWAY, away, months, span, period: ask.words.period, fits, bare, settle, through, ranks, apiece, asks, own, goneSaid: ask.words.filterGone, inside, says: ask.words.filterSays, times, dayNo, daysOf, stretch, ready, timed, daily, sieve, rank, sig, same, NONE } };
+    return { ends: ends, filters: { TYPED: TYPED, called: called, AWAY: AWAY, away: away, months: months, span: span, period: ask.words.period, fits: fits, bare: bare, settle: settle, through: through, ranks: ranks, apiece: apiece, asks: asks, own: own, goneSaid: ask.words.filterGone, inside: inside, says: ask.words.filterSays, times: times, dayNo: dayNo, daysOf: daysOf, stretch: stretch, ready: ready, timed: timed, daily: daily, sieve: sieve, rank: rank, sig: sig, same: same, NONE: NONE } };
   }
 
   // packages/ground-words/src/filters-filter-said-words.ts
   var MON = /^\d{4}-(0[1-9]|1[0-2])$/;
-  var figure = (v) => v.min !== void 0 || v.max !== void 0 || !!v.most || !!v.over;
-  var filterGone = (n2) => n2 + (n2 === 1 ? " value it leaves out is" : " values it leaves out are") + " not in this data";
+  var figure = function(v) { return v.min !== void 0 || v.max !== void 0 || !!v.most || !!v.over };
+  var filterGone = function(n2) { return n2 + (n2 === 1 ? " value it leaves out is" : " values it leaves out are") + " not in this data" };
   var FILTER_TIMES = [["m0", "This month", { last: 1, of: "month" }], ["m1", "Last month", { last: 1, of: "month", back: 1 }], ["m3", "Last 3 months", { last: 3, of: "month" }], ["q0", "This quarter", { last: 1, of: "quarter" }], ["y0", "This year so far", { last: 1, of: "year" }], ["y1", "Last year", { last: 1, of: "year", back: 1 }]];
   var DAYS = [["d0", "Today", { last: 1, of: "day" }], ["d1", "Yesterday", { last: 1, of: "day", back: 1 }], ["w0", "This week", { last: 1, of: "week" }], ["w1", "Last week", { last: 1, of: "week", back: 1 }], ["d7", "Last 7 days", { last: 7, of: "day" }]];
-  var withDays = () => DAYS.concat(FILTER_TIMES.slice(0, 4), [["q1", "Last quarter", { last: 1, of: "quarter", back: 1 }]], FILTER_TIMES.slice(4));
+  var withDays = function() { return DAYS.concat(FILTER_TIMES.slice(0, 4), [["q1", "Last quarter", { last: 1, of: "quarter", back: 1 }]], FILTER_TIMES.slice(4)) };
   var FILTER_READY = /* @__PURE__ */ withDays();
   var FILTER_OLD = { d0: "Newest day", d1: "The day before" };
   function period(all, on, say2) {
-    let ms = all.filter((m) => on && on[m]);
+    var ms = all.filter(function(m) { return on && on[m] });
     if (!ms.length) ms = all;
     if (!ms.length) return "";
-    const a = all.indexOf(ms[0]), b = all.indexOf(ms[ms.length - 1]);
+    var a = all.indexOf(ms[0]), b = all.indexOf(ms[ms.length - 1]);
     if (ms.length === b - a + 1) return say2(ms[0]) + (b > a ? " to " + say2(ms[ms.length - 1]) : "");
     return ms.length <= 4 ? ms.map(say2).join(", ") : ms.length + " months";
   }
   function named(l, o) {
-    const n2 = l.map((x) => x === "" ? "Not given" : o.name ? o.name(x) : x);
+    var n2 = l.map(function(x) { return x === "" ? "Not given" : o.name ? o.name(x) : x });
     return n2.length > 2 ? n2.length + " chosen" : n2.join(", ");
   }
   function timeOf(v, old) {
-    const t = FILTER_READY.filter((x) => x[2].last === v.last && x[2].of === v.of && (x[2].back || 0) === (v.back || 0))[0];
+    var t = FILTER_READY.filter(function(x) { return x[2].last === v.last && x[2].of === v.of && (x[2].back || 0) === (v.back || 0) })[0];
     return t ? old && FILTER_OLD[t[0]] || t[1] : "Last " + v.last + " " + v.of + "s";
   }
-  var ties = (n2, o) => o.kept > n2 ? ", " + o.kept + " with ties" : "";
+  var ties = function(n2, o) { return o.kept > n2 ? ", " + o.kept + " with ties" : "" };
   function filterSays(v, o) {
-    const num = o.num || String, out = [];
+    var num = o.num || String, out = [];
     if (Array.isArray(v)) return named(v, o);
     if (v.last) return timeOf(v, o.old) + (v.in ? ", " + named(v.in, { name: o.month }) : "");
     if (v.from || v.to) {
-      const say2 = (t) => MON.test(t) ? (o.month || String)(t) : (o.day || String)(t);
-      let a = v.from && say2(v.from);
-      const z = v.to && say2(v.to);
+      var say2 = function(t) { return MON.test(t) ? (o.month || String)(t) : (o.day || String)(t) };
+      var a = v.from && say2(v.from);
+      var z = v.to && say2(v.to);
       a = !z ? "from " + a : !a ? "up to " + z : a === z ? a : a + " to " + z;
       return a + (v.in ? ", " + named(v.in, { name: o.month }) : "");
     }
@@ -731,7 +734,7 @@
 
   // apps/bridge/src/carried/filters-filter-said-words.ts
   var names = {
-    cutFiltersFilterSaidWords: { filterRules, filterGone, period, filterSays, FILTER_TIMES, FILTER_READY, FILTER_OLD }
+    cutFiltersFilterSaidWords: { filterRules: filterRules, filterGone: filterGone, period: period, filterSays: filterSays, FILTER_TIMES: FILTER_TIMES, FILTER_READY: FILTER_READY, FILTER_OLD: FILTER_OLD }
   };
 
   // apps/bridge/src/the-bridge.ts

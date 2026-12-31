@@ -25,7 +25,7 @@ WORDS_GONE = ["The studio", "Click a tile to change it", "Make by hand", "Your d
 class Frame(unittest.TestCase):
     def sources(self):
         out = {}
-        for name in ("shell.js", "views/lib/widgets.js", "editor.js"):
+        for name in ("shell.js", "views/lib/widgets.js", "editor.js", *(str(p.relative_to(TEMPLATES)) for p in TEMPLATES.rglob("*.js") if p.read_text(encoding="utf-8").startswith("// Made by tools/bridge.mjs"))):
             out[name] = parts.read(name)
         for p in list(TEMPLATES.rglob("*.css")) + [TEMPLATES / "barplan.js", TEMPLATES / "workspace.js", TEMPLATES / "views" / "home.js", TEMPLATES / "shell.html"]:
             out[str(p.relative_to(TEMPLATES))] = p.read_text(encoding="utf-8")

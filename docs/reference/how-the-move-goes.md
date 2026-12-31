@@ -50,6 +50,8 @@ Row 4 above, for the step that moves an old script, for example `old-studio/temp
   A piece that is deleted and still named in the one list stops `node tools/bridge.mjs --write`, and the build of the old page, with a sentence that says so.
 - **A made script is strict**, as the old scripts are: a write to what may not be written (a figure the ledger has frozen, a text taken for a description) stops with an error, and is never passed over without a word.
   `"use strict"` stands first inside the made script's own function, so nothing beside it on the page becomes strict. `apps/bridge/test/strict.test.ts` is red for a made script that is not. Six old scripts were not strict before they moved (`docs/reference/notes/the-bridge.md`): whoever moves another of that kind looks for what strict changes.
+- **A made script is written in the older words**, so that the old page builder shortens it: no arrow, no text with places in it, no `const` or `let`. `tools/bridge.mjs` writes them so by itself (`tools/bridge-older.mjs`); the part's own source is written as ever.
+  Where it cannot do that without a risk, `--write` says which script stays long and why, and `apps/bridge/test/shortened.test.ts` is red until it can be shortened or stands on that check's short list with its reason. What to look for: `docs/reference/notes/the-bridge.md`.
 - **A made script goes wherever a script goes that asks for it.** `node tools/bridge.mjs --check` reads which scripts a downloaded file carries, and is red, with both names, where one that asks for a made script is carried and the made script is not, or stands after it. There are two such files:
   a dashboard's (`handed`, `asked` and `viewer` in `old-studio/engine/scripts.json`) and one of the page's own scripts (`data-part` on their tags in `shell.html`).
   What stands between `/*app<*/` and `/*>app*/` is in neither, so a script that asks only there does not ask in a file, and its made script is rightly left out (`datarules.js`, `filterways.js`). No exception is written down anywhere.
@@ -298,7 +300,7 @@ Moved here from the status file on 31 December 2026, on the owner's word, each w
 - **The status file is never committed while its shape check is red.** Run the check and read its answer before the commit, not in one chain with it.
 - **Rows that stay** (before step 305 is built): they stay untouched and are written on their step under "Rows that stay", with what they should go with. None has a step number of its own.
 - **Before each of stages 4 to 11 begins**, its details are read back to the owner (decision 44).
-- **Size**: a made script is not shortened by the old page builder. Look at the page's and a downloaded file's size when a stage closes.
+- **Size**: a made script is shortened by the old page builder as the old scripts are (step 310), so a moved file weighs in the page about what it weighed. Look at the page's and a downloaded file's size when a stage closes.
 - **The forecast** (`docs/pages/the-forecast.md`) is renewed at each close of a stage (decision 86).
 - "Madav Studio coordinator handoff", `session_01R7sWUMReqX6dfR2455aK6p`, is the owner's own session for the old Studio: left alone.
 - **The page's script files**: the page had 117 script files on 30 December 2026, and an older check holds a ceiling of 120. Each move says in its plan and its pull request how many it adds (a made script inside an existing tag adds none); one that alone would pass 120 stops and asks the coordinator before it carries.

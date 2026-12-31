@@ -1,33 +1,36 @@
 // Made by tools/bridge.mjs from apps/bridge/src/carried/views/lib/widgets-lines-let-through-sums.ts: not written by hand. It hangs what the moved part offers on the old shared name.
-(() => {
+(function() {
   "use strict";
   // apps/bridge/src/index.ts
-  var isHolder = (x) => (typeof x === "object" || typeof x === "function") && x !== null;
+  var isHolder = function(x) { return (typeof x === "object" || typeof x === "function") && x !== null };
   function carry(shared, offered, list) {
-    if (!isHolder(shared)) throw new Error(`The bridge (${list.from}): the old shared name is not there.`);
-    for (const name of Object.keys(offered)) {
+    if (!isHolder(shared)) throw new Error("The bridge (".concat(list.from, "): the old shared name is not there."));
+    var offers = Object.keys(offered);
+    for (var i = 0; i < offers.length; i += 1) {
+      var name = offers[i];
       if (!list.carried.includes(name) && !list.dropped.includes(name)) {
-        throw new Error(`The bridge (${list.from}): "${name}" is not on the list of what existed. The bridge only carries what existed: nothing new is written against it.`);
+        throw new Error("The bridge (".concat(list.from, '): "').concat(name, '" is not on the list of what existed. The bridge only carries what existed: nothing new is written against it.'));
       }
     }
-    const order2 = [...list.carried].sort((a, b) => a.split(".").length - b.split(".").length || (a < b ? -1 : a > b ? 1 : 0));
-    hang: for (const name of order2) {
-      if (!Object.prototype.hasOwnProperty.call(offered, name) || offered[name] === void 0) {
-        throw new Error(`The bridge (${list.from}): "${name}" is still asked for by an old script, and the moved part does not offer it.`);
-      }
-      const steps = name.split(".");
-      const last = steps.pop();
-      let holder = shared;
-      for (const [i, step] of steps.entries()) {
-        const next = holder[step];
-        if (!isHolder(next) && list.where.includes(name)) continue hang;
-        if (!isHolder(next)) {
-          throw new Error(`The bridge (${list.from}): "${name}" cannot be hung, because "${steps.slice(0, i + 1).join(".")}" is not there yet. What offers it must stand earlier in the page.`);
-        }
-        holder = next;
-      }
-      holder[last] = offered[name];
+    var order2 = list.carried.slice().sort(function(a, b) { return a.split(".").length - b.split(".").length || (a < b ? -1 : a > b ? 1 : 0) });
+    for (var i2 = 0; i2 < order2.length; i2 += 1) hang(shared, offered, list, order2[i2]);
+  }
+  function hang(shared, offered, list, name) {
+    if (!Object.prototype.hasOwnProperty.call(offered, name) || offered[name] === void 0) {
+      throw new Error("The bridge (".concat(list.from, '): "').concat(name, '" is still asked for by an old script, and the moved part does not offer it.'));
     }
+    var steps = name.split(".");
+    var last = steps.pop();
+    var holder = shared;
+    for (var i = 0; i < steps.length; i += 1) {
+      var next = holder[steps[i]];
+      if (!isHolder(next) && list.where.includes(name)) return;
+      if (!isHolder(next)) {
+        throw new Error("The bridge (".concat(list.from, '): "').concat(name, '" cannot be hung, because "').concat(steps.slice(0, i + 1).join("."), '" is not there yet. What offers it must stand earlier in the page.'));
+      }
+      holder = next;
+    }
+    holder[last] = offered[name];
   }
 
   // packages/ground-counting/src/lines-let-through-sums.ts
@@ -65,8 +68,8 @@
             return n == null ? "" : String(n);
           });
         },
-        rows,
-        of,
+        rows: rows,
+        of: of,
         val: function(r, k, x) {
           return k === "month" ? ask.dayIn(dayOf2(r), r[C.month], x) : amount(r, k);
         },
@@ -159,7 +162,7 @@
         });
       });
       var o9 = ask.filterOwn(rows, def.f, def.xf, OWNIO, list ? void 0 : each && (each.of || each.plain) ? each : past0 || each ? C.month : void 0);
-      return { rows: o9.rows, run: o9.run, dead: o9.dead, said: o9.said, miss: o9.miss, gone: o9.gone, alone, apart: mine, foot: !def._top, steer: st9 ? ["Month: " + X.monYear(ask.steer().k) + ", steered by the pointer"] : [] };
+      return { rows: o9.rows, run: o9.run, dead: o9.dead, said: o9.said, miss: o9.miss, gone: o9.gone, alone: alone, apart: mine, foot: !def._top, steer: st9 ? ["Month: " + X.monYear(ask.steer().k) + ", steered by the pointer"] : [] };
     }
     function yearBack(def, o) {
       var LENS = ask.lens();
@@ -188,7 +191,7 @@
       def._yb.forEach(function(k) {
         on[k] = 1;
       });
-      return { was, rows: ask.once(o.rows, "yb|" + def._yb.join(","), function() {
+      return { was: was, rows: ask.once(o.rows, "yb|" + def._yb.join(","), function() {
         var out = [];
         o.rows.forEach(function(r) {
           var k = String(r[c]), n = +k.slice(0, 4) + 1 + k.slice(4), r2;
@@ -365,7 +368,7 @@
             }
             at[i] = c;
           }
-          return { at, keys, n: keys.length };
+          return { at: at, keys: keys, n: keys.length };
         });
       }
       if (by2) {
@@ -379,7 +382,7 @@
       }
       function topOf(G, want) {
         if (!G || !want) return null;
-        var t = K.sums({ ln, v, unit: XS, a1: G.at, n1: G.n }), acc = {};
+        var t = K.sums({ ln: ln, v: v, unit: XS, a1: G.at, n1: G.n }), acc = {};
         t.o1.forEach(function(x) {
           acc[G.keys[x]] = t.s1[x];
         });
@@ -392,7 +395,7 @@
         return set;
       }
       var rest1 = topOf(G1, t1want), rest2 = topOf(G2, t2want);
-      var S = K.sums({ ln, v, unit: XS, a1: G1 ? G1.at : null, n1: G1 ? G1.n : 0, a2: G2 ? G2.at : null, n2: G2 ? G2.n : 0, rest1, rest2 });
+      var S = K.sums({ ln: ln, v: v, unit: XS, a1: G1 ? G1.at : null, n1: G1 ? G1.n : 0, a2: G2 ? G2.at : null, n2: G2 ? G2.n : 0, rest1: rest1, rest2: rest2 });
       var r1 = {}, r2 = {}, cell = {}, n1 = {};
       if (G1) {
         S.o1.forEach(function(x) {
@@ -409,7 +412,7 @@
           cell[(G1 ? name(G1, S.R1, a) : "") + "|" + name(G2, S.R2, b)] = S.cell.get(ck);
         });
       }
-      return { all: S.seen ? S.all : void 0, r1, r2, cell, n1 };
+      return { all: S.seen ? S.all : void 0, r1: r1, r2: r2, cell: cell, n1: n1 };
     }
     function ordName(ds, k) {
       return String(k).split(SEP).map(function(p, j) {
@@ -584,23 +587,23 @@
         return keys;
       }
       return {
-        m,
-        by,
-        by2,
+        m: m,
+        by: by,
+        by2: by2,
         keys1: k1 ? order2(v1, by, def) : [],
         keys2: k2 ? order2(v2, by2, ask.for2(def)) : [],
-        v1,
-        v2,
+        v1: v1,
+        v2: v2,
         cell: vc,
         total: sum0,
         count: ask.size(n1)
       };
     }
-    return { ruleSays, ruleBy, ruleIo, daysOnly, OWNIO, ruled, apart: apart2, own, yearBack, yearPut, blanks, keyFn, cube, ordName };
+    return { ruleSays: ruleSays, ruleBy: ruleBy, ruleIo: ruleIo, daysOnly: daysOnly, OWNIO: OWNIO, ruled: ruled, apart: apart2, own: own, yearBack: yearBack, yearPut: yearPut, blanks: blanks, keyFn: keyFn, cube: cube, ordName: ordName };
   }
 
   // apps/bridge/src/carried/views/lib/widgets-lines-let-through-sums.ts
-  var names = { cutWidgetsLinesLetThroughSums: { linesRules } };
+  var names = { cutWidgetsLinesLetThroughSums: { linesRules: linesRules } };
 
   // apps/bridge/src/the-bridge.ts
   carry(typeof window !== "undefined" ? window.PORTAL = window.PORTAL || {} : globalThis.PORTAL = globalThis.PORTAL || {}, names, { "from": "apps/bridge/src/carried/views/lib/widgets-lines-let-through-sums.ts", "carried": ["cutWidgetsLinesLetThroughSums"], "dropped": [], "where": [] });

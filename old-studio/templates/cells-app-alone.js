@@ -1,231 +1,232 @@
 // Made by tools/bridge.mjs from apps/bridge/src/carried/cells-app-alone.ts: not written by hand. It hangs what the moved part offers on the old shared name.
-(() => {
+(function() {
   "use strict";
   // apps/bridge/src/index.ts
-  var isHolder = (x) => (typeof x === "object" || typeof x === "function") && x !== null;
+  var isHolder = function(x) { return (typeof x === "object" || typeof x === "function") && x !== null };
   function carry(shared, offered, list) {
-    if (!isHolder(shared)) throw new Error(`The bridge (${list.from}): the old shared name is not there.`);
-    for (const name of Object.keys(offered)) {
+    if (!isHolder(shared)) throw new Error("The bridge (".concat(list.from, "): the old shared name is not there."));
+    var offers = Object.keys(offered);
+    for (var i = 0; i < offers.length; i += 1) {
+      var name = offers[i];
       if (!list.carried.includes(name) && !list.dropped.includes(name)) {
-        throw new Error(`The bridge (${list.from}): "${name}" is not on the list of what existed. The bridge only carries what existed: nothing new is written against it.`);
+        throw new Error("The bridge (".concat(list.from, '): "').concat(name, '" is not on the list of what existed. The bridge only carries what existed: nothing new is written against it.'));
       }
     }
-    const order = [...list.carried].sort((a, b) => a.split(".").length - b.split(".").length || (a < b ? -1 : a > b ? 1 : 0));
-    hang: for (const name of order) {
-      if (!Object.prototype.hasOwnProperty.call(offered, name) || offered[name] === void 0) {
-        throw new Error(`The bridge (${list.from}): "${name}" is still asked for by an old script, and the moved part does not offer it.`);
-      }
-      const steps = name.split(".");
-      const last = steps.pop();
-      let holder = shared;
-      for (const [i, step] of steps.entries()) {
-        const next = holder[step];
-        if (!isHolder(next) && list.where.includes(name)) continue hang;
-        if (!isHolder(next)) {
-          throw new Error(`The bridge (${list.from}): "${name}" cannot be hung, because "${steps.slice(0, i + 1).join(".")}" is not there yet. What offers it must stand earlier in the page.`);
-        }
-        holder = next;
-      }
-      holder[last] = offered[name];
+    var order = list.carried.slice().sort(function(a, b) { return a.split(".").length - b.split(".").length || (a < b ? -1 : a > b ? 1 : 0) });
+    for (var i3 = 0; i3 < order.length; i3 += 1) hang(shared, offered, list, order[i3]);
+  }
+  function hang(shared, offered, list, name) {
+    if (!Object.prototype.hasOwnProperty.call(offered, name) || offered[name] === void 0) {
+      throw new Error("The bridge (".concat(list.from, '): "').concat(name, '" is still asked for by an old script, and the moved part does not offer it.'));
     }
+    var steps = name.split(".");
+    var last = steps.pop();
+    var holder = shared;
+    for (var i = 0; i < steps.length; i += 1) {
+      var next = holder[steps[i]];
+      if (!isHolder(next) && list.where.includes(name)) return;
+      if (!isHolder(next)) {
+        throw new Error("The bridge (".concat(list.from, '): "').concat(name, '" cannot be hung, because "').concat(steps.slice(0, i + 1).join("."), '" is not there yet. What offers it must stand earlier in the page.'));
+      }
+      holder = next;
+    }
+    holder[last] = offered[name];
   }
 
   // packages/ground-sheet/src/cells-app-alone.ts
   function cellsAppAlone(SHEET, ask) {
-    const {
-      see,
-      flat: flat2,
-      isFm,
-      sheet,
-      more,
-      val,
-      moved,
-      rows,
-      cols,
-      cell,
-      raw,
-      look,
-      holds,
-      has,
-      colId,
-      merges,
-      values,
-      lies,
-      lying,
-      shown,
-      result,
-      shows,
-      table,
-      box,
-      body,
-      inOrder1,
-      tells,
-      tone,
-      edges,
-      groups,
-      divSay,
-      order,
-      said,
-      text,
-      wide,
-      act,
-      why,
-      BAND,
-      ANY,
-      ANYS,
-      SRC,
-      whole,
-      words,
-      kinds,
-      tally,
-      counts,
-      kept,
-      wears,
-      BARE,
-      MOST,
-      wornBy,
-      eff,
-      same,
-      clad,
-      typed,
-      plain,
-      inches,
-      places,
-      noughts,
-      isSheet,
-      make,
-      next,
-      inOrder,
-      spelled,
-      bandOf,
-      runsTo,
-      whereTo,
-      koOf,
-      toKept,
-      fmSeen,
-      fmOf,
-      powered,
-      waysSaid,
-      through,
-      reach,
-      hiddenGo,
-      under,
-      CALC,
-      TWIN,
-      fillsOf,
-      spill,
-      source,
-      footOver,
-      leftOut,
-      calc,
-      thrown,
-      carry: carry2,
-      otherwise,
-      pIns,
-      pDel,
-      pMov,
-      went,
-      among,
-      trOf,
-      knit,
-      rowsDone,
-      wider,
-      settled,
-      insert,
-      span,
-      remove,
-      move,
-      grown,
-      open,
-      set,
-      done,
-      boxOf,
-      meets,
-      boxesOf,
-      boxes0,
-      runs,
-      over,
-      places1,
-      apartBy,
-      marked,
-      partOf,
-      styleOf,
-      inside,
-      byTotal,
-      ruleAt,
-      tall,
-      ordered,
-      dyes,
-      dyesIn,
-      dyed,
-      under1,
-      says1,
-      asunder,
-      aparts,
-      TAKESAPART,
-      figured1,
-      joins,
-      whySort,
-      liesSaid,
-      full,
-      WORKS,
-      bandOfFacts,
-      inBand,
-      CUTS,
-      pieces,
-      wordy,
-      offer,
-      readAs,
-      writes,
-      stood,
-      filterOf,
-      filterAs,
-      figd,
-      sparks,
-      facts,
-      columns,
-      gsaid,
-      filed,
-      asFigures,
-      figured,
-      reads,
-      isUnder,
-      isGroup,
-      dividedIn,
-      divAt,
-      divHeld,
-      averaged,
-      subcell,
-      asks,
-      kept9,
-      sorts,
-      ACTS,
-      follow,
-      asOne,
-      steps,
-      crosses,
-      within,
-      owner,
-      copied,
-      footRow,
-      ADDNO,
-      addText,
-      addSums,
-      addAlone,
-      addsUp,
-      addsAlike,
-      addsHeld,
-      addsKnown,
-      addsKept,
-      addsSaid,
-      addsTo,
-      perNoted,
-      sumsUnits,
-      footTyped,
-      looks
-    } = SHEET;
+    var see = SHEET.see,
+      flat2 = SHEET.flat,
+      isFm = SHEET.isFm,
+      sheet = SHEET.sheet,
+      more = SHEET.more,
+      val = SHEET.val,
+      moved = SHEET.moved,
+      rows = SHEET.rows,
+      cols = SHEET.cols,
+      cell = SHEET.cell,
+      raw = SHEET.raw,
+      look = SHEET.look,
+      holds = SHEET.holds,
+      has = SHEET.has,
+      colId = SHEET.colId,
+      merges = SHEET.merges,
+      values = SHEET.values,
+      lies = SHEET.lies,
+      lying = SHEET.lying,
+      shown = SHEET.shown,
+      result = SHEET.result,
+      shows = SHEET.shows,
+      table = SHEET.table,
+      box = SHEET.box,
+      body = SHEET.body,
+      inOrder1 = SHEET.inOrder1,
+      tells = SHEET.tells,
+      tone = SHEET.tone,
+      edges = SHEET.edges,
+      groups = SHEET.groups,
+      divSay = SHEET.divSay,
+      order = SHEET.order,
+      said = SHEET.said,
+      text = SHEET.text,
+      wide = SHEET.wide,
+      act = SHEET.act,
+      why = SHEET.why,
+      BAND = SHEET.BAND,
+      ANY = SHEET.ANY,
+      ANYS = SHEET.ANYS,
+      SRC = SHEET.SRC,
+      whole = SHEET.whole,
+      words = SHEET.words,
+      kinds = SHEET.kinds,
+      tally = SHEET.tally,
+      counts = SHEET.counts,
+      kept = SHEET.kept,
+      wears = SHEET.wears,
+      BARE = SHEET.BARE,
+      MOST = SHEET.MOST,
+      wornBy = SHEET.wornBy,
+      eff = SHEET.eff,
+      same = SHEET.same,
+      clad = SHEET.clad,
+      typed = SHEET.typed,
+      plain = SHEET.plain,
+      inches = SHEET.inches,
+      places = SHEET.places,
+      noughts = SHEET.noughts,
+      isSheet = SHEET.isSheet,
+      make = SHEET.make,
+      next = SHEET.next,
+      inOrder = SHEET.inOrder,
+      spelled = SHEET.spelled,
+      bandOf = SHEET.bandOf,
+      runsTo = SHEET.runsTo,
+      whereTo = SHEET.whereTo,
+      koOf = SHEET.koOf,
+      toKept = SHEET.toKept,
+      fmSeen = SHEET.fmSeen,
+      fmOf = SHEET.fmOf,
+      powered = SHEET.powered,
+      waysSaid = SHEET.waysSaid,
+      through = SHEET.through,
+      reach = SHEET.reach,
+      hiddenGo = SHEET.hiddenGo,
+      under = SHEET.under,
+      CALC = SHEET.CALC,
+      TWIN = SHEET.TWIN,
+      fillsOf = SHEET.fillsOf,
+      spill = SHEET.spill,
+      source = SHEET.source,
+      footOver = SHEET.footOver,
+      leftOut = SHEET.leftOut,
+      calc = SHEET.calc,
+      thrown = SHEET.thrown,
+      carry2 = SHEET.carry,
+      otherwise = SHEET.otherwise,
+      pIns = SHEET.pIns,
+      pDel = SHEET.pDel,
+      pMov = SHEET.pMov,
+      went = SHEET.went,
+      among = SHEET.among,
+      trOf = SHEET.trOf,
+      knit = SHEET.knit,
+      rowsDone = SHEET.rowsDone,
+      wider = SHEET.wider,
+      settled = SHEET.settled,
+      insert = SHEET.insert,
+      span = SHEET.span,
+      remove = SHEET.remove,
+      move = SHEET.move,
+      grown = SHEET.grown,
+      open = SHEET.open,
+      set = SHEET.set,
+      done = SHEET.done,
+      boxOf = SHEET.boxOf,
+      meets = SHEET.meets,
+      boxesOf = SHEET.boxesOf,
+      boxes0 = SHEET.boxes0,
+      runs = SHEET.runs,
+      over = SHEET.over,
+      places1 = SHEET.places1,
+      apartBy = SHEET.apartBy,
+      marked = SHEET.marked,
+      partOf = SHEET.partOf,
+      styleOf = SHEET.styleOf,
+      inside = SHEET.inside,
+      byTotal = SHEET.byTotal,
+      ruleAt = SHEET.ruleAt,
+      tall = SHEET.tall,
+      ordered = SHEET.ordered,
+      dyes = SHEET.dyes,
+      dyesIn = SHEET.dyesIn,
+      dyed = SHEET.dyed,
+      under1 = SHEET.under1,
+      says1 = SHEET.says1,
+      asunder = SHEET.asunder,
+      aparts = SHEET.aparts,
+      TAKESAPART = SHEET.TAKESAPART,
+      figured1 = SHEET.figured1,
+      joins = SHEET.joins,
+      whySort = SHEET.whySort,
+      liesSaid = SHEET.liesSaid,
+      full = SHEET.full,
+      WORKS = SHEET.WORKS,
+      bandOfFacts = SHEET.bandOfFacts,
+      inBand = SHEET.inBand,
+      CUTS = SHEET.CUTS,
+      pieces = SHEET.pieces,
+      wordy = SHEET.wordy,
+      offer = SHEET.offer,
+      readAs = SHEET.readAs,
+      writes = SHEET.writes,
+      stood = SHEET.stood,
+      filterOf = SHEET.filterOf,
+      filterAs = SHEET.filterAs,
+      figd = SHEET.figd,
+      sparks = SHEET.sparks,
+      facts = SHEET.facts,
+      columns = SHEET.columns,
+      gsaid = SHEET.gsaid,
+      filed = SHEET.filed,
+      asFigures = SHEET.asFigures,
+      figured = SHEET.figured,
+      reads = SHEET.reads,
+      isUnder = SHEET.isUnder,
+      isGroup = SHEET.isGroup,
+      dividedIn = SHEET.dividedIn,
+      divAt = SHEET.divAt,
+      divHeld = SHEET.divHeld,
+      averaged = SHEET.averaged,
+      subcell = SHEET.subcell,
+      asks = SHEET.asks,
+      kept9 = SHEET.kept9,
+      sorts = SHEET.sorts,
+      ACTS = SHEET.ACTS,
+      follow = SHEET.follow,
+      asOne = SHEET.asOne,
+      steps = SHEET.steps,
+      crosses = SHEET.crosses,
+      within = SHEET.within,
+      owner = SHEET.owner,
+      copied = SHEET.copied,
+      footRow = SHEET.footRow,
+      ADDNO = SHEET.ADDNO,
+      addText = SHEET.addText,
+      addSums = SHEET.addSums,
+      addAlone = SHEET.addAlone,
+      addsUp = SHEET.addsUp,
+      addsAlike = SHEET.addsAlike,
+      addsHeld = SHEET.addsHeld,
+      addsKnown = SHEET.addsKnown,
+      addsKept = SHEET.addsKept,
+      addsSaid = SHEET.addsSaid,
+      addsTo = SHEET.addsTo,
+      perNoted = SHEET.perNoted,
+      sumsUnits = SHEET.sumsUnits,
+      footTyped = SHEET.footTyped,
+      looks = SHEET.looks;
     var hung = {}, SAY = ask.SAY, TIDIES = ask.TIDIES, C = ask.canvas, F = ask.formula, TR = ask.rules;
-    var apartBy3 = (_t) => {
+    var apartBy3 = function(_t) {
       throw new ReferenceError("apartBy3 is not defined");
     };
     function stayed(s, a) {
@@ -298,7 +299,7 @@
         }
         return row[lo] === -1 && row[lo + 1] === r ? lo + 1 : lo;
       };
-      var p = { n: row.length, row, sub, groups: G.length > 0, list: G, rows: rows2, open: G.length ? open2 : rows2, at: at2, has: function(r) {
+      var p = { n: row.length, row: row, sub: sub, groups: G.length > 0, list: G, rows: rows2, open: G.length ? open2 : rows2, at: at2, has: function(r) {
         return row[at2(r)] === r;
       }, left: function(r) {
         var lo = 0, hi = rows2.length, mid;
@@ -313,7 +314,7 @@
         if (!CUTS.has(l)) CUTS.set(l, { book: /* @__PURE__ */ new WeakMap(), sums: /* @__PURE__ */ new WeakMap(), l: null });
       });
       PLANS.set(s, p);
-      PLANNED = { V, mg: s.mg, og: s.og, tr: s.tr, bands: s.bands, p };
+      PLANNED = { V: V, mg: s.mg, og: s.og, tr: s.tr, bands: s.bands, p: p };
       return p;
     }
     function merged(s, r, c) {
@@ -341,7 +342,7 @@
     var OVER = /* @__PURE__ */ new WeakMap();
     function overDark(f) {
       var x = OVER.get(f);
-      if (!x) OVER.set(f, x = C().reface([{ f }], true)[0].f);
+      if (!x) OVER.set(f, x = C().reface([{ f: f }], true)[0].f);
       return x;
     }
     function draws(s, r, c, o) {
@@ -360,7 +361,7 @@
       else if (f.fill !== "none") fill = (cc && cv.k === "scale" && cv.v !== null ? { c: cc, a: cv.hi > cv.lo ? 0.08 + 0.52 * (cv.v - cv.lo) / (cv.hi - cv.lo) : 0.34, k: tok } : null) || hue(sp.fill) || (p !== "head" && V.band && i % 2 === 1 ? hue(S.band) : null) || (p !== "head" && V.bcol && j % 2 === 1 ? hue(S.bcol) : null) || hue(S.body);
       if (cc && on === true && !hand && f.fill !== "none") fill = { c: cc, a: 0.24, k: tok };
       var g1 = fill ? mixed(fill.c, gr, fill.a) : gr, g2 = h2 || "", Y = C().lum, dk = (g2 ? (Y(g1) + Y(g2)) / 2 : Y(g1)) < 0.2 ? g2 ? { a: g1, b: g2 } : { a: g1 } : null, want = I(f.c, P) || (f.fill == null ? I(sp.c, P) : "") || P.dark || "";
-      var K = { part: p, fill, fill2: h2 ? { c: h2, a: 1, k: f.fill2 } : null, ink: dk && want && !C().legible(want, dk) ? ask.white : want, bold: t.bold, dark: dk };
+      var K = { part: p, fill: fill, fill2: h2 ? { c: h2, a: 1, k: f.fill2 } : null, ink: dk && want && !C().legible(want, dk) ? ask.white : want, bold: t.bold, dark: dk };
       if (cc && cv.k === "bars" && cv.v !== null) K.bar = { c: cc, a: 0.42, v: cv.big > 0 ? Math.abs(cv.v) / cv.big : 0, k: tok };
       if (cc && on === true) K.lit = cv.k;
       else if (cc && on && (cv.k === "icons" || cv.k === "goal")) {
@@ -372,10 +373,10 @@
         delete says2.tick;
         says2.t = shows(s, r, c);
       }
-      return { says: says2, K, bg: [g1, g2], f, runs: cell1.runs, num: cell1.r === "v" || !!says2.total || p === "head" && !o.late && standsRight(s, c, p0), line: ruled(s, r, c, w, p, S, o) };
+      return { says: says2, K: K, bg: [g1, g2], f: f, runs: cell1.runs, num: cell1.r === "v" || !!says2.total || p === "head" && !o.late && standsRight(s, c, p0), line: ruled(s, r, c, w, p, S, o) };
     }
     function standsRight(s, c, p) {
-      if (!holds(s, "r", { c }) && (!(p && p.groups) || p.open.some(function(r) {
+      if (!holds(s, "r", { c: c }) && (!(p && p.groups) || p.open.some(function(r) {
         see(1);
         return shows(s, r, c) !== "";
       }))) return false;
@@ -423,7 +424,7 @@
     }
     function needs(s, c, p) {
       var V = values(s), x = V.cv && ruleAt(V.cv, c), list = p ? p.rows : void 0, cv = p && p.groups ? p.open : list, out = [], L, j, F2;
-      if (!(x || V.total || p && p.groups || holds(s, "r", { c }))) return out;
+      if (!(x || V.total || p && p.groups || holds(s, "r", { c: c }))) return out;
       if (x || p && p.groups || V.total && !p) out.push([c, "all", p && p.groups ? void 0 : cv]);
       if (V.total && p) out.push([c, "all", list]);
       if (x) {
@@ -431,7 +432,7 @@
         if (x.k === "top") out.push([c, "figs", cv]);
         if (x.k === "dup") out.push([c, "many", cv]);
       }
-      if (V.head && holds(s, "r", { c })) out.push([c, "role", cv]);
+      if (V.head && holds(s, "r", { c: c })) out.push([c, "role", cv]);
       if (x && x.k === "spark" && x.f == null) for (L = columns(s), j = L.indexOf(c) - 1; j >= 0; j--) {
         out.push([L[j], "all", cv]);
         if (unread(s, out[out.length - 1])) break;
@@ -530,7 +531,7 @@
         }));
         return x && [x[0], x[1], q[1]];
       }).filter(Boolean)) : [];
-      had = { r, c, deep: [deep(r), deep(c)] };
+      had = { r: r, c: c, deep: [deep(r), deep(c)] };
       TIES.set(s, had);
       return had;
     }
@@ -697,7 +698,7 @@
       })), r = s.og.r;
       to = tiePut(to, null, c);
       SHEET.hit = h0;
-      return next(to, { og: { r, c: to.og && to.og.c } });
+      return next(to, { og: { r: r, c: to.og && to.og.c } });
     }
     function shutRows(s) {
       var out = [], end = -1;
@@ -774,16 +775,16 @@
         return [q[0], q[1], q[2]];
       }), g: s.tr.length } : null, c: c && c.length ? c : null } }) : s.og ? next(s, { og: null }) : s;
     }
-    Object.assign(ACTS, { tie, untie, fold });
+    Object.assign(ACTS, { tie: tie, untie: untie, fold: fold });
     Object.assign(hung, { ties: tiesOf, outs: function(s) {
       var V = values(s);
       return !!(V.hr && V.hr.length) || !!SHEET.AWAY(s) || !!(V.fr && V.fl);
-    }, tiesLaid, stepTo, unfolds, folded, tiesKept: function(s) {
+    }, tiesLaid: tiesLaid, stepTo: stepTo, unfolds: unfolds, folded: folded, tiesKept: function(s) {
       return s.og ? tieKeep(s) : null;
     } });
-    Object.assign(hung, { plan, merged, framed: function(s, b) {
+    Object.assign(hung, { plan: plan, merged: merged, framed: function(s, b) {
       return boxes0(s, b, 1);
-    }, asTable, columns, draws, owed, warm, inkOn, mixed });
+    }, asTable: asTable, columns: columns, draws: draws, owed: owed, warm: warm, inkOn: inkOn, mixed: mixed });
     function reading(slots, make1) {
       var P = Object.create(Array.prototype), own = function(o, slot, v) {
         Object.defineProperty(o, slot, { value: v, writable: true, enumerable: true, configurable: true });
@@ -805,7 +806,7 @@
         Object.defineProperty(c, "length", { value: wide2, writable: true });
         c.from = at2;
         c.many = Math.min(BAND, n2 - at2);
-        out.push({ n: c.many, c });
+        out.push({ n: c.many, c: c });
       }
       see(out.length);
       return out;
@@ -835,7 +836,7 @@
         see(c.many);
         return a;
       });
-      var s = make({ m, bands: bandsOf(n2, P, m), co: places(m), free: m, cw: noughts(m), rh: {}, ct: counts(m), mg: null, hr: null, tv: null, wr: null, tr: [] });
+      var s = make({ m: m, bands: bandsOf(n2, P, m), co: places(m), free: m, cw: noughts(m), rh: {}, ct: counts(m), mg: null, hr: null, tv: null, wr: null, tr: [] });
       if (o.own) s.ro = o.own;
       if (o.tg) s.tg = String(o.tg);
       if (o.way) s.way = o.way;
@@ -870,7 +871,7 @@
       });
       var bands = bandsOf0(s, P, wide2);
       see(old.length);
-      var to = next(s, { m: s.m + k, co, free: wide2, cw: s.cw.concat(noughts(k)), ct: wider(s.ct, k), bands, ro });
+      var to = next(s, { m: s.m + k, co: co, free: wide2, cw: s.cw.concat(noughts(k)), ct: wider(s.ct, k), bands: bands, ro: ro });
       if (was) SRC.set(bands, function(slot, r) {
         return slot < s.free ? was(slot, r) : words(at2(slot - s.free, r));
       });
@@ -883,7 +884,7 @@
         c.from = s.at[k];
         c.many = b.n;
         c.was = b.c;
-        return Object.assign({}, b, { c });
+        return Object.assign({}, b, { c: c });
       });
     }
     function less(s) {
@@ -900,7 +901,7 @@
         m -= s.co.filter(own).length;
         var co = last1(s.co).slice(0, m), ko = last1(s.ko).slice(0, m);
         c = whereTo(co, s.co);
-        to = next(to, { m, co, ko: koOf(ko, co), cw: c.map(function(x) {
+        to = next(to, { m: m, co: co, ko: koOf(ko, co), cw: c.map(function(x) {
           return s.cw[x];
         }), tr: has(s) || s.mg ? to.tr.concat([{ look: 1, rows: null, cols: runsTo(whereTo(s.co, last1(s.co))), n: s.n, m: s.m }]) : to.tr });
         delete to.ro;
@@ -915,7 +916,7 @@
           } else to = y;
         }
       }
-      to = next(to, { m, co: to.co.slice(0, m), cw: to.cw.slice(0, m) });
+      to = next(to, { m: m, co: to.co.slice(0, m), cw: to.cw.slice(0, m) });
       delete to.ro;
       return to;
     }
@@ -987,7 +988,7 @@
         });
         if (!Object.keys(tv).length) tv = null;
       }
-      var to = make({ m: s.m, bands, co: s.co, free: s.free, cw: s.cw, rh, ct: kinds1, mg, hr: null, tv, wr: s.wr, tr: [] });
+      var to = make({ m: s.m, bands: bands, co: s.co, free: s.free, cw: s.cw, rh: rh, ct: kinds1, mg: mg, hr: null, tv: tv, wr: s.wr, tr: [] });
       if (s.og && s.og.c) to.og = { r: null, c: s.og.c };
       if (rich1) bands.forEach(function(b) {
         b.h = [];
@@ -1245,7 +1246,7 @@
     function gained(s, a) {
       var mk = Object.assign({}, s.mk), ro = Object.assign({}, s.ro), nm = Object.assign({}, s.nm), to, i, l, z = lastOf(s), t, b, slot = a.k === "put" && a.at[0] ? s.co[a.at[1]] : a.k === "edit" ? s.co[boxes0(s, a.box)[0].c0] : -1;
       if (slot >= 0) mk[slot] = mk[slot] || 2;
-      b = next(s, { lk: "", ro: null, mk });
+      b = next(s, { lk: "", ro: null, mk: mk });
       carry1(s, b);
       var free = function(sh, n0, c) {
         return freeName(n0, function(n2) {
@@ -1295,7 +1296,7 @@
             delete bare2.tv.fl;
             carry1(b, bare2);
           }
-          to = act(bare2 || b, { k: "edit", box: { r0: 1, r1: z, c0: l[0].c0, c1: l[0].c0 }, t });
+          to = act(bare2 || b, { k: "edit", box: { r0: 1, r1: z, c0: l[0].c0, c1: l[0].c0 }, t: t });
           if (bare2) {
             i = next(to, { tv: b.tv });
             carry1(to, i);
@@ -1348,7 +1349,7 @@
         }
       }
       for (i in mk) if (mk[i]) break;
-      t = next(to, { lk: s.lk, mk: i === void 0 || !Object.keys(mk).length ? null : mk, nm, ro: Object.keys(ro).length ? ro : null });
+      t = next(to, { lk: s.lk, mk: i === void 0 || !Object.keys(mk).length ? null : mk, nm: nm, ro: Object.keys(ro).length ? ro : null });
       carry1(to, t);
       return divSaid(t);
     }
@@ -1393,7 +1394,7 @@
       });
     }
     function owned(s, mo, gn, gt) {
-      return next(s, { mo, gn: gn === void 0 ? s.gn || "" : gn || "", gt: gt === void 0 ? s.gt || 0 : gt ? 1 : 0 });
+      return next(s, { mo: mo, gn: gn === void 0 ? s.gn || "" : gn || "", gt: gt === void 0 ? s.gt || 0 : gt ? 1 : 0 });
     }
     function onMade(s, a) {
       var l = a.box ? boxes0(s, a.box) : a.what === "col" && a.from != null ? [{ c0: Math.min(a.from, a.to == null ? a.from : a.to), c1: Math.max(a.from, a.to == null ? a.from : a.to) }] : [], c, i;
@@ -1401,7 +1402,7 @@
       return l.length > 0;
     }
     function lineup(s, c, down) {
-      var a = { by: Array.isArray(c) ? c : [{ c, down: !!down }], head: 1, look: 1 }, no = s.mk ? GROW.line : whySort(s, a);
+      var a = { by: Array.isArray(c) ? c : [{ c: c, down: !!down }], head: 1, look: 1 }, no = s.mk ? GROW.line : whySort(s, a);
       if (no) return no;
       var B = body(s, 1), rows2 = [], r;
       for (r = B[0]; r < B[1]; r++) rows2.push(r);
@@ -1479,9 +1480,9 @@
         }) });
       }
       see(co.length);
-      return next(s, { co, ko: koOf(s.ko || s.co, co), cw: co.map(function(x) {
+      return next(s, { co: co, ko: koOf(s.ko || s.co, co), cw: co.map(function(x) {
         return cw[x] > 0 ? inches(cw[x]) : s.cw[at2[x]];
-      }), tv, tr: moved2 ? trOf(s, null, P, true) : s.tr, mv: moved2 ? s.mv | 2 : s.mv });
+      }), tv: tv, tr: moved2 ? trOf(s, null, P, true) : s.tr, mv: moved2 ? s.mv | 2 : s.mv });
     }
     function stays(s, was) {
       return s.mv & 2 && was.every(function(x, c) {
@@ -1493,7 +1494,7 @@
       var o = {};
       Object.keys(tb).forEach(function(k) {
         o[k] = k === "cv" || k === "fl" ? tb[k].map(function(r) {
-          var c = name(r.c), f = r.f === void 0 || k === "fl" ? void 0 : name(r.f), x = Object.assign({}, r, { c });
+          var c = name(r.c), f = r.f === void 0 || k === "fl" ? void 0 : name(r.f), x = Object.assign({}, r, { c: c });
           if (r.f !== void 0 && k === "cv") {
             if (f === void 0) delete x.f;
             else x.f = f;
@@ -1630,7 +1631,7 @@
       return o;
     }
     function asFile(s, way) {
-      return next(s, { way });
+      return next(s, { way: way });
     }
     function sameRows(a, b) {
       return a.bands === b.bands;
@@ -1645,11 +1646,11 @@
     function isOwn(s, c) {
       return !!s.ro && !!s.ro[s.co[c]];
     }
-    Object.assign(hung, { rekeyed, waysKnown: waysSaid, powered, freeName, guarded, turned, grows, gained, growing, owned, takes: function(s, c) {
+    Object.assign(hung, { rekeyed: rekeyed, waysKnown: waysSaid, powered: powered, freeName: freeName, guarded: guarded, turned: turned, grows: grows, gained: gained, growing: growing, owned: owned, takes: function(s, c) {
       return !!s.lk && takes(s, s.co[c]);
-    }, keyed, unkeyed, keysOf, looks, worns, wearing, wornKept, lazy, plus, less, picked, lineup, laid: lookLaid, otherwise, keptAs: function(s) {
+    }, keyed: keyed, unkeyed: unkeyed, keysOf: keysOf, looks: looks, worns: worns, wearing: wearing, wornKept: wornKept, lazy: lazy, plus: plus, less: less, picked: picked, lineup: lineup, laid: lookLaid, otherwise: otherwise, keptAs: function(s) {
       return s.ko || null;
-    }, tornBy, stays, isOwn, asFile, namesIn: figured1, aparts, joins, saysAt: says1, sameRows, sameColumn, reads, figured, asFigures });
+    }, tornBy: tornBy, stays: stays, isOwn: isOwn, asFile: asFile, namesIn: figured1, aparts: aparts, joins: joins, saysAt: says1, sameRows: sameRows, sameColumn: sameColumn, reads: reads, figured: figured, asFigures: asFigures });
     function stands(s, r, c) {
       var v = val(s, r, c);
       return (typeof v === "string" ? v !== "" : typeof v.fm === "string" || v.t !== "") || !TWIN.has(s) && !!lies(s, r, c);
@@ -1766,7 +1767,7 @@
         if (to.r1 >= s.n) row1 = true;
         var nf = fn === "count" ? null : cell(s, b.r1, b.c1).nf, box1 = { r0: to.r0, r1: to.r1, c0: to.c0, c1: to.c0 };
         acts.push({ k: "edit", box: box1, t: said2(b, over3) });
-        if (nf && nf.k !== "date" && !(to.r0 < s.n && to.c0 < s.m && cell(s, to.r0, to.c0).nf)) acts.push({ k: "nf", box: box1, nf });
+        if (nf && nf.k !== "date" && !(to.r0 < s.n && to.c0 < s.m && cell(s, to.r0, to.c0).nf)) acts.push({ k: "nf", box: box1, nf: nf });
         took.push(over3 ? { r0: to.r0, r1: to.r1, c0: b.c0, c1: b.c1 } : b);
         if (!at2) at2 = [to.r0, to.c0];
       };
@@ -1808,7 +1809,7 @@
             return;
           }
           acts.push(Object.assign({ k: "put", at: [zt, j], t: K ? "=SUBTOTAL(" + T[1] + "," + rng + ")" : "=" + T[0] + "(" + rng + ")" }, j < s.m && isOwn(s, j) ? { own: 1 } : {}));
-          if (nf && nf.k !== "date" && !(zt < s.n && j < s.m && cell(s, zt, j).nf)) acts.push({ k: "nf", box: box1, nf });
+          if (nf && nf.k !== "date" && !(zt < s.n && j < s.m && cell(s, zt, j).nf)) acts.push({ k: "nf", box: box1, nf: nf });
           took.push({ r0: heads, r1: z0, c0: j, c1: j });
           if (!at2) at2 = [zt, j];
         });
@@ -1819,7 +1820,7 @@
         if (why2 || !(acts.length + pre.length)) return { why: why2 || SAY.noFigures };
         if (col1) acts.unshift({ k: "insert", what: "col", at: s.m, n: 1 });
         if (row1) acts.unshift({ k: "insert", what: "row", at: s.n, n: 1 });
-        return { acts: pre.concat(acts), at: at2, took };
+        return { acts: pre.concat(acts), at: at2, took: took };
       };
       var bs = boxesOf(s, q.box), b0 = bs[0], one = bs.length === 1 && (b0.r0 === b0.r1 && b0.c0 === b0.c1 || s.mg && !!merged(s, b0.r0, b0.c0) && same(merged(s, b0.r0, b0.c0), [b0.r0, b0.c0, b0.r1 - b0.r0 + 1, b0.c1 - b0.c0 + 1]));
       if (one) {
@@ -1828,7 +1829,7 @@
         if (tot && r > heads && (r === footRow(s) || r > last(s)[0])) {
           for (u = r - 1; u >= heads && u > r - 5e3 && !fig(u, c); ) u--;
           if (u >= heads && u > r - 5e3) {
-            tot.push({ c, like: [u, c] });
+            tot.push({ c: c, like: [u, c] });
             return ends();
           }
           u = r - 1;
@@ -2071,7 +2072,7 @@
         var left = [x];
         out.forEach(function(y) {
           var to = [], put = function(r0, r1, c0, c1) {
-            if (r0 <= r1 && c0 <= c1) to.push({ r0, r1, c0, c1 });
+            if (r0 <= r1 && c0 <= c1) to.push({ r0: r0, r1: r1, c0: c0, c1: c1 });
           };
           left.forEach(function(p) {
             if (p.r1 < y.r0 || p.r0 > y.r1 || p.c1 < y.c0 || p.c0 > y.c1) {
@@ -2155,8 +2156,8 @@
         if (x.v > S.hi) S.hi = x.v;
         var d = nf && nf.d != null ? nf.d + (nf.k === "pct" ? 2 : 0) : x.d + (x.pct ? 2 : 0);
         if (d > S.d) S.d = d;
-        if (!S.like) S.like = { x, nf: c.nf || null };
-        else if (!S.mix && (x.pre || x.suf || x.pct || c.nf || S.like.x.pre || S.like.x.suf || S.like.x.pct || S.like.nf) && unlike(S.like, { x, nf: c.nf })) S.mix = true;
+        if (!S.like) S.like = { x: x, nf: c.nf || null };
+        else if (!S.mix && (x.pre || x.suf || x.pct || c.nf || S.like.x.pre || S.like.x.suf || S.like.x.pct || S.like.nf) && unlike(S.like, { x: x, nf: c.nf })) S.mix = true;
       });
       return S;
     };
@@ -2254,7 +2255,7 @@
         if (e) {
           T = Object.assign({}, T, { by: {}, n: T.n + e.n, tot: adds(T.tot, e.tot), lo: Math.min(T.lo, e.lo), hi: Math.max(T.hi, e.hi), d: Math.max(T.d, e.d), like: T.like || { x: {}, nf: null } });
         }
-        o = { cells, count: T.w, n: T.n };
+        o = { cells: cells, count: T.w, n: T.n };
         if (!T.n) return o;
         var x = T.mix ? {} : T.like.x, nf = T.mix || !T.like.nf || T.like.nf.k === "date" ? null : T.like.nf, trim = function(v) {
           return parseFloat(v.toPrecision(15));
@@ -2262,7 +2263,7 @@
         var say2 = function(v, d) {
           if ((!nf || nf.d == null && nf.k !== "cur") && !x.pre && !x.suf) while (d > two && +v.toFixed(d - 1) === +v.toFixed(d)) d--;
           d = Math.max(0, d - two);
-          var y = { v, d, pre: x.pre || "", suf: x.suf || "", pct: !!x.pct, grp: true };
+          var y = { v: v, d: d, pre: x.pre || "", suf: x.suf || "", pct: !!x.pct, grp: true };
           return TR().tfmt(y, nf ? Object.assign({}, nf, { d: /^(short|sci|acc)$/.test(nf.k) ? nf.d : d }) : null);
         };
         o.sum = trim(T.tot);
@@ -2277,7 +2278,7 @@
         o.say = { sum: say2(o.sum, T.d), avg: say2(o.avg, top - a), lo: say2(o.lo, T.d), hi: say2(o.hi, T.d) };
         return o;
       }
-      return { more: more2, sum };
+      return { more: more2, sum: sum };
     }
     var WORN = { f: ["font", "pt", "i", "u", "s", "c", "hl", "case", "al", "an", "lh", "fill", "fill2", "dir", "list", "wrap", "ind"], nf: ["k", "d", "p", "ng", "cur", "th", "pre", "suf"], bd: ["t", "r", "b", "l"] };
     function worn(s, bx) {
@@ -2388,9 +2389,9 @@
         see(b - a + 1);
         for (i = a; i <= b; i++) {
           v = arr[i];
-          if (v !== "" && hits(typeof v === "string" ? nf ? TR().tword({ t: v, nf }).t : way && s.at[k] + i ? figured(v) : v : shown2 ? TR().tword(full(s, s.at[k] + i, c)).t : isFm(v) ? fmSeen(s, v) : v.t)) l.push(i);
+          if (v !== "" && hits(typeof v === "string" ? nf ? TR().tword({ t: v, nf: nf }).t : way && s.at[k] + i ? figured(v) : v : shown2 ? TR().tword(full(s, s.at[k] + i, c)).t : isFm(v) ? fmSeen(s, v) : v.t)) l.push(i);
         }
-        book.set(arr, { a, b, nf, turn, own, l });
+        book.set(arr, { a: a, b: b, nf: nf, turn: turn, own: own, l: l });
         return l;
       }
       function band(k) {
@@ -2460,9 +2461,9 @@
         return [Math.floor(v / s.m), v % s.m];
       }
       return {
-        key,
-        book,
-        one,
+        key: key,
+        book: book,
+        one: one,
         sheet: s,
         more: function(most) {
           for (var did = 0; done2 < K; ) {
@@ -2538,7 +2539,7 @@
       if (f.length !== 1) return null;
       var b = boxesOf(of, f[0])[0], t = Array.isArray(a.to) ? { r0: a.to[0], c0: a.to[1] } : a.to || {}, Kf = a.copy && !a.every ? runs(of) : null, Kt = a.copy ? runs(s) : null, S = Kf ? Kf.list(b.r0, b.r1) : null, h = S ? S.length : b.r1 - b.r0 + 1, w = b.c1 - b.c0 + 1, r = whole(t.r0, 0, s.n - 1), c = whole(t.c0, 0, s.m - 1);
       var H = t.r1 == null ? 1 : Kt ? Kt.many(t.r0, t.r1) : t.r1 - t.r0 + 1, W = t.c1 == null ? 1 : t.c1 - t.c0 + 1, fits = a.copy && H % h === 0 && W % w === 0, x = fits && H ? H / h : 1;
-      return { of, b, h, w, r, c, x, y: fits ? W / w : 1, S: S && S.length <= b.r1 - b.r0 ? S : null, D: places1(s, Kt, r, h * x) };
+      return { of: of, b: b, h: h, w: w, r: r, c: c, x: x, y: fits ? W / w : 1, S: S && S.length <= b.r1 - b.r0 ? S : null, D: places1(s, Kt, r, h * x) };
     }
     function carryBox(q) {
       return { r0: q.r, r1: q.D ? q.D[q.D.length - 1] : q.r + q.h * q.x - 1, c0: q.c, c1: q.c + q.w * q.y - 1 };
@@ -2655,7 +2656,7 @@
       s = done(g);
       if (wrs) s = next(s, { wr: Object.keys(wr).length ? wr : null });
       if (!a.copy) s = next(s, { mv: s.mv | 1 });
-      if (!a.copy && (has(s) || s.rd)) s = next(s, { tr: s.tr.concat([among(s, { box: b, dr, dc, n: s.n, m: s.m })]) });
+      if (!a.copy && (has(s) || s.rd)) s = next(s, { tr: s.tr.concat([among(s, { box: b, dr: dr, dc: dc, n: s.n, m: s.m })]) });
       if (M.length || s.mg) {
         var rest = merges(s1).filter(function(m) {
           return (!meets(m, t) || D && D.indexOf(m[0]) < 0) && (a.copy || !meets(m, b));
@@ -2676,7 +2677,7 @@
         Hn = H;
         Wn = W;
       }
-      return { of, b, S, h, w, r, c, H, W, D: places1(s, runs(s), r, Hn), Hn, Wn };
+      return { of: of, b: b, S: S, h: h, w: w, r: r, c: c, H: H, W: W, D: places1(s, runs(s), r, Hn), Hn: Hn, Wn: Wn };
     }
     function layBox(q) {
       return { r0: q.r, r1: q.D ? q.D[q.D.length - 1] : q.r + q.Hn - 1, c0: q.c, c1: q.c + q.Wn - 1 };
@@ -2730,7 +2731,7 @@
         if (L < foot) P.push([L, foot - 1, null]);
         P.push([foot, foot, 0]);
       }
-      return { col, len, x0, x1, P, lo, hi, box: col ? { r0: x0, r1: x1, c0: lo, c1: hi } : { r0: lo, r1: hi, c0: x0, c1: x1 } };
+      return { col: col, len: len, x0: x0, x1: x1, P: P, lo: lo, hi: hi, box: col ? { r0: x0, r1: x1, c0: lo, c1: hi } : { r0: lo, r1: hi, c0: x0, c1: x1 } };
     }
     function whySlide(s, a) {
       var q = slideOf(s, a), c;
@@ -2789,12 +2790,12 @@
       if (!same2 && x <= x1 && x + w > x0 || o.copy && same2 && at2 > a0 && at2 <= a1) return { why: SAY.apart };
       if (!o.copy && same2 && at2 >= a0 && at2 <= a1 + 1) return { to: s, box: b, same: 1 };
       if (same2 && !o.copy) {
-        go({ k: "slide", what: o.what, x0, x1, from: a0, to: a1, at: at2 });
+        go({ k: "slide", what: o.what, x0: x0, x1: x1, from: a0, to: a1, at: at2 });
         if (at2 > a1) at2 -= h;
       } else {
         go({ k: "slide", what: o.what, x0: x, x1: x + w - 1, at: at2, n: h });
         go({ k: "carry", from: bx(a0 + (same2 && a0 >= at2 ? h : 0), x0), to: bx(at2, x), copy: o.copy ? 1 : 0 });
-        if (!o.copy) go({ k: "slide", what: o.what, x0, x1, from: a0, to: a1 });
+        if (!o.copy) go({ k: "slide", what: o.what, x0: x0, x1: x1, from: a0, to: a1 });
       }
       return why1 ? { why: why1 } : { to: now, box: bx(at2, x) };
     }
@@ -2835,8 +2836,8 @@
     function brought(s, of, b, at2) {
       b = boxesOf(of, b)[0];
       var end = last(s), V = values(of), l, all = b.r0 === 0 && b.c0 === 0 && b.r1 === of.n - 1 && b.c1 === of.m - 1;
-      if (all && !at2[0] && !at2[1] && end[0] < of.n && end[1] < of.m) return [{ k: "take", of }];
-      var a = { k: "carry", from: b, to: at2, copy: 1, of, every: 1 };
+      if (all && !at2[0] && !at2[1] && end[0] < of.n && end[1] < of.m) return [{ k: "take", of: of }];
+      var a = { k: "carry", from: b, to: at2, copy: 1, of: of, every: 1 };
       if (whyCarry(s, a)) return [a];
       l = [a];
       ["cv", "dv"].forEach(function(k) {
@@ -2848,7 +2849,7 @@
             if (x.f < b.c0 || x.f > b.c1) delete x.f;
             else x.f += at2[1] - b.c0;
           }
-          l.push({ k, cols: [c], rule: x });
+          l.push({ k: k, cols: [c], rule: x });
         });
       });
       if (!s.own && b.r0 === 0 && b.r1 === of.n - 1) (V.kd || []).forEach(function(r) {
@@ -2964,7 +2965,7 @@
         out.n++;
         if (out.eg.length < EGS && !met[by(was, t)]) {
           met[by(was, t)] = 1;
-          out.eg.push({ r, c, was, to: t });
+          out.eg.push({ r: r, c: c, was: was, to: t });
         }
         set(g, r, c, reworded(v, t));
       }), sum: function() {
@@ -3051,7 +3052,7 @@
         wide2[c] = Math.max(wide2[c] || 0, l.length);
         if (out.eg.length < EGS && !met[was]) {
           met[was] = 1;
-          out.eg.push({ r, c, was, to: l });
+          out.eg.push({ r: r, c: c, was: was, to: l });
         }
       }), sum: function() {
         return out;
@@ -3106,7 +3107,7 @@
           if (!met[c]) return;
           var all = [];
           met[c].forEach(function(q) {
-            if (!ask.page.empty(q.name)) all.push({ name: q.name, n: q.n + q.fm, ix: q.ix, q });
+            if (!ask.page.empty(q.name)) all.push({ name: q.name, n: q.n + q.fm, ix: q.ix, q: q });
           });
           ask.page.alike(all.sort(function(x, y) {
             return y.n - x.n || x.ix - y.ix;
@@ -3126,7 +3127,7 @@
                 to = t;
               }
             });
-            L.push({ key: colId(s, c) + ":" + g[0].ix, c, to, of: g.map(function(x) {
+            L.push({ key: colId(s, c) + ":" + g[0].ix, c: c, to: to, of: g.map(function(x) {
               return [x.name, x.n];
             }), n: g.reduce(function(k, x) {
               return k + (x.name === to ? 0 : x.q.n);
@@ -3241,7 +3242,7 @@
             if (q.rows.length < 4) q.rows.push(i);
             else q.more++;
           });
-          return { n: of.size, rows: tidied(s, R), fm: 0, eg };
+          return { n: of.size, rows: tidied(s, R), fm: 0, eg: eg };
         },
         cuts: function(a1) {
           var l = null;
@@ -3310,7 +3311,7 @@
       var key = JSON.stringify([a.k, a.cols, a.head ? 1 : 0, a.as, a.by, a.from, a.also ? 1 : 0, a.flat ? 1 : 0]), had = AHEAD.get(s);
       if (had && had.key === key) return had.w;
       var w = TIDIES[a.k](s, a);
-      AHEAD.set(s, { key, w });
+      AHEAD.set(s, { key: key, w: w });
       return w;
     }
     function ahead(s, a) {
@@ -3433,7 +3434,7 @@
           var t = null, L = [], c2, r2, seen = {}, fine, fig = false;
           b = Math.min(b, end - 1);
           if (b < a) return;
-          if (a === 0) t = { r: 0, a: 1, b, c0, c1 };
+          if (a === 0) t = { r: 0, a: 1, b: b, c0: c0, c1: c1 };
           else {
             for (c2 = c0; c2 <= c1; c2++) if (stands(s, a, c2)) L.push(c2);
             fine = b > a && L.length > (c1 > c0 ? 1 : 0) && L[L.length - 1] - L[0] === L.length - 1 && L.every(function(c3) {
@@ -3444,7 +3445,7 @@
             });
             if (fine && (!was || fig || was.c0 !== L[0] || was.c1 !== L[L.length - 1] || was.heads.some(function(h) {
               return seen[same2(h)];
-            }))) t = { r: a, a: a + 1, b, c0: L[0], c1: L[L.length - 1] };
+            }))) t = { r: a, a: a + 1, b: b, c0: L[0], c1: L[L.length - 1] };
           }
           if (!t) {
             if (was) was.b = b;
@@ -3594,61 +3595,61 @@
         return b[1] - a[1];
       });
     }
-    Object.assign(hung, { asks, saidOf: function(s, c, n2) {
+    Object.assign(hung, { asks: asks, saidOf: function(s, c, n2) {
       var A = asks(s, c);
       return { count: n2, old: !!A.now && A.top < A.now, kept: kept9(s, c) };
     }, byAsk: function(s) {
       return sorts(s, 1).by;
-    }, dyes, dyesIn, dyed, owner, spill, stands, copied, stayed, sparks, figd: function(s, c) {
+    }, dyes: dyes, dyesIn: dyesIn, dyed: dyed, owner: owner, spill: spill, stands: stands, copied: copied, stayed: stayed, sparks: sparks, figd: function(s, c) {
       return figd(s, c);
-    }, footRow, adds: addsUp, addsAlike, addsKnown, addsHeld, addsSaid, addsKept, addsDone, footText, sumRow, perSet: function(s, slot) {
+    }, footRow: footRow, adds: addsUp, addsAlike: addsAlike, addsKnown: addsKnown, addsHeld: addsHeld, addsSaid: addsSaid, addsKept: addsKept, addsDone: addsDone, footText: footText, sumRow: sumRow, perSet: function(s, slot) {
       return (s.tn || {})[slot];
-    }, perNoted, averaged, footTyped: function(was, s) {
+    }, perNoted: perNoted, averaged: averaged, footTyped: function(was, s) {
       return footTyped(was, s) ? SAY.footTyped : "";
-    }, tables, trial, tried, answer, found, listed: listing, bare, made, runs, rowsFrom: function(s, r, h) {
+    }, tables: tables, trial: trial, tried: tried, answer: answer, found: found, listed: listing, bare: bare, made: made, runs: runs, rowsFrom: function(s, r, h) {
       return places1(s, runs(s), r, h);
-    }, writes, readAs, offer, wordy, stood, filterOf, filterAs, ahead, brings, between, wordFor, jump, block, last, beside, lines, says, follow, steps, asOne, sumsUnits, summed, totalled, foots, kind, totals, worn, percent, seek, replaced, lands: function(s, a) {
+    }, writes: writes, readAs: readAs, offer: offer, wordy: wordy, stood: stood, filterOf: filterOf, filterAs: filterAs, ahead: ahead, brings: brings, between: between, wordFor: wordFor, jump: jump, block: block, last: last, beside: beside, lines: lines, says: says, follow: follow, steps: steps, asOne: asOne, sumsUnits: sumsUnits, summed: summed, totalled: totalled, foots: foots, kind: kind, totals: totals, worn: worn, percent: percent, seek: seek, replaced: replaced, lands: function(s, a) {
       var q = carryOf(s, a);
       return q && carryBox(q);
     } });
     return {
       names: hung,
       theirs: {
-        plainly,
-        tieRead,
-        tieKeep,
-        reading,
-        bandsOf0,
-        whyless,
-        guarded,
-        tieGrown,
-        taken,
-        tieMoved,
-        plan,
-        totalled,
-        tiesOf,
-        made,
-        stands,
-        shutCols,
-        sumRow,
-        carryOf,
-        carryBox,
-        layBox,
-        layOf,
-        slideOf,
-        whyCarry,
-        whyLay,
-        isOwn,
-        meet,
-        agreed,
-        onMade,
-        GROW,
-        whyTie,
-        tiesIn,
-        whyFold,
-        whySlide,
-        whyTidy,
-        united
+        plainly: plainly,
+        tieRead: tieRead,
+        tieKeep: tieKeep,
+        reading: reading,
+        bandsOf0: bandsOf0,
+        whyless: whyless,
+        guarded: guarded,
+        tieGrown: tieGrown,
+        taken: taken,
+        tieMoved: tieMoved,
+        plan: plan,
+        totalled: totalled,
+        tiesOf: tiesOf,
+        made: made,
+        stands: stands,
+        shutCols: shutCols,
+        sumRow: sumRow,
+        carryOf: carryOf,
+        carryBox: carryBox,
+        layBox: layBox,
+        layOf: layOf,
+        slideOf: slideOf,
+        whyCarry: whyCarry,
+        whyLay: whyLay,
+        isOwn: isOwn,
+        meet: meet,
+        agreed: agreed,
+        onMade: onMade,
+        GROW: GROW,
+        whyTie: whyTie,
+        tiesIn: tiesIn,
+        whyFold: whyFold,
+        whySlide: whySlide,
+        whyTidy: whyTidy,
+        united: united
       }
     };
   }
@@ -3668,7 +3669,7 @@
   };
 
   // apps/bridge/src/carried/cells-app-alone.ts
-  var names = { cutCellsAppAlone: { cellsAppAlone, COLUMN_WHY } };
+  var names = { cutCellsAppAlone: { cellsAppAlone: cellsAppAlone, COLUMN_WHY: COLUMN_WHY } };
 
   // apps/bridge/src/the-bridge.ts
   carry(typeof window !== "undefined" ? window.PORTAL = window.PORTAL || {} : globalThis.PORTAL = globalThis.PORTAL || {}, names, { "from": "apps/bridge/src/carried/cells-app-alone.ts", "carried": ["cutCellsAppAlone"], "dropped": [], "where": [] });

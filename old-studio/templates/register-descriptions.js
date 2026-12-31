@@ -1,33 +1,36 @@
 // Made by tools/bridge.mjs from apps/bridge/src/carried/register-descriptions.ts: not written by hand. It hangs what the moved part offers on the old shared name.
-(() => {
+(function() {
   "use strict";
   // apps/bridge/src/index.ts
-  var isHolder = (x) => (typeof x === "object" || typeof x === "function") && x !== null;
+  var isHolder = function(x) { return (typeof x === "object" || typeof x === "function") && x !== null };
   function carry(shared, offered, list) {
-    if (!isHolder(shared)) throw new Error(`The bridge (${list.from}): the old shared name is not there.`);
-    for (const name of Object.keys(offered)) {
+    if (!isHolder(shared)) throw new Error("The bridge (".concat(list.from, "): the old shared name is not there."));
+    var offers = Object.keys(offered);
+    for (var i = 0; i < offers.length; i += 1) {
+      var name = offers[i];
       if (!list.carried.includes(name) && !list.dropped.includes(name)) {
-        throw new Error(`The bridge (${list.from}): "${name}" is not on the list of what existed. The bridge only carries what existed: nothing new is written against it.`);
+        throw new Error("The bridge (".concat(list.from, '): "').concat(name, '" is not on the list of what existed. The bridge only carries what existed: nothing new is written against it.'));
       }
     }
-    const order = [...list.carried].sort((a, b) => a.split(".").length - b.split(".").length || (a < b ? -1 : a > b ? 1 : 0));
-    hang: for (const name of order) {
-      if (!Object.prototype.hasOwnProperty.call(offered, name) || offered[name] === void 0) {
-        throw new Error(`The bridge (${list.from}): "${name}" is still asked for by an old script, and the moved part does not offer it.`);
-      }
-      const steps = name.split(".");
-      const last = steps.pop();
-      let holder = shared;
-      for (const [i, step] of steps.entries()) {
-        const next = holder[step];
-        if (!isHolder(next) && list.where.includes(name)) continue hang;
-        if (!isHolder(next)) {
-          throw new Error(`The bridge (${list.from}): "${name}" cannot be hung, because "${steps.slice(0, i + 1).join(".")}" is not there yet. What offers it must stand earlier in the page.`);
-        }
-        holder = next;
-      }
-      holder[last] = offered[name];
+    var order = list.carried.slice().sort(function(a, b) { return a.split(".").length - b.split(".").length || (a < b ? -1 : a > b ? 1 : 0) });
+    for (var i2 = 0; i2 < order.length; i2 += 1) hang(shared, offered, list, order[i2]);
+  }
+  function hang(shared, offered, list, name) {
+    if (!Object.prototype.hasOwnProperty.call(offered, name) || offered[name] === void 0) {
+      throw new Error("The bridge (".concat(list.from, '): "').concat(name, '" is still asked for by an old script, and the moved part does not offer it.'));
     }
+    var steps = name.split(".");
+    var last = steps.pop();
+    var holder = shared;
+    for (var i = 0; i < steps.length; i += 1) {
+      var next = holder[steps[i]];
+      if (!isHolder(next) && list.where.includes(name)) return;
+      if (!isHolder(next)) {
+        throw new Error("The bridge (".concat(list.from, '): "').concat(name, '" cannot be hung, because "').concat(steps.slice(0, i + 1).join("."), '" is not there yet. What offers it must stand earlier in the page.'));
+      }
+      holder = next;
+    }
+    holder[last] = offered[name];
   }
 
   // packages/ground-switchboard/src/register-table.json
@@ -147,14 +150,14 @@
       if (!isObj(d) || typeof d.id !== "string" || !ID.test(d.id)) return null;
       var kind = d.id.split(":")[0];
       if (KINDS.indexOf(kind) < 0 || d.kind != null && d.kind !== kind) return null;
-      var out = { id: d.id, kind, words: {} }, w = isObj(d.words) ? d.words : {}, ok = true;
+      var out = { id: d.id, kind: kind, words: {} }, w = isObj(d.words) ? d.words : {}, ok = true;
       LANGS.forEach(function(l) {
         var x = isObj(w[l]) ? w[l] : {}, name = text(x.name, 80);
         if (!name) {
           ok = false;
           return;
         }
-        out.words[l] = { name, syn: (Array.isArray(x.syn) ? x.syn : []).map(function(s) {
+        out.words[l] = { name: name, syn: (Array.isArray(x.syn) ? x.syn : []).map(function(s) {
           return text(s, 40);
         }).filter(Boolean).slice(0, 12), say: text(x.say, 120) || name.toLowerCase() };
         if (text(x.sayd, 120)) out.words[l].sayd = text(x.sayd, 120);
@@ -239,7 +242,7 @@
           }).filter(Boolean).slice(0, 40);
         });
       });
-      return { frames, data, caps, phrase };
+      return { frames: frames, data: data, caps: caps, phrase: phrase };
     }
     function whole(raw) {
       var W = ask.words();
@@ -290,12 +293,12 @@
       var c = byId(reg)[id];
       return c ? c.words[LANGS.indexOf(lang) >= 0 ? lang : "en"] : null;
     }
-    var made = { GALS, KINDS, DATA: DATA_KINDS, BEATS, SRC, LANGS, THING, reg: null, clean, cleanAll, take, expected, guard, words };
+    var made = { GALS: GALS, KINDS: KINDS, DATA: DATA_KINDS, BEATS: BEATS, SRC: SRC, LANGS: LANGS, THING: THING, reg: null, clean: clean, cleanAll: cleanAll, take: take, expected: expected, guard: guard, words: words };
     return made;
   }
 
   // apps/bridge/src/carried/register-descriptions.ts
-  var names = { cutRegisterDescriptions: { descriptions } };
+  var names = { cutRegisterDescriptions: { descriptions: descriptions } };
 
   // apps/bridge/src/the-bridge.ts
   carry(typeof window !== "undefined" ? window.PORTAL = window.PORTAL || {} : globalThis.PORTAL = globalThis.PORTAL || {}, names, { "from": "apps/bridge/src/carried/register-descriptions.ts", "carried": ["cutRegisterDescriptions"], "dropped": [], "where": [] });

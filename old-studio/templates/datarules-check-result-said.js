@@ -1,33 +1,36 @@
 // Made by tools/bridge.mjs from apps/bridge/src/carried/datarules-check-result-said.ts: not written by hand. It hangs what the moved part offers on the old shared name.
-(() => {
+(function() {
   "use strict";
   // apps/bridge/src/index.ts
-  var isHolder = (x) => (typeof x === "object" || typeof x === "function") && x !== null;
+  var isHolder = function(x) { return (typeof x === "object" || typeof x === "function") && x !== null };
   function carry(shared, offered, list) {
-    if (!isHolder(shared)) throw new Error(`The bridge (${list.from}): the old shared name is not there.`);
-    for (const name of Object.keys(offered)) {
+    if (!isHolder(shared)) throw new Error("The bridge (".concat(list.from, "): the old shared name is not there."));
+    var offers = Object.keys(offered);
+    for (var i = 0; i < offers.length; i += 1) {
+      var name = offers[i];
       if (!list.carried.includes(name) && !list.dropped.includes(name)) {
-        throw new Error(`The bridge (${list.from}): "${name}" is not on the list of what existed. The bridge only carries what existed: nothing new is written against it.`);
+        throw new Error("The bridge (".concat(list.from, '): "').concat(name, '" is not on the list of what existed. The bridge only carries what existed: nothing new is written against it.'));
       }
     }
-    const order2 = [...list.carried].sort((a, b) => a.split(".").length - b.split(".").length || (a < b ? -1 : a > b ? 1 : 0));
-    hang: for (const name of order2) {
-      if (!Object.prototype.hasOwnProperty.call(offered, name) || offered[name] === void 0) {
-        throw new Error(`The bridge (${list.from}): "${name}" is still asked for by an old script, and the moved part does not offer it.`);
-      }
-      const steps = name.split(".");
-      const last = steps.pop();
-      let holder = shared;
-      for (const [i, step] of steps.entries()) {
-        const next = holder[step];
-        if (!isHolder(next) && list.where.includes(name)) continue hang;
-        if (!isHolder(next)) {
-          throw new Error(`The bridge (${list.from}): "${name}" cannot be hung, because "${steps.slice(0, i + 1).join(".")}" is not there yet. What offers it must stand earlier in the page.`);
-        }
-        holder = next;
-      }
-      holder[last] = offered[name];
+    var order2 = list.carried.slice().sort(function(a, b) { return a.split(".").length - b.split(".").length || (a < b ? -1 : a > b ? 1 : 0) });
+    for (var i2 = 0; i2 < order2.length; i2 += 1) hang(shared, offered, list, order2[i2]);
+  }
+  function hang(shared, offered, list, name) {
+    if (!Object.prototype.hasOwnProperty.call(offered, name) || offered[name] === void 0) {
+      throw new Error("The bridge (".concat(list.from, '): "').concat(name, '" is still asked for by an old script, and the moved part does not offer it.'));
     }
+    var steps = name.split(".");
+    var last = steps.pop();
+    var holder = shared;
+    for (var i = 0; i < steps.length; i += 1) {
+      var next = holder[steps[i]];
+      if (!isHolder(next) && list.where.includes(name)) return;
+      if (!isHolder(next)) {
+        throw new Error("The bridge (".concat(list.from, '): "').concat(name, '" cannot be hung, because "').concat(steps.slice(0, i + 1).join("."), '" is not there yet. What offers it must stand earlier in the page.'));
+      }
+      holder = next;
+    }
+    holder[last] = offered[name];
   }
 
   // packages/ground-counting/src/datarules.ts
@@ -54,7 +57,7 @@
       if (!c || typeof c !== "object" || !has(RANK, String(c.kind))) return null;
       var col = String(c.col == null ? "" : c.col);
       if (!/^[A-Za-z0-9_-]{1,60}$/.test(col)) return null;
-      var out = { id: c.kind + ":" + col, kind: String(c.kind), col };
+      var out = { id: c.kind + ":" + col, kind: String(c.kind), col: col };
       if (out.kind === "list") {
         var seen = {};
         out.list = [];
@@ -138,7 +141,7 @@
         return empty ? !empty(nm) : nm.trim() !== "";
       }) : null;
       var tests = mine.map(function(k) {
-        var out = by[k.id].rows, t = { k, out };
+        var out = by[k.id].rows, t = { k: k, out: out };
         if (k.kind === "unique") {
           t.seen = typeof Map === "function" ? /* @__PURE__ */ new Map() : null;
           t.first = [];
@@ -269,20 +272,20 @@
         return { id: c.id, col: c.col, kind: c.kind, check: c, on: on[c.id] === 1, text: say2(c, o), n: x ? x.n : 0, found: checkFound2(x, o) };
       });
     }
-    return { KINDS, clean, propose, check, health, say: say2, found: checkFound2, head: ask.words.checksHead, all, lines };
+    return { KINDS: KINDS, clean: clean, propose: propose, check: check, health: health, say: say2, found: checkFound2, head: ask.words.checksHead, all: all, lines: lines };
   }
 
   // packages/ground-words/src/datarules-check-result-said.ts
   function ways(o) {
     o = o || {};
-    return { label: typeof o.label === "function" ? o.label : String, count: typeof o.count === "function" ? o.count : String, figure: typeof o.figure === "function" ? o.figure : (_, v) => String(v) };
+    return { label: typeof o.label === "function" ? o.label : String, count: typeof o.count === "function" ? o.count : String, figure: typeof o.figure === "function" ? o.figure : function(_, v) { return String(v) } };
   }
   function checkSaid(c, o) {
-    const w = ways(o), L = w.label(c.col);
+    var w = ways(o), L = w.label(c.col);
     return c.kind === "given" ? L + " is never empty" : c.kind === "unique" ? L + " has no value twice" : c.kind === "list" ? c.list.length === 1 ? L + " is always " + c.list[0] : L + " is one of " + w.count(c.list.length) + " values" : c.kind === "between" ? c.min === c.max ? L + " is " + w.figure(c.col, c.min) : L + " is between " + w.figure(c.col, c.min) + " and " + w.figure(c.col, c.max) : c.kind === "pattern" ? L + " looks like " + c.like : L + " is a date";
   }
   function checkFound(x, o) {
-    const n2 = x && x.n > 0 ? x.n : 0;
+    var n2 = x && x.n > 0 ? x.n : 0;
     return n2 ? ways(o).count(n2) + (n2 === 1 ? " row" : " rows") : "";
   }
   function checksHead(h, o) {
@@ -292,7 +295,7 @@
 
   // apps/bridge/src/carried/datarules-check-result-said.ts
   var names = {
-    cutDatarulesCheckResultSaid: { dataRules, checkSaid, checkFound, checksHead }
+    cutDatarulesCheckResultSaid: { dataRules: dataRules, checkSaid: checkSaid, checkFound: checkFound, checksHead: checksHead }
   };
 
   // apps/bridge/src/the-bridge.ts
