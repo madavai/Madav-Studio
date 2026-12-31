@@ -116,13 +116,14 @@ The three rows of `where-every-file-goes.md` are by hand too.
 
 ### Which old checks need what
 
-Eight files, 23 lines, all because they read the text of `cells.js` or patch it: `check-cells.mjs`, `test_cells.py`, `test_keptorder.py`, `test_merged.py`, `test_srctabs.py`, `test_twice.py` are red without theirs or hold less; `test_canvas.py` and `test_cards.py` only hold a little less. No check that only loads the canvas needed anything: the first cut had given each the made script.
+Ten files, 27 lines (22 changed, 5 added), all because they read the text of `cells.js` or patch it: `check-cells.mjs`, `test_cells.py`, `test_keptorder.py`, `test_merged.py`, `test_srctabs.py`, `test_twice.py` are red without theirs or hold less; `test_canvas.py`, `test_cards.py`, `test_tables.py` and `test_dsteps.py` only hold a little less. No check that only loads the canvas needed anything: the first cut had given each the made script.
 **A check that patches a line of a script before it runs it** (`SRC.replace("BAND = 256", "BAND = 3")`) is told apart from the others only by running it: nothing is thrown, the patch simply does not take. `check-cells.mjs` says so itself for one of its two.
-**How to find what stays green and holds less** (decision 83): run each test file on `main` and on the move with every search it makes of a text noted by its line, wherever that text holds one name of the moved lines. What looks at them on `main` and no longer here is the list. It takes three minutes and found four places no reading had.
+**How to find what stays green and holds less** (decision 83): run each test file on `main` and on the move with every search it makes of a text noted by its line, wherever that text holds one name of the moved lines. What looks at them on `main` and no longer here is the list. It takes three minutes and found four places no reading had. It does not see a check that counts what may stand once in a text (`cv.count("function boxStyle(")`): the review found those.
+**A search written for the old script can miss the TypeScript**: `var FNS: Loose = {}` is not found by `FNS\s*=`, `'acc'` not by `"acc"`. Read the made script for such a one, or say both signs.
 
 ### How the tests were chosen
 
-- Every number, comparison, sign and text of the piece was broken by itself (6,511), and made-up stories of acts were kept where one sees a break: 544 stories, 4,561 breaks. In 787 of the others the broken place gave the very same value in 7,000 stories. The rest cannot be seen, or only by input nobody thought of.
+- Every number, comparison, sign and text of the piece was broken by itself (6,511), and made-up stories of acts were kept where one sees a break: 545 stories, 4,562 breaks. The last story is the review's: a single row pasted over a merged cell. In 787 of the others the broken place gave the very same value in 7,000 stories. The rest cannot be seen, or only by input nobody thought of.
 - **Ask first whether the broken place gives another value at all.** Each number and each comparison notes, story by story, whether it would differ. Only those stories are tried, and a round of a quarter of an hour takes one minute.
 - The stand-ins decide how much is reached: an engine that answers `#SPILL!`, the rows that show, the columns that are averaged. A rule never reached is not tested, however many stories there are.
 

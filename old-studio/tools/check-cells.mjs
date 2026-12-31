@@ -52,7 +52,7 @@ const CANVAS_TABLES = new Promise((ok, no) => {
   execFile(process.execPath, ["--input-type=module", "-e", listen], { cwd: ROOT, maxBuffer: 1 << 27 }, (e) => { try { ok(JSON.parse(fs.readFileSync(to, "utf8"))); } catch (x) { no(e || x); } finally { fs.rmSync(dir, { recursive: true, force: true }); } });
 });
 globalThis.window = globalThis; globalThis.PORTAL = { theme: JSON.parse(read("themes", "house.json")) };
-const SRC = read("templates", "cells.js"), code = (SRC + read("templates", "cells-table-rules.js")).replace(/^\s*\/\/.*$/gm, "");
+const SRC = read("templates", "cells.js"), RULES = read("templates", "cells-table-rules.js"), code = (SRC + RULES).replace(/^\s*\/\/.*$/gm, "");
 new Function(script("canvas-model-rounding.js"))(); new Function(script("cells-table-rules.js") + script("canvas.js"))(); new Function(read("templates", "morefns.js"))(); new Function(read("templates", "fillfns.js"))(); new Function(read("templates", "fpicks-functions-do-examples.js") + read("templates", "fpicks.js"))();      // the later functions' rules (step FN3: held by tools/check-morefns.mjs), the picks and the words of a formula, a file of their own since step FS2
 new Function(read("templates", "exact.js"))(); new Function(read("templates", "exact.for-ground-counting.js"))(); new Function(read("templates", "names.js"))();
 new Function(read("templates", "profile-findings-facts-said.js") + read("templates", "profile.js"))();
@@ -281,7 +281,7 @@ for (let it = 0; it < 300 && !differ; it++) {
 }
 check(!differ && tried > 500, "an insert, a delete and a move give every formula the same text as the table's own rule (PORTAL.formula.follow), on " + tried + " made-up changes", differ);
 // the same sheet in bands of three rows: what the bands are cut and joined to never shows
-new Function(SRC.replace("BAND = 256", "BAND = 3"))(); const X3 = PORTAL.cells; PORTAL.cells = X;
+new Function(RULES.replace("BAND = 256", "BAND = 3") + SRC)(); const X3 = PORTAL.cells; PORTAL.cells = X;
 let a3 = X.blank(4, 3), b3 = X3.blank(4, 3), apart = "";
 for (let k = 0; k < 600 && !apart; k++) {
   const n = X.rows(a3), m = X.cols(a3), what = rnd(2) ? "col" : "row", len = what === "col" ? m : n, x = rnd(len), y = rnd(len), r = rnd(n), c = rnd(m);
@@ -553,7 +553,7 @@ check(J(FM.at("B250000")) === J([249999, 1]) && FM.known("=SUM(B2:B250000)") && 
   check(!wrongW.length, "TE1c: what cannot be done is said in the table's own sentences (each in the three languages already) and changes nothing", J(wrongW.map((x) => [x[1], X.why(x[0], x[1])])));
 
   // a look put on a whole column, or on most of a long one, is held once for the column. The same acts with every cell saying its own
-  new Function(SRC.replace("all = len === s.n || (len > MOST && len * 2 > s.n)", "all = false"))(); const XA = PORTAL.cells; PORTAL.cells = X; if (!SRC.includes("all = len === s.n || (len > MOST && len * 2 > s.n)")) check(false, "the rule of what a column wears is where this check looks for it");
+  new Function(RULES.replace("all = len === s.n || len > MOST && len * 2 > s.n", "all = false") + SRC)(); const XA = PORTAL.cells; PORTAL.cells = X; if (!RULES.includes("all = len === s.n || len > MOST && len * 2 > s.n")) check(false, "the rule of what a column wears is where this check looks for it");
   let heldOff = "", held = 0;
   for (let it = 0; it < 24 && !heldOff; it++) {
     const N2 = 600 + rnd(200), t0 = { rows: Array.from({ length: N2 }, (x, i) => [String(i), "w" + (i % 7), has2(40) ? { t: "own", f: { b: 1, fill: "brand" } } : "x"]), head: rnd(2), total: rnd(2), st: "accent", mg: has2(2) ? [[5, 0, 1, 2], [400, 1, 3, 2]] : [] }; let p = X.sheet(t0), q = XA.sheet(t0);
