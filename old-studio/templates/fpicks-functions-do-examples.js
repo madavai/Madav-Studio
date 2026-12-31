@@ -37,6 +37,667 @@
     holder[last] = offered[name];
   }
 
+  // packages/ground-formulas/src/fpicks.ts
+  function formulaPicks(ask) {
+    var I = ask.inner, host = I.host, limits = I.limits, on = I.on, FNS = I.FNS, colAZ = I.colAZ, farHome = I.farHome, farLow = I.farLow, farName = I.farName, farPast = I.farPast, farSay = I.farSay, farSpoken = I.farSpoken, fmKnown = I.fmKnown, fmLex = I.fmLex, fmShift = I.fmShift, fmTree = I.fmTree, numSay = I.numSay, refSay = I.refSay, tnum = I.tnum;
+    var CMP = [[">", "is more than", ">"], ["<", "is less than", "<"], ["=", "is equal to", "="], [">=", "is at least", "\u2265"], ["<=", "is at most", "\u2264"], ["<>", "is not", "\u2260"]];
+    var SEPS = [[" ", "with a space", "Space"], ["", "with nothing between", "Nothing"], [", ", "with a comma", "Comma"], [" - ", "with a dash", "Hyphen"]];
+    var SIGNS = [["*", "times", "\xD7"], ["+", "plus", "+"], ["-", "minus", "\u2212"], ["/", "divided by", "\xF7"]];
+    var ONE = { sum: "SUM", avg: "AVERAGE", count: "COUNT", min: "MIN", max: "MAX" }, CELLS = [{ k: "cells", name: "The cells" }];
+    var OPS2 = [["=", "is", "="], ["<>", "is not", "\u2260"], [">", "is more than", ">"], [">=", "is at least", "\u2265"], ["<", "is less than", "<"], ["<=", "is at most", "\u2264"], ["~", "is between", "\u2026"]];
+    function when(i, two, of) {
+      var on2 = two ? [i] : void 0;
+      return [{ k: "col", name: "The heading", join: two ? "and where" : "where", of: of, on: on2 }, { k: "pick", name: "Compared", list: OPS2, on: on2 }, { k: "val", name: "With", row: 1, of: i, on: on2 }, { k: "val", name: "And", join: "and", row: 1, of: i, on: [i + 1, "~"] }];
+    }
+    function where(k, name, say2, one, find) {
+      return { k: k, g: "By headings", name: name, say: say2, more: one ? 5 : 4, find: find, parts: (one ? [{ k: "col", name: one }] : []).concat(when(one ? 1 : 0, false, one ? 0 : void 0), when(one ? 5 : 4, true, 0)) };
+    }
+    var PCT = { k: "pct", d: 1 };
+    var CARDS = [
+      { k: "find", g: "By headings", name: "Look up", say: "Brings", find: "xlookup vlookup index match search price list chercher rechercher trouver buscar traer lista", parts: [{ k: "col", name: "What to bring" }, { k: "col", name: "Where to look", join: "from the rows where", of: 0 }, { k: "mine", name: "What to look for", join: "is the same as", row: 1 }, { k: "else", name: "Where nothing is found", join: "or shows", list: ["Not found", ""] }] },
+      where("sumif", "Add up where\u2026", "Adds up", "What to add up", "sumif sumifs total condition somme si suma si"),
+      where("countif", "Count where\u2026", "Counts the rows", "", "countif countifs how many condition nombre combien cuantos contar si"),
+      where("avgif", "Average where\u2026", "Averages", "What to average", "averageif averageifs mean condition moyenne promedio"),
+      where("maxif", "Largest where\u2026", "Shows the largest", "What to look through", "maxifs maximum highest biggest condition plus grand mayor maximo si"),
+      where("minif", "Smallest where\u2026", "Shows the smallest", "What to look through", "minifs minimum lowest condition plus petit menor minimo si"),
+      { k: "share", g: "By headings", name: "Share of the total", say: "Shows", nf: PCT, find: "percent percentage % part pourcentage porcentaje", parts: [{ k: "mine", name: "The figure", row: 1 }, { k: "col", name: "The total of", join: "as a share of the total of", from: 0 }] },
+      { k: "grow", g: "By headings", name: "Growth against the row above", say: "Shows the growth of", end: "against the row above", nf: PCT, find: "percent change increase month before previous croissance evolution crecimiento variacion", parts: [{ k: "mine", name: "The figure", row: 1 }] },
+      { k: "run", g: "By headings", name: "Running total", say: "Adds up", end: "from the first row down to this one", find: "cumulative sum so far cumul acumulado", parts: [{ k: "run", name: "What to add up" }] },
+      { k: "rank", g: "By headings", name: "Rank", say: "Ranks", find: "rank order position place largest best rang classement puesto posicion", parts: [{ k: "mine", name: "The figure", row: 1 }, { k: "col", name: "Among", join: "among", from: 0 }, { k: "pick", name: "In which order", list: [[0, "with the largest first", "Largest"], [1, "with the smallest first", "Smallest"]] }] },
+      { k: "work", g: "By headings", name: "Working days between", say: "Counts the working days from", end: "(both counted)", find: "networkdays business weekdays dates jours ouvres laborables habiles", parts: [{ k: "mine", name: "The first date", row: 1 }, { k: "mine", name: "The last date", join: "until", row: 1 }] },
+      { k: "math", g: "By headings", room: 1, name: "Multiply, add, subtract or divide", say: "Works out", parts: [{ k: "mine", name: "The first figure", row: 1 }, { k: "pick", name: "What to do", list: SIGNS }, { k: "val", name: "The second figure", row: 1 }] },
+      { k: "sum", g: "Figures", name: "Add up", say: "Adds up", parts: CELLS },
+      { k: "avg", g: "Figures", name: "Average", say: "Averages", parts: CELLS },
+      { k: "count", g: "Figures", name: "Count", say: "Counts the figures in", parts: CELLS },
+      { k: "min", g: "Figures", name: "Smallest", say: "Shows the smallest of", parts: CELLS },
+      { k: "max", g: "Figures", name: "Largest", say: "Shows the largest of", parts: CELLS },
+      { k: "round", g: "Figures", name: "Round a figure", say: "Rounds", parts: [{ k: "cell", name: "The figure" }, { k: "pick", name: "Decimals", list: [[0, "to a whole number", "0"], [1, "to 1 decimal", "1"], [2, "to 2 decimals", "2"]] }] },
+      { k: "if", g: "Choices", name: "If \u2026 then", say: "If", parts: [{ k: "cell", name: "This cell", row: 1 }, { k: "pick", name: "Compared", list: CMP }, { k: "val", name: "With", row: 1, of: 0 }, { k: "val", name: "Then show", join: "then show", row: 1 }, { k: "val", name: "Else show", join: "else show", row: 1 }] },
+      { k: "join", g: "Words", name: "Join words", say: "Joins", parts: [{ k: "cell", name: "The first words" }, { k: "pick", name: "Between them", list: SEPS }, { k: "cell", name: "The second words", join: "and" }] },
+      { k: "part", g: "Words", name: "A part of words", say: "Shows", parts: [{ k: "pick", name: "Which part", list: [["LEFT", "the first", "Start"], ["RIGHT", "the last", "End"]] }, { k: "num", name: "How many letters" }, { k: "cell", name: "The words", join: "letters of" }] },
+      { k: "today", g: "Dates", name: "Today", say: "Shows today\u2019s date", parts: [] },
+      { k: "days", g: "Dates", name: "Days between", say: "Counts the days from", parts: [{ k: "cell", name: "The first date" }, { k: "cell", name: "The second date", join: "until" }] },
+      { k: "month", g: "Dates", name: "Month of", say: "Shows the month of", parts: [{ k: "cell", name: "The date" }] },
+      { k: "look", g: "Cells", name: "Look at another cell", say: "Shows what is in", parts: [{ k: "cell", name: "The cell" }] }
+    ];
+    function cardOf(k) {
+      for (var i = 0; i < CARDS.length; i++) if (CARDS[i].k === k) return CARDS[i];
+      return null;
+    }
+    function quote(t) {
+      return '"' + String(t).replace(/"/g, '""') + '"';
+    }
+    function termOf(x) {
+      if (!x) return null;
+      if (x.k === "ref") return refSay(x);
+      if (x.k === "far") return farSay(x);
+      if (x.k === "rng") return refSay(x.a) + ":" + refSay(x.b);
+      if (x.k === "n") return numSay(x.v);
+      if (x.k === "neg" && x.a.k === "n") return "-" + numSay(x.a.v);
+      if (x.k === "s") return quote(x.v);
+      return null;
+    }
+    function pkTerm(typed2) {
+      var t = String(typed2 == null ? "" : typed2).trim(), x;
+      if (!t) return "";
+      if (/^\$?[A-Za-z]{1,3}\$?[1-9][0-9]{0,6}(:\$?[A-Za-z]{1,3}\$?[1-9][0-9]{0,6})?$/.test(t) || isAll(t)) return t.toUpperCase();
+      if (/^'.+\]$/.test(t)) {
+        x = farHome("=" + t).slice(1);
+        if (isFar(x)) return x;
+      }
+      x = tnum(t);
+      return x && !x.pct ? numSay(x.v) : quote(t.slice(0, limits().cell));
+    }
+    function isAll(term) {
+      return typeof term === "string" && /^(\$?[A-Za-z]{1,3}:\$?[A-Za-z]{1,3}|\$?[1-9][0-9]{0,6}:\$?[1-9][0-9]{0,6})$/.test(term);
+    }
+    function isFar(term) {
+      return typeof term === "string" && /^'#[a-z0-9]{4,12}'\[[a-z0-9_]{1,40}\]$/.test(term);
+    }
+    function isCol(x) {
+      return !!x && (x.k === "rng" || x.k === "far");
+    }
+    function pkShown(term) {
+      term = String(term == null ? "" : term);
+      return /^".*"$/.test(term) ? term.slice(1, -1).replace(/""/g, '"') : isFar(term) ? farSpoken("=" + term).slice(1) : term;
+    }
+    function inList(list, v) {
+      return list.some(function(o) {
+        return o[0] === v;
+      });
+    }
+    function lit(t) {
+      var x = tnum(t);
+      return x && !x.pct ? numSay(x.v) : quote(t);
+    }
+    function critOf(x) {
+      if (x.k === "op" && x.o === "&" && x.a.k === "s" && x.b.k === "ref" && inList(OPS2, x.a.v)) return [x.a.v, refSay(x.b)];
+      if (x.k !== "s") return isCol(x) || termOf(x) === null ? null : ["=", termOf(x)];
+      var m = /^(<=|>=|<>|<|>|=)?([\s\S]*)$/.exec(x.v), op = m[1] || "=", t = m[2];
+      if (op === "=" || op === "<>") {
+        if (/[*?]/.test(t.replace(/~[*?]/g, ""))) return null;
+        t = t.replace(/~([*?])/g, "$1");
+      }
+      return [op, lit(t)];
+    }
+    function critSay(op, v) {
+      var words = /^"/.test(v), ref = !words && /^\$?[A-Z]/.test(v), t = pkShown(v), safe = words && (op === "=" || op === "<>") ? t.replace(/[*?]/g, "~$&") : t;
+      if (ref) return op === "=" ? v : quote(op) + "&" + v;
+      if (op !== "=") return quote(op + safe);
+      return !words ? v : quote((/^[<>=]/.test(t) ? "=" : "") + safe);
+    }
+    function condsOf(a, i) {
+      var out = [], c, d, vals = [];
+      if ((a.length - i) % 2 || a.length <= i) return null;
+      for (; i < a.length; i += 2) {
+        c = isCol(a[i]) ? critOf(a[i + 1]) : null;
+        if (!c) return null;
+        d = out[out.length - 1];
+        if (d && d[0] === termOf(a[i]) && d[1] === ">=" && c[0] === "<=") {
+          d[1] = "~";
+          d[3] = c[1];
+        } else out.push([termOf(a[i]), c[0], c[1], null]);
+      }
+      if (out.length > 2) return null;
+      out.forEach(function(x) {
+        vals = vals.concat(x);
+      });
+      while (vals.length < 8) vals.push(null);
+      return vals;
+    }
+    function condsSay(v, i) {
+      var l = [];
+      [i, i + 4].forEach(function(k) {
+        if (v[k] == null) return;
+        if (v[k + 1] === "~") l.push(v[k], critSay(">=", v[k + 2]), v[k], critSay("<=", v[k + 3]));
+        else l.push(v[k], critSay(v[k + 1], v[k + 2]));
+      });
+      return l;
+    }
+    var IFS = { SUMIF: "sumif", AVERAGEIF: "avgif", COUNTIF: "countif", SUMIFS: "sumif", AVERAGEIFS: "avgif", COUNTIFS: "countif", MAXIFS: "maxif", MINIFS: "minif" };
+    function byHeads(x, a, T) {
+      var is = function(i2, k2) {
+        return !!a[i2] && (a[i2].k === k2 || k2 === "rng" && a[i2].k === "far");
+      }, k = x.k === "fn" ? IFS[x.n] : null, v, y, i, part = function(r, c) {
+        return refSay({ all: r.a.all, r: r.a.r, c: c, ar: r.a.ar, ac: r.a.ac }) + ":" + refSay({ all: r.b.all, r: r.b.r, c: c, ar: r.b.ar, ac: r.b.ac });
+      };
+      if (x.k === "op" && x.o === "/" && x.a.k === "ref" && x.b.k === "fn" && x.b.n === "SUM" && x.b.args.length === 1 && isCol(x.b.args[0])) return { k: "share", vals: [termOf(x.a), termOf(x.b.args[0])] };
+      if (x.k !== "fn") return null;
+      if (x.n === "XLOOKUP" && (a.length === 3 || a.length === 4 && T[3] && !is(3, "rng")) && T[0] && !is(0, "rng") && is(1, "rng") && is(2, "rng")) return { k: "find", vals: [T[2], T[1], T[0], a.length > 3 ? T[3] : null] };
+      y = x.n === "IFERROR" && a.length === 2 && T[1] && !is(1, "rng") ? x.args[0] : x;
+      if (y.k === "fn" && y.n === "VLOOKUP" && y.args.length === 4 && termOf(y.args[0]) && y.args[0].k !== "rng" && y.args[1].k === "rng" && y.args[2].k === "n" && ((y.args[3].k === "b" || y.args[3].k === "n") && !y.args[3].v)) {
+        v = y.args[1];
+        if (v.a.all === "row") return null;
+        i = Math.min(v.a.c, v.b.c) + y.args[2].v - 1;
+        if (y.args[2].v >= 1 && i <= Math.max(v.a.c, v.b.c)) return { k: "find", vals: [part(v, i), part(v, Math.min(v.a.c, v.b.c)), termOf(y.args[0]), y === x ? null : T[1]] };
+      }
+      if (y.k === "fn" && y.n === "INDEX" && y.args.length === 2 && isCol(y.args[0]) && y.args[1].k === "fn" && y.args[1].n === "MATCH" && (v = y.args[1].args).length === 3 && isCol(v[1]) && v[2].k === "n" && !v[2].v && termOf(v[0]) && !isCol(v[0])) return { k: "find", vals: [termOf(y.args[0]), termOf(v[1]), termOf(v[0]), y === x ? null : T[1]] };
+      if (k && /S$/.test(x.n)) {
+        v = condsOf(a, k === "countif" ? 0 : 1);
+        return !v || k !== "countif" && !is(0, "rng") ? null : { k: k, vals: k === "countif" ? v : [T[0]].concat(v) };
+      }
+      if (k) {
+        v = is(0, "rng") && a.length === (k === "countif" ? 2 : 3) && (k === "countif" || is(2, "rng")) ? condsOf(a.slice(0, 2), 0) : null;
+        return v ? { k: k, vals: k === "countif" ? v : [T[2]].concat(v) } : null;
+      }
+      if (x.n === "IFERROR" && a.length === 2 && is(1, "s") && !a[1].v && is(0, "op") && a[0].o === "-" && a[0].b.k === "n" && a[0].b.v === 1) {
+        y = a[0].a;
+        if (y.k === "op" && y.o === "/" && y.a.k === "ref" && y.b.k === "ref" && above(termOf(y.a)) === termOf(y.b)) return { k: "grow", vals: [termOf(y.a)] };
+      }
+      if (x.n === "SUM" && a.length === 1 && a[0].k === "rng" && !a[0].a.all && a[0].a.ar && !a[0].b.ar && a[0].a.c === a[0].b.c) return { k: "run", vals: [T[0]] };
+      if (x.n === "NETWORKDAYS" && a.length === 2 && is(0, "ref") && T[1] && !is(1, "rng")) return { k: "work", vals: [T[0], T[1]] };
+      if (x.n === "RANK" && (a.length === 2 || a.length === 3 && is(2, "n") && inList(cardOf("rank").parts[2].list, a[2].v)) && is(0, "ref") && is(1, "rng")) return { k: "rank", vals: [T[0], T[1], a.length > 2 ? a[2].v : 0] };
+      return null;
+    }
+    function above(cell) {
+      return fmShift("=" + cell, -1, 0).slice(1);
+    }
+    function pkAsked(q, v) {
+      return !q.on || (q.on.length > 1 ? v[q.on[0]] === q.on[1] : v[q.on[0]] != null);
+    }
+    function pkRef(term) {
+      var T = fmLex("=" + term), n2 = T ? T.length : 0;
+      return n2 === 1 && T[0].k === "ref" ? [T[0], T[0], false] : n2 === 3 && T[0].k === "ref" && T[2].k === "ref" ? [T[0], T[2], true] : null;
+    }
+    function pkHeading(term, tabs, r) {
+      var p = pkRef(term), out = null;
+      if (isFar(term)) {
+        (tabs || []).forEach(function(q, i) {
+          var k = q.far && term.indexOf("'#" + q.far + "'[") === 0 ? q.keys.indexOf(q.key(term.slice(q.far.length + 4, -1))) : -1;
+          if (k >= 0) out = { tab: i, c: q.c0 + k };
+        });
+        return out;
+      }
+      if (!p || p[0].c !== p[1].c) return null;
+      var a = p[0], b = p[1], c = a.c;
+      (tabs || []).forEach(function(q, i) {
+        if (out || q.far || c < q.c0 || c > q.c1) return;
+        if (!p[2]) {
+          if (a.r === r && !a.ar && r >= q.a && r <= q.b) out = { tab: i, c: c, mine: true };
+          return;
+        }
+        if (a.all) {
+          out = { tab: i, c: c, all: true };
+          return;
+        }
+        if (a.r < q.a || b.r > q.b) return;
+        out = { tab: i, c: c };
+        if (a.ar && !b.ar && a.r === q.a && b.r === r) out.run = true;
+        else if (a.r !== q.a || b.r !== q.b) out.part = [a.r + 1, b.r + 1];
+      });
+      return out;
+    }
+    function pkLetter(k, all, c, r, a) {
+      if (k === "col" || k === "cells") return void 0;
+      return all !== "col" ? null : k === "run" ? pkColumn({ a: a, b: 0 }, c, "run", r) : colAZ(c) + (r + 1);
+    }
+    function pkColumn(q, c, k, r) {
+      var C = colAZ(c);
+      if (q.far) return farSay({ s: q.far, c: q.keys[c - q.c0] });
+      return k === "col" ? "$" + C + "$" + (q.a + 1) + ":$" + C + "$" + (q.b + 1) : k === "run" ? C + "$" + (q.a + 1) + ":" + C + (r + 1) : C + (r + 1);
+    }
+    function pkFixed(term) {
+      var p = pkRef(term);
+      if (!p) return term;
+      var say2 = function(t) {
+        return refSay({ all: t.all, r: t.r, c: t.c, ar: true, ac: true });
+      };
+      return p[2] ? say2(p[0]) + ":" + say2(p[1]) : say2(p[0]);
+    }
+    function pkRead(text) {
+      if (typeof text !== "string" || !/^=./.test(text)) return null;
+      var x = fmTree(farHome(text)), a = x.args || [], T = a.map(termOf), is = function(i2, k) {
+        return !!a[i2] && (a[i2].k === k || k === "rng" && a[i2].k === "far");
+      }, P = function(k, vals) {
+        return { k: k, vals: vals };
+      }, i;
+      if (x.k === "ref") return P("look", [termOf(x)]);
+      if (i = byHeads(x, a, T)) return i;
+      if (x.k === "op" && inList(SIGNS, x.o) && x.a.k === "ref" && termOf(x.b) && x.b.k !== "s" && !isCol(x.b)) return P("math", [termOf(x.a), x.o, termOf(x.b)]);
+      if (x.k !== "fn") return null;
+      for (i in ONE) if (ONE[i] === x.n && a.length === 1 && (is(0, "rng") || is(0, "ref"))) return P(i, [T[0]]);
+      if (x.n === "ROUND" && a.length === 2 && is(0, "ref") && is(1, "n") && inList(cardOf("round").parts[1].list, a[1].v)) return P("round", [T[0], a[1].v]);
+      if (x.n === "IF" && a.length === 3 && is(0, "op") && inList(CMP, a[0].o) && a[0].a.k === "ref" && termOf(a[0].b) && !isCol(a[0].b) && T[1] && T[2] && !is(1, "rng") && !is(2, "rng")) return P("if", [termOf(a[0].a), a[0].o, termOf(a[0].b), T[1], T[2]]);
+      if (x.n === "CONCAT" && a.length === 3 && is(0, "ref") && is(1, "s") && inList(SEPS, a[1].v) && is(2, "ref")) return P("join", [T[0], a[1].v, T[2]]);
+      if (x.n === "CONCAT" && a.length === 2 && is(0, "ref") && is(1, "ref")) return P("join", [T[0], "", T[1]]);
+      if ((x.n === "LEFT" || x.n === "RIGHT") && a.length === 2 && is(0, "ref") && is(1, "n") && a[1].v >= 1 && a[1].v === Math.floor(a[1].v)) return P("part", [x.n, a[1].v, T[0]]);
+      if (x.n === "TODAY" && !a.length) return P("today", []);
+      if (x.n === "DAYS" && a.length === 2 && is(0, "ref") && is(1, "ref")) return P("days", [T[1], T[0]]);
+      if (x.n === "MONTH" && a.length === 1 && is(0, "ref")) return P("month", [T[0]]);
+      return null;
+    }
+    function pkFull(p) {
+      var c = p && cardOf(p.k), v = p && Array.isArray(p.vals) ? p.vals : [];
+      return !!c && c.parts.every(function(q, i) {
+        return !pkAsked(q, v) || q.k === "else" && v[i] === null || (/^(col|run|mine)$/.test(q.k) && !(q.k === "mine" && q.join) ? q.k === "col" && isFar(v[i]) || typeof v[i] === "string" && !!pkRef(v[i]) && pkRef(v[i])[2] === (q.k !== "mine") : q.k === "pick" ? inList(q.list, v[i]) : q.k === "num" ? typeof v[i] === "number" && v[i] >= 1 && v[i] <= 999 && v[i] === Math.floor(v[i]) : typeof v[i] === "string" && v[i] !== "" && (q.k !== "cell" || !/[:"]/.test(v[i])) && (q.k !== "mine" || !/^[^"]*:/.test(v[i])));
+      });
+    }
+    function pkWrite(p) {
+      if (!pkFull(p)) return "";
+      var v = p.vals, k = p.k;
+      var cs = /^(sum|avg|count|max|min)if$/.test(k) ? condsSay(v, k === "countif" ? 0 : 1) : null, fn = { sumif: "SUMIF", avgif: "AVERAGEIF", maxif: "MAXIF", minif: "MINIF" }[k] || "COUNTIF";
+      var t = k === "find" ? "XLOOKUP(" + [v[2], v[1], v[0]].concat(v[3] == null ? [] : v[3]).join(",") + ")" : cs ? (cs.length === 2 && !/^m/.test(k) ? fn + "(" + cs.concat(k === "countif" ? [] : v[0]) : fn + "S(" + (k === "countif" ? [] : [v[0]]).concat(cs)) + ")" : k === "share" ? v[0] + "/SUM(" + v[1] + ")" : k === "grow" ? "IFERROR(" + v[0] + "/" + above(v[0]) + '-1,"")' : k === "run" ? "SUM(" + v[0] + ")" : k === "work" ? "NETWORKDAYS(" + v[0] + "," + v[1] + ")" : k === "rank" ? "RANK(" + v.slice(0, 3) + ")" : ONE[k] ? ONE[k] + "(" + v[0] + ")" : k === "round" ? "ROUND(" + v[0] + "," + v[1] + ")" : k === "if" ? "IF(" + v[0] + v[1] + v[2] + "," + v[3] + "," + v[4] + ")" : k === "join" ? v[1] ? "CONCAT(" + v[0] + "," + quote(v[1]) + "," + v[2] + ")" : "CONCAT(" + v[0] + "," + v[2] + ")" : k === "part" ? v[0] + "(" + v[2] + "," + v[1] + ")" : k === "math" ? v[0] + v[1] + v[2] : k === "today" ? "TODAY()" : k === "days" ? "DAYS(" + v[1] + "," + v[0] + ")" : k === "month" ? "MONTH(" + v[0] + ")" : v[0];
+      return ("=" + t).slice(0, limits().fm);
+    }
+    var FIRST = { SUM: 0, AVERAGE: 0, MIN: 0, MAX: 0, MEDIAN: 0, LARGE: 0, SMALL: 0, SUBTOTAL: 1, ROUND: 0, ROUNDUP: 0, ROUNDDOWN: 0, INT: 0, ABS: 0, IFERROR: 0, IFNA: 0, SUMIFS: 0, AVERAGEIFS: 0, MAXIFS: 0, MINIFS: 0, SUMIF: 2, AVERAGEIF: 2, XLOOKUP: 2, INDEX: 0, IF: 1, AGGREGATE: 2, MINA: 0, MAXA: 0, AVERAGEA: 0, TRIMMEAN: 0, OFFSET: 0, "CEILING.MATH": 0, "FLOOR.MATH": 0 };
+    function pkForm(text, nfAt) {
+      var of = function(x) {
+        if (!x) return null;
+        var a, b, i;
+        if (x.k === "ref" || x.k === "rng") {
+          a = x.k === "ref" ? x : x.a;
+          b = nfAt(a.all === "col" ? 1 : a.r, a.c);
+          return b && /^(cur|acc)$/.test(b.k) ? b : null;
+        }
+        if (x.k === "neg") return of(x.a);
+        if (x.k === "op") {
+          a = of(x.a);
+          b = of(x.b);
+          return x.o === "/" ? b ? null : a : /^[*+-]$/.test(x.o) ? a || b : null;
+        }
+        if (x.k !== "fn" || !Object.prototype.hasOwnProperty.call(FIRST, x.n)) return null;
+        i = FIRST[x.n];
+        return of(x.args[i] || (/^(SUMIF|AVERAGEIF)$/.test(x.n) ? x.args[0] : null));
+      };
+      return typeof text === "string" && /^=./.test(text) ? of(fmTree(farHome(text))) : null;
+    }
+    function pkWords(q, v, x, y, name) {
+      if (v === '""') return [["an empty cell"]];
+      if (!y && isFar(v)) {
+        var p0 = pastOf(v);
+        return p0 ? [[p0.head + " \xB7 " + p0.name, true]] : [["a column that is gone"]];
+      }
+      if (y && (y.mine || q.k !== "cell")) return (y.mine ? [["this row\u2019s"]] : y.all ? [["all of"]] : []).concat([[name, true]]);
+      return !x.v ? null : [[q.k === "cells" ? v.replace(/\$/g, "") : /^[$A-Z]+\d*[$:]/.test(v) ? x.v.replace(/\$/g, "") : x.v, true]];
+    }
+    function pkShort(p) {
+      var c = cardOf(p.k), q = function(y) {
+        return y && y.i != null && c.parts[y.i].k === "cells";
+      };
+      return pkTold(p).filter(function(x, j, l) {
+        return !(q(l[j - 1]) && x.t || q(x) && q(l[j - 2]));
+      });
+    }
+    function pkSentence(text, tabs, r, name) {
+      var p = pkRead(text), c = p && cardOf(p.k), out = [];
+      if (!p || !pkFull(p)) return null;
+      pkShort(p).forEach(function(x) {
+        if (x.i == null || x.t) {
+          out.push([x.t]);
+          return;
+        }
+        var v = p.vals[x.i], y = typeof v === "string" ? pkHeading(v, tabs, r) : null;
+        out = out.concat(pkWords(c.parts[x.i], v, x, y, y && name(tabs[y.tab], y.c)) || []);
+      });
+      return out;
+    }
+    function pkTold(p) {
+      var c = p && cardOf(p.k), v = p && Array.isArray(p.vals) ? p.vals : [], out = [];
+      if (!c) return out;
+      out.push({ t: c.say });
+      c.parts.forEach(function(q, i) {
+        var x = v[i];
+        if (!pkAsked(q, v) || q.k === "else" && x === null) return;
+        if (q.join) out.push({ t: q.join });
+        if (x == null || x === "") {
+          out.push({ v: "\u2026", i: i });
+          return;
+        }
+        if (q.k === "pick") {
+          var o = q.list.filter(function(y) {
+            return y[0] === x;
+          })[0];
+          out.push({ t: o ? o[1] : "\u2026", i: i });
+          return;
+        }
+        var m = q.k === "cells" && !isAll(x) ? /^([^:]+):([^:]+)$/.exec(x) : null;
+        if (m) {
+          out.push({ v: m[1], i: i });
+          out.push({ t: "to" });
+          out.push({ v: m[2], i: i });
+        } else out.push({ v: q.k === "num" ? String(x) : pkShown(x), i: i });
+      });
+      if (c.end) out.push({ t: c.end });
+      return out;
+    }
+    var LETTER = 57344;
+    function pkRise(text, r, r0, last, a, o) {
+      var gone = function(t2) {
+        return t2.split("#REF!").length;
+      }, x, i, y, c, t, R, N, b, up, had, got, T, q, w, lit2 = function(v) {
+        return String(v).replace(/^\s*(TRUE|FALSE)\s*$/i.test(v) ? /[a-z]/gi : /\d/g, function(d) {
+          return String.fromCharCode(LETTER + d.charCodeAt(0));
+        });
+      };
+      var plain = function(v) {
+        return typeof v === "string" ? v.replace(/[\ue000-\ue07f]/g, function(d) {
+          return String.fromCharCode(d.charCodeAt(0) - LETTER);
+        }) : v;
+      }, wrong = function(v) {
+        return !!(v && v.e);
+      };
+      var other = function(c2) {
+        var own2 = o.words(x, c2), y2, w2;
+        for (y2 = a; y2 <= last && y2 < a + 200; y2++) {
+          w2 = o.words(y2, c2);
+          if (w2 !== own2 && String(w2).trim()) return w2;
+        }
+        return null;
+      };
+      var ways = function(l) {
+        return [function() {
+          return "";
+        }, function(z) {
+          return o.words(x, z[1]) === "1" ? "3" : "1";
+        }, function(z) {
+          return other(z[1]);
+        }].some(function(to) {
+          var n2 = 0, k = l.map(function(z) {
+            var w2 = to(z);
+            if (w2 === null || w2 === o.words(x, z[1])) return z;
+            n2++;
+            return [z[0], z[1], w2];
+          });
+          return n2 > 0 && !wrong(o.ask(t, x, k).v);
+        });
+      };
+      var said = function(l) {
+        var g = o.ask(t, x, l.map(function(z) {
+          return [z[0], z[1], lit2(z[2])];
+        })).v;
+        return wrong(g) ? wrong(got) && g.e === got.e : plain(g) === got;
+      };
+      for (x = r0; x >= 0 && x <= last; x = o.next ? o.next(x + 1) : x + 1) {
+        t = F.shift(text, x - r, 0);
+        if (gone(t) > gone(text)) return { r: x, at: null };
+        R = pkRefs(t);
+        N = pkRefs(F.shift(text, x - r + 1, 0));
+        up = [];
+        had = {};
+        for (i = 0; i < R.length; i++) {
+          b = R[i].box;
+          if (!N[i] || b.r0 >= a || b.r0 === N[i].box.r0) continue;
+          for (y = b.r0; y <= Math.min(b.r1, a - 1); y++) for (c = b.c0; c <= Math.min(b.c1, b.c0 + 99); c++) if (!had[y + "," + c]) {
+            had[y + "," + c] = 1;
+            up.push([y, c, String(o.words(y, c))]);
+          }
+        }
+        if (up.length) {
+          got = o.ask(t, x, up).v;
+          q = null;
+          if (wrong(got)) {
+            if (ways(up)) q = up.filter(function(z) {
+              return ways([z]);
+            })[0] || up[0];
+          } else {
+            w = up.filter(function(z) {
+              return z[2].trim() && o.figure(z[2]);
+            });
+            if (w.length && !said(w)) q = w.filter(function(z) {
+              return !said([z]);
+            })[0] || w[0];
+          }
+          if (q) return { r: x, at: [q[0], q[1]] };
+        }
+        if (x === r0 && x < r) {
+          T = fmLex(t) || [];
+          for (i = 0; i < T.length; i++) if (T[i].k === "far" && T[i].p && !T[i].p.a.all && !T[i].p.a.ar && T[i].p.a.r === 0 && wrong(o.ask(t, x).v)) {
+            y = t.slice(T[i].a, T[i].b);
+            if (["1", '""', F.shift("=" + y, 1, 0).slice(1)].some(function(z) {
+              return !wrong(o.ask(t.slice(0, T[i].a) + z + t.slice(T[i].b), x).v);
+            })) return { r: x, at: null, far: F.spoken("=" + y, o.own).slice(1) };
+          }
+        }
+        if (!up.length) return null;
+      }
+      return null;
+    }
+    function pkRefs(text, n1, m1) {
+      var T = typeof text === "string" && /^=/.test(text) ? fmLex(text) : null, out = [], seen = {}, n2 = 0, i = 0;
+      if (!T) return out;
+      while (i < T.length) {
+        var t = T[i];
+        if (t.k !== "ref" || i > 0 && T[i - 1].k === "op" && T[i - 1].v === "!") {
+          i++;
+          continue;
+        }
+        var rng = T[i + 1] && T[i + 1].k === "op" && T[i + 1].v === ":" && T[i + 2] && T[i + 2].k === "ref", e = rng ? T[i + 2] : t;
+        var box = { r0: Math.min(t.r, e.r), r1: Math.max(t.r, e.r), c0: Math.min(t.c, e.c), c1: Math.max(t.c, e.c) };
+        if (t.all && n1 > 0) {
+          box.r1 = Math.min(box.r1, n1 - 1);
+          box.c1 = Math.min(box.c1, m1 - 1);
+        }
+        var key = [box.r0, box.r1, box.c0, box.c1].join();
+        if (seen[key] == null) seen[key] = n2++ % 4;
+        out.push({ a: t.a, b: e.b, box: box, n: seen[key] });
+        i += rng ? 3 : 1;
+      }
+      return out;
+    }
+    var SPOKEN = ask.said, WHY = SPOKEN.FN_WHY, ABOUT = SPOKEN.FN_ABOUT, EG = SPOKEN.FN_EXAMPLE, WHY_AWAY = SPOKEN.FAR_WHY;
+    var BEFORE = { "=": 1, "+": 1, "-": 1, "*": 1, "/": 1, "^": 1, "&": 1, "(": 1, ",": 1, ";": 1, ":": 1, "<": 1, ">": 1, "<=": 1, ">=": 1, "<>": 1 };
+    var NAMED = /^(\$?[A-Za-z]{1,3}\$?[0-9]{1,7}(:\$?[A-Za-z]{1,3}\$?[0-9]{1,7})?|\$?[A-Za-z]{1,3}:\$?[A-Za-z]{1,3}|\$?[0-9]{1,7}:\$?[0-9]{1,7})$/;
+    function pkName(b) {
+      var a, z;
+      if (b.all) {
+        a = b.all === "col" ? colAZ(b.c0) : String(b.r0 + 1);
+        z = b.all === "col" ? colAZ(b.c1) : String(b.r1 + 1);
+        return a + ":" + z;
+      }
+      a = refSay({ r: b.r0, c: b.c0 });
+      z = refSay({ r: b.r1, c: b.c1 });
+      return a === z ? a : a + ":" + z;
+    }
+    function pkInsert(text, caret, name, last) {
+      text = typeof text === "string" ? text : "";
+      caret = Math.floor(+caret);
+      name = String(name || "");
+      if (!/^=/.test(text) || !(caret >= 1 && caret <= text.length) || !NAMED.test(name) || name !== name.toUpperCase()) return null;
+      var a = caret, b = caret, T;
+      if (last && last.b === caret && last.a >= 1 && last.a < last.b && NAMED.test(text.slice(last.a, last.b))) a = last.a;
+      else {
+        if (/^[A-Za-z0-9_.$"]/.test(text.slice(caret))) return null;
+        T = fmLex(text.slice(0, caret));
+        if (!T) return null;
+        var t = T[T.length - 1];
+        if (t && !(t.k === "op" && BEFORE[t.v])) return null;
+      }
+      var out = text.slice(0, a) + name + text.slice(b);
+      if (out.length > limits().fm) return null;
+      return { text: out, caret: a + name.length, span: { a: a, b: a + name.length } };
+    }
+    function pkHold(text, caret) {
+      var T = /^=/.test(text) ? fmLex(text) : null, i, t, e, say2;
+      if (!T) return null;
+      for (i = 0; i < T.length; i++) {
+        t = T[i];
+        if (t.k !== "ref") continue;
+        e = T[i + 1] && T[i + 1].k === "op" && T[i + 1].v === ":" && T[i + 2] && T[i + 2].k === "ref" ? T[i + 2] : t;
+        if (caret < t.a || caret > e.b) {
+          if (e !== t) i += 2;
+          continue;
+        }
+        var to = !t.ar && !t.ac ? [true, true] : t.ar && t.ac ? [true, false] : t.ar ? [false, true] : [false, false], one = function(x) {
+          return F.ref({ all: x.all, r: x.r, c: x.c, ar: to[0], ac: to[1] });
+        };
+        if (t.all) to = [t.all === "row" ? !t.ar : true, t.all === "col" ? !t.ac : true];
+        say2 = one(t) + (e === t ? "" : ":" + one(e));
+        return { text: text.slice(0, t.a) + say2 + text.slice(e.b), caret: t.a + say2.length };
+      }
+      return null;
+    }
+    function farNames(text, caret) {
+      if (!host() || !/^=/.test(text)) return null;
+      var t = text.slice(0, caret), m = /'((?:[^']|'')+)'\[((?:[^\]]|\]\])*)$/.exec(t), n2 = m ? null : /(^|[^'\]])'(?!\[)((?:[^'"]|'')*)$/.exec(t), L = host().list(), a, q;
+      if (!m && !n2 || t.replace(/'[^']*'/g, "").split('"').length % 2 === 0) return null;
+      if (m) {
+        a = m.index;
+        q = L.filter(function(x) {
+          return farLow(x.name) === farLow(m[1].replace(/''/g, "'"));
+        })[0];
+        return q ? { a: a, b: caret, list: q.cols.filter(function(c) {
+          return farLow(c.label).indexOf(farLow(m[2].replace(/\]\]/g, "]"))) >= 0;
+        }).map(function(c) {
+          return { t: c.label, put: farName(q.name, c.label) };
+        }) } : null;
+      }
+      return { a: n2.index + n2[1].length, b: caret, list: L.filter(function(x) {
+        return x.cols.length && farLow(x.name).indexOf(farLow(n2[2])) >= 0;
+      }).map(function(x) {
+        return { t: x.name, put: farName(x.name, "").slice(0, -1), more: 1 };
+      }) };
+    }
+    var OTHERS = null;
+    function others(own1, heads) {
+      var S = ask.sources(), L0 = host() ? host().list() : null, k = JSON.stringify([own1 || "", heads || 0]);
+      if (OTHERS && OTHERS.l === L0 && OTHERS.k === k) return OTHERS.v;
+      var L = host() ? host().list().filter(function(q) {
+        return q.id !== own1 && q.cols.length;
+      }) : [], near = {};
+      if (S && heads) S.linkable({ id: own1 || "", cols: heads.map(function(t, i) {
+        return { key: String(i), label: t, kind: "dim" };
+      }) }, L.map(function(q) {
+        return { id: q.id, title: q.name, cols: q.cols };
+      })).offers.forEach(function(o) {
+        near[o.id] = 1;
+      });
+      OTHERS = { l: L0, k: k };
+      return OTHERS.v = L.map(function(q) {
+        return { far: q.id, name: q.name, r: -1, a: 0, b: 0, c0: 0, c1: q.cols.length - 1, heads: q.cols.map(function(c) {
+          return c.label;
+        }), keys: q.cols.map(function(c) {
+          return c.key;
+        }), figs: q.cols.map(function(c) {
+          return c.kind === "sum";
+        }), key: function(k2) {
+          return host().key ? host().key(q.id, k2) : k2;
+        }, near: !!near[q.id], loop: !!own1 && !!host().loops && host().loops(own1, q.id) };
+      });
+    }
+    function farAtTerm(term) {
+      var m = isFar(term) ? /^'#([a-z0-9]+)'\[(.+)\]$/.exec(term) : null, q = m && host() ? host().column(m[1], m[2]) : null;
+      return m ? q ? q.why || q : "gone" : null;
+    }
+    function farListed(id, key) {
+      var q = host() && host().column(id, key), n2 = /* @__PURE__ */ new Map(), out = [];
+      if (!q || q.why) return out;
+      q.vals.forEach(function(v) {
+        var t = v === null ? "" : typeof v === "number" ? numSay(v) : v;
+        n2.set(t, (n2.get(t) || 0) + 1);
+      });
+      n2.forEach(function(k, t) {
+        out.push([t, k]);
+      });
+      return out.sort(function(a, b) {
+        return b[1] - a[1];
+      });
+    }
+    var own = function(o, k) {
+      return Object.prototype.hasOwnProperty.call(o, k) ? o[k] : "";
+    }, F = ask.engine;
+    function pastOf(term) {
+      var m = isFar(term) ? /^'#([a-z0-9]+)'\[(.+)\]$/.exec(term) : null;
+      return m && farPast({ s: m[1], c: m[2] });
+    }
+    function tabHere(name) {
+      try {
+        return !!(host() && I.farFind && I.farFind(name));
+      } catch (e) {
+        return false;
+      }
+    }
+    var QS = SPOKEN.fnReasons(function(r, c) {
+      return F.addr(r, c);
+    });
+    return {
+      quote: quote,
+      cards: CARDS,
+      parts: on(pkRead),
+      write: on(pkWrite),
+      told: on(pkTold),
+      short: on(pkShort),
+      words: pkWords,
+      sentence: on(pkSentence),
+      form: on(pkForm),
+      farFig: function(id, key) {
+        var q = host() && host().list().filter(function(x) {
+          return x.id === id;
+        })[0], k = q && host().key ? host().key(id, key) : key;
+        return !!q && q.cols.some(function(c) {
+          return c.key === k && (c.kind === "sum" || c.kind === "avg");
+        });
+      },
+      term: on(pkTerm),
+      shown: pkShown,
+      refs: on(pkRefs),
+      rise: on(pkRise),
+      insert: on(pkInsert),
+      nameOf: pkName,
+      isAll: isAll,
+      hold: on(pkHold),
+      asked: pkAsked,
+      heading: on(pkHeading),
+      column: on(pkColumn),
+      letter: on(pkLetter),
+      fixed: on(pkFixed),
+      full: on(pkFull),
+      isFar: isFar,
+      others: others,
+      namesAt: on(farNames),
+      farAt: farAtTerm,
+      farPast: pastOf,
+      farListed: on(farListed),
+      whyAway: function(w) {
+        w = String(w);
+        if (w === "rules" && F.lost()) w = "norules";
+        return own(WHY_AWAY, w) || (/\. /.test(w) ? w : "");
+      },
+      lit: on(lit),
+      box: on(function(term, n1, m1) {
+        var p = pkRef(term);
+        if (p && p[0].all) return pkRefs("=" + term, n1, m1)[0].box;
+        return p && { r0: Math.min(p[0].r, p[1].r), r1: Math.max(p[0].r, p[1].r), c0: Math.min(p[0].c, p[1].c), c1: Math.max(p[0].c, p[1].c) };
+      }),
+      whyKept: function(text, why, still, here, reads) {
+        var l = reads || [], k = F.kept ? F.kept(text) : {}, part = /^part:/.test(why || "") ? why.slice(5) : k.part;
+        return "From the file: " + (k.fn ? "the app does not know " + k.fn + " yet." : k.name ? "the app does not know the name " + k.name + " yet." : why === "circle" ? "the sheets read each other in a circle." : why === "array1" ? "it is an array formula." : why === "array" ? "it is one formula over several cells." : typeof k.sheet === "string" && !tabHere(k.sheet) ? "it reads the sheet " + k.sheet + ", which is no tab here." : typeof k.sheet === "string" ? "the app does not work this formula out." : k.sheet ? "it reads another sheet." : k.file ? "it reads another file." : part ? "the app does not take " + part + " as it is written there." : why === "cell" ? "it reads a cell outside this table." : why === "order" ? "the columns it reads stand in another order here." : why === "column" || k.column ? "it reads a whole column." : why === "array" ? "it is one formula over several cells." : why === "day" ? "it reads a day, and days show as months here." : why === "big" ? "its answer is over 1,000,000,000,000,000, more than a cell here can hold to its last digit." : why === "tongue" ? "it names a month or a day in a language the app does not know." : why === "other" ? "its months and days are in another language than this sheet's." : "the app does not work this formula out.") + (!here && (k.sheet || /^(cell|order|column|array)$/.test(why || "")) ? " Its letters are the file's." : "") + (l.length ? " It reads the " + (l.length === 1 ? "column " : "columns ") + l.slice(0, 5).map(function(n2) {
+          return "\u201C" + n2 + "\u201D";
+        }).join(", ") + (l.length > 5 ? " and " + (l.length - 5) + " more" : "") + "." : "") + " This is the file's last figure." + (still ? " It does not follow what you change here." : "");
+      },
+      why: function(e) {
+        var q = e && e.q && QS[e.q[0]] && QS[e.q[0]](e.q);
+        if (q) return q;
+        return e && e.form ? "TEXT does not know \u201C" + String(e.form).slice(0, 20) + "\u201D in its pattern." : own(WHY, String(e && e.e || e));
+      },
+      about: function(n2) {
+        return own(ABOUT, String(n2).toUpperCase());
+      },
+      example: function(n2) {
+        return own(EG, String(n2).toUpperCase());
+      }
+    };
+  }
+
   // packages/ground-words/src/fpicks-functions-do-examples.ts
   var FN_WHY = {
     "#REF!": "It points to a cell that is not there.",
@@ -806,7 +1467,7 @@
   }
 
   // apps/bridge/src/carried/fpicks-functions-do-examples.ts
-  var names = { cutFpicksFunctionsDoExamples: { FN_WHY: FN_WHY, FN_ABOUT: FN_ABOUT, FN_EXAMPLE: FN_EXAMPLE, FAR_WHY: FAR_WHY, fnReasons: fnReasons } };
+  var names = { cutFpicksFunctionsDoExamples: { FN_WHY: FN_WHY, FN_ABOUT: FN_ABOUT, FN_EXAMPLE: FN_EXAMPLE, FAR_WHY: FAR_WHY, fnReasons: fnReasons, formulaPicks: formulaPicks } };
 
   // apps/bridge/src/the-bridge.ts
   carry(typeof window !== "undefined" ? window.PORTAL = window.PORTAL || {} : globalThis.PORTAL = globalThis.PORTAL || {}, names, { "from": "apps/bridge/src/carried/fpicks-functions-do-examples.ts", "carried": ["cutFpicksFunctionsDoExamples"], "dropped": [], "where": [] });
