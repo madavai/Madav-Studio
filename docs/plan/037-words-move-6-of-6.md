@@ -1,6 +1,6 @@
 # 37. Words: move 6 of 6
 
-- State: Building
+- State: Done
 - When: Now
 - Agreed: 29 December 2026, "yes"
 - Stage: 3. The ground is drawn out
@@ -97,3 +97,5 @@ None.
 - Checks that hold less and are left so by the reviewer's decision (decision 83; for the list of step 306): eleven that look for deleted names in the text of the shell or the show no longer see such a name in the moved lines, which are values alone:
   `test_canvas.py`, `test_filefoot.py`, `test_homeplan.py`, `test_layouts.py`, `test_menu.py`, `test_dlook.py`, `test_handon.py`, `test_headdraw.py`, `test_deckfile.py`, `test_slice.py`, `tools/check-judge.mjs`. Whole again when the shell and the show move.
 - Not checked: the full walk, dark, phone width, a real old browser.
+- Signed again on `99e6a49`, 31 December 2026, with step 57 taken in: "Of 447 breaks made in the speaker, 105 were not seen by its tests and 23 of those can change an answer; a test was added that sees all 23."
+  The walk's block SF2, red on `main` since the first moves of Words, is mended with this pull request (the check was behind). One nudge of a slide counts 29,773 since this merge, 227 under its ceiling.

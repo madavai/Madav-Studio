@@ -11,9 +11,8 @@ It is for agents. The owner reads his own page, which takes "In one line" and "W
 
 ## In one line
 
-Stage 3, the ground is drawn out, is being built: 7 of its 35 moves are merged, in four new parts, and nothing a person sees has changed.
-Four parts are being moved side by side; step 39 and step 57 are merged, and step 35 to step 37 and step 43 have passed or nearly passed their reviews.
-Of your five observations, the list of rows that stayed and "Done in part" are merged (step 305); the helpers' count is on your page and needs one mend (step 307).
+Stage 3, the ground is drawn out, is being built: 12 of its 35 moves are merged, five of them on 31 December, and nothing a person sees has changed.
+The second cut of the sheet has passed its review and merges next. Of your five observations, the rows that stayed, "Done in part" and the helpers' count are on your page; the list of checks that hold less is not started.
 
 ## Which build
 
@@ -38,41 +37,20 @@ Model: `claude-fable-5-2`.
 
 ## Running
 
-Four workers, each `claude-opus-5-6` at `xhigh`, started on 30 December 2026, 02:24 UTC, from `main` at `9985f2c`. No reviewer runs and no pull request is open. All four sent their plans, and each plan was answered.
-Paused on the owner's word on 30 December, 02:30 UTC (credits); restarted on his word on 31 December ("Credits are back. Continue"), each told to carry on and to push after each finished piece.
-The first worker of step 43's second cut (`session_01R7sWUKEQcdeXdDgTVN5sG4`) would not carry on without the owner's word in its own session; it had pushed nothing, is archived,
-and a second session builds its accepted plan since 31 December, 00:25 UTC.
-What was decided on the plans: step 43, the smaller cut (the carried half, `cells.js` 144-1952), the left-out half a third cut.
-Step 307 stays Building after its merge: its count of "cut" names cannot go down and cannot reach zero, and the helpers' numbers can go stale unseen (its step, "Tried"). A second worker mends both; not started yet.
-**Where the coordinator stands, 31 December, 02:33 UTC** (its memory is at 96% before its one compaction; after it, read this first):
-`main` is at `54341e1` (pull request 114, papers). The owner's page is at version `1798684314-3ac3`. No papers pull request is open; this branch, `claude/papers-after-39`, waits for the next merged step.
-- Pull request 110, the switchboard, is merged (31 December, 03:50 UTC, `89fd9c8`), signed after its mend; no row stays. Pull requests 115 and 116 take it in with `--write --with` before they merge.
-- Pull request 115, step 35 to step 37: each step signed on `4b72aae` for the moved work (written on the steps, with "Rows that stay"), not passed yet for four gaps.
-  The reviewer posts the "Check behind" comment (20 files, `check-served.js` for the walk's block SF2 among them) and sends the worker its lines; the worker pushes once and sends the head; the reviewer signs that push.
-  At its merge: the three steps become Done. One nudge counts 29,773 on it, 227 under the ceiling. It and pull request 110 both change `check-core.mjs`, `check-register.mjs` and `check-working.mjs`: whichever merges second joins them by hand.
-  The rows of `shell/speak.js` and `shell-words.js` in `where-every-file-goes.md` name `apps/studio` as their home: the reviewer's advice, in no decision; the coordinator confirms it against the plan's rows of the shell, or asks the owner.
-  Pull request 116 is at `9e08a8e` with the reviewer's 27 lines in ten files; its reviewer looks at that difference.
-  For the coordinator after it: no step takes what is left of `shell/speak.js` nor the new `shell-words.js` (the reviewer advises two rows on the last move of the shell); `how-the-move-goes.md`, lines 141, 217 and 219, still describe `languages.js` and `speak.js` as they were.
-- Pull request 116, step 43's second cut: passed and signed on `b87775b` (its step, "Tried"). The reviewer posts the "Check behind" comment and sends the worker (`session_01R7sWUNKmALsXTPbLFcXor9`) its lines;
-  the worker applies them, pushes once and sends the head; the reviewer looks at the difference; merge when GitHub is green.
+One worker and one reviewer, each `claude-opus-5-6` at `xhigh`. One pull request is open: 116.
+
+- Step 43, the sheet's own rules, the second cut (pull request 116, branch `claude/step-43-the-sheet-s-own-rules-are-drawn-out-2`): worker `session_01R7sWUNKmALsXTPbLFcXor9`, reviewer `session_01R7sWUMJawGzydnAjSxhioz`.
+  Passed and signed (its step, "Tried"); green on `6f38f7d`. Words was merged first, so the worker joins once more (`--write --with`; `check-cells.mjs` and `test_canvas.py` by hand), pushes once, the reviewer looks at the join, and it merges when GitHub is green.
   The step stays Building after it: a third cut (the left-out half of `cells.js`, with `stayed`) needs a brief.
-- After each merge: the other open moves join `names.json` again; the step's papers (Done or still Building, "Rows that stay", the signature under "Tried"), the report, the owner's link; archive the worker and the reviewer.
-- Since 31 December a reviewer posts its own "Check behind" comment at the coordinator's word, and reports only that it stands: it saves the coordinator's memory. To be written onto the page of the move.
-
-Built and in review since 31 December, 01:10 UTC, each reviewer `claude-opus-5-6`:
-pull request 113, the second move of Counting, is merged (31 December, 02:11 UTC): rows 1 and 9 stay, and of row 4 `perLaid`; every other open move takes its `names.json` in with `bridge.mjs --write --with`.
-`main` is only 235 calls under that ceiling: every move says what it adds to a nudge.
-Pull request 115, step 35 with step 36 and step 37, and pull request 116, step 43's second cut (page +45 KB), are built and in review since 02:12 UTC: reviewers `session_01R7sWUMspTSyYnwMvzTVLxV` (115) and `session_01R7sWUMJawGzydnAjSxhioz` (116).
-Each reviewer sends the text of its "Check behind" comment, one line a file; the coordinator posts it.
-The walk's block SF2 is red on `main` since the first moves of Words (it finds two of the bridge's names where it looks for "Said…"): a full walk would be red until its line is decided; the reviewer of pull request 115 decides it.
-pull request 111 is merged, 31 December, 01:36 UTC: the rows that stayed, "Done in part" and the helpers' counts.
-Both moves change the same made lists: whichever merges second takes the other's `names.json`, merges `main`, and runs `bridge.mjs --write --with` (the page of the move).
-To ask the owner, not yet answered: three pairs of rules that differ (when a worker pushes; whether papers are reviewed; a critical fault "on his word").
-The fourth, decision 62 against decision 80, is answered by the rulebook since pull request 112: a stage closes only on a full walk that passes. The owner's page is at version `1798677746-b3cc`.
-
-- Step 43, the sheet's own rules, the second cut, worker `session_01R7sWUNKmALsXTPbLFcXor9`: branch `claude/step-43-the-sheet-s-own-rules-are-drawn-out-2`, brief `docs/briefs/043-the-sheet-s-own-rules-are-drawn-out.md`.
-  Its first cut is merged (pull request 103). It goes into the same made script, so that no older check is touched twice. The step is Done when both cuts are merged. The worker may propose a smaller cut where the whole is not sure.
-- Step 35, with step 36 and step 37, the last three moves of Words, worker `session_01R7sWUKaXLDPjutVYBDmH3v`: branch `claude/step-35-words-move-4-of-6`, brief `docs/briefs/035-words-move-4-of-6.md`.
+- Step 307, the helpers' count, stays Building after its merge: its count of "cut" names cannot go down or reach zero, and the numbers can go stale unseen (its step, "Tried"). A second worker mends both; its brief is not written and it is not started.
+- Merged on 31 December: the second move of Counting (pull request 113), the rows that stayed and the helpers' counts (111), the switchboard (110, `89fd9c8`), the last three moves of Words (115, `2f87f22`). Their workers and reviewers are archived, but for those of Words, archived with these papers.
+- `main` is at `2f87f22` and later papers. The owner's page is at version `1798684314-3ac3` until these papers are merged.
+- One nudge of a slide counts 29,773 on `main`; an older check holds 30,000. Every move says what it adds.
+- The rows of `shell/speak.js` and `shell-words.js` in `where-every-file-goes.md` name `apps/studio` as their home: the reviewer's advice, in no decision; the coordinator confirms it against the plan's rows of the shell, or asks the owner.
+  No step takes what is left of `shell/speak.js` nor the new `shell-words.js` (the reviewer advises two rows on the last move of the shell); `how-the-move-goes.md`, lines 141, 217 and 219, still describe `languages.js` and `speak.js` as they were.
+- On `docs/pages/rows-that-stayed.md`, the third row of the first move of figures says "Not written on the step yet" under "Goes with": to be written on its step.
+- Since 31 December a reviewer posts its own "Check behind" comment at the coordinator's word and sends the worker its lines itself; it reports to the coordinator only that both are done. To be written onto the page of the move.
+- To ask the owner, not yet answered: three pairs of rules that differ (when a worker pushes; whether papers are reviewed; a critical fault "on his word").
 
 ## What comes next
 
