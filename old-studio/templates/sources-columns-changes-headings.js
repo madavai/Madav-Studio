@@ -787,8 +787,442 @@
     return { ranges, chosen, hand, perOf, perMade, handKind, isRate, ratio, divided, derive, links, beside, alike, edits, labelled, piled, piledSaid, PILED, PILED_ADD, PILED_DOWN, twins, anewHolds, twinsSaid, headLow, rowsAt, headAt, laidOver, fillsKept, refilled, sameFormula, headFirst, headRow, headless, editsKept, editsSaid, edited, KEEP_MINE, replaceSaid, editedSaid, brief, briefOf, rowsOf, issuesOf, health, healthOf };
   }
 
+  // packages/ground-formulas/src/sources-workbook-formulas.ts
+  function workbookFormulas(ask) {
+    function holds(o, k) {
+      return !!o && Object.prototype.hasOwnProperty.call(o, k);
+    }
+    function sheets(name, file, map) {
+      return ask.sheets(name, file, map).then(function(all) {
+        var F = ask.formula();
+        return F && F.ready && !F.born() && all.some(function(o) {
+          var fm = o.notes && o.notes.fm;
+          return !!fm && F.later(JSON.stringify(fm.list));
+        }) ? F.ready(true).then(function() {
+          return all;
+        }) : all;
+      }).then(function(all) {
+        var F = ask.formula(), l = all.filter(function(o) {
+          return o.notes && o.notes.grid;
+        });
+        if (!F || !F.tongues) return all;
+        var by = {}, names2 = l.map(function(o, i) {
+          by[String(o.sheet).toLowerCase()] = { id: "sheet" + i };
+          return o.sheet;
+        });
+        F.tongues(l.map(function(o, i) {
+          var g = o.notes.grid;
+          return { list: o.notes.fm ? o.notes.fm.list : [], rows: g.rows, at: g.at, n: g.n, m: g.m, id: "sheet" + i, round: round({ id: "sheet" + i, sheet: o.sheet, book: o.notes.book }, by, names2, {}) };
+        })).forEach(function(x, i) {
+          var t = l[i].notes;
+          t.tg = x;
+          if (t.fm) t.fm.tg = x;
+        });
+        return all;
+      });
+    }
+    function tongued(sheet, tg) {
+      if (tg && tg.id && tg.id !== "en" && tg.id !== "?") sheet.tg = tg.id;
+      return sheet;
+    }
+    function formulas(d, fm, whole2, bk) {
+      var F = ask.formula();
+      if (!F || !F.come || !d || !fm || !Array.isArray(fm.list) || !fm.list.length || !Array.isArray(fm.rows) || !Array.isArray(fm.cols)) return null;
+      var tg = fm.tg || (whole2 && F.tongues ? F.tongues([Object.assign({ list: fm.list }, whole2)])[0] : { id: "en" }), rowAt = /* @__PURE__ */ new Map(), colAt = /* @__PURE__ */ new Map(), first = {}, out = [], kept = 0, why = {}, by = {}, mon = d.cols.indexOf("month"), reads = [];
+      if (!whole2) fm.rows.forEach(function(r, i) {
+        rowAt.set(r, i);
+      });
+      fm.cols.forEach(function(c, j) {
+        colAt.set(c, j);
+      });
+      var own = whole2 ? function(c) {
+        return colAt.has(c) ? colAt.get(c) : -1;
+      } : function(c) {
+        return c;
+      }, day = function(c) {
+        return !!days[own(c)];
+      };
+      var o = whole2 ? { row: function(r) {
+        return r >= 0 && r < whole2.n ? r : -1;
+      }, col: function(c) {
+        return c >= 0 && c < whole2.m ? c : -1;
+      }, days: day } : { row: function(r) {
+        return rowAt.has(r) ? rowAt.get(r) : -1;
+      }, col: function(c) {
+        return colAt.has(c) ? colAt.get(c) : -1;
+      }, days: day };
+      var days = {};
+      if (mon >= 0 && ask.saidAt(d, "month") < 0) days[mon] = 1;
+      d.cols.forEach(function(k, j) {
+        if (ask.saidAt(d, k) >= 0) return;
+        var n = (d.dims || {})[k];
+        if (Array.isArray(n) && n.length && n.every(function(w) {
+          return w == null || w === "Not given" || /^\d{4}-\d{2}(-\d{2})?$/.test(String(w));
+        }) && n.some(function(w) {
+          return /^\d{4}-\d{2}/.test(String(w));
+        })) days[j] = 1;
+      });
+      var typed2 = whole2 ? null : ask.words(d), line = whole2 ? new Map(whole2.at.map(function(r, i) {
+        return [r, whole2.rows[i]];
+      })) : null;
+      o.text = function(r, c) {
+        var w = whole2 ? line.get(r) : typed2[r];
+        return w && w[c] || "";
+      };
+      if (bk && whole2) {
+        o.name = bk.name;
+        o.table = bk.table;
+        o.sheet = bk.sheet;
+        o.run = bk.run;
+        o.all = bk.all;
+        o.named = bk.named;
+      }
+      o.stands = !!whole2 || fm.rows.every(function(r, i) {
+        return r === i;
+      }) && fm.cols.every(function(c, i) {
+        return c === i;
+      });
+      o.asks = [];
+      var take = function(q) {
+        if (!Array.isArray(q)) return;
+        var t = q[2], si = q[3], m;
+        if (si != null) {
+          if (typeof t === "string") first[si] = { r: q[0], c: q[1], t };
+          else {
+            m = first[si];
+            t = m ? F.shift("=" + m.t.replace(/^=/, ""), q[0] - m.r, q[1] - m.c) : null;
+          }
+        }
+        var r = o.row(q[0]), c = o.col(q[1]);
+        if (r < (whole2 ? 0 : 1) || c < 0 || typeof t !== "string" || !t) return;
+        o.at = [q[0], q[1], r, c];
+        o.names = false;
+        o.asks = [];
+        var big = Array.isArray(q[4]) ? q[4] : null;
+        o.arr = q[4] ? 1 : 0;
+        var x = q[4] === 1 || q[4] === true ? { fm: ("=" + t.replace(/^=/, "")).slice(0, 2e3), ff: 1, why: "array" } : F.come(t, o);
+        if (!x.ff && day(c)) x = { fm: x.fm, ff: 1, why: "day" };
+        if (!x.ff && F.later(x.fm) && Math.abs(Number(o.text(r, c))) > 1e15) x = { fm: x.fm, ff: 1, why: "big" };
+        if (!x.ff && o.names && (tg.id === "?" || (tg.still || []).indexOf(q[1]) >= 0)) x = { fm: x.fm, ff: 1, why: tg.why || "tongue" };
+        if ((q[4] === 2 || big) && !x.ff && x.fm.indexOf("'#") >= 0) x = { fm: ("=" + t.replace(/^=/, "")).slice(0, 2e3), ff: 1, why: "array1" };
+        if (x.ff) {
+          kept++;
+          why[x.why] = (why[x.why] || 0) + 1;
+          var k = d.cols[own(c)];
+          if (k && !/^(fn|name|sheet):|^sheet$/.test(x.why) && !by[k]) by[k] = x.why;
+        } else if (x.fm.indexOf("'#") >= 0) F.fars(x.fm).forEach(function(q2) {
+          if (reads.indexOf(q2[0]) < 0) reads.push(q2[0]);
+        });
+        if (!x.ff) o.asks.forEach(function(id) {
+          if (reads.indexOf(id) < 0) reads.push(id);
+        });
+        if (x.ff && q[5] && typed2 && typed2[r] && !typed2[r][c]) typed2[r][c] = String(q[5]);
+        out.push(x.ff ? [r, c, x.fm, 1] : [r, c, x.fm]);
+        if (x.ff) return;
+        if (q[4] && F.before(x.fm)) fa.push([r, c]);
+        if (big) {
+          var in1 = r + big[0] <= (whole2 ? whole2.n : typed2.length) && c + big[1] <= Math.max(whole2 ? whole2.m : 0, d.cols.length);
+          for (var i1 = 1; in1 && i1 < big[0]; i1++) in1 = o.row(q[0] + i1) === r + i1;
+          for (i1 = 1; in1 && i1 < big[1]; i1++) in1 = o.col(q[1] + i1) === c + i1;
+          (in1 ? ov : lone).push([r, c, big[0], big[1]]);
+        }
+      }, fa = [], ov = [], lone = [];
+      fm.list.forEach(take);
+      if (!out.length) return null;
+      if (ov.length || lone.length) {
+        var X = ask.cells(), sh1 = X && X.sheet ? X.sheet(tongued(Object.assign({ v: 2, plain: 1, own: "~" }, whole2 ? { rows: whole2.rows, at: whole2.at, n: whole2.n, m: whole2.m } : { rows: typed2 }, { fm: out, fa, ov }), tg)) : null;
+        lone = lone.concat(ov.filter(function(q) {
+          var x = sh1 ? X.result(sh1, q[0], q[1]) : null;
+          return !x || !x.box || x.box[0] !== q[2] || x.box[1] !== q[3];
+        }));
+        ov = ov.filter(function(q) {
+          return lone.indexOf(q) < 0;
+        });
+        lone.forEach(function(q) {
+          fa = fa.filter(function(y) {
+            return y[0] !== q[0] || y[1] !== q[1];
+          });
+          out.forEach(function(y) {
+            if (y[0] === q[0] && y[1] === q[1] && !y[3]) {
+              y[3] = 1;
+              kept++;
+              why.array = (why.array || 0) + 1;
+              var k = d.cols[own(q[1])];
+              if (k && !by[k]) by[k] = "array";
+            }
+          });
+        });
+      }
+      out.sort(function(a, b) {
+        return a[0] - b[0] || a[1] - b[1];
+      });
+      var said2 = { n: out.length, kept, why, at: 1, tg: tg.id };
+      if (Object.keys(by).length) said2.by = by;
+      return { typed: typed2, sheet: tongued(Object.assign({ v: 2, fm: out }, ov.length ? { ov: ov.sort(function(a, b) {
+        return a[0] - b[0] || a[1] - b[1];
+      }) } : null, fa.length ? { fa } : null), tg), said: said2, reads };
+    }
+    function sameSaid(x, y, nf) {
+      var one = function(q) {
+        var v = q ? q.v : null;
+        return v === null || v === void 0 ? "" : typeof v === "object" ? v.e ? v.e : v.w !== void 0 ? v.w : v : typeof v === "number" && nf && nf.k === "text" ? ask.numSay(v) : v;
+      }, a = one(x), b = one(y), d, w;
+      if (a === b) return true;
+      if (typeof a !== "number" || typeof b !== "number") return false;
+      d = Math.abs(a - b);
+      if (d <= 1e-12 * (a && b ? Math.max(Math.abs(a), Math.abs(b)) : 1)) return true;
+      if (x.t !== y.t || ask.tnum(x.t)) return false;
+      w = ask.tdate(x.t);
+      return !!w && Math.abs(w.v - a) > 1e-12 * Math.abs(a);
+    }
+    function stoodFm(k, L) {
+      var F = ask.formula(), X = ask.cells(), l = Array.isArray(k.fm) ? k.fm : [], ov = k.ov || [], fa = k.fa || [], n = L.at.length, R = /* @__PURE__ */ new Map(), C = /* @__PURE__ */ new Map(), i, plain, s, out = { fm: [], ov: [], fa: [], by: {} }, dead = {}, doubt = [], live, is = function(q) {
+        return q[0] + "," + q[1];
+      };
+      if (!L.head && L.n <= n + 1 && L.at.every(function(r, j) {
+        return r === j + 1;
+      }) && L.cols.every(function(c, j) {
+        return c === j;
+      })) return { fm: l, ov, fa, by: {}, same: true };
+      R.set(L.head, 0);
+      L.at.forEach(function(r, j) {
+        R.set(r, j + 1);
+      });
+      L.cols.forEach(function(c, j) {
+        if (c >= 0) C.set(c, j);
+      });
+      var runs = function(M, end, far, to) {
+        var o = [];
+        for (i = 0; i < end; i++) {
+          var b = M.has(i) ? M.get(i) - i : null, e = o[o.length - 1];
+          if (e && e[2] === b) e[1] = i;
+          else o.push([i, i, b]);
+        }
+        o.push([end, far, to]);
+        o.still = 1;
+        return o;
+      }, up = function(M) {
+        var a = -1;
+        return Array.from(M.keys()).sort(function(x, y) {
+          return x - y;
+        }).every(function(x) {
+          var y = M.get(x), ok = y > a;
+          a = y;
+          return ok;
+        });
+      };
+      var PR = runs(R, L.n, 9999999, n + 1 - L.n), PC = runs(C, L.m, 99999, null);
+      if (!up(R) || !up(C)) return out;
+      var word = function(r, c) {
+        var a = r ? L.at[r - 1] : L.head, b = L.cols[c];
+        return b < 0 ? "" : String(L.words(a, b));
+      }, had = function(r, c) {
+        return L.was(L.at[r - 1], L.cols[c]);
+      }, form = function(q) {
+        return L.nf ? L.nf(q[0], q[1]) : null;
+      };
+      var big = {};
+      ov.forEach(function(q) {
+        big[is(q)] = q;
+      });
+      l.forEach(function(q) {
+        var r = R.get(q[0]), c = C.get(q[1]), t, x, b;
+        if (!r || c === void 0) return;
+        if (q[3]) {
+          out.fm.push([r, c, q[2], 1]);
+          return;
+        }
+        t = F.moved(q[2], PR, PC, 1e7, 1e5);
+        x = t.split("#REF!").length > q[2].split("#REF!").length ? null : t;
+        b = big[is(q)];
+        if (x && b) {
+          for (i = 1; i < b[2]; i++) if (R.get(q[0] + i) !== r + i) x = null;
+          for (i = 1; i < b[3]; i++) if (C.get(q[1] + i) !== c + i) x = null;
+        }
+        if (x && !/\bRAND(BETWEEN|ARRAY)?\(/i.test(x) && !(F.lex(x) || []).some(function(t2) {
+          return t2.k === "ref" && t2.all === "col";
+        })) {
+          if (!s) {
+            plain = [];
+            for (i = 0; i <= n; i++) plain.push(L.cols.map(function(z, j) {
+              return word(i, j);
+            }));
+            s = X.sheet({ rows: plain, plain: 1, own: L.own, tg: k.tg });
+          }
+          var says = function(t2) {
+            var z0, y = X.trial(s, t2, r, c, form(q));
+            z0 = had(r, c);
+            return !!y && (!!y.aw || !!(z0 && z0.aw) || sameSaid(z0, y, form(q)));
+          };
+          if (!says(x)) {
+            if (/\b(ROW|COLUMN)\(/i.test(x) && (b = F.here(q[2], x, [q[0], q[1], r, c])) && says(b)) x = b;
+            else doubt.push([r, c, q]);
+          }
+        }
+        if (x) out.fm.push([r, c, x]);
+        else {
+          out.fm.push([r, c, q[2], 1]);
+          out.by[c] = "cell";
+          dead[is(q)] = 1;
+        }
+      });
+      if (doubt.length) {
+        live = X.sheet({ v: 2, rows: plain, plain: 1, own: L.own, tg: k.tg, fm: out.fm });
+        doubt = doubt.filter(function(y) {
+          return !sameSaid(had(y[0], y[1]), X.result(live, y[0], y[1]), form(y[2]));
+        });
+        l = {};
+        doubt.forEach(function(y) {
+          l[is(y)] = y[2];
+        });
+        out.fm = out.fm.map(function(y) {
+          var q = l[is(y)];
+          if (!q) return y;
+          out.by[y[1]] = "cell";
+          dead[is(q)] = 1;
+          return [y[0], y[1], q[2], 1];
+        });
+      }
+      ov.forEach(function(q) {
+        if (!dead[is(q)] && R.get(q[0]) && C.has(q[1])) out.ov.push([R.get(q[0]), C.get(q[1]), q[2], q[3]]);
+      });
+      fa.forEach(function(q) {
+        if (!dead[is(q)] && R.get(q[0]) && C.has(q[1])) out.fa.push([R.get(q[0]), C.get(q[1])]);
+      });
+      return out;
+    }
+    function round(me, by, names2, no) {
+      var low = function(t) {
+        return String(t == null ? "" : t).toLowerCase();
+      }, B = me.book || {}, T = B.tables || [], order2 = B.sheets || names2;
+      return {
+        all: order2.every(function(n) {
+          return !!by[low(n)];
+        }),
+        named: !!B.names && Object.keys(B.names).length > 0,
+        name: function(w) {
+          var n = B.names;
+          return n && holds(n, w) ? n[w] : null;
+        },
+        table: function(w, at) {
+          return (w ? T.filter(function(t) {
+            return String(t.name).toUpperCase() === w;
+          })[0] : T.filter(function(t) {
+            return low(t.sheet) === low(me.sheet) && !!at && at[0] >= t.r0 && at[0] <= t.r1 && at[1] >= t.c0 && at[1] < t.c0 + t.cols.length;
+          })[0]) || null;
+        },
+        // ("": the table the formula stands in)
+        sheet: function(n) {
+          if (low(n) === low(me.sheet)) return { own: true };
+          var t = by[low(n)];
+          if (!t) return null;
+          return (no[me.id] || {})[t.id] ? { circle: true } : { id: t.id, mark: ask.shapeOf(t.d) };
+        },
+        run: function(a, b) {
+          var L = order2.map(low), i = L.indexOf(low(a)), j = L.indexOf(low(b));
+          return i < 0 || j < 0 ? null : order2.slice(Math.min(i, j), Math.max(i, j) + 1);
+        }
+      };
+    }
+    function formulasAll(tabs) {
+      var by = {}, no = {}, live = {}, got = [], names2 = tabs.map(function(t) {
+        return t.sheet;
+      });
+      tabs.forEach(function(t) {
+        if (t && t.d && t.whole && t.id) by[String(t.sheet == null ? "" : t.sheet).toLowerCase()] = t;
+      });
+      var reach = function(a, b, seen) {
+        if (a === b) return true;
+        if (seen[a]) return false;
+        seen[a] = 1;
+        return (live[a] || []).some(function(x) {
+          return reach(x, b, seen);
+        });
+      };
+      tabs.forEach(function(t, i) {
+        if (!t || !t.fm) {
+          got[i] = null;
+          return;
+        }
+        var g = formulas(t.d, t.fm, t.whole, round(t, by, names2, no)), again = false;
+        (g ? g.reads : []).forEach(function(to) {
+          if (to !== t.id && reach(to, t.id, {})) {
+            (no[t.id] || (no[t.id] = {}))[to] = 1;
+            again = true;
+          }
+        });
+        if (again) g = formulas(t.d, t.fm, t.whole, round(t, by, names2, no));
+        live[t.id] = g ? g.reads.slice() : [];
+        got[i] = g;
+      });
+      return got;
+    }
+    function formulasWhy(x) {
+      var W = x && x.why || {}, of = function(re) {
+        return Object.keys(W).filter(function(k) {
+          return re.test(k);
+        }).map(function(k) {
+          return k.replace(re, "");
+        }).sort();
+      }, few = function(l) {
+        return l.slice(0, 12).join(", ") + (l.length > 12 ? " and " + (l.length - 12) + " more" : "");
+      };
+      var fn = of(/^fn:/), sh = of(/^sheet:/), out = [];
+      if (fn.length) out.push("Not known here: " + few(fn) + ".");
+      if (sh.length) out.push("Not read, no tab here: " + few(sh) + ".");
+      if (W.sheet) out.push("Another file is not read.");
+      if (W.circle) out.push("Sheets that read each other in a circle keep the file's figures.");
+      if (x && x.other) out.unshift(formulasOther(x.other));
+      return out.join(" ");
+    }
+    function rowsOld(d) {
+      var f = d && d.source && d.source.fm, l = d && d.sheet && d.sheet.fm;
+      return !!f && !f.at && !d.source.whole && Array.isArray(l) && l.some(function(q) {
+        return !q[3] && /(^|[^A-Z0-9_.])(ROW|COLUMN)\s*\(/i.test(q[2]);
+      });
+    }
+    var OLDS = /* @__PURE__ */ new WeakMap(), WRITES = { fr: "This file writes its months and days in French.", es: "This file writes its months and days in Spanish.", de: "This file writes its months and days in German.", en: "This file writes its months and days in English.", "?": "This file writes its months and days in a language the app does not know." };
+    function tongueSaid(old, d) {
+      var a = old && old.source && old.source.fm && old.source.fm.tg, b = d && d.source && d.source.fm && d.source.fm.tg, F = ask.formula(), l = d && d.sheet && d.sheet.fm;
+      if (!a || !b || a.slice(0, 2) === b.slice(0, 2)) return "";
+      return b === "en" && !(F && F.dayNames && Array.isArray(l) && l.some(function(q) {
+        return F.dayNames(q[2]);
+      })) ? "" : WRITES[b.slice(0, 2)] || "";
+    }
+    function namesOld(d) {
+      var f = d && d.source && d.source.fm, k = d && d.sheet, F = ask.formula(), x;
+      if (!f || f.tg || !d.source.whole || !k || !Array.isArray(k.fm) || !Array.isArray(d.typed) || !F || !F.tongues) return false;
+      if (OLDS.has(d)) return OLDS.get(d);
+      x = k.fm.some(function(q) {
+        return !q[3] && F.dayNames(q[2]);
+      });
+      if (x && !ask.edited(d)) x = F.tongues([{ list: k.fm.filter(function(q) {
+        return !q[3];
+      }), rows: d.typed, at: Array.isArray(k.at) ? k.at : d.typed.map(function(r, i) {
+        return i;
+      }), n: k.n || d.typed.length, m: d.typed.reduce(function(a, r) {
+        return Math.max(a, r.length);
+      }, 1) }])[0].id !== "en";
+      OLDS.set(d, x);
+      return x;
+    }
+    function macros(name) {
+      return /\.xlsm$/i.test(String(name || "")) ? "Its macros did not come along." : "";
+    }
+    function formulasSaid(x) {
+      var n = x ? Math.floor(+x.n || 0) : 0, k = x ? Math.floor(+x.kept || 0) : 0;
+      if (n < 1) return "";
+      return (n === 1 ? "1 formula came in" : n.toLocaleString("en-US") + " formulas came in") + (k ? "; " + (k === n && n === 1 ? "it keeps" : k === 1 ? "1 keeps" : k.toLocaleString("en-US") + " keep") + " the file's figure." : ".");
+    }
+    function formulasOther(n, of) {
+      n = Math.floor(+n || 0);
+      return n < 1 ? "" : (n === 1 ? "1 figure" : n.toLocaleString("en-US") + " figures") + (of ? " of " + of : "") + (n === 1 ? " differs" : " differ") + " from the file: the app\u2019s own " + (n === 1 ? "stands" : "stand") + ", in the cells, the totals and the charts.";
+    }
+    return { sheets, tongued, formulas, stoodFm, formulasAll, formulasWhy, rowsOld, tongueSaid, namesOld, macros, formulasSaid, formulasOther };
+  }
+
   // apps/bridge/src/carried/sources-columns-changes-headings.ts
-  var names = { cutSourcesColumnsChangesHeadings: { sourcesRules } };
+  var names = { cutSourcesColumnsChangesHeadings: { sourcesRules, workbookFormulas } };
 
   // apps/bridge/src/the-bridge.ts
   carry(typeof window !== "undefined" ? window.PORTAL = window.PORTAL || {} : globalThis.PORTAL = globalThis.PORTAL || {}, names, { "from": "apps/bridge/src/carried/sources-columns-changes-headings.ts", "carried": ["cutSourcesColumnsChangesHeadings"], "dropped": [], "where": [] });

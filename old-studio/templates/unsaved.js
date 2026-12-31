@@ -24,7 +24,7 @@
 //                             fifty: the steps Undo takes back one by one, as before }, a while at a time
 PORTAL.unsaved = (function () {
   "use strict";
-  var P = PORTAL, MANY = 20000, AT = new WeakMap();      // AT: how many written acts stand up to a node
+  var P = PORTAL;
   var REST = 500, LIVE = [], EARS = [];
   function store() { return P.ingest && P.ingest.unsaved; }
   function keeper(o) {
@@ -55,45 +55,18 @@ PORTAL.unsaved = (function () {
     K.busy = function () { return busy; };      // the store is still asked, or what it had is done again
     LIVE.push(K); if (store() && store().room && !store().room()) setTimeout(function () { tell(true); }, 0); return K;
   }
-  function typed(l, n) {
-    var by = new Map(), all; l.forEach(function (p) { p.forEach(function (a) {
-      var t = a.k === "put" || a.k === "edit" || a.k === "paste" ? String(a.t != null ? a.t : a.text || "").split(/[\t\n]/)[0].trim() : ""; if (!t) return; var k = a.k + String(a.at || JSON.stringify(a.box)); by["delete"](k); by.set(k, t);
-    }); }); all = Array.from(by.values()).reverse(); return { words: all.slice(0, n), more: Math.max(0, all.length - n) };
-  }
   function since(head) { var d = new Date(head.when), two = function (n) { return (n < 10 ? "0" : "") + n; }; return (d.toDateString() === new Date().toDateString() ? "" : P.sources.when(head.when) + ", ") + two(d.getHours()) + ":" + two(d.getMinutes()); }
   // the one hearing of "the browser hides this page, or it goes away" (step HF6, point F343): the keepers above write then, and whatever else keeps a moment after a change
   // (a slide's editing screen) asks here to be told, never the browser itself. `fn(going)`: true as the page goes away for good -> a function that ends the asking
   function leaving(fn) { EARS.push(fn); return function () { EARS = EARS.filter(function (x) { return x !== fn; }); }; }
   function left(going) { LIVE.forEach(function (K) { K.now(going || undefined); }); EARS.slice().forEach(function (fn) { try { fn(going); } catch (e) {} }); }
   if (typeof addEventListener === "function") { addEventListener("pagehide", function () { left(true); }); if (typeof document !== "undefined") document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") left(false); }); }
-  function mark(s) {
-    var X = P.cells, n = X.rows(s), t = 7, eat = function (r) { r.forEach(function (w) { w = String(w == null ? "" : w); for (var i = 0; i < w.length; i++) t = (t * 31 + w.charCodeAt(i)) >>> 0; t = (t * 31 + 9) >>> 0; }); };
-    var m = X.cols(s), row = function (r) { var l = []; for (var c = 0; c < m; c++) l.push(X.raw(s, r, c)); return l; }, r;      // a formula by its words: its result may be another tomorrow
-    for (r = 0; r < Math.min(200, n); r++) eat(row(r)); for (r = Math.max(200, n - 200); r < n; r++) eat(row(r)); return [n, m, t].join(".");
-  }
-  // two keys of one typing in one cell (`was`: the sheet as that typing began): the later words alone are written
-  function sameTyping(a, b) { return a.k === "put" && b.k === "put" && !!a.was && a.was === b.was && a.at[0] === b.at[0] && a.at[1] === b.at[1]; }
-  function part(parts, nodes) {
-    var at = new Map(), keep = 0, from = 0, n, out = [], i, a, x, whole = true; nodes.forEach(function (q, i) { at.set(q, i); });
-    while (keep < parts.length && at.has(parts[keep].end) && at.get(parts[keep].end) >= from) { from = at.get(parts[keep].end) + 1; keep++; } n = keep ? parts[keep - 1].n : 0;
-    if (from >= nodes.length && keep === parts.length) return null;
-    for (i = from; i < nodes.length; i++) {
-      a = Object.assign({}, nodes[i].a); delete a.was; if (nodes[i].j) a.j = 1;
-      if (a.of) { x = nodes[i].of; delete a.of; if (x && x.n === 0) a.from0 = { at: 0 }; else if (x && AT.has(x) && at.has(x)) a.from0 = { at: AT.get(x) }; else { x = nodes[i].a.of; if (P.cells.rows(x) * P.cells.cols(x) > MANY) { whole = false; break; } a.from0 = { table: P.cells.table(x) }; } }
-      a = JSON.parse(JSON.stringify(a)); if (out.length && sameTyping(nodes[i - 1].a, nodes[i].a)) out[out.length - 1] = a; else out.push(a); AT.set(nodes[i], n + out.length);
-    }
-    return { keep: keep, acts: out, end: nodes[i - 1] || null, n: n + out.length, whole: whole };
-  }
-  function replay(parts, sheet) {
-    var X = P.cells, s = sheet, all = [], need = {}, held = {}, i = 0, ends = [], trail = []; parts.forEach(function (l, k) { l.forEach(function (a) { if (a.from0 && a.from0.at != null) need[a.from0.at] = 1; all.push([a, k]); }); }); if (need[0]) held[0] = s;
-    var note = function (k) { var l = X.steps(s); ends[k] = { end: l[l.length - 1] || null, n: i }; };
-    return { ends: ends, parts: ends, trail: trail, sheet: function () { return s; }, more: function (ms) {
-      for (var t = Date.now(); i < all.length && Date.now() - t < ms;) {
-        var a = all[i][0], k = all[i][1], f = a.from0, one = !a.j, bx; if (a.j) { a = Object.assign({}, a); delete a.j; } if (f) { a = Object.assign({}, a); delete a.from0; a.of = f.at != null ? held[f.at] || s : X.sheet(f.table); } var was = s; s = X.act(s, a); i++; bx = Array.isArray(a.box) ? a.box[0] : a.box; if (s !== was && (one || !trail.length)) { trail.push({ s: was, at: Array.isArray(a.at) && a.at.length === 2 ? a.at.slice() : bx && bx.r0 >= 0 && bx.c0 >= 0 ? [bx.r0, bx.c0] : null }); if (trail.length > 50) trail.shift(); } if (need[i]) held[i] = s;
-        var l = X.steps(s), z = l[l.length - 1]; if (z) AT.set(z, i); if (i === all.length || all[i][1] !== k) note(k);
-      } return i >= all.length;
-    } };
-  }
+  // the words typed, and a sheet's typed changes written as values and done again: unsaved-sheet-typed-changes.js (step 44), reached through the bridge; what they ask of a sheet is handed to them, and the clock
+  var CHANGES = P.cutUnsavedSheetTypedChanges.typedChanges({
+    rows: function (s) { return P.cells.rows(s); }, cols: function (s) { return P.cells.cols(s); }, raw: function (s, r, c) { return P.cells.raw(s, r, c); }, steps: function (s) { return P.cells.steps(s); },
+    act: function (s, a) { return P.cells.act(s, a); }, sheet: function (t) { return P.cells.sheet(t); }, table: function (s) { return P.cells.table(s); }, now: function () { return Date.now(); }
+  });
+  var typed = P.cutUnsavedSheetTypedChanges.typed, mark = CHANGES.mark, part = CHANGES.part, replay = CHANGES.replay;
   if (store() && store().settle) store().settle();      // what a page that went away wrote beside the store goes into it as the app opens, whatever is opened next
   return { keeper: keeper, leaving: leaving, since: since, typed: typed, mark: mark, part: part, replay: replay };
 })();

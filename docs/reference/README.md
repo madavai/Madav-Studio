@@ -31,6 +31,7 @@ Today the old Studio lies in `old-studio/` as an unchanged copy, and of the new 
 | The copy, as it stands | `docs/reference/the-copy.md` | Before the copy is touched: where it is, what was checked and what was not. |
 | The red checks of the old Studio | `docs/reference/the-red-checks.md` | When a check of the old Studio is red: an entry for each one that is known, and the one command that gives the list again. |
 | The old Studio's checks | `docs/reference/the-old-checks.md` | To know what checks there are, what a machine needs to run them, and which test the old rule pages. |
+| Checks that hold less | `docs/reference/checks-that-hold-less.md` | When a move is reviewed, and before a check is taken for whole: every old check that is green and sees less than before a move, and how to add one. |
 | Where every file goes | `docs/reference/where-every-file-goes.md` | Before a file is moved: one row a file of the old Studio, with its place. Every step that moves something marks its own rows there, and no others. |
 | Where a kind of thing is named | `docs/reference/where-a-kind-is-named.md` | Before step 29, or a step that lets a thing say its own kind: every place that names the kinds one by one or asks "slide or dashboard?". |
 | What this is, and is not | `docs/reference/what-this-is-and-is-not.md` | To know how far to trust these pages. |

@@ -188,3 +188,8 @@ The program would cut rows 2 and 8 by itself, with bare names (`set`, `only`, `j
 
 About an hour and a half in one session, 31 December 2026. The nine pieces were written, cut and carried in the first half hour. The rest was proof.
 What cost most was too much at once: four check programs, three searches for questions and two browsers together put thirty programs on four processors, and one check was killed for want of memory.
+
+## Since step 44: its made script holds a second part's piece
+
+`sources-columns-changes-headings.js` also hangs `workbookFormulas`, a workbook's formulas, which stand in `packages/ground-formulas`. One carried file of the bridge brings both in; this part knows nothing of the other.
+`sources.js` asks for each in a line of its own. Whoever moves the rest of `sources.js` (step 136) brings each in from its own part, and the made script goes when both lines have gone. More: `docs/reference/notes/ground-formulas.md`.

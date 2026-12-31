@@ -84,6 +84,7 @@ SCRIPTS = (
     ("shell-blocks", "blocks.js"),         # the living blocks (L4)
     ("shell-cutfigsdatesclock", "figs-dates-clock.js"),
     ("shell-figs", "figs.js"),             # figures as a thing writes them, asked by the canvas
+    ("shell-cutlivingfiguresreadworked", "living-figures-read-worked.js"),
     ("shell-living", "living.js"),         # figures that count by themselves in words
     ("shell-chipf", "chipf.js"),           # a chip's filter rule, asked by the motion engine
     ("shell-recipes", "recipes.js"),       # recipes, "When … then" (L2), asked by the canvas's mover
@@ -106,6 +107,7 @@ ASKED = (
 
 # never in a file: a part whose path starts with one of these, or is one of these
 REFUSED = (
+    "editor-tabletools-formula-typed-said.js",
     "editor",                          # editing screens, slides' own screens
     "panel.js",
     "inplace.js",
@@ -142,6 +144,7 @@ REFUSED = (
     "dbopen.js",
     "sources-columns-changes-headings.js",
     "sources.js",
+    "sheetface-column-formula-worked.js",
     "sheetface.js",
     "gridsheet-french-spanish.js",
     "gridsheet.js",
