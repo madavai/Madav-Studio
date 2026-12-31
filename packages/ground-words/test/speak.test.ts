@@ -67,9 +67,30 @@ test('what was said is not taken apart again, and is forgotten after six thousan
   sp.said('one more');
   assert.equal(sp.say('Revenue total'), 'Total Revenue', 'then the memory begins anew');
   assert.equal(sp.say('Part du total'), null, 'but for the list\'s own words');
-  for (let i = 1; i < 6000; i++) sp.said(`again ${i}`);
+  for (let i = 1; i < 6000; i++) sp.said(`again ${i} total`);
+  assert.equal(sp.say('again 1 total'), null, 'the one that began it is counted too: six thousand again');
   sp.said('Revenue total');
-  assert.equal(sp.say('again 1'), null);
+  assert.equal(sp.say('again 1 total'), 'Total again 1');
+});
+
+test('a sentence holds up to two hundred of a person\'s names together, and the next is read as words', () => {
+  const sp = made('fr'), names = new Set(['a b', 'Sum by Month']), here = { matches: (places: string) => places.includes('.wg-sc-g') };
+  const text = (n: number): string => `Sum · ${Array(n).fill('a b').join(' ')} · Region by Sum by Month`;
+  const say = (n: number): string | null => sp.at(here, () => sp.own(() => names, () => sp.say(text(n))));
+  assert.ok(say(199)!.endsWith(' · Région par Sum by Month'));
+  assert.ok(say(200)!.endsWith(' · Région par Somme par Mois'));
+});
+
+test('one value or several left out are a sentence of their own, and a template\'s name is the app\'s', () => {
+  const sp = speaker({ now: () => 'fr', words });
+  sp.take([['Sum', 'Somme', 'Suma'], ['Month', 'Mois', 'Mes']], [
+    [/^(\d+) values? of its filter gone\.$/, ['$1 sans filtre.', '$1 sin filtro.']], [/^From the template (.+)$/, ['Du modèle « $1 »', 'De la plantilla «$1»']], [/^From (.+)$/, ['De « $1 »', 'De «$1»']],
+  ], 2);
+  sp.again();
+  assert.equal(sp.say('Sum. 1 value of its filter gone.'), 'Somme. 1 sans filtre.');
+  assert.equal(sp.say('Sum. 12 values of its filter gone.'), 'Somme. 12 sans filtre.');
+  assert.deepEqual([sp.say('From the template Month'), sp.say('From Month')], ['Du modèle « Mois »', 'De « Month »'], 'between quotation marks stands a name, but for a template\'s');
+  assert.deepEqual(['Slide 3', 'Slide', 'Slide ', 'My slide', 'Month'].map(sp.given), [true, true, false, true, false]);
 });
 
 test('in English nothing is remembered', () => {
@@ -78,6 +99,13 @@ test('in English nothing is remembered', () => {
   assert.equal(sp.word('Month', 'es'), 'Mes', 'a word is given in any language, whichever is in use');
   assert.equal(sp.word('Month', 'en'), 'Month');
   assert.equal(sp.word('no word of the list', 'fr'), 'no word of the list');
+  assert.equal(sp.word('The hubs of a region', 'es'), 'Los centros de una región', 'found by the company\'s own word in English, given in its Spanish one');
+  let now = 'en';
+  const one = speaker({ now: () => now, words });
+  one.take(old.words, old.frames, old.notes);
+  one.said('Revenue total');
+  now = 'fr';
+  assert.equal(one.say('Revenue total'), 'Total Revenue');
 });
 
 test('the words of a part read later count from then on, and the app\'s list stands before what came earlier', () => {
