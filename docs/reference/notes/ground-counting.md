@@ -189,6 +189,62 @@ The program would cut rows 2 and 8 by itself, with bare names (`set`, `only`, `j
 About an hour and a half in one session, 31 December 2026. The nine pieces were written, cut and carried in the first half hour. The rest was proof.
 What cost most was too much at once: four check programs, three searches for questions and two browsers together put thirty programs on four processors, and one check was killed for want of memory.
 
+## Move 4 of 5 (step 41)
+
+Only what is new beside the three moves above. Ten whole files, about 2,300 lines.
+
+### What moved, and what stays
+
+| Row | Moved | Stays in the old folder, and why | Goes with |
+|---|---|---|---|
+| **4, 7, 8, 9**, `profile.js`, `datarules.js`, `widgets/ledger.js`, `widgets/columns.js` | By hand, whole | A few lines that make the piece and hang it: they hand in what has not moved (`exact.add`, `sources.header`, `ledger.did`, `exact.S`) | Nothing of the rows |
+| **1**, `pivot.js` | By hand: the working out, the fields over a list of lines, the lines as columns, the list's order | What is kept, cleaned (`clean`, `read`, `of`, `slots`, `merge`); the ready pivots (`ready`); a part moved between the boxes (`why`, `move`, `out`, `stand`); the names of a value and a field, which ask its tables | Steps 60 (the cleaners), 114 (Find) and 84 (the chart's forms) |
+| **2**, `judge.js` | By hand, with lines 460-644 that step 33 left: a rule asked, run, said and read | The rules cleaned (`clean`, `loose`, `cond`, `tree` and six more) | Step 59, the cleaners |
+| **3, 5, 6**, `masters.js`, `newer.js`, `filters.js` | By hand | What is kept, cleaned; of `masters.js` also changed (`take`, `accept`, `leave`, `add`) | Step 59, the cleaners |
+| **10**, `names.js` | By hand: what a name is and the order of names | What a tile hands to a downloaded file (`handed`, `mined`, `parts`, `telling`, `marked`) | Step 107, Hand on |
+
+The plan's `*.for-ground-values.js` and the other `*.for-….js` files were not made: what is left of the old file is that file, as `core.js` in step 57.
+
+### The refusals, and what answered each
+
+The program refused eight of the ten, and would have carried `profile.js` and `datarules.js` as they are, which ask what has not moved.
+
+- **"… is cut out of it first"** (1, 2, 3, 5, 6, 10): the cleaners are handed to the new rules as functions. Where a cleaner needs a rule of the moved half (`ends` in `filters.js`, `span` in `judge.js`), it takes it back from the made set. Neither side calls the other while it loads.
+- **"it sets or hangs something while the script loads"** (8, 9): the one line that hangs it stays, so the moment is the same and the door too.
+
+### What the next one has to know
+
+- **Seven pieces joined the made script of words their old file already asked for** (`pivot-said-sentences.js` and the like), as step 44 did. So no check needed a line to load them, and the page has no script more. The three others are made scripts inside a tag that was there.
+- **Words of `ground-words` are handed in, and only their types are brought in** (`import type * as Words`). Bringing in one word itself gave a letter of every made script of this part another name (`n` became `n2`): 15 scripts no row touched were others.
+- **`ledger.js` could not come back under its own name.** The canvas in a downloaded dashboard asks for the ledger and counts a small drawing where there is one; that file never had one. `bridge.mjs --check` was red, and right. The old line that hangs it stays, and the file goes without, as before.
+- **What stands between the marks of a downloaded file**: `profile.js` leaves out its card's half there, and `worded` with it, which the other half asks for an empty figure. So the old page stopped there in such a file ("worded is not defined"), and stops there now ("ask.worded is not a function"). It is handed in inside the marks.
+- **Never strict before**: `filters.js`, `pivot.js`, `ledger.js`, `columns.js`. Asked again with everything frozen, none answers otherwise: they write to what they made themselves.
+- **A new name for the bridge's list**: hang it once from a stand-in under the made script's name (`PORTAL.cutX = { … }`), `node tools/bridge.mjs --write`, take the stand-in away, put the carried file there, and write again. The list then grows by those names and nothing else.
+- **`names.js` remembers what it has read of a name, `ledger.js` its answers, `columns.js` its columns**: each is a maker asked once by the old line. Rows 6 and 9 of the moves above ask the page for the made set; they never make a second.
+
+### How it was proved
+
+- The TypeScript was made from the old lines by a program that puts types in; both sides without types, compared token by token: what differs is what is handed in, and nothing else.
+  Look at how often a difference counts, not only at what it says: `seen.add(` had become `seen.ask.add(`, and only the number (four places, not three) and the types showed it.
+- The old files and the new ones were asked the same made-up questions through one set of adapters (`test/handed-rules.ts`): 95,000 questions, no answer differs, also with everything frozen for the four that were not strict.
+- In a browser beside `main`, into the shadow roots: 138,141 elements, none different.
+
+### Which old checks need what
+
+| It loads | It needs too, before it |
+|---|---|
+| `names.js` | `names-value-named-ordered.js` |
+| `views/lib/widgets/ledger.js` | `views/lib/widgets-ledger-figure-asked-once.js`; run apart, with a `window`, where the check hands it a `PORTAL` that is not the page's |
+| `views/lib/widgets/columns.js` | `views/lib/widgets-columns-lines-added.js`, the same way |
+| `profile.js`, `pivot.js` where the words were left out, for nobody asked them | `profile-findings-facts-said.js`, `pivot-said-sentences.js` |
+
+- **29 of the 176 check programs were red**, most of them in the line that loads `names.js`. Those that look for a line in the text of an old file read the part's own file too.
+- **Right, and holding less**: @@LESS@@
+
+### The time it took
+
+@@TIME@@
+
 ## Since step 44: its made script holds a second part's piece
 
 `sources-columns-changes-headings.js` also hangs `workbookFormulas`, a workbook's formulas, which stand in `packages/ground-formulas`. One carried file of the bridge brings both in; this part knows nothing of the other.

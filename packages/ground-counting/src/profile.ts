@@ -2,7 +2,6 @@
 // Values in, values out. A profile is worked out when it is asked, never by itself: who asks keeps it for that list of rows.
 import type * as Words from '@madav-studio/ground-words';
 
-type Loose = Record<string, any>;
 // A table is plain values, and no row is copied: what a page from a file, a kept source and the reader's result have alike.
 export interface Table {
   rows: readonly any[];                                               // every row a list of cells
