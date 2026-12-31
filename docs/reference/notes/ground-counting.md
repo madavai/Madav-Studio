@@ -108,6 +108,8 @@ Only what is new beside the first move above and `docs/reference/notes/ground-fi
 
 - **`sources.js` asks for its rules while it loads**, so every check that loads it by itself is red at once, and none stays green with a piece missing.
 - **Three name it without its ending** (`"sources"` + `".js"`: `check-daycases`, `check-hourcases`, `check-keptorder`). A search for the file's name does not find them; running all of them does.
-- **They read the text alone, for no page, no store and no clock**: `check-notice`, `check-thennow`, `check-timeplay`, `check-sources` line 830. They stay green and hold less; each is given the part's own file (`packages/ground-counting/src/`), for a made script says `window` itself. `check-figures` line 46 looks there for two lines of `derive`.
+- **They read the text alone, and hold less without a word**: `check-notice`, `check-thennow`, `check-timeplay` (no page, no store, no clock), `check-beside` line 10, `check-sources` lines 425 and 830, `tests/test_sources.py` line 48, `tests/test_cells.py` lines 50, 62 and 110.
+  Each is whole again once it reads the part's own file too (`packages/ground-counting/src/`), never the made script: that one says `window` itself. `check-figures` line 46 looks for two lines of `derive`, and is red.
+  `packages/ground-counting/test/values-alone.test.ts` now holds every file of the part to it: no page, no store, no network, no clock, no chance.
 - **`tests/test_versions.py`** spells out the order of the scripts in `shell-versions`.
 - To try the lines without touching a check: copy `old-studio` outside the project, put them in there, and run the copy.
