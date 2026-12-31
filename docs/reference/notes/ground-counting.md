@@ -226,7 +226,7 @@ The program refused eight of the ten, and would have carried `profile.js` and `d
 
 - The TypeScript was made from the old lines by a program that puts types in; both sides without types, compared token by token: what differs is what is handed in, and nothing else.
   Look at how often a difference counts, not only at what it says: `seen.add(` had become `seen.ask.add(`, and only the number (four places, not three) and the types showed it.
-- The old files and the new ones were asked the same made-up questions through one set of adapters (`test/handed-rules.ts`): 95,000 questions, no answer differs, also with everything frozen for the four that were not strict.
+- The old files and the new ones were asked the same made-up questions through one set of adapters (`test/handed-rules.ts`): 125,000 questions, no answer differs, also with everything frozen for the four that were not strict.
 - In a browser beside `main`, into the shadow roots: 138,141 elements, none different.
 
 ### Which old checks need what
@@ -239,11 +239,14 @@ The program refused eight of the ten, and would have carried `profile.js` and `d
 | `profile.js`, `pivot.js` where the words were left out, for nobody asked them | `profile-findings-facts-said.js`, `pivot-said-sentences.js` |
 
 - **29 of the 176 check programs were red**, most of them in the line that loads `names.js`. Those that look for a line in the text of an old file read the part's own file too.
-- **Right, and holding less**: @@LESS@@
+- **Right, and holding less**: each forbids something in the text of a file that lines have left. Two kinds:
+  - "No page, no store, no clock" (`check-pivot`, `check-judge`, `check-masters`, `check-profile`, `check-newer`, `check-datarules`, `check-ledger`, `check-filters`): `test/values-alone.test.ts` reads every file of the part and sees it.
+  - What no other check sees: a rule written a second time instead of asked (`check-judge` 378, `check-masters` 26, `check-newer` 209, `check-datarules` 106), the word `kpiHost` (`check-filters` 9), a formula engine in the profile (`test_cells.py` 51), and the eleven files that read the whole chart engine as one text.
 
 ### The time it took
 
-@@TIME@@
+About two and a half hours in one session: a quarter of an hour to read, half an hour for the ten files in TypeScript, a quarter for the leftovers, the bridge and the page, half an hour for the questions and the kept tests, and an hour of waiting for old checks, counts and the walk.
+Run the long rounds one after the other: three at once made each three times as slow, and one check that holds a time went red.
 
 ## Since step 44: its made script holds a second part's piece
 
