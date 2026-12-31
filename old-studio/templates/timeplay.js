@@ -24,40 +24,16 @@
   "use strict";
   var G = typeof window !== "undefined" ? window : globalThis;
   G.PORTAL = G.PORTAL || {};
-  var SPEEDS = [0.5, 1, 2, 3], S0 = 1, MK = /^\d{4}-\d{2}$/, MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  var KEYS = { k: "play", r: "replay", ",": "back", ".": "fwd", j: "jump", t: "bar" };
-  function isObj(v) { return !!v && typeof v === "object" && !Array.isArray(v); }
-  function clean(tp) {
-    if (tp === 1 || tp === true) return {}; if (!isObj(tp)) return null;
-    var s = +tp.s; return SPEEDS.indexOf(s) >= 0 && s !== S0 ? { s: s } : {};
-  }
-  function secs(tp) { var c = clean(tp); return c && c.s ? c.s : S0; }
-  function months(list) { return (Array.isArray(list) ? list : []).map(String).filter(function (m) { return MK.test(m); }).sort().filter(function (m, i, a) { return a.indexOf(m) === i; }); }
-  function name(m) { m = String(m || ""); return MK.test(m) ? (MON[+m.slice(5) - 1] || m.slice(5)) + " " + m.slice(0, 4) : m; }
-  function frame(M, i, w) {
-    if (!Array.isArray(M) || !M.length || i == null || !isFinite(+i)) return null;
-    var j = Math.max(0, Math.min(M.length - 1, Math.round(+i)));
-    return w === "one" ? [M[j]] : M.slice(0, j + 1);
-  }
-  function place(M, m) {
-    if (!Array.isArray(M) || !M.length || typeof m !== "string" || !MK.test(m)) return null;
-    var at = 0; for (var i = 0; i < M.length; i++) if (M[i] <= m) at = i; return at;
-  }
-  function next(st, act, n, v) {
-    st = isObj(st) ? st : {}; n = Math.max(0, Math.round(+n || 0));
-    if (n < 1) return { i: null, on: false };
-    var last = n - 1, i = st.i == null || !isFinite(+st.i) ? null : Math.max(0, Math.min(last, Math.round(+st.i))), on = !!st.on;
-    if (act === "play") { if (on) return { i: i, on: false }; return { i: i == null || i >= last ? 0 : i, on: n > 1 }; }
-    if (act === "pause") return { i: i, on: false };
-    if (act === "replay") return { i: 0, on: n > 1 };
-    if (act === "back") return { i: Math.max(0, (i == null ? last : i) - 1), on: false };
-    if (act === "fwd") return { i: i == null ? last : Math.min(last, i + 1), on: false };
-    if (act === "jump") return { i: isFinite(+v) && v !== null && v !== "" ? Math.max(0, Math.min(last, Math.round(+v))) : i, on: false };
-    if (act === "all") return { i: null, on: false };
-    if (act === "tick") { if (!on) return { i: i, on: false }; if (i == null) return { i: 0, on: n > 1 }; if (i >= last) return { i: last, on: false }; return { i: i + 1, on: i + 1 < last }; }
-    return { i: i, on: on };
-  }
-  function keyOf(key) { var k = typeof key === "string" && key.length === 1 ? key.toLowerCase() : ""; return KEYS[k] || ""; }
+  // the rules stand in timeplay-months-frame-shows.js (step 39), reached through the bridge
+  var SPEEDS = G.PORTAL.cutTimeplayMonthsFrameShows.PLAY_SPEEDS, S0 = G.PORTAL.cutTimeplayMonthsFrameShows.PLAY_USUAL, KEYS = G.PORTAL.cutTimeplayMonthsFrameShows.PLAY_KEYS;
+  function clean(tp) { return G.PORTAL.cutTimeplayMonthsFrameShows.playClean.apply(this, arguments); }
+  function secs(tp) { return G.PORTAL.cutTimeplayMonthsFrameShows.playSecs.apply(this, arguments); }
+  function months(list) { return G.PORTAL.cutTimeplayMonthsFrameShows.playMonths.apply(this, arguments); }
+  function name(m) { return G.PORTAL.cutTimeplayMonthsFrameShows.playName.apply(this, arguments); }
+  function frame(M, i, w) { return G.PORTAL.cutTimeplayMonthsFrameShows.playFrame.apply(this, arguments); }
+  function place(M, m) { return G.PORTAL.cutTimeplayMonthsFrameShows.playPlace.apply(this, arguments); }
+  function next(st, act, n, v) { return G.PORTAL.cutTimeplayMonthsFrameShows.playNext.apply(this, arguments); }
+  function keyOf(key) { return G.PORTAL.cutTimeplayMonthsFrameShows.playKeyOf.apply(this, arguments); }
 
   // ---- the drawing
   // a runner: the remote's rule on a clock. o: { n() how many months, s() seconds a month, put(i) the frame drawn (null: every month),

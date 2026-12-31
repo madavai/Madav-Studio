@@ -102,7 +102,7 @@ class FileFormulas(unittest.TestCase):
         self.assertGreaterEqual(len(lines), 22)
         for why in ("fn:", "name:", "sheet", "cell", "column", "read"):
             self.assertTrue(any(str(l[3]).startswith(why) for l in lines), why)
-        src = code(read("templates", "sources.js"))
+        src = code(read("templates", "sources.js") + read("..", "packages", "ground-counting", "src", "sources-columns-changes-headings.ts"))
         self.assertEqual(len(re.findall(r"\bF\.come\(", src)), 1)      # the one place a file's formula is said anew
         shell = code(read("templates", "shell", "documents.js"))
         # (step WB1b) every sheet of a workbook at once: `pgFormulasAll` alone asks the rules, once for the sheets kept as they are (with the workbook round them), once for a table made of one
@@ -139,7 +139,7 @@ class BetweenSheets(unittest.TestCase):
         self.assertGreaterEqual(len(between["lines"]), 44)
         for why in ("sheet:", "sheet", "circle", "name:", "cell", "read", "part:", "fn:"):
             self.assertTrue(any(str(l[3]) == why or (why.endswith(":") and str(l[3]).startswith(why)) for l in between["lines"]), why)
-        src = code(read("templates", "sources.js"))
+        src = code(read("templates", "sources.js") + read("..", "packages", "ground-counting", "src", "sources-columns-changes-headings.ts"))
         self.assertEqual(len(re.findall(r"function formulasAll\(", src)), 1)
         self.assertIn("tabs: o.tabs", src)      # a tab its own source's tabs read stays a draft: the one rule of what draws on a source is told the tabs
         cells = code(read("templates", "cells.js"))

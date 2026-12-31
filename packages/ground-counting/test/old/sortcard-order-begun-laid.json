@@ -1,0 +1,23 @@
+{
+  "orderBegin": [
+    [[["sun","sat","fri","thu","wed","tue","mon"]],["mon","tue","wed","thu","fri","sat","sun"]],
+    [[["dec","nov","oct","sep","aug","jul","jun","may","apr","mar","feb","jan"]],["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"]],
+    [[["Sunday","Saturday","Friday","Thursday","Wednesday","Tuesday","Monday"]],["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"]],
+    [[["December","November","October","September","August","July","June","May","April","March","February","January"]],["January","February","March","April","May","June","July","August","September","October","November","December"]],
+    [[["dimanche","samedi","vendredi","jeudi","mercredi","mardi","lundi"]],["lundi","mardi","mercredi","jeudi","vendredi","samedi","dimanche"]],
+    [[["décembre","novembre","octobre","septembre","août","juillet","juin","mai","avril","mars","février","janvier"]],["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"]],
+    [[["domingo","sábado","viernes","jueves","miércoles","martes","lunes"]],["lunes","martes","miércoles","jueves","viernes","sábado","domingo"]],
+    [[["diciembre","noviembre","octubre","septiembre","agosto","julio","junio","mayo","abril","marzo","febrero","enero"]],["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"]],
+    [[["julio","noviembre","febrero.","octubre","enero","MAYO"]],["enero","febrero.","MAYO","julio","octubre","noviembre"]],
+    [[["Tuesday.","Friday"]],["Tuesday.","Friday"]],
+    [[["","m.on","Spain","April"]],["April","Spain","m.on"]],
+    [[["","Wed.","s.un","tue"]],["Wed.","s.un","tue"]]
+  ],
+  "orderLaid": [
+    [[["sábado","viernes","lunes","martes","jueves","Sat","Août"],["Sat","Août","Wed.","s.un","tue"]],{"list":["Sat","Août","Wed.","s.un","tue"],"fresh":["Wed.","s.un","tue"]}]
+  ],
+  "orderKept": [
+    [[["mardi","jeudi","MERCREDI","dimanche"],["marzo","enero","febrero","agosto","septiembre","noviembre","diciembre","octubre","abril","junio","MAYO","julio"]],["marzo","enero","febrero","agosto","septiembre","noviembre","diciembre","octubre","abril","junio","MAYO","julio","mardi","jeudi","MERCREDI","dimanche"]],
+    [[["b",""],["martes"," domingo","sábado","jueves","viernes"]],["martes"," domingo","sábado","jueves","viernes","b",""]]
+  ]
+}
