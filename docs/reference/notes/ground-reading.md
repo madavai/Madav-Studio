@@ -43,7 +43,7 @@ The links and the workbook's language look at the same object, `AT`: while the l
 ## How it was proved
 
 - The TypeScript was made from the old lines by a program that adds types alone. Types and notes off on both sides: what differs is what is handed in, and two names that begin as nothing at all where they began as `null`; one place reads them, and asks only whether they are there.
-- Old and new canvas beside each other, each whole, in a box with the clock held still: 940,000 made-up questions, no answer differs. A fault laid in first was seen.
+- Old and new canvas beside each other, each whole, in a box with the clock held still: 1,019,482 made-up questions, no answer differs. A fault laid in first was seen.
 - **The kept questions were chosen by breaking one place at a time**, with the real engine for the formulas. Made-up inputs pass over lists of words (which elements are left out, which endings a file has) and over a workbook that names another sheet: those were written by hand.
 - **A small workbook whose days begin in January proves little**: where nothing is read, a day of nothing is January too. It begins in February.
 - The limits (400 KB, 60 slides, 4,000 points) have a test by hand, each at the limit and one past it (`test/limits.test.ts`).
