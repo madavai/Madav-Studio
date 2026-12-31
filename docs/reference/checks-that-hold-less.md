@@ -43,7 +43,6 @@ The others that stood here were made whole by step 309 (decision 87) and by the 
 | `old-studio/tests/test_portal.py` | That nothing opens a new tab of the browser: the moved speaker is not looked through. | Step 37 | When the rest of the shell has moved and the check reads `packages/ground-words/src/speak.ts` too. | Step 145 |
 | `old-studio/tests/test_presenting.py` | That the show moves by the one rule of touch, and keeps no rest and no spotlight of its own: the show's moved words are not looked through. | Step 37 | When the rest of the show has moved and the check reads `packages/ground-words/src/present-words.ts` too. | Step 127 |
 | `old-studio/tests/test_rails.py` | That the chart's engine makes no rail of its own: what asks a figure once and the lines as columns are not looked through. | Step 41 | Line 101 also read `ledger.ts` and `columns.ts` of `packages/ground-counting/src/`, and their made scripts `widgets-ledger-figure-asked-once.js` and `widgets-columns-lines-added.js` of `old-studio/templates/views/lib/`. | Step 42 |
-| `old-studio/tests/test_shrink.py` | That every script of the page can be made short: a made script is let through and stays long. Read and measured, no fault laid in. | Step 30, and every move since | When the page builder that shortens is written again, or it follows a made script. | Step 165 |
 | `old-studio/tests/test_slice.py` | That the show has no second rule for how a dashboard is laid: the show's moved words are not looked through. | Step 37 | When the rest of the show has moved and the check reads `packages/ground-words/src/present-words.ts` too. | Step 127 |
 | `old-studio/tests/test_slice.py` | That an older way to finish a chart stays deleted: what asks a figure once and the lines as columns are not looked through. | Step 41 | Line 78 also read `ledger.ts` and `columns.ts` of `packages/ground-counting/src/`, and their made scripts `widgets-ledger-figure-asked-once.js` and `widgets-columns-lines-added.js` of `old-studio/templates/views/lib/`. | Step 42 |
 | `old-studio/tests/test_tables.py` | That the chart's engine has no second rule of a drawn table: what asks a figure once and the lines as columns are not looked through. | Step 41 | Lines 26 and 55 also read `ledger.ts` and `columns.ts` of `packages/ground-counting/src/`, and their made scripts `widgets-ledger-figure-asked-once.js` and `widgets-columns-lines-added.js` of `old-studio/templates/views/lib/`. | Step 42 |
@@ -56,6 +55,8 @@ Where a check looks for `var`, a `=`, a word between quotes, `new Set()`, an ind
 The other way round, a made script writes `€` as `\u20AC` and sets a short function on several lines. So a check for a sign, or for a line as it is written, reads the part's file too.
 The step of a row of the shell or the show follows the decision of the reviewer of step 37 (31 December 2026): whole when the rest has moved. No step says it yet: who builds step 127 or step 145 looks here.
 
+Since step 310 a made script writes an arrow as `function(x) { return … }`, `const` as `var` and a text with places in it as `"a".concat(b)`: a search for `=>` or a backtick, or one that stops at a brace, sees less in it than in the part's file.
+
 ## Held by another check now
 
 These old checks look at less too, and the fault is seen elsewhere. They are not counted.
@@ -65,7 +66,7 @@ These old checks look at less too, and the fault is seen elsewhere. They are not
 | `check-board.mjs`, `check-datarules.mjs`, `check-fhow.mjs`, `check-figs.mjs`, `check-filters.mjs`, `check-handle.mjs`, `check-judge.mjs`, `check-masters.mjs`, `check-newer.mjs`, `check-pivot.mjs`, `check-profile.mjs` | That the piece asks for no page, no store, no clock and no chance: they read the old file alone (for the word `kpiHost`, `check-filters.mjs` is whole again since step 309) | 32 and 33 | `packages/ground-words/test/values-alone.test.ts` |
 | `test_cells.py`, lines 136, 227 and 287 | That the picks of a formula ask for no store, that the sheet asks late for its neighbours, and that the table's rules stand once | 33 and 43 | The same test of the words, `packages/ground-sheet/test/cells-table-rules.test.ts` (no page, no shared name), and `test_core_engine.py` |
 | `check-history.mjs`, `test_cards.py`, `test_menu.py`, `test_optrows.py` line 39 | A second stack of Undo, a second rule of a look (`boxStyle`, `lookRead`, `lookWrite`), a second list of themes (`thDrop`), a list of a chart's forms of its own (`wg-fpop`) | 30, 34, 37 and 39 | `test_core_engine.py`, which reads the made scripts |
-| `test_frame.py`, its old names (`portal.studio` and the others) | That they stay deleted from the moved pieces | 34, 37, 39 and 44 | The same file's check of the built page |
+| `test_shrink.py` | That every script of the page can be made short: a made script is let through | 30, and every move since | `apps/bridge/test/shortened.test.ts`, red for a made script that stays long and is not on its short list (step 310, planted) |
 | `test_chartforms.py`, line 32 | That the map's rules ask for no store, no page and no clock | 40 | `packages/ground-counting/test/values-alone.test.ts` |
 
 ## Seen whole again
@@ -84,6 +85,7 @@ Named before as holding less, and looked at again on 31 December 2026:
 | `test_blocks.py`, `check-dive.mjs` | 38 | planted |
 | `check-exact.mjs` | 31 | planted: for the lines of step 31; for step 34 see below |
 | `test_names.py` | 37 | planted: it reads every file of `packages/*/src/` |
+| `test_frame.py` for its old names | 310 | planted |
 
 ### Made whole by step 309
 
@@ -149,4 +151,4 @@ On 31 December 2026, by a session that built none of the moves, on `main` at `8d
 - Checks that run for minutes: `check-profile`, `check-totalacts`, `check-twice`, `check-fictional`, `test_panel_pages`, `test_twotables`.
 - Checks that need a browser, no fault laid in: `check-chooser`, `check-direct`, `check-endless`, `check-fileslow`, `check-headdraw`, `check-late`, `check-names`, `check-objects`, `check-ownwords`, `check-records`, `check-says`, `check-split`, `check-tilekeys`, `check-twotabs`, `check-win`, `check-workbook`.
 - Only read: `check-headfigs`, `check-headrow`, `check-kindpressed`, `check-nextfile`, `check-srctabs`.
-- `test_shrink`: read and measured, no fault laid in.
+- `test_shrink`: read and measured, no fault laid in; since step 310 held by `apps/bridge/test/shortened.test.ts`.
