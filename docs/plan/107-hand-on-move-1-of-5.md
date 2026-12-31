@@ -23,7 +23,7 @@ The move list:
    Put into `packages/tool-hand-on/src/sections-file-foot-band.ts`.
 6. Take `old-studio/templates/editor/tabletools.for-tool-hand-on.js`: as a file. Step 77 cut it out of `tabletools.js` (lines 229-237 of that file as it was read).
    Put into `packages/tool-hand-on/src/tabletools-file.ts`.
-7. Take what is left of `old-studio/templates/fpicks.js`: a formula written into a file (`fmOut`, `fmDayed`, `fileMeta` and what they ask). Step 45 left it there and made no file of its own for it.
+7. Take `old-studio/templates/fpicks.js`: what is left of it, a formula written into a file (`fmOut`, `fmDayed`, `fileMeta` and what they ask). Step 45 left it there and made no file of its own for it.
    Put into `packages/tool-hand-on/src/fpicks-formula-written-file.ts`.
    This file changed after it was read: find the stretch by what it does, not by the line numbers.
 8. Take `old-studio/templates/motion.js`, lines 320-382 (about 63 lines): finished, for a file. Step 90 took stretches out of this file before: the lines are those of the file as it was read.
