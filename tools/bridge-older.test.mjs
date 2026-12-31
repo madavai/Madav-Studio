@@ -84,6 +84,8 @@ test('a name that would meet another of its name in the function it lands in is 
     refused(body, /"n" is made twice in one function/);
   }
   refused('  try { throw 1; } catch (n) { { const n = 2; } return n; }', /"n" is made twice in one function/);
+  refused('  { const n = 2; }\n  { function n() {} n(); }', /"n" is made twice in one function/);
+  refused('  { const n = 2; }\n  try { throw 1; } catch (n) { return n; }', /"n" is made twice in one function/);
 });
 
 test('a name that is another one outside its block is refused', () => {
@@ -119,10 +121,10 @@ test('whatever there is no rule for is refused: nothing is passed over', () => {
 });
 
 test('two texts are one program whatever their inner names are, and a wrong shortening is seen', () => {
-  const long = whole('  var first = 1, second = 2;\n  function add(one, other) { return one + other + second; }\n  return { add: add, sum: add(first, second), page: window };');
-  const short = '(function(){"use strict";var a=1,b=2;function c(a,d){return a+d+b}return{add:c,sum:c(a,b),page:window}})()';
+  const long = whole('  var first = 1, second = 2;\n  function add(one, other) { return one + other + second; }\n  first++;\n  return { add: add, sum: add(first, second), page: window };');
+  const short = '(function(){"use strict";var a=1,b=2;function c(a,d){return a+d+b}a++;return{add:c,sum:c(a,b),page:window}})()';
   assert.equal(program(short), program(long));
-  for (const [why, from, to] of [['one name for two', 'c(a,d){return a+d+b}', 'c(a,b){return a+b+b}'], ['two names crossed', 'c(a,b),', 'c(b,a),'], ['a property renamed', 'add:c', 'a:c'], ['a name of the page renamed', 'window', 'w'], ['a sign lost', 'a+d+b', 'a-d+b'], ['a figure changed', 'a=1', 'a=3'], ['a line left out', '"use strict";', '']]) {
+  for (const [why, from, to] of [['one name for two', 'c(a,d){return a+d+b}', 'c(a,b){return a+b+b}'], ['two names crossed', 'c(a,b),', 'c(b,a),'], ['a property renamed', 'add:c', 'a:c'], ['a name of the page renamed', 'window', 'w'], ['a sign changed', 'a+d+b', 'a-d+b'], ['counted down, not up', 'a++', 'a--'], ['a figure changed', 'a=1', 'a=3'], ['a line left out', '"use strict";', '']]) {
     assert.ok(short.includes(from));
     assert.notEqual(program(short.replace(from, to)), program(long), why);
   }
