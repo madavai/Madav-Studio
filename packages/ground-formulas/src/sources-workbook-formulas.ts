@@ -14,8 +14,8 @@ export interface StoodAt {
   at: number[]; head: number; cols: number[]; n: number; m: number; own?: unknown;      // the sheet's row of each row of the table and of its headings, the sheet's column of each of its columns, and the sheet's size
   words(row: number, column: number): unknown; was(row: number, column: number): any; nf?(row: number, column: number): Loose | null | undefined;      // what a cell shows, what it answers, its form
 }
-export interface Engine {
-  come?(text: string, o: Loose): Loose; tongues?(sheets: Loose[]): Loose[]; ready?(now?: boolean): Promise<unknown>; dayNames?(formula: unknown): unknown;
+export interface Engine {                                            // what may be missing on a page is looked for before it is asked, `come` too
+  come(text: string, o: Loose): Loose; tongues?(sheets: Loose[]): Loose[]; ready?(now?: boolean): Promise<unknown>; dayNames?(formula: unknown): unknown;
   born(): unknown; later(text: string): unknown; shift(formula: string, rows: number, columns: number): string; fars(formula: string): any[][]; before(formula: string): unknown;
   moved(formula: string, rows: unknown, columns: unknown, lastRow: number, lastColumn: number): string; lex(formula: string): Loose[] | null | undefined; here(formula: string, now: string, at: number[]): string | null | undefined;
 }
@@ -60,7 +60,7 @@ export function workbookFormulas(ask: WorkbookAsk) {
       if (!Array.isArray(q)) return; var t = q[2], si = q[3], m;
       if (si != null) { if (typeof t === "string") first[si] = { r: q[0], c: q[1], t: t }; else { m = first[si]; t = m ? F.shift("=" + m.t.replace(/^=/, ""), q[0] - m.r, q[1] - m.c) : null; } }
       var r = o.row(q[0]), c = o.col(q[1]); if (r < (whole ? 0 : 1) || c < 0 || typeof t !== "string" || !t) return;      // a cell the table does not hold (a total under it, a title over it): none of its formulas
-      o.at = [q[0], q[1], r, c]; o.names = false; o.asks = []; var big = Array.isArray(q[4]) ? q[4] : null; o.arr = q[4] ? 1 : 0; var x: Loose = q[4] === 1 || q[4] === true ? { fm: ("=" + t.replace(/^=/, "")).slice(0, 2000), ff: 1, why: "array" } : F.come!(t, o); if (!x.ff && day(c)) x = { fm: x.fm, ff: 1, why: "day" };
+      o.at = [q[0], q[1], r, c]; o.names = false; o.asks = []; var big = Array.isArray(q[4]) ? q[4] : null; o.arr = q[4] ? 1 : 0; var x: Loose = q[4] === 1 || q[4] === true ? { fm: ("=" + t.replace(/^=/, "")).slice(0, 2000), ff: 1, why: "array" } : F.come(t, o); if (!x.ff && day(c)) x = { fm: x.fm, ff: 1, why: "day" };
       if (!x.ff && F.later(x.fm) && Math.abs(Number(o.text(r, c))) > 1e15) x = { fm: x.fm, ff: 1, why: "big" };      // an answer beyond what a cell here holds to its last digit (FACT(20)): the file's figure stays, with its reason, as before the function was known
       if (!x.ff && o.names && (tg.id === "?" || (tg.still || []).indexOf(q[1]) >= 0)) x = { fm: x.fm, ff: 1, why: tg.why || "tongue" };
       if ((q[4] === 2 || big) && !x.ff && x.fm.indexOf("'#") >= 0) x = { fm: ("=" + t.replace(/^=/, "")).slice(0, 2000), ff: 1, why: "array1" };      // an array formula of one cell that reads another sheet kept the file's figure before it could be read, and keeps it: the engine works no array out over another sheet's cells      // an array over several cells is worked out by the file alone      // the month's column shows months: a day worked out there waits for the day itself to be kept

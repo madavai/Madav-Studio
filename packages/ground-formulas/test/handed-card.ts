@@ -13,7 +13,7 @@ export interface CardGiven {
 export function handed(g: CardGiven) {
   const sheet = { rows: g.sheet, own: 'me' }, asked: unknown[] = [], raw = (r: number, c: number) => g.sheet[r]?.[c] ?? '';
   const place: Place = { cur: () => g.cur, shows: (r, c) => g.sheet[r]?.[c] ?? null, room: g.room, head: g.head, ...(g.sheetless ? {} : { sheet: () => sheet }) };
-  const hand: InHand = { vals: g.vals, every: !!g.every, said: !!g.said };
+  const hand: InHand = { card: g.card?.k ?? '', vals: g.vals, every: !!g.every, said: !!g.said };
   const headings: HeadingFormula = {
     refs, others: (own, heads) => { asked.push([own, heads ?? null]); return g.far ?? []; }, colAZ: AZ, addr, nameOf: (b) => (b.all ? `all ${b.all} ${b.c0}` : `${addr(b.r0, b.c0)}:${addr(b.r1, b.c1)}`), fixed: (t) => (/^\$/.test(t) ? t : `$${t.replace(':', ':$')}`),
     letter: (k, all, c, r, first) => (k === 'mine' || k === 'run' ? [k, all, c, r, first].join() : undefined), lit: (w) => JSON.stringify(w), farListed: (far, key) => [[`${far} ${key}`, 2], ['', 1]],
@@ -27,9 +27,9 @@ export function handed(g: CardGiven) {
   const tnum = (w: unknown) => w !== '' && !isNaN(Number(w));
   const onSheet: HeadingCells = { tables: (_s, head) => (head ? g.tables : g.tables.map((t) => ({ ...t }))), listed: (_s, c, a, b) => { const n = new Map<string, number>(); for (let r = a; r <= b; r++) n.set(raw(r, c), (n.get(raw(r, c)) ?? 0) + 1); return [...n]; }, tnum };
   const trying: TryingFormula = {
-    home: (t) => t.replace('Prices!', ''), farAt: (t) => { const m = /^far:(\w+):/.exec(String(t)); return !m ? null : m[1] === 'gone' ? 'gone' : { vals: [1, 2, 3] }; }, fixed: headings.fixed, refs, addr, shown: (t) => `<${t}>`, day: (w) => /^\d{4}-/.test(w), wide: (t) => /FILL/.test(t),
+    home: (t) => t.replace('Prices!', ''), farAt: (t) => { const m = /^far:(\w+):/.exec(String(t)); return !m ? null : m[1] === 'gone' ? 'gone' : { vals: { length: m[1] === 'Long' ? 20000 : m[1] === 'Nearly' ? 19999 : 3 } }; }, fixed: headings.fixed, refs, addr, shown: (t) => `<${t}>`, day: (w) => /^\d{4}-/.test(w), wide: (t) => /FILL/.test(t),
     shift: (t, r) => t.replace(/(\$?[A-Z])(\d+)/g, (_m, c, n) => c + (+n + r)), write: (p) => `=${p.k}(${p.vals.join(';')})`,
-    rise: (t, row, from, to, first, o) => { asked.push(['rise', t, row, from, to, first, o.own, [0, 1, 2].map((r) => [0, 1, 2, 9].map((c) => o.words(r, c))), o.next(from), ['5', 'x', '2026-01', 'true'].map(o.figure), o.ask('=T1', from, 'cells')]); return g.rise as never; },
+    rise: (t, row, from, to, first, o) => { asked.push(['rise', t, row, from, to, first, o.own, [0, 1, 2].map((r) => [0, 1, 2, 9].map((c) => o.words(r, c))), o.next(from), ['5', 'x', '2026-01', 'true', ' FALSE ', 'x true', 'false x', 'TRUEFALSE'].map(o.figure), o.ask('=T1', from, 'cells')]); return g.rise as never; },
   };
   const tried: TryingCells = {
     trial: (_s, t, r, c, form, cells) => { asked.push([t, r, c, form ?? null, cells ?? null]); return /BIG/.test(t) ? { box: [3, 1], t: 'b' } : /NO/.test(t) ? { no: { size: [2, 1] }, t: '' } : /BAD/.test(t) ? { t: '#N/A', v: { e: '#N/A' } } : { t: `${t}@${r},${c}`, v: r }; },
@@ -41,7 +41,7 @@ export function handed(g: CardGiven) {
   return {
     sheet, asked, hand, waits,
     heads: { place, hand, card: () => g.card, say, big, formula: () => headings, cells: () => onSheet, header: (t: unknown) => String(t).toLowerCase().trim() },
-    rows: { place, hand, card: () => g.card, say, big, typing: () => g.typing ?? null, text: () => (g.vals.includes('') ? '' : `=${g.card?.k}(${g.vals.join(';')})`), form: (t: string) => (/share/.test(t) ? 'pct' : null), box: (t: unknown) => box(String(t)), formula: () => trying, cells: () => tried, later: (go: () => void) => { waits.push(go); }, again: () => { asked.push('again'); } },
+    rows: { place, hand, card: () => g.card, say, big, typing: () => g.typing ?? null, text: () => (hand.vals.includes('') ? '' : `=${g.card?.k}(${hand.vals.join(';')})`), form: (t: string) => (/share/.test(t) ? 'pct' : null), box: (t: unknown) => box(String(t)), formula: () => trying, cells: () => tried, later: (go: () => void) => { waits.push(go); }, again: () => { asked.push('again'); } },
   };
 }
 const plain = (v: unknown) => JSON.parse(JSON.stringify(v ?? null));

@@ -1,8 +1,9 @@
 // Every piece answers as the old Studio's own lines did, question by question: the questions were chosen by breaking the piece at one place at a time.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { columnWorks, digits, formulaTyped, livingFigures, typed, typedChanges, workbookFormulas } from '../src/index.ts';
+import { cardFirstRows, cardHeadings, columnWorks, digits, formulaTyped, livingFigures, typed, typedChanges, workbookFormulas } from '../src/index.ts';
 import { book, bookByValues } from './handed-book.ts';
+import { cardByValues, handed, type CardGiven } from './handed-card.ts';
 import { cellRules, formulaTypedByValues, living, livingByValues, sheet, typedByValues, worksByValues } from './handed.ts';
 import { asBefore } from './old-answers.ts';
 
@@ -12,6 +13,17 @@ test("a sheet's typed changes are written and done again as before", async () =>
 test('a formula typed into a cell, and what is said of it, are as before', async () => { assert.ok(await asBefore('tabletools-formula-typed-said', formulaTypedByValues(formulaTyped(cellRules))) > 40); });
 test("a workbook's formulas come in, are said anew and are told as before", async () => { assert.ok(await asBefore('sources-workbook-formulas', bookByValues(workbookFormulas)) > 200); });
 
+test("a formula's card offers the headings and values, takes a click, and tries the first rows as before", async () => { assert.ok(await asBefore('fcard-headings-first-rows', cardByValues(cardHeadings, cardFirstRows)) > 150); });
+test('a long count goes on by itself, tells the place once, and is given up when the formula is another one', () => {
+  const g: CardGiven = { sheet: [['Country', 'Sales', '', '', 'Country', 'Price'], ['Italy', '1', '', '', 'Italy', '2'], ['Peru', '3', '', '', 'Peru', '4']], cur: { r: 1, c: 3, text: '' }, found: [1, 1, 2],
+    tables: [{ r: 0, a: 1, b: 2, c0: 0, c1: 2, heads: ['Country', 'Sales', ''], keys: [], figs: [] }, { r: 0, a: 1, b: 2, c0: 4, c1: 5, heads: ['Country', 'Price'], keys: [], figs: [] }],
+    card: { k: 'find', parts: [{ k: 'col' }, { k: 'col', of: 0 }, { k: 'mine', of: 1 }, { k: 'else', list: ['Not found'] }] }, vals: ['$F$2:$F$3', '$E$2:$E$3', 'A2', '""'] };
+  const h = handed(g), rows = cardFirstRows({ ...h.rows, headings: cardHeadings(h.heads) }), told = () => h.asked.filter((x) => x === 'again').length;
+  assert.equal(rows.found(), 'Counting\u2026'); h.waits.shift()!(); assert.equal(told(), 0); h.waits.shift()!(); assert.equal(told(), 1);
+  assert.equal(rows.found(), 'Found for 1 row, not for 1.'); assert.equal(h.waits.length, 0);
+  h.hand.vals = ['$F$2:$F$3', '$E$2:$E$3', 'A2', '"Not found"']; assert.equal(rows.found(), 'Counting\u2026');
+  h.hand.vals = ['$F$2:$F$3', '$E$2:$E$3', 'B2', '""']; rows.found(); const waiting = h.waits.length; h.waits.shift()!(); assert.equal(h.waits.length, waiting - 1); assert.equal(told(), 1);
+});
 test('a long column waits after every 20,000 rows, and gives an answer for each', async () => {
   for (const [n, waits] of [[19999, 0], [20000, 0], [20001, 1], [40000, 1], [40001, 2]] as const) {
     const [out, calc, waited] = await worksByValues(digits, columnWorks).works({ rows: Array(n).fill([1]), data: { a: Array(n).fill(3) }, calc: [{ id: '1', name: 'Twice', kind: 'fm', fm: '={a}*2' }] });
