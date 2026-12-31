@@ -51,6 +51,8 @@ Step 307 stays Building after its merge: its count of "cut" names cannot go down
 - Pull request 115, step 35 to step 37: each step signed on `4b72aae` for the moved work (written on the steps, with "Rows that stay"), not passed yet for four gaps.
   The reviewer posts the "Check behind" comment (20 files, `check-served.js` for the walk's block SF2 among them) and sends the worker its lines; the worker pushes once and sends the head; the reviewer signs that push.
   At its merge: the three steps become Done. One nudge counts 29,773 on it, 227 under the ceiling. It and pull request 110 both change `check-core.mjs`, `check-register.mjs` and `check-working.mjs`: whichever merges second joins them by hand.
+  The rows of `shell/speak.js` and `shell-words.js` in `where-every-file-goes.md` name `apps/studio` as their home: the reviewer's advice, in no decision; the coordinator confirms it against the plan's rows of the shell, or asks the owner.
+  Pull request 116 is at `9e08a8e` with the reviewer's 27 lines in ten files; its reviewer looks at that difference.
   For the coordinator after it: no step takes what is left of `shell/speak.js` nor the new `shell-words.js` (the reviewer advises two rows on the last move of the shell); `how-the-move-goes.md`, lines 141, 217 and 219, still describe `languages.js` and `speak.js` as they were.
 - Pull request 116, step 43's second cut: passed and signed on `b87775b` (its step, "Tried"). The reviewer posts the "Check behind" comment and sends the worker (`session_01R7sWUNKmALsXTPbLFcXor9`) its lines;
   the worker applies them, pushes once and sends the head; the reviewer looks at the difference; merge when GitHub is green.
