@@ -105,10 +105,10 @@ The step of a row of the shell or the show follows the decision of the reviewer 
 
 ## The lines for the one small step
 
-43 checks, 73 places, as they stand on `main` at `9ba9b29`. Every path stands in `old-studio/`. In the line named, the words after `-` become the words after `+`; nothing else changes. This part goes with its rows.
+40 checks, 68 places, as they stand on `main` at `9ba9b29`. Every path stands in `old-studio/`. In the line named, the words after `-` become the words after `+`; nothing else changes. This part goes with its rows.
 Tried on 31 December 2026 by step 309, through the bridge and with the page built: with the fault laid in, the check as it is stays green, and with its new line it is red; with the new lines and no fault it is green, with `main`'s count.
 No line of a check is changed before the reviewer of step 309 has decided it. Which lines are written otherwise than they were tried in step 306, and why, stands in the pull request of step 309.
-`test_twice.py`, `test_merged.py`, `test_keptorder.py` and line 125 of `test_cells.py` wait for the third cut of step 43, which changes them too.
+Not here: `test_twice.py`, `test_merged.py`, `test_keptorder.py`, line 125 of `test_cells.py` and line 43 of `test_canvas.py`. The third cut of step 43 brings their lines.
 
 ```diff
 tools/check-datarules.mjs:17
@@ -179,9 +179,6 @@ tests/test_canvas.py:39
 tests/test_canvas.py:40
 - (TEMPLATES / "brand.js").read_text(encoding="utf-8")
 + (TEMPLATES / "brand.js").read_text(encoding="utf-8") + (ROOT.parent / "packages" / "ground-words" / "src" / "brand-names-words-colours.ts").read_text(encoding="utf-8")
-tests/test_canvas.py:43
-- \bvar %s = 
-+ \b(?:var|let|const) %s = 
 tests/test_canvas.py:96
 - parts.read(f)
 + parts.read(f) + (parts.read("editor-tabletools-formula-typed-said.js") if f == "editor.js" else "")
@@ -226,9 +223,6 @@ tests/test_cells.py:63
 tests/test_cells.py:111
 - "templates/gridsheet.js", 
 + "templates/gridsheet.js", "../packages/ground-words/src/gridsheet-french-spanish.ts", 
-tests/test_cells.py:125
-- + SHEET
-+ + SHEET + RULES
 tests/test_cells.py:136
 - code(read("templates", "fpicks.js"))
 + code(read("templates", "fpicks.js") + read("..", "packages", "ground-words", "src", "fpicks-functions-do-examples.ts") + read("templates", "fpicks-functions-do-examples.js"))
@@ -277,17 +271,9 @@ tests/test_icons.py:83
 - parts.read(f)
 + parts.read(f) + (parts.read("editor-tabletools-formula-typed-said.js") if f == "editor.js" else "")
 
-tests/test_keptorder.py:32
-- read("..", "packages", "ground-sheet", "src", "cells.ts")
-+ read("..", "packages", "ground-sheet", "src", "cells.ts") + read("..", "packages", "ground-sheet", "src", "cells-table-rules.ts") + read("..", "packages", "ground-sheet", "src", "cells-cleaners.ts") + read("..", "packages", "ground-figures", "src", "cells-figures-dates.ts")
-
 tests/test_menu.py:69
 - + parts.read("editor.js")
 + + parts.read("editor.js") + parts.read("editor-tabletools-formula-typed-said.js")
-
-tests/test_merged.py:19
-- ROOT.parent / "packages" / "ground-sheet" / "src" / "cells.ts"))
-+ *(ROOT.parent / "packages" / p for p in ("ground-sheet/src/cells.ts", "ground-sheet/src/cells-table-rules.ts", "ground-sheet/src/cells-cleaners.ts", "ground-figures/src/cells-figures-dates.ts"))))
 
 tests/test_motion.py:91
 - if f.endswith(".js"))
@@ -368,10 +354,6 @@ tests/test_ticks.py:26
 tests/test_ticks.py:26
 - "editor.js", 
 + "editor.js", "editor-tabletools-formula-typed-said.js", 
-
-tests/test_twice.py:28
-- read("..", "packages", "ground-sheet", "src", "cells.ts")
-+ read("..", "packages", "ground-sheet", "src", "cells.ts") + read("..", "packages", "ground-sheet", "src", "cells-table-rules.ts") + read("..", "packages", "ground-sheet", "src", "cells-cleaners.ts") + read("..", "packages", "ground-figures", "src", "cells-figures-dates.ts")
 ```
 
 ## Held by another check now
