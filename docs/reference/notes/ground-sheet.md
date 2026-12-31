@@ -171,7 +171,9 @@ The carried files bring them in from `ground-words` and the old line hands them 
 ### The old checks, and the time
 
 - **40 files in `old-studio/tools/` load the canvas by themselves**: each needs `cells-app-alone.js` right behind `cells-table-rules.js`. `cells.js` makes both halves while it loads, so none stays green with half a sheet.
-- **26 lines in 9 files look into the text the half stood in.** One turned red; the others stayed green and held less. They were found by noting every search a check makes of a text that holds the moved words, on both sides, and by planting in the moved lines what each check forbids.
+- **28 lines in 9 files look into the text the half stood in.** One turned red; the others stayed green and held less. They were found by noting every search a check makes of a text that holds the moved words, on both sides, and by planting in the moved lines what each check forbids.
   Count only words that stand in the moved half alone: a word the other half has too says "still looked at" when it is not.
+- **A part asks by another name than the old script did**: `ask.page.formula().tcalc(`, not `F().tcalc(`. A check that forbids the old way of asking alone is shown the moved text and still sees nothing.
+- **A refusal wants a story of its own.** Made-up stories pass over it: six breaks of two refusals (cells cut or slid under a filter, over a worked-out column) went unseen by 800 of them, and three written by hand see all.
 - **A made script writes each sign outside plain letters as a code** (`\u20AC`). A check that looks for such a sign has to read the TypeScript.
 - Two hours by the clock of the commits: 25 minutes from the start to the half and the sentences moved, half an hour to the tests and these notes, an hour and more for the proofs and the old checks.
