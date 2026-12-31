@@ -8,7 +8,7 @@ import { fileURLToPath } from "url";
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), ".."), read = (...p) => fs.readFileSync(path.join(ROOT, ...p), "utf8"), J = JSON.stringify;
 let bad = 0, n = 0; const check = (ok, name, said) => { n++; console.log((ok ? "  ok    " : "  FAIL  ") + name + (ok || !said ? "" : "  (" + said + ")")); if (!ok) bad++; };
 globalThis.window = globalThis; globalThis.PORTAL = { theme: JSON.parse(read("themes", "house.json")) };
-new Function(fs.readFileSync(path.join(ROOT, "templates", "cells-table-rules.js"), "utf8") + execFileSync(process.env.PYTHON || "python3", ["-m", "engine.parts", "canvas.js"], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 27 }))();
+new Function(fs.readFileSync(path.join(ROOT, "templates", "cells-table-rules.js"), "utf8") + fs.readFileSync(path.join(ROOT, "templates", "cells-app-alone.js"), "utf8") + execFileSync(process.env.PYTHON || "python3", ["-m", "engine.parts", "canvas.js"], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 27 }))();
 new Function(read("templates", "morefns.js") + read("templates", "morefns-handed.js"))(); new Function(read("templates", "fillfns.js") + read("templates", "fillfns-handed.js"))(); new Function(read("templates", "fpicks-functions-do-examples.js") + read("templates", "fpicks.js"))(); const FNS = PORTAL.formula.inner.FNS, handed = []; PORTAL.shell = { lang: { more: (l) => handed.push(...l) } };
 const SRC = read("templates", "fhow.js"); new Function(read("templates", "fhow-sentences-parts-remedies.js") + SRC)();
 const F = PORTAL.formula, H = F.how, L = H.list, cards = F.cards;

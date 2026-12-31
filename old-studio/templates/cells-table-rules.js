@@ -2422,15 +2422,15 @@
       });
     }
     function named(tb, word) {
-      var say = function(l) {
+      var say2 = function(l) {
         return l.map(word);
       };
       ["fl", "dv"].forEach(function(k) {
         if (tb[k]) tb[k] = tb[k].map(function(r) {
-          return r.v ? Object.assign({}, r, { v: say(r.v) }) : r;
+          return r.v ? Object.assign({}, r, { v: say2(r.v) }) : r;
         });
       });
-      if (tb.gb && tb.gb.shut) tb.gb = Object.assign({}, tb.gb, { shut: say(tb.gb.shut) });
+      if (tb.gb && tb.gb.shut) tb.gb = Object.assign({}, tb.gb, { shut: say2(tb.gb.shut) });
       return tb;
     }
     function blankBands(n2) {
@@ -5374,7 +5374,7 @@
         var w = s.mg ? under(s, r2, c2) : null;
         return w ? [w[0], w[1]] : [r2, c2];
       };
-      var line = function(k, A, a, Z, z) {
+      var line2 = function(k, A, a, Z, z) {
         if (A && Z && A[0] === Z[0] && A[1] === Z[1]) {
           out[k] = null;
           return;
@@ -5384,10 +5384,10 @@
         if (e !== void 0) out[k] = e;
       };
       var me = of(r, c);
-      line("t", of(up, c), "b", me, "t");
-      line("b", me, "b", of(down, c), "t");
-      line("l", of(r, L[at2 - 1]), "r", me, "l");
-      line("r", me, "r", of(r, L[at2 + 1]), "l");
+      line2("t", of(up, c), "b", me, "t");
+      line2("b", me, "b", of(down, c), "t");
+      line2("l", of(r, L[at2 - 1]), "r", me, "l");
+      line2("r", me, "r", of(r, L[at2 + 1]), "l");
       return out;
     }
     var GROUPS = /* @__PURE__ */ new WeakMap(), SEEN = /* @__PURE__ */ new WeakMap();
@@ -5447,10 +5447,10 @@
       return fn && fn(s, c) || null;
     }
     function divSay(q, z) {
-      var A = F().addr, say = function(c) {
+      var A = F().addr, say2 = function(c) {
         return "SUBTOTAL(9," + A(1, c) + ":" + A(z, c) + ")";
       };
-      return "=" + (q.n !== 1 ? F().numSay(q.n) + "*" : "") + say(q.a) + "/" + say(q.b) + (q.m !== 1 ? "/" + F().numSay(q.m) : "");
+      return "=" + (q.n !== 1 ? F().numSay(q.n) + "*" : "") + say2(q.a) + "/" + say2(q.b) + (q.m !== 1 ? "/" + F().numSay(q.m) : "");
     }
     var DIVT = /^=(?:(-?\d+(?:\.\d+)?)\*)?SUBTOTAL\(9,([A-Z]{1,3})2:([A-Z]{1,3})(\d+)\)\/SUBTOTAL\(9,([A-Z]{1,3})2:([A-Z]{1,3})(\d+)\)(?:\/(-?\d+(?:\.\d+)?))?$/;
     function divRead(t, r) {
@@ -5726,9 +5726,9 @@
       var b = boxOf(s, b0), out = [];
       over(runs(s), b.r0, b.r1, function(r, z) {
         for (; r <= z; r++) {
-          var line = [];
-          for (var c = b.c0; c <= b.c1; c++) line.push(quoted(String(shows(s, r, c))));
-          out.push(line.join("	"));
+          var line2 = [];
+          for (var c = b.c0; c <= b.c1; c++) line2.push(quoted(String(shows(s, r, c))));
+          out.push(line2.join("	"));
         }
       });
       see((b.r1 - b.r0 + 1) * (b.c1 - b.c0 + 1));
@@ -6833,8 +6833,63 @@
     };
   }
 
+  // packages/ground-words/src/cells-sentences.ts
+  var SHEET_WHY = {
+    least: "A sheet keeps at least one row and one column.",
+    colour: "That is not a colour this sheet can use.",
+    merged: "A merged cell is in the way: split it first.",
+    under: "What was pasted under a merged cell was left out.",
+    cur: "A currency is its three letters (USD, EUR, GBP\u2026).",
+    ends: "The header and the total row always show: choose rows under the header row.",
+    keep: "A table keeps at least one column showing.",
+    hideRow: "A merged cell reaches across rows: split it before hiding rows.",
+    hideCol: "A merged cell reaches across these columns: split it before hiding them.",
+    filter: "A filter needs a header row and a row under it.",
+    filterTall: "Rows with a merged cell across them are not filtered: split it first.",
+    mergeLeft: "Cells across rows are not merged while a filter is on: clear the filter first.",
+    left: "Rows the filter leaves out stand among these: clear the filter first.",
+    low: "The headings of this sheet stand under other rows, so its rows are not sorted, filtered or cleared of duplicates here.",
+    sortTall: "Rows with a merged cell across them are not sorted: split it first.",
+    sortLone: "A formula here reads another row by its place, among typed cells: sorted, it would be wrong. Give it a column of its own first.",
+    sortFew: "Nothing to sort: it takes two rows or more under the header row.",
+    groupTall: "Rows with a merged cell across them are not grouped: split it first.",
+    groupFew: "It takes two rows or more under the header row to group them.",
+    list: "A list needs one value at the least: write them with commas between them.",
+    apart: "Drop them clear of where they stand, or above or below in the same columns.",
+    one: "Several ranges are chosen: choose one to copy, move or fill it.",
+    worked: "This column is worked out from the others: it is changed in its card.",
+    cols: "Choose at least one column.",
+    sign: "Type the sign the words are split at.",
+    foot: "The total row stays the last row.",
+    tieNone: "Choose rows under the headings to group them.",
+    tieCross: "These would cut through a group that stands there: ungroup it first.",
+    tieSame: "These are a group already.",
+    tieDeep: "Groups stand seven deep at the most.",
+    tieLeft: "The other columns are folded away: open a group first.",
+    tieAll: "It holds every column that shows: show another one first.",
+    tieMerged: "A merged cell stands half in it: split it first, or choose all of it.",
+    tieBy: "The rows are grouped by a column: take that off first.",
+    tieSort: "Rows grouped by hand keep their places: ungroup them first.",
+    untie: "No group is chosen.",
+    stands: "Something stands where the total would go: nothing was written over.",
+    summed: "Its total stands there already.",
+    oneRow: "Here a look goes on whole columns: a newer file could not keep that of one row.",
+    rowLook: "A newer file keeps the look of a column, not of a row: choose columns, or the row of headings.",
+    inHand: "This cell holds something: choose the figures, or the empty cell under or beside them.",
+    noFigures: "No figures there: choose figures, or the empty cell under or beside them.",
+    footTyped: "This is the total row: a figure typed here is no row of the data.",
+    places: "This formula counts the columns as the source keeps them, not as they show now.",
+    fileSays: "The file says {a} here; the app\u2019s own formula says the figure that shows.",
+    lies: "This cell belongs to the answer of {a}. Change the formula there.",
+    liesMove: "The answer of {a} lies over these columns: move them all together.",
+    liesPut: "The answer of {a} lies over these columns: put the new one before or after them.",
+    liesSort: "The answer of {a} lies over these rows, beside words typed there: give it columns of its own first.",
+    copied: "The copies answer as the formula they come from does, the way it was written. \u201CWork it out anew\u201D in the panel for formulas changes them.",
+    liesBy: "This column is the answer of {a} and stands in its own order: use SORT in the formula."
+  };
+
   // apps/bridge/src/carried/cells-table-rules.ts
-  var names = { cutCellsTableRules: { cellsSheet, cellsTableRules } };
+  var names = { cutCellsTableRules: { cellsSheet, cellsTableRules, SHEET_WHY } };
 
   // apps/bridge/src/the-bridge.ts
   carry(typeof window !== "undefined" ? window.PORTAL = window.PORTAL || {} : globalThis.PORTAL = globalThis.PORTAL || {}, names, { "from": "apps/bridge/src/carried/cells-table-rules.ts", "carried": ["cutCellsTableRules"], "dropped": [], "where": [] });

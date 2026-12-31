@@ -131,3 +131,49 @@ Ten files, 27 lines (22 changed, 5 added), all because they read the text of `ce
 
 About two hours in one session, 31 December 2026. The TypeScript with its proof stood after half an hour. The rest was the old checks, twice for each side, and the tests.
 What cost most was again too much at once: the break-testing beside `check-totalacts.mjs`, whose workers take 2 GB each, ended with a program killed for want of memory.
+
+## The third cut: the half a downloaded file leaves out
+
+Only what is new beside the two cuts above. The step has no cut left after it.
+
+### What moved, and what is left of `cells.js`
+
+| What | Where it is now |
+|---|---|
+| **How a sheet is drawn, groups made by hand, a sheet read as it is asked, columns made by a formula, totals, what chosen cells wear, finding, carrying, tidying, a sheet's tables, answers that fill** (151 functions), with `stayed` | `packages/ground-sheet/src/cells-app-alone.ts`, one closed function `cellsAppAlone(SHEET, ask)`. A made script of its own, `cells-app-alone.js` |
+| **The two tables of sentences** (step 32, row 3) | `packages/ground-words/src/cells-sentences.ts`: `SHEET_WHY`, `COLUMN_WHY` |
+| **What is left in `cells.js`**, 116 lines | It makes both halves once, hands in what they ask of the page, hangs `PORTAL.cells`, and holds the table's styles and signs (step 75). It goes when the canvas goes |
+
+### How the half is kept out of a downloaded file
+
+- Its script has a tag of its own without `data-part`, and a row without `handed`. `cells.js` asks for it between the marks alone, so in a file nobody asks for it.
+- **The marks cannot stand in a made script**: the bridge's builder drops every note, and the file would carry the half without a word.
+- **The tag stands beside that of `anywhere.js`**, which no file carries either. Right before the canvas it turned `tests/test_motion.py` red: that check holds that only scripts a file carries stand between the motion engine and the canvas.
+
+### What nearly went wrong
+
+- **A name nobody declares changes other scripts.** `declare const apartBy3` in one file of the part made the builder call the real `apartBy3` of the figures `apartBy32` in the other made script. The fault is kept by a line that throws the same words.
+- **A home handed on whole says too much** (`profile: function () { return G.PORTAL.profile; }`): 40 names of three scripts were counted as asked by `cells.js`. The rules are handed one by one (`empty`, `alike`, `mix` ...).
+- **A rule that is handed on as a value is no call** (`x.every(P.profile.empty)`). A search for `P.profile.empty(` passes over it, `any` hides it from TypeScript, and a comparison that maps the new way of asking onto the old one says "the same". What found it was a replacement that had to be found exactly once.
+  So let a value brought in from outside keep its type, and look at every place a home is named, not at the calls.
+- **Dice of one's own**: `seed * 1103515245` is larger than a number holds exactly, and the made-up stories repeated themselves after a while. `Math.imul` does it rightly: the places reached went from 3,300 to 4,500.
+
+### How to put the types in
+
+TypeScript 6 stands on the machine beside the project's own (`/opt/node-tools/node_modules/typescript`), and that one has the interface a program can ask. A program put `: type` in, asked again, and answered what was left: 1,200 questions in eight rounds of half a second, seven by hand.
+Then it took every `any` away once and gave back only those that were needed. The project's compiler has the last word.
+
+### The sentences
+
+The carried files bring them in from `ground-words` and the old line hands them to the sheet, as it did. `ground-sheet` does not bring them in itself: its kept stories answer with the names of the sentences, and all of them would have become others.
+`colour` ("That is not a colour this sheet can use.") has no French and no Spanish in the app's list: an old fault, held as it is by the test.
+
+### The old checks, and the time
+
+- **40 files in `old-studio/tools/` load the canvas by themselves**: each needs `cells-app-alone.js` right behind `cells-table-rules.js`. `cells.js` makes both halves while it loads, so none stays green with half a sheet.
+- **28 lines in 9 files look into the text the half stood in.** One turned red; the others stayed green and held less. They were found by noting every search a check makes of a text that holds the moved words, on both sides, and by planting in the moved lines what each check forbids.
+  Count only words that stand in the moved half alone: a word the other half has too says "still looked at" when it is not.
+- **A part asks by another name than the old script did**: `ask.page.formula().tcalc(`, not `F().tcalc(`. A check that forbids the old way of asking alone is shown the moved text and still sees nothing.
+- **A refusal wants a story of its own.** Made-up stories pass over it: six breaks of two refusals (cells cut or slid under a filter, over a worked-out column) went unseen by 800 of them, and three written by hand see all.
+- **A made script writes each sign outside plain letters as a code** (`\u20AC`). A check that looks for such a sign has to read the TypeScript.
+- Two hours by the clock of the commits: 25 minutes from the start to the half and the sentences moved, half an hour to the tests and these notes, an hour and more for the proofs and the old checks.

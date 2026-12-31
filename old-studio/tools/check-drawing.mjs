@@ -12,7 +12,7 @@ import { fileURLToPath } from "url";
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const script = (name) => execFileSync(process.env.PYTHON || "python3", ["-m", "engine.parts", name], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 27 });
 globalThis.PORTAL = {};
-for (const f of ["canvas-model-rounding.js", "cells-table-rules.js", "canvas.js", "brand-names-words-colours.js", "brand.js"]) new Function(script(f))();
+for (const f of ["canvas-model-rounding.js", "cells-table-rules.js", "cells-app-alone.js", "canvas.js", "brand-names-words-colours.js", "brand.js"]) new Function(script(f))();
 const B = PORTAL.brand;
 let bad = 0;
 const check = (ok, what) => { console.log((ok ? "  ok    " : "  FAIL  ") + what); if (!ok) bad++; };

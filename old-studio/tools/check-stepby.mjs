@@ -11,7 +11,7 @@ let bad = 0; const check = (ok, name, said) => { console.log((ok ? "  ok    " : 
 const read = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
 const parts = (dir) => read(path.join(dir, "parts.txt")).split("\n").map((l) => l.trim()).filter((l) => l && !l.startsWith("#")).map((n) => read(path.join(dir, n))).join("\n");
 const G = { PORTAL: {} }; G.window = G; G.self = G; G.globalThis = G;
-new Function("PORTAL", "window", "self", read("templates/cells-table-rules.js") + parts("templates/canvas"))(G.PORTAL, G, G);
+new Function("PORTAL", "window", "self", read("templates/cells-table-rules.js") + read("templates/cells-app-alone.js") + parts("templates/canvas"))(G.PORTAL, G, G);
 new Function("window", "globalThis", read("templates/phrase.js"))(G, G);
 new Function("window", "globalThis", read("templates/stepby.js"))(G, G);
 const S = G.PORTAL.stepby, C = G.PORTAL.canvas, J = JSON.stringify;

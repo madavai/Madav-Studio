@@ -62,6 +62,6 @@ class EveryTableCapability(unittest.TestCase):
         self.assertIn("PORTAL.canvas.chartTile(", eng)
         self.assertIn("PORTAL.tables.linkTile(", eng)
         self.assertIn("PORTAL.tables.link(d.lk)", eng, "a linked chart tile is cleaned by the one rule")
-        cv = parts.read("canvas.js") + parts.read("cells-table-rules.js") + parts.read("../../packages/ground-figures/src/guides-units.ts") + parts.read("../../packages/ground-figures/src/model-rounding.ts") + parts.read("canvas-guides-units.js") + parts.read("canvas-model-rounding.js")
+        cv = parts.read("canvas.js") + parts.read("cells-table-rules.js") + parts.read("cells-app-alone.js") + parts.read("../../packages/ground-figures/src/guides-units.ts") + parts.read("../../packages/ground-figures/src/model-rounding.ts") + parts.read("canvas-guides-units.js") + parts.read("canvas-model-rounding.js")
         self.assertIn("function chartTile(", cv)
         self.assertEqual(cv.count("function linkedOf("), 1, "one rule draws a chart from a table")

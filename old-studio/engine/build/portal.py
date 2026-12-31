@@ -19,7 +19,7 @@ EXAMPLE = SITE.parent / "sample" / "brenvo" / "example.json.gz"
 SECTIONS = (frontpage, roles, gallery, assist, icons, yours, sample, worldmap, borders)
 
 
-RULES_MARK, RULED = "/*@rules*/", ("exact.js", "exact.for-ground-counting.js", "ingest.js", "formula.js", "morefns.js", "fillfns.js", "cells.js", "cells-table-rules.js")
+RULES_MARK, RULED = "/*@rules*/", ("exact.js", "exact.for-ground-counting.js", "ingest.js", "formula.js", "morefns.js", "fillfns.js", "cells.js", "cells-table-rules.js", "cells-app-alone.js")
 
 
 def rules():
