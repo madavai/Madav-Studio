@@ -1,6 +1,6 @@
 {
   "what": "The names the old Studio's scripts hang on the shared name PORTAL. Made by node tools/bridge.mjs --write, never by hand.",
-  "count": {"names":587,"asked":587,"byName":578},
+  "count": {"names":590,"asked":590,"byName":581},
   "walks": ["workspace.js"],
   "unread": [],
   "names": {
@@ -98,6 +98,7 @@
     "cutLanguages": {"offers":[],"moved":["shell/languages.js"],"asks":["shell-words.js"]},
     "cutLivingFiguresReadWorked": {"offers":[],"moved":["living-figures-read-worked.js"],"asks":["living.js"]},
     "cutMastersSentencesThreeLanguages": {"offers":[],"moved":["masters-sentences-three-languages.js"],"asks":["masters.js"]},
+    "cutNamesValueNamedOrdered": {"offers":[],"moved":["names-value-named-ordered.js"],"asks":["names.js"]},
     "cutNewerSentencesThreeLanguages": {"offers":[],"moved":["newer-sentences-three-languages.js"],"asks":["newer.js"]},
     "cutNoticeCountsSpikeRecord": {"offers":[],"moved":["notice-counts-spike-record.js"],"asks":["notice.js"]},
     "cutNoticeSentenceLanguage": {"offers":[],"moved":["notice-sentence-language.js"],"asks":["notice.js"]},
@@ -124,10 +125,12 @@
     "cutVersdiffTwoStatesSheet": {"offers":[],"moved":["versdiff-two-states-sheet.js"],"asks":["versdiff.js"]},
     "cutVersionsRowsColumnsTwo": {"offers":[],"moved":["versions-rows-columns-two.js"],"asks":["versions.js"]},
     "cutWidgetsBesideFiguresSeveralMeasures": {"offers":[],"moved":["views/lib/widgets-beside-figures-several-measures.js"],"asks":["views/lib/widgets/beside.js"]},
+    "cutWidgetsColumnsLinesAdded": {"offers":[],"moved":["views/lib/widgets-columns-lines-added.js"],"asks":["views/lib/widgets/columns.js"]},
     "cutWidgetsDctlDoesLinePass": {"offers":[],"moved":["views/lib/widgets-dctl-does-line-pass.js"],"asks":["views/lib/widgets/dctl.js"]},
     "cutWidgetsDctlPressMark": {"offers":[],"moved":["views/lib/widgets-dctl-press-mark.js"],"asks":["views/lib/widgets/dctl.js"]},
     "cutWidgetsFillmapNameMatchedCountry": {"offers":[],"moved":["views/lib/widgets-fillmap-name-matched-country.js"],"asks":["views/lib/widgets/fillmap.js"]},
     "cutWidgetsGoalBordersChangeSame": {"offers":[],"moved":["views/lib/widgets-goal-borders-change-same.js"],"asks":["views/lib/widgets/goal.js"]},
+    "cutWidgetsLedgerFigureAskedOnce": {"offers":[],"moved":["views/lib/widgets-ledger-figure-asked-once.js"],"asks":["views/lib/widgets/ledger.js"]},
     "cutWidgetsLinesLetThroughSums": {"offers":[],"moved":["views/lib/widgets-lines-let-through-sums.js"],"asks":["views/lib/widgets/lines.js"]},
     "cutWidgetsNotedPeriodOverWhether": {"offers":[],"moved":["views/lib/widgets-noted-period-over-whether.js"],"asks":["views/lib/widgets/noted.js"]},
     "cutWidgetsPlotWhetherLessMeasure": {"offers":[],"moved":["views/lib/widgets-plot-whether-less-measure.js"],"asks":["views/lib/widgets/plot.js"]},

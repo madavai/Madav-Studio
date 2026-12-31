@@ -23,6 +23,7 @@ PARTS = (
     "exact.js",                        # a figure added exactly, as whole ten-thousandths (PF9): the app's and a file's one rule
     "exact.for-ground-counting.js",    # exact adding (cut out of exact.js, step 31)
     "howmade.js",                      # how a total is made, its word beside it (R-Total-2): the app's and a file's one rule and drawing
+    "names-value-named-ordered.js",
     "names.js",                        # what a name is (KN1): a file finds a kept name by the app's one rule
     "filters-filter-said-words.js",
     "filters.js",                      # what a filter is (FL1): a file ranks its rows by the app's one rule
