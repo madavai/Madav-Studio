@@ -1,6 +1,6 @@
 # 307. The move's temporary helpers are counted on the status page
 
-- State: Building
+- State: Done
 - When: Now
 - Agreed: 30 December 2026, "work these in with your next merge"
 - Stage: 3. The ground is drawn out
@@ -65,3 +65,11 @@ None.
   Counted with a program of its own, by the written rule: 37 names that begin with "cut", 58 thin lines; apart, 9 old lines that call a cut name another way and 29 that only read from one. With a broken list the page says "not counted", never 0.
 - **What is not as the step says**: the 37 does not go down as files move, because a name stays on the bridge's list for good; and at the end neither number can read 0 as built. What would go down: the "cut" names an old script still asks for.
   The owner's page can also show a stale number without anybody seeing it: the shape check does not hold the helpers' numbers. The step stays Building until a second worker has mended both (branch `claude/step-307-the-move-s-temporary-helpers-2`).
+
+- 31 December 2026, the mend (pull request 120), its reviewer (`session_01R7sWUM5PSCDSWARE6mTs2n`), who did not build it: **step 307 signed as built** on `4781366`.
+  Counted with a program of its own: 52 "cut" names an old script still asks for, 52 on the list, 83 thin lines; apart, 21 old lines that call a cut name and 44 that only read from one. Three old scripts taken out of a copy: asked 52 to 46, the list stays 52, thin lines 83 to 60.
+  Zero at the end, tried: the old folder gone, the lines read 0; the list gone, the names read 0; a file that is there and cannot be read says "not counted". A page with a number changed by hand is refused by the shape check; a move that leaves the page alone stays green.
+  Four older tests of `tools/move-helpers.test.mjs` decided "check behind", with eleven lines, one of them the reviewer's, so that the file holds no less (decision 83).
+- To know: once no old script asks, the tile reads 0 while names still stand on the list; the blueprint says "no name", so the move is finished only when the bridge's list is gone too.
+  One hole is closed by the coordinator's hand, not by a check: a page of the report is merged only from a branch that holds all of `main`, on a fresh run ("What every coordinator of the move does").
+
