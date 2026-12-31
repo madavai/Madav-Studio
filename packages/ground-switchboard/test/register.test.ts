@@ -23,7 +23,7 @@ test('the switchboard is asked for as a register is taken in, and may be absent'
   D.take({ caps: [], core: { rows: [1] } });
   D.take(null);
   D.take({ caps: [] });
-  assert.deepEqual(taken.map((x) => x[0]), [{ rows: [1] }, null, undefined]);
+  assert.deepEqual(taken.map((x) => x[0]?.rows ?? x[0]), [[1], null, undefined]);
   assert.ok(taken[0][1], 'the register is held before the switchboard is handed its table');
   assert.equal(D.words('x'), null);
 });

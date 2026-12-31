@@ -1,6 +1,7 @@
 // What every capability says of itself, once and as values: a controller, a driver, a follower, a block, a chart's form, a dashboard's capability and so on,
 // in three languages. This cleans the descriptions, holds them, and says whether the code's own lists and the descriptions name the same things.
 // Values in, values out. The words of its sentences and the switchboard it hands its table to are handed in and asked when it takes a register in.
+import TABLE from './register-table.json' with { type: 'json' };
 import type { Lang, Loose, Raw, Switchboard } from './core.ts';
 
 // `say`: the words a sentence uses; `sayd`: the same where the thing is a dashboard's tile; `line`: the line under its name on a gallery's card; `syn`: words that find it.
@@ -89,9 +90,10 @@ export function descriptions(ask: DescriptionsAsk) {
     LANGS.forEach(function (l) { var f = isObj(raw.phrase) && isObj(raw.phrase[l]) ? raw.phrase[l] : {}; phrase[l] = {}; PHRASE_KEYS.forEach(function (k) { phrase[l][k] = (Array.isArray(f[k]) ? f[k] : []).map(function (x: unknown) { return text(x, 30); }).filter(Boolean).slice(0, 40); }); });
     return { frames: frames, data: data, caps: caps, phrase: phrase };
   }
-  // The register is whole again before it is cleaned: the frames of its sentences, its kinds of data and the phrase box's small words stand with the words of the app.
-  function whole(raw?: Raw): Raw { var W = ask.words(); return isObj(raw) ? Object.assign({ frames: W.REGISTER_FRAMES, data: W.REGISTER_DATA, phrase: W.REGISTER_PHRASE }, raw) : raw; }
-  function take(raw?: Raw): Register { made.reg = cleanAll(whole(raw)); var core = ask.core(); if (core && core.take) core.take(isObj(raw) ? raw.core : null);      // the one table of capabilities is taken in beside the descriptions
+  // The register is whole again before it is cleaned: the frames of its sentences, its kinds of data and the phrase box's small words stand with the words of the app,
+  // and its rows and groups in this part's own table. What is handed in goes before them.
+  function whole(raw?: Raw): Raw { var W = ask.words(); if (!isObj(raw)) return raw; var all = Object.assign({ frames: W.REGISTER_FRAMES, data: W.REGISTER_DATA, phrase: W.REGISTER_PHRASE }, raw) as Loose; if (isObj(raw.core)) all.core = Object.assign({ groups: TABLE.core.groups, rows: TABLE.core.rows }, raw.core); return all; }
+  function take(raw?: Raw): Register { raw = whole(raw); made.reg = cleanAll(raw); var core = ask.core(); if (core && core.take) core.take(isObj(raw) ? raw.core : null);      // the one table of capabilities is taken in beside the descriptions
     return made.reg; }
   function R(reg?: Register | null): Register { return reg || made.reg || cleanAll({}); }
   function byId(reg?: Register | null): Record<string, Description> { var m: Record<string, Description> = {}; R(reg).caps.forEach(function (c) { m[c.id] = c; }); return m; }
