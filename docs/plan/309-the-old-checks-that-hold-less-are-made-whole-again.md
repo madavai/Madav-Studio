@@ -1,6 +1,6 @@
 # 309. The old checks that hold less are made whole again
 
-- State: Ready
+- State: Building
 - When: Now
 - Agreed: 31 December 2026, "Now, one small step"
 - Stage: 3. The ground is drawn out
@@ -8,7 +8,7 @@
 
 ## What we agreed
 
-The reading of the changed checks found 31 old checks that test less since the moves and that no step makes whole again. Each gets the line that points it at the moved code, so that it tests what it tested before.
+The reading of the changed checks found 40 old checks (31 by its first count; 40 after its review) that test less since the moves and that no step makes whole again. Each gets the line that points it at the moved code, so that it tests what it tested before.
 Only checks change; nothing of the Studio does. A reviewer who did not write the lines decides every one.
 
 ## Why you want it

@@ -12,7 +12,7 @@ It is for agents. The owner reads his own page, which takes "In one line" and "W
 ## In one line
 
 Stage 3, the ground is drawn out, is being built: 12 of its 35 moves are merged, five of them on 31 December, and the sheet's second cut with them; nothing a person sees has changed.
-Four workers run: two moves, the sheet's last cut, and the reading for your list of checks that hold less. The helpers' count is mended and on your page.
+Three moves are in review: Counting, Formulas and the sheet's last cut. Your list of checks that hold less is on your page (53), and the step that makes 40 of them whole starts now.
 
 ## Which build
 
@@ -44,23 +44,22 @@ Four workers run, of five started on 31 December 2026, 05:08 UTC, from `main` at
   Its second cut is merged (pull request 116, `ad593fb`). It sends its plan and waits for the coordinator's word; it also says whether the two tables of sentences can move with it (decision 82).
 - Step 40, the third move of Counting: branch `claude/step-40-counting-move-3-of-5`, brief `docs/briefs/040-counting-move-3-of-5.md`, `xhigh`, worker `session_01R7sWUJ56FMZyeudpH4Uy7e`.
 - Step 44, the first move of Formulas, a new part: branch `claude/step-44-formulas-move-1-of-3`, brief `docs/briefs/044-formulas-move-1-of-3.md`, `xhigh`, worker `session_01R7sWULaD1yuk2fQjt1UCXE`.
-- Step 306, the reading of every changed old check and the list of those that hold less: branch `claude/step-306-every-old-check-that-holds-less`, brief `docs/briefs/306-every-old-check-that-holds-less-stands-on-one-list.md`, `xhigh`, worker `session_01R7sWUMH8drZairBt7D1vbd`.
 - What was decided on the plans of 31 December, 05:15 UTC, each plan accepted:
   the sheet's third cut is a second made script with a tag of its own, which only the page takes (118 script files of 120); the two tables of sentences move with it, a last commit signed apart; its name joins `RULED` and `tools/move.mjs` line 28;
   the `apartBy3` line leaves `nobodyDeclares` and the fault is thrown the same from its new place (to be written on its step); `tools/doors.test.mjs` lines 166 and 212 wait for the reviewer.
   Formulas: all seven rows by hand, rows 1 and 2 in part; row 6 may join the made script `sources.js` already asks, if the program takes a carried file of two parts as it is and the two parts do not bring each other in.
   Counting: no row stays whole; of rows 5 and 6 a few names that draw or remember stay. It runs `test_budgets.py` whole, since the chart engine is asked on every draw.
 - **Where the coordinator stands, 31 December, 06:40 UTC** (its memory is at 60% of a million; it may be compacted once):
-  three pull requests are in review, each reviewer `claude-opus-5-6` at `xhigh`, each posting its own "Check behind" comment and sending its worker the lines:
-  122, step 306, reviewer `session_01R7sWULtg2FMVddZwMCt9pL`; 123, step 40, reviewer `session_01R7sWUJcnEqbMHcrWNHMNvm` (all nine rows moved, three in part; one new line in `yearPut` that looks before it writes into a frozen table, to be judged first);
+  three pull requests of moves are in review, each reviewer `claude-opus-5-6` at `xhigh`, each posting its own "Check behind" comment and sending its worker the lines:
+  123, step 40, reviewer `session_01R7sWUJcnEqbMHcrWNHMNvm` (all nine rows moved, three in part; one new line in `yearPut` that looks before it writes into a frozen table, to be judged first);
   124, step 44, reviewer `session_01R7sWULymbZVKn81Rppjgg1` (five rows whole, two in part; the page goes to 118 script files; row 6 shares a made script with Counting).
   The sheet's third cut is still being built (it adds a script file too: 119 of 120).
   After each merge of a move the other open moves join `names.json` with `--write --with`; at each merge: the step's papers, the report from a branch that holds all of `main`, the owner's link (version `1798696205-65d1` now), archive worker and reviewer.
   Papers wait on the branch `claude/papers-checks-that-hold-less`: decisions 87 to 90 and the new step that makes the checks whole, whose brief is written once pull request 122 is merged (it works from `docs/reference/checks-that-hold-less.md`).
   Open with the owner: the exact new line of `CLAUDE.md` for decision 89 (papers are tested, code and checks are reviewed), as a selectable prompt.
-- Step 306 is built: pull request 122, reviewer `session_01R7sWULtg2FMVddZwMCt9pL` since 06:14 UTC. Its worker read all 146 changed old check files and found 44 checks that hold less, in 57 rows; 31 of them have a cause that no step makes whole.
-  The heaviest: a second rule for totals, covered cells or kept formulas inside the table's rules is seen by no check. The worker of the sheet's third cut was told to name the lines that make those four whole.
-- Merged on 31 December: the second move of Counting (pull request 113), the rows that stayed and the helpers' counts (111) with their mend (120, `aa8c9e1`), the switchboard (110), the last three moves of Words (115),
+- Step 309, the checks that hold less are made whole: branch `claude/step-309-the-old-checks-that-hold-less`, brief `docs/briefs/309-the-old-checks-that-hold-less-are-made-whole-again.md`, `xhigh`; started once this paper is on `main`.
+  It works from `docs/reference/checks-that-hold-less.md` (53 checks, 66 rows, 40 with no step; 59 lines tried twice). A check made whole that turns red on the code as it is goes to the owner.
+- Merged on 31 December: the second move of Counting (pull request 113), the rows that stayed and the helpers' counts (111) with their mend (120, `aa8c9e1`), the list of checks that hold less (122, `6f945fe`), the switchboard (110), the last three moves of Words (115),
   the second cut of the sheet (116). Their workers and reviewers are archived, those of 116 with these papers.
 - One nudge of a slide counts 29,773 on `main`; an older check holds 30,000. A scroll through data counts 83,392 since the sheet's second cut. Every move says what it adds.
 - The rows of `shell/speak.js` and `shell-words.js` in `where-every-file-goes.md` name `apps/studio` as their home: a reviewer's advice, in no decision; the coordinator confirms it against the plan's rows of the shell, or asks the owner.
@@ -71,12 +70,12 @@ Four workers run, of five started on 31 December 2026, 05:08 UTC, from `main` at
 
 - **Every new coordinator reads `docs/reference/how-the-move-goes.md` first**: "The owner's rules for the move" and "What every coordinator of the move does". Every rule that holds beyond a handover stands there, not here. Then "Project rules" in `CLAUDE.md`.
 - **The owner's five observations of 30 December** are steps 305, 306, 307 and 308 and decisions 82 to 86; his words: `docs/materials/2026-12-30-five-observations.md`.
-  Step 306 (every old check that holds less): a reviewer session reads all changed old check files once; its brief is not written yet, and it starts when a worker's place is free.
+  The list of checks that hold less is merged and on his page; the step that makes them whole is being built (decision 87).
   Step 308 (the forecast): its first page is `docs/pages/the-forecast.md`; renewed at each close of a stage. Its first part is tried; the step is Done when its first renewal is.
   From the next review on, every reviewer's brief says: sign each step by its own number (decision 85), and name in plain words each check that holds less, or say that none does (decision 83).
   Step 32, row 3 (the two tables of sentences) stayed for the checks alone and moves (decision 82): with the third cut of the sheet, or a small step of its own once step 43's second cut is merged.
 - **The full walk**: none has run on the moves merged after `03caa9d` (Counting, Words, the bridge's safety step, the table's rules). It is due when stage 3 closes, and may be run earlier.
-- **The owner's four answers of 31 December** are decisions 87 to 90: the checks that hold less are made whole now (step 309, after step 306 is merged; its brief is not written); a worker pushes after each piece; papers are tested only; a critical fault only on his word.
+- **The owner's four answers of 31 December** are decisions 87 to 90: the checks that hold less are made whole now (step 309, being built); a worker pushes after each piece; papers are tested only; a critical fault only on his word.
   `CLAUDE.md` still says every pull request is reviewed: its exact new line is to be proposed to him.
 - **Kept on the owner's word** (31 December: "Keep them."): `docs/materials/2026-12-30-five-observations.md`, and the briefs of the second move of Counting and of the rows that stayed, though their steps are merged. They are not deleted.
 - **After the five that run**, as their "Waits for" allow: the fourth move of Counting, the second of Formulas, then the rest of stage 3; most of it waits in a chain behind Formulas. Each worker sends its plan in ten lines before it cuts.

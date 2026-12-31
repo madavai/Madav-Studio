@@ -1,6 +1,6 @@
 # 306. Every old check that holds less stands on one list
 
-- State: Building
+- State: Done
 - When: Now
 - Agreed: 30 December 2026, "work these in with your next merge"
 - Stage: 3. The ground is drawn out
@@ -62,3 +62,10 @@ None.
 `docs/materials/2026-12-30-five-observations.md`, his five observations in his words.
 
 ## Tried
+
+- 31 December 2026, the reviewer of pull request 122 (`session_01R7sWULtg2FMVddZwMCt9pL`), who did not build it: **step 306 signed** on `0e306db`. By the program: 53 checks, 66 rows, 40 checks with no step that makes them whole.
+  First look: all 57 rows of the first list, 51 of them with a fault laid in on both sides (red before the first move, green today). Five missing checks were found, four more came on by one measure for all, and two rows went; all of it is in.
+  The 59 lines for the one small step stand on `main` exactly as written, in 40 checks; with all of them in and no fault the 40 checks are green, and against them 56 faults of the reviewer's own, at least one a check: each red.
+- Not tried, written at the foot of the list: the walk's blocks and the pressed points (the walk opens no old script's text, so it cannot go blind this way), six checks that run for minutes, 16 that need a browser, five only read, no fault in `test_shrink`.
+- How a row is added from now on: the reviewer of a move hands each row over ready to write, tried through the bridge with the page built; the coordinator writes it into the list with the signature and makes the report.
+

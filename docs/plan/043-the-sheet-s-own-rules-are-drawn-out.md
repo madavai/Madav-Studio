@@ -108,3 +108,5 @@ Not tried: the full walk, a real old browser.
 - Stays, none for the checks alone: the left-out half (a downloaded file may not carry it; the third cut); the sentences; the table's styles and signs; `stayed`, 9 lines, with the third cut. The step is Done when the third cut is merged too.
 - The second cut was merged on 31 December 2026 (pull request 116, `ad593fb`), passed again by its reviewer on `1f0db82` with step 57 and the last moves of Words taken in: the made lists hold all sides (572 names, 58 carried), `check-cells` gives 554 right answers, one nudge counts 29,773 as `main`.
   Known limits, no gaps: a single row pasted over a filtered sheet (the line before `cells.ts` 832) is seen by no test; the pressed points were not run again after the joins.
+- Put right on 31 December 2026 by the reading of the checks (step 306): "whole" above holds for the lines of the second cut. For the table's rules of the first cut, `test_twice`, `test_merged`, `test_keptorder` and `test_cells` line 125 held less; they stand on the list until their lines are in.
+
