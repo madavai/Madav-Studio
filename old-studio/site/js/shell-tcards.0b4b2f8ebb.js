@@ -38,6 +38,664 @@ holder = next;
 holder[last] = offered[name];
 }
 }
+function formulaPicks(ask) {
+var I = ask.inner, host = I.host, limits = I.limits, on = I.on, FNS = I.FNS, colAZ = I.colAZ, farHome = I.farHome, farLow = I.farLow, farName = I.farName, farPast = I.farPast, farSay = I.farSay, farSpoken = I.farSpoken, fmKnown = I.fmKnown, fmLex = I.fmLex, fmShift = I.fmShift, fmTree = I.fmTree, numSay = I.numSay, refSay = I.refSay, tnum = I.tnum;
+var CMP = [[">", "is more than", ">"], ["<", "is less than", "<"], ["=", "is equal to", "="], [">=", "is at least", "\u2265"], ["<=", "is at most", "\u2264"], ["<>", "is not", "\u2260"]];
+var SEPS = [[" ", "with a space", "Space"], ["", "with nothing between", "Nothing"], [", ", "with a comma", "Comma"], [" - ", "with a dash", "Hyphen"]];
+var SIGNS = [["*", "times", "\xD7"], ["+", "plus", "+"], ["-", "minus", "\u2212"], ["/", "divided by", "\xF7"]];
+var ONE = { sum: "SUM", avg: "AVERAGE", count: "COUNT", min: "MIN", max: "MAX" }, CELLS = [{ k: "cells", name: "The cells" }];
+var OPS2 = [["=", "is", "="], ["<>", "is not", "\u2260"], [">", "is more than", ">"], [">=", "is at least", "\u2265"], ["<", "is less than", "<"], ["<=", "is at most", "\u2264"], ["~", "is between", "\u2026"]];
+function when(i, two, of) {
+var on2 = two ? [i] : void 0;
+return [{ k: "col", name: "The heading", join: two ? "and where" : "where", of, on: on2 }, { k: "pick", name: "Compared", list: OPS2, on: on2 }, { k: "val", name: "With", row: 1, of: i, on: on2 }, { k: "val", name: "And", join: "and", row: 1, of: i, on: [i + 1, "~"] }];
+}
+function where(k, name, say2, one, find) {
+return { k, g: "By headings", name, say: say2, more: one ? 5 : 4, find, parts: (one ? [{ k: "col", name: one }] : []).concat(when(one ? 1 : 0, false, one ? 0 : void 0), when(one ? 5 : 4, true, 0)) };
+}
+var PCT = { k: "pct", d: 1 };
+var CARDS = [
+{ k: "find", g: "By headings", name: "Look up", say: "Brings", find: "xlookup vlookup index match search price list chercher rechercher trouver buscar traer lista", parts: [{ k: "col", name: "What to bring" }, { k: "col", name: "Where to look", join: "from the rows where", of: 0 }, { k: "mine", name: "What to look for", join: "is the same as", row: 1 }, { k: "else", name: "Where nothing is found", join: "or shows", list: ["Not found", ""] }] },
+where("sumif", "Add up where\u2026", "Adds up", "What to add up", "sumif sumifs total condition somme si suma si"),
+where("countif", "Count where\u2026", "Counts the rows", "", "countif countifs how many condition nombre combien cuantos contar si"),
+where("avgif", "Average where\u2026", "Averages", "What to average", "averageif averageifs mean condition moyenne promedio"),
+where("maxif", "Largest where\u2026", "Shows the largest", "What to look through", "maxifs maximum highest biggest condition plus grand mayor maximo si"),
+where("minif", "Smallest where\u2026", "Shows the smallest", "What to look through", "minifs minimum lowest condition plus petit menor minimo si"),
+{ k: "share", g: "By headings", name: "Share of the total", say: "Shows", nf: PCT, find: "percent percentage % part pourcentage porcentaje", parts: [{ k: "mine", name: "The figure", row: 1 }, { k: "col", name: "The total of", join: "as a share of the total of", from: 0 }] },
+{ k: "grow", g: "By headings", name: "Growth against the row above", say: "Shows the growth of", end: "against the row above", nf: PCT, find: "percent change increase month before previous croissance evolution crecimiento variacion", parts: [{ k: "mine", name: "The figure", row: 1 }] },
+{ k: "run", g: "By headings", name: "Running total", say: "Adds up", end: "from the first row down to this one", find: "cumulative sum so far cumul acumulado", parts: [{ k: "run", name: "What to add up" }] },
+{ k: "rank", g: "By headings", name: "Rank", say: "Ranks", find: "rank order position place largest best rang classement puesto posicion", parts: [{ k: "mine", name: "The figure", row: 1 }, { k: "col", name: "Among", join: "among", from: 0 }, { k: "pick", name: "In which order", list: [[0, "with the largest first", "Largest"], [1, "with the smallest first", "Smallest"]] }] },
+{ k: "work", g: "By headings", name: "Working days between", say: "Counts the working days from", end: "(both counted)", find: "networkdays business weekdays dates jours ouvres laborables habiles", parts: [{ k: "mine", name: "The first date", row: 1 }, { k: "mine", name: "The last date", join: "until", row: 1 }] },
+{ k: "math", g: "By headings", room: 1, name: "Multiply, add, subtract or divide", say: "Works out", parts: [{ k: "mine", name: "The first figure", row: 1 }, { k: "pick", name: "What to do", list: SIGNS }, { k: "val", name: "The second figure", row: 1 }] },
+{ k: "sum", g: "Figures", name: "Add up", say: "Adds up", parts: CELLS },
+{ k: "avg", g: "Figures", name: "Average", say: "Averages", parts: CELLS },
+{ k: "count", g: "Figures", name: "Count", say: "Counts the figures in", parts: CELLS },
+{ k: "min", g: "Figures", name: "Smallest", say: "Shows the smallest of", parts: CELLS },
+{ k: "max", g: "Figures", name: "Largest", say: "Shows the largest of", parts: CELLS },
+{ k: "round", g: "Figures", name: "Round a figure", say: "Rounds", parts: [{ k: "cell", name: "The figure" }, { k: "pick", name: "Decimals", list: [[0, "to a whole number", "0"], [1, "to 1 decimal", "1"], [2, "to 2 decimals", "2"]] }] },
+{ k: "if", g: "Choices", name: "If \u2026 then", say: "If", parts: [{ k: "cell", name: "This cell", row: 1 }, { k: "pick", name: "Compared", list: CMP }, { k: "val", name: "With", row: 1, of: 0 }, { k: "val", name: "Then show", join: "then show", row: 1 }, { k: "val", name: "Else show", join: "else show", row: 1 }] },
+{ k: "join", g: "Words", name: "Join words", say: "Joins", parts: [{ k: "cell", name: "The first words" }, { k: "pick", name: "Between them", list: SEPS }, { k: "cell", name: "The second words", join: "and" }] },
+{ k: "part", g: "Words", name: "A part of words", say: "Shows", parts: [{ k: "pick", name: "Which part", list: [["LEFT", "the first", "Start"], ["RIGHT", "the last", "End"]] }, { k: "num", name: "How many letters" }, { k: "cell", name: "The words", join: "letters of" }] },
+{ k: "today", g: "Dates", name: "Today", say: "Shows today\u2019s date", parts: [] },
+{ k: "days", g: "Dates", name: "Days between", say: "Counts the days from", parts: [{ k: "cell", name: "The first date" }, { k: "cell", name: "The second date", join: "until" }] },
+{ k: "month", g: "Dates", name: "Month of", say: "Shows the month of", parts: [{ k: "cell", name: "The date" }] },
+{ k: "look", g: "Cells", name: "Look at another cell", say: "Shows what is in", parts: [{ k: "cell", name: "The cell" }] }
+];
+function cardOf(k) {
+for (var i = 0; i < CARDS.length; i++) if (CARDS[i].k === k) return CARDS[i];
+return null;
+}
+function quote(t) {
+return '"' + String(t).replace(/"/g, '""') + '"';
+}
+function termOf(x) {
+if (!x) return null;
+if (x.k === "ref") return refSay(x);
+if (x.k === "far") return farSay(x);
+if (x.k === "rng") return refSay(x.a) + ":" + refSay(x.b);
+if (x.k === "n") return numSay(x.v);
+if (x.k === "neg" && x.a.k === "n") return "-" + numSay(x.a.v);
+if (x.k === "s") return quote(x.v);
+return null;
+}
+function pkTerm(typed2) {
+var t = String(typed2 == null ? "" : typed2).trim(), x;
+if (!t) return "";
+if (/^\$?[A-Za-z]{1,3}\$?[1-9][0-9]{0,6}(:\$?[A-Za-z]{1,3}\$?[1-9][0-9]{0,6})?$/.test(t) || isAll(t)) return t.toUpperCase();
+if (/^'.+\]$/.test(t)) {
+x = farHome("=" + t).slice(1);
+if (isFar(x)) return x;
+}
+x = tnum(t);
+return x && !x.pct ? numSay(x.v) : quote(t.slice(0, limits().cell));
+}
+function isAll(term) {
+return typeof term === "string" && /^(\$?[A-Za-z]{1,3}:\$?[A-Za-z]{1,3}|\$?[1-9][0-9]{0,6}:\$?[1-9][0-9]{0,6})$/.test(term);
+}
+function isFar(term) {
+return typeof term === "string" && /^'#[a-z0-9]{4,12}'\[[a-z0-9_]{1,40}\]$/.test(term);
+}
+function isCol(x) {
+return !!x && (x.k === "rng" || x.k === "far");
+}
+function pkShown(term) {
+term = String(term == null ? "" : term);
+return /^".*"$/.test(term) ? term.slice(1, -1).replace(/""/g, '"') : isFar(term) ? farSpoken("=" + term).slice(1) : term;
+}
+function inList(list, v) {
+return list.some(function(o) {
+return o[0] === v;
+});
+}
+function lit(t) {
+var x = tnum(t);
+return x && !x.pct ? numSay(x.v) : quote(t);
+}
+function critOf(x) {
+if (x.k === "op" && x.o === "&" && x.a.k === "s" && x.b.k === "ref" && inList(OPS2, x.a.v)) return [x.a.v, refSay(x.b)];
+if (x.k !== "s") return isCol(x) || termOf(x) === null ? null : ["=", termOf(x)];
+var m = /^(<=|>=|<>|<|>|=)?([\s\S]*)$/.exec(x.v), op = m[1] || "=", t = m[2];
+if (op === "=" || op === "<>") {
+if (/[*?]/.test(t.replace(/~[*?]/g, ""))) return null;
+t = t.replace(/~([*?])/g, "$1");
+}
+return [op, lit(t)];
+}
+function critSay(op, v) {
+var words = /^"/.test(v), ref = !words && /^\$?[A-Z]/.test(v), t = pkShown(v), safe = words && (op === "=" || op === "<>") ? t.replace(/[*?]/g, "~$&") : t;
+if (ref) return op === "=" ? v : quote(op) + "&" + v;
+if (op !== "=") return quote(op + safe);
+return !words ? v : quote((/^[<>=]/.test(t) ? "=" : "") + safe);
+}
+function condsOf(a, i) {
+var out = [], c, d, vals = [];
+if ((a.length - i) % 2 || a.length <= i) return null;
+for (; i < a.length; i += 2) {
+c = isCol(a[i]) ? critOf(a[i + 1]) : null;
+if (!c) return null;
+d = out[out.length - 1];
+if (d && d[0] === termOf(a[i]) && d[1] === ">=" && c[0] === "<=") {
+d[1] = "~";
+d[3] = c[1];
+} else out.push([termOf(a[i]), c[0], c[1], null]);
+}
+if (out.length > 2) return null;
+out.forEach(function(x) {
+vals = vals.concat(x);
+});
+while (vals.length < 8) vals.push(null);
+return vals;
+}
+function condsSay(v, i) {
+var l = [];
+[i, i + 4].forEach(function(k) {
+if (v[k] == null) return;
+if (v[k + 1] === "~") l.push(v[k], critSay(">=", v[k + 2]), v[k], critSay("<=", v[k + 3]));
+else l.push(v[k], critSay(v[k + 1], v[k + 2]));
+});
+return l;
+}
+var IFS = { SUMIF: "sumif", AVERAGEIF: "avgif", COUNTIF: "countif", SUMIFS: "sumif", AVERAGEIFS: "avgif", COUNTIFS: "countif", MAXIFS: "maxif", MINIFS: "minif" };
+function byHeads(x, a, T) {
+var is = function(i2, k2) {
+return !!a[i2] && (a[i2].k === k2 || k2 === "rng" && a[i2].k === "far");
+}, k = x.k === "fn" ? IFS[x.n] : null, v, y, i, part = function(r, c) {
+return refSay({ all: r.a.all, r: r.a.r, c, ar: r.a.ar, ac: r.a.ac }) + ":" + refSay({ all: r.b.all, r: r.b.r, c, ar: r.b.ar, ac: r.b.ac });
+};
+if (x.k === "op" && x.o === "/" && x.a.k === "ref" && x.b.k === "fn" && x.b.n === "SUM" && x.b.args.length === 1 && isCol(x.b.args[0])) return { k: "share", vals: [termOf(x.a), termOf(x.b.args[0])] };
+if (x.k !== "fn") return null;
+if (x.n === "XLOOKUP" && (a.length === 3 || a.length === 4 && T[3] && !is(3, "rng")) && T[0] && !is(0, "rng") && is(1, "rng") && is(2, "rng")) return { k: "find", vals: [T[2], T[1], T[0], a.length > 3 ? T[3] : null] };
+y = x.n === "IFERROR" && a.length === 2 && T[1] && !is(1, "rng") ? x.args[0] : x;
+if (y.k === "fn" && y.n === "VLOOKUP" && y.args.length === 4 && termOf(y.args[0]) && y.args[0].k !== "rng" && y.args[1].k === "rng" && y.args[2].k === "n" && ((y.args[3].k === "b" || y.args[3].k === "n") && !y.args[3].v)) {
+v = y.args[1];
+if (v.a.all === "row") return null;
+i = Math.min(v.a.c, v.b.c) + y.args[2].v - 1;
+if (y.args[2].v >= 1 && i <= Math.max(v.a.c, v.b.c)) return { k: "find", vals: [part(v, i), part(v, Math.min(v.a.c, v.b.c)), termOf(y.args[0]), y === x ? null : T[1]] };
+}
+if (y.k === "fn" && y.n === "INDEX" && y.args.length === 2 && isCol(y.args[0]) && y.args[1].k === "fn" && y.args[1].n === "MATCH" && (v = y.args[1].args).length === 3 && isCol(v[1]) && v[2].k === "n" && !v[2].v && termOf(v[0]) && !isCol(v[0])) return { k: "find", vals: [termOf(y.args[0]), termOf(v[1]), termOf(v[0]), y === x ? null : T[1]] };
+if (k && /S$/.test(x.n)) {
+v = condsOf(a, k === "countif" ? 0 : 1);
+return !v || k !== "countif" && !is(0, "rng") ? null : { k, vals: k === "countif" ? v : [T[0]].concat(v) };
+}
+if (k) {
+v = is(0, "rng") && a.length === (k === "countif" ? 2 : 3) && (k === "countif" || is(2, "rng")) ? condsOf(a.slice(0, 2), 0) : null;
+return v ? { k, vals: k === "countif" ? v : [T[2]].concat(v) } : null;
+}
+if (x.n === "IFERROR" && a.length === 2 && is(1, "s") && !a[1].v && is(0, "op") && a[0].o === "-" && a[0].b.k === "n" && a[0].b.v === 1) {
+y = a[0].a;
+if (y.k === "op" && y.o === "/" && y.a.k === "ref" && y.b.k === "ref" && above(termOf(y.a)) === termOf(y.b)) return { k: "grow", vals: [termOf(y.a)] };
+}
+if (x.n === "SUM" && a.length === 1 && a[0].k === "rng" && !a[0].a.all && a[0].a.ar && !a[0].b.ar && a[0].a.c === a[0].b.c) return { k: "run", vals: [T[0]] };
+if (x.n === "NETWORKDAYS" && a.length === 2 && is(0, "ref") && T[1] && !is(1, "rng")) return { k: "work", vals: [T[0], T[1]] };
+if (x.n === "RANK" && (a.length === 2 || a.length === 3 && is(2, "n") && inList(cardOf("rank").parts[2].list, a[2].v)) && is(0, "ref") && is(1, "rng")) return { k: "rank", vals: [T[0], T[1], a.length > 2 ? a[2].v : 0] };
+return null;
+}
+function above(cell) {
+return fmShift("=" + cell, -1, 0).slice(1);
+}
+function pkAsked(q, v) {
+return !q.on || (q.on.length > 1 ? v[q.on[0]] === q.on[1] : v[q.on[0]] != null);
+}
+function pkRef(term) {
+var T = fmLex("=" + term), n2 = T ? T.length : 0;
+return n2 === 1 && T[0].k === "ref" ? [T[0], T[0], false] : n2 === 3 && T[0].k === "ref" && T[2].k === "ref" ? [T[0], T[2], true] : null;
+}
+function pkHeading(term, tabs, r) {
+var p = pkRef(term), out = null;
+if (isFar(term)) {
+(tabs || []).forEach(function(q, i) {
+var k = q.far && term.indexOf("'#" + q.far + "'[") === 0 ? q.keys.indexOf(q.key(term.slice(q.far.length + 4, -1))) : -1;
+if (k >= 0) out = { tab: i, c: q.c0 + k };
+});
+return out;
+}
+if (!p || p[0].c !== p[1].c) return null;
+var a = p[0], b = p[1], c = a.c;
+(tabs || []).forEach(function(q, i) {
+if (out || q.far || c < q.c0 || c > q.c1) return;
+if (!p[2]) {
+if (a.r === r && !a.ar && r >= q.a && r <= q.b) out = { tab: i, c, mine: true };
+return;
+}
+if (a.all) {
+out = { tab: i, c, all: true };
+return;
+}
+if (a.r < q.a || b.r > q.b) return;
+out = { tab: i, c };
+if (a.ar && !b.ar && a.r === q.a && b.r === r) out.run = true;
+else if (a.r !== q.a || b.r !== q.b) out.part = [a.r + 1, b.r + 1];
+});
+return out;
+}
+function pkLetter(k, all, c, r, a) {
+if (k === "col" || k === "cells") return void 0;
+return all !== "col" ? null : k === "run" ? pkColumn({ a, b: 0 }, c, "run", r) : colAZ(c) + (r + 1);
+}
+function pkColumn(q, c, k, r) {
+var C = colAZ(c);
+if (q.far) return farSay({ s: q.far, c: q.keys[c - q.c0] });
+return k === "col" ? "$" + C + "$" + (q.a + 1) + ":$" + C + "$" + (q.b + 1) : k === "run" ? C + "$" + (q.a + 1) + ":" + C + (r + 1) : C + (r + 1);
+}
+function pkFixed(term) {
+var p = pkRef(term);
+if (!p) return term;
+var say2 = function(t) {
+return refSay({ all: t.all, r: t.r, c: t.c, ar: true, ac: true });
+};
+return p[2] ? say2(p[0]) + ":" + say2(p[1]) : say2(p[0]);
+}
+function pkRead(text) {
+if (typeof text !== "string" || !/^=./.test(text)) return null;
+var x = fmTree(farHome(text)), a = x.args || [], T = a.map(termOf), is = function(i2, k) {
+return !!a[i2] && (a[i2].k === k || k === "rng" && a[i2].k === "far");
+}, P = function(k, vals) {
+return { k, vals };
+}, i;
+if (x.k === "ref") return P("look", [termOf(x)]);
+if (i = byHeads(x, a, T)) return i;
+if (x.k === "op" && inList(SIGNS, x.o) && x.a.k === "ref" && termOf(x.b) && x.b.k !== "s" && !isCol(x.b)) return P("math", [termOf(x.a), x.o, termOf(x.b)]);
+if (x.k !== "fn") return null;
+for (i in ONE) if (ONE[i] === x.n && a.length === 1 && (is(0, "rng") || is(0, "ref"))) return P(i, [T[0]]);
+if (x.n === "ROUND" && a.length === 2 && is(0, "ref") && is(1, "n") && inList(cardOf("round").parts[1].list, a[1].v)) return P("round", [T[0], a[1].v]);
+if (x.n === "IF" && a.length === 3 && is(0, "op") && inList(CMP, a[0].o) && a[0].a.k === "ref" && termOf(a[0].b) && !isCol(a[0].b) && T[1] && T[2] && !is(1, "rng") && !is(2, "rng")) return P("if", [termOf(a[0].a), a[0].o, termOf(a[0].b), T[1], T[2]]);
+if (x.n === "CONCAT" && a.length === 3 && is(0, "ref") && is(1, "s") && inList(SEPS, a[1].v) && is(2, "ref")) return P("join", [T[0], a[1].v, T[2]]);
+if (x.n === "CONCAT" && a.length === 2 && is(0, "ref") && is(1, "ref")) return P("join", [T[0], "", T[1]]);
+if ((x.n === "LEFT" || x.n === "RIGHT") && a.length === 2 && is(0, "ref") && is(1, "n") && a[1].v >= 1 && a[1].v === Math.floor(a[1].v)) return P("part", [x.n, a[1].v, T[0]]);
+if (x.n === "TODAY" && !a.length) return P("today", []);
+if (x.n === "DAYS" && a.length === 2 && is(0, "ref") && is(1, "ref")) return P("days", [T[1], T[0]]);
+if (x.n === "MONTH" && a.length === 1 && is(0, "ref")) return P("month", [T[0]]);
+return null;
+}
+function pkFull(p) {
+var c = p && cardOf(p.k), v = p && Array.isArray(p.vals) ? p.vals : [];
+return !!c && c.parts.every(function(q, i) {
+return !pkAsked(q, v) || q.k === "else" && v[i] === null || (/^(col|run|mine)$/.test(q.k) && !(q.k === "mine" && q.join) ? q.k === "col" && isFar(v[i]) || typeof v[i] === "string" && !!pkRef(v[i]) && pkRef(v[i])[2] === (q.k !== "mine") : q.k === "pick" ? inList(q.list, v[i]) : q.k === "num" ? typeof v[i] === "number" && v[i] >= 1 && v[i] <= 999 && v[i] === Math.floor(v[i]) : typeof v[i] === "string" && v[i] !== "" && (q.k !== "cell" || !/[:"]/.test(v[i])) && (q.k !== "mine" || !/^[^"]*:/.test(v[i])));
+});
+}
+function pkWrite(p) {
+if (!pkFull(p)) return "";
+var v = p.vals, k = p.k;
+var cs = /^(sum|avg|count|max|min)if$/.test(k) ? condsSay(v, k === "countif" ? 0 : 1) : null, fn = { sumif: "SUMIF", avgif: "AVERAGEIF", maxif: "MAXIF", minif: "MINIF" }[k] || "COUNTIF";
+var t = k === "find" ? "XLOOKUP(" + [v[2], v[1], v[0]].concat(v[3] == null ? [] : v[3]).join(",") + ")" : cs ? (cs.length === 2 && !/^m/.test(k) ? fn + "(" + cs.concat(k === "countif" ? [] : v[0]) : fn + "S(" + (k === "countif" ? [] : [v[0]]).concat(cs)) + ")" : k === "share" ? v[0] + "/SUM(" + v[1] + ")" : k === "grow" ? "IFERROR(" + v[0] + "/" + above(v[0]) + '-1,"")' : k === "run" ? "SUM(" + v[0] + ")" : k === "work" ? "NETWORKDAYS(" + v[0] + "," + v[1] + ")" : k === "rank" ? "RANK(" + v.slice(0, 3) + ")" : ONE[k] ? ONE[k] + "(" + v[0] + ")" : k === "round" ? "ROUND(" + v[0] + "," + v[1] + ")" : k === "if" ? "IF(" + v[0] + v[1] + v[2] + "," + v[3] + "," + v[4] + ")" : k === "join" ? v[1] ? "CONCAT(" + v[0] + "," + quote(v[1]) + "," + v[2] + ")" : "CONCAT(" + v[0] + "," + v[2] + ")" : k === "part" ? v[0] + "(" + v[2] + "," + v[1] + ")" : k === "math" ? v[0] + v[1] + v[2] : k === "today" ? "TODAY()" : k === "days" ? "DAYS(" + v[1] + "," + v[0] + ")" : k === "month" ? "MONTH(" + v[0] + ")" : v[0];
+return ("=" + t).slice(0, limits().fm);
+}
+var FIRST = { SUM: 0, AVERAGE: 0, MIN: 0, MAX: 0, MEDIAN: 0, LARGE: 0, SMALL: 0, SUBTOTAL: 1, ROUND: 0, ROUNDUP: 0, ROUNDDOWN: 0, INT: 0, ABS: 0, IFERROR: 0, IFNA: 0, SUMIFS: 0, AVERAGEIFS: 0, MAXIFS: 0, MINIFS: 0, SUMIF: 2, AVERAGEIF: 2, XLOOKUP: 2, INDEX: 0, IF: 1, AGGREGATE: 2, MINA: 0, MAXA: 0, AVERAGEA: 0, TRIMMEAN: 0, OFFSET: 0, "CEILING.MATH": 0, "FLOOR.MATH": 0 };
+function pkForm(text, nfAt) {
+var of = function(x) {
+if (!x) return null;
+var a, b, i;
+if (x.k === "ref" || x.k === "rng") {
+a = x.k === "ref" ? x : x.a;
+b = nfAt(a.all === "col" ? 1 : a.r, a.c);
+return b && /^(cur|acc)$/.test(b.k) ? b : null;
+}
+if (x.k === "neg") return of(x.a);
+if (x.k === "op") {
+a = of(x.a);
+b = of(x.b);
+return x.o === "/" ? b ? null : a : /^[*+-]$/.test(x.o) ? a || b : null;
+}
+if (x.k !== "fn" || !Object.prototype.hasOwnProperty.call(FIRST, x.n)) return null;
+i = FIRST[x.n];
+return of(x.args[i] || (/^(SUMIF|AVERAGEIF)$/.test(x.n) ? x.args[0] : null));
+};
+return typeof text === "string" && /^=./.test(text) ? of(fmTree(farHome(text))) : null;
+}
+function pkWords(q, v, x, y, name) {
+if (v === '""') return [["an empty cell"]];
+if (!y && isFar(v)) {
+var p0 = F.farPast(v);
+return p0 ? [[p0.head + " \xB7 " + p0.name, true]] : [["a column that is gone"]];
+}
+if (y && (y.mine || q.k !== "cell")) return (y.mine ? [["this row\u2019s"]] : y.all ? [["all of"]] : []).concat([[name, true]]);
+return !x.v ? null : [[q.k === "cells" ? v.replace(/\$/g, "") : /^[$A-Z]+\d*[$:]/.test(v) ? x.v.replace(/\$/g, "") : x.v, true]];
+}
+function pkShort(p) {
+var c = cardOf(p.k), q = function(y) {
+return y && y.i != null && c.parts[y.i].k === "cells";
+};
+return pkTold(p).filter(function(x, j, l) {
+return !(q(l[j - 1]) && x.t || q(x) && q(l[j - 2]));
+});
+}
+function pkSentence(text, tabs, r, name) {
+var p = pkRead(text), c = p && cardOf(p.k), out = [];
+if (!p || !pkFull(p)) return null;
+pkShort(p).forEach(function(x) {
+if (x.i == null || x.t) {
+out.push([x.t]);
+return;
+}
+var v = p.vals[x.i], y = typeof v === "string" ? pkHeading(v, tabs, r) : null;
+out = out.concat(pkWords(c.parts[x.i], v, x, y, y && name(tabs[y.tab], y.c)) || []);
+});
+return out;
+}
+function pkTold(p) {
+var c = p && cardOf(p.k), v = p && Array.isArray(p.vals) ? p.vals : [], out = [];
+if (!c) return out;
+out.push({ t: c.say });
+c.parts.forEach(function(q, i) {
+var x = v[i];
+if (!pkAsked(q, v) || q.k === "else" && x === null) return;
+if (q.join) out.push({ t: q.join });
+if (x == null || x === "") {
+out.push({ v: "\u2026", i });
+return;
+}
+if (q.k === "pick") {
+var o = q.list.filter(function(y) {
+return y[0] === x;
+})[0];
+out.push({ t: o ? o[1] : "\u2026", i });
+return;
+}
+var m = q.k === "cells" && !isAll(x) ? /^([^:]+):([^:]+)$/.exec(x) : null;
+if (m) {
+out.push({ v: m[1], i });
+out.push({ t: "to" });
+out.push({ v: m[2], i });
+} else out.push({ v: q.k === "num" ? String(x) : pkShown(x), i });
+});
+if (c.end) out.push({ t: c.end });
+return out;
+}
+var LETTER = 57344;
+function pkRise(text, r, r0, last, a, o) {
+var gone = function(t2) {
+return t2.split("#REF!").length;
+}, x, i, y, c, t, R, N, b, up, had, got, T, q, w, lit2 = function(v) {
+return String(v).replace(/^\s*(TRUE|FALSE)\s*$/i.test(v) ? /[a-z]/gi : /\d/g, function(d) {
+return String.fromCharCode(LETTER + d.charCodeAt(0));
+});
+};
+var plain = function(v) {
+return typeof v === "string" ? v.replace(/[\ue000-\ue07f]/g, function(d) {
+return String.fromCharCode(d.charCodeAt(0) - LETTER);
+}) : v;
+}, wrong = function(v) {
+return !!(v && v.e);
+};
+var other = function(c2) {
+var own2 = o.words(x, c2), y2, w2;
+for (y2 = a; y2 <= last && y2 < a + 200; y2++) {
+w2 = o.words(y2, c2);
+if (w2 !== own2 && String(w2).trim()) return w2;
+}
+return null;
+};
+var ways = function(l) {
+return [function() {
+return "";
+}, function(z) {
+return o.words(x, z[1]) === "1" ? "3" : "1";
+}, function(z) {
+return other(z[1]);
+}].some(function(to) {
+var n2 = 0, k = l.map(function(z) {
+var w2 = to(z);
+if (w2 === null || w2 === o.words(x, z[1])) return z;
+n2++;
+return [z[0], z[1], w2];
+});
+return n2 > 0 && !wrong(o.ask(t, x, k).v);
+});
+};
+var said = function(l) {
+var g = o.ask(t, x, l.map(function(z) {
+return [z[0], z[1], lit2(z[2])];
+})).v;
+return wrong(g) ? wrong(got) && g.e === got.e : plain(g) === got;
+};
+for (x = r0; x >= 0 && x <= last; x = o.next ? o.next(x + 1) : x + 1) {
+t = F.shift(text, x - r, 0);
+if (gone(t) > gone(text)) return { r: x, at: null };
+R = pkRefs(t);
+N = pkRefs(F.shift(text, x - r + 1, 0));
+up = [];
+had = {};
+for (i = 0; i < R.length; i++) {
+b = R[i].box;
+if (!N[i] || b.r0 >= a || b.r0 === N[i].box.r0) continue;
+for (y = b.r0; y <= Math.min(b.r1, a - 1); y++) for (c = b.c0; c <= Math.min(b.c1, b.c0 + 99); c++) if (!had[y + "," + c]) {
+had[y + "," + c] = 1;
+up.push([y, c, String(o.words(y, c))]);
+}
+}
+if (up.length) {
+got = o.ask(t, x, up).v;
+q = null;
+if (wrong(got)) {
+if (ways(up)) q = up.filter(function(z) {
+return ways([z]);
+})[0] || up[0];
+} else {
+w = up.filter(function(z) {
+return z[2].trim() && o.figure(z[2]);
+});
+if (w.length && !said(w)) q = w.filter(function(z) {
+return !said([z]);
+})[0] || w[0];
+}
+if (q) return { r: x, at: [q[0], q[1]] };
+}
+if (x === r0 && x < r) {
+T = fmLex(t) || [];
+for (i = 0; i < T.length; i++) if (T[i].k === "far" && T[i].p && !T[i].p.a.all && !T[i].p.a.ar && T[i].p.a.r === 0 && wrong(o.ask(t, x).v)) {
+y = t.slice(T[i].a, T[i].b);
+if (["1", '""', F.shift("=" + y, 1, 0).slice(1)].some(function(z) {
+return !wrong(o.ask(t.slice(0, T[i].a) + z + t.slice(T[i].b), x).v);
+})) return { r: x, at: null, far: F.spoken("=" + y, o.own).slice(1) };
+}
+}
+if (!up.length) return null;
+}
+return null;
+}
+function pkRefs(text, n1, m1) {
+var T = typeof text === "string" && /^=/.test(text) ? fmLex(text) : null, out = [], seen = {}, n2 = 0, i = 0;
+if (!T) return out;
+while (i < T.length) {
+var t = T[i];
+if (t.k !== "ref" || i > 0 && T[i - 1].k === "op" && T[i - 1].v === "!") {
+i++;
+continue;
+}
+var rng = T[i + 1] && T[i + 1].k === "op" && T[i + 1].v === ":" && T[i + 2] && T[i + 2].k === "ref", e = rng ? T[i + 2] : t;
+var box = { r0: Math.min(t.r, e.r), r1: Math.max(t.r, e.r), c0: Math.min(t.c, e.c), c1: Math.max(t.c, e.c) };
+if (t.all && n1 > 0) {
+box.r1 = Math.min(box.r1, n1 - 1);
+box.c1 = Math.min(box.c1, m1 - 1);
+}
+var key = [box.r0, box.r1, box.c0, box.c1].join();
+if (seen[key] == null) seen[key] = n2++ % 4;
+out.push({ a: t.a, b: e.b, box, n: seen[key] });
+i += rng ? 3 : 1;
+}
+return out;
+}
+var SPOKEN = ask.said, WHY = SPOKEN.FN_WHY, ABOUT = SPOKEN.FN_ABOUT, EG = SPOKEN.FN_EXAMPLE, WHY_AWAY = SPOKEN.FAR_WHY;
+var BEFORE = { "=": 1, "+": 1, "-": 1, "*": 1, "/": 1, "^": 1, "&": 1, "(": 1, ",": 1, ";": 1, ":": 1, "<": 1, ">": 1, "<=": 1, ">=": 1, "<>": 1 };
+var NAMED = /^(\$?[A-Za-z]{1,3}\$?[0-9]{1,7}(:\$?[A-Za-z]{1,3}\$?[0-9]{1,7})?|\$?[A-Za-z]{1,3}:\$?[A-Za-z]{1,3}|\$?[0-9]{1,7}:\$?[0-9]{1,7})$/;
+function pkName(b) {
+var a, z;
+if (b.all) {
+a = b.all === "col" ? colAZ(b.c0) : String(b.r0 + 1);
+z = b.all === "col" ? colAZ(b.c1) : String(b.r1 + 1);
+return a + ":" + z;
+}
+a = refSay({ r: b.r0, c: b.c0 });
+z = refSay({ r: b.r1, c: b.c1 });
+return a === z ? a : a + ":" + z;
+}
+function pkInsert(text, caret, name, last) {
+text = typeof text === "string" ? text : "";
+caret = Math.floor(+caret);
+name = String(name || "");
+if (!/^=/.test(text) || !(caret >= 1 && caret <= text.length) || !NAMED.test(name) || name !== name.toUpperCase()) return null;
+var a = caret, b = caret, T;
+if (last && last.b === caret && last.a >= 1 && last.a < last.b && NAMED.test(text.slice(last.a, last.b))) a = last.a;
+else {
+if (/^[A-Za-z0-9_.$"]/.test(text.slice(caret))) return null;
+T = fmLex(text.slice(0, caret));
+if (!T) return null;
+var t = T[T.length - 1];
+if (t && !(t.k === "op" && BEFORE[t.v])) return null;
+}
+var out = text.slice(0, a) + name + text.slice(b);
+if (out.length > limits().fm) return null;
+return { text: out, caret: a + name.length, span: { a, b: a + name.length } };
+}
+function pkHold(text, caret) {
+var T = /^=/.test(text) ? fmLex(text) : null, i, t, e, say2;
+if (!T) return null;
+for (i = 0; i < T.length; i++) {
+t = T[i];
+if (t.k !== "ref") continue;
+e = T[i + 1] && T[i + 1].k === "op" && T[i + 1].v === ":" && T[i + 2] && T[i + 2].k === "ref" ? T[i + 2] : t;
+if (caret < t.a || caret > e.b) {
+if (e !== t) i += 2;
+continue;
+}
+var to = !t.ar && !t.ac ? [true, true] : t.ar && t.ac ? [true, false] : t.ar ? [false, true] : [false, false], one = function(x) {
+return F.ref({ all: x.all, r: x.r, c: x.c, ar: to[0], ac: to[1] });
+};
+if (t.all) to = [t.all === "row" ? !t.ar : true, t.all === "col" ? !t.ac : true];
+say2 = one(t) + (e === t ? "" : ":" + one(e));
+return { text: text.slice(0, t.a) + say2 + text.slice(e.b), caret: t.a + say2.length };
+}
+return null;
+}
+function farNames(text, caret) {
+if (!host() || !/^=/.test(text)) return null;
+var t = text.slice(0, caret), m = /'((?:[^']|'')+)'\[((?:[^\]]|\]\])*)$/.exec(t), n2 = m ? null : /(^|[^'\]])'(?!\[)((?:[^'"]|'')*)$/.exec(t), L = host().list(), a, q;
+if (!m && !n2 || t.replace(/'[^']*'/g, "").split('"').length % 2 === 0) return null;
+if (m) {
+a = m.index;
+q = L.filter(function(x) {
+return farLow(x.name) === farLow(m[1].replace(/''/g, "'"));
+})[0];
+return q ? { a, b: caret, list: q.cols.filter(function(c) {
+return farLow(c.label).indexOf(farLow(m[2].replace(/\]\]/g, "]"))) >= 0;
+}).map(function(c) {
+return { t: c.label, put: farName(q.name, c.label) };
+}) } : null;
+}
+return { a: n2.index + n2[1].length, b: caret, list: L.filter(function(x) {
+return x.cols.length && farLow(x.name).indexOf(farLow(n2[2])) >= 0;
+}).map(function(x) {
+return { t: x.name, put: farName(x.name, "").slice(0, -1), more: 1 };
+}) };
+}
+var OTHERS = null;
+function others(own1, heads) {
+var S = ask.sources(), L0 = host() ? host().list() : null, k = JSON.stringify([own1 || "", heads || 0]);
+if (OTHERS && OTHERS.l === L0 && OTHERS.k === k) return OTHERS.v;
+var L = host() ? host().list().filter(function(q) {
+return q.id !== own1 && q.cols.length;
+}) : [], near = {};
+if (S && heads) S.linkable({ id: own1 || "", cols: heads.map(function(t, i) {
+return { key: String(i), label: t, kind: "dim" };
+}) }, L.map(function(q) {
+return { id: q.id, title: q.name, cols: q.cols };
+})).offers.forEach(function(o) {
+near[o.id] = 1;
+});
+OTHERS = { l: L0, k };
+return OTHERS.v = L.map(function(q) {
+return { far: q.id, name: q.name, r: -1, a: 0, b: 0, c0: 0, c1: q.cols.length - 1, heads: q.cols.map(function(c) {
+return c.label;
+}), keys: q.cols.map(function(c) {
+return c.key;
+}), figs: q.cols.map(function(c) {
+return c.kind === "sum";
+}), key: function(k2) {
+return host().key ? host().key(q.id, k2) : k2;
+}, near: !!near[q.id], loop: !!own1 && !!host().loops && host().loops(own1, q.id) };
+});
+}
+function farAtTerm(term) {
+var m = isFar(term) ? /^'#([a-z0-9]+)'\[(.+)\]$/.exec(term) : null, q = m && host() ? host().column(m[1], m[2]) : null;
+return m ? q ? q.why || q : "gone" : null;
+}
+function farListed(id, key) {
+var q = host() && host().column(id, key), n2 =   new Map(), out = [];
+if (!q || q.why) return out;
+q.vals.forEach(function(v) {
+var t = v === null ? "" : typeof v === "number" ? numSay(v) : v;
+n2.set(t, (n2.get(t) || 0) + 1);
+});
+n2.forEach(function(k, t) {
+out.push([t, k]);
+});
+return out.sort(function(a, b) {
+return b[1] - a[1];
+});
+}
+var own = function(o, k) {
+return Object.prototype.hasOwnProperty.call(o, k) ? o[k] : "";
+}, F = ask.engine;
+function tabHere(name) {
+try {
+return !!(host() && I.farFind && I.farFind(name));
+} catch (e) {
+return false;
+}
+}
+var QS = SPOKEN.fnReasons(function(r, c) {
+return F.addr(r, c);
+});
+return {
+quote,
+cards: CARDS,
+parts: on(pkRead),
+write: on(pkWrite),
+told: on(pkTold),
+short: on(pkShort),
+words: pkWords,
+sentence: on(pkSentence),
+form: on(pkForm),
+farFig: function(id, key) {
+var q = host() && host().list().filter(function(x) {
+return x.id === id;
+})[0], k = q && host().key ? host().key(id, key) : key;
+return !!q && q.cols.some(function(c) {
+return c.key === k && (c.kind === "sum" || c.kind === "avg");
+});
+},
+term: on(pkTerm),
+shown: pkShown,
+refs: on(pkRefs),
+rise: on(pkRise),
+insert: on(pkInsert),
+nameOf: pkName,
+isAll,
+hold: on(pkHold),
+asked: pkAsked,
+heading: on(pkHeading),
+column: on(pkColumn),
+letter: on(pkLetter),
+fixed: on(pkFixed),
+full: on(pkFull),
+isFar,
+others,
+namesAt: on(farNames),
+farAt: farAtTerm,
+farPast: function(term) {
+var m = isFar(term) ? /^'#([a-z0-9]+)'\[(.+)\]$/.exec(term) : null;
+return m && farPast({ s: m[1], c: m[2] });
+},
+farListed: on(farListed),
+whyAway: function(w) {
+w = String(w);
+if (w === "rules" && F.lost()) w = "norules";
+return own(WHY_AWAY, w) || (/\. /.test(w) ? w : "");
+},
+lit: on(lit),
+box: on(function(term, n1, m1) {
+var p = pkRef(term);
+if (p && p[0].all) return pkRefs("=" + term, n1, m1)[0].box;
+return p && { r0: Math.min(p[0].r, p[1].r), r1: Math.max(p[0].r, p[1].r), c0: Math.min(p[0].c, p[1].c), c1: Math.max(p[0].c, p[1].c) };
+}),
+whyKept: function(text, why, still, here, reads) {
+var l = reads || [], k = F.kept ? F.kept(text) : {}, part = /^part:/.test(why || "") ? why.slice(5) : k.part;
+return "From the file: " + (k.fn ? "the app does not know " + k.fn + " yet." : k.name ? "the app does not know the name " + k.name + " yet." : why === "circle" ? "the sheets read each other in a circle." : why === "array1" ? "it is an array formula." : why === "array" ? "it is one formula over several cells." : typeof k.sheet === "string" && !tabHere(k.sheet) ? "it reads the sheet " + k.sheet + ", which is no tab here." : typeof k.sheet === "string" ? "the app does not work this formula out." : k.sheet ? "it reads another sheet." : k.file ? "it reads another file." : part ? "the app does not take " + part + " as it is written there." : why === "cell" ? "it reads a cell outside this table." : why === "order" ? "the columns it reads stand in another order here." : why === "column" || k.column ? "it reads a whole column." : why === "array" ? "it is one formula over several cells." : why === "day" ? "it reads a day, and days show as months here." : why === "big" ? "its answer is over 1,000,000,000,000,000, more than a cell here can hold to its last digit." : why === "tongue" ? "it names a month or a day in a language the app does not know." : why === "other" ? "its months and days are in another language than this sheet's." : "the app does not work this formula out.") + (!here && (k.sheet || /^(cell|order|column|array)$/.test(why || "")) ? " Its letters are the file's." : "") + (l.length ? " It reads the " + (l.length === 1 ? "column " : "columns ") + l.slice(0, 5).map(function(n2) {
+return "\u201C" + n2 + "\u201D";
+}).join(", ") + (l.length > 5 ? " and " + (l.length - 5) + " more" : "") + "." : "") + " This is the file's last figure." + (still ? " It does not follow what you change here." : "");
+},
+why: function(e) {
+var q = e && e.q && QS[e.q[0]] && QS[e.q[0]](e.q);
+if (q) return q;
+return e && e.form ? "TEXT does not know \u201C" + String(e.form).slice(0, 20) + "\u201D in its pattern." : own(WHY, String(e && e.e || e));
+},
+about: function(n2) {
+return own(ABOUT, String(n2).toUpperCase());
+},
+example: function(n2) {
+return own(EG, String(n2).toUpperCase());
+}
+};
+}
 var FN_WHY = {
 "#REF!": "It points to a cell that is not there.",
 "#DIV/0!": "It divides by nought.",
@@ -798,95 +1456,28 @@ return "Put the functions side by side: HSTACK(SUM,COUNT).";
 }
 };
 }
-var names = { cutFpicksFunctionsDoExamples: { FN_WHY, FN_ABOUT, FN_EXAMPLE, FAR_WHY, fnReasons } };
+var names = { cutFpicksFunctionsDoExamples: { FN_WHY, FN_ABOUT, FN_EXAMPLE, FAR_WHY, fnReasons, formulaPicks } };
 carry(typeof window !== "undefined" ? window.PORTAL = window.PORTAL || {} : globalThis.PORTAL = globalThis.PORTAL || {}, names, { "from": "apps/bridge/src/carried/fpicks-functions-do-examples.ts", "carried": ["cutFpicksFunctionsDoExamples"], "dropped": [], "where": [] });
 })();
-(function(){"use strict";var l=typeof window!=="undefined"?window:globalThis,c=l.PORTAL.formula.inner,e=c.host,G=c.limits,d=c.on,ar=c.FNS,y=c.colAZ,E=c.farHome,o=c.farLow,$=c.farName,aF=c.farPast,_=c.farSay,aG=c.farSpoken,aL=c.fmKnown,p=c.fmLex,aN=c.fmShift,q=c.fmTree,t=c.numSay,f=c.refSay,ah=c.tnum;var K=[[">","is more than",">"],["<","is less than","<"],["=","is equal to","="],[">=","is at least","\u2265"],["<=","is at most","\u2264"],["<>","is not","\u2260"]];var W=[[" ","with a space","Space"],["","with nothing between","Nothing"],[", ","with a comma","Comma"],[" - ","with a dash","Hyphen"]];var X=[["*","times","\u00d7"],["+","plus","+"],["-","minus","\u2212"],["/","divided by","\u00f7"]];var x={sum:"SUM",avg:"AVERAGE",count:"COUNT",min:"MIN",max:"MAX"},r=[{k:"cells",name:"The cells"}];var T=[["=","is","="],["<>","is not","\u2260"],[">","is more than",">"],[">=","is at least","\u2265"],["<","is less than","<"],["<=","is at most","\u2264"],["~","is between","\u2026"]];function ai(a,c,d){var b=c?[a]:undefined;return[{k:"col",name:"The heading",join:c?"and where":"where",of:d,on:b},{k:"pick",name:"Compared",list:T,on:b},{k:"val",name:"With",row:1,of:a,on:b},{k:"val",name:"And",join:"and",row:1,of:a,on:[a+1,"~"]}];}
-function v(c,name,d,a,b){return{k:c,g:"By headings",name:name,say:d,more:a?5:4,find:b,parts:(a?[{k:"col",name:a}]:[]).concat(ai(a?1:0,false,a?0:undefined),ai(a?5:4,true,0))};}
-var U={k:"pct",d:1};var w=[{k:"find",g:"By headings",name:"Look up",say:"Brings",find:"xlookup vlookup index match search price list chercher rechercher trouver buscar traer lista",parts:[{k:"col",name:"What to bring"},{k:"col",name:"Where to look",join:"from the rows where",of:0},{k:"mine",name:"What to look for",join:"is the same as",row:1},{k:"else",name:"Where nothing is found",join:"or shows",list:["Not found",""]}]},v("sumif","Add up where\u2026","Adds up","What to add up","sumif sumifs total condition somme si suma si"),v("countif","Count where\u2026","Counts the rows","","countif countifs how many condition nombre combien cuantos contar si"),v("avgif","Average where\u2026","Averages","What to average","averageif averageifs mean condition moyenne promedio"),v("maxif","Largest where\u2026","Shows the largest","What to look through","maxifs maximum highest biggest condition plus grand mayor maximo si"),v("minif","Smallest where\u2026","Shows the smallest","What to look through","minifs minimum lowest condition plus petit menor minimo si"),{k:"share",g:"By headings",name:"Share of the total",say:"Shows",nf:U,find:"percent percentage % part pourcentage porcentaje",parts:[{k:"mine",name:"The figure",row:1},{k:"col",name:"The total of",join:"as a share of the total of",from:0}]},{k:"grow",g:"By headings",name:"Growth against the row above",say:"Shows the growth of",end:"against the row above",nf:U,find:"percent change increase month before previous croissance evolution crecimiento variacion",parts:[{k:"mine",name:"The figure",row:1}]},{k:"run",g:"By headings",name:"Running total",say:"Adds up",end:"from the first row down to this one",find:"cumulative sum so far cumul acumulado",parts:[{k:"run",name:"What to add up"}]},{k:"rank",g:"By headings",name:"Rank",say:"Ranks",find:"rank order position place largest best rang classement puesto posicion",parts:[{k:"mine",name:"The figure",row:1},{k:"col",name:"Among",join:"among",from:0},{k:"pick",name:"In which order",list:[[0,"with the largest first","Largest"],[1,"with the smallest first","Smallest"]]}]},{k:"work",g:"By headings",name:"Working days between",say:"Counts the working days from",end:"(both counted)",find:"networkdays business weekdays dates jours ouvres laborables habiles",parts:[{k:"mine",name:"The first date",row:1},{k:"mine",name:"The last date",join:"until",row:1}]},{k:"math",g:"By headings",room:1,name:"Multiply, add, subtract or divide",say:"Works out",parts:[{k:"mine",name:"The first figure",row:1},{k:"pick",name:"What to do",list:X},{k:"val",name:"The second figure",row:1}]},{k:"sum",g:"Figures",name:"Add up",say:"Adds up",parts:r},{k:"avg",g:"Figures",name:"Average",say:"Averages",parts:r},{k:"count",g:"Figures",name:"Count",say:"Counts the figures in",parts:r},{k:"min",g:"Figures",name:"Smallest",say:"Shows the smallest of",parts:r},{k:"max",g:"Figures",name:"Largest",say:"Shows the largest of",parts:r},{k:"round",g:"Figures",name:"Round a figure",say:"Rounds",parts:[{k:"cell",name:"The figure"},{k:"pick",name:"Decimals",list:[[0,"to a whole number","0"],[1,"to 1 decimal","1"],[2,"to 2 decimals","2"]]}]},{k:"if",g:"Choices",name:"If \u2026 then",say:"If",parts:[{k:"cell",name:"This cell",row:1},{k:"pick",name:"Compared",list:K},{k:"val",name:"With",row:1,of:0},{k:"val",name:"Then show",join:"then show",row:1},{k:"val",name:"Else show",join:"else show",row:1}]},{k:"join",g:"Words",name:"Join words",say:"Joins",parts:[{k:"cell",name:"The first words"},{k:"pick",name:"Between them",list:W},{k:"cell",name:"The second words",join:"and"}]},{k:"part",g:"Words",name:"A part of words",say:"Shows",parts:[{k:"pick",name:"Which part",list:[["LEFT","the first","Start"],["RIGHT","the last","End"]]},{k:"num",name:"How many letters"},{k:"cell",name:"The words",join:"letters of"}]},{k:"today",g:"Dates",name:"Today",say:"Shows today\u2019s date",parts:[]},{k:"days",g:"Dates",name:"Days between",say:"Counts the days from",parts:[{k:"cell",name:"The first date"},{k:"cell",name:"The second date",join:"until"}]},{k:"month",g:"Dates",name:"Month of",say:"Shows the month of",parts:[{k:"cell",name:"The date"}]},{k:"look",g:"Cells",name:"Look at another cell",say:"Shows what is in",parts:[{k:"cell",name:"The cell"}]}];function n(b){for(var a=0;a<w.length;a++)if(w[a].k===b)return w[a];return null;}
-function i(a){return'"'+String(a).replace(/"/g,'""')+'"';}
-function b(a){if(!a)return null;if(a.k==="ref")return f(a);if(a.k==="far")return _(a);if(a.k==="rng")return f(a.a)+":"+f(a.b);if(a.k==="n")return t(a.v);if(a.k==="neg"&&a.a.k==="n")return"-"+t(a.a.v);if(a.k==="s")return i(a.v);return null;}
-function aX(c){var a=String(c==null?"":c).trim(),b;if(!a)return"";if(/^\$?[A-Za-z]{1,3}\$?[1-9][0-9]{0,6}(:\$?[A-Za-z]{1,3}\$?[1-9][0-9]{0,6})?$/.test(a)||F(a))return a.toUpperCase();if(/^'.+\]$/.test(a)){b=E("="+a).slice(1);if(h(b))return b;}
-b=ah(a);return b&&!b.pct?t(b.v):i(a.slice(0,G().cell));}
-function F(a){return typeof a==="string"&&/^(\$?[A-Za-z]{1,3}:\$?[A-Za-z]{1,3}|\$?[1-9][0-9]{0,6}:\$?[1-9][0-9]{0,6})$/.test(a);}
-function h(a){return typeof a==="string"&&/^'#[a-z0-9]{4,12}'\[[a-z0-9_]{1,40}\]$/.test(a);}
-function g(a){return!!a&&(a.k==="rng"||a.k==="far");}
-function J(a){a=String(a==null?"":a);return/^".*"$/.test(a)?a.slice(1,-1).replace(/""/g,'"'):h(a)?aG("="+a).slice(1):a;}
-function k(a,b){return a.some(function(a){return a[0]===b;});}
-function aa(b){var a=ah(b);return a&&!a.pct?t(a.v):i(b);}
-function aB(a){if(a.k==="op"&&a.o==="&"&&a.a.k==="s"&&a.b.k==="ref"&&k(T,a.a.v))return[a.a.v,f(a.b)];if(a.k!=="s")return g(a)||b(a)===null?null:["=",b(a)];var e=/^(<=|>=|<>|<|>|=)?([\s\S]*)$/.exec(a.v),d=e[1]||"=",c=e[2];if(d==="="||d==="<>"){if(/[*?]/.test(c.replace(/~[*?]/g,"")))return null;c=c.replace(/~([*?])/g,"$1");}
-return[d,aa(c)];}
-function D(a,b){var d=/^"/.test(b),f=!d&&/^\$?[A-Z]/.test(b),c=J(b),e=d&&(a==="="||a==="<>")?c.replace(/[*?]/g,"~$&"):c;if(f)return a==="="?b:i(a)+"&"+b;if(a!=="=")return i(a+e);return!d?b:i((/^[<>=]/.test(c)?"=":"")+e);}
-function Z(c,a){var f=[],d,e,h=[];if((c.length-a)%2||c.length<=a)return null;for(;a<c.length;a+=2){d=g(c[a])?aB(c[a+1]):null;if(!d)return null;e=f[f.length-1];if(e&&e[0]===b(c[a])&&e[1]===">="&&d[0]==="<="){e[1]="~";e[3]=d[1];}else f.push([b(c[a]),d[0],d[1],null]);}
-if(f.length>2)return null;f.forEach(function(a){h=h.concat(a);});while(h.length<8)h.push(null);return h;}
-function aA(a,c){var b=[];[c,c+4].forEach(function(c){if(a[c]==null)return;if(a[c+1]==="~")b.push(a[c],D(">=",a[c+2]),a[c],D("<=",a[c+3]));else b.push(a[c],D(a[c+1],a[c+2]));});return b;}
-var at={SUMIF:"sumif",AVERAGEIF:"avgif",COUNTIF:"countif",SUMIFS:"sumif",AVERAGEIFS:"avgif",COUNTIFS:"countif",MAXIFS:"maxif",MINIFS:"minif"};function az(e,c,h){var i=function(a,b){return!!c[a]&&(c[a].k===b||(b==="rng"&&c[a].k==="far"));},j=e.k==="fn"?at[e.n]:null,d,a,l,m=function(a,b){return f({all:a.a.all,r:a.a.r,c:b,ar:a.a.ar,ac:a.a.ac})+":"+f({all:a.b.all,r:a.b.r,c:b,ar:a.b.ar,ac:a.b.ac});};if(e.k==="op"&&e.o==="/"&&e.a.k==="ref"&&e.b.k==="fn"&&e.b.n==="SUM"&&e.b.args.length===1&&g(e.b.args[0]))return{k:"share",vals:[b(e.a),b(e.b.args[0])]};if(e.k!=="fn")return null;if(e.n==="XLOOKUP"&&(c.length===3||(c.length===4&&h[3]&&!i(3,"rng")))&&h[0]&&!i(0,"rng")&&i(1,"rng")&&i(2,"rng"))return{k:"find",vals:[h[2],h[1],h[0],c.length>3?h[3]:null]};a=e.n==="IFERROR"&&c.length===2&&h[1]&&!i(1,"rng")?e.args[0]:e;if(a.k==="fn"&&a.n==="VLOOKUP"&&a.args.length===4&&b(a.args[0])&&a.args[0].k!=="rng"&&a.args[1].k==="rng"&&a.args[2].k==="n"&&((a.args[3].k==="b"||a.args[3].k==="n")&&!a.args[3].v)){d=a.args[1];if(d.a.all==="row")return null;l=Math.min(d.a.c,d.b.c)+a.args[2].v-1;if(a.args[2].v>=1&&l<=Math.max(d.a.c,d.b.c))return{k:"find",vals:[m(d,l),m(d,Math.min(d.a.c,d.b.c)),b(a.args[0]),a===e?null:h[1]]};}
-if(a.k==="fn"&&a.n==="INDEX"&&a.args.length===2&&g(a.args[0])&&a.args[1].k==="fn"&&a.args[1].n==="MATCH"&&(d=a.args[1].args).length===3&&g(d[1])&&d[2].k==="n"&&!d[2].v&&b(d[0])&&!g(d[0]))return{k:"find",vals:[b(a.args[0]),b(d[1]),b(d[0]),a===e?null:h[1]]};if(j&&/S$/.test(e.n)){d=Z(c,j==="countif"?0:1);return!d||(j!=="countif"&&!i(0,"rng"))?null:{k:j,vals:j==="countif"?d:[h[0]].concat(d)};}
-if(j){d=i(0,"rng")&&c.length===(j==="countif"?2:3)&&(j==="countif"||i(2,"rng"))?Z(c.slice(0,2),0):null;return d?{k:j,vals:j==="countif"?d:[h[2]].concat(d)}:null;}
-if(e.n==="IFERROR"&&c.length===2&&i(1,"s")&&!c[1].v&&i(0,"op")&&c[0].o==="-"&&c[0].b.k==="n"&&c[0].b.v===1){a=c[0].a;if(a.k==="op"&&a.o==="/"&&a.a.k==="ref"&&a.b.k==="ref"&&Y(b(a.a))===b(a.b))return{k:"grow",vals:[b(a.a)]};}
-if(e.n==="SUM"&&c.length===1&&c[0].k==="rng"&&!c[0].a.all&&c[0].a.ar&&!c[0].b.ar&&c[0].a.c===c[0].b.c)return{k:"run",vals:[h[0]]};if(e.n==="NETWORKDAYS"&&c.length===2&&i(0,"ref")&&h[1]&&!i(1,"rng"))return{k:"work",vals:[h[0],h[1]]};if(e.n==="RANK"&&(c.length===2||(c.length===3&&i(2,"n")&&k(n("rank").parts[2].list,c[2].v)))&&i(0,"ref")&&i(1,"rng"))return{k:"rank",vals:[h[0],h[1],c.length>2?c[2].v:0]};return null;}
-function Y(a){return aN("="+a,-1,0).slice(1);}
-function H(a,b){return!a.on||(a.on.length>1?b[a.on[0]]===a.on[1]:b[a.on[0]]!=null);}
-function u(c){var a=p("="+c),b=a?a.length:0;return b===1&&a[0].k==="ref"?[a[0],a[0],false]:b===3&&a[0].k==="ref"&&a[2].k==="ref"?[a[0],a[2],true]:null;}
-function ac(g,i,f){var c=u(g),b=null;if(h(g)){(i||[]).forEach(function(a,d){var c=a.far&&g.indexOf("'#"+a.far+"'[")===0?a.keys.indexOf(a.key(g.slice(a.far.length+4,-1))):-1;if(c>=0)b={tab:d,c:a.c0+c};});return b;}
-if(!c||c[0].c!==c[1].c)return null;var a=c[0],d=c[1],e=a.c;(i||[]).forEach(function(g,h){if(b||g.far||e<g.c0||e>g.c1)return;if(!c[2]){if(a.r===f&&!a.ar&&f>=g.a&&f<=g.b)b={tab:h,c:e,mine:true};return;}
-if(a.all){b={tab:h,c:e,all:true};return;}if(a.r<g.a||d.r>g.b)return;b={tab:h,c:e};if(a.ar&&!d.ar&&a.r===g.a&&d.r===f)b.run=true;else if(a.r!==g.a||d.r!==g.b)b.part=[a.r+1,d.r+1];});return b;}
-function aT(a,e,b,c,d){if(a==="col"||a==="cells")return undefined;return e!=="col"?null:a==="run"?ab({a:d,b:0},b,"run",c):y(b)+(c+1);}
-function ab(a,c,d,e){var b=y(c);if(a.far)return _({s:a.far,c:a.keys[c-a.c0]});return d==="col"?"$"+b+"$"+(a.a+1)+":$"+b+"$"+(a.b+1):d==="run"?b+"$"+(a.a+1)+":"+b+(e+1):b+(e+1);}
-function aP(c){var a=u(c);if(!a)return c;var b=function(a){return f({all:a.all,r:a.r,c:a.c,ar:true,ac:true});};return a[2]?b(a[0])+":"+b(a[1]):b(a[0]);}
-function ad(i){if(typeof i!=="string"||!/^=./.test(i))return null;var c=q(E(i)),a=c.args||[],e=a.map(b),d=function(b,c){return!!a[b]&&(a[b].k===c||(c==="rng"&&a[b].k==="far"));},f=function(a,b){return{k:a,vals:b};},h;if(c.k==="ref")return f("look",[b(c)]);if((h=az(c,a,e)))return h;if(c.k==="op"&&k(X,c.o)&&c.a.k==="ref"&&b(c.b)&&c.b.k!=="s"&&!g(c.b))return f("math",[b(c.a),c.o,b(c.b)]);if(c.k!=="fn")return null;for(h in x)if(x[h]===c.n&&a.length===1&&(d(0,"rng")||d(0,"ref")))return f(h,[e[0]]);if(c.n==="ROUND"&&a.length===2&&d(0,"ref")&&d(1,"n")&&k(n("round").parts[1].list,a[1].v))return f("round",[e[0],a[1].v]);if(c.n==="IF"&&a.length===3&&d(0,"op")&&k(K,a[0].o)&&a[0].a.k==="ref"&&b(a[0].b)&&!g(a[0].b)&&e[1]&&e[2]&&!d(1,"rng")&&!d(2,"rng"))return f("if",[b(a[0].a),a[0].o,b(a[0].b),e[1],e[2]]);if(c.n==="CONCAT"&&a.length===3&&d(0,"ref")&&d(1,"s")&&k(W,a[1].v)&&d(2,"ref"))return f("join",[e[0],a[1].v,e[2]]);if(c.n==="CONCAT"&&a.length===2&&d(0,"ref")&&d(1,"ref"))return f("join",[e[0],"",e[1]]);if((c.n==="LEFT"||c.n==="RIGHT")&&a.length===2&&d(0,"ref")&&d(1,"n")&&a[1].v>=1&&a[1].v===Math.floor(a[1].v))return f("part",[c.n,a[1].v,e[0]]);if(c.n==="TODAY"&&!a.length)return f("today",[]);if(c.n==="DAYS"&&a.length===2&&d(0,"ref")&&d(1,"ref"))return f("days",[e[1],e[0]]);if(c.n==="MONTH"&&a.length===1&&d(0,"ref"))return f("month",[e[0]]);return null;}
-function I(b){var c=b&&n(b.k),a=b&&Array.isArray(b.vals)?b.vals:[];return!!c&&c.parts.every(function(c,b){return!H(c,a)||(c.k==="else"&&a[b]===null)||(/^(col|run|mine)$/.test(c.k)&&!(c.k==="mine"&&c.join)?(c.k==="col"&&h(a[b]))||typeof a[b]==="string"&&!!u(a[b])&&u(a[b])[2]===(c.k!=="mine"):c.k==="pick"?k(c.list,a[b]):c.k==="num"?typeof a[b]==="number"&&a[b]>=1&&a[b]<=999&&a[b]===Math.floor(a[b]):typeof a[b]==="string"&&a[b]!==""&&(c.k!=="cell"||!/[:"]/.test(a[b]))&&(c.k!=="mine"||!/^[^"]*:/.test(a[b])));});}
-function aY(e){if(!I(e))return"";var a=e.vals,b=e.k;var c=/^(sum|avg|count|max|min)if$/.test(b)?aA(a,b==="countif"?0:1):null,d={sumif:"SUMIF",avgif:"AVERAGEIF",maxif:"MAXIF",minif:"MINIF"}[b]||"COUNTIF";var f=b==="find"?"XLOOKUP("+[a[2],a[1],a[0]].concat(a[3]==null?[]:a[3]).join(",")+")":c?(c.length===2&&!/^m/.test(b)?d+"("+c.concat(b==="countif"?[]:a[0]):d+"S("+(b==="countif"?[]:[a[0]]).concat(c))+")":b==="share"?a[0]+"/SUM("+a[1]+")":b==="grow"?"IFERROR("+a[0]+"/"+Y(a[0])+"-1,\"\")":b==="run"?"SUM("+a[0]+")":b==="work"?"NETWORKDAYS("+a[0]+","+a[1]+")":b==="rank"?"RANK("+a.slice(0,3)+")":x[b]?x[b]+"("+a[0]+")":b==="round"?"ROUND("+a[0]+","+a[1]+")":b==="if"?"IF("+a[0]+a[1]+a[2]+","+a[3]+","+a[4]+")":b==="join"?(a[1]?"CONCAT("+a[0]+","+i(a[1])+","+a[2]+")":"CONCAT("+a[0]+","+a[2]+")"):b==="part"?a[0]+"("+a[2]+","+a[1]+")":b==="math"?a[0]+a[1]+a[2]:b==="today"?"TODAY()":b==="days"?"DAYS("+a[1]+","+a[0]+")":b==="month"?"MONTH("+a[0]+")":a[0];return("="+f).slice(0,G().fm);}
-var O={SUM:0,AVERAGE:0,MIN:0,MAX:0,MEDIAN:0,LARGE:0,SMALL:0,SUBTOTAL:1,ROUND:0,ROUNDUP:0,ROUNDDOWN:0,INT:0,ABS:0,IFERROR:0,IFNA:0,SUMIFS:0,AVERAGEIFS:0,MAXIFS:0,MINIFS:0,SUMIF:2,AVERAGEIF:2,XLOOKUP:2,INDEX:0,IF:1,AGGREGATE:2,MINA:0,MAXA:0,AVERAGEA:0,TRIMMEAN:0,OFFSET:0,"CEILING.MATH":0,"FLOOR.MATH":0};function aQ(b,c){var a=function(b){if(!b)return null;var d,e,f;if(b.k==="ref"||b.k==="rng"){d=b.k==="ref"?b:b.a;e=c(d.all==="col"?1:d.r,d.c);return e&&/^(cur|acc)$/.test(e.k)?e:null;}if(b.k==="neg")return a(b.a);if(b.k==="op"){d=a(b.a);e=a(b.b);return b.o==="/"?(e?null:d):/^[*+-]$/.test(b.o)?d||e:null;}
-if(b.k!=="fn"||!Object.prototype.hasOwnProperty.call(O,b.n))return null;f=O[b.n];return a(b.args[f]||(/^(SUMIF|AVERAGEIF)$/.test(b.n)?b.args[0]:null));};return typeof b==="string"&&/^=./.test(b)?a(q(E(b))):null;}
-function ag(f,b,e,c,name){if(b==='""')return[["an empty cell"]];if(!c&&h(b)){var d=a.farPast(b);return d?[[d.head+" \u00b7 "+d.name,true]]:[["a column that is gone"]];}
-if(c&&(c.mine||f.k!=="cell"))return(c.mine?[["this row\u2019s"]]:c.all?[["all of"]]:[]).concat([[name,true]]);return!e.v?null:[[f.k==="cells"?b.replace(/\$/g,""):/^[$A-Z]+\d*[$:]/.test(b)?e.v.replace(/\$/g,""):e.v,true]];}
-function ae(c){var b=n(c.k),a=function(a){return a&&a.i!=null&&b.parts[a.i].k==="cells";};return af(c).filter(function(d,b,c){return!((a(c[b-1])&&d.t)||(a(d)&&a(c[b-2])));});}
-function aW(f,d,e,name){var a=ad(f),c=a&&n(a.k),b=[];if(!a||!I(a))return null;ae(a).forEach(function(f){if(f.i==null||f.t){b.push([f.t]);return;}var h=a.vals[f.i],g=typeof h==="string"?ac(h,d,e):null;b=b.concat(ag(c.parts[f.i],h,f,g,g&&name(d[g.tab],g.c))||[]);});return b;}
-function af(c){var b=c&&n(c.k),d=c&&Array.isArray(c.vals)?c.vals:[],a=[];if(!b)return a;a.push({t:b.say});b.parts.forEach(function(c,e){var b=d[e];if(!H(c,d)||(c.k==="else"&&b===null))return;if(c.join)a.push({t:c.join});if(b==null||b===""){a.push({v:"\u2026",i:e});return;}
-if(c.k==="pick"){var g=c.list.filter(function(a){return a[0]===b;})[0];a.push({t:g?g[1]:"\u2026",i:e});return;}
-var f=c.k==="cells"&&!F(b)?/^([^:]+):([^:]+)$/.exec(b):null;if(f){a.push({v:f[1],i:e});a.push({t:"to"});a.push({v:f[2],i:e});}else a.push({v:c.k==="num"?String(b):J(b),i:e});});if(b.end)a.push({t:b.end});return a;}
-var R=0xe000;function aV(w,u,D,y,r,d){var t=function(a){return a.split("#REF!").length;},b,c,g,j,f,q,o,i,h,s,m,e,k,n,z=function(a){return String(a).replace(/^\s*(TRUE|FALSE)\s*$/i.test(a)?/[a-z]/gi:/\d/g,function(a){return String.fromCharCode(R+a.charCodeAt(0));});};var C=function(a){return typeof a==="string"?a.replace(/[\ue000-\ue07f]/g,function(a){return String.fromCharCode(a.charCodeAt(0)-R);}):a;},l=function(a){return!!(a&&a.e);};var A=function(e){var f=d.words(b,e),a,c;for(a=r;a<=y&&a<r+200;a++){c=d.words(a,e);if(c!==f&&String(c).trim())return c;}return null;};var x=function(a){return[function(){return"";},function(a){return d.words(b,a[1])==="1"?"3":"1";},function(a){return A(a[1]);}].some(function(g){var c=0,e=a.map(function(a){var e=g(a);if(e===null||e===d.words(b,a[1]))return a;c++;return[a[0],a[1],e];});return c>0&&!l(d.ask(f,b,e).v);});};var v=function(c){var a=d.ask(f,b,c.map(function(a){return[a[0],a[1],z(a[2])];})).v;return l(a)?l(m)&&a.e===m.e:C(a)===m;};for(b=D;b>=0&&b<=y;b=d.next?d.next(b+1):b+1){f=a.shift(w,b-u,0);if(t(f)>t(w))return{r:b,at:null};q=B(f);o=B(a.shift(w,b-u+1,0));h=[];s={};for(c=0;c<q.length;c++){i=q[c].box;if(!o[c]||i.r0>=r||i.r0===o[c].box.r0)continue;for(g=i.r0;g<=Math.min(i.r1,r-1);g++)for(j=i.c0;j<=Math.min(i.c1,i.c0+99);j++)if(!s[g+","+j]){s[g+","+j]=1;h.push([g,j,String(d.words(g,j))]);}}
-if(h.length){m=d.ask(f,b,h).v;k=null;if(l(m)){if(x(h))k=h.filter(function(a){return x([a]);})[0]||h[0];}
-else{n=h.filter(function(a){return a[2].trim()&&d.figure(a[2]);});if(n.length&&!v(n))k=n.filter(function(a){return!v([a]);})[0]||n[0];}
-if(k)return{r:b,at:[k[0],k[1]]};}
-if(b===D&&b<u){e=p(f)||[];for(c=0;c<e.length;c++)if(e[c].k==="far"&&e[c].p&&!e[c].p.a.all&&!e[c].p.a.ar&&e[c].p.a.r===0&&l(d.ask(f,b).v)){g=f.slice(e[c].a,e[c].b);if(["1",'""',a.shift("="+g,1,0).slice(1)].some(function(a){return!l(d.ask(f.slice(0,e[c].a)+a+f.slice(e[c].b),b).v);}))return{r:b,at:null,far:a.spoken("="+g,d.own).slice(1)};}}
-if(!h.length)return null;}
-return null;}
-function B(j,l,m){var b=typeof j==="string"&&/^=/.test(j)?p(j):null,g=[],h={},k=0,a=0;if(!b)return g;while(a<b.length){var d=b[a];if(d.k!=="ref"||(a>0&&b[a-1].k==="op"&&b[a-1].v==="!")){a++;continue;}
-var i=b[a+1]&&b[a+1].k==="op"&&b[a+1].v===":"&&b[a+2]&&b[a+2].k==="ref",e=i?b[a+2]:d;var c={r0:Math.min(d.r,e.r),r1:Math.max(d.r,e.r),c0:Math.min(d.c,e.c),c1:Math.max(d.c,e.c)};if(d.all&&l>0){c.r1=Math.min(c.r1,l-1);c.c1=Math.min(c.c1,m-1);}var f=[c.r0,c.r1,c.c0,c.c1].join();if(h[f]==null)h[f]=k++%4;g.push({a:d.a,b:e.b,box:c,n:h[f]});a+=i?3:1;}
-return g;}
-var s=l.PORTAL.cutFpicksFunctionsDoExamples,ax=s.FN_WHY,aj=s.FN_ABOUT,ao=s.FN_EXAMPLE,ay=s.FAR_WHY;var ak={"=":1,"+":1,"-":1,"*":1,"/":1,"^":1,"&":1,"(":1,",":1,";":1,":":1,"<":1,">":1,"<=":1,">=":1,"<>":1};var S=/^(\$?[A-Za-z]{1,3}\$?[0-9]{1,7}(:\$?[A-Za-z]{1,3}\$?[0-9]{1,7})?|\$?[A-Za-z]{1,3}:\$?[A-Za-z]{1,3}|\$?[0-9]{1,7}:\$?[0-9]{1,7})$/;function aU(a){var b,c;if(a.all){b=a.all==="col"?y(a.c0):String(a.r0+1);c=a.all==="col"?y(a.c1):String(a.r1+1);return b+":"+c;}b=f({r:a.r0,c:a.c0});c=f({r:a.r1,c:a.c1});return b===c?b:b+":"+c;}
-function aS(a,b,name,c){a=typeof a==="string"?a:"";b=Math.floor(+b);name=String(name||"");if(!/^=/.test(a)||!(b>=1&&b<=a.length)||!S.test(name)||name!==name.toUpperCase())return null;var d=b,h=b,e;if(c&&c.b===b&&c.a>=1&&c.a<c.b&&S.test(a.slice(c.a,c.b)))d=c.a;else{if(/^[A-Za-z0-9_.$"]/.test(a.slice(b)))return null;e=p(a.slice(0,b));if(!e)return null;var f=e[e.length-1];if(f&&!(f.k==="op"&&ak[f.v]))return null;}
-var g=a.slice(0,d)+name+a.slice(h);if(g.length>G().fm)return null;return{text:g,caret:d+name.length,span:{a:d,b:d+name.length}};}
-function aR(g,j){var d=/^=/.test(g)?p(g):null,c,b,e,f;if(!d)return null;for(c=0;c<d.length;c++){b=d[c];if(b.k!=="ref")continue;e=d[c+1]&&d[c+1].k==="op"&&d[c+1].v===":"&&d[c+2]&&d[c+2].k==="ref"?d[c+2]:b;if(j<b.a||j>e.b){if(e!==b)c+=2;continue;}
-var h=!b.ar&&!b.ac?[true,true]:b.ar&&b.ac?[true,false]:b.ar?[false,true]:[false,false],i=function(b){return a.ref({all:b.all,r:b.r,c:b.c,ar:h[0],ac:h[1]});};if(b.all)h=[b.all==="row"?!b.ar:true,b.all==="col"?!b.ac:true];f=i(b)+(e===b?"":":"+i(e));return{text:g.slice(0,b.a)+f+g.slice(e.b),caret:b.a+f.length};}
-return null;}
-var M=16384,N=1048576,aq=8192,ap={"#CYCLE!":1,"#ERROR!":1};function aI(f,a){var c={},d=[],e=!!a.total||!!a.cells,b=function(c,f){if(!c||typeof c!=="object")return;if(c.k==="fn"){c.args.forEach(function(a){b(a,c);});return;}if(c.k!=="rng"){b(c.a,f);b(c.b,f);return;}if(c.a.all!=="col")return;var h=false,g,i=f&&(/^(COUNTBLANK|SUMPRODUCT)$/.test(f.n)||(/^COUNTIFS?$/.test(f.n)&&f.args.some(function(a){return a.k==="s"&&(/^(=|<>)|[*?]/.test(a.v)||!a.v);})));for(g=Math.min(c.a.c,c.b.c);g<=Math.max(c.a.c,c.b.c);g++)h=h||a.fig(g);if(i||(h&&!c.top))e=true;d.push(c);};b(q(f),null);d.forEach(function(d){var b=d.top===2?[0,a.n]:e&&[d.top?0:a.a,a.z];if(b&&b[1]>b[0]){c[d.a.a]=b[0];c[d.b.a]=b[1]-1;}});return c;}
-var an=/^(MIN|MAX|AVERAGE|MEDIAN|MODE|LARGE|SMALL|RANK|COUNT|COUNTA|COUNTBLANK|COUNTIFS?|MAXIFS|MINIFS|AVERAGEIFS?|SUMIFS?|XLOOKUP|VLOOKUP|LOOKUP|INDEX|MATCH|ROWS?|COLUMNS?|IF|IFS|IFERROR|IFNA|AND|OR|NOT|DAY|MONTH|YEAR|WEEKDAY|WEEKNUM|ISOWEEKNUM|EDATE|EOMONTH|DATEDIF|DAYS|NETWORKDAYS|WORKDAY|XMATCH|OFFSET|AREAS|ISREF|ISFORMULA|RANK\.EQ|RANK\.AVG|MODE\.SNGL|DAYS360|YEARFRAC|NETWORKDAYS\.INTL|WORKDAY\.INTL|XNPV|XIRR|SORT|SORTBY|FILTER|UNIQUE|TAKE|DROP|CHOOSECOLS|CHOOSEROWS|VSTACK|HSTACK|TOCOL|TOROW|WRAPROWS|WRAPCOLS|EXPAND|TRANSPOSE|ISNUMBER|ISTEXT|ISNONTEXT|TYPE|T)$/;var Q=/^(INDEX|OFFSET|SORT|SORTBY|FILTER|UNIQUE|TAKE|DROP|CHOOSECOLS|CHOOSEROWS|TOCOL|TOROW|WRAPROWS|WRAPCOLS|EXPAND|TRANSPOSE)$/,P=/^(IF|IFS|IFERROR|IFNA|SWITCH|CHOOSE|XLOOKUP|VLOOKUP|HLOOKUP|LOOKUP|VSTACK|HSTACK)$/;var L={"=":1,"<>":1,"<":1,">":1,"<=":1,">=":1},aw={MATCH:1,XMATCH:1,XLOOKUP:1,VLOOKUP:1,HLOOKUP:1,LOOKUP:1},C=/^(COUNT|SUM|AVERAGE|MAX|MIN)IFS?$/,av=/^(COUNTA|COUNTBLANK|ROWS?|COLUMNS?|INDEX|OFFSET|IF|IFS|IFERROR|IFNA|CHOOSE|LEN|LEFT|RIGHT|MID|UPPER|LOWER|PROPER|TRIM|CLEAN|CONCAT|CONCATENATE|TEXTJOIN|SUBSTITUTE|REPLACE|FIND|SEARCH|EXACT|ISNUMBER|ISTEXT|ISNONTEXT|TYPE|T|ISBLANK|ISERROR|ISERR|ISNA|SUM|SORTBY|FILTER|TAKE|DROP|CHOOSECOLS|CHOOSEROWS|TOCOL|TOROW|TRANSPOSE|VSTACK|HSTACK)$/;function j(a,f){var c,e,d,b=0;if(!a)return 0;if(a.k==="one")return j(a.a,f);if(a.k==="fn"){(Q.test(a.n)?a.args.slice(0,1):P.test(a.n)?a.args:[]).forEach(function(a){b=b||j(a,f);});return b;}
-c=a.k==="ref"?a:a.k==="rng"?a.a:null;e=a.k==="rng"?a.b:a;if(c)for(d=Math.min(c.c,e.c);!b&&d<=Math.max(c.c,e.c)&&(c.all!=="row"||d<200);d++)b=f(d)||0;return b;}
-var au=/^(ISNUMBER|ISTEXT|ISNONTEXT|TYPE|T)$/;var al=/^\s*(?:[<>=]{1,2})?\s*\d{1,2}([-\/.])\d{1,2}\1\d{2,4}\s*$/;function z(a){return!!a&&a.k==="s"&&!!l.PORTAL.formula.dayOf(a.v);}
-function aJ(a){return a&&a.k==="rng"&&!a.a.all?{k:"rng",a:a.a,b:{c:a.a.c}}:a;}
-var as=/^(COUNTA|COUNTBLANK|ROWS?|COLUMNS?|INDEX|OFFSET|IF|IFS|IFERROR|IFNA|CHOOSE|LEN|LEFT|RIGHT|MID|UPPER|LOWER|PROPER|TRIM|CLEAN|CONCAT|CONCATENATE|TEXTJOIN|SUBSTITUTE|REPLACE|FIND|SEARCH|EXACT|ISBLANK|ISERROR|ISERR|ISNA|HOUR|MINUTE|SECOND|TEXT|VALUE|TIMEVALUE)$/;function aK(t,s,m,r,o,n,k,i){var d=function(a){return!!k&&!!j(a,k);},h=function(a){return!i||!!j(a,i);};var c=function(a){return!!m&&!!j(a,m);},a=function(a){return!!o&&!!j(a,o);},g=function(b){return b.k==="s"?!z(b)||!!l.PORTAL.formula.dayOf(b.v).q:!!a(b);};var b=function(a){if(!a)return false;if(a.k==="one")return b(a.a);if(a.k==="fn")return Q.test(a.n)?b(a.args[0])||(a.n==="FILTER"&&b(a.args[2])):P.test(a.n)&&a.args.some(b);return!!j(a,s);};var f=function(b){var a=[];if(n)b.forEach(function(b){j(b,function(b){a.push(b);return 0;});});return a.length>0&&n(a);};var p=function(e){var i=e.args,j;if(e.k==="op"){if(L[e.o]===1&&(d(e.a)||d(e.b)))return false;if(L[e.o]!==1)return e.o==="&"||!(a(e.a)||a(e.b));if(c(e.a)||c(e.b)||((e.o==="="||e.o==="<>")&&f([e.a,e.b])))return false;if(a(e.a)||a(e.b))return(e.o==="="||e.o==="<>")&&g(e.a)&&g(e.b);return!(z(e.a)&&/^(fn|op|n|neg|pct|call)$/.test(e.b.k))&&!(z(e.b)&&/^(fn|op|n|neg|pct|call)$/.test(e.a.k));}
-if(e.k==="neg"||e.k==="pct")return!a(e.a);if(e.k!=="fn")return true;if(r&&i.some(c))return false;if(e.n==="SWITCH")return!i.some(function(d,b){return(!b||b%2===1)&&(c(d)||a(d));})&&!f(i.filter(function(b,a){return!a||a%2===1;}));if(aw[e.n]){j=/^[VH]/.test(e.n)?aJ(i[1]):i[1];if(d(i[0])||d(j))return false;if(c(i[0])||c(j)||(z(i[0])&&b(j))||f([i[0],j]))return false;if(!a(i[0])&&!a(j))return true;j=e.n==="XLOOKUP"?i[4]:e.n==="LOOKUP"?{v:1}:i[e.n==="MATCH"||e.n==="XMATCH"?2:3];return g(i[0])&&(e.n==="XLOOKUP"||e.n==="XMATCH"?!j||j.k==="nil"||j.v===0:!!j&&(j.v===0||j.v===false));}
-if(!as.test(e.n)&&i.some(d))return false;if(au.test(e.n)&&i.some(function(a){return c(a);}))return false;if(C.test(e.n))for(j=/IFS$/.test(e.n)&&e.n!=="COUNTIFS"?1:0;j+1<i.length;j+=2){var k=i[j+1],l=k.k==="op"&&k.o==="&"&&k.a.k==="s";if((k.k==="ref"||(l&&!/^\s*[<>](?!>)/.test(k.a.v)))&&h(i[j])&&f([i[j],l?k.b:k]))return false;}
-if(C.test(e.n)&&i.some(function(a){return a.k==="s"&&al.test(a.v);})&&i.some(b))return false;if(!i.some(a))return true;if(C.test(e.n)){j=/IFS$/.test(e.n)?(e.n==="COUNTIFS"?0:1):0;return i.every(function(f,c){var d=a(f),b=i[c+1];if(!d)return true;if(c<j||(j===0&&!/IFS$/.test(e.n)&&c===2))return!/^(AVERAGE|MAX|MIN)/.test(e.n);if((c-j)%2)return true;return!!b&&(b.k==="s"?!/^\s*[<>](?!>)/.test(b.v):!!a(b));});}
-return av.test(e.n);};var e=function(a){if(!a||typeof a!=="object")return true;if(!p(a))return false;if(a.k==="fn")return a.args.every(function(d,c){return e(d)&&(!b(d)||(an.test(a.n)&&!(a.n==="SUMIF"&&(c===2||a.args.length<3))&&!(a.n==="SUMIFS"&&!c)));})&&!(/^COUNTIFS?$/.test(a.n)&&a.args.some(b)&&a.args.some(function(a){return a.k==="s"&&/[*?]/.test(a.v);}));if(a.k==="op")return e(a.a)&&e(a.b)&&!((b(a.a)||b(a.b))&&(a.o==="&"||a.a.k==="s"||a.b.k==="s"));return a.k==="rng"||a.k==="ref"||e(a.a);};return e(q(t));}
-var am=/^(SUBTOTAL|AGGREGATE|COUNTBLANK|RANK(\.EQ|\.AVG)?|(COUNT|SUM|AVERAGE|MAX|MIN)IFS?|D(SUM|COUNTA?|AVERAGE|MAX|MIN|GET|PRODUCT|STDEVP?|VARP?))$/;function aM(f,l){if(typeof f!=="string"||f.length>aq+1||!aL(f))return null;if(/HSTACK/i.test(f)&&c.fmSome(q(f),function(a){return a.k==="fn"&&am.test(a.n)&&a.args.some(function(a){return a.k==="fn"&&a.n==="HSTACK";});}))return null;var b=p(f),e="",d,a,o,g,k,h={},j={},m=0,n;if(!b||!b.length)return null;k=l&&/:/.test(f)?aI(f,l):{};if(l&&l.cells&&b.some(function(a){return a.k==="ref"&&a.all==="row";}))return null;c.fmSome(q(f),function(a){if(a.k==="fn"&&(a.n==="LET"||a.n==="LAMBDA"))a.args.forEach(function(a){if(a.k==="nm"&&a.n)h[a.n]=a.opt?2:h[a.n]||1;});return false;});var r=function(a){var c=b[a],d=0;if(c&&c.k==="id")a++;else if(c&&c.k==="ref")return b[a+1]&&b[a+1].k==="op"&&b[a+1].v===":"?a+2:a;for(;a<b.length;a++){if(b[a].k!=="op")continue;if(b[a].v==="(")d++;else if(b[a].v===")"&&--d<=0)return a;}return b.length-1;};for(d=0;d<b.length;d++){a=b[d];if(a.k==="s")e+=i(a.v);else if(a.k==="n")e+=f.slice(a.a,a.b);else if(a.k==="err"){if(ap[a.v])return null;e+=a.v;}
-else if(a.k==="ref"){if(a.all?(a.all==="col"?a.c>=M:a.r>=N):a.c>=M||a.r>=N)return null;g=f.slice(a.a,a.b).toUpperCase()+(k[a.a]===undefined?"":"$"+(k[a.a]+1));if(b[d+1]&&b[d+1].k==="op"&&b[d+1].v==="#"){e+="_xlfn.ANCHORARRAY("+g+")";d++;}else e+=g;}
-else if(a.k==="id"){if(h[a.v])e+=(h[a.v]===2?"_xlop.":"_xlpm.")+f.slice(a.a,a.b);else if(b[d+1]&&b[d+1].k==="op"&&b[d+1].v==="("){o=ar[a.v];g=o[4];if(g===false)return null;e+=typeof g==="string"?g:a.v;}
+(function(){"use strict";var c=typeof window!=="undefined"?window:globalThis,d=c.PORTAL.formula.inner,o=d.on,u=d.FNS,D=d.fmKnown,E=d.fmLex,g=d.fmTree;var n=c.PORTAL.cutFpicksFunctionsDoExamples,b=n.formulaPicks({inner:d,said:n,engine:{addr:c.PORTAL.formula.addr,kept:c.PORTAL.formula.kept,lost:c.PORTAL.formula.lost,ref:c.PORTAL.formula.ref,shift:c.PORTAL.formula.shift,spoken:c.PORTAL.formula.spoken},sources:function(){var a=c.PORTAL.sources;return a&&{linkable:a.linkable};}}),G=b.quote;var j=16384,k=1048576,t=8192,s={"#CYCLE!":1,"#ERROR!":1};function A(f,a){var c={},d=[],e=!!a.total||!!a.cells,b=function(c,f){if(!c||typeof c!=="object")return;if(c.k==="fn"){c.args.forEach(function(a){b(a,c);});return;}if(c.k!=="rng"){b(c.a,f);b(c.b,f);return;}if(c.a.all!=="col")return;var h=false,g,i=f&&(/^(COUNTBLANK|SUMPRODUCT)$/.test(f.n)||(/^COUNTIFS?$/.test(f.n)&&f.args.some(function(a){return a.k==="s"&&(/^(=|<>)|[*?]/.test(a.v)||!a.v);})));for(g=Math.min(c.a.c,c.b.c);g<=Math.max(c.a.c,c.b.c);g++)h=h||a.fig(g);if(i||(h&&!c.top))e=true;d.push(c);};b(g(f),null);d.forEach(function(d){var b=d.top===2?[0,a.n]:e&&[d.top?0:a.a,a.z];if(b&&b[1]>b[0]){c[d.a.a]=b[0];c[d.b.a]=b[1]-1;}});return c;}
+var r=/^(MIN|MAX|AVERAGE|MEDIAN|MODE|LARGE|SMALL|RANK|COUNT|COUNTA|COUNTBLANK|COUNTIFS?|MAXIFS|MINIFS|AVERAGEIFS?|SUMIFS?|XLOOKUP|VLOOKUP|LOOKUP|INDEX|MATCH|ROWS?|COLUMNS?|IF|IFS|IFERROR|IFNA|AND|OR|NOT|DAY|MONTH|YEAR|WEEKDAY|WEEKNUM|ISOWEEKNUM|EDATE|EOMONTH|DATEDIF|DAYS|NETWORKDAYS|WORKDAY|XMATCH|OFFSET|AREAS|ISREF|ISFORMULA|RANK\.EQ|RANK\.AVG|MODE\.SNGL|DAYS360|YEARFRAC|NETWORKDAYS\.INTL|WORKDAY\.INTL|XNPV|XIRR|SORT|SORTBY|FILTER|UNIQUE|TAKE|DROP|CHOOSECOLS|CHOOSEROWS|VSTACK|HSTACK|TOCOL|TOROW|WRAPROWS|WRAPCOLS|EXPAND|TRANSPOSE|ISNUMBER|ISTEXT|ISNONTEXT|TYPE|T)$/;var m=/^(INDEX|OFFSET|SORT|SORTBY|FILTER|UNIQUE|TAKE|DROP|CHOOSECOLS|CHOOSEROWS|TOCOL|TOROW|WRAPROWS|WRAPCOLS|EXPAND|TRANSPOSE)$/,l=/^(IF|IFS|IFERROR|IFNA|SWITCH|CHOOSE|XLOOKUP|VLOOKUP|HLOOKUP|LOOKUP|VSTACK|HSTACK)$/;var i={"=":1,"<>":1,"<":1,">":1,"<=":1,">=":1},y={MATCH:1,XMATCH:1,XLOOKUP:1,VLOOKUP:1,HLOOKUP:1,LOOKUP:1},h=/^(COUNT|SUM|AVERAGE|MAX|MIN)IFS?$/,x=/^(COUNTA|COUNTBLANK|ROWS?|COLUMNS?|INDEX|OFFSET|IF|IFS|IFERROR|IFNA|CHOOSE|LEN|LEFT|RIGHT|MID|UPPER|LOWER|PROPER|TRIM|CLEAN|CONCAT|CONCATENATE|TEXTJOIN|SUBSTITUTE|REPLACE|FIND|SEARCH|EXACT|ISNUMBER|ISTEXT|ISNONTEXT|TYPE|T|ISBLANK|ISERROR|ISERR|ISNA|SUM|SORTBY|FILTER|TAKE|DROP|CHOOSECOLS|CHOOSEROWS|TOCOL|TOROW|TRANSPOSE|VSTACK|HSTACK)$/;function e(a,g){var c,f,d,b=0;if(!a)return 0;if(a.k==="one")return e(a.a,g);if(a.k==="fn"){(m.test(a.n)?a.args.slice(0,1):l.test(a.n)?a.args:[]).forEach(function(a){b=b||e(a,g);});return b;}
+c=a.k==="ref"?a:a.k==="rng"?a.a:null;f=a.k==="rng"?a.b:a;if(c)for(d=Math.min(c.c,f.c);!b&&d<=Math.max(c.c,f.c)&&(c.all!=="row"||d<200);d++)b=g(d)||0;return b;}
+var w=/^(ISNUMBER|ISTEXT|ISNONTEXT|TYPE|T)$/;var p=/^\s*(?:[<>=]{1,2})?\s*\d{1,2}([-\/.])\d{1,2}\1\d{2,4}\s*$/;function f(a){return!!a&&a.k==="s"&&!!c.PORTAL.formula.dayOf(a.v);}
+function B(a){return a&&a.k==="rng"&&!a.a.all?{k:"rng",a:a.a,b:{c:a.a.c}}:a;}
+var v=/^(COUNTA|COUNTBLANK|ROWS?|COLUMNS?|INDEX|OFFSET|IF|IFS|IFERROR|IFNA|CHOOSE|LEN|LEFT|RIGHT|MID|UPPER|LOWER|PROPER|TRIM|CLEAN|CONCAT|CONCATENATE|TEXTJOIN|SUBSTITUTE|REPLACE|FIND|SEARCH|EXACT|ISBLANK|ISERROR|ISERR|ISNA|HOUR|MINUTE|SECOND|TEXT|VALUE|TIMEVALUE)$/;function C(F,E,u,D,A,z,t,s){var j=function(a){return!!t&&!!e(a,t);},q=function(a){return!s||!!e(a,s);};var d=function(a){return!!u&&!!e(a,u);},a=function(a){return!!A&&!!e(a,A);},o=function(b){return b.k==="s"?!f(b)||!!c.PORTAL.formula.dayOf(b.v).q:!!a(b);};var b=function(a){if(!a)return false;if(a.k==="one")return b(a.a);if(a.k==="fn")return m.test(a.n)?b(a.args[0])||(a.n==="FILTER"&&b(a.args[2])):l.test(a.n)&&a.args.some(b);return!!e(a,E);};var n=function(b){var a=[];if(z)b.forEach(function(b){e(b,function(b){a.push(b);return 0;});});return a.length>0&&z(a);};var C=function(c){var e=c.args,g;if(c.k==="op"){if(i[c.o]===1&&(j(c.a)||j(c.b)))return false;if(i[c.o]!==1)return c.o==="&"||!(a(c.a)||a(c.b));if(d(c.a)||d(c.b)||((c.o==="="||c.o==="<>")&&n([c.a,c.b])))return false;if(a(c.a)||a(c.b))return(c.o==="="||c.o==="<>")&&o(c.a)&&o(c.b);return!(f(c.a)&&/^(fn|op|n|neg|pct|call)$/.test(c.b.k))&&!(f(c.b)&&/^(fn|op|n|neg|pct|call)$/.test(c.a.k));}
+if(c.k==="neg"||c.k==="pct")return!a(c.a);if(c.k!=="fn")return true;if(D&&e.some(d))return false;if(c.n==="SWITCH")return!e.some(function(c,b){return(!b||b%2===1)&&(d(c)||a(c));})&&!n(e.filter(function(b,a){return!a||a%2===1;}));if(y[c.n]){g=/^[VH]/.test(c.n)?B(e[1]):e[1];if(j(e[0])||j(g))return false;if(d(e[0])||d(g)||(f(e[0])&&b(g))||n([e[0],g]))return false;if(!a(e[0])&&!a(g))return true;g=c.n==="XLOOKUP"?e[4]:c.n==="LOOKUP"?{v:1}:e[c.n==="MATCH"||c.n==="XMATCH"?2:3];return o(e[0])&&(c.n==="XLOOKUP"||c.n==="XMATCH"?!g||g.k==="nil"||g.v===0:!!g&&(g.v===0||g.v===false));}
+if(!v.test(c.n)&&e.some(j))return false;if(w.test(c.n)&&e.some(function(a){return d(a);}))return false;if(h.test(c.n))for(g=/IFS$/.test(c.n)&&c.n!=="COUNTIFS"?1:0;g+1<e.length;g+=2){var k=e[g+1],l=k.k==="op"&&k.o==="&"&&k.a.k==="s";if((k.k==="ref"||(l&&!/^\s*[<>](?!>)/.test(k.a.v)))&&q(e[g])&&n([e[g],l?k.b:k]))return false;}
+if(h.test(c.n)&&e.some(function(a){return a.k==="s"&&p.test(a.v);})&&e.some(b))return false;if(!e.some(a))return true;if(h.test(c.n)){g=/IFS$/.test(c.n)?(c.n==="COUNTIFS"?0:1):0;return e.every(function(h,d){var f=a(h),b=e[d+1];if(!f)return true;if(d<g||(g===0&&!/IFS$/.test(c.n)&&d===2))return!/^(AVERAGE|MAX|MIN)/.test(c.n);if((d-g)%2)return true;return!!b&&(b.k==="s"?!/^\s*[<>](?!>)/.test(b.v):!!a(b));});}
+return x.test(c.n);};var k=function(a){if(!a||typeof a!=="object")return true;if(!C(a))return false;if(a.k==="fn")return a.args.every(function(d,c){return k(d)&&(!b(d)||(r.test(a.n)&&!(a.n==="SUMIF"&&(c===2||a.args.length<3))&&!(a.n==="SUMIFS"&&!c)));})&&!(/^COUNTIFS?$/.test(a.n)&&a.args.some(b)&&a.args.some(function(a){return a.k==="s"&&/[*?]/.test(a.v);}));if(a.k==="op")return k(a.a)&&k(a.b)&&!((b(a.a)||b(a.b))&&(a.o==="&"||a.a.k==="s"||a.b.k==="s"));return a.k==="rng"||a.k==="ref"||k(a.a);};return k(g(F));}
+var q=/^(SUBTOTAL|AGGREGATE|COUNTBLANK|RANK(\.EQ|\.AVG)?|(COUNT|SUM|AVERAGE|MAX|MIN)IFS?|D(SUM|COUNTA?|AVERAGE|MAX|MIN|GET|PRODUCT|STDEVP?|VARP?))$/;function F(f,n){if(typeof f!=="string"||f.length>t+1||!D(f))return null;if(/HSTACK/i.test(f)&&d.fmSome(g(f),function(a){return a.k==="fn"&&q.test(a.n)&&a.args.some(function(a){return a.k==="fn"&&a.n==="HSTACK";});}))return null;var b=E(f),e="",c,a,r,h,m,i={},l={},o=0,p;if(!b||!b.length)return null;m=n&&/:/.test(f)?A(f,n):{};if(n&&n.cells&&b.some(function(a){return a.k==="ref"&&a.all==="row";}))return null;d.fmSome(g(f),function(a){if(a.k==="fn"&&(a.n==="LET"||a.n==="LAMBDA"))a.args.forEach(function(a){if(a.k==="nm"&&a.n)i[a.n]=a.opt?2:i[a.n]||1;});return false;});var v=function(a){var c=b[a],d=0;if(c&&c.k==="id")a++;else if(c&&c.k==="ref")return b[a+1]&&b[a+1].k==="op"&&b[a+1].v===":"?a+2:a;for(;a<b.length;a++){if(b[a].k!=="op")continue;if(b[a].v==="(")d++;else if(b[a].v===")"&&--d<=0)return a;}return b.length-1;};for(c=0;c<b.length;c++){a=b[c];if(a.k==="s")e+=G(a.v);else if(a.k==="n")e+=f.slice(a.a,a.b);else if(a.k==="err"){if(s[a.v])return null;e+=a.v;}
+else if(a.k==="ref"){if(a.all?(a.all==="col"?a.c>=j:a.r>=k):a.c>=j||a.r>=k)return null;h=f.slice(a.a,a.b).toUpperCase()+(m[a.a]===undefined?"":"$"+(m[a.a]+1));if(b[c+1]&&b[c+1].k==="op"&&b[c+1].v==="#"){e+="_xlfn.ANCHORARRAY("+h+")";c++;}else e+=h;}
+else if(a.k==="id"){if(i[a.v])e+=(i[a.v]===2?"_xlop.":"_xlpm.")+f.slice(a.a,a.b);else if(b[c+1]&&b[c+1].k==="op"&&b[c+1].v==="("){r=u[a.v];h=r[4];if(h===false)return null;e+=typeof h==="string"?h:a.v;}
 else e+=a.v==="TRUE"||a.v==="FALSE"?a.v:"_xleta."+a.v;}
-else if(a.k==="op"){if(a.v==="@"){n=r(d+1);j[n]=(j[n]||0)+1;e+="_xlfn.SINGLE(";continue;}if(a.v==="{")m++;else if(a.v==="}")m--;if(a.v==="["||a.v==="]")continue;e+=a.v===";"&&!m?",":a.v;}
-else return null;while(j[d]){e+=")";j[d]--;}}
+else if(a.k==="op"){if(a.v==="@"){p=v(c+1);l[p]=(l[p]||0)+1;e+="_xlfn.SINGLE(";continue;}if(a.v==="{")o++;else if(a.v==="}")o--;if(a.v==="["||a.v==="]")continue;e+=a.v===";"&&!o?",":a.v;}
+else return null;while(l[c]){e+=")";l[c]--;}}
 return e;}
-function aH(a){var b='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';a["xl/metadata.xml"]=b+'<metadata xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:xda="http://schemas.microsoft.com/office/spreadsheetml/2017/dynamicarray"><metadataTypes count="1"><metadataType name="XLDAPR" minSupportedVersion="120000" copy="1" pasteAll="1" pasteValues="1" merge="1" splitFirst="1" rowColShift="1" clearFormats="1" clearComments="1" assign="1" coerce="1" cellMeta="1"/></metadataTypes><futureMetadata name="XLDAPR" count="1"><bk><extLst><ext uri="{bdbb8cdc-fa1e-496e-a857-3c3f30c029c3}"><xda:dynamicArrayProperties fDynamic="1" fCollapsed="0"/></ext></extLst></bk></futureMetadata><cellMetadata count="1"><bk><rc t="1" v="0"/></bk></cellMetadata></metadata>';a["[Content_Types].xml"]=a["[Content_Types].xml"].replace("</Types>",'<Override PartName="/xl/metadata.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheetMetadata+xml"/></Types>');a["xl/_rels/workbook.xml.rels"]=a["xl/_rels/workbook.xml.rels"].replace("</Relationships>",'<Relationship Id="rIdM" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/sheetMetadata" Target="metadata.xml"/></Relationships>');return a;}
-function aE(i,h){if(!e()||!/^=/.test(i))return null;var d=i.slice(0,h),a=/'((?:[^']|'')+)'\[((?:[^\]]|\]\])*)$/.exec(d),b=a?null:/(^|[^'\]])'(?!\[)((?:[^'"]|'')*)$/.exec(d),f=e().list(),g,c;if((!a&&!b)||(d.replace(/'[^']*'/g,"").split('"').length%2===0))return null;if(a){g=a.index;c=f.filter(function(b){return o(b.name)===o(a[1].replace(/''/g,"'"));})[0];return c?{a:g,b:h,list:c.cols.filter(function(b){return o(b.label).indexOf(o(a[2].replace(/\]\]/g,"]")))>=0;}).map(function(a){return{t:a.label,put:$(c.name,a.label)};})}:null;}
-return{a:b.index+b[1].length,b:h,list:f.filter(function(a){return a.cols.length&&o(a.name).indexOf(o(b[2]))>=0;}).map(function(a){return{t:a.name,put:$(a.name,"").slice(0,-1),more:1};})};}
-var m=null;function aO(a,f){var d=l.PORTAL.sources,c=e()?e().list():null,g=JSON.stringify([a||"",f||0]);if(m&&m.l===c&&m.k===g)return m.v;var b=e()?e().list().filter(function(b){return b.id!==a&&b.cols.length;}):[],h={};if(d&&f)d.linkable({id:a||"",cols:f.map(function(b,a){return{key:String(a),label:b,kind:"dim"};})},b.map(function(a){return{id:a.id,title:a.name,cols:a.cols};})).offers.forEach(function(a){h[a.id]=1;});m={l:c,k:g};return m.v=b.map(function(b){return{far:b.id,name:b.name,r:-1,a:0,b:0,c0:0,c1:b.cols.length-1,heads:b.cols.map(function(a){return a.label;}),keys:b.cols.map(function(a){return a.key;}),figs:b.cols.map(function(a){return a.kind==="sum";}),key:function(a){return e().key?e().key(b.id,a):a;},near:!!h[b.id],loop:!!a&&!!e().loops&&e().loops(a,b.id)};});}
-function aC(c){var a=h(c)?/^'#([a-z0-9]+)'\[(.+)\]$/.exec(c):null,b=a&&e()?e().column(a[1],a[2]):null;return a?(b?b.why||b:"gone"):null;}
-function aD(d,f){var c=e()&&e().column(d,f),a=new Map(),b=[];if(!c||c.why)return b;c.vals.forEach(function(b){var c=b===null?"":typeof b==="number"?t(b):b;a.set(c,(a.get(c)||0)+1);});a.forEach(function(a,c){b.push([c,a]);});return b.sort(function(a,b){return b[1]-a[1];});}
-var A=function(b,a){return Object.prototype.hasOwnProperty.call(b,a)?b[a]:"";},a=l.PORTAL.formula;a.cards=w;a.parts=d(ad);a.write=d(aY);a.told=d(af);a.short=d(ae);a.words=ag;a.sentence=d(aW);a.form=d(aQ);a.farFig=function(b,d){var a=e()&&e().list().filter(function(a){return a.id===b;})[0],c=a&&e().key?e().key(b,d):d;return!!a&&a.cols.some(function(a){return a.key===c&&(a.kind==="sum"||a.kind==="avg");});};a.term=d(aX);a.shown=J;a.refs=d(B);a.rise=d(aV);a.insert=d(aS);a.nameOf=aU;a.isAll=F;a.hold=d(aR);a.out=d(aM);a.fileMeta=aH;a.dayed=d(aK);a.asked=H;a.heading=d(ac);a.column=d(ab);a.letter=d(aT);a.fixed=d(aP);a.full=d(I);a.isFar=h;a.others=aO;a.namesAt=d(aE);a.farAt=aC;a.farPast=function(b){var a=h(b)?/^'#([a-z0-9]+)'\[(.+)\]$/.exec(b):null;return a&&aF({s:a[1],c:a[2]});};a.farListed=d(aD);a.whyAway=function(b){b=String(b);if(b==="rules"&&a.lost())b="norules";return A(ay,b)||(/\. /.test(b)?b:"");};a.lit=d(aa);a.box=d(function(b,d,c){var a=u(b);if(a&&a[0].all)return B("="+b,d,c)[0].box;return a&&{r0:Math.min(a[0].r,a[1].r),r1:Math.max(a[0].r,a[1].r),c0:Math.min(a[0].c,a[1].c),c1:Math.max(a[0].c,a[1].c)};});function aZ(name){try{return!!(e()&&c.farFind&&c.farFind(name));}catch(a){return false;}}
-a.whyKept=function(i,c,h,f,g){var d=g||[],b=a.kept?a.kept(i):{},e=/^part:/.test(c||"")?c.slice(5):b.part;return"From the file: "+(b.fn?"the app does not know "+b.fn+" yet.":b.name?"the app does not know the name "+b.name+" yet.":c==="circle"?"the sheets read each other in a circle.":c==="array1"?"it is an array formula.":c==="array"?"it is one formula over several cells.":typeof b.sheet==="string"&&!aZ(b.sheet)?"it reads the sheet "+b.sheet+", which is no tab here.":typeof b.sheet==="string"?"the app does not work this formula out.":b.sheet?"it reads another sheet.":b.file?"it reads another file.":e?"the app does not take "+e+" as it is written there.":c==="cell"?"it reads a cell outside this table.":c==="order"?"the columns it reads stand in another order here.":c==="column"||b.column?"it reads a whole column.":c==="array"?"it is one formula over several cells.":c==="day"?"it reads a day, and days show as months here.":c==="big"?"its answer is over 1,000,000,000,000,000, more than a cell here can hold to its last digit.":c==="tongue"?"it names a month or a day in a language the app does not know.":c==="other"?"its months and days are in another language than this sheet's.":"the app does not work this formula out.")+(!f&&(b.sheet||/^(cell|order|column|array)$/.test(c||""))?" Its letters are the file's.":"")+(d.length?" It reads the "+(d.length===1?"column ":"columns ")+d.slice(0,5).map(function(a){return"\u201c"+a+"\u201d";}).join(", ")+(d.length>5?" and "+(d.length-5)+" more":"")+".":"")+" This is the file's last figure."+(h?" It does not follow what you change here.":"");};var V=s.fnReasons(function(c,b){return a.addr(c,b);});a.why=function(a){var b=a&&a.q&&V[a.q[0]]&&V[a.q[0]](a.q);if(b)return b;return a&&a.form?"TEXT does not know \u201c"+String(a.form).slice(0,20)+"\u201d in its pattern.":A(ax,String(a&&a.e||a));};a.about=function(a){return A(aj,String(a).toUpperCase());};a.example=function(a){return A(ao,String(a).toUpperCase());};})();
+function z(a){var b='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';a["xl/metadata.xml"]=b+'<metadata xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:xda="http://schemas.microsoft.com/office/spreadsheetml/2017/dynamicarray"><metadataTypes count="1"><metadataType name="XLDAPR" minSupportedVersion="120000" copy="1" pasteAll="1" pasteValues="1" merge="1" splitFirst="1" rowColShift="1" clearFormats="1" clearComments="1" assign="1" coerce="1" cellMeta="1"/></metadataTypes><futureMetadata name="XLDAPR" count="1"><bk><extLst><ext uri="{bdbb8cdc-fa1e-496e-a857-3c3f30c029c3}"><xda:dynamicArrayProperties fDynamic="1" fCollapsed="0"/></ext></extLst></bk></futureMetadata><cellMetadata count="1"><bk><rc t="1" v="0"/></bk></cellMetadata></metadata>';a["[Content_Types].xml"]=a["[Content_Types].xml"].replace("</Types>",'<Override PartName="/xl/metadata.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheetMetadata+xml"/></Types>');a["xl/_rels/workbook.xml.rels"]=a["xl/_rels/workbook.xml.rels"].replace("</Relationships>",'<Relationship Id="rIdM" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/sheetMetadata" Target="metadata.xml"/></Relationships>');return a;}
+var a=c.PORTAL.formula;a.cards=b.cards;a.parts=b.parts;a.write=b.write;a.told=b.told;a.short=b.short;a.words=b.words;a.sentence=b.sentence;a.form=b.form;a.farFig=b.farFig;a.term=b.term;a.shown=b.shown;a.refs=b.refs;a.rise=b.rise;a.insert=b.insert;a.nameOf=b.nameOf;a.isAll=b.isAll;a.hold=b.hold;a.out=o(F);a.fileMeta=z;a.dayed=o(C);a.asked=b.asked;a.heading=b.heading;a.column=b.column;a.letter=b.letter;a.fixed=b.fixed;a.full=b.full;a.isFar=b.isFar;a.others=b.others;a.namesAt=b.namesAt;a.farAt=b.farAt;a.farPast=b.farPast;a.farListed=b.farListed;a.whyAway=b.whyAway;a.lit=b.lit;a.box=b.box;a.whyKept=b.whyKept;a.why=b.why;a.about=b.about;a.example=b.example;})();
 (() => {
 "use strict";
 var isHolder = (x) => (typeof x === "object" || typeof x === "function") && x !== null;
@@ -1767,6 +2358,217 @@ holder = next;
 holder[last] = offered[name];
 }
 }
+function howFormulasWork(ask) {
+var SAID = [];
+function own(o, k) {
+return Object.prototype.hasOwnProperty.call(o, k) ? o[k] : null;
+}
+var SPOKEN = ask.said, GROUPS = SPOKEN.HOW_GROUPS, KINDS = SPOKEN.HOW_KINDS, CARDS = SPOKEN.HOW_CARDS, TAKES = SPOKEN.HOW_TAKES, PARTS = SPOKEN.HOW_PARTS, MEND = SPOKEN.HOW_MEND, KIND = SPOKEN.HOW_KIND, FASKS = SPOKEN.HOW_ASKS, MORE = SPOKEN.HOW_MORE;
+function cut(p, of) {
+var out = [], l = String(p).split(/\{([^{}]+)\}/), i, x;
+for (i = 0; i < l.length; i++) {
+if (!(i % 2)) {
+if (l[i]) out.push({ t: l[i] });
+continue;
+}
+x = of(l[i]);
+if (x == null) return x;
+out = out.concat(typeof x === "string" ? { v: x } : x);
+}
+return out;
+}
+function told(p, q) {
+var out = [];
+q.say(p[0]).split("|").forEach(function(s) {
+var x = cut(s, q.of);
+if (x) out = out.concat(out.length ? { t: " " } : [], x);
+});
+return out;
+}
+function read(k, q) {
+var c = own(CARDS, k);
+if (!c) return null;
+var pic = [], l = c.pic.split(/ (?=[^ ])/), i, x;
+for (i = 0; i < l.length; i++) {
+x = cut(l[i], q.of);
+if (!x) {
+pic = [];
+break;
+}
+pic = pic.concat(x);
+}
+return { what: q.say(c.what[0]), steps: c.steps.map(function(s) {
+return told(s, q);
+}).filter(function(s) {
+return s.length;
+}), pic, tip: q.say(c.tip[0]) };
+}
+function shape(n2) {
+var t = own(PARTS, n2), l = [];
+if (!t) return l;
+t.replace(/\(([^)]+)\)(\*?)|([a-z]+)([?*]?)/g, function(m, g, gs, w, s) {
+l.push({ k: g ? g.split(" ") : [w], opt: s === "?", many: gs === "*" || s === "*" });
+return m;
+});
+return l;
+}
+function parts(n2) {
+var out = [];
+shape(n2).forEach(function(g) {
+g.k.forEach(function(k) {
+var may = /\?$/.test(k), x;
+k = k.replace("?", "");
+x = own(TAKES, k);
+out.push({ k, name: x ? x[0][0] : "", takes: x ? x[1][0] : "", opt: g.opt || may, many: g.many });
+});
+});
+return out;
+}
+function part(n2, i, all) {
+var P = parts(n2), a = 0, b, m;
+while (a < P.length && !P[a].many) a++;
+b = a;
+while (b < P.length && P[b].many) b++;
+if (i < a || a === P.length) return P[i] || null;
+m = b - a;
+if (b < P.length && all != null && i === all - 1 && (i - a) % m === 0 && i - a >= m) return P[b];
+return P[a + (i - a) % m];
+}
+function inside(text, at2) {
+text = String(text || "");
+if (!/^=/.test(text)) return null;
+var st = [], done = [], i, c, q = "", m, x, caret = at2 == null ? -1 : at2, hit = null;
+for (i = 1; i < text.length; i++) {
+c = text.charAt(i);
+if (q) {
+if (c === q) q = "";
+continue;
+}
+if (c === '"' || c === "'") {
+q = c;
+continue;
+}
+if (c === "(") {
+m = /([A-Za-z][A-Za-z0-9.]*)$/.exec(text.slice(0, i));
+st.push({ n: m ? m[1].toUpperCase() : "", a: m ? i - m[1].length : i, s: i + 1, args: [], c: i + 1 });
+} else if ((c === "," || c === ";") && st.length) {
+x = st[st.length - 1];
+x.args.push({ a: x.c, b: i });
+x.c = i + 1;
+} else if (c === ")" && st.length) {
+x = st.pop();
+x.args.push({ a: x.c, b: i });
+x.e = i;
+done.push(x);
+}
+}
+var open = st.length;
+st.slice().reverse().forEach(function(y) {
+y.args.push({ a: y.c, b: text.length });
+y.e = text.length;
+y.un = 1;
+done.push(y);
+});
+done.forEach(function(y) {
+if (y.n && caret >= y.s && caret <= y.e && (!hit || y.s > hit.s)) hit = y;
+});
+if (!hit) hit = done.filter(function(y) {
+return y.n && y.a === 1;
+})[0] || null;
+if (!hit) return null;
+if (hit.args.length === 1 && !text.slice(hit.args[0].a, hit.args[0].b).trim() && !parts(hit.n).length) hit.args = [];
+x = -1;
+hit.args.forEach(function(y, j) {
+if (caret >= y.a && caret <= y.b) x = j;
+});
+return { n: hit.n, a: hit.a, args: hit.args.map(function(y) {
+return { a: y.a, b: y.b, t: text.slice(y.a, y.b).trim() };
+}), i: x, whole: hit.a === 1 && (hit.un || hit.e === text.trim().length - 1) ? true : false, open, quote: q };
+}
+function used(text) {
+var l = [], t = String(text || "").replace(/"[^"]*"|'[^']*'/g, " "), m, re = /([A-Za-z][A-Za-z0-9.]*)\(/g;
+while (m = re.exec(t)) {
+m = m[1].toUpperCase();
+if (ask.all().indexOf(m) >= 0 && l.indexOf(m) < 0) l.push(m);
+}
+return l;
+}
+function fold(t) {
+return String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\u2019/g, "'").toLowerCase().trim();
+}
+function find(q, words, list) {
+var w = fold(q).split(/[\s,.;:!?]+/).filter(Boolean), l = [];
+if (!w.length) return l;
+list.forEach(function(x, i) {
+var s = " " + fold(words(x)).replace(/[^a-z0-9.']+/g, " ") + " ", n2 = 0, big = 0, name = fold(x.n || x.k) === w.join(" ");
+w.forEach(function(y) {
+if (s.indexOf(" " + y) >= 0 || s.indexOf("'" + y) >= 0) {
+n2++;
+if (y.length > 2) big++;
+}
+});
+l.push({ x, i, n: n2, big, name });
+});
+var all = l.filter(function(y) {
+return y.n === w.length;
+}), some = all.length ? all : l.filter(function(y) {
+return y.big;
+}), top = some.reduce(function(m, y) {
+return Math.max(m, y.big);
+}, 0);
+return (all.length ? all : some.filter(function(y) {
+return y.big === top;
+})).sort(function(a, b) {
+return b.name - a.name || a.i - b.i;
+}).map(function(y) {
+return y.x;
+});
+}
+var triple = function(x) {
+return Array.isArray(x) && x.length === 3 && x.every(function(t) {
+return typeof t === "string";
+});
+};
+(function walk(o) {
+if (triple(o)) {
+SAID.push(o);
+return;
+}
+if (o && typeof o === "object") Object.keys(o).forEach(function(k) {
+walk(o[k]);
+});
+})([GROUPS.map(function(g) {
+return g[1];
+}), KINDS.map(function(g) {
+return g[1];
+}), CARDS, TAKES, MEND, KIND, MORE]);
+return {
+groups: GROUPS.map(function(g) {
+return [g[0], g[1][0], g[2]];
+}),
+kinds: KINDS.map(function(g) {
+return [g[0], g[1][0], g[2]];
+}),
+read,
+parts,
+part,
+inside,
+used,
+find,
+asks: function(k) {
+var c = own(CARDS, k);
+return c ? c.ask : own(FASKS, k) || "";
+},
+mend: function(e) {
+var m = own(MEND, e && e.form ? "form" : e && e.q ? "q" + e.q[0] : "") || own(MEND, String(e && e.e || e));
+return m ? m[0] : "";
+},
+kind: function(k) {
+return KIND[k][0];
+},
+list: { cards: CARDS, takes: TAKES, parts: PARTS, mend: MEND, kind: KIND, more: MORE, said: SAID }
+};
+}
 var HOW_GROUPS = [
 ["count", ["Add and count", "Additionner et compter", "Sumar y contar"], ["sum", "sumif", "count", "countif", "avg", "avgif", "max", "maxif", "min", "minif"]],
 ["rows", ["For every row", "Pour chaque ligne", "Para cada fila"], ["math", "share", "grow", "run", "rank", "round"]],
@@ -2612,28 +3414,11 @@ var HOW_MORE = [
 ["Days", "Jours", "D\xEDas"]
 ];
 var names = {
-cutFhowSentencesPartsRemedies: { HOW_GROUPS, HOW_KINDS, HOW_CARDS, HOW_TAKES, HOW_PARTS, HOW_MEND, HOW_KIND, HOW_ASKS, HOW_MORE }
+cutFhowSentencesPartsRemedies: { HOW_GROUPS, HOW_KINDS, HOW_CARDS, HOW_TAKES, HOW_PARTS, HOW_MEND, HOW_KIND, HOW_ASKS, HOW_MORE, howFormulasWork }
 };
 carry(typeof window !== "undefined" ? window.PORTAL = window.PORTAL || {} : globalThis.PORTAL = globalThis.PORTAL || {}, names, { "from": "apps/bridge/src/carried/fhow-sentences-parts-remedies.ts", "carried": ["cutFhowSentencesPartsRemedies"], "dropped": [], "where": [] });
 })();
-(function(){"use strict";var c=typeof window!=="undefined"?window:globalThis,k=c.PORTAL.formula,g=[];function b(b,a){return Object.prototype.hasOwnProperty.call(b,a)?b[a]:null;}
-var a=c.PORTAL.cutFhowSentencesPartsRemedies,l=a.HOW_GROUPS,m=a.HOW_KINDS,d=a.HOW_CARDS,h=a.HOW_TAKES,o=a.HOW_PARTS,e=a.HOW_MEND,f=a.HOW_KIND,q=a.HOW_ASKS,n=a.HOW_MORE;function p(f,e){var d=[],c=String(f).split(/\{([^{}]+)\}/),a,b;for(a=0;a<c.length;a++){if(!(a%2)){if(c[a])d.push({t:c[a]});continue;}b=e(c[a]);if(b==null)return b;d=d.concat(typeof b==="string"?{v:b}:b);}
-return d;}
-function w(c,b){var a=[];b.say(c[0]).split("|").forEach(function(d){var c=p(d,b.of);if(c)a=a.concat(a.length?{t:" "}:[],c);});return a;}
-function u(i,f){var a=b(d,i);if(!a)return null;var e=[],h=a.pic.split(/ (?=[^ ])/),c,g;for(c=0;c<h.length;c++){g=p(h[c],f.of);if(!g){e=[];break;}e=e.concat(g);}
-return{what:f.say(a.what[0]),steps:a.steps.map(function(a){return w(a,f);}).filter(function(a){return a.length;}),pic:e,tip:f.say(a.tip[0])};}
-function v(d){var c=b(o,d),a=[];if(!c)return a;c.replace(/\(([^)]+)\)(\*?)|([a-z]+)([?*]?)/g,function(e,b,d,f,c){a.push({k:b?b.split(" "):[f],opt:c==="?",many:d==="*"||c==="*"});return e;});return a;}
-function j(c){var a=[];v(c).forEach(function(c){c.k.forEach(function(e){var f=/\?$/.test(e),d;e=e.replace("?","");d=b(h,e);a.push({k:e,name:d?d[0][0]:"",takes:d?d[1][0]:"",opt:c.opt||f,many:c.many});});});return a;}
-function t(g,d,f){var b=j(g),a=0,c,e;while(a<b.length&&!b[a].many)a++;c=a;while(c<b.length&&b[c].many)c++;if(d<a||a===b.length)return b[d]||null;e=c-a;if(c<b.length&&f!=null&&d===f-1&&(d-a)%e===0&&d-a>=e)return b[c];return b[a+(d-a)%e];}
-function s(d,l){d=String(d||"");if(!/^=/.test(d))return null;var f=[],k=[],b,e,h="",g,c,i=l==null?-1:l,a=null;for(b=1;b<d.length;b++){e=d.charAt(b);if(h){if(e===h)h="";continue;}if(e==='"'||e==="'"){h=e;continue;}
-if(e==="("){g=/([A-Za-z][A-Za-z0-9.]*)$/.exec(d.slice(0,b));f.push({n:g?g[1].toUpperCase():"",a:g?b-g[1].length:b,s:b+1,args:[],c:b+1});}
-else if((e===","||e===";")&&f.length){c=f[f.length-1];c.args.push({a:c.c,b:b});c.c=b+1;}
-else if(e===")"&&f.length){c=f.pop();c.args.push({a:c.c,b:b});c.e=b;k.push(c);}}
-var m=f.length;f.slice().reverse().forEach(function(a){a.args.push({a:a.c,b:d.length});a.e=d.length;a.un=1;k.push(a);});k.forEach(function(b){if(b.n&&i>=b.s&&i<=b.e&&(!a||b.s>a.s))a=b;});if(!a)a=k.filter(function(a){return a.n&&a.a===1;})[0]||null;if(!a)return null;if(a.args.length===1&&!d.slice(a.args[0].a,a.args[0].b).trim()&&!j(a.n).length)a.args=[];c=-1;a.args.forEach(function(a,b){if(i>=a.a&&i<=a.b)c=b;});return{n:a.n,a:a.a,args:a.args.map(function(a){return{a:a.a,b:a.b,t:d.slice(a.a,a.b).trim()};}),i:c,whole:a.a===1&&(a.un||a.e===d.trim().length-1)?true:false,open:m,quote:h};}
-function y(e){var b=[],d=String(e||"").replace(/"[^"]*"|'[^']*'/g," "),a,c=/([A-Za-z][A-Za-z0-9.]*)\(/g;while((a=c.exec(d))){a=a[1].toUpperCase();if(k.all.indexOf(a)>=0&&b.indexOf(a)<0)b.push(a);}return b;}
-function i(a){return String(a||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\u2019/g,"'").toLowerCase().trim();}
-function r(f,g,e){var c=i(f).split(/[\s,.;:!?]+/).filter(Boolean),b=[];if(!c.length)return b;e.forEach(function(a,h){var f=" "+i(g(a)).replace(/[^a-z0-9.']+/g," ")+" ",e=0,d=0,name=i(a.n||a.k)===c.join(" ");c.forEach(function(a){if(f.indexOf(" "+a)>=0||f.indexOf("'"+a)>=0){e++;if(a.length>2)d++;}});b.push({x:a,i:h,n:e,big:d,name:name});});var a=b.filter(function(a){return a.n===c.length;}),d=a.length?a:b.filter(function(a){return a.big;}),top=d.reduce(function(a,b){return Math.max(a,b.big);},0);return(a.length?a:d.filter(function(a){return a.big===top;})).sort(function(a,b){return(b.name-a.name)||a.i-b.i;}).map(function(a){return a.x;});}
-var x=function(a){return Array.isArray(a)&&a.length===3&&a.every(function(a){return typeof a==="string";});};(function b(a){if(x(a)){g.push(a);return;}if(a&&typeof a==="object")Object.keys(a).forEach(function(c){b(a[c]);});})([l.map(function(a){return a[1];}),m.map(function(a){return a[1];}),d,h,e,f,n]);k.how={groups:l.map(function(a){return[a[0],a[1][0],a[2]];}),kinds:m.map(function(a){return[a[0],a[1][0],a[2]];}),read:u,parts:j,part:t,inside:s,used:y,find:r,asks:function(c){var a=b(d,c);return a?a.ask:b(q,c)||"";},mend:function(a){var c=b(e,a&&a.form?"form":a&&a.q?"q"+a.q[0]:"")||b(e,String(a&&a.e||a));return c?c[0]:"";},kind:function(a){return f[a][0];},list:{cards:d,takes:h,parts:o,mend:e,kind:f,more:n,said:g}};if(c.PORTAL.shell&&c.PORTAL.shell.lang&&c.PORTAL.shell.lang.more)c.PORTAL.shell.lang.more(g);})();
+(function(){"use strict";var a=typeof window!=="undefined"?window:globalThis,b=a.PORTAL.formula,c=a.PORTAL.cutFhowSentencesPartsRemedies;b.how=c.howFormulasWork({said:c,all:function(){return b.all;}});if(a.PORTAL.shell&&a.PORTAL.shell.lang&&a.PORTAL.shell.lang.more)a.PORTAL.shell.lang.more(b.how.list.said);})();
 (function(){var c=window.PORTAL=window.PORTAL||{};function d(e,c,d){var b=document.createElement(e),a;for(a in c||{}){if(c[a]==null)continue;if(a==="text")b.textContent=c[a];else b.setAttribute(a,c[a]);}
 (d||[]).forEach(function(a){if(a!=null)b.appendChild(a);});return b;}
 var a={prev:["M15 6l-6 6 6 6"],next:["M9 6l6 6-6 6"],all:["M4 7h16","M4 12h16","M4 17h16"],add:["M12 5v14","M5 12h14"],name:["M5 7h14a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z","M7.5 10v4","M11 12h6"],copy:["M9 9h11v11H9z","M5 15H4V4h11v1"],out:["M6 6l12 12","M18 6L6 18"],left:["M19 12H5","M11 6l-6 6 6 6"],right:["M5 12h14","M13 6l6 6-6 6"],more:["M6 9l6 6 6-6"]};var b={id:"",at:0,name:""},f=500,e=1500;c.sheetTabs=function(g){var i=Array.isArray(g.tabs)?g.tabs:[],w=i.length>1,j=!!g.edit,x=g.icon;if(!w&&!(j&&g.add))return null;var m=function(g,c,f,e,b){var a=d("button",{type:"button",class:"ib stb-key"+(b?" "+b:""),title:c,"aria-label":c},[x(f)]);a.addEventListener("click",e);return a;};var o=j&&g.add?m(null,"Add a tab",a.add,function(){g.add();},"stb-add"):null;if(o)o.id="ds-tab-add";var n=d("div",{class:"stb",id:"ds-tabs"});if(!w){n.classList.add("stb-one");n.appendChild(o);return n;}

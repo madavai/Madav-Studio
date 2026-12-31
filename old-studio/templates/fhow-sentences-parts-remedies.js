@@ -30,6 +30,219 @@
     }
   }
 
+  // packages/ground-formulas/src/fhow.ts
+  function howFormulasWork(ask) {
+    var SAID = [];
+    function own(o, k) {
+      return Object.prototype.hasOwnProperty.call(o, k) ? o[k] : null;
+    }
+    var SPOKEN = ask.said, GROUPS = SPOKEN.HOW_GROUPS, KINDS = SPOKEN.HOW_KINDS, CARDS = SPOKEN.HOW_CARDS, TAKES = SPOKEN.HOW_TAKES, PARTS = SPOKEN.HOW_PARTS, MEND = SPOKEN.HOW_MEND, KIND = SPOKEN.HOW_KIND, FASKS = SPOKEN.HOW_ASKS, MORE = SPOKEN.HOW_MORE;
+    function cut(p, of) {
+      var out = [], l = String(p).split(/\{([^{}]+)\}/), i, x;
+      for (i = 0; i < l.length; i++) {
+        if (!(i % 2)) {
+          if (l[i]) out.push({ t: l[i] });
+          continue;
+        }
+        x = of(l[i]);
+        if (x == null) return x;
+        out = out.concat(typeof x === "string" ? { v: x } : x);
+      }
+      return out;
+    }
+    function told(p, q) {
+      var out = [];
+      q.say(p[0]).split("|").forEach(function(s) {
+        var x = cut(s, q.of);
+        if (x) out = out.concat(out.length ? { t: " " } : [], x);
+      });
+      return out;
+    }
+    function read(k, q) {
+      var c = own(CARDS, k);
+      if (!c) return null;
+      var pic = [], l = c.pic.split(/ (?=[^ ])/), i, x;
+      for (i = 0; i < l.length; i++) {
+        x = cut(l[i], q.of);
+        if (!x) {
+          pic = [];
+          break;
+        }
+        pic = pic.concat(x);
+      }
+      return { what: q.say(c.what[0]), steps: c.steps.map(function(s) {
+        return told(s, q);
+      }).filter(function(s) {
+        return s.length;
+      }), pic, tip: q.say(c.tip[0]) };
+    }
+    function shape(n2) {
+      var t = own(PARTS, n2), l = [];
+      if (!t) return l;
+      t.replace(/\(([^)]+)\)(\*?)|([a-z]+)([?*]?)/g, function(m, g, gs, w, s) {
+        l.push({ k: g ? g.split(" ") : [w], opt: s === "?", many: gs === "*" || s === "*" });
+        return m;
+      });
+      return l;
+    }
+    function parts(n2) {
+      var out = [];
+      shape(n2).forEach(function(g) {
+        g.k.forEach(function(k) {
+          var may = /\?$/.test(k), x;
+          k = k.replace("?", "");
+          x = own(TAKES, k);
+          out.push({ k, name: x ? x[0][0] : "", takes: x ? x[1][0] : "", opt: g.opt || may, many: g.many });
+        });
+      });
+      return out;
+    }
+    function part(n2, i, all) {
+      var P = parts(n2), a = 0, b, m;
+      while (a < P.length && !P[a].many) a++;
+      b = a;
+      while (b < P.length && P[b].many) b++;
+      if (i < a || a === P.length) return P[i] || null;
+      m = b - a;
+      if (b < P.length && all != null && i === all - 1 && (i - a) % m === 0 && i - a >= m) return P[b];
+      return P[a + (i - a) % m];
+    }
+    function inside(text, at2) {
+      text = String(text || "");
+      if (!/^=/.test(text)) return null;
+      var st = [], done = [], i, c, q = "", m, x, caret = at2 == null ? -1 : at2, hit = null;
+      for (i = 1; i < text.length; i++) {
+        c = text.charAt(i);
+        if (q) {
+          if (c === q) q = "";
+          continue;
+        }
+        if (c === '"' || c === "'") {
+          q = c;
+          continue;
+        }
+        if (c === "(") {
+          m = /([A-Za-z][A-Za-z0-9.]*)$/.exec(text.slice(0, i));
+          st.push({ n: m ? m[1].toUpperCase() : "", a: m ? i - m[1].length : i, s: i + 1, args: [], c: i + 1 });
+        } else if ((c === "," || c === ";") && st.length) {
+          x = st[st.length - 1];
+          x.args.push({ a: x.c, b: i });
+          x.c = i + 1;
+        } else if (c === ")" && st.length) {
+          x = st.pop();
+          x.args.push({ a: x.c, b: i });
+          x.e = i;
+          done.push(x);
+        }
+      }
+      var open = st.length;
+      st.slice().reverse().forEach(function(y) {
+        y.args.push({ a: y.c, b: text.length });
+        y.e = text.length;
+        y.un = 1;
+        done.push(y);
+      });
+      done.forEach(function(y) {
+        if (y.n && caret >= y.s && caret <= y.e && (!hit || y.s > hit.s)) hit = y;
+      });
+      if (!hit) hit = done.filter(function(y) {
+        return y.n && y.a === 1;
+      })[0] || null;
+      if (!hit) return null;
+      if (hit.args.length === 1 && !text.slice(hit.args[0].a, hit.args[0].b).trim() && !parts(hit.n).length) hit.args = [];
+      x = -1;
+      hit.args.forEach(function(y, j) {
+        if (caret >= y.a && caret <= y.b) x = j;
+      });
+      return { n: hit.n, a: hit.a, args: hit.args.map(function(y) {
+        return { a: y.a, b: y.b, t: text.slice(y.a, y.b).trim() };
+      }), i: x, whole: hit.a === 1 && (hit.un || hit.e === text.trim().length - 1) ? true : false, open, quote: q };
+    }
+    function used(text) {
+      var l = [], t = String(text || "").replace(/"[^"]*"|'[^']*'/g, " "), m, re = /([A-Za-z][A-Za-z0-9.]*)\(/g;
+      while (m = re.exec(t)) {
+        m = m[1].toUpperCase();
+        if (ask.all().indexOf(m) >= 0 && l.indexOf(m) < 0) l.push(m);
+      }
+      return l;
+    }
+    function fold(t) {
+      return String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\u2019/g, "'").toLowerCase().trim();
+    }
+    function find(q, words, list) {
+      var w = fold(q).split(/[\s,.;:!?]+/).filter(Boolean), l = [];
+      if (!w.length) return l;
+      list.forEach(function(x, i) {
+        var s = " " + fold(words(x)).replace(/[^a-z0-9.']+/g, " ") + " ", n2 = 0, big = 0, name = fold(x.n || x.k) === w.join(" ");
+        w.forEach(function(y) {
+          if (s.indexOf(" " + y) >= 0 || s.indexOf("'" + y) >= 0) {
+            n2++;
+            if (y.length > 2) big++;
+          }
+        });
+        l.push({ x, i, n: n2, big, name });
+      });
+      var all = l.filter(function(y) {
+        return y.n === w.length;
+      }), some = all.length ? all : l.filter(function(y) {
+        return y.big;
+      }), top = some.reduce(function(m, y) {
+        return Math.max(m, y.big);
+      }, 0);
+      return (all.length ? all : some.filter(function(y) {
+        return y.big === top;
+      })).sort(function(a, b) {
+        return b.name - a.name || a.i - b.i;
+      }).map(function(y) {
+        return y.x;
+      });
+    }
+    var triple = function(x) {
+      return Array.isArray(x) && x.length === 3 && x.every(function(t) {
+        return typeof t === "string";
+      });
+    };
+    (function walk(o) {
+      if (triple(o)) {
+        SAID.push(o);
+        return;
+      }
+      if (o && typeof o === "object") Object.keys(o).forEach(function(k) {
+        walk(o[k]);
+      });
+    })([GROUPS.map(function(g) {
+      return g[1];
+    }), KINDS.map(function(g) {
+      return g[1];
+    }), CARDS, TAKES, MEND, KIND, MORE]);
+    return {
+      groups: GROUPS.map(function(g) {
+        return [g[0], g[1][0], g[2]];
+      }),
+      kinds: KINDS.map(function(g) {
+        return [g[0], g[1][0], g[2]];
+      }),
+      read,
+      parts,
+      part,
+      inside,
+      used,
+      find,
+      asks: function(k) {
+        var c = own(CARDS, k);
+        return c ? c.ask : own(FASKS, k) || "";
+      },
+      mend: function(e) {
+        var m = own(MEND, e && e.form ? "form" : e && e.q ? "q" + e.q[0] : "") || own(MEND, String(e && e.e || e));
+        return m ? m[0] : "";
+      },
+      kind: function(k) {
+        return KIND[k][0];
+      },
+      list: { cards: CARDS, takes: TAKES, parts: PARTS, mend: MEND, kind: KIND, more: MORE, said: SAID }
+    };
+  }
+
   // packages/ground-words/src/fhow-sentences-parts-remedies.ts
   var HOW_GROUPS = [
     ["count", ["Add and count", "Additionner et compter", "Sumar y contar"], ["sum", "sumif", "count", "countif", "avg", "avgif", "max", "maxif", "min", "minif"]],
@@ -878,7 +1091,7 @@
 
   // apps/bridge/src/carried/fhow-sentences-parts-remedies.ts
   var names = {
-    cutFhowSentencesPartsRemedies: { HOW_GROUPS, HOW_KINDS, HOW_CARDS, HOW_TAKES, HOW_PARTS, HOW_MEND, HOW_KIND, HOW_ASKS, HOW_MORE }
+    cutFhowSentencesPartsRemedies: { HOW_GROUPS, HOW_KINDS, HOW_CARDS, HOW_TAKES, HOW_PARTS, HOW_MEND, HOW_KIND, HOW_ASKS, HOW_MORE, howFormulasWork }
   };
 
   // apps/bridge/src/the-bridge.ts
