@@ -103,7 +103,7 @@
       once: function(rows, key, work) {
         return ask.once(rows, key, work);
       },
-      // the same lines and filter: the same list (plan step PF4)
+      // the same lines and filter: the same list
       has: function(k) {
         return DIM[k] ? C[k] !== void 0 : !!MEAS[k];
       },
