@@ -78,7 +78,7 @@ check(L("d0") === "2 empty \u00b7 3 values" && L("d1") === "unique on every row"
   check(P.line(p.by.a) === "empty on every row" && P.line(p.by.b) === "1 value" && P.line(p.by.c) === "3" && P.line(p.by.month) === "2026-01" && P.line(null) === "", "empty on every row is said first; one value, one figure and one month are said as one");
   check(J(P.shape(p)) === J({ measures: 1, month: 1, grouping: 1 }) && J(P.shape(pr, { countries: true })) === J({ measures: 2, month: 1, grouping: 2, countries: 1 }) && J(P.shape(null)) === J({ measures: 0, month: 0, grouping: 0 }),
     "the shape the register's suggestions take: how many measures and groupings, a month, countries where the place says so; a column empty on every row is not counted", J(P.shape(p))); }
-{ new Function(read("templates", "register.js"))(); const R = PORTAL.register;
+{ new Function(read("templates", "register-descriptions.js"))(); new Function(read("templates", "register.js"))(); const R = PORTAL.register;
   if (R && R.holds) check(J(Object.keys(R.holds(P.shape(pr))).sort()) === J(["grouping", "measure", "month", "two"]), "the register reads that shape as it is", J(R.holds(P.shape(pr))));
   else check(false, "the register's rules are read"); }
 

@@ -124,9 +124,11 @@ REFUSED = (
     "help",                            # the Help
     "help.js",
     "helpview.js",
+    "register-descriptions.js",
     "register-json-sentence-patterns-names.js",
     "register.js",                     # Admin Control's table, the app's shell
     "register.json",
+    "core-switchboard.js",
     "core.js",
     "shell",
     "ingest.js",                       # the readers and the joins

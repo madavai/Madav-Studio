@@ -173,6 +173,10 @@ def tree(root=ROOT):
             if (n.endswith(".js") or n.endswith(".html") or rel == REGISTER) and rel != T + "shell/languages.js":
                 with open(os.path.join(d, n), encoding="utf-8") as f:
                     out[rel] = f.read()
+    # the table's groups and rows stand in a part of their own (packages/ground-switchboard): laid back beside the descriptions, as the page lays them
+    reg = json.loads(out[REGISTER])
+    reg["core"] = dict(json.loads(read("..", "packages", "ground-switchboard", "src", "register-table.json"))["core"], **reg["core"])
+    out[REGISTER] = json.dumps(reg, ensure_ascii=False)
     return out
 
 

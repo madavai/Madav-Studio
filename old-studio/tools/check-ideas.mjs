@@ -12,7 +12,7 @@ import { fileURLToPath } from "url";
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 let bad = 0; const check = (ok, name, said) => { console.log((ok ? "  ok    " : "  FAIL  ") + name + (ok || !said ? "" : "  (" + said + ")")); if (!ok) bad++; };
 const read = (...p) => fs.readFileSync(path.join(ROOT, ...p), "utf8"), J = JSON.stringify;
-const W = {}; for (const f of ["homeplan-written-figure-read.js", "homeplan-number-written-same.js", "homeplan.js", "motion.js", "recipes.js", "looks.js", "blocks.js", "register-json-sentence-patterns-names.js", "register.js", "phrase.js", "ideas.js"]) new Function("window", "globalThis", read("templates", f))(W, W);
+const W = {}; for (const f of ["homeplan-written-figure-read.js", "homeplan-number-written-same.js", "homeplan.js", "motion.js", "recipes.js", "looks.js", "blocks.js", "register-json-sentence-patterns-names.js", "register-descriptions.js", "register.js", "phrase.js", "ideas.js"]) new Function("window", "globalThis", read("templates", f))(W, W);
 const P = W.PORTAL, I = P.ideas, R = P.register, CUT = W.PORTAL.cutRegisterJsonSentencePatternsNames, BARE = JSON.parse(read("templates", "register.json")), RAW = Object.assign({ frames: CUT.REGISTER_FRAMES, data: CUT.REGISTER_DATA, phrase: CUT.REGISTER_PHRASE }, BARE), reg = R.take(BARE);
 const SRC = read("templates", "ideas.js"), CODE = SRC.replace(/^\s*\/\/.*$/gm, "");
 check(!/\b(document|localStorage|querySelector|addEventListener|getComputedStyle|Date|setTimeout|fetch)\b|Math\.random/.test(CODE), "the rules name no page, no screen, no store, no clock and no chance: values only");

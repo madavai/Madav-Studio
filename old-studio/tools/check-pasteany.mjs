@@ -9,7 +9,7 @@ import { fileURLToPath } from "url";
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 let bad = 0; const check = (ok, name, said) => { console.log((ok ? "  ok    " : "  FAIL  ") + name + (ok || !said ? "" : "  (" + said + ")")); if (!ok) bad++; };
 const read = (f) => fs.readFileSync(path.join(ROOT, "templates", f), "utf8"), W = {}, SRC = read("pasteany.js");
-new Function("window", "globalThis", SRC)(W, W); new Function("window", "globalThis", read("blocks.js"))(W, W); new Function("window", "globalThis", read("register-json-sentence-patterns-names.js"))(W, W); new Function("window", "globalThis", read("register.js"))(W, W);
+new Function("window", "globalThis", SRC)(W, W); new Function("window", "globalThis", read("blocks.js"))(W, W); new Function("window", "globalThis", read("register-json-sentence-patterns-names.js"))(W, W); new Function("window", "globalThis", read("register-descriptions.js"))(W, W); new Function("window", "globalThis", read("register.js"))(W, W);
 const PA = W.PORTAL.pasteany, B = W.PORTAL.blocks, J = JSON.stringify;
 check(!/\b(document|localStorage|querySelector|addEventListener|Date|Math\.random|setTimeout)\b/.test(SRC.replace(/^\s*\/\/.*$/gm, "")), "the rule names no page, no screen, no store, no clock and no chance");
 const want = [["Region", "Sales"], ["North", "1200"], ["South", "950"]];
@@ -41,7 +41,7 @@ check(J([{ text: "a\tb", files: ["image/png"] }, { text: "", own: true }, { text
   "SV1: what a paste may bring to a cell: its words before a picture, an empty cell copied in the app; a picture brings nothing, in words, and so does an empty clipboard");
 const slide = [{ text: "a word" }, { text: "", files: ["image/png"] }, { text: "" }, { text: "", own: true }, { text: "a word", files: ["image/png"] }, { text: "shot.png", files: ["image/png"], names: ["shot.png"] }, { text: " ", files: ["text/csv"] }].map((c) => PA.takes(c, "slide"));
 check(J(slide.map((x) => x.take)) === J(["words", "picture", "", "words", "words", "picture", ""]) && slide.every((x) => !!x.say === !x.take) && [2, 6].every((i) => /^Nothing was pasted: /.test(slide[i].say)), "a slide takes words, a picture and what was copied on its screen; words go before a picture, but a picture's own file name is no word; nothing, and a file that is none of these, is said (step PC1)", J(slide));
-const RAW = JSON.parse(read("register.json")), reg = W.PORTAL.register.take(RAW), core = RAW.core.rows.filter((r) => r.id === "pasteany")[0];
+const RAW = JSON.parse(read("register.json")), reg = W.PORTAL.register.take(RAW), core = JSON.parse(read("../../packages/ground-switchboard/src/register-table.json")).core.rows.filter((r) => r.id === "pasteany")[0];
 check(["deck:pasteany", "dash:pasteany"].every((id) => reg.caps.some((c) => c.id === id && c.step === "F18" && c.words.fr.name && c.words.es.name)) && core && core.slides === "on" && core.dashboards === "on" && J(core.caps) === J(["deck:pasteany", "dash:pasteany"]), "described in the register for a slide and a dashboard, in three languages, step F18; its row of the core table switches both");
 console.log(bad ? "\n" + bad + " failed" : "\nall passed");
 process.exit(bad ? 1 : 0);

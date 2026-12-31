@@ -59,7 +59,7 @@ class PasteAnything(unittest.TestCase):
         self.assertIn("IN.any(name, bytes)", read("templates", "shell", "documents.js"))
 
     def test_the_switch(self):
-        core = json.loads(read("templates", "register.json"))["core"]["rows"]
+        core = json.loads(read("..", "packages", "ground-switchboard", "src", "register-table.json"))["core"]["rows"]
         row = [r for r in core if r["id"] == "pasteany"]
         self.assertEqual(len(row), 1)
         self.assertEqual((row[0]["slides"], row[0]["dashboards"]), ("on", "on"))

@@ -36,7 +36,7 @@ class Timeplay(unittest.TestCase):
         self.assertIn("hold: hold", read("templates", "canvas", "moving.js"))
 
     def test_one_row_each(self):
-        core = json.loads(read("templates", "register.json"))["core"]["rows"]
+        core = json.loads(read("..", "packages", "ground-switchboard", "src", "register-table.json"))["core"]["rows"]
         for rid in ("tplay", "mh", "remote"):
             row = [r for r in core if r["id"] == rid]
             self.assertEqual(len(row), 1, rid)
