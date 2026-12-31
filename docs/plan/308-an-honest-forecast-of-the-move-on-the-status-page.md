@@ -60,3 +60,6 @@ None.
 `docs/materials/2026-12-30-five-observations.md`, his five observations in his words.
 
 ## Tried
+
+- 31 December 2026, the reviewer of pull request 111 (`session_01R7sWULnE4u6ZYhqiXS36Ar`), who did not write it: the first part signed. "The forecast of the move" stands under "Pages to read", opens and reads as a page, wide and on a phone.
+  One correction, made the same day: 39 of the 233 later steps are for Later, and the slow end was too short. Not tried, because it has not happened: the renewal when a stage closes. The step is Done when the first renewal has been tried.

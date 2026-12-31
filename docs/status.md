@@ -12,7 +12,7 @@ It is for agents. The owner reads his own page, which takes "In one line" and "W
 ## In one line
 
 Stage 3, the ground is drawn out, is being built: 7 of its 35 moves are merged, in four new parts, and nothing a person sees has changed.
-Four parts are being moved side by side again after the pause of 30 December, and your five observations are step 305 to step 308, the first of them being built.
+Four parts are being moved side by side; two of them, step 39 and step 57, are built and in review. Of your five observations, the list of rows that stayed and "Done in part" are merged (step 305); the helpers' count is on your page and needs one mend (step 307).
 
 ## Which build
 
@@ -43,13 +43,14 @@ The first worker of step 43's second cut (`session_01R7sWUKEQcdeXdDgTVN5sG4`) wo
 and a second session builds its accepted plan since 31 December, 00:25 UTC.
 What was decided on the plans: step 39, rows 1 and 9 stay (the live switch and the mark of the rules; the live names of `viewer.js`); step 43, the smaller cut (the carried half, `cells.js` 144-1952), the left-out half a third cut.
 Step 57: rows 1 and 2 are built (`2db0129`); row 3 (`register.json`) moves last, a commit of its own (decision 82): 32 older checks need a path, 6 need more, each named for the reviewer.
-A fifth worker builds the owner's observations: step 305 with step 307 (the rows that stayed, "Done in part", the helpers' counts), `claude-opus-5-6` at `high`,
-branch `claude/step-305-every-row-that-stayed`, brief `docs/briefs/305-every-row-that-stayed-stands-on-one-list-and-its-s.md`; worker `session_01R7sWUNcy21V41GaDd3kvP3`, since 31 December, 00:42 UTC.
+Step 307 stays Building after its merge: its count of "cut" names cannot go down and cannot reach zero, and the helpers' numbers can go stale unseen (its step, "Tried"). A second worker mends both; not started yet.
+Pull request 113: the reviewer passed it and decided every older check "check behind" (the comment on the pull request); its worker applies the reviewer's lines and pushes once.
 Built and in review since 31 December, 01:10 UTC, each reviewer `claude-opus-5-6`:
 pull request 110, step 57, all three rows moved, reviewer `session_01R7sWUKtZnwS7k7PCGtqgzn`; pull request 113, step 39 (rows 1 and 9 stay, of row 4 `perLaid` stays), reviewer `session_01R7sWUJX2DUZECihZFuEcyU`;
-pull request 111, step 305 with step 307, reviewer `session_01R7sWULnE4u6ZYhqiXS36Ar`, who also tries the forecast's page.
+pull request 111 is merged, 31 December, 01:36 UTC: the rows that stayed, "Done in part" and the helpers' counts.
 Both moves change the same made lists: whichever merges second takes the other's `names.json`, merges `main`, and runs `bridge.mjs --write --with` (the page of the move).
-Asked of the owner on 31 December, not yet answered: four pairs of rules that differ (when a worker pushes; whether papers are reviewed; decision 62 against decision 80; a critical fault "on his word"). The owner's page is at version `1798677746-b3cc`.
+To ask the owner, not yet answered: three pairs of rules that differ (when a worker pushes; whether papers are reviewed; a critical fault "on his word").
+The fourth, decision 62 against decision 80, is answered by the rulebook since pull request 112: a stage closes only on a full walk that passes. The owner's page is at version `1798677746-b3cc`.
 
 - Step 43, the sheet's own rules, the second cut, worker `session_01R7sWUNKmALsXTPbLFcXor9`: branch `claude/step-43-the-sheet-s-own-rules-are-drawn-out-2`, brief `docs/briefs/043-the-sheet-s-own-rules-are-drawn-out.md`.
   Its first cut is merged (pull request 103). It goes into the same made script, so that no older check is touched twice. The step is Done when both cuts are merged. The worker may propose a smaller cut where the whole is not sure.
@@ -62,7 +63,7 @@ Asked of the owner on 31 December, not yet answered: four pairs of rules that di
 - **Every new coordinator reads `docs/reference/how-the-move-goes.md` first**: "The owner's rules for the move" and "What every coordinator of the move does". Every rule that holds beyond a handover stands there, not here. Then "Project rules" in `CLAUDE.md`.
 - **The owner's five observations of 30 December** are steps 305, 306, 307 and 308 and decisions 82 to 86; his words: `docs/materials/2026-12-30-five-observations.md`.
   Step 306 (every old check that holds less): a reviewer session reads all changed old check files once; its brief is not written yet, and it starts when a worker's place is free.
-  Step 308 (the forecast): its first page is `docs/pages/the-forecast.md`; renewed at each close of a stage. It is tried by the reviewer of step 305.
+  Step 308 (the forecast): its first page is `docs/pages/the-forecast.md`; renewed at each close of a stage. Its first part is tried; the step is Done when its first renewal is.
   From the next review on, every reviewer's brief says: sign each step by its own number (decision 85), and name in plain words each check that holds less, or say that none does (decision 83).
   Step 32, row 3 (the two tables of sentences) stayed for the checks alone and moves (decision 82): with the third cut of the sheet, or a small step of its own once step 43's second cut is merged.
 - **The full walk**: none has run on the moves merged after `03caa9d` (Counting, Words, the bridge's safety step, the table's rules). It is due when stage 3 closes, and may be run earlier.

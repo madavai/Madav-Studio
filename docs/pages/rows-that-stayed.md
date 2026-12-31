@@ -2,14 +2,13 @@
 
 - Kind: Guide
 
-19 rows of 5 steps stayed in the old folder. The list is made from the steps, never typed. A row leaves it when it has moved.
+18 rows of 5 steps stayed in the old folder. The list is made from the steps, never typed. A row leaves it when it has moved.
 
 ## The list
 
 | Step | Row | Why it stayed | Goes with |
 |---|---|---|---|
-| **30.** Figures and dates: move 1 of 2 | **Row 3**, a file's number format | Its values would be there before the whole canvas; it asks the page's currency signs and four names of `cells.js` and `formula.js`. | After row 4. |
-| **30.** Figures and dates: move 1 of 2 | **Row 4**, figures and dates in `cells.js` | `DAY0` and `MON` are values others use; it asks the page's signs and language, the formula engine and the table's cleaner. | With the step that moves the rest of `cells.js`. |
+| **30.** Figures and dates: move 1 of 2 | **Row 3**, a file's number format | Its values would be there before the whole canvas; it asks the page's currency signs and four names of `cells.js` and `formula.js`. Row 4 moved on 30 December 2026, with the first cut of the sheet (pull request 103): what row 3 still needs stands in `docs/reference/notes/ground-sheet.md`. | Not written on the step yet. |
 | **30.** Figures and dates: move 1 of 2 | **Row 5**, one of rows 5 and 6: units of length and the clock's figures | They need the live state `E` of the editing screen. | With the editing screen's step; row 6 is more a tool than the ground. |
 | **30.** Figures and dates: move 1 of 2 | **Row 6**, one of rows 5 and 6: units of length and the clock's figures | They need the live state `E` of the editing screen. | With the editing screen's step; row 6 is more a tool than the ground. |
 | **30.** Figures and dates: move 1 of 2 | **Row 7**, a figure or a day written by a form | Five values others use, one set while the script loads; it asks the formula engine's readers and errors. | With the step that moves `formula.js`. |
