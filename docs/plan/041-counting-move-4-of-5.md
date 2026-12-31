@@ -1,6 +1,6 @@
 # 41. Counting: move 4 of 5
 
-- State: Building
+- State: Done
 - When: Now
 - Agreed: 29 December 2026, "yes"
 - Stage: 3. The ground is drawn out
@@ -45,8 +45,7 @@ for a later step: lines 108-145 into `old-studio/templates/names.for-tool-hand-o
    Put into `packages/ground-counting/src/names.ts`.
    This file changed after it was read: find the stretch by what it does, not by the line numbers.
 
-"The rest of the file" is what is left once the stretches of other parts are cut out. Those stretches stay in the old folder, each as a file of its own, until their own steps. The line numbers are from the reading. The new names are proposals: a clearer name is written on this
-step.
+"The rest of the file" is what is left once the stretches of other parts are cut out. Those stretches stay in the old folder, each as a file of its own, until their own steps. The line numbers are from the reading. The new names are proposals: a clearer name is written on this step.
 
 ## Why you want it
 
@@ -92,6 +91,13 @@ One small move: the rows of the list are taken from the copy and put at their ne
 
 None.
 
+### Rows that stay (31 December 2026: none for the work on checks; each reason read by the reviewer; six rows in part, 4, 7, 8 and 9 moved whole)
+- Row 1 (`pivot.js`), in part, three stretches: what is kept of a pivot, cleaned and read (`clean`, `read`, `of`, `slots`, `merge`), for `ground-values`, with step 60; a part moved between the boxes (`why`, `move`, `stand`, `out`) and the names of a value and of a field,
+  for `object-chart-forms`, with step 84; the ready pivots for a source (`ready`), for `tool-find`, with step 114.
+- Rows 2, 3, 5 and 6, each in part, for `ground-values`, with step 59: the rules cleaned (`judge.js`: `clean`, `loose`, `cond`, `tree`, `rule`, `val`, `named`, `texts`, `flat`, `levels`); what was accepted, cleaned and changed (`masters.js`: `clean`, `take`, `accept`, `leave`, `add`,
+  `entries`, `listed`); what is kept of a comparison (`newer.js`: `clean`, `keep`); a filter cleaned (`filters.js`: `clean`, `rule`, `figure`).
+- Row 10 (`names.js`), in part: a tile's names cut to what a file shows (`handed`, `mined`, `parts`, `telling`, `marked`), for `tool-hand-on`. With step 107. The files the plan names for these stretches (`pivot.for-ground-values.js` and the like) were not made: what is left is the old file.
+
 ### Turned down, and why
 
 None.
@@ -106,4 +112,9 @@ None.
 
 ## Tried
 
-None.
+- 31 December 2026, the reviewer of pull request 134 (`session_01R7sWUKzPn8uE1H4AzPTSR4`), who did not build it: **step 41 signed** on `5ffd43a`; merged as `aae5cd8`.
+  "I compared all ten files with the old ones word for word without their types: only what is handed in differs. I built both sides fresh: four script files differ, with `index.html` and `sw.js`. In a browser beside `main` I filtered two dashboards by site, department and country,
+  pressed a month, sorted, filtered and narrowed a pivot, did the same in both downloaded files, went through a downloaded presentation, and on the editing screen took a pivot in hand, gave it the four ready forms, pressed its fields and took it back: 78,570 elements, none different,
+  no error. After step 45 was joined I pressed the dashboards and the files again, the same; the editing screen I did not. I laid 28 faults into the moved code: all red with the decided lines, green without."
+  Older checks: 49 lines in 37 files, all "check behind"; 7 are the reviewer's own, because the worker's alone let eight faults through that `main` sees. **Eleven checks hold less**: on the list, for step 42; their 15 lines are ready, tried, in a comment on pull request 134.
+  Before the first screen 6,425.1 KB (`main` before it 6,404.8); 118 script files. Not checked by the reviewer: the counts of `test_budgets`, the walk's blocks and the pressed points (the worker's word, from before the joins); `judge`, `masters` and `newer` in a browser (no page asks them).

@@ -1,6 +1,6 @@
 # 309. The old checks that hold less are made whole again
 
-- State: Building
+- State: Done
 - When: Now
 - Agreed: 31 December 2026, "Now, one small step"
 - Stage: 3. The ground is drawn out
@@ -62,3 +62,12 @@ None.
 Follows step 306. `docs/reference/checks-that-hold-less.md`, the list. `docs/materials/2026-12-30-five-observations.md`, point 2.
 
 ## Tried
+
+- 31 December 2026, the reviewer of pull request 130 (`session_01R7sWUKpj7Kbe49AJFzoqc1`), who did not write the lines: **step 309 signed** on `6b82c13`; merged as `d73a73b`.
+  It laid 316 faults of its own into the parts' TypeScript through `bridge.mjs --write`, 76 of them written as the parts write today (`x!.`, `function f<T>(`, a cast), and one fault a line into the old script or list as well.
+  As on `main`, with the faults in: green, 40 of 40 checks. With the decided line: every one of the 68 lines turns red. With all lines and no fault: green, 1,025 right answers, check by check `main`'s count.
+  It corrected 20 of the worker's 68 lines: 18 read the part's file alone and missed today's forms, so they read the made script too; `test_canvas` 431 missed a typed euro sign; `test_canvas` 39 had been loosened and is whole again.
+  Red on the code as it is: none. One limit stays: `test_canvas` 40 does not see a second drawing rule written as `function callBox<T>(`.
+  What stays on the list: 23 rows in 22 checks, each with the step that takes it; five of them are the sheet's last cut's, until it is merged.
+  One line of `test_cells.py` was joined by hand with the second move of Formulas, and tried again by the reviewer: a fault in each of the two parts' files red.
+  Not done: the full walk; up to three checks were run at once, each in its own copy. For later: lines decided in earlier moves that read a part's file alone can have the same gap (seen on `test_srctabs` 80).
