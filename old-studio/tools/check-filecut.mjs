@@ -5,7 +5,7 @@ import path from "path";
 import { fileURLToPath } from "url";
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), ".."), read = (...p) => fs.readFileSync(path.join(ROOT, "templates", ...p), "utf8");
 let bad = 0; const J = JSON.stringify, check = (ok, name, said) => { console.log((ok ? "  ok    " : "  FAIL  ") + name + (ok || !said ? "" : "  (" + said + ")")); if (!ok) bad++; };
-globalThis.PORTAL = {}; globalThis.window = globalThis; new Function(read("exact.js"))(); new Function(read("exact.for-ground-counting.js"))(); new Function(read("decksecs.js")).call(globalThis); new Function(read("filters-filter-said-words.js") + read("filters.js"))(); new Function(read("periods.js") + read("pivot.js"))(); new Function(read("filecut.js"))();
+globalThis.PORTAL = {}; globalThis.window = globalThis; new Function(read("exact.js"))(); new Function(read("exact.for-ground-counting.js"))(); new Function(read("decksecs.js")).call(globalThis); new Function(read("filters-filter-said-words.js") + read("filters.js"))(); new Function(read("periods.js") + read("pivot-said-sentences.js") + read("pivot.js"))(); new Function(read("filecut.js"))();
 const F = globalThis.PORTAL.filecut, SRC = read("filecut.js");
 check(!/\b(document|localStorage|indexedDB|querySelector|addEventListener|fetch)\b/.test(SRC.replace(/\/\/.*$/gm, "")), "the table names no page and no store: values only");
 

@@ -10,7 +10,7 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), ".."), read
 let bad = 0, n = 0; const check = (ok, name, said) => { n++; console.log((ok ? "  ok    " : "  FAIL  ") + name + (ok || !said ? "" : "  (" + said + ")")); if (!ok) bad++; };
 globalThis.window = globalThis; globalThis.PORTAL = { theme: JSON.parse(read("themes", "house.json")) };
 new Function(fs.readFileSync(path.join(ROOT, "templates", "cells-table-rules.js"), "utf8") + fs.readFileSync(path.join(ROOT, "templates", "cells-app-alone.js"), "utf8") + execFileSync(process.env.PYTHON || "python3", ["-m", "engine.parts", "canvas.js"], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 27 }))();
-new Function(read("templates", "exact.js"))(); new Function(read("templates", "names.js"))(); new Function(read("templates", "grid.js"))();
+new Function(read("templates", "exact.js"))(); new Function(read("templates", "names-value-named-ordered.js") + read("templates", "names.js"))(); new Function(read("templates", "grid.js"))();
 const X = PORTAL.cells, F = PORTAL.formula, CV = PORTAL.canvas, SRC = read("templates", "morefns.js") + read("templates", "morefns-handed.js"), CASES = JSON.parse(read("tests", "formula_cases.json")), FILLS = Object.keys(JSON.parse(read("tests", "fill_cases.json")).cases);
 const cell = (t) => (/^=./.test(t) ? { t: "", fm: t } : { t }), S = (g, o) => X.sheet(Object.assign({ pc: 1, rows: g.map((r) => r.map(cell)) }, o || {})), tab = (g) => CV.table({ rows: g.map((r) => r.map(cell)) });
 const act = (s, a) => X.act(s, a), put = (s, r, c, t) => act(s, { k: "put", at: [r, c], t }), at = (s, r, c) => X.shows(s, r, c);

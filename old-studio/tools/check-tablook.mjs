@@ -9,7 +9,7 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), ".."), read
 let bad = 0; const check = (ok, name, said) => { console.log((ok ? "  ok    " : "  FAIL  ") + name + (ok || !said ? "" : "  (" + said + ")")); if (!ok) bad++; };
 globalThis.window = globalThis; globalThis.PORTAL = { theme: JSON.parse(fs.readFileSync(path.join(ROOT, "themes", "house.json"), "utf8")) };
 new Function(fs.readFileSync(path.join(ROOT, "templates", "cells-table-rules.js"), "utf8") + fs.readFileSync(path.join(ROOT, "templates", "cells-app-alone.js"), "utf8") + execFileSync(process.env.PYTHON || "python3", ["-m", "engine.parts", "canvas.js"], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 27 }))();
-["exact.js", "names.js", "profile.js", "grid.js", "views/lib/widgets-plot-whether-less-measure.js", "views/lib/widgets/plot.js", "views/lib/widgets/figures.js", "views/lib/widgets-goal-borders-change-same.js", "views/lib/widgets/goal.js", "views/lib/widgets-tablook-totals-averages-changes.js", "views/lib/widgets/tablook.js"].forEach((f) => new Function(read(...f.split("/")))());
+["exact.js", "names-value-named-ordered.js", "names.js", "profile-findings-facts-said.js", "profile.js", "grid.js", "views/lib/widgets-plot-whether-less-measure.js", "views/lib/widgets/plot.js", "views/lib/widgets/figures.js", "views/lib/widgets-goal-borders-change-same.js", "views/lib/widgets/goal.js", "views/lib/widgets-tablook-totals-averages-changes.js", "views/lib/widgets/tablook.js"].forEach((f) => new Function(read(...f.split("/")))());
 const X = PORTAL.cells, C = PORTAL.canvas, T = PORTAL.tablook, P = C.palette({ brand: "#1F6FEB" });
 
 // By goal, on a sheet: each cell as the sheet draws it and as a slide's table does
