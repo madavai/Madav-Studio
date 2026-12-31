@@ -17,7 +17,7 @@
     var order2 = list2.carried.slice().sort(function(a, b) {
       return a.split(".").length - b.split(".").length || (a < b ? -1 : a > b ? 1 : 0);
     });
-    for (var i = 0; i < order2.length; i += 1) hang(shared, offered, list2, order2[i]);
+    for (var i3 = 0; i3 < order2.length; i3 += 1) hang(shared, offered, list2, order2[i3]);
   }
   function hang(shared, offered, list2, name) {
     if (!Object.prototype.hasOwnProperty.call(offered, name) || offered[name] === void 0) {

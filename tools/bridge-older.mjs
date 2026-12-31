@@ -1,8 +1,9 @@
 // A made script written in the older words, so that the old page builder shortens it (old-studio/engine/build/shrink.py). That one reads the words the
 // old scripts are written in and leaves a script long where it meets any other. The builder of the made scripts writes most of them the older way by
 // its own switch (OLDER). `const` and `let` it cannot, so `plain` writes them as `var`, and `const { a, b } = SHEET` as `var a = SHEET.a, b = SHEET.b`.
-// `plain` never guesses. It reads the script as a tree, and where one name is not the same to every line that reads it, or a word stands there that it has
-// no rule for, the whole script stays as it came and `why` says the reason. Used by tools/bridge.mjs; held by tools/bridge-older.test.mjs.
+// Made twice in one function, in two blocks side by side, the later one gets a name of its own: a `var` belongs to the whole function, and no old script gives one twice
+// (old-studio/tests/test_onename.py). `plain` never guesses. It reads the script as a tree, and where one name would not be the same to every line that reads it, or a word
+// stands there that it has no rule for, the whole script stays as it came and `why` says the reason. Used by tools/bridge.mjs; held by tools/bridge-older.test.mjs.
 // Not seen: a function called before a name it reads is made. That stopped with an error, and would read nothing now (the builder does the same at a script's top).
 import { NodeFlags, SyntaxKind as K } from 'typescript/ast';
 import { API } from 'typescript/sync';
@@ -41,7 +42,7 @@ function read(text, take) {
   const scopes = [], uses = [], made = [], bound = new Map();
   const open = (up, fn, loop) => { const s = { up, home: null, loop, names: new Map() }; s.home = fn ? s : up.home; scopes.push(s); return s; };
   const declare = (scope, name, more = {}) => {
-    const one = { name: name.text, scope, ...more };
+    const one = { name: name.text, at: start(name), scope, ...more };
     if (!scope.names.has(one.name)) scope.names.set(one.name, []);
     scope.names.get(one.name).push(one);
     bound.set(name.end, { scope, name: one.name });
@@ -128,19 +129,21 @@ function read(text, take) {
 
 const within = (scope, outer) => { for (let s = scope; s; s = s.up) if (s === outer) return true; return false; };
 
-// Why a name of `const` or `let` is not the same to every line once it is a `var`, or null. `anew`: one `var` will hold several of its values, one after the other.
+// The other places in the function a name stands in that make the same name.
+const beside = (one, scopes) => scopes.filter((s) => s.home === one.scope.home).flatMap((s) => (s.names.get(one.name) ?? []).filter((o) => o !== one));
+
+// Why a name of `const` or `let` is not the same to every line once it is a `var`, or null.
 function against(one, { scopes, uses }) {
   const { name, scope } = one, home = scope.home;
   if (scope.cases) return `"${name}" is made in the middle of a switch`;
-  const others = scopes.filter((s) => s.home === home).flatMap((s) => (s.names.get(name) ?? []).filter((o) => o !== one));
-  if (others.some((o) => !o.list || within(o.scope, scope) || within(scope, o.scope))) return `"${name}" is made twice in one function`;
+  if (beside(one, scopes).some((o) => !o.list || within(o.scope, scope) || within(scope, o.scope))) return `"${name}" is made twice in one function`;
   if (uses.some((u) => u.name === name && within(u.scope, home) && !(u.found && within(u.found, home)))) return `"${name}" is another name elsewhere in the same function`;
   if (one.asked.some((u) => u.scope.home === home && u.at < one.to)) return `"${name}" is read before it is made`;
-  one.anew = scope.loop || others.length > 0;
-  if (one.anew && one.asked.some((u) => u.scope.home !== home)) return `"${name}" is made anew ${scope.loop ? 'in each round of a loop' : 'in another block'}, and a function made there keeps it`;
+  if (scope.loop && one.asked.some((u) => u.scope.home !== home)) return `"${name}" is made anew in each round of a loop, and a function made there keeps it`;
   if (one.out) {
     const u = uses.find((x) => x.end === one.valueEnd), of = u.found?.names.get(one.value) ?? [];
     if (of.length !== 1 || uses.some((x) => x.found === u.found && x.name === one.value && x.sets)) return `"${name}" is taken out of "${one.value}", which may be given another value`;
+    one.of = of[0];
   }
   return null;
 }
@@ -150,20 +153,28 @@ export function plain(text) {
   const line = (at) => text.slice(0, at).split('\n').length;
   try {
     return read(text, (all) => {
-      const cuts = [];
-      for (const one of all.made) {
-        const why = against(one, all);
-        if (why) throw new Stays(one.from, why);
-        if (one.anew && !one.set) cuts.push({ from: one.to, to: one.to, put: ' = void 0' });      // made anew, it holds nothing again
+      for (const one of all.made) { const why = against(one, all); if (why) throw new Stays(one.from, why); }
+      const cuts = [], put = (from, to, words) => cuts.push({ from, to, words });
+      // The first keeps its name, each later one is counted on, under a name the script has nowhere.
+      const known = new Set(text.match(/[\w$]+/g)), order = [...all.made].sort((x, y) => x.at - y.at);
+      for (const one of order) {
+        one.as = one.name;
+        if (!beside(one, all.scopes).some((o) => o.at < one.at)) continue;
+        for (let n = 2; known.has(one.as); n += 1) one.as = one.name + n;
+        known.add(one.as);
       }
-      for (const l of new Set(all.made.map((o) => o.list))) cuts.push({ from: all.start(l), to: all.start(l) + (l.flags & NodeFlags.Const ? 5 : 3), put: 'var' });
-      const taken = all.made.filter((o) => o.out);
-      for (const d of new Set(taken.map((o) => o.whole))) {
+      const taken = all.made.filter((o) => o.out), wholes = [...new Set(taken.map((o) => o.whole))];
+      for (const one of order) {
+        if (one.as !== one.name) for (const at of [...(one.out ? [] : [one.at]), ...one.asked.map((u) => u.at)]) if (!wholes.some((d) => all.start(d) <= at && at < d.end)) put(at, at + one.name.length, one.as);
+        if (one.scope.loop && !one.set) put(one.to, one.to, ' = void 0');      // made anew in each round, it holds nothing again
+      }
+      for (const l of new Set(all.made.map((o) => o.list))) put(all.start(l), all.start(l) + (l.flags & NodeFlags.Const ? 5 : 3), 'var');
+      for (const d of wholes) {
         const names = taken.filter((o) => o.whole === d), [a, b] = d.name.elements;
-        cuts.push({ from: names[0].from, to: names[0].to, put: names.map((o) => `${o.name} = ${o.value}.${o.out}`).join(b ? text.slice(a.end, all.start(b)) : '') });
+        put(names[0].from, names[0].to, names.map((o) => `${o.as} = ${o.of.as ?? o.value}.${o.out}`).join(b ? text.slice(a.end, all.start(b)) : ''));
       }
       let out = text;
-      for (const c of cuts.sort((x, y) => y.from - x.from)) out = out.slice(0, c.from) + c.put + out.slice(c.to);
+      for (const c of cuts.sort((x, y) => y.from - x.from || y.to - x.to)) out = out.slice(0, c.from) + c.words + out.slice(c.to);
       return { text: out, why: null };
     });
   } catch (e) { if (!(e instanceof Stays)) throw e; return { text, why: `line ${line(e.at)}: ${e.message}` }; }

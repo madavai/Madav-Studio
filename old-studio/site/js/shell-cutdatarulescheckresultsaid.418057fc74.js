@@ -1,0 +1,12 @@
+
+(function(){"use strict";var a=function(a){return(typeof a==="object"||typeof a==="function")&&a!==null;};function c(i,h,b){if(!a(i))throw new Error("The bridge (".concat(b.from,"): the old shared name is not there."));var e=Object.keys(h);for(var c=0;c<e.length;c+=1){var name=e[c];if(!b.carried.includes(name)&&!b.dropped.includes(name)){throw new Error("The bridge (".concat(b.from,'): "').concat(name,'" is not on the list of what existed. The bridge only carries what existed: nothing new is written against it.'));}}
+var f=b.carried.slice().sort(function(a,b){return a.split(".").length-b.split(".").length||(a<b?-1:a>b?1:0);});for(var d=0;d<f.length;d+=1)g(i,h,b,f[d]);}
+function g(i,g,f,name){if(!Object.prototype.hasOwnProperty.call(g,name)||g[name]===void 0){throw new Error("The bridge (".concat(f.from,'): "').concat(name,'" is still asked for by an old script, and the moved part does not offer it.'));}
+var c=name.split(".");var h=c.pop();var d=i;for(var b=0;b<c.length;b+=1){var e=d[c[b]];if(!a(e)&&f.where.includes(name))return;if(!a(e)){throw new Error("The bridge (".concat(f.from,'): "').concat(name,'" cannot be hung, because "').concat(c.slice(0,b+1).join("."),'" is not there yet. What offers it must stand earlier in the page.'));}
+d=e;}
+d[h]=g[name];}
+function b(a){a=a||{};return{label:typeof a.label==="function"?a.label:String,count:typeof a.count==="function"?a.count:String,figure:typeof a.figure==="function"?a.figure:function(b,a){return String(a);}};}
+function e(a,e){var d=b(e),c=d.label(a.col);return a.kind==="given"?c+" is never empty":a.kind==="unique"?c+" has no value twice":a.kind==="list"?a.list.length===1?c+" is always "+a.list[0]:c+" is one of "+d.count(a.list.length)+" values":a.kind==="between"?a.min===a.max?c+" is "+d.figure(a.col,a.min):c+" is between "+d.figure(a.col,a.min)+" and "+d.figure(a.col,a.max):a.kind==="pattern"?c+" looks like "+a.like:c+" is a date";}
+function d(c,d){var a=c&&c.n>0?c.n:0;return a?b(d).count(a)+(a===1?" row":" rows"):"";}
+function f(a,c){if(!a||!(a.pass+a.found))return"";return a.found?b(c).count(a.found)+(a.found===1?" check found something":" checks found something"):"All checks pass";}
+var h={cutDatarulesCheckResultSaid:{checkSaid:e,checkFound:d,checksHead:f}};c(typeof window!=="undefined"?window.PORTAL=window.PORTAL||{}:globalThis.PORTAL=globalThis.PORTAL||{},h,{"from":"apps/bridge/src/carried/datarules-check-result-said.ts","carried":["cutDatarulesCheckResultSaid"],"dropped":[],"where":[]});})();

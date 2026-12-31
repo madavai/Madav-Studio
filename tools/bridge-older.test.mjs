@@ -63,11 +63,18 @@ test('a name made in a loop and kept by a function is refused: a var would give 
   refused('  const kept = [];\n  while (kept.length < 3) { const n = kept.length; kept.push({ get now() { return n; } }); }\n  return kept;', /"n" is made anew in each round of a loop/);
 });
 
-test('a name made in two blocks side by side and kept by a function is refused', () => {
-  const body = '  let one, two;\n  { const n = 1; one = function() { return n; }; }\n  { const n = 2; two = function() { return n; }; }\n  return [one(), two()];';
-  assert.equal(answer(whole(body)), '[1,2]');
-  assert.equal(answer(blindly(whole(body))), '[2,2]');
-  refused(body, /"n" is made anew in another block, and a function made there keeps it/);
+test('a name made in two blocks side by side: the later one gets a name of its own, wherever it is read, and under none the script has', () => {
+  const body = '  let one, two;\n  { const n = 1; one = function() { return n; }; }\n  { const n = 2, n2 = { n: n }; two = function() { return [n, n2.n]; }; }\n  for (let n = 5; n < 6; n += 1) one = [one(), n];\n  return [one, two()];';
+  const got = plain(whole(body));
+  assert.equal(got.why, null);
+  assert.equal(answer(got.text), '[[1,5],[2,2]]');
+  assert.equal(answer(got.text), answer(whole(body)));
+  assert.equal(answer(blindly(whole(body))), '[[5,5],[6,2]]', 'the blind rewriting is wrong here');
+  const given = [...got.text.matchAll(/\bvar ([^;{]+)/g)].flatMap((m) => m[1].split(/, /)).map((x) => /^\w+/.exec(x)[0]);
+  assert.deepEqual(given, ['one', 'two', 'n', 'n3', 'n2', 'n4'], 'no name is given twice in the function: old-studio/tests/test_onename.py holds every script to it');
+  const taken = plain(whole('  const a = { x: 1 }, b = { x: 2 }, all = [];\n  { const from = a; const { x } = from; all.push(x); }\n  { const from = b; const { x } = from; all.push(function() { return x + from.x; }()); }\n  return all;'));
+  assert.equal(taken.why, null);
+  assert.equal(answer(taken.text), '[1,4]');
 });
 
 test('a name that would meet another of its name in the function it lands in is refused: a const, a var, a function, what it is handed, what is caught', () => {
