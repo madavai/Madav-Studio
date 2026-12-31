@@ -409,7 +409,7 @@ def b_file(f, s, cards):
     c, out, stacks, seen = code(s), [], [], set()
     made = tuple(sorted(set(m.group(1) for m in ASSIGN.finditer(s))))
     if f != CARDS:
-        if re.search(r"\bvar KINDS\s*=\s*\{[^}]*\b(HEAD|TAIL|LOOK)\b", s):
+        if re.search(r"\b(?:var|let|const) KINDS\s*=\s*\{[^}]*\b(HEAD|TAIL|LOOK)\b", s):
             out.append("(b) %s holds a table of cards by kind (`KINDS`): the one card table is %s" % (f, CARDS))
         for m in LIST.finditer(s):
             hit = set(re.findall(r'"([\w-]+)', m.group(0))) & set(cards)
@@ -888,7 +888,7 @@ def d_file(f, s, fm):
     """one script against rule (d): the single points it defines, its findings, the line where it hands its own drawings to the host"""
     c, out = code(s), []
     defined = tuple(m.group(1) for m in DEFINED.finditer(c))
-    for m in re.finditer(r"\bvar DRAW\w*\s*=\s*\{", c):
+    for m in re.finditer(r"\b(?:var|let|const) DRAW\w*\s*=\s*\{", c):
         if f not in DRAW_HOMES:
             out.append("(d) %s:%d holds a table of drawers by kind: a kind has one drawer (the living blocks' is %s)" % (f, line(s, m.start()), DRAW_HOMES[0]))
     if not f.startswith(CHART_HOMES):

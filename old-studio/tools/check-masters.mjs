@@ -13,7 +13,7 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 let bad = 0; const check = (ok, name, said) => { console.log((ok ? "  ok    " : "  FAIL  ") + name + (ok || !said ? "" : "  (" + said + ")")); if (!ok) bad++; };
 const read = (...p) => fs.readFileSync(path.join(ROOT, ...p), "utf8"), J = JSON.stringify;
 globalThis.window = globalThis; globalThis.PORTAL = {};
-const SRC = read("templates", "masters.js"), code = SRC.replace(/^\s*\/\/.*$/gm, "").replace(/\s+\/\/ .*$/gm, "");
+const SRC = read("templates", "masters.js"), code = (SRC + read("..", "packages", "ground-words", "src", "masters-sentences-three-languages.ts") + read("templates", "masters-sentences-three-languages.js")).replace(/^\s*\/\/.*$/gm, "").replace(/\s+\/\/ .*$/gm, "");
 for (const f of ["exact.js", "exact.for-ground-counting.js", "ingest.js", "profile-findings-facts-said.js", "profile.js", "sources-columns-changes-headings.js", "sources.js"]) new Function(read("templates", f))();
 new Function(read("templates", "masters-sentences-three-languages.js") + SRC)();
 const M = PORTAL.masters, PR = PORTAL.profile, S = PORTAL.sources;

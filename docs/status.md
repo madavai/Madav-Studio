@@ -13,7 +13,7 @@ It is for agents. The owner reads his own page, which takes "In one line" and "W
 
 Stage 3, the ground is drawn out, is being built: 14 of its 35 moves are merged, seven of them on 31 December, with two cuts of the sheet; nothing a person sees has changed.
 The page had grown heavier than an older check allows; on your word its limit is 6,600 KB for now, and step 310 makes the moved scripts short again and puts it back.
- The first half of the second move of Formulas is merged. Next to merge: the step that makes your list of checks whole, then the sheet's last cut.
+ The first half of the second move of Formulas is merged. The step that makes your list of checks whole is merged too: 40 older checks see the moved code again. Next to merge: the sheet's last cut and the fourth move of Counting.
 
 ## Which build
 
@@ -34,16 +34,14 @@ Model: `claude-fable-5-2`.
   - Step 30 and step 31 (93): `packages/ground-figures`. Step 38 (96): `packages/ground-counting`. Step 32, step 33 (95) and step 34 (104): `packages/ground-words`.
   - The first cut of the sheet's own rules (103, 30 December, 01:44 UTC): `packages/ground-sheet`, the table's rules; with it row 4 of the first move of figures, and the cleaners as one file of their own.
   - Step 294 (98): the block FX23 of the walk was behind (two pages, one clipboard); the app is right.
+  - Step 309 (pull request 130, `d73a73b`): 40 older checks see the moved code again, 68 lines, each decided and tried with a fault by its reviewer.
+    Its reviewer's warning for step 310: a check that looks in a made script for what must NOT be there goes blind, not red, when the script is written in other words; 56 of the 68 lines read a made script.
 - The notes of each part that has moved, for whoever moves the next: `docs/reference/notes/` (`ground-figures`, `ground-counting`, `ground-words`, `ground-sheet`, `the-bridge`).
 
 ## Running
 
-Workers and reviewers each `claude-opus-5-6` at `xhigh`. `main` is at `6002c69` and these papers. Order of merging: step 309 (130), then the sheet's last cut (125), then Counting (134); each later one takes `main` in and joins.
+Workers and reviewers each `claude-opus-5-6` at `xhigh`. `main` is at `d73a73b` and these papers. To merge next: the sheet's last cut (125) and Counting (134), whichever is signed and green first; the other takes `main` in and joins.
 
-- Step 309, the checks that hold less are made whole: branch `claude/step-309-the-old-checks-that-hold-less`, pull request 130 (draft, head `38eea06`), brief `docs/briefs/309-the-old-checks-that-hold-less-are-made-whole-again.md`, worker `session_01R7sWUM8UUvzJyb8T2QR1BW`.
-  Signed by its reviewer `session_01R7sWUKpj7Kbe49AJFzoqc1` on `001358b` (40 checks, 68 lines, 20 of them corrected by the reviewer; 23 rows in 22 checks stay on the list).
-  It takes `main` in once more and joins one line of `test_cells.py` that 132 also changed; the reviewer looks at that join; then GitHub green, then merge.
-  The reviewer's full report is in the coordinator's messages of 11:57 UTC; for the papers at its merge: what stays (14 rows for the last move of the shell, 3 and 1 for two later moves, 5 for the sheet's cut until 125 is merged), and one limit (`test_canvas` 40).
 - Step 41, the fourth move of Counting (ten whole files, about 2,300 lines): branch `claude/step-41-counting-move-4-of-5`, brief `docs/briefs/041-counting-move-4-of-5.md`, worker `session_01R7sWUMwMX52uYgcyCqwHy7` since 31 December, 09:38 UTC.
   Its plan is accepted: one pull request. Its counts: a nudge of a slide 29,773 as on `main`, small rises elsewhere far under their ceilings, no new script file; `ledger.js` keeps one old line; `exact()` stays asked at every call.
 - Step 45, the second move of Formulas, in two pull requests. The first is merged: pull request 132, `6002c69` (`morefns`, `fillfns`, `fpicks`, `fhow`; signed for rows 2 to 5; its worker and reviewer are finished).
@@ -66,6 +64,8 @@ Workers and reviewers each `claude-opus-5-6` at `xhigh`. `main` is at `6002c69` 
   The step is Done when this cut is merged.
 - After each merge of a move the other open move joins `names.json` with `--write --with`; at each merge: the step's papers, the rows its reviewer handed over into `docs/reference/checks-that-hold-less.md`, the report from a branch that holds all of `main`, the owner's link,
   archive worker and reviewer.
+- Step 310 found two blocks of the walk red on `main` itself (`6002c69`): `check-served.js` 939 and 3546, whose helper on line 419 takes the moved `kpiHost()` in a downloaded file for a name of the app.
+  Not looked into yet: is the helper behind, or does a downloaded file leak a name? Before the stage's walk.
 - Merged on 31 December: the second move of Counting (pull request 113), the rows that stayed and the helpers' counts (111) with their mend (120), the switchboard (110), the last three moves of Words (115), the second cut of the sheet (116), the list of checks that hold less (122),
   the first move of Formulas (124, `0f5ba2e`).
 - One nudge of a slide counts 29,773 on `main`; an older check holds 30,000. A scroll through data counts 83,392. The page has 118 script files of 120; a way to take one back is known (the first move of Formulas, "Tried").
@@ -79,12 +79,12 @@ Workers and reviewers each `claude-opus-5-6` at `xhigh`. `main` is at `6002c69` 
 
 - **Every new coordinator reads `docs/reference/how-the-move-goes.md` first**: "The owner's rules for the move" and "What every coordinator of the move does". Every rule that holds beyond a handover stands there, not here. Then "Project rules" in `CLAUDE.md`.
 - **The owner's five observations of 30 December** are steps 305, 306, 307 and 308 and decisions 82 to 86; his words: `docs/materials/2026-12-30-five-observations.md`.
-  The list of checks that hold less is merged and on his page; the step that makes them whole is being built (decision 87).
+  The list of checks that hold less is merged and on his page; the step that made 40 of them whole is merged (step 309, decision 87); 23 rows in 22 checks stay, each with its step.
   Step 308 (the forecast): its first page is `docs/pages/the-forecast.md`; renewed at each close of a stage. Its first part is tried; the step is Done when its first renewal is.
   From the next review on, every reviewer's brief says: sign each step by its own number (decision 85), and name in plain words each check that holds less, or say that none does (decision 83).
   Step 32, row 3 (the two tables of sentences) stayed for the checks alone and moves (decision 82): with the third cut of the sheet, or a small step of its own once step 43's second cut is merged.
 - **The full walk**: none has run on the moves merged after `03caa9d` (Counting, Words, the bridge's safety step, the table's rules). It is due when stage 3 closes, and may be run earlier.
-- **The owner's four answers of 31 December** are decisions 87 to 90: the checks that hold less are made whole now (step 309, being built); a worker pushes after each piece; papers are tested only; a critical fault only on his word.
+- **The owner's four answers of 31 December** are decisions 87 to 90: the checks that hold less are made whole now (step 309, merged); a worker pushes after each piece; papers are tested only; a critical fault only on his word.
   `CLAUDE.md` still says every pull request is reviewed: its exact new line is to be proposed to him.
 - **Kept on the owner's word** (31 December: "Keep them."): `docs/materials/2026-12-30-five-observations.md`, and the briefs of the second move of Counting and of the rows that stayed, though their steps are merged. They are not deleted.
 - **After the five that run**, as their "Waits for" allow: the fourth move of Counting, the second of Formulas, then the rest of stage 3; most of it waits in a chain behind Formulas. Each worker sends its plan in ten lines before it cuts.
