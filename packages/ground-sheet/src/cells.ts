@@ -1486,7 +1486,7 @@ export function cellsSheet(ask: SheetAsk) {
   }
   // a total or a group's figure of a sheet says how it is made, by the table's one rule; a file's own row of sums under its rows is such a total too, whether or not the switch Total is on
   function saysHow(s: Sheet, c: number, x: Raw, k: Raw): Raw { var h = k && TR().thow(k === "div" ? k : k === "avg", shows(s, 0, c), x.t); if (h) x.how = h; return x; }
-  function gsaid(s: Sheet, g: Work, c: number, q: Raw, o: Raw): Raw { var x = TR().tword(q, o, null, false); return x.sub === 1 && /\S/.test(x.t) ? saysHow(s, c, x, q.dv ? "div" : q.sa ? "avg" : "sum") : x; }
+  function gsaid(s: Sheet, g: Raw, c: number, q: Raw, o: Raw): Raw { var x = TR().tword(q, o, null, false); return x.sub === 1 && /\S/.test(x.t) ? saysHow(s, c, x, q.dv ? "div" : q.sa ? "avg" : "sum") : x; }
   // a file's figures are written as its page writes them where a cell has no format of its own: thousands apart, four decimals at most. `way`: the columns
   // it holds for, by their numbers; it is how they are shown, never what is typed in them, and it is not kept. `reads` what a cell shows, so written
   var PLAIN = /^-?\d+(\.\d+)?(e[+-]?\d+)?$/i;

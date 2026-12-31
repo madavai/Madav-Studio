@@ -1,6 +1,6 @@
-# Notes from "The sheet's own rules", the first cut (step 43, with step 30, row 4)
+# Notes from "The sheet's own rules" (step 43, with step 30, row 4)
 
-For whoever takes the second cut of `cells.js`, and for the steps this one frees. Only what is new beside the notes of the moves before it.
+For whoever takes the next cut of `cells.js`, and for the steps this one frees. Only what is new beside the notes of the moves before it.
 
 ## What moved, and what stays
 
@@ -67,3 +67,54 @@ Nothing. `cells.js` said `"use strict"` inside its own closed function, so these
 
 About an hour and a half in one session, 29 December 2026, a part of it waiting for the bridge's safety step. Reading and the plan took a quarter of an hour, the TypeScript with its proof half an hour. The rest was the tests and the old checks.
 What cost most was running too much at once: three rounds of the 176 old checks with a browser beside them put 25 programs on four processors, and figures on the home were caught while they still counted up. One round at a time is quicker, and says less that is not so.
+
+## The second cut: the sheet itself, the half a downloaded file carries
+
+Only what is new beside the first cut above.
+
+### What moved, and what stays
+
+| What | Where it is now |
+|---|---|
+| **How a sheet is held, what a cell holds, says and wears, every change to it** (`cells.js` lines 144-1946 as they stood: 408 names) | `packages/ground-sheet/src/cells.ts`, one closed function `cellsSheet(ask)`, "Holding" inside it. In the same made script as the table's rules |
+| **The half a downloaded file leaves out** (from `/*app<*/` on, about 1,210 lines, 179 names): how a sheet is drawn, groups made by hand, columns that calculate, totals, carrying a range, tidying, tables, answers that fill | Still in `cells.js`, line for line, but for 10 lines (below). A third cut |
+| **Three small things outside the marks** | Still in `cells.js`: the sentences (`SAY`, row 3 of step 32, with `TIDIES`), the table's styles and signs (step 75), and `stayed`, which asks for a name nobody declares. The owner placed that mend last (step 293), and the check of the doors names it until then. Only the left-out half asks for `stayed` |
+
+- `cells.js` calls `PORTAL.cutCellsTableRules.cellsSheet({ … })` once, as it loads, and takes 213 names back: 60 before the marks, 153 inside them, so a downloaded file does not carry those.
+- What the part needs of the left-out half (35 names) is handed over in one line at the end of that half (`SHEET.theirs({ … })`). It stands last because one of them, `GROW`, is a value and not a function. In a downloaded file the line is not there, and the rules go on without them, as before.
+
+### What remembers, and where
+
+| What | Where it lives | Why it is one |
+|---|---|---|
+| **39 caches, the lists a page puts its own rules into** (`FIGS`, `AVGS`, `DIVS`) **and the counters** (`seen`, `lastS`, `FILLS`, `THROWS`, `ROOMS`) | In the closed function, made once | Both sets of rules stand in one made script, and nobody else calls `cellsSheet` |
+| **`SRC`, `CUTS`, `CALC`, `TWIN`, and the lists `ACTS`, `WORKS`, `TIDIES`** | In the closed function (`TIDIES`: in `cells.js`) | The left-out half has the very object, and only puts into it |
+| **`hit` and `AWAY`**, given another value by the left-out half | In the closed function | They are taken back by nobody. `SHEET.hit = false` sets it there, `SHEET.hit` reads it there |
+| **The left-out half's own 12** (`PLANS`, `TIES`, `SUMS`, `ANSWERS` ...) | In `cells.js` | Nobody else asks them |
+
+**A name that is given another value later must never be taken back into a name of one's own**: the copy would keep the old value and nothing would say so. A program that reads the scopes finds them all; `apps/bridge/test/the-sheet-in-two-halves.test.ts` holds it.
+
+### How it was made and proved
+
+- The whole file was made by a program: the old text, with `: type` put behind names, `app.` before what the left-out half hands in, `ask.page.x()` for `G.PORTAL.x`, and the numbers of old steps taken out of the notes. The types came from asking TypeScript again and again; about 180 of 1,100 questions were answered by hand.
+- Take the types off with **TypeScript**, not with the builder of the page: that one gives a name that hides another a new name (`rows2`), and a third of the functions look different.
+- **Chance is handed in** (`chance`). A part of the ground names none, and its older test was right to be red.
+- Run old and new beside each other from **one made-up list of sheets and acts, each side in a process of its own, with the same chance**, and compare the two lists line by line. It asks everything `PORTAL.cells` offers, in the page's form and in a downloaded file's, and needs no knowledge of what is right.
+- What differs, and is no answer: where a rule asks in a downloaded file for something of the left-out half without looking first (`plan`, `whyLay`), it stopped with "is not defined" and stops now with "is not a function". It stops in the same place.
+
+### The refusals
+
+The program refuses the row with the first cut's sentence: "cells.js: cells.for-ground-values.js, cells.for-object-table.js is cut out of it first (row 1)". It was moved by hand, and the program's bridge made the script and the lists.
+The three rows of `where-every-file-goes.md` are by hand too.
+
+### What the third cut has to know
+
+- It asks 188 names of the part and 5 more things (`SHEET.hit`, `SHEET.AWAY`, `SAY`, `TIDIES`, `G`). Most of its names go when it moves, and with them the long list at its top.
+- It cannot go into the made script a downloaded file carries. A second made script for the page alone works, because all that is remembered on both sides is handed over by this one: it is a function that is given the made sheet.
+- It hangs its names on `PORTAL.cells` with `Object.assign`, five times, and puts acts into `ACTS` as it loads. Both keep their moment.
+- `theirs` can then be called by the part's own old line, and `app.x` stays as it is: a downloaded file still goes without.
+
+### Which old checks need what
+
+Six files, 19 lines, all because they read the text of `cells.js` or patch it: `check-cells.mjs`, `test_cells.py`, `test_keptorder.py`, `test_merged.py`, `test_srctabs.py`, `test_twice.py`. No check that only loads the canvas needed anything: the first cut had given each the made script.
+**A check that patches a line of a script before it runs it** (`SRC.replace("BAND = 256", "BAND = 3")`) is told apart from the others only by running it: nothing is thrown, the patch simply does not take. `check-cells.mjs` says so itself for one of its two.
