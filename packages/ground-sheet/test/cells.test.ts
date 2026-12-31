@@ -12,7 +12,7 @@ const box = (r0: number, r1: number, c0: number, c1: number): Raw => ({ r0, r1, 
 // Each story is a sheet, acts upon it, and what is asked of it at the end. What is kept is what the old lines answered after each: the words of what cannot be done, a print
 // over all the sheet says of itself, and how many values were visited for it.
 test('a sheet answers as the old lines did, story by story', () => {
-  const stories = JSON.parse(fs.readFileSync(new URL('./old/cells.json', import.meta.url), 'utf8')) as [Story, Told[]][]; assert.ok(stories.length > 400);
+  const stories = JSON.parse(fs.readFileSync(new URL('./old/cells.json', import.meta.url), 'utf8')) as [Story, Told[]][]; assert.ok(stories.length > 500);
   for (const [story, told] of stories) assert.deepStrictEqual(play(made(), story), told, JSON.stringify(story));
 });
 test('an act gives a new sheet and leaves the one it was given as it was', () => {
