@@ -242,7 +242,7 @@ check(JSON.stringify(company({ names: "x", colours: [], logo: { src: "https://el
 // ---- what the sections the core engine's table adds to a theme keep (observation 430, step DT5): the store's strict copy against
 // `sectsKeep` of PORTAL.core (templates/core.js); the store knows no table, so a section registered later is carried with no change here
 {
-  const W = {}; new Function("window", "globalThis", fs.readFileSync(new URL("../templates/core.js", import.meta.url), "utf8"))(W, W);
+  const W = {}; new Function("window", "globalThis", fs.readFileSync(new URL("../templates/core-switchboard.js", import.meta.url), "utf8"))(W, W); new Function("window", "globalThis", fs.readFileSync(new URL("../templates/core.js", import.meta.url), "utf8"))(W, W);
   const J = JSON.stringify, keep = W.PORTAL.core.sectsKeep, many = {}, wide = {}; for (let i = 0; i < 30; i++) { many["s" + i] = { a: 1 }; wide["k" + i] = i; }
   const docs = [{ notes: { tone: 1, ink: "#b4432e", more: "x", "Bad key": 1, deep: { a: 1 }, big: 100, half: 0.5, neg: -1 }, "Bad id": { a: 1 }, empty: {}, list: [1], word: "x" }, null, "x", [], {}, { a: { b: 0 } }, many, { w: wide }, { a: { c: "#12345" } }, { z: { a: 2 }, a: { z: 1, b: "#ABCDEF" } }];
   const c = company({ sects: docs[0] }, "a@x", "now"), n = company({ colours: { brand: "#112233" }, sects: { a: {} } }, "a@x", "now");

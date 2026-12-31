@@ -45,7 +45,7 @@ class Matter(unittest.TestCase):
         self.assertIn("matter.js", read("templates", "editor", "parts.txt"))
 
     def test_one_row_each(self):
-        reg = json.loads(read("templates", "register.json"))
+        reg = json.loads(read("..", "packages", "ground-switchboard", "src", "register-table.json"))
         core = reg["core"]["rows"]
         for rid in ("depth", "matter", "weight", "liquid", "walk"):
             row = [r for r in core if r["id"] == rid]

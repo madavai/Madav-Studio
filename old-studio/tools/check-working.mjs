@@ -9,7 +9,7 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 let bad = 0; const check = (ok, name, said) => { console.log((ok ? "  ok    " : "  FAIL  ") + name + (ok || !said ? "" : "  (" + said + ")")); if (!ok) bad++; };
 const read = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
 const G = { PORTAL: {} }; G.window = G; G.self = G; G.globalThis = G;
-new Function("window", "globalThis", read("templates/register-json-sentence-patterns-names.js"))(G, G); new Function("window", "globalThis", read("templates/register.js"))(G, G);
+new Function("window", "globalThis", read("templates/register-json-sentence-patterns-names.js"))(G, G); new Function("window", "globalThis", read("templates/register-descriptions.js"))(G, G); new Function("window", "globalThis", read("templates/register.js"))(G, G);
 G.PORTAL.register.take(JSON.parse(read("templates/register.json")));
 new Function("window", "globalThis", read("templates/working.js"))(G, G);
 const W = G.PORTAL.working, F = G.PORTAL.register.reg.frames, J = JSON.stringify;

@@ -30,7 +30,7 @@ class Chipf(unittest.TestCase):
         self.assertIn("function flPut(", read("templates", *"editor/motion.js".split("/")))
 
     def test_one_switch(self):
-        core = json.loads(read("templates", "register.json"))["core"]["rows"]
+        core = json.loads(read("..", "packages", "ground-switchboard", "src", "register-table.json"))["core"]["rows"]
         row = [r for r in core if r["id"] == "chipf"]
         self.assertEqual(len(row), 1)
         self.assertEqual((row[0]["slides"], row[0]["dashboards"]), ("on", "on"))

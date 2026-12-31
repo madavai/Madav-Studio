@@ -46,7 +46,7 @@ class Glass(unittest.TestCase):
 
     def test_the_core_row(self):
         reg = json.loads(read("templates", "register.json"))
-        row = [r for r in reg["core"]["rows"] if r["id"] == "glass"][0]
+        row = [r for r in json.loads(read("..", "packages", "ground-switchboard", "src", "register-table.json"))["core"]["rows"] if r["id"] == "glass"][0]
         self.assertEqual((row["slides"], row["dashboards"]), ("on", "on"))
         self.assertEqual(row["caps"], ["deck:glass", "dash:glass"])
         ids = [c["id"] for c in reg["caps"]]

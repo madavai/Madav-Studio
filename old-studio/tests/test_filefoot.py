@@ -67,7 +67,7 @@ class FileFoot(unittest.TestCase):
         self.assertIn('!document.documentElement.hasAttribute("data-file") && typeof PORTAL.mark', v, "nor in the bar of a file of slides")
         css = read("templates", "shell.css")
         for word in ("File made", "Created by", "ff-mk", "ff-by", "Made with ", "BUILT_FOOT", "PORTAL.foot.mark"):
-            for name, text in (("the shell", v), ("filelook.js", read("templates", "filelook.js")), ("brand.js", read("templates", "brand.js")), ("shell.css", css), ("the register", read("templates", "register.json")), ("the register's words", read("..", "packages", "ground-words", "src", "register-json-sentence-patterns-names.ts"))):
+            for name, text in (("the shell", v), ("filelook.js", read("templates", "filelook.js")), ("brand.js", read("templates", "brand.js")), ("shell.css", css), ("the register", read("templates", "register.json")), ("the table of capabilities", read("..", "packages", "ground-switchboard", "src", "register-table.json")), ("the register's words", read("..", "packages", "ground-words", "src", "register-json-sentence-patterns-names.ts"))):
                 self.assertNotIn(word, text, "%s in %s" % (word, name))
         self.assertFalse(os.path.exists(os.path.join(ROOT, "assets", "app", "mark-full.png")), "the foot's own picture went with it")
 
@@ -82,7 +82,7 @@ class FileFoot(unittest.TestCase):
         self.assertNotIn("foot", s[s.index("function siteOpen()"):s.index("PORTAL.shell.site = ")], "Settings holds the web address alone")
 
     def test_admin_control_row(self):
-        rows = {r["id"]: r for r in json.loads(read("templates", "register.json"))["core"]["rows"]}
+        rows = {r["id"]: r for r in json.loads(read("..", "packages", "ground-switchboard", "src", "register-table.json"))["core"]["rows"]}
         r = rows["ffoot"]
         self.assertEqual((r["slides"], r["dashboards"], r.get("offAt")), ("on", "on", None), "on by default on both surfaces")
         for lang in ("en", "fr", "es"):

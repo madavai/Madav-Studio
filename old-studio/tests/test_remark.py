@@ -47,7 +47,7 @@ class Remark(unittest.TestCase):
         self.assertIn("function figClock(", read("templates", "editor", "figin.js"))
 
     def test_two_switches(self):
-        core = json.loads(read("templates", "register.json"))["core"]["rows"]
+        core = json.loads(read("..", "packages", "ground-switchboard", "src", "register-table.json"))["core"]["rows"]
         for rid in ("remark", "clock"):
             row = [r for r in core if r["id"] == rid]
             self.assertEqual(len(row), 1)

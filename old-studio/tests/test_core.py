@@ -28,7 +28,7 @@ class Core(unittest.TestCase):
         self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
 
     def test_the_switches_are_cleaned_by_one_rule_written_twice(self):
-        js = ("const fs=require('fs');const W={};new Function('window','globalThis',fs.readFileSync('templates/core.js','utf8'))(W,W);"
+        js = ("const fs=require('fs');const W={};new Function('window','globalThis',fs.readFileSync('templates/core-switchboard.js','utf8'))(W,W);new Function('window','globalThis',fs.readFileSync('templates/core.js','utf8'))(W,W);"
               "process.stdout.write(JSON.stringify(W.PORTAL.core.clean(JSON.parse(process.argv[1]))));")
         for given in (DIRTY, {}, None, [1], {"shape": ["dashboards", "slides"]}, dict(("k%02d" % i, ["slides"]) for i in range(90))):
             run = subprocess.run(["node", "-e", js, json.dumps(given)], capture_output=True, text=True, cwd=ROOT)
@@ -44,7 +44,7 @@ class Core(unittest.TestCase):
         self.assertIn('"admin": admin(raw.get("admin"))', read("engine", "company.py"))
 
     def test_the_table_is_values_in_three_languages(self):
-        core = json.loads(read("templates", "register.json"))["core"]
+        core = json.loads(read("..", "packages", "ground-switchboard", "src", "register-table.json"))["core"]
         ids = [r["id"] for r in core["rows"]]
         self.assertEqual(len(ids), len(set(ids)))
         groups = [g["id"] for g in core["groups"]]

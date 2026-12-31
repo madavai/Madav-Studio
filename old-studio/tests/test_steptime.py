@@ -45,7 +45,7 @@ class Steptime(unittest.TestCase):
         self.assertIn("function advOn(", read("templates", "present", "export.js"))
 
     def test_one_row_each(self):
-        core = json.loads(read("templates", "register.json"))["core"]["rows"]
+        core = json.loads(read("..", "packages", "ground-switchboard", "src", "register-table.json"))["core"]["rows"]
         for rid in ("msteps", "guess", "pace"):
             row = [r for r in core if r["id"] == rid]
             self.assertEqual(len(row), 1, rid)
