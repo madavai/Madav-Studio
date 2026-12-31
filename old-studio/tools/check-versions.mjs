@@ -4,8 +4,8 @@ process.env.TZ = "Europe/Paris";
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), ".."), read = (f) => fs.readFileSync(path.join(ROOT, "templates", f), "utf8"), J = JSON.stringify;
 let bad = 0, n = 0; const check = (ok, what) => { n++; if (!ok) { bad++; console.log("NOT SO: " + what); } };
 const local = {}, box = { console, setTimeout, Date, Math, JSON, IDBKeyRange: { bound: (a, b) => [a, b] }, localStorage: { getItem: (k) => local[k] ?? null, setItem: (k, v) => { local[k] = v; }, removeItem: (k) => { delete local[k]; } } };
-box.window = box; box.PORTAL = {}; vm.createContext(box); vm.runInContext(read("sources.js"), box); box.PORTAL.formula = { addr: (r, c) => String.fromCharCode(65 + c) + (r + 1), spoken: (t) => t };      // (a cell's letters; what a formula says as it is typed)
-vm.runInContext(read("versions.js"), box); vm.runInContext(read("versdiff.js"), box);
+box.window = box; box.PORTAL = {}; vm.createContext(box); vm.runInContext(read("sources-columns-changes-headings.js"), box); vm.runInContext(read("sources.js"), box); box.PORTAL.formula = { addr: (r, c) => String.fromCharCode(65 + c) + (r + 1), spoken: (t) => t };      // (a cell's letters; what a formula says as it is typed)
+vm.runInContext(read("versions-rows-columns-two.js"), box); vm.runInContext(read("versions.js"), box); vm.runInContext(read("versdiff-two-states-sheet.js"), box); vm.runInContext(read("versdiff.js"), box);
 const P = box.PORTAL, V = P.versions, S = P.sources, at = (d, h) => new Date(2026, 11, d, h || 12).toISOString();
 
 // ---- how many are kept

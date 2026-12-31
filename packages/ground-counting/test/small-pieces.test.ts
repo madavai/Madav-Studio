@@ -35,3 +35,7 @@ test('a spike, a dip, a record, a run broken and the period that is over: as the
 test("an order of one's own is begun, laid and kept as the old lines did, value by value", () => {
   assert.ok(asBefore('sortcard-order-begun-laid', { orderKept, orderBegin: (l: string[]) => orderBegin(l, naming), orderLaid: (own: string[], now: string[]) => orderLaid(own, now, naming) }) >= 14);
 });
+test("over time a chart's own notice comes before a stronger one of a member; else the member speaks", () => {
+  const months = ['2026-01', '2026-02', '2026-03', '2026-04', '2026-05', '2026-06'], F = { months, tot: { v: [10, 10, 10, 10, 10, 11] }, rows: [{ n: 'Italy', v: [1, 1, 1, 1, 1, 9] }] };
+  assert.deepEqual([noticePick(F, true)!.kind, noticePick(F, true)!.who, noticePick(F)!.kind, noticePick(F)!.who], ['high', undefined, 'spike', 'Italy']);
+});

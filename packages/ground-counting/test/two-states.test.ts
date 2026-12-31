@@ -28,3 +28,18 @@ test('a row dragged is moved, a row sorted is sorted, a formula that reads its o
   assert.equal(ownFormula('=A2+B$1', 1, true), ownFormula('=A9+B$1', 8, true));
   assert.deepEqual([sortedWay(3, (i) => ['1', '2', '10'][i]), sortedWay(3, (i) => ['b', 'a', '0'][i]), sortedWay(2, () => 'x')], [1, -1, 0]);
 });
+
+// The small cases no kept question sees (the review of step 39).
+test('two records read the same only where their looks and the kinds of their columns do; the order merged cells are listed in says nothing', () => {
+  assert.equal(alikeFaces({ look: { hold: 1 } }, { look: { hold: 2 } }), false);
+  assert.equal(alikeFaces({ kinds: { a: 'sum' } }, { kinds: { a: 'avg' } }), false);
+  assert.equal(alikeFaces({ sheet: { mg: [[1, 0, 1, 2], [4, 0, 2, 1]] } }, { sheet: { mg: [[4, 0, 2, 1], [1, 0, 1, 2]] } }), true);
+});
+test('a look: checks that changed are said, a number format stays under a new look, and the order of names says nothing', () => {
+  const d = { cols: ['a', 'b'], labels: { a: 'Shop', b: 'Sales' }, rows: [['x', '1']], typed: [['Shop', 'Sales'], ['x', '1']] };
+  const names = (was: object, now: object) => diffLooks({ ...d, ...was }, { ...d, ...now }, null, null, ask).flatMap((l) => l.names);
+  assert.deepEqual(names({ checks: [1] }, { checks: [2] }), ['Checks']);
+  const money = { wr: [[1, { nf: '$' }]] };
+  assert.deepEqual(names({ sheet: money }, { sheet: money, look: { wear: { b: { f: { b: 1 } } } } }), ['Bold']);
+  assert.deepEqual(names({ look: { wear: { b: { nf: { k: 'cur', d: 2 } } } } }, { look: { wear: { b: { nf: { d: 2, k: 'cur' } } } } }), []);
+});

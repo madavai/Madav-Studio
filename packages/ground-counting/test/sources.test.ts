@@ -27,3 +27,11 @@ test('a rule asks the page each time, for some of it comes later', () => {
   assert.deepEqual([late.isRate(c, d), late.health(d)], [false, null]); there = true;
   assert.deepEqual([late.isRate(c, d), late.health(d)], [true, { pass: 1, found: 0 }]);
 });
+test('a save asks of the very cells that read otherwise whether a formula changed them, by their rows in both sheets', () => {
+  const asked: number[][] = [], was = [['Shop', 'Sales'], ['a', '1'], ['b', '2'], ['c', '3'], ['d', '4']], now = [['Shop', 'Sales'], ['a', '1'], ['b', '7'], ['c', '8'], ['d', '4']];
+  const e = rules.edits(was, now, { follows: (...at) => { asked.push(at); return at[0] === 3; } });
+  assert.deepEqual([asked, e.cells], [[[2, 1, 2, 1], [3, 1, 3, 1]], 1]);
+});
+test('a source holds as many rows as its list, or as its head says', () => {
+  assert.deepEqual([rules.rowsOf({ rows: [[1], [2], [3]] }), rules.rowsOf({ rows: { n: 7, parts: 1 } }), rules.rowsOf(null)], [3, 7, 0]);
+});

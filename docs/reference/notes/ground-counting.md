@@ -73,7 +73,7 @@ Only what is new beside the first move above and `docs/reference/notes/ground-fi
 |---|---|---|---|
 | **5**, `thennow.js` | With the program, the only row it takes as the plan has it. Its four names were made clearer by hand afterwards: below | Nothing of the row | |
 | **2, 3, 6, 7, 8, 10** | By hand, whole: `notice.js`, `sortcard.js`, `timeplay.js`, `versdiff.js`, `versions.js`, `widgets/beside.js` | Nothing of the rows | |
-| **4**, `sources.js` | By hand: 41 functions and four sentences, as one made set (`sourcesRules`) | `perLaid`: the only one that writes into the record it is handed | Step 136, `sources.js` |
+| **4**, `sources.js` | By hand: 41 functions and four sentences, as one made set (`sourcesRules`) | `perLaid`: the only one that writes into the record it is handed, and it asks `bare` and `noted` of `ingest.js` | Step 136, `sources.js` |
 | **1**, `ingest.js`, `front` | Nothing | Nobody asks for it. It adds through `PORTAL.exact.add`, whose switch is live, and a cut there changes the mark of the rules | Step 48, `ingest.js` |
 | **9**, `viewer.js` | Nothing | It reads the state of the viewer (`S`, `C`, `MI`, `DIM`), which `lay` gives another value for each source of the file | `viewer.js` itself |
 
@@ -101,17 +101,19 @@ Only what is new beside the first move above and `docs/reference/notes/ground-fi
 
 | It loads | It needs too, before it |
 |---|---|
-| `sources.js` (27 check programs, `sourcekit.mjs`, `make-namesdoc.mjs`) | `sources-columns-changes-headings.js` |
+| `sources.js` (29 check programs, `sourcekit.mjs`, `make-namesdoc.mjs`) | `sources-columns-changes-headings.js` |
 | `versions.js`, `versdiff.js` | `versions-rows-columns-two.js`, `versdiff-two-states-sheet.js` |
 | `notice.js`, `thennow.js`, `timeplay.js`, `sortcard.js` | `notice-counts-spike-record.js`, `thennow-years-months-may.js`, `timeplay-months-frame-shows.js`, `sortcard-order-begun-laid.js` |
 | `views/lib/widgets/beside.js` | `views/lib/widgets-beside-figures-several-measures.js`, and a `window`: `check-beside.mjs` hands the script a `PORTAL` of its own |
 
 - **`sources.js` asks for its rules while it loads**, so every check that loads it by itself is red at once, and none stays green with a piece missing.
 - **Three name it without its ending** (`"sources"` + `".js"`: `check-daycases`, `check-hourcases`, `check-keptorder`). A search for the file's name does not find them; running all of them does.
-- **They read the text alone, and hold less without a word**: `check-notice`, `check-thennow`, `check-timeplay` (no page, no store, no clock), `check-beside` line 10, `check-sources` lines 425 and 830, `tests/test_sources.py` line 48, `tests/test_cells.py` lines 50, 62 and 110.
-  Each is whole again once it reads the part's own file too (`packages/ground-counting/src/`), never the made script: that one says `window` itself. `check-figures` line 46 looks for two lines of `derive`, and is red.
-  `packages/ground-counting/test/values-alone.test.ts` now holds every file of the part to it: no page, no store, no network, no clock, no chance.
+- **They read the text alone, and would hold less without a word**: `check-notice`, `check-thennow`, `check-timeplay` (no page, no store, no clock), `check-beside` line 10, `check-sources` lines 425 and 830, `tests/test_sources.py` line 48, `tests/test_cells.py` lines 50, 62 and 110;
+  and four that count how often a rule stands in `sources.js`, so that a second one written in the part would not be seen: `tests/test_srctabs.py` lines 105 and 142, `tests/test_daycases.py` line 25, `tests/test_formfollow.py` line 25. The reviewer found these four: look for `.count(` and `findall(` too.
+  Each reads the part's own file as well now (`packages/ground-counting/src/`), never the made script: that one says `window` itself. `check-figures` line 46 looks for two lines of `derive`, and was red.
+  `packages/ground-counting/test/values-alone.test.ts` holds every file of the part to it by itself: no page, no store, no network, no clock, no chance.
 - **`tests/test_versions.py`** spells out the order of the scripts in `shell-versions`.
+- **`node tools/move.mjs 39 --only mark` writes "(moved, step 39)" behind the row of `sources.js` again**, of which `perLaid` stays. Who runs it, also after `main` was taken in, puts "in part" back.
 - To try the lines without touching a check: copy `old-studio` outside the project, put them in there, and run the copy.
 
 ### The time it took
