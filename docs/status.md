@@ -50,6 +50,14 @@ Four workers run, of five started on 31 December 2026, 05:08 UTC, from `main` at
   the `apartBy3` line leaves `nobodyDeclares` and the fault is thrown the same from its new place (to be written on its step); `tools/doors.test.mjs` lines 166 and 212 wait for the reviewer.
   Formulas: all seven rows by hand, rows 1 and 2 in part; row 6 may join the made script `sources.js` already asks, if the program takes a carried file of two parts as it is and the two parts do not bring each other in.
   Counting: no row stays whole; of rows 5 and 6 a few names that draw or remember stay. It runs `test_budgets.py` whole, since the chart engine is asked on every draw.
+- **Where the coordinator stands, 31 December, 06:40 UTC** (its memory is at 60% of a million; it may be compacted once):
+  three pull requests are in review, each reviewer `claude-opus-5-6` at `xhigh`, each posting its own "Check behind" comment and sending its worker the lines:
+  122, step 306, reviewer `session_01R7sWULtg2FMVddZwMCt9pL`; 123, step 40, reviewer `session_01R7sWUJcnEqbMHcrWNHMNvm` (all nine rows moved, three in part; one new line in `yearPut` that looks before it writes into a frozen table, to be judged first);
+  124, step 44, reviewer `session_01R7sWULymbZVKn81Rppjgg1` (five rows whole, two in part; the page goes to 118 script files; row 6 shares a made script with Counting).
+  The sheet's third cut is still being built (it adds a script file too: 119 of 120).
+  After each merge of a move the other open moves join `names.json` with `--write --with`; at each merge: the step's papers, the report from a branch that holds all of `main`, the owner's link (version `1798696205-65d1` now), archive worker and reviewer.
+  Papers wait on the branch `claude/papers-checks-that-hold-less`: decisions 87 to 90 and the new step that makes the checks whole, whose brief is written once pull request 122 is merged (it works from `docs/reference/checks-that-hold-less.md`).
+  Open with the owner: the exact new line of `CLAUDE.md` for decision 89 (papers are tested, code and checks are reviewed), as a selectable prompt.
 - Step 306 is built: pull request 122, reviewer `session_01R7sWULtg2FMVddZwMCt9pL` since 06:14 UTC. Its worker read all 146 changed old check files and found 44 checks that hold less, in 57 rows; 31 of them have a cause that no step makes whole.
   The heaviest: a second rule for totals, covered cells or kept formulas inside the table's rules is seen by no check. The worker of the sheet's third cut was told to name the lines that make those four whole.
 - Merged on 31 December: the second move of Counting (pull request 113), the rows that stayed and the helpers' counts (111) with their mend (120, `aa8c9e1`), the switchboard (110), the last three moves of Words (115),
