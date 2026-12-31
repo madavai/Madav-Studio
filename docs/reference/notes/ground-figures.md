@@ -34,8 +34,7 @@ For whoever moves the next part of the ground. What the program and the bridge d
 - **The adding has not moved.** `exact.ts` has its own copy of `units`, four lines, because `plain` asks it. The step that moves `exact.for-ground-counting.js` makes the two one, and takes the names `exact.S`, `exact.add` and five more with it.
 - **The mark of the rules.** `exact.js` is one of the files of `RULED` (`engine/build/portal.py`). Its text now holds the bridge's own code and the part's, so a change of either is another mark, and each kept source with a formula is worked out once more when it is opened.
   Nothing is said where no figure differs (`fmRules` in `shell/documents.js`). The adding stands in a file of its own now, so that file's name was added to `RULED`: a mend of it is still seen. Whoever cuts a piece out of one of these files does the same.
-- **A made script is not shortened.** The old page builder renames what nobody outside a script asks for (`engine/build/shrink.py`), and does not follow what the bridge's own code is written in. It leaves such a script as it is, which is safe.
-  Each made script brings the bridge's 2 KB with it: the page grew by 5 KB in six scripts, a downloaded file by 10 to 13. `tests/test_shrink.py` is red for it: it expects every script to be renamed.
+- **A made script brings the bridge's 1.6 KB with it**, and is shortened as the old scripts are since step 310 (`the-bridge.md`, "The made scripts are shortened"). Until then each stayed long.
 - **A made script runs where the old scripts run.** The bridge first asked for `Object.hasOwn`. In a browser without it the home was empty, and nothing here had shown it. `apps/bridge/test/what-a-browser-needs.test.ts` holds it now: every made script runs with the newer functions taken away.
   A part is held by it as soon as it is carried: no `?.`, no `??`, nothing of the last years.
 
