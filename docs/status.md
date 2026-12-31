@@ -40,7 +40,7 @@ The chain of sessions: the sixth is at depth 5 of 8, its workers at 6. A seventh
 ## Running
 
 One worker, `claude-opus-5-6` at `xhigh`, told to send its plan in ten lines and wait for the coordinator's word. It reports to the sixth coordinator.
-`main` is at `efe3ae3` and these papers. No pull request is open, and no reviewer runs.
+`main` is at `efe3ae3` and these papers. Pull request 150, the first of step 48's two, is in review.
 
 - Step 48, the second move of Reading a file, into `packages/ground-reading`: branch `claude/step-48-reading-a-file-move-2-of-3`, brief `docs/briefs/048-reading-a-file-move-2-of-3.md`.
   Worker `session_01R7sWUKsypPj4zMcDSVaFMS` since 31 December, 21:18 UTC; it sends its plan in ten lines first and waits for the coordinator's word.
@@ -48,6 +48,9 @@ One worker, `claude-opus-5-6` at `xhigh`, told to send its plan in ten lines and
   Plan accepted at 21:23 UTC and it cuts, by the coordinator's word: two pull requests (first the rules of reading, about 1,690 lines, the background untouched; then reading in parts and the background, about 265 lines), each reviewed and signed by itself;
   the moved readers stand in one made script inside the tag `shell-ingest`, before `ingest.js`, so the background reader gets them with the tag's text; no script file added; the made script joins `RULED` as the tenth name, so the mark holds what it held;
   front page totals stay in what is left, beside the five fixed readers; five one-line helpers go along and the old file reads them back (`has`, `pgLow`, `I_MON3`, `blank`, `stem`); `bestT`, never declared, is declared once at the made script's level.
+  The first pull request, 150 (the rules of reading: 291 names, `ingest.js` 3,809 to 1,879 lines), reported built at 23:37 UTC on `75fe2ce`; its reviewer: `session_01R7sWUMtYboHK9gCa5WEq6q` (`claude-opus-5-6`, `xhigh`) since 23:37 UTC.
+  It says: nudge 29,773; 119 script files; 6,329.6 KB; the mark `934a05126d` to `629365a865`; 53 older check files need 86 lines; the gate is red for `what-a-browser-needs` and `check-fictional`, for the reviewer to decide; one shared helper proposed in `sourcekit.mjs`.
+  The second pull request is the same worker's, on the branch ending in `-2`, started only when the first is merged.
   Conditions: it tries the background reader first and stops if it does not work as read; it stops before one nudge passes 29,773, a script file is added, or the page passes 6,340 KB. It expects 40 to 55 older checks to need a line.
 
 ## What comes next
@@ -67,6 +70,8 @@ One worker, `claude-opus-5-6` at `xhigh`, told to send its plan in ten lines and
 - **The full walk**: none has run since `03caa9d` (20 moves, the bridge's safety step, the shortening). It is due when stage 3 closes and may be run earlier. Two of its blocks are known red, the helper's fault and not the app's: step 312, at the end of stage 3 (decision 92).
 - **Step 308** (the forecast, `docs/pages/the-forecast.md`: stage 3 closes about 5 to 7 January 2027): renewed at each close of a stage; Done at its first renewal.
 - **Kept on the owner's word** ("Keep them."): `docs/materials/2026-12-30-five-observations.md`, and the briefs of the second move of Counting and of the rows that stayed.
+- Small things open (from the worker of step 48, on `main` too, not mended): the order of a workbook's named tables hangs on which sheet is unpacked first, an old race, to be written as a step for after the move when its reviewer has seen it;
+  `tools/move.mjs`, lines 297 and 419, still say "eight files" where the mark of the rules has nine, ten with step 48.
 - Small things open (from the reviewer of step 47): the table of 18 colour names stays in `canvas/tabletools.js` for the third move of the table, whose home is under the same guard against colours: that move decides where it stands;
   `bridge.mjs --check` does not see a reader carried into every downloaded file (a check of the part holds it now).
 - Small things open (from the reviewer of step 42): `mean` and `over` stop with an error when handed a frozen running state, where they passed over the write before; nobody hands one, and the part's page says it;
