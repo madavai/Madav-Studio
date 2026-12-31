@@ -142,7 +142,8 @@ REFUSED = (
     "core.js",
     "shell-speak-rules.js",
     "shell",
-    "ingest.js",                       # the readers and the joins
+    "ingest-file-plain-values.js",     # the readers and the joins
+    "ingest.js",
     "bringin.js",
     "pictures.js",
     "dbopen.js",

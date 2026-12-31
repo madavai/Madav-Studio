@@ -25,7 +25,7 @@ const SHELL = `${OLD}/shell.html`;
 const READER = path.join(path.dirname(fileURLToPath(import.meta.url)), 'move-read.py');
 const DOOR = /^\s*\/\* DOOR\b[^\n]*\n[\s\S]*?\*\/[^\S\n]*\n?/;
 const CUT = /^[^\S\n]*\/\/ Cut out of ([\w./-]+) \(step (\d+), tools\/move\.mjs\)/m;
-const RULED = new Set(['exact.js', 'exact.for-ground-counting.js', 'ingest.js', 'formula.js', 'morefns.js', 'fillfns.js', 'cells.js', 'cells-table-rules.js', 'cells-app-alone.js']);      // old-studio/engine/build/portal.py
+const RULED = new Set(['exact.js', 'exact.for-ground-counting.js', 'ingest-file-plain-values.js', 'ingest.js', 'formula.js', 'morefns.js', 'fillfns.js', 'cells.js', 'cells-table-rules.js', 'cells-app-alone.js']);      // old-studio/engine/build/portal.py
 export const ACTIONS = ['cut', 'carry', 'bridge', 'build', 'mark'];
 
 // What cannot be done cleanly. The sentence is what the worker writes on the piece's step.
