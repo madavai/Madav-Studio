@@ -44,6 +44,15 @@ and a second session builds its accepted plan since 31 December, 00:25 UTC.
 What was decided on the plans: step 43, the smaller cut (the carried half, `cells.js` 144-1952), the left-out half a third cut.
 Step 57: rows 1 and 2 are built (`2db0129`); row 3 (`register.json`) moves last, a commit of its own (decision 82): 32 older checks need a path, 6 need more, each named for the reviewer.
 Step 307 stays Building after its merge: its count of "cut" names cannot go down and cannot reach zero, and the helpers' numbers can go stale unseen (its step, "Tried"). A second worker mends both; not started yet.
+**Where the coordinator stands, 31 December, 02:33 UTC** (its memory is at 96% before its one compaction; after it, read this first):
+`main` is at `54341e1` (pull request 114, papers). The owner's page is at version `1798684314-3ac3`. No papers pull request is open; this branch, `claude/papers-after-39`, waits for the next merged step.
+- Pull request 110, step 57: the worker (`session_01R7sWUNZHFconBXerpm41kA`) mends the nudge (it must count `main`'s 29,765), applies the decided lines (the "Check behind" comment stands, 49 files),
+  takes `main` in with `--write --with`, pushes once and sends the head; then its reviewer looks at the difference, signs, and it is merged when GitHub is green.
+- Pull request 115, step 35 to step 37: head `4b72aae`, `main` in; the nudge counts 29,773. Its reviewer decides the older checks, posts the "Check behind" comment itself, signs each step by its number, decides the walk's block SF2, and sends the text for "Rows that stay" of step 37.
+- Pull request 116, step 43's second cut: its worker (`session_01R7sWUNKmALsXTPbLFcXor9`) takes `main` in and sends the head, which the coordinator sends on to its reviewer.
+- After each merge: the other open moves join `names.json` again; the step's papers (Done or still Building, "Rows that stay", the signature under "Tried"), the report, the owner's link; archive the worker and the reviewer.
+- Since 31 December a reviewer posts its own "Check behind" comment at the coordinator's word, and reports only that it stands: it saves the coordinator's memory. To be written onto the page of the move.
+
 Built and in review since 31 December, 01:10 UTC, each reviewer `claude-opus-5-6`:
 pull request 113, the second move of Counting, is merged (31 December, 02:11 UTC): rows 1 and 9 stay, and of row 4 `perLaid`; every other open move takes its `names.json` in with `bridge.mjs --write --with`.
 Pull request 110, step 57, reviewer `session_01R7sWUKtZnwS7k7PCGtqgzn`: not passed yet. `tests/test_budgets.py` is red because of the move (30,157 calls for one nudge of a slide, the ceiling 30,000, `main` 29,765): the work is wrong, the worker mends it.
@@ -70,6 +79,9 @@ The fourth, decision 62 against decision 80, is answered by the rulebook since p
   From the next review on, every reviewer's brief says: sign each step by its own number (decision 85), and name in plain words each check that holds less, or say that none does (decision 83).
   Step 32, row 3 (the two tables of sentences) stayed for the checks alone and moves (decision 82): with the third cut of the sheet, or a small step of its own once step 43's second cut is merged.
 - **The full walk**: none has run on the moves merged after `03caa9d` (Counting, Words, the bridge's safety step, the table's rules). It is due when stage 3 closes, and may be run earlier.
+- **Not started, a worker's place is free for each**: the reading of every changed old check, which lists those that hold less (step 306; its brief is not written),
+  and the second worker of the helpers' count (step 307; branch `claude/step-307-the-move-s-temporary-helpers-2`; brief not written):
+  the count that goes down is the "cut" names an old script still asks for, and the numbers must not go stale unseen.
 - **After the four that run**, as their "Waits for" allow: the first of Formulas (step 44, after step 39), the third move of Counting (step 40), then the rest of stage 3. Each worker sends its plan in ten lines before it cuts.
 
 ## The short list of the handover
