@@ -43,7 +43,6 @@ The first worker of step 43's second cut (`session_01R7sWUKEQcdeXdDgTVN5sG4`) wo
 and a second session builds its accepted plan since 31 December, 00:25 UTC.
 What was decided on the plans: step 39, rows 1 and 9 stay (the live switch and the mark of the rules; the live names of `viewer.js`); step 43, the smaller cut (the carried half, `cells.js` 144-1952), the left-out half a third cut.
 Step 57: rows 1 and 2 are built (`2db0129`); row 3 (`register.json`) moves last, a commit of its own (decision 82): 32 older checks need a path, 6 need more, each named for the reviewer.
-The page has 117 script files and an older check holds 120: each move says how many it adds.
 A fifth worker builds the owner's observations: step 305 with step 307 (the rows that stayed, "Done in part", the helpers' counts), `claude-opus-5-6` at `high`,
 branch `claude/step-305-every-row-that-stayed`, brief `docs/briefs/305-every-row-that-stayed-stands-on-one-list-and-its-s.md`; worker `session_01R7sWUNcy21V41GaDd3kvP3`, since 31 December, 00:42 UTC.
 Open pull requests: 110, step 57's, opened by its worker, not yet reported as built. The owner's page is at version `1798677746-b3cc`.
@@ -56,36 +55,14 @@ Open pull requests: 110, step 57's, opened by its worker, not yet reported as bu
 
 ## What comes next
 
-- **Read first:** `docs/reference/how-the-move-goes.md`, "The owner's rules for the move", and "Project rules" in `CLAUDE.md`. Stability comes first. Then decisions 79, 80 and 81 in `docs/decisions.md`.
+- **Every new coordinator reads `docs/reference/how-the-move-goes.md` first**: "The owner's rules for the move" and "What every coordinator of the move does". Every rule that holds beyond a handover stands there, not here. Then "Project rules" in `CLAUDE.md`.
 - **The owner's five observations of 30 December** are steps 305, 306, 307 and 308 and decisions 82 to 86; his words: `docs/materials/2026-12-30-five-observations.md`.
   Step 306 (every old check that holds less): a reviewer session reads all changed old check files once; its brief is not written yet, and it starts when a worker's place is free.
   Step 308 (the forecast): its first page is `docs/pages/the-forecast.md`; renewed at each close of a stage. It is tried by the reviewer of step 305.
   From the next review on, every reviewer's brief says: sign each step by its own number (decision 85), and name in plain words each check that holds less, or say that none does (decision 83).
   Step 32, row 3 (the two tables of sentences) stayed for the checks alone and moves (decision 82): with the third cut of the sheet, or a small step of its own once step 43's second cut is merged.
+- **The full walk**: none has run on the moves merged after `03caa9d` (Counting, Words, the bridge's safety step, the table's rules). It is due when stage 3 closes, and may be run earlier.
 - **After the four that run**, as their "Waits for" allow: the first of Formulas (step 44, after step 39), the third move of Counting (step 40), then the rest of stage 3. Each worker sends its plan in ten lines before it cuts.
-- **A move, as it has gone seven times**: worker and reviewer both `claude-opus-5-6` at `xhigh`. The worker cuts mostly by hand and lets the program carry; it names every older check that turns red with its exact line and changes none.
-  The reviewer decides each (so far always "check behind", and it often corrects the worker's lines where a check would hold less); the coordinator writes the "Check behind" lines in one comment on the pull request, one line a file,
-  and sends the worker the reviewer's lines word for word; the worker changes exactly those and pushes once.
-  Expect 3 to 50 older checks a move. Start the reviewer the moment the worker reports built. A worker that has not pushed 30 minutes after its checks are through is told to push.
-- **Moves side by side**: up to five, never two in one part (decision 72), and only where it puts nothing at risk. The owner, 29 December: "Add additional sessions only if there is no risk. Don't put stability at risk."; he also asked for at least three where there is room.
-  Their old files must not meet. All change the same made lists: whichever is merged later keeps the other side's `names.json`, merges `main`, runs `node tools/bridge.mjs --write --with <that file>`, pushes once, and its reviewer looks at that difference.
-  Never merge a move whose head does not hold every move merged before it: GitHub does not test the two together by itself.
-- **A stage closes only on a full walk that passes** (decision 80). A walk that ends "did not pass" is brought to the owner, never explained away.
-  The walk: `gh api -X POST repos/madavai/madav-studio/actions/workflows/full-walk.yml/dispatches -f ref=main`, about 25 minutes; read the table of its job "the one list".
-  No walk has run on the moves merged after `03caa9d` (Counting, Words, the bridge's safety step, the table's rules): it is due when stage 3 closes, and may be run earlier.
-- **How each step is checked** (decision 71): GitHub runs the unit checks on every pull request, papers too (about 14 minutes); no session runs them or the walk by hand.
-  A step that changes the built Studio runs the walk blocks and points of its part, and is compared with `main`'s build in a browser.
-- **The owner** (decisions 70, 74, 76): he is no developer. Written to slowly, a few plain lines, one thing at a time, only when a step is merged or a decision is his; a message that matters begins with "Merged:" or "Decision:"; when woken with nothing for him, only "No news.".
-  Every wake ends in a line to him, and he asked why he got "No news." every two minutes: so keep wakes few. Subscribe to no pull request (unsubscribe after opening one); workers and reviewers write only for a question, "built" or a verdict, one complete message; one check-in about every half hour.
-  Every proposal names its risk in detail first. A fault found on the way becomes a step for after the move, unless it is highly critical. `CLAUDE.md` and `AGENTS.md` change only on his yes to the exact lines.
-- **Papers**: they wait on a branch and go to `main` with the next merged step; a brief whose worker starts now, or a handover, goes at once (decision 68).
-  A papers branch is used once: after its squash it cannot be pushed again without force, which is refused; take a new name each time.
-  A worker's start: the guard takes a step that is Ready or Building; mark a batch Building in one pull request, then start its workers. After taking `main` in with a new part: `npm install`, or the session's own gate is red.
-  Merge each pull request with a message of its own (`commit_title`, `commit_message`); "[skip ci]" in it stops the job on `main` that keeps GitHub's installs.
-- **The Studio's link** is renewed after each stage that has closed, the same artifact: `python3 -m engine build` and `python3 -m engine artifact` in a copy of `old-studio/`, then `index.html` from `.artifacts/dtc-portal.html` (the example's files only where they changed); its abilities stay.
-  Open the build first, served as UTF-8 (from the disk it shows errors of letters). The old Studio's own link is another artifact and is never touched.
-- The memory check says when to hand over (decision 48). Look at a session with `get_session` alone: one `list_events` cost about 10,000 tokens.
-- The old Studio is `DTCKit/DTCKit`, paused by the owner; nothing of it is needed that is not in `old-studio/`. "Handoff review", `session_01R7sWUJQ9E8hUJX9bCEovBA`, is the owner's own session for the template: left alone.
 
 ## The short list of the handover
 
@@ -119,16 +96,10 @@ Handed over by `session_01R7sWUJKD4cro9jt2mD1big` to `session_01R7sWUKkZaWXZGhYb
 - About 55 old branches stand on GitHub (`claude/coordinator-*`, the first steps): merged, left alone, not urgent.
 - "Madav Studio coordinator handoff", `session_01R7sWUMReqX6dfR2455aK6p`, is the owner's own session for the old Studio: left alone.
 
-### For the next coordinator
-
-- Read little: this file, the owner's rules, the skill of the moment. A worker's or reviewer's report costs about 1,000 to 3,000 tokens; archiving a session about 1,500.
-- The reviews found real things in every step. Do not shorten them (decision 77).
-- The owner follows the build closely and writes often. Answer what he asks, plainly, with what is not done or not checked.
-
 ## Waiting for the owner
 
 - The Studio's link: on 30 December he asked what is new in it (nothing a person sees, by design) and was offered a renewal with today's build, ahead of the rule (decision 56: after a stage has closed).
-  He has not answered, and nothing waits for it. On his yes: renew it as "The Studio's link" above says.
+  He has not answered, and nothing waits for it. On his yes: renew it as "The Studio's link" says in `docs/reference/how-the-move-goes.md`, "What every coordinator of the move does".
 
 ## Questions waiting for their step
 
