@@ -139,7 +139,7 @@ def shell():
     for f in sorted(os.listdir(d)):
         if f.endswith(".js") and f != "languages.js":
             src["templates/shell/" + f] = read(d, f)
-    for f in ("bringin.js", "helpview.js", "views/home.js"):
+    for f in ("shell-keeping-rules.js", "bringin.js", "helpview.js", "views/home.js"):
         src["templates/" + f] = read("templates", *f.split("/"))
     return src
 

@@ -17,6 +17,7 @@ from pathlib import Path
 
 from engine import pages, parts
 from engine.build import artifact, frontpage, portal
+from tests import moved
 from engine.paths import DATA, ROOT, SOURCES, TEMPLATES
 
 VIEWS = portal.SECTIONS                                             # what the build still writes into the page (step CL8: no built-in page)
@@ -139,7 +140,7 @@ class OnePage(unittest.TestCase):
     def scripts(self):
         out = {f.name: f.read_text(encoding="utf-8") for f in (TEMPLATES / "views").glob("*.js")}
         out["sheet.js"] += (TEMPLATES.parent.parent / "packages" / "ground-counting" / "src" / "sheet-joined-source.ts").read_text(encoding="utf-8")      # the figures of a joined source, moved in step 40
-        out["shell.js"] = parts.read("shell.js")
+        out["shell.js"] = moved.shell()
         return out
 
     def test_no_new_tabs(self):

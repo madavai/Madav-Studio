@@ -6,6 +6,7 @@ import subprocess
 import unittest
 from pathlib import Path
 from engine import parts
+from tests import moved
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -18,7 +19,7 @@ class Layouts(unittest.TestCase):
         self.assertIn("all passed", run.stdout)
 
     def test_one_card_and_one_rule(self):
-        js, shell, page = parts.read("layouts.js"), parts.read("shell.js"), (ROOT / "templates" / "shell.html").read_text(encoding="utf-8")
+        js, shell, page = parts.read("layouts.js"), moved.shell(), (ROOT / "templates" / "shell.html").read_text(encoding="utf-8")
         self.assertIn("P.chooser.open({ id: \"lay-win\"", js)
         self.assertIn("C().mini(", js)
         self.assertNotIn("Blank slide", shell)                                 # the ways the card took over are gone from the New screen

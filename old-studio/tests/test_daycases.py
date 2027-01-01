@@ -22,7 +22,7 @@ class ADayIsADay(unittest.TestCase):
 
     def test_one_question_for_what_is_a_day(self):
         """What goes to a spreadsheet file as a day is one rule for a data source's sheet and for a table of a page; whether words only look like a day is asked of the engine alone."""
-        self.assertEqual((read("templates", "sources.js") + read("..", "packages", "ground-counting", "src", "sources-columns-changes-headings.ts") + read("..", "packages", "ground-formulas", "src", "sources-workbook-formulas.ts")).count("function fileDays("), 1)
+        self.assertEqual((read("templates", "sources.js") + read("..", "packages", "ground-keeping", "src", "sources-parts.ts") + read("..", "packages", "ground-counting", "src", "sources-columns-changes-headings.ts") + read("..", "packages", "ground-formulas", "src", "sources-workbook-formulas.ts")).count("function fileDays("), 1)
         for name in (("canvas", "tabletools.js"),):
             self.assertIn(".fileDays", read("templates", *name))
         text = read("templates", "formula.js") + read("..", "packages", "ground-formulas", "src", "formula.ts") + read("..", "packages", "ground-reading", "src", "formula-file-taken.ts") + read("..", "packages", "ground-reading", "src", "formula-language-workbook-writes.ts")

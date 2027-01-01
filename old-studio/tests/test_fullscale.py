@@ -5,6 +5,7 @@ import os
 import shutil
 import subprocess
 import unittest
+from tests import moved
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -20,7 +21,7 @@ class FullScale(unittest.TestCase):
         with open(os.path.join(ROOT, "templates", "shell", "views.js"), encoding="utf-8") as f:
             views = f.read()
         self.assertIn("PORTAL.fullscale.scale(", views)
-        self.assertNotIn("the whole page on one screen", views.lower())
+        self.assertNotIn("the whole page on one screen", (views + moved.left()).lower())
         with open(os.path.join(ROOT, "templates", "shell.html"), encoding="utf-8") as f:
             self.assertIn("/*@include fullscale.js*/", f.read())
 

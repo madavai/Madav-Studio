@@ -103,7 +103,7 @@ class Split(unittest.TestCase):
         for text in (self.one, self.page, portal.render(artifact=True)):
             at = [text.index('<script%s id="%s"' % (t, i)) for t, i in (("", "shell-app"), (' type="application/json"', "wm-data"), (' type="text/plain"', "viewer-slice"), (' type="text/plain"', "viewer-src"), ("", "shell-help"))]
             self.assertEqual(at, sorted(at), "after the shell and its blocks, before the waiting scripts")
-        shell = "".join((ROOT / "templates" / "shell" / n).read_text(encoding="utf-8") for n in ("settings.js", "views.js"))
+        shell = "".join((ROOT / "templates" / "shell" / n).read_text(encoding="utf-8") for n in ("settings.js", "views.js")) + (ROOT / "templates" / "shell-keeping-rules.js").read_text(encoding="utf-8")
         self.assertEqual(shell.count('PORTAL.late.comes("viewer-src")'), 2, "viewable and viewSpec: there, or still to come")
         self.assertEqual(shell.count('PORTAL.late.of("viewer-src").then('), 1, "viewHtml waits for all of it (blocksHtml, a built-in page's blocks in one file, left with step CL8)")
         self.assertEqual(shell.count('getElementById("viewer-src")'), 1, "read in one place, viewParts")

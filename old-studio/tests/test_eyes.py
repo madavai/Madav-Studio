@@ -11,6 +11,7 @@ import subprocess
 import unittest
 
 from engine import parts
+from tests import moved
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -25,7 +26,7 @@ class Eyes(unittest.TestCase):
     def test_every_place_asks_the_one_rule_and_the_one_window(self):
         shell = parts.read("shell.js")
         self.assertIn("PORTAL.shell.eyes = { open: eyesOpen }", shell)
-        self.assertEqual(shell.count("function eyesOpen("), 1)
+        self.assertEqual(moved.shell().count("function eyesOpen("), 1)
         self.assertIn('PORTAL.cards.rows("home"', shell)
         self.assertIn("PORTAL.cards.eye(slideList", shell)
         self.assertIn("PORTAL.cards.shown(", shell)
