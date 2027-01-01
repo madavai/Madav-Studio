@@ -57,6 +57,7 @@ These old checks look at less too, and the fault is seen elsewhere. They are not
 | `check-history.mjs`, `test_cards.py`, `test_menu.py`, `test_optrows.py` line 39 | A second stack of Undo, a second rule of a look (`boxStyle`, `lookRead`, `lookWrite`), a second list of themes (`thDrop`), a list of a chart's forms of its own (`wg-fpop`) | 30, 34, 37 and 39 | `test_core_engine.py`, which reads the made scripts |
 | `test_shrink.py` | That every script of the page can be made short: a made script is let through | 30, and every move since | `apps/bridge/test/shortened.test.ts`, red for a made script that stays long and is not on its short list (step 310, planted) |
 | `test_chartforms.py`, line 32 | That the map's rules ask for no store, no page and no clock | 40 | `packages/ground-counting/test/values-alone.test.ts` |
+| `test_workspace.py`, line 57 | That nothing is kept under an old `dtc-` name: it looks for the word `localStorage`, and the store is handed in now | 50 | `test_oldnames.py`, red for such a name in the part's file and in the made script (planted), and the part's own tests |
 
 ## Seen whole again
 

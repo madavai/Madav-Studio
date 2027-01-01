@@ -1,6 +1,6 @@
 # 51. Keeping: move 2 of 4
 
-- State: Ready
+- State: Building
 - When: Next
 - Agreed: 29 December 2026, "yes"
 - Stage: 3. The ground is drawn out
@@ -12,31 +12,32 @@ One small move for "Keeping and sharing" (`packages/ground-keeping`): 10 pieces 
 
 The move list:
 
-1. Take `old-studio/templates/shell/documents.js`, lines 2763-2812 (about 50 lines): backup.
+1. Take `old-studio/templates/shell/documents.js`, lines 2855-2904 (about 50 lines): backup.
    Put into `packages/ground-keeping/src/documents-backup.ts`.
    This file changed after it was read: find the stretch by what it does, not by the line numbers.
-2. Take `old-studio/templates/shell/drive.js`, lines 1-104 and 141-279 (about 243 lines): signing in to a person's cloud drive, and the work saved in the drive and continued from it (decision 47).
+2. Take `old-studio/templates/shell/drive.js`, lines 1-102 and 141-279 (about 241 lines): signing in to a person's cloud drive, and the work saved in the drive and continued from it (decision 47).
    Put into `packages/ground-keeping/src/drive-work-saved-continued.ts`.
-3. Take `old-studio/templates/shell/settings.js`, lines 561-569 (about 9 lines): a kept record counts as a change.
+3. Take `old-studio/templates/shell/settings.js`, lines 566-568 (about 3 lines): a kept record counts as a change.
    Put into `packages/ground-keeping/src/settings-kept-record-counts.ts`.
-4. Take `old-studio/templates/shell/shared.js`, lines 116-210 (about 95 lines): the shared store.
+4. Take `old-studio/templates/shell/shared.js`, lines 116-205 (about 90 lines): the shared store.
    Put into `packages/ground-keeping/src/shared-store.ts`.
 5. Take `old-studio/templates/shell/slides.js`, lines 232-585 (about 354 lines): the database, read and written.
    Put into `packages/ground-keeping/src/slides-database-read-written.ts`.
 6. Take `old-studio/templates/shell/slides.js`, lines 42-105 (about 64 lines): two tabs joined.
    Put into `packages/ground-keeping/src/slides-two-tabs-joined.ts`.
-7. Take `old-studio/templates/shell/themes.js`, lines 491-614 (about 124 lines): the company's theme shared through the store.
+7. Take `old-studio/templates/shell/themes.js`, lines 517-614 (about 98 lines): the company's theme shared through the store.
    Put into `packages/ground-keeping/src/themes-company-theme-shared.ts`.
    This file changed after it was read: find the stretch by what it does, not by the line numbers.
-8. Take `old-studio/templates/shell/views.js`, lines 1-107 (about 107 lines): answers kept between visits.
+8. Take `old-studio/templates/shell/views.js`, lines 3-107 (about 105 lines): answers kept between visits.
    Put into `packages/ground-keeping/src/views-answers-kept-between.ts`.
-9. Take `old-studio/templates/sources.js`, lines 1049-1135 (about 87 lines): parts. Steps 39 and 44 took stretches out of this file before: the lines are those of the file as it was read.
+9. Take `old-studio/templates/sources.js`, lines 813-899 (about 87 lines): parts. Steps 39 and 44 took stretches out of this file before: the lines are those of the file as it was read.
    Put into `packages/ground-keeping/src/sources-parts.ts`.
    This file changed after it was read: find the stretch by what it does, not by the line numbers.
 10. Take `old-studio/templates/tcards.js`, lines 92-101 (about 10 lines): The looks used last, kept on this device. Step 34 took stretches out of this file before: the lines are those of the file as it was read.
    Put into `packages/ground-keeping/src/tcards-looks-used-last.ts`.
 
-A piece is first cut out inside the old folder and the checks are run. Then it is moved, made TypeScript, and the checks are run again. The file it came from reaches it through the bridge. The line numbers are from the reading. The new names are proposals: a clearer name is
+A piece is first cut out inside the old folder and the checks are run. Then it is moved, made TypeScript, and the checks are run again. The file it came from reaches it through the bridge. 
+The line numbers were put right on 1 January 2027, as the files stand after step 50 (for the pieces of the shell, counted without the file's door). The new names are proposals: a clearer name is
 written on this step.
 
 ## Why you want it
