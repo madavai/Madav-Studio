@@ -41,7 +41,7 @@ The chain of sessions: the sixth is at depth 5 of 8, its workers at 6. A seventh
 ## Running
 
 `main` is at `1c58899` and these papers. No pull request is open, and no reviewer runs. Two workers start when these papers are on `main`, each `claude-opus-5-6` at `xhigh`, each on ONE branch of its own, each told to send its plan in ten lines and wait.
-A full walk runs on `main` at `1c58899` since 1 January, 04:44 UTC (run 53090164186; decision 96): its result goes to the owner as it is, the two known red blocks named beside anything new. It does not close the stage.
+The full walk on `main` at `1c58899` (run 53090164186, 1 January, 04:44 to about 05:05 UTC; decision 96) ended "This run did not pass"; told to the owner as it is. No line of it shows a fault of the app.
 
 - Step 49, the third move of Reading a file, into `packages/ground-reading`: branch `claude/step-49-reading-a-file-move-3-of-3`, brief `docs/briefs/049-reading-a-file-move-3-of-3.md`. Its worker's session is written here when it is started.
 - Step 50, the first move of Keeping, the new part `packages/ground-keeping`: branch `claude/step-50-keeping-move-1-of-4`, brief `docs/briefs/050-keeping-move-1-of-4.md`. Its worker's session is written here when it is started.
@@ -75,9 +75,15 @@ A full walk runs on `main` at `1c58899` since 1 January, 04:44 UTC (run 53090164
 - **Papers**: tested by GitHub, merged by the coordinator without a reviewer (decision 89). Before pushing papers: `git fetch`, take `main` in, `node tools/report.mjs`, the shape check and the gate each alone, and `node --test tools/move.test.mjs` when a plan's row changed.
   Papers are held back while a move's pull request is about to merge and changes the report; a move's worker takes `main` in with its one push.
 - **GitHub's "checks" job** is sometimes red for a refused reading of the comments (403): run that one job again once (step 311 mends it after the move). A reason in a "Check behind" line that is too short is refused too.
-- **The full walk**: none has run since `03caa9d` (21 moves, the bridge's safety step, the shortening). It is due when stage 3 closes and may be run earlier. Two of its blocks are known red, the helper's fault and not the app's: step 312, at the end of stage 3 (decision 92).
+- **The full walk of 1 January** (run 53090164186, `1c58899`, 21 moves in): unit check files 208 ran, 202 green, 5 red beside others and right alone, 1 skipped; pressed points 523, 514 green; blocks of the walk 559, 541 green; blocks on the app page 240, 228 green.
+  Red and new by its own list, 5: four are the two blocks of step 312 (939 and 3546, each on the walk and on the app page; the list calls them new because `tools/old-red-known.json` does not hold them),
+  and one is the pressed point `F466`, a check that went behind at the turn of the year (the app writes a stamp's year when it is not this year's): step 317. Red and known 27; red beside others and right alone 12.
+  Not found out: block 17044, "A table on a dashboard as on a slide", stopped once on a null element beside others and was right alone; `F354`, `F263`, 17044 and 40539 are new on the right-alone list and not yet on the page of the red checks.
+  "Reading in parts" (line 3486, the empty field `face`) is entry 5 of `docs/reference/the-red-checks.md`, an old known red, not step 312.
+  The stage's own walk is still due when stage 3 closes; steps 312 and 317 must be in before it can pass.
 - **Step 308** (the forecast, `docs/pages/the-forecast.md`: stage 3 closes about 5 to 7 January 2027): renewed at each close of a stage; Done at its first renewal.
 - **Kept on the owner's word** ("Keep them."): `docs/materials/2026-12-30-five-observations.md`, and the briefs of the second move of Counting and of the rows that stayed.
+- Small things open: `tools/bridge.test.mjs` line 382 was red once on papers (pull request 153): it counts the names on the page, 316 where it had counted 318, while scripts still come in after the first screen; a count that hangs on timing, for the page of the red checks.
 - Small things open (from step 48): the signature of pull request 150 said no check held less, and two did (`test_versions` 32, `test_pictures` 55); pull request 152 closed both, and step 48 says so;
   `tools/move.mjs`, lines 297 and 419, still say "eight files" where the mark of the rules has ten names; so do lines 134 and 151 of `docs/reference/how-the-move-goes.md`.
 - Small things open (from the reviewer of step 47): the table of 18 colour names stays in `canvas/tabletools.js` for the third move of the table, whose home is under the same guard against colours: that move decides where it stands;
@@ -110,7 +116,7 @@ Handed over by `session_01R7sWUKkZaWXZGhYbZrJEDz`. What this page held before: `
 ### Faults found since the last handover
 
 - In the product, none that the move caused. Old faults written as steps for after the move: a workbook's named tables in two orders (step 315) and a cancelled reading that leaves its helper (step 316), found with step 48;
-  the note after a sort (step 293, now in `packages/ground-sheet/src/cells-app-alone.ts`); GitHub's check without its key (step 311);
+  a pressed point behind since the year changed (step 317); the note after a sort (step 293, now in `packages/ground-sheet/src/cells-app-alone.ts`); GitHub's check without its key (step 311);
   a controller worked out from others does not follow them on a dashboard (step 313) nor in a downloaded presentation (step 314), found by the worker of step 46, told to the owner on 31 December.
 - In the checks: two blocks of the full walk red since pull request 103 through the walk's own helper (step 312); one check that had gone blind (`test_frame`), mended with step 310.
 - The page's weight grew unseen by 230 KB over stage 3 until an older check turned red; mended by step 310. The engine was first handed the whole shared name, which hid what it asks; found by its second worker and mended before its pull request.
