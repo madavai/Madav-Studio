@@ -308,6 +308,8 @@ Moved here from the status file on 31 December 2026, on the owner's word, each w
 - **A worker pushes to its own branch after each finished piece, with no pull request until the step is ready** (since 31 December 2026), so that a pause or a lost machine loses nothing. A push without a pull request starts no check on GitHub; once the pull request is open, each push starts the unit checks anew, so from then on what waits for a decision is pushed once.
 - **A pause on the owner's word**: stopping a worker is not enough. A message that already waits in its session starts it again, and a state read once can be stale. Tell each worker to push what it has to its branch, with no pull request, and to stop; then look at every one again before telling the owner that all are stopped.
   A worker that was stopped by hand may refuse to carry on without the owner's own word in its session: one that has pushed nothing is archived and a new session builds its accepted plan.
+- **A step in two pull requests** (since 1 January 2027): the lock of one step a session (`tools/one-step.mjs`) holds a worker to one branch and refuses every commit once a pull request of that branch is merged.
+  So the second pull request always comes from a NEW worker session on a branch of its own (ending in `-2`), which reads the first worker's notes; never name a second branch to a running worker. A worker's start may name no step that is not on `main`.
 - **For the next coordinator** (from the fourth):
   - Read little: the status file, the owner's rules, the skill of the moment. A worker's or reviewer's report costs about 1,000 to 3,000 tokens; archiving a session about 1,500.
   - The reviews found real things in every step. Do not shorten them (decision 77).

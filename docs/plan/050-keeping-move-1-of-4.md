@@ -1,6 +1,6 @@
 # 50. Keeping: move 1 of 4
 
-- State: Building
+- State: Done
 - When: Next
 - Agreed: 29 December 2026, "yes"
 - Stage: 3. The ground is drawn out
@@ -82,12 +82,11 @@ One small move: the rows of the list are taken from the copy and put at their ne
 
 None.
 
-### Rows that stay (1 January 2027, the first of two pull requests: none for the work on checks; each reason read by the reviewer)
+### Rows that stay (1 January 2027: none for the work on checks; each reason read by the two reviewers; row 9 moved whole with the second pull request)
 
 - Row 1 (`functions/api/store.js`), whole: joining lists runs on a server, and the bridge carries a part into the page alone. With step 148, which takes the rest of `store.js`.
 - Row 5 (`editor/head.js`), whole: every line reads or sets the live state `E` or calls the screen. With step 130, which takes the rest of `editor/head.js`.
 - Row 7 (`icons.js`), in part: a kept icon drawn, the ones built into the app, the picker's list filled, an icon taken from a file. With step 74, which takes the rest of `icons.js`.
-- Row 9 (`ingest.js`), whole for now: the second pull request of this step.
 
 ### Turned down, and why
 
@@ -107,14 +106,15 @@ None.
   Rows 2, 3, 4, 6, 8 and 10 whole, row 7 in part, rows 1 and 5 staying. Row 9 is not in it: the step is Done only when its second pull request is merged.
   Old lines beside new, every asking of a store written down, a store full, refused or unreadable among them, two time zones: 1,873,620 questions, no difference.
   Kept by one build and opened by the other, both ways, in one real browser profile: 42 of 43 the same each way, no error (the one that differs: which totals show is not in a backup, on `main` too).
-  By hand: Collect from a tile's menu, an idea put away, a question typed to the assistant, a total ticked off under a sheet, two own icons added and renamed, all gone on with by the other build;
-  a saved copy of 15 parts cut by one and joined by the other; a backup put back in an empty browser; the old "mine" dashboard moved once.
   Every kept name in the browser's store: the same list, the six texts letter for letter. Two windows, one of each build; a full store, a refused store, a private window: the same answers and sentences, no error.
-  Screens beside `main`, 11,916 elements: none differs. The 176 old check programs on both sides: all right. 10 walk blocks green, 5 pressed points right.
   One nudge 29,773 on both; before the first screen 6,330.2 to 6,336.0 KB; 119 script files; the mark of the rules unchanged; `cut` names 79 to 82.
-  A downloaded dashboard is the same byte for byte; a presentation +3,374 bytes: 3,092 the bridge's own code in two scripts, 286 what ties two rules to it that were in the file before.
-  The part: its shape right, no colour, no currency's sign; it names no page (11 things laid in, 11 red); 46 functions emptied, all red.
   Older checks: 17 files "check behind", none "work wrong"; five of them the reviewer's own, which nobody had named (`check-grid.mjs` 168, `test_away.py` 62, `test_menu.py` 69, `test_inplace.py` 33, `test_rails.py` 98). No check holds less.
-  GitHub on `16c5275`: 14 of 14 green, 208 unit check files, none red.
   Two old faults, on `main` too and unchanged: unsaved typing offered back late (step 318); what is typed or kept in the last half second before a first visit's own reload is gone (step 319).
-  Not done by the reviewer: a real drive; unsaved typing found again (the worker did it); dark and phone width; the full walk.
+- 1 January 2027, the reviewer of pull request 158 (`session_01R7sWUJQ4G2cF2m2uEkYw3K`), who did not build it: **step 50 signed for its second pull request, row 9**, on `7bfd4a3`; merged as `f09b975`. With 154 the whole step holds: the step is Done.
+  "Kept by one build and opened by the other, both ways: 20 kinds, versions, a backup. Unsaved typing in four pairings, 27 answers each; the older store moved once; a full store, a refused one, no database, an artifact;
+  a file read beside the page; both downloaded files: no difference. 11 walk blocks and 4 points right, one known red block the same on main. 41 old check programs right on both sides.
+  One nudge 29,773 on both; 6,339.8 KB; 119 script files. GitHub: 208 unit files, none newly red. No check holds less."
+  The old fault of late typing (`beside` where `nextTo` is meant) is the same in all four pairings (step 318). `test_budgets` whole 12 of 12 on each side, not run strictly alone; only a text had moved.
+  Older checks: 17 files "check behind", none "work wrong"; 21 faults laid in, all red with the lines. `the-page.ts` of the reader's part makes the reader by hand, and is handed an empty store now.
+  An old fault, on `main` too: an older store that finds no room when it is moved is not looked at again (step 321).
+  Not done by the reviewer: a real drive; another browser; dark and phone width; the full walk.

@@ -2,7 +2,7 @@
 
 - Kind: Guide
 
-61 rows of 18 steps stayed in the old folder. The list is made from the steps, never typed. A row leaves it when it has moved.
+60 rows of 18 steps stayed in the old folder. The list is made from the steps, never typed. A row leaves it when it has moved.
 
 ## The list
 
@@ -68,4 +68,3 @@
 | **50.** Keeping: move 1 of 4 | **Row 1** (`functions/api/store.js`), whole | Joining lists runs on a server, and the bridge carries a part into the page alone. | With step 148, which takes the rest of `store.js`. |
 | **50.** Keeping: move 1 of 4 | **Row 5** (`editor/head.js`), whole | Every line reads or sets the live state `E` or calls the screen. | With step 130, which takes the rest of `editor/head.js`. |
 | **50.** Keeping: move 1 of 4 | **Row 7** (`icons.js`), in part | A kept icon drawn, the ones built into the app, the picker's list filled, an icon taken from a file. | With step 74, which takes the rest of `icons.js`. |
-| **50.** Keeping: move 1 of 4 | **Row 9** (`ingest.js`), whole for now | The second pull request of this step. | Not written on the step yet. |
