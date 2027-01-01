@@ -12,15 +12,15 @@ One small move for "Keeping and sharing" (`packages/ground-keeping`): 10 pieces 
 
 The move list:
 
-1. Take `old-studio/functions/api/store.js`, lines 44-76 (about 33 lines): joining lists.
+1. Take `old-studio/functions/api/store.js`, lines 48-70 (about 23 lines): joining lists.
    Put into `packages/ground-keeping/src/store-joining-lists.ts`.
 2. Take `old-studio/templates/assist.js`, lines 203-213 (about 11 lines): the talk kept.
    Put into `packages/ground-keeping/src/assist-talk-kept.ts`.
-3. Take `old-studio/templates/collect.js`, lines 64-82 (about 19 lines): read and kept.
+3. Take `old-studio/templates/collect.js`, lines 55-70 (about 16 lines): read and kept.
    Put into `packages/ground-keeping/src/collect-read-kept.ts`.
 4. Take `old-studio/templates/drive.js`, lines 108-194 (about 87 lines): the saved copy: parts, timing, newer copy, status words.
    Put into `packages/ground-keeping/src/drive-saved-copy-parts.ts`.
-5. Take `old-studio/templates/editor/head.js`, lines 864-906 (about 43 lines): keeping.
+5. Take `old-studio/templates/editor/head.js`, lines 906-948 (about 43 lines): keeping.
    Put into `packages/ground-keeping/src/head-keeping.ts`.
 6. Take `old-studio/templates/gridsheet.js`, lines 653-654, 1333 (about 3 lines): small choices kept on this device. Step 33 took stretches out of this file before: the lines are those of the file as it was read.
    Put into `packages/ground-keeping/src/gridsheet-small-choices-kept.ts`.
@@ -29,10 +29,10 @@ The move list:
    Put into `packages/ground-keeping/src/icons.ts`.
 8. Take `old-studio/templates/ideabox.js`, lines 32-46 (about 15 lines): what is kept on this device.
    Put into `packages/ground-keeping/src/ideabox-kept-this-device.ts`.
-9. Take `old-studio/templates/ingest.for-ground-keeping.js`: the browser's store, unsaved typing. Step 48 cut it out of `ingest.js` (lines 2854-3004, 3075-3241 of that file as it was read).
+9. Take `old-studio/templates/ingest.js`: what is left of it for this part, the browser's store and unsaved typing. Step 48 left it there and made no file of its own for it (lines 2854-3004, 3075-3241 of that file as it was read).
    Put into `packages/ground-keeping/src/ingest-browser-store-unsaved.ts`.
    This file changed after it was read: find the stretch by what it does, not by the line numbers.
-10. Take `old-studio/templates/sendto.js`, lines 68-83 (about 16 lines): the old one moved.
+10. Take `old-studio/templates/sendto.js`, lines 62-76 (about 15 lines): the old one moved.
    Put into `packages/ground-keeping/src/sendto-old-moved.ts`.
 
 A piece is first cut out inside the old folder and the checks are run. Then it is moved, made TypeScript, and the checks are run again. The file it came from reaches it through the bridge. The line numbers are from the reading. The new names are proposals: a clearer name is

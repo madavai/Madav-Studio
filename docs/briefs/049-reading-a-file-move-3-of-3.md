@@ -4,6 +4,7 @@ Step 49: Reading a file: move 3 of 3
 - Coordinator: `session_01R7sWUM1cUyQGuyP3sUPacT` (the sixth). You report there, and ask there.
 - Branch: `claude/step-49-reading-a-file-move-3-of-3`. Pull request: "Step 49: Reading a file: move 3 of 3". It holds step 49 alone, 6 rows.
 - Model: `claude-opus-5-6` at `xhigh`. More than the least, because a move changes what runs, and the ground is what every later tier stands on.
+- The step's rows were put right on 1 January 2027, after this brief was drafted: they carry today's lines and name no file for another part's stretch. Where this brief says "the plan says" or "the row says", it means the row as it stood before; go by the row as it stands now.
 
 ## 1. Why
 
