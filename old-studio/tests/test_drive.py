@@ -8,6 +8,7 @@ import os
 import shutil
 import subprocess
 import unittest
+from tests import moved
 
 from engine import company
 
@@ -70,15 +71,17 @@ class Drive(unittest.TestCase):
         # step DS1 (observation 154): the shell's part asks PORTAL.drive.keep for what is saved, when, newer or not and the words;
         # the copy is the workspace's own (read), put back by Restore's own path (write); the sign-in is the one of Choose from my drive
         part = read("templates", "shell", "drive.js").split("Keep my work in my drive")[1]
+        rules = read("..", "packages", "ground-keeping", "src", "drive-work-saved-continued.ts")
         for call in ("KD.split(", "KD.plan(", "KD.join(", "KD.newer(", "KD.due(", "KD.status(", "KD.offer(", "KD.device(", "WS.read(", "WS.write(", "WS.watch(", "drSign("):
             self.assertIn(call, part, call)
-        self.assertNotIn("initTokenClient", part, "no second sign-in")
-        self.assertNotIn("sessionStorage", part)
+        self.assertNotIn("initTokenClient", part + rules, "no second sign-in")
+        self.assertNotIn("sessionStorage", part + rules)
         # what this browser keeps is ids and times, never a token: one key, written by one function, outside the workspace's copy
-        self.assertEqual(part.count("localStorage.setItem("), 1)
-        put = part.split("function kdPut")[1].split("\n")[0]
-        self.assertIn("KD_KEY", put)
-        self.assertNotIn("drTok", part.split("function kdGet")[1].split("function kdOffer")[0])
+        self.assertEqual((part.count("localStorage.setItem("), rules.count(".setItem(")), (0, 1))
+        put = rules.split("function keep(")[1].split("\n")[0]
+        self.assertIn("setItem(KEY,", put)
+        self.assertIn('KEY = "portal.drive-keep"', rules)
+        self.assertNotIn("drTok", rules + part.split("KW = ")[1].split("function kdOffer")[0])
         self.assertIn('"portal.drive-keep": 1', read("templates", "workspace.js"))
         # a record kept is a change of the workspace, so an upload is saved too
         self.assertIn("moved(); return v;", read("..", "packages", "ground-keeping", "src", "ingest-browser-store-unsaved.ts"))
@@ -87,7 +90,7 @@ class Drive(unittest.TestCase):
         self.assertNotIn("function wtSide", read("templates", "shell", "watched.js"))      # the pair beside a page's Upload is deleted (step DA3c4b): Drive stands on the source's page
         self.assertIn("wy.drive.show", read("templates", "views", "data.js"))      # Drive beside Folder, each acting at once (step CS1, observation 398), on the data source's page since step DA3c2
         self.assertNotIn("sheet-drive", read("templates", "views", "sheet.js") + read("..", "packages", "ground-counting", "src", "sheet-joined-source.ts"))
-        self.assertNotIn("WF.side(", read("templates", "shell", "documents.js"))
+        self.assertNotIn("WF.side(", read("templates", "shell", "documents.js") + moved.left())
 
 
 if __name__ == "__main__":

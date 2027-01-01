@@ -13,7 +13,7 @@
       }
     }
     var order = list.carried.slice().sort(function(a, b) { return a.split(".").length - b.split(".").length || (a < b ? -1 : a > b ? 1 : 0) });
-    for (var i2 = 0; i2 < order.length; i2 += 1) hang(shared, offered, list, order[i2]);
+    for (var i3 = 0; i3 < order.length; i3 += 1) hang(shared, offered, list, order[i3]);
   }
   function hang(shared, offered, list, name) {
     if (!Object.prototype.hasOwnProperty.call(offered, name) || offered[name] === void 0) {
@@ -33,6 +33,296 @@
     holder[last] = offered[name];
   }
 
+  // packages/ground-keeping/src/documents-backup.ts
+  function workBackup(ask) {
+    var OURS = /^(portal\.|portal-)/;
+    function keys() {
+      var out = [];
+      try {
+        for (var i = 0; i < ask.small().length; i++) {
+          var k = ask.small().key(i);
+          if (OURS.test(k) && k !== "portal-normal") out.push(k);
+        }
+      } catch (e) {
+      }
+      return out.sort();
+    }
+    function held() {
+      var local = {};
+      keys().forEach(function(k) {
+        local[k] = ask.small().getItem(k);
+      });
+      return local;
+    }
+    function form(app, local, kept) {
+      return { kind: "portal.backup", v: 1, when: ask.now(), app: app, local: local, kept: kept };
+    }
+    function fileName(stem) {
+      return stem + "-backup-" + ask.now().slice(0, 10) + ".json";
+    }
+    function count(doc) {
+      function arr(k) {
+        try {
+          var a = JSON.parse(doc.local[k] || "[]");
+          return Array.isArray(a) ? a.length : 0;
+        } catch (e) {
+          return 0;
+        }
+      }
+      function keysOf(k) {
+        try {
+          var a = JSON.parse(doc.local[k] || "{}");
+          return a && typeof a === "object" ? Object.keys(a).length : 0;
+        } catch (e) {
+          return 0;
+        }
+      }
+      function co(k) {
+        return k.indexOf("company|") === 0 || k === "company";
+      }
+      var up = Object.keys(doc.kept).filter(function(k) {
+        return k.indexOf("page:") !== 0 && !co(k);
+      }).length;
+      return [["Design themes", doc.local["portal.company"] || Object.keys(doc.kept).some(co) ? 1 : 0], ["Uploaded files", up], ["Pages from files", Object.keys(doc.kept).filter(function(k) {
+        return k.indexOf("page:") === 0;
+      }).length], ["Sections of your own", doc.head ? doc.head.sections.own.length : 0], ["Slides of your own", arr("portal.slides")], ["Pages with KPIs arranged", keysOf("portal.widgets")], ["Saved filters", keysOf("portal.saved-filters")], ["Actions and decisions", arr("portal.actions")]];
+    }
+    function read(text) {
+      var doc = null;
+      try {
+        doc = JSON.parse(text);
+      } catch (e) {
+      }
+      var way = ask.apart(), parts = way ? way(doc) : null, ok;
+      if (parts) {
+        doc = { kind: doc.kind, when: parts.when, local: parts.local, kept: parts.kept, head: parts.head };
+        ok = true;
+      } else ok = !way && doc && (doc.kind === "portal.backup" || doc.kind === "dtc-backup") && doc.local && typeof doc.local === "object" && !Array.isArray(doc.local) && doc.kept && typeof doc.kept === "object" && !Array.isArray(doc.kept);
+      if (ok) {
+        var L = {};
+        Object.keys(doc.local).forEach(function(k) {
+          var n = ask.renamed(k);
+          if (OURS.test(n) && typeof doc.local[k] === "string" && (!(n in L) || k === n)) L[n] = doc.local[k];
+        });
+        doc.local = L;
+      }
+      return { doc: doc, ok: !!ok };
+    }
+    return { keys: keys, held: held, form: form, fileName: fileName, count: count, read: read };
+  }
+
+  // packages/ground-keeping/src/drive-work-saved-continued.ts
+  function driveWork(ask) {
+    var KEY = "portal.drive-keep", MAIN = "workspace.json", FOLDER = "application/vnd.google-apps.folder";
+    function kept() {
+      var v = null;
+      try {
+        v = JSON.parse(ask.small().getItem(KEY) || "null");
+      } catch (e) {
+      }
+      v = v && typeof v === "object" && !Array.isArray(v) ? v : {};
+      if (!/^[a-z0-9]{8,16}$/.test(v.device || "")) v.device = (ask.chance().toString(36).slice(2) + ask.chance().toString(36).slice(2)).replace(/[^a-z0-9]/g, "").slice(0, 12);
+      return v;
+    }
+    function keep(v) {
+      try {
+        ask.small().setItem(KEY, JSON.stringify(v));
+      } catch (e) {
+      }
+    }
+    function body(meta, text) {
+      var b = "madav" + ask.chance().toString(36).slice(2);
+      return { type: "multipart/related; boundary=" + b, text: "--" + b + "\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n" + JSON.stringify(meta) + "\r\n--" + b + "\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n" + text + "\r\n--" + b + "--" };
+    }
+    function refused(status, ok) {
+      return status === 401 ? "again" : status === 404 ? "gone" : ok ? "" : "net";
+    }
+    function why(text) {
+      return /storageQuotaExceeded|quotaExceeded/.test(text) ? "full" : /rateLimit|userRateLimit/.test(text) ? "net" : "again";
+    }
+    function lost(status, ok) {
+      return status === 404 || status === 403 ? "gone" : status === 401 ? "again" : ok ? "" : "net";
+    }
+    function folderName(product) {
+      return (product || "Madav") + " work";
+    }
+    function folderAsk(name) {
+      return "name='" + name.replace(/\\/g, "\\\\").replace(/'/g, "\\'") + "' and mimeType='" + FOLDER + "' and trashed=false";
+    }
+    function listAsk(folder) {
+      return "'" + folder + "' in parents and trashed=false";
+    }
+    function holds(folder, files) {
+      var names2 = {};
+      files.forEach(function(f) {
+        if (f && f.name && !f.trashed && !names2[f.name]) names2[f.name] = f;
+      });
+      var m = names2[MAIN], p = m && m.appProperties || {};
+      return { folder: folder, names: names2, main: m || null, there: m ? { device: p.device || "", label: p.label || "", when: ask.read(m.modifiedTime) || 0 } : null };
+    }
+    function needed(main) {
+      var need = [];
+      ["datasets", "files"].forEach(function(g) {
+        Object.keys(main[g] || {}).forEach(function(k) {
+          var r = main[g][k];
+          if (r && r.part && need.indexOf(r.part) < 0) need.push(r.part);
+        });
+      });
+      return need;
+    }
+    function signs(parts) {
+      var sent = { main: "x" };
+      parts.forEach(function(p) {
+        sent[p.name] = p.hash;
+      });
+      return sent;
+    }
+    return { MAIN: MAIN, FOLDER: FOLDER, kept: kept, keep: keep, body: body, refused: refused, why: why, lost: lost, folderName: folderName, folderAsk: folderAsk, listAsk: listAsk, holds: holds, needed: needed, signs: signs };
+  }
+
+  // packages/ground-keeping/src/shared-store.ts
+  function sharedStore(ask) {
+    var GONE = "portal.actions-gone", AT = "/api/store";
+    function mark(a) {
+      return JSON.stringify([a.kind, a.text, a.who, a.due, a.done]);
+    }
+    function marks(acts) {
+      var was = {};
+      acts.forEach(function(a) {
+        was[a.id] = mark(a);
+      });
+      return was;
+    }
+    function gone() {
+      try {
+        var g = JSON.parse(ask.small().getItem(GONE) || "{}");
+        return g && typeof g === "object" && !Array.isArray(g) ? g : {};
+      } catch (e) {
+        return {};
+      }
+    }
+    function keepGone(g) {
+      try {
+        var ids = Object.keys(g).sort(function(x, y) {
+          return g[x] < g[y] ? 1 : -1;
+        }).slice(0, 600), g2 = {};
+        ids.forEach(function(id) {
+          g2[id] = g[id];
+        });
+        ask.small().setItem(GONE, JSON.stringify(g2));
+      } catch (e) {
+      }
+    }
+    function takeGone(g) {
+      try {
+        if (g && typeof g === "object") ask.small().setItem(GONE, JSON.stringify(g));
+      } catch (e) {
+      }
+    }
+    function stamp(acts, was, unsent, now) {
+      var have = {}, g = gone(), any = false;
+      acts.forEach(function(a) {
+        have[a.id] = 1;
+        if (was[a.id] !== mark(a)) {
+          a.ch = now;
+          unsent.a[a.id] = 1;
+        }
+      });
+      Object.keys(was).forEach(function(id) {
+        if (!have[id]) {
+          g[id] = now;
+          unsent.g[id] = 1;
+          delete unsent.a[id];
+          any = true;
+        }
+      });
+      if (any) keepGone(g);
+    }
+    function join(j, acts, unsent, trails) {
+      var by = {}, went = j.gone && typeof j.gone === "object" ? j.gone : {}, g = gone();
+      acts.forEach(function(a, i) {
+        by[a.id] = i;
+      });
+      ask.tidy(j.actions).forEach(function(a) {
+        var i = by[a.id];
+        if (i === void 0) {
+          acts.unshift(a);
+          return;
+        }
+        if (unsent.a[a.id] && (acts[i].ch || "") > (a.ch || "")) return;
+        acts[i] = a;
+      });
+      Object.keys(went).forEach(function(id) {
+        var t = String(went[id] || "");
+        g[id] = t;
+        acts = acts.filter(function(a) {
+          return a.id !== id || unsent.a[id] && (a.ch || "") > t;
+        });
+      });
+      return { acts: acts, gone: g, trail: (Array.isArray(j.trail) ? j.trail : []).concat(trails) };
+    }
+    function tidyTrail(list) {
+      var seen = {};
+      return list.filter(function(t) {
+        if (!t || typeof t.what !== "string" || typeof t.at !== "string") return false;
+        var k = t.at + "|" + t.what + "|" + (t.page || "");
+        if (seen[k]) return false;
+        seen[k] = 1;
+        return true;
+      }).sort(function(a, b) {
+        return a.at < b.at ? 1 : a.at > b.at ? -1 : 0;
+      }).slice(0, ask.most).map(ask.known);
+    }
+    function send(reads, objects, at, out, acts, trails) {
+      var url = AT;
+      if (reads || objects && at && !(out.t.length || Object.keys(out.a).length || Object.keys(out.g).length)) {
+        if (objects && at) url += "?since=" + encodeURIComponent(at);
+        return { url: url, how: { credentials: "same-origin" } };
+      }
+      var g = gone(), body;
+      if (objects && at) {
+        var gg = {};
+        Object.keys(out.g).forEach(function(id) {
+          if (g[id]) gg[id] = g[id];
+        });
+        body = { actions: acts.filter(function(a) {
+          return out.a[a.id];
+        }), gone: gg, trail: out.t, since: at };
+      } else body = { actions: acts, gone: g, trail: trails };
+      return { url: url, how: { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify(body) } };
+    }
+    function takeBack(out, unsent) {
+      Object.keys(out.a).forEach(function(id) {
+        unsent.a[id] = 1;
+      });
+      Object.keys(out.g).forEach(function(id) {
+        unsent.g[id] = 1;
+      });
+      unsent.t = out.t.concat(unsent.t);
+    }
+    function olderAt(acts) {
+      var last = acts.reduce(function(m, a) {
+        var k = a.ch && a.ch + "|" + a.id;
+        return k && (!m || k < m) ? k : m;
+      }, "");
+      return AT + (last ? "?before=" + encodeURIComponent(last) : "");
+    }
+    function older(list, acts) {
+      var have = {};
+      acts.forEach(function(a) {
+        have[a.id] = 1;
+      });
+      ask.tidy(list).forEach(function(a) {
+        if (!have[a.id]) acts.push(a);
+      });
+    }
+    var NO = { 401: "Your sign-in has run out: sign in again to share your changes.", 403: "Only an editor changes what everyone sees: your change is kept in this browser only." }, NO_ELSE = "The shared store did not keep your change: it is kept in this browser only.";
+    function refusal(status, on) {
+      return !NO[status] && status !== 503 && status !== 413 && !on ? "" : NO[status] || NO_ELSE;
+    }
+    return { marks: marks, keepGone: keepGone, takeGone: takeGone, stamp: stamp, join: join, tidyTrail: tidyTrail, send: send, takeBack: takeBack, olderAt: olderAt, older: older, refusal: refusal };
+  }
+
   // packages/ground-keeping/src/settings-kept-record-counts.ts
   function countsAsChange(f, ask) {
     return function() {
@@ -41,6 +331,136 @@
       });
       return r;
     };
+  }
+
+  // packages/ground-keeping/src/themes-company-theme-shared.ts
+  function sharedTheme(ask) {
+    var KEY = "portal.company-shared", PART = 20 * 1048576, MOST = 8;
+    var COLOUR = new RegExp("^" + String.fromCharCode(35) + "[0-9A-Fa-f]{6}$");
+    function stamp() {
+      try {
+        return ask.small().getItem(KEY) || "";
+      } catch (e) {
+        return "";
+      }
+    }
+    function tried(at) {
+      try {
+        return ask.visit().getItem(KEY) === at;
+      } catch (e) {
+        return false;
+      }
+    }
+    function files(r) {
+      var metas = {}, parts = [], bad = "";
+      [["cover", "This cover slide's file is too large to share.", "cover slide"], ["closing", "This closing slide's file is too large to share.", "closing slide"]].forEach(function(w, at0) {
+        var t = r[w[0]], meta = t ? t.tpl || null : null;
+        if (t && !meta) {
+          var raw = t.raw;
+          if (!raw) {
+            bad = bad || "Open this theme, choose its " + w[2] + "'s file once more and save: it is then shared with everyone.";
+            return;
+          }
+          var n = Math.max(1, Math.ceil(raw.length / PART)), at = (ask.now().toString(36) + at0 + ask.chance().toString(36).slice(2, 8)).slice(0, 20);
+          if (n > MOST) {
+            bad = bad || w[1];
+            return;
+          }
+          meta = { at: at, name: t.name, parts: n, size: raw.length };
+          for (var i = 0; i < n; i++) (function(i2) {
+            parts.push({ what: "template&at=" + at + "&part=" + i2, body: function() {
+              return raw.subarray(i2 * PART, (i2 + 1) * PART);
+            } });
+          })(i);
+        }
+        metas[w[0]] = meta;
+      });
+      return { metas: metas, parts: parts, bad: bad };
+    }
+    function form(o, r, metas) {
+      var names2 = {};
+      ask.names().forEach(function(k) {
+        if (o[k]) names2[k] = o[k];
+      });
+      var ll = ask.logos(r), main = Math.max(0, ll.map(function(x) {
+        return x.src;
+      }).indexOf(ask.source(r.logo)));
+      return JSON.stringify({ names: names2, colours: o.colours || null, logos: ll.length ? ll : null, main: main, emblem: r.emblem ? { name: r.emblem.name, svg: r.emblem.svg } : null, gpic: r.gpic ? { name: r.gpic.name, src: r.gpic.src, w: r.gpic.w, h: r.gpic.h } : null, spics: Array.isArray(r.spics) && r.spics.some(Boolean) ? r.spics.map(function(x) {
+        return x ? { name: x.name, src: x.src, w: x.w, h: x.h } : null;
+      }) : null, cover: metas.cover, closing: metas.closing, canvas: o.canvas || null, basics: o.basics || null, dash: o.dash || null, data: o.data || null, file: o.file || null, sects: o.sects || null, app: o.app === 1 ? 1 : null, terms: o.terms || null, ops: o.ops || null, admin: ask.admin(), site: ask.site() });
+    }
+    function take(c) {
+      var o = {}, r = {}, carried = false, nm = c.names && typeof c.names === "object" ? c.names : {};
+      ask.names().forEach(function(k) {
+        var v = String(nm[k] || "").replace(/\s+/g, " ").trim().slice(0, 80);
+        if (v) o[k] = v;
+      });
+      if (c.colours && COLOUR.test(c.colours.brand || "")) o.colours = c.colours;
+      var bs = ask.basics(c.basics);
+      if (bs) o.basics = bs;
+      if (c.app === 1) o.app = 1;
+      var dh = ask.dash(c.dash), dt = ask.data(c.data);
+      if (dh) o.dash = dh;
+      if (dt) o.data = dt;
+      var fk = ask.file(c.file);
+      if (fk) o.file = fk;
+      var sk = ask.sects(c.sects);
+      if (sk) o.sects = sk;
+      if (c.terms && typeof c.terms === "object" && !Array.isArray(c.terms)) o.terms = c.terms;
+      if (Array.isArray(c.ops)) o.ops = c.ops;
+      if (c.site && typeof c.site === "object" && !Array.isArray(c.site)) o.site = c.site;
+      if (c.admin && typeof c.admin === "object" && !Array.isArray(c.admin)) o.admin = c.admin;
+      if (ask.source(c.logo)) r.logo = { name: String(c.logo.name || "Logo"), src: ask.source(c.logo) };
+      var ll = ask.logos({ logos: Array.isArray(c.logos) ? c.logos : [] });
+      if (ll.length) {
+        r.logos = ll;
+        r.logo = ll[Math.min(ll.length - 1, Math.max(0, Math.floor(+c.main || 0)))];
+      }
+      if (c.gpic && ask.picture(c.gpic.src || "")) r.gpic = { name: String(c.gpic.name || "Picture").slice(0, 120), src: c.gpic.src, w: +c.gpic.w || 1600, h: +c.gpic.h || 900 };
+      if (Array.isArray(c.spics)) {
+        var sps = c.spics.slice(0, 8).map(function(x) {
+          return x && ask.picture(x.src || "") ? { name: String(x.name || "Picture").slice(0, 120), src: x.src, w: +x.w || 800, h: +x.h || 600 } : null;
+        });
+        if (sps.some(Boolean)) r.spics = sps;
+      }
+      if (c.emblem && typeof c.emblem.svg === "string") {
+        var sv = ask.svg(c.emblem.svg);
+        if (/<svg[\s>]/i.test(sv)) r.emblem = { name: String(c.emblem.name || "Emblem"), svg: sv };
+      }
+      var cv = ask.canvas(c.canvas);
+      if (cv && (cv.look || cv.cover || cv.main || cv.closing)) o.canvas = cv;
+      else if (c.plan && typeof c.plan === "object" && !Array.isArray(c.plan)) {
+        var pc = ask.carried(c.plan, r);
+        if (pc) {
+          o.canvas = pc;
+          carried = true;
+        }
+      }
+      return { o: o, r: r, carried: carried };
+    }
+    function named(c, mine) {
+      var out = [];
+      [["cover", c.cover], ["closing", c.closing]].forEach(function(w) {
+        var t = w[1], have = mine && mine[w[0]];
+        if (!t || typeof t !== "object" || !(t.parts >= 1 && t.parts <= MOST)) return;
+        out.push({ which: w[0], t: t, have: have && have.tpl && have.tpl.at === t.at ? have : null });
+      });
+      return out;
+    }
+    function partAt(t, i) {
+      return "/api/store?company=template&at=" + t.at + "&part=" + i;
+    }
+    function whole(parts) {
+      var n = parts.reduce(function(a, b) {
+        return a + b.length;
+      }, 0), all = new Uint8Array(n), at = 0;
+      parts.forEach(function(b) {
+        all.set(b, at);
+        at += b.length;
+      });
+      return all;
+    }
+    return { KEY: KEY, stamp: stamp, tried: tried, files: files, form: form, take: take, named: named, partAt: partAt, whole: whole };
   }
 
   // packages/ground-keeping/src/views-answers-kept-between.ts
@@ -247,7 +667,7 @@
   }
 
   // apps/bridge/src/carried/shell-keeping-rules.ts
-  var names = { cutShellKeepingRules: { answersKept: answersKept, countsAsChange: countsAsChange } };
+  var names = { cutShellKeepingRules: { answersKept: answersKept, countsAsChange: countsAsChange, driveWork: driveWork, sharedStore: sharedStore, sharedTheme: sharedTheme, workBackup: workBackup } };
 
   // apps/bridge/src/the-bridge.ts
   carry(typeof window !== "undefined" ? window.PORTAL = window.PORTAL || {} : globalThis.PORTAL = globalThis.PORTAL || {}, names, { "from": "apps/bridge/src/carried/shell-keeping-rules.ts", "carried": ["cutShellKeepingRules"], "dropped": [], "where": [] });

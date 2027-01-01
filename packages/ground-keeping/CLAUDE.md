@@ -1,6 +1,6 @@
 # ground-keeping
 
-What this part does: keeps a person's work, on this device and in a drive of their own, and gives it back as it was. It holds the browser's store and eleven smaller pieces today:
+What this part does: keeps a person's work, on this device and in a drive of their own, and gives it back as it was. It holds the browser's store and fifteen smaller pieces today:
 
 - this browser's database of a person's files and data sources, with what was typed and not saved yet (`src/ingest-browser-store-unsaved.ts`);
 - the talk with the assistant, kept per document (`src/assist-talk-kept.ts`);
@@ -13,7 +13,11 @@ What this part does: keeps a person's work, on this device and in a drive of the
 - how a large data source is cut in parts to be kept, and put together again (`src/sources-parts.ts`);
 - a page's answers between two visits, and the last reading of each (`src/views-answers-kept-between.ts`);
 - the looks used last on a table (`src/tcards-looks-used-last.ts`);
-- a kept record told as a change of the work (`src/settings-kept-record-counts.ts`).
+- a kept record told as a change of the work (`src/settings-kept-record-counts.ts`);
+- a backup: which names go along, its form, what it counts, what is one, older names read (`src/documents-backup.ts`);
+- the actions and the trail everyone shares: what is sent, how the store's answer is joined, what a refusal says (`src/shared-store.ts`);
+- the company's theme shared through the store: what is sent and what is taken (`src/themes-company-theme-shared.ts`);
+- the work in a drive, beside the saved copy: its kept record, a request's form, a refusal read, what the drive holds (`src/drive-work-saved-continued.ts`).
 
 What holds for it:
 
@@ -29,7 +33,9 @@ What holds for it:
 - The order of a source's parts is what is kept: a new list goes after those there are (`sourceParts`).
 - **Two windows never take each other's work.** What another window wrote since is not written over (`keep` with `on`), and what an open one typed is given to no other. Two builds may be open side by side: what one tells the other, by a key, a lock or a slot, is a kept form too.
 - The store knows no screen and no source: how a source is cut (`sources`) and its earlier versions (`versions`) are handed in by name. It stands in the made script of the file reader, which the reader in the background has too.
-- An old fault stands in `settle` on purpose (its note says it), and a test holds it.
+- An old fault stands in `settle` on purpose (its note says it), and a test holds it; so do one in `join` of the shared store, and one habit in `files` of the shared theme.
+- What is sent to the shared store is half of a rule: the store has the other half (`old-studio/functions/api/store.js`), change the two together.
+- **The sending is never here**: who signs in, calls, writes the settings in their order and opens the page afresh are the old lines. No test meets a real drive.
 - What the small pieces keep is cleaned as it is read, and never read raw; the store gives a record back as it lies, and who asks for it cleans it. The cleaner of a piece in the basket and the rule of the ideas stand in other files: they are handed in by name, never brought in.
 - A slide asks the ideas at every nudge, and how many calls a nudge makes is held by an older check: a question more there is a call more each time.
 - A written time and the reader's own hours of a day are handed in (`SavedCopyAsk`).

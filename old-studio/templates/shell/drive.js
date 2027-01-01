@@ -23,8 +23,9 @@
     s._p = new Promise(function (ok, no) { s.onload = ok; s.onerror = function () { no(new Error("blocked")); }; }); document.head.appendChild(s); return s._p;
   }
   function drErr(why) { var e = new Error(why); e.drive = why; return e; }
-  function drJson(url, tok) { return fetch(url, { headers: { Authorization: "Bearer " + tok } }).then(function (r) { if (r.status === 404 || r.status === 403) throw drErr("gone"); if (r.status === 401) throw drErr("again"); if (!r.ok) throw drErr("net"); return r.json(); }); }
-  function drBlob(url, tok) { return fetch(url, { headers: { Authorization: "Bearer " + tok } }).then(function (r) { if (r.status === 404 || r.status === 403) throw drErr("gone"); if (r.status === 401) throw drErr("again"); if (!r.ok) throw drErr("net"); return r.blob(); }); }
+  function drLost(r) { var w = KW.lost(r.status, r.ok); if (w) throw drErr(w); }
+  function drJson(url, tok) { return fetch(url, { headers: { Authorization: "Bearer " + tok } }).then(function (r) { drLost(r); return r.json(); }); }
+  function drBlob(url, tok) { return fetch(url, { headers: { Authorization: "Bearer " + tok } }).then(function (r) { drLost(r); return r.blob(); }); }
   // the way of a drive whose maker gives a picker script: its sign-in for the narrow permission (only the files chosen), its picker
   var PK_API = "https://www.googleapis.com/drive/v3/files/";
   drWays.picker = {
@@ -154,11 +155,10 @@
   // files the app makes or the person picks) and draws the status. The browser talks to the drive directly: nothing goes to Madav. The
   // sign-in stays in memory for the visit; what this browser keeps (`portal.drive-keep`, never in the workspace's copy) is ids and
   // times, never a token. `PORTAL.shell.drive.ways.picker.keep` is the one seam of the drive's file calls; the walkthrough stands in for it.
-  var KD = DR && DR.keep, KD_KEY = "portal.drive-keep", KD_MAIN = "workspace.json", KD_FOLDER = "application/vnd.google-apps.folder";
+  // What is kept of it, a request's form, a refusal read, what the drive holds and which parts are needed: packages/ground-keeping (drive-work-saved-continued.ts).
+  var KD = DR && DR.keep, KW = PORTAL.cutShellKeepingRules.driveWork({ small: function () { return localStorage; }, chance: function () { return Math.random(); }, read: function (t) { return Date.parse(t); } });
   var kdRun = { state: "off", when: 0, busy: false, again: false, timer: 0, failed: 0, ask: null, names: null };
-  function kdGet() { var v = null; try { v = JSON.parse(localStorage.getItem(KD_KEY) || "null"); } catch (e) {} v = v && typeof v === "object" && !Array.isArray(v) ? v : {}; if (!/^[a-z0-9]{8,16}$/.test(v.device || "")) v.device = (Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2)).replace(/[^a-z0-9]/g, "").slice(0, 12); return v; }
-  function kdPut(v) { try { localStorage.setItem(KD_KEY, JSON.stringify(v)); } catch (e) {} }
-  var kdSt = kdGet();
+  var kdSt = KW.kept();
   function kdOffer() { return KD ? KD.offer({ drives: drAll(), hosted: HOSTED, file: document.documentElement.hasAttribute("data-file"), viewer: viewer() }) : { show: false }; }
   function kdDrive() { var o = kdOffer(); return o.ready ? o.drive : null; }
   function kdDev() { var sh = 0; try { sh = Math.min(screen.width, screen.height); } catch (e) {} return KD.device({ coarse: wtCoarse(), short: sh }); }
@@ -167,21 +167,15 @@
   function kdReq(url, tok, opt) {
     opt = opt || {}; opt.headers = Object.assign({ Authorization: "Bearer " + tok }, opt.headers || {});
     return fetch(url, opt).then(function (r) {
-      if (r.status === 401) throw drErr("again");
-      if (r.status === 403) return r.text().then(function (t) { throw drErr(/storageQuotaExceeded|quotaExceeded/.test(t) ? "full" : /rateLimit|userRateLimit/.test(t) ? "net" : "again"); });
-      if (r.status === 404) throw drErr("gone");
-      if (!r.ok) throw drErr("net");
+      if (r.status === 403) return r.text().then(function (t) { throw drErr(KW.why(t)); });
+      var w = KW.refused(r.status, r.ok); if (w) throw drErr(w);
       return r;
     }, function () { throw drErr(navigator.onLine === false ? "offline" : "net"); });
-  }
-  function kdBody(meta, body) {
-    var b = "madav" + Math.random().toString(36).slice(2);
-    return { type: "multipart/related; boundary=" + b, text: "--" + b + "\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n" + JSON.stringify(meta) + "\r\n--" + b + "\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n" + body + "\r\n--" + b + "--" };
   }
   // a file up to the rules' limit goes in one request; a larger one (a data set of 10 MB) by the drive's resumable way: the metadata
   // opens a session, its address comes back as Location, the body is put there once; no Location handed to the page: said, as "net"
   function kdSend(tok, url, method, meta, body) {
-    if (KD.way(new Blob([body]).size) === "multipart") { var m = kdBody(meta, body); return kdReq(url + "?uploadType=multipart&fields=" + KD_F, tok, { method: method, headers: { "Content-Type": m.type }, body: m.text }).then(function (r) { return r.json(); }); }
+    if (KD.way(new Blob([body]).size) === "multipart") { var m = KW.body(meta, body); return kdReq(url + "?uploadType=multipart&fields=" + KD_F, tok, { method: method, headers: { "Content-Type": m.type }, body: m.text }).then(function (r) { return r.json(); }); }
     return kdReq(url + "?uploadType=resumable&fields=" + KD_F, tok, { method: method, headers: { "Content-Type": "application/json; charset=UTF-8", "X-Upload-Content-Type": "application/json" }, body: JSON.stringify(meta) }).then(function (r) {
       var at = r.headers.get("Location"); if (!at) throw drErr("net");
       return kdReq(at, tok, { method: "PUT", headers: { "Content-Type": "application/json" }, body: body });
@@ -189,13 +183,12 @@
   }
   drWays.picker.keep = {
     folder: function (tok, name) {      // the app's own folder: found, or made
-      var q = "name='" + name.replace(/\\/g, "\\\\").replace(/'/g, "\\'") + "' and mimeType='" + KD_FOLDER + "' and trashed=false";
-      return kdReq(KD_API + "?q=" + encodeURIComponent(q) + "&fields=files(id)&spaces=drive", tok).then(function (r) { return r.json(); }).then(function (j) {
+      return kdReq(KD_API + "?q=" + encodeURIComponent(KW.folderAsk(name)) + "&fields=files(id)&spaces=drive", tok).then(function (r) { return r.json(); }).then(function (j) {
         if (j.files && j.files[0]) return j.files[0].id;
-        return kdReq(KD_API + "?fields=id", tok, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: name, mimeType: KD_FOLDER }) }).then(function (r) { return r.json(); }).then(function (m) { return m.id; });
+        return kdReq(KD_API + "?fields=id", tok, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: name, mimeType: KW.FOLDER }) }).then(function (r) { return r.json(); }).then(function (m) { return m.id; });
       });
     },
-    list: function (tok, folder) { return kdReq(KD_API + "?q=" + encodeURIComponent("'" + folder + "' in parents and trashed=false") + "&fields=files(" + KD_F + ")&pageSize=1000", tok).then(function (r) { return r.json(); }).then(function (j) { return j.files || []; }); },
+    list: function (tok, folder) { return kdReq(KD_API + "?q=" + encodeURIComponent(KW.listAsk(folder)) + "&fields=files(" + KD_F + ")&pageSize=1000", tok).then(function (r) { return r.json(); }).then(function (j) { return j.files || []; }); },
     make: function (tok, folder, name, body, props) { return kdSend(tok, KD_UP, "POST", { name: name, parents: [folder], mimeType: "application/json", appProperties: props || {} }, body); },
     update: function (tok, id, body, props) { return kdSend(tok, KD_UP + "/" + encodeURIComponent(id), "PATCH", { appProperties: props || {} }, body); },
     meta: function (tok, id) { return kdReq(KD_API + "/" + encodeURIComponent(id) + "?fields=" + KD_F, tok).then(function (r) { return r.json(); }); },
@@ -203,15 +196,12 @@
     remove: function (tok, id) { return kdReq(KD_API + "/" + encodeURIComponent(id), tok, { method: "DELETE" }).then(function () {}, function () {}); }
   };
   function kdWay() { var d = kdDrive(); return d && drWays[d.way] && drWays[d.way].keep ? drWays[d.way].keep : null; }
-  function kdFolderName() { return ((PORTAL.company || {}).product || "Madav") + " work"; }
   // what the drive holds now: its folder, its files by name, the main file's record ({ device, label, when })
   function kdLook(d, tok) {
     var K = kdWay();
-    return K.folder(tok, kdFolderName()).then(function (folder) {
+    return K.folder(tok, KW.folderName((PORTAL.company || {}).product)).then(function (folder) {
       return K.list(tok, folder).then(function (fs) {
-        var names = {}; fs.forEach(function (f) { if (f && f.name && !f.trashed && !names[f.name]) names[f.name] = f; });
-        var m = names[KD_MAIN], p = m && m.appProperties || {};
-        return { folder: folder, names: names, main: m || null, there: m ? { device: p.device || "", label: p.label || "", when: Date.parse(m.modifiedTime) || 0 } : null };
+        return KW.holds(folder, fs);
       });
     });
   }
@@ -224,7 +214,7 @@
   // a change of the workspace: kept as unsaved (also across a reload), then saved when due
   function kdChanged() {
     if (!kdSt.on) return;
-    var now = Date.now(); if (!kdSt.first) kdSt.first = now; kdSt.last = now; kdPut(kdSt);
+    var now = Date.now(); if (!kdSt.first) kdSt.first = now; kdSt.last = now; KW.keep(kdSt);
     if (kdRun.state === "saved" || kdRun.state === "off") kdSay("waiting");
     kdSoon();
   }
@@ -252,11 +242,11 @@
           chain = chain.then(function () { var f = L.names[n]; return f ? K.update(tok, f.id, byName[n].body, { kind: "part" }) : K.make(tok, L.folder, n, byName[n].body, { kind: "part" }); }).then(function (m) { ids[n] = m.id; });
         });
         var dv = kdDev(), props = { kind: "main", device: kdSt.device, label: dv.label, saved: new Date().toISOString() };
-        return chain.then(function () { var body = JSON.stringify(sp.main); return L.main ? K.update(tok, L.main.id, body, props) : K.make(tok, L.folder, KD_MAIN, body, props); }).then(function (m) {
+        return chain.then(function () { var body = JSON.stringify(sp.main); return L.main ? K.update(tok, L.main.id, body, props) : K.make(tok, L.folder, KW.MAIN, body, props); }).then(function (m) {
           pl.gone.forEach(function (n) { if (L.names[n]) K.remove(tok, L.names[n].id); });
           kdSt.sent = pl.hashes; kdSt.sent.main = "x"; kdSt.seen = Date.parse(m.modifiedTime) || Date.now();
           if ((kdSt.last || 0) <= started) { kdSt.first = 0; kdSt.last = 0; }       // a change made while it saved waits for the next save
-          kdPut(kdSt); kdRun.failed = 0; kdRun.when = Date.now(); kdSay("saved");
+          KW.keep(kdSt); kdRun.failed = 0; kdRun.when = Date.now(); kdSay("saved");
         });
       });
     }).then(null, function (e) { if (!(e && e.drive === "asked")) kdFail(e); }).then(function () {
@@ -272,13 +262,12 @@
     return (L0 ? Promise.resolve(L0) : kdLook(d, tok)).then(function (L) {
       if (!L.main) throw drErr("gone");
       return K.text(tok, L.main.id).then(function (t) {
-        var main = JSON.parse(t), bodies = {}, need = [];
-        ["datasets", "files"].forEach(function (g) { Object.keys(main[g] || {}).forEach(function (k) { var r = main[g][k]; if (r && r.part && need.indexOf(r.part) < 0) need.push(r.part); }); });
+        var main = JSON.parse(t), bodies = {}, need = KW.needed(main);
         return Promise.all(need.map(function (n) { var f = L.names[n]; if (!f) throw drErr("gone"); return K.text(tok, f.id).then(function (b) { bodies[n] = b; }); })).then(function () {
           var work = KD.join(main, bodies); if (!work || !WS.apart(work)) throw drErr("gone");
-          var sent = { main: "x" }; KD.split(work).parts.forEach(function (p) { sent[p.name] = p.hash; });
+          var sent = KW.signs(KD.split(work).parts);
           return WS.write(work).then(function () {
-            kdSt.on = true; kdSt.drive = d.id; kdSt.sent = sent; kdSt.seen = Date.parse(L.main.modifiedTime) || Date.now(); kdSt.first = 0; kdSt.last = 0; kdPut(kdSt);
+            kdSt.on = true; kdSt.drive = d.id; kdSt.sent = sent; kdSt.seen = Date.parse(L.main.modifiedTime) || Date.now(); kdSt.first = 0; kdSt.last = 0; KW.keep(kdSt);
             wrote("Continued from " + d.name); location.reload();
           });
         });
@@ -327,8 +316,8 @@
   // the switch: on signs in and saves at once (or asks when the drive already holds a newer copy); off stops saving, the drive's copy stays
   function kdSwitch(on) {
     var d = kdDrive(); if (!d) return;
-    if (!on) { kdSt.on = false; kdPut(kdSt); clearTimeout(kdRun.timer); kdRun.ask = null; kdSay("off"); wrote("No longer kept in " + d.name + "; the copy there stays"); return; }
-    kdSt.on = true; kdSt.drive = d.id; if (!kdSt.first) { kdSt.first = Date.now(); kdSt.last = kdSt.first; } kdPut(kdSt); kdSay("saving");
+    if (!on) { kdSt.on = false; KW.keep(kdSt); clearTimeout(kdRun.timer); kdRun.ask = null; kdSay("off"); wrote("No longer kept in " + d.name + "; the copy there stays"); return; }
+    kdSt.on = true; kdSt.drive = d.id; if (!kdSt.first) { kdSt.first = Date.now(); kdSt.last = kdSt.first; } KW.keep(kdSt); kdSay("saving");
     wrote("Kept in " + d.name); kdSign();
   }
   // "Continue from my drive": on another device, the work the drive holds is put in place (as Restore does), then kept saving there

@@ -253,7 +253,7 @@ check(TAB && TAB.rows.length === RAW.core.rows.length && TAB.groups.length === R
   const snap = (HD.match(/function snap\(\) \{[^\n]*/) || [""])[0], keys = (HD.match(/function valKeys\(\) \{[^\n]*/) || [""])[0], rest = (HD.match(/function restore\(s\) \{[\s\S]*?\n    \}/) || [""])[0];
   check(/valKeys\(\)/.test(snap) && /P\.core\.sectKeys\(\)/.test(keys) && /valKeys\(\)\.forEach/.test(rest) && !/dash|data|file|basics/.test(snap + keys) && !/E\.values\.(dash|data|file)\b/.test(rest),
     "a step of Undo names a section's values by the table (`sectKeys`), never by a list of its own: a section's value cannot be left out of `snap` and `restore`", snap.slice(0, 160));
-  check(/sects: o\.sects \|\| null/.test(read("templates", "shell", "themes.js")) && /core\.sectsKeep\(c\.sects\)/.test(read("templates", "shell", "themes.js")) && /export function sects\(v\)/.test(read("functions", "api", "store.js")),
+  check(/sects: o\.sects \|\| null/.test(read("..", "packages", "ground-keeping", "src", "themes-company-theme-shared.ts")) && /ask\.sects\(c\.sects\)/.test(read("..", "packages", "ground-keeping", "src", "themes-company-theme-shared.ts")) && /sects: function \(v\) \{ return PORTAL\.core && PORTAL\.core\.sectsKeep\(v\); \}/.test(read("templates", "shell", "themes.js")) && /export function sects\(v\)/.test(read("functions", "api", "store.js")),
     "what the table's sections keep is sent with the default theme, taken back cleaned, and has its strict copy in the store");
 }
 

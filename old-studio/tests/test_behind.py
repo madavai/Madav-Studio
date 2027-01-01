@@ -9,6 +9,7 @@ import re
 import shutil
 import subprocess
 import unittest
+from tests import moved
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -33,14 +34,14 @@ class Behind(unittest.TestCase):
         self.assertIn("blkTitles(q)", block, "the title of a block changes in the step of its figures")
 
     def test_the_names_are_taken_before_a_record_is_changed_in_its_place(self):
-        docs = read("shell", "documents.js")
+        docs = read("shell", "documents.js") + moved.left()
         self.assertEqual(len(re.findall(r"PORTAL\.sources\.calledNext\(", docs)), 1, "written where a source is kept, `pgSave`, and nowhere else here")
         for act in ("function pgName(", "function pgLook1("):
             body = docs[docs.index(act):][:2600]
             self.assertIn("pgWere[id] = PORTAL.sources.namesNow(d)", body, act)
 
     def test_whoever_went_on_stays_there(self):
-        docs = read("shell", "documents.js")
+        docs = read("shell", "documents.js") + moved.left()
         self.assertIn("if (from != null && location.hash !== from) { pgFresh(id);", docs)
         self.assertFalse(re.findall(r"then\(function \(\) \{ (?:w\.shut\(\); )?pgAgain\(", docs), "an act of a window says where it was asked (`pgThence`)")
         self.assertIn("api.figures = function", read("editor", "head.js"), "a slide's editing screen follows by its own rule")

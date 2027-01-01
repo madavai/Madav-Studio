@@ -64,7 +64,8 @@ class Core(unittest.TestCase):
         self.assertIn('/^[a-z][a-z0-9-]{0,29}$/.test(k) || n >= 80', store)
         self.assertIn('["slides", "dashboards", "data"].filter((s) => Array.isArray(v) && v.indexOf(s) >= 0)', store)
         themes = read("templates", "shell", "themes.js")
-        self.assertIn("admin: CO.admin.own()", themes)
+        self.assertIn("admin: function () { return CO.admin.own(); }", themes)
+        self.assertIn("admin: ask.admin()", read("..", "packages", "ground-keeping", "src", "themes-company-theme-shared.ts"))
         self.assertIn("localStorage.setItem(CO.admin.KEY, JSON.stringify(ad0))", themes)
 
     def test_the_page_carries_it(self):

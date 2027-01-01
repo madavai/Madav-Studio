@@ -8,6 +8,7 @@ import json
 import shutil
 import subprocess
 import unittest
+from tests import moved
 
 from engine.paths import ROOT
 
@@ -23,7 +24,7 @@ class Kinds(unittest.TestCase):
 
     def test_one_rule_changes_a_kind(self):
         reader = (ROOT / "templates" / "ingest.js").read_text(encoding="utf-8") + "".join((ROOT.parent / "packages" / "ground-reading" / "src" / f).read_text(encoding="utf-8") for f in ("ingest-cells.ts", "ingest-figures.ts", "ingest-tables.ts", "ingest.ts")) + (ROOT.parent / "packages" / "ground-keeping" / "src" / "ingest-browser-store-unsaved.ts").read_text(encoding="utf-8")
-        shell = (ROOT / "templates" / "shell" / "documents.js").read_text(encoding="utf-8")
+        shell = (ROOT / "templates" / "shell" / "documents.js").read_text(encoding="utf-8") + moved.left()
         rule = reader[reader.index("  function pgRekind(d, kinds) {"):reader.index("  var MODES = ")] if "  var MODES = " in reader else reader[reader.index("  function pgRekind(d, kinds) {"):]
         rule = rule[:rule.index("\n  }\n") + 5]
         self.assertNotIn("? 0 :", rule, "a cell that is no figure is no value, never 0")

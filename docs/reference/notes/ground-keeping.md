@@ -133,22 +133,6 @@ Only what is new beside step 50 above. The step comes in three pull requests, ea
 - **A hoisted function becomes a `var`.** Nothing asks for `printOf`, `codePrint`, `lately` or the parts before their line. For the shell's other files look again: its parts share one function, and an earlier one may call what a later one declares.
 - Strict changes nothing in the four pieces.
 
-### For the second pull request: rows 1, 4, 7 and 2, their pure rules
-
-Lines as the files stand today, their door counted.
-
-| Row | Can leave | Cannot, and why | What is handed in |
-|---|---|---|---|
-| **1**, `shell/documents.js` 2896-2945 | Which names go along (`bkKeys`), the document's form and its file's name, what it counts (`bkCount`), what is a backup, and an older one's names read | The cards, the button, the file chosen, the two writings and the fresh start. With step 135 | The small store; `PORTAL.renamed`; the day; `WS.apart` and `WS.read`, which are `workspace.js`'s (step 53) |
-| **4**, `shell/shared.js` 133-222 | The mark of an action (`acSig`), what is gone and its 600 newest (`goneGet`, `goneKeep`), how the store's answer is joined (`shJoin`, `trTidy`), what a send holds and what goes back, the three sentences | `acts` (set by `archive.js` too), `trails`, `shPend` (`wrote` writes into it), `shared`, the timers, `fetch`, and lines 221 and 222, which run at load. With step 145 | The small store; the time; `acTidy` (`archive.js`); `trId` (above the row) |
-| **7**, `shell/themes.js` 537-634 | What is sent (`coSend`'s form, a file in parts of 20 MB, eight at most) and what is taken (`coTake`, field by field) | The calls, the order of the writings, the fresh start, `coTaking`. With step 119 | `CO`'s ten names one by one, the canvas's cleaner, `dlook`, `filelook`, `core`, `thCarryOne`; the clock and chance |
-| **2**, `shell/drive.js` 9-110 and 149-287 | The kept record read and cleaned (`kdGet`, `kdPut`), a request's body (`kdBody`), a refusal read by its number (`kdReq`, `drJson`), the question for the folder, what the drive holds (`kdLook`), which parts are needed (`kdUse`) | Signing in, every call, and the order of a save: they share `kdSt`, `kdRun`, `drTok` and `drWays` with lines 113-147 and 288-362, and no test can meet a real drive. With step 143 | The small store; chance |
-
-- **Row 1**: `bkSave` reads the small store outside any `try`, so a store that refuses stops there and nothing is said. `bkKeys` keeps what it had found when the store stops halfway. Both stay so.
-- **Row 4**: `shJoin` gives `acts` another value. The rule is handed the lists and gives the new ones back; the old line sets them.
-- **Row 7**: lines 627 and 630 write outside a `try`, and a full store throws there: the last `then` hears it. Line 585 tests the form of a colour: no colour may stand in the part, so the sign is made from its number.
-- **Row 2**: `kdGet` makes a device's name by chance where none is kept, also where the store refuses. It is asked once, as the script loads.
-
 ### For the third pull request: rows 5 and 6, alone and last
 
 - **Row 5**, `shell/slides.js` 256-609. About 45 of its 354 lines can leave: a picture's key (`cvPicKey`, with the map it remembers by), what a picture is (`cvIsPic`), a slide's text with its pictures put back (`cvBack`), all that an open database holds (`cvAll`),
@@ -183,3 +167,48 @@ Lines as the files stand today, their door counted.
   Most of what the list holds looks for something that stands where it always did: only a check that forbids or counts can go blind.
 - **That search passed over four, which the reviewer found** (`test_eyes` 28, `test_menu` 72, `test_portal` 142, `test_split` 106): `parts.read("shell.js")` joins the pieces of the shell with `"".join`, which gives an ordinary string, and a `.count(` or an `in` of it is not heard.
   Wrap what `parts.read` gives back, keep every word of a line and not the first alone, and read by eye each check that joins files by itself (`grep -n '"".join' tests/test_*.py`).
+
+## Move 2 of 4 (step 51), its second pull request: rows 1, 4, 7 and 2
+
+Only what is new beside the first one above. What was written there for these rows is built, so it was taken out.
+
+### What moved, and what stays
+
+| Row | Moved, by hand, in part | Stays in the old folder, and why | Goes with |
+|---|---|---|---|
+| **1**, `shell/documents.js`, backup | `workBackup`: which names go along, the document's form and its file's name, what it counts, what is a backup, older names read | `bkSave`, `bkPick`: the cards, the button, the file chosen, the two writings and the fresh start | Step 135 |
+| **4**, `shell/shared.js`, the shared store | `sharedStore`: what counts as a change and its time, what is gone and its 600 newest, how the answer is joined, what a send holds and takes back, the older ones, the three sentences | `acts` (`archive.js` sets it too), `trails`, `shPend` (`wrote` writes into it), `shared`, the timers, `fetch`, and the two lines run at load | Step 145 |
+| **7**, `shell/themes.js`, the company's theme | `sharedTheme`: the form sent, a file in parts, what is taken field by field, the stamp | `coWords`, `coPost`, `coBusy`, `coTaking`, the calls, the order of the writings, the fresh start | Step 119 |
+| **2**, `shell/drive.js`, the work in a drive | `driveWork`: the kept record, a request's form, a refusal read, the folder's name and the two questions, what the drive holds, which parts are needed | Signing in, every call, the order of a save: they share `kdSt`, `kdRun`, `drTok` and `drWays` with what stands between and below | Step 143 |
+
+- All four stand in `shell-keeping-rules.js`. One line each makes them (`BKR`, `SHR`, `COS`, `KW`), where the stretch began. No thin line, no script file, no new name.
+- 3.1 KB more before the first screen. One nudge and its Undo are `main`'s: none of the four is asked by it.
+
+### What the next one has to know
+
+- **A rule that needs a list others set is handed it and gives the new one back**; the old line sets it, and only then asks for the keeping (`shJoin`). `stamp` and `takeBack` write into what they are handed, as the old lines did.
+- **Where a text stops being a rule**: the sentence comes from the rule, who says it and how often stays (`shSaid`, `coWords`).
+- **`CO` is asked inside questions** (`names`, `basics`, `svg`, `admin`, `site`), each at the moment it was asked before: `admin` and `site` only as the form is made, after the files went.
+- **The order of the keys in a record of files is kept too**: one this browser has already is set at once, one that is asked for when it has come. So `named` says which, and the old line sets.
+- **Two old faults are carried, each with a test that says so.** `join` counts the places before it puts a new action in front, so a changed one that comes after it is written over a neighbour: a line vanishes and the changed one stands twice.
+  Loaded again before anything is edited, all is right; any edit before that stamps the doubled one anew and saves it back, over a later change of somebody else. And where one file of a theme cannot be sent, the parts of the other still go.
+- **The sign of a colour is made from its number** (`String.fromCharCode(35)`), in the part and in its tests.
+- Strict changes nothing in the four pieces.
+
+### How it was proved
+
+- Old and new lines beside each other, each whole stretch in a box where every name it asks is handed in, by `with`, so that a store that refuses throws as its name is said. The real drive's rules, the real cleaner of the actions and the real logos' rule stood in the box.
+- **Look whether the box reaches the lines at all.** The first round of row 2 compared 83,671 stories and none differed: the drive in it was "not set up", so nothing was ever saved. Five faults laid in were not seen, and that told it.
+- **The store's own rules are two files that run in Node** (`functions/api/store.js`, `objects/rules.js`): a browser test takes them behind `page.route`, and a fault can be followed into the store and back.
+- A drive at its own web address is stood in for the same way, so the page's real requests are read. What a real drive answers is not proved, and no test meets one.
+
+### Which old checks need what
+
+22 files have their lines since this pull request: seven were red, 15 were right and would have held less. The reviewer decided each, with the fault laid in.
+
+- **Six of the seven** looked for a line in the old file that stands in the part now: `test_drive` (the one writing of the drive's record), `test_sec` (the sentences of a refused save), `test_doors` (who reads an emblem's drawing), `test_core` and `test_site` (`admin` and `site` go with the theme),
+  `check-core.mjs` (the sections of a theme; `test_core_engine` runs it). The seventh is a list `test_oldnames` reads: `oldnames_allowed.json` names each old word and its file, and `dtc-backup` is read in the part.
+- **What `documents.js` and `themes.js` must not hold is asked of `moved.left()` too**: `test_behind`, `test_budgets`, `test_cells`, `test_direct`, `test_formfollow`, `test_inplace`, `test_keptorder`, `test_kinds`, `test_kindstay`, `test_sources`, `test_srctabs`, `test_volume_line`. A piece that joins the made script later is read there by itself.
+- Three check programs read the moved file beside the old one: `check-bringin.mjs`, `check-sources.mjs`, `check-offline.mjs`.
+- **A rule of this part never says `localStorage`**: it is handed the small store. A check that counts or forbids a writing looks for `.setItem(`, whatever stands before it, or a second writing under another word passes unseen.
+- Two of the 15 were the reviewer's own find, `test_budgets` and `test_direct`, and one more place in `test_srctabs`: each reads the shell under a name of its own (`shell`, `documents`), further down in a long test.

@@ -129,7 +129,8 @@ class Page(unittest.TestCase):
         sh = read("templates", "shell", "shared.js")
         self.assertIn("if (!r.ok && !v) shRefused(r.status);", sh)
         langs = read("templates", "shell", "languages.js")
-        for t in re.findall(r'"([^"]+)"', sh[sh.index("var SH_NO ="):sh.index("shSaid = {}")]):
+        rules = read("..", "packages", "ground-keeping", "src", "shared-store.ts")
+        for t in re.findall(r'"([^"]+)"', rules[rules.index("var NO:"):rules.index("function refusal(")]):
             if " " in t:
                 self.assertIn('["%s", "' % t, langs, t)
 
