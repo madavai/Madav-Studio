@@ -40,7 +40,7 @@ The chain of sessions: the sixth is at depth 5 of 8, its workers at 6. A seventh
 
 ## Running
 
-`main` is at `3c27434` (papers, pull request 163) and these papers. No pull request of a move is open, and no reviewer runs. One worker runs, `claude-opus-5-6` at `xhigh`, on ONE branch of its own.
+`main` is at `1cecf52` (papers, pull request 164) and these papers. No pull request of a move is open, and no reviewer runs. One worker runs, `claude-opus-5-6` at `xhigh`, on ONE branch of its own.
 
 - Step 51, the second move of Keeping, into `packages/ground-keeping`, in THREE pull requests: brief `docs/briefs/051-keeping-move-2-of-4.md`. The first, 161 (rows 3, 8, 9, 10), merged on 1 January, 15:08 UTC as `36c1a99`, signed for that part alone on the step.
   The second, rows 1, 4, 7 and 2 (backup, shared store, theme, drive): NEW worker `session_01R7sWUMF2dFsXvet4AAHjMu` since 15:09 UTC, on `claude/step-51-keeping-move-2-of-4-2`; its plan was accepted at 15:17 UTC, with a little more of rows 4 and 2 that is pure rule;
@@ -68,7 +68,7 @@ The chain of sessions: the sixth is at depth 5 of 8, its workers at 6. A seventh
   and one is the pressed point `F466`, a check that went behind at the turn of the year (the app writes a stamp's year when it is not this year's): step 317. Red and known 27; red beside others and right alone 12.
   Not found out: block 17044, "A table on a dashboard as on a slide", stopped once on a null element beside others and was right alone; `F354`, `F263`, 17044 and 40539 are new on the right-alone list and not yet on the page of the red checks.
   "Reading in parts" (line 3486, the empty field `face`) is entry 5 of `docs/reference/the-red-checks.md`, an old known red, not step 312.
-  The stage's own walk is still due when stage 3 closes; steps 312 and 317 are mended together just before it, by one worker and one reviewer (decisions 92 and 97).
+  The stage's own walk is still due when stage 3 closes; steps 312, 317 and 320 are mended together just before it, by one worker and one reviewer (decisions 92, 97 and 99).
 - **Step 308** (the forecast, `docs/pages/the-forecast.md`: stage 3 closes about 5 to 7 January 2027): renewed at each close of a stage; Done at its first renewal.
 - **Kept on the owner's word** ("Keep them."): `docs/materials/2026-12-30-five-observations.md`, and the briefs of the second move of Counting and of the rows that stayed.
 - Small things open (from the reviewer of pull request 161): if the helper `old-studio/tests/moved.py` also read `shell-speak-rules.js`, ten of the rows step 37 left on the list of checks that hold less would be whole (tried green, no fault laid in yet);
@@ -98,14 +98,14 @@ Handed over by `session_01R7sWUKkZaWXZGhYbZrJEDz`. What this page held before: `
   the formula engine was built in two pull requests, the second by a new worker; what another part will take of an old file stays in that file, and no file of its own is made for it.
 - By the owner himself, to the sixth coordinator: the Studio's link renewed now, ahead of the rule (decision 95). He asked on 31 December whether anything on the Studio's screen changes through the new moves: nothing, by design.
 - By the coordinator, to tell him at step 51's first merge: what stays of `shell/drive.js` goes with step 143.
-- By the owner himself, 1 January: step 317 with step 312 at the end of stage 3 (decision 97).
+- By the owner himself, 1 January: step 317 with step 312 at the end of stage 3 (decision 97); step 323 after the whole move (98); step 320 with them at the end of stage 3 (99).
 - By the owner himself, 1 January: a full walk after step 48, ahead of the stage's close (decision 96). He asked about the status and why one session runs: every move left waits for step 48.
 
 ### Faults found since the last handover
 
 - In the product, none that the move caused. Old faults written as steps for after the move: a workbook's named tables in two orders (step 315) and a cancelled reading that leaves its helper (step 316), found with step 48;
   a pressed point behind since the year changed (step 317); unsaved typing offered back late (step 318); a first visit's own reload that takes half-typed words away (step 319); an older store that found no room and is not looked at again (step 321); 
-  a chart point numbered very high that makes the page stand still for half a minute (step 322); a shared list of actions that can lose a colleague's change for good (step 323, asked of the owner); a theme's closing slide sent though "Nothing was changed" is said (step 324);
+  a chart point numbered very high that makes the page stand still for half a minute (step 322); a shared list that can lose a colleague's change for good (step 323, after the whole move on his word, decision 98); a theme's closing slide sent though "Nothing was changed" is said (step 324);
   the note after a sort (step 293, now in `packages/ground-sheet/src/cells-app-alone.ts`); GitHub's check without its key (step 311);
   a controller worked out from others does not follow them on a dashboard (step 313) nor in a downloaded presentation (step 314), found by the worker of step 46, told to the owner on 31 December.
 - In the checks: two blocks of the full walk red since pull request 103 through the walk's own helper (step 312); one check that had gone blind (`test_frame`), mended with step 310.
@@ -118,22 +118,7 @@ Handed over by `session_01R7sWUKkZaWXZGhYbZrJEDz`. What this page held before: `
 
 ## Waiting for the owner
 
-### When is the count of helper lines on your page mended (step 320)?
-
-Your page says 68 thin lines and 77 is true: nine that hand on are not seen by the counting program. Asked twice on 1 January; both times the question was closed by a restart before an answer.
-
-- **With step 312 and step 317, at the end of stage 3** (recommended). For: one worker and one reviewer mend the three small tool faults together, and the moves are not interrupted. Against: until then the page shows 68.
-- **Now**. For: the page is true within hours. Against: a worker and a reviewer beside the moves, on the program that makes the page.
-- **After the whole move**. For: your rule for faults found on the way. Against: the count stays too low the whole way; it can never read zero too early.
-
-### When is the fault in the shared list of actions mended (step 323)?
-
-Two people at one shared list: a colleague changes one action and adds another; on the other's screen one line vanishes and one stands twice, and an edit made then can overwrite the colleague's later change for good.
-Old, on `main` too; it needs the shared store behind the sign-in. Asked on 1 January, 15:40 UTC.
-
-- **At the end of stage 3, as a step of its own** (recommended). For: a change can be lost silently, the cause is one line in the new part, a check already shows it. Against: one worker and one reviewer more before the stage's walk; it changes what the product does, during the move.
-- **Now, beside step 51**. For: mended within hours. Against: it touches the very file step 51 is moving; the two would meet.
-- **After the whole move**. For: your rule for faults found on the way; nobody real uses the shared store yet. Against: the fault stays for weeks.
+Nothing.
 
 ## Questions waiting for their step
 

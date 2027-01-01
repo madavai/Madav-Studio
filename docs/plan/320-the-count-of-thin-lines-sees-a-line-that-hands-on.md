@@ -8,7 +8,7 @@
 The owner's page counts the move's helpers: the names that begin with "cut" and the thin lines (decision 84). Since pull request 155 nine thin lines are not counted: they hand on to a set the script keeps under a name of its own (`WORKBOOK.book.apply(...)`),
 and the rule in `tools/move-helpers.mjs` (`inScript`) counts only a body that names a `cut` name itself. The page says 68 thin lines and 77 is the truth.
 This step lets `inScript` also count a function whose whole body hands on to a name that was given the answer of a `cut` call. Tried in a copy by the reviewer of pull request 155: 68 on `main` before that move, 77 with it.
-Nobody can call the move finished too early through it: the line that makes `WORKBOOK` is counted among the calls. Not read back to the owner yet.
+Nobody can call the move finished too early through it: the line that makes `WORKBOOK` is counted among the calls. Read to the owner on 1 January 2027; he said when: "End of stage 3" (decision 99), with steps 312 and 317.
 
 ## Why you want it
 
