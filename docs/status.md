@@ -40,14 +40,14 @@ The chain of sessions: the sixth is at depth 5 of 8, its workers at 6. A seventh
 
 ## Running
 
-`main` is at `e0e59ca` (papers, pull request 170) and these papers. No pull request is open, and no reviewer runs.
-Three workers start as soon as these papers are on `main` (the start lock asks each step to say Building there), each `claude-opus-5-6` at `xhigh`, each on ONE branch, each told to send its plan in ten lines and wait.
+`main` is at `42468a2` (papers, pull request 171) and these papers. No pull request is open, and no reviewer runs.
+Three workers run since 1 January, 22:52 UTC, each `claude-opus-5-6` at `xhigh`, each on ONE branch, each told to send its plan in ten lines and wait.
 The second move of Keeping is Done in three pull requests (161, 166, 169); the signatures in full: `docs/history/the-move-step-051-signatures.md`.
 
-- Step 52, the third move of Keeping (`views/sheet.js`, one row): brief `docs/briefs/052-keeping-move-3-of-4.md`, branch `claude/step-52-keeping-move-3-of-4`. One pull request. Worker: not started yet.
+- Step 52, the third move of Keeping (`views/sheet.js`, one row): brief `docs/briefs/052-keeping-move-3-of-4.md`, branch `claude/step-52-keeping-move-3-of-4`. One pull request. Worker `session_01R7sWULoRFfjxkkaBHqAQQz`.
 - Step 54, the first move of Links, in TWO pull requests: brief `docs/briefs/054-links-move-1-of-2.md`, branch `claude/step-54-links-move-1-of-2`.
-  The first makes the part and moves rows 1 and 5 (`anywhere.js`, `sources.js`); the second, rows 2, 3 and 4, by a NEW worker on `-2`. Worker: not started yet.
-- Step 56, who may see and change: brief `docs/briefs/056-who-may-see-and-change-is-drawn-out.md`, branch `claude/step-56-who-may-see-and-change`. Rows 1 to 4 run on the server and stay whole, with the move of the server, unless its plan shows otherwise; no rule looser. Worker: not started yet.
+  The first makes the part and moves rows 1 and 5 (`anywhere.js`, `sources.js`); the second, rows 2, 3 and 4, by a NEW worker on `-2`. Worker `session_01R7sWUKqYxx1xqVzKf8vcpu`.
+- Step 56, who may see and change: brief `docs/briefs/056-who-may-see-and-change-is-drawn-out.md`, branch `claude/step-56-who-may-see-and-change`. Rows 1 to 4 run on the server and stay whole, with the move of the server, unless its plan shows otherwise; no rule looser. Worker `session_01R7sWUMQyQiRi3AZa8pcPKJ`.
   The three share only the made lists (`names.json`): whichever merges later takes the earlier one's in. Rows 3 and 4 of step 54 are never cut while step 56 has `shell/shared.js` in hand.
 
 ## What comes next
