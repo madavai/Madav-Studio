@@ -2,9 +2,10 @@
 // small and always the same, so a kept answer says what the readers do and nothing of the rules they ask. A file is made here from its parts as texts: a base every question
 // shares, and the parts a question changes.
 import type { presentationRead, slideReader } from '../src/index.ts';
+import type { damagedPart } from '../src/deckread-damaged-part.ts';
 
 type Any = any;
-export interface SlideMakers { slideReader: typeof slideReader; presentationRead: typeof presentationRead }
+export interface SlideMakers { slideReader: typeof slideReader; presentationRead: typeof presentationRead; damagedPart: typeof damagedPart }
 
 const num = (x: Any) => String(Number((Number(x) || 0).toFixed(3)));
 const shift = (b: Any, f: Any) => { const kx = f.w / (f.cw || 1), ky = f.h / (f.ch || 1), o: Any = { x: f.x + (b.x - f.cx) * kx, y: f.y + (b.y - f.cy) * ky, w: b.w * kx, h: b.h * ky, rot: (b.rot || 0) + (f.rot || 0) }; if (!!b.fh !== !!f.fh) o.fh = 1; if (!!b.fv !== !!f.fv) o.fv = 1; return o; };
@@ -19,11 +20,14 @@ export const canvas = () => ({
   web: (a: string) => (/^(https?:|mailto:)/.test(a) ? a : ''), wordsBox: (q: Any) => (q.p === 'chevron' ? [0.25, 0, 0.75, 1] : q.p === 'plus' ? null : (() => { if (q.p === 'moon') throw new Error('no such form'); return [0, 0, 1, 1]; })()),
   PATTERNS: { pct10: 1, pct25: 1, pct50: 1, pct75: 1, ltHorz: 1, dkHorz: 1, ltVert: 1, dkVert: 1, ltDnDiag: 1, dkDnDiag: 1, ltUpDiag: 1, dkUpDiag: 1, smGrid: 1, trellis: 1 } as Any,
 });
-export const page = () => ({
+export const page = (calls: string[] = []) => ({
+  calls,                                              // what a reading asked of the page, in its order
   plan: (f: Any) => (f.kind === 'area' ? null : { near: f.near ? [f.near] : [] }), why: (f: Any) => ((f.rows || []).length > 3 ? 'long' : 'none'), lay: (s: Any, g: Any) => { g.moved = (s.anim.steps || []).length; },
-  due: () => true, lands: () => Promise.resolve(1), pause: () => Promise.resolve(1), picture: (b: Uint8Array, type: string) => (b.length === 3 ? Promise.reject(new Error('no picture')) : Promise.resolve({ src: `made of ${b.length}, ${type}` })),
+  due: () => true, lands: () => { calls.push('the borders'); return Promise.resolve(1); }, pause: () => { calls.push('a moment'); return Promise.resolve(1); }, picture: (b: Uint8Array, type: string) => (b.length === 3 ? Promise.reject(new Error('no picture')) : Promise.resolve({ src: `made of ${b.length}, ${type}` })),
 });
-export const colours = { BLACK: '#000000', WHITE: '#FFFFFF', GLOW: '#FFC000', PLAIN: 'FFFFFF', ACCENT: '3F6C8F', NAMED: { black: '000000', white: 'FFFFFF', red: 'FF0000', gray: '808080' } as Record<string, string>, THEME: [['dk1', '111111'], ['lt1', 'FFFFFF'], ['accent1', '3F6C8F']] as [string, string][], LEFT: null as Any };
+export const colours = { BLACK: '#000000', WHITE: '#FFFFFF', GLOW: '#FFC000', PLAIN: 'FFFFFF', ACCENT: '3F6C8F', NAMED: { black: '000000', white: 'FFFFFF', red: 'FF0000', gray: '808080' } as Record<string, string>, THEME: [['dk1', '111111'], ['lt1', 'FFFFFF'], ['accent1', '3F6C8F']] as [string, string][] };
+// What does not come along, by the app's own keys in their order; the sentences are the words' part's, so each stands here by its key alone.
+export const LEFT: Record<string, string> = Object.fromEntries('bad torn thing tChart tPic tDia tNotes tLay tList film sound object gone diagram nodiagram equation ink chart cNone cLong cBeside cAreas cLines cStock cSurface cRings cPies cMixed cKinds cDots cJoined cPoints cSums cAxis cFunnel cLands cMap cRadar cSeries control picture away tint form tiny table marks curve file inside field trans moves eTurn eBounce eStripes eShape eRound eNear eOut eSub ePts ePart eLater eCover eWays eLong eAgain eStay eMany emph times comment cell cut ground slides'.split(' ').map((k) => [k, `words of ${k}`]));
 
 const NS = 'xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main"', REL = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/';
 export const rels = (...l: [string, string, string, string?][]) => `<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${l.map(([id, type, to, mode]) => `<Relationship Id="${id}" Type="${REL}${type}" Target="${to}"${mode ? ` TargetMode="${mode}"` : ''}/>`).join('')}</Relationships>`;
@@ -69,25 +73,26 @@ export const file = (q: Any): Uint8Array => {
 const named = (t: string) => `<p:sld ${NS} xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:p14="http://schemas.microsoft.com/office/powerpoint/2010/main" xmlns:p15="http://schemas.microsoft.com/office/powerpoint/2012/main">${t}</p:sld>`;
 
 // The questions, by the two readers as the page makes them: `reader` once, and the reading of a whole presentation handed what that one gives.
-export function questions(made: SlideMakers, LEFT: Record<string, string>): Record<string, (...given: Any[]) => unknown> {
+export function questions(made: SlideMakers): Record<string, (...given: Any[]) => unknown> {
   const C = canvas(), G = page();
   const S = made.slideReader({ ...colours, fixed: C.fixed, n: C.n, DASHES: C.DASHES, preset: C.preset, groupIn: C.groupIn, standIn: () => C.standIn, forms: () => C.FORMS, presets: () => C.PRESETS, lines: () => C.LINES, shaded: () => C.SHADED });
   const D = made.presentationRead({ ...colours, ...G, core: S.core, unzip: () => S.unzip, anim: S.anim, LEFT, web: () => C.web, wordsBox: C.wordsBox, patterns: () => C.PATTERNS });
-  return asked({ unzip: S.unzip, one: S.one, special: S.special, order: S.order, anim: S.anim, trans: S.trans, core: S.core }, D);
+  return asked({ unzip: S.unzip, one: S.one, special: S.special, order: S.order, anim: S.anim, trans: S.trans, core: S.core, rest: made.damagedPart().rest }, D, G.calls);
 }
 // The same questions, whoever made the two: the old lines were asked them in this very form.
-export function asked(S: Any, D: Any): Record<string, (...given: Any[]) => unknown> {
+export function asked(S: Any, D: Any, calls: string[]): Record<string, (...given: Any[]) => unknown> {
   const K = S.core, text = new TextDecoder(), plain = (v: Any) => JSON.parse(JSON.stringify(v, (_, x) => (x instanceof Uint8Array ? `bytes ${text.decode(x)}` : typeof x === 'number' && !Number.isFinite(x) ? String(x) : x)) ?? 'null');
   const shown = (e: Any): Any => ({ [e.tag]: e.attrib, ...(e.text === null ? {} : { text: e.text }), ...(e.open ? { open: 1 } : {}), ...(e.kids.length ? { kids: e.kids.map(shown) } : {}) });
   return {
     one: (q, which, name) => S.unzip(file(q)).then((z: Any) => plain(S.one(z, which, name))),
     special: (q, roles, ids) => S.unzip(file(q)).then((z: Any) => plain(S.special(z, S.order(z)[0], 'k', roles, ids))),
-    read: (q, name) => { const steps: Any[] = []; return D.read(file(q), name, q.steps ? { step: (i: number, n: number) => steps.push([i, n]) } : undefined).then((r: Any) => plain({ ...r, steps })); },
+    read: (q, name) => { const steps: Any[] = []; calls.length = 0; return D.read(file(q), name, q.steps ? { step: (i: number, n: number) => steps.push([i, n]) } : undefined).then((r: Any) => plain({ ...r, steps, asked: calls })); },
     rest1: (q) => D.read(file(q), 'a').then((r: Any) => plain([D.left(r, q.more), D.plain(r), r.slides.map((s: Any) => D.told(s, { objs: q.objs || [], lost: q.lost }))])),
     pictures: (q) => D.read(file(q), 'a').then((r: Any) => D.pictures(D.plain(r), r)).then(plain),
     opened: (q, rest) => S.unzip(file(q), rest ? (raw: Uint8Array) => raw : undefined).then((z: Any) => { if (q.mend) z.mend = 1; const say = (f: () => Any) => { try { return f(); } catch (e) { return { error: (e as Error).message }; } }; return plain([z.names, z.torn, (q.ask || []).map((n: string) => [z.has(n), say(() => z.bytes(n)), say(() => z.read(n)), say(() => shown(z.tree(n))), say(() => z.tree(n) === z.tree(n))]), z.torn]); }),
-    marks: (t, mend) => shown(K.parse(t, mend)), moves: (t) => S.anim(named(t)), comes: (l) => l.map((t: string) => S.trans(named(t))),
+    marks: (t, mend) => shown(K.parse(t, mend)), found: (t, path) => K.parse(t).findall(path).map(shown), moves: (t) => S.anim(named(t)), comes: (l) => l.map((t: string) => S.trans(named(t))),
     small: (t) => [K.rels(t), K.relsOf(t), K.attr(t, 'Id'), K.target('ppt/slides/a.xml', `<Relationship Target="${t}"/>`), K.b64(new TextEncoder().encode(t))],
+    rest: (b, full) => { const o = S.rest(Uint8Array.from(atob(b), (c) => c.charCodeAt(0)), full); return [o.length, text.decode(o)]; },      // what can be read of a packed part, as the packer gave it in letters
     form: (t, w, h) => D.freeOf(K.parse(named(t)).kids[0], w, h),
   };
 }
