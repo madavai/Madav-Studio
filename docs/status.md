@@ -40,15 +40,21 @@ The chain of sessions: the sixth is at depth 5 of 8, its workers at 6. A seventh
 
 ## Running
 
-`main` is at `abc79f5` (pull request 169, the twelfth merge of the sixth coordinator) and these papers. No pull request is open, and no reviewer runs.
-The second move of Keeping is Done in three pull requests (161, 166, 169), each signed on the step; the signatures in full: `docs/history/the-move-step-051-signatures.md`. What stays of its rows stands on the step, each with the step that takes it.
+`main` is at `e0e59ca` (papers, pull request 170) and these papers. No pull request is open, and no reviewer runs.
+Three workers start as soon as these papers are on `main` (the start lock asks each step to say Building there), each `claude-opus-5-6` at `xhigh`, each on ONE branch, each told to send its plan in ten lines and wait.
+The second move of Keeping is Done in three pull requests (161, 166, 169); the signatures in full: `docs/history/the-move-step-051-signatures.md`.
+
+- Step 52, the third move of Keeping (`views/sheet.js`, one row): brief `docs/briefs/052-keeping-move-3-of-4.md`, branch `claude/step-52-keeping-move-3-of-4`. One pull request. Worker: not started yet.
+- Step 54, the first move of Links, in TWO pull requests: brief `docs/briefs/054-links-move-1-of-2.md`, branch `claude/step-54-links-move-1-of-2`.
+  The first makes the part and moves rows 1 and 5 (`anywhere.js`, `sources.js`); the second, rows 2, 3 and 4, by a NEW worker on `-2`. Worker: not started yet.
+- Step 56, who may see and change: brief `docs/briefs/056-who-may-see-and-change-is-drawn-out.md`, branch `claude/step-56-who-may-see-and-change`. Rows 1 to 4 run on the server and stay whole, with the move of the server, unless its plan shows otherwise; no rule looser. Worker: not started yet.
+  The three share only the made lists (`names.json`): whichever merges later takes the earlier one's in. Rows 3 and 4 of step 54 are never cut while step 56 has `shell/shared.js` in hand.
 
 ## What comes next
 
 - **Every new coordinator reads `docs/reference/how-the-move-goes.md` first**: "The owner's rules for the move" and "What every coordinator of the move does". Then "Project rules" in `CLAUDE.md`, and decisions 82 to 94 in `docs/decisions.md`.
 - **How many workers at once** is the coordinator's to decide, up to five, whenever it is safe (decision 94): no move before the one it waits for is merged, no two workers in the same files. `CLAUDE.md` is not changed, for decision 89 neither: "Do not change anything in CLAUDE.md."
-- **Step 51 is whole**: three workers side by side, their old files do not meet: step 52 (`views/sheet.js`, one pull request), step 56 (one; rows 1 to 4 run on the server and most likely stay whole, with step 148), step 54 (two; its first is rows 1 and 5).
-  Their briefs are in `docs/briefs/`, their rows put right on 1 January. Rows 3 and 4 of step 54 are never cut while step 56 has `shell/shared.js` in hand. 58 (the cleaners) needs 49 and 56. `node tools/plan.mjs --next`.
+- **After these three**: 53 waits for 52, 55 for 54, 58 (the cleaners) for 49 and 56. `node tools/plan.mjs --next`. A step is set to Building in the papers, and those merged, BEFORE its worker starts: the start lock reads `main`.
 - **For the plan**: row 6 of step 79 still names `sketch.for-object-chart.js`, never made. No step has a row yet for: the rest of `pictures.js` (reads and draws a picture); what is left of `brand.js` for the shell (the company's names, words and colours, the object on the shared name);
   the 19 lines of `deckread.js` that make the reader (step 105 takes two of its three askers). Row 3 of step 107 and row 7 of step 58 were put right on 1 January (`brand.js` itself, today's lines).
 - **When a brief is written**: where a step's row names a file for another part's stretch (`*.for-*.js`) that was never made, the row is put right first, in the form `Take \`<the old file>\`: what is left of it, ...` (`node --test tools/move.test.mjs` holds the form).
