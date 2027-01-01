@@ -40,14 +40,17 @@ The chain of sessions: the sixth is at depth 5 of 8, its workers at 6. A seventh
 
 ## Running
 
-`main` is at `417627d` and these papers. Pull request 154 (step 50, the small rows) is in review. Two workers run, each `claude-opus-5-6` at `xhigh`, each on ONE branch of its own, each told to send its plan in ten lines and wait.
+`main` is at `417627d` and these papers. Pull requests 154 (step 50, the small rows) and 155 (step 49, rows 3 to 6) are in review, each by its own reviewer;
+whichever merges later joins the other's side. Two workers run, each `claude-opus-5-6` at `xhigh`, each on ONE branch of its own, each told to send its plan in ten lines and wait.
 The full walk on `main` at `1c58899` (run 53090164186, 1 January, 04:44 to about 05:05 UTC; decision 96) ended "This run did not pass"; told to the owner as it is. No line of it shows a fault of the app.
 
 - Step 49, the third move of Reading a file, into `packages/ground-reading`: branch `claude/step-49-reading-a-file-move-3-of-3`, brief `docs/briefs/049-reading-a-file-move-3-of-3.md`.
   Worker `session_01R7sWULt1LFAxDzu9Xx93xB` since 1 January, 05:41 UTC. Plan accepted at 05:46 UTC and it cuts: two pull requests; this worker builds rows 3 to 6, and a NEW worker rows 1 and 2 (the presentation reader) when the first is merged.
   By the coordinator's word: colours are handed in by the old line under a name; the file's number format stays and `nfBook` is handed in; the order of `sheetbook.js` inside the canvas is NOT changed: eleven thin lines instead, written for the move that takes `tabletools.js`;
   rows 3 and 5 join `cells-table-rules.js`, so the mark changes once and no name joins `RULED`; rows 4 and 6 stand in their own tags; no script file added, two new `cut` names.
-  Conditions: each downloaded file carries after exactly what it carried before (whether one carries `sketch.js` today is looked up first); it stops before 6,345 KB and measures one nudge before it pushes the carried script.
+  Pull request 155 reported built at 07:24 UTC on `18f307c`; its reviewer: `session_01R7sWULXJe7Dpu4bLsdkoSD` (`claude-opus-5-6`, `xhigh`) since 07:25 UTC.
+  It says: 6,333.2 KB; 119 script files; nudge 29,773; `cut` names 77 to 79; thin lines 68 and nine more that the owner's page does not count (the reviewer says why);
+  a presentation's file carries `sketch.js` today, so its made script too; 6 older checks red, 5 hold less; `test_budgets` not run to its end by the worker.
 - Step 50, the first move of Keeping, the new part `packages/ground-keeping`: branch `claude/step-50-keeping-move-1-of-4`, brief `docs/briefs/050-keeping-move-1-of-4.md`.
   Worker `session_01R7sWUNTuJFeje3FeUwzuKV` since 1 January, 05:41 UTC. Plan accepted at 05:48 UTC and it cuts: two pull requests; this worker builds rows 2, 3, 4, 6, 7, 8 and 10 with the new part, and a NEW worker row 9 (the browser's store and unsaved typing) when the first is merged.
   Rows 1 and 5 stay whole; row 7 in part. One made script for rows 2, 3, 7 and 8 in the tag `shell-join`, which no downloaded file carries; rows 4 and 10 in their own tags; row 6 joins `gridsheet-french-spanish.js`; row 9 will join `ingest-file-plain-values.js`. No script file added.
