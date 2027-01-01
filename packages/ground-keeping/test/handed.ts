@@ -1,6 +1,6 @@
 // What this part is handed, without a page: two small stores that can be full or refused, and the questions the old lines hand in, each in a plain form of its own.
 // Every asking of a store is written down in its order, so a test sees what was read and written and not only what came out.
-import { basketKept, ideasLookedAt, oldBoardMoved, ownIcons, savedCopy, smallChoices, talkKept, type Basket, type IdeaRules, type Looked, type Piece, type SavedCopyAsk, type SmallStore } from '../src/index.ts';
+import { basketKept, ideasLookedAt, oldBoardMoved, ownIcons, savedCopy, slidesKept, smallChoices, tabsJoined, talkKept, type Basket, type IdeaRules, type Looked, type Piece, type SavedCopyAsk, type SlidesDoc, type SlidesHeld, type SmallStore } from '../src/index.ts';
 
 export type Mode = '' | 'full' | 'refused' | 'visit full' | 'visit refused' | 'deaf';
 export class Page {
@@ -38,6 +38,12 @@ export const copyAsk: SavedCopyAsk = {
   read: (written) => (/^\d{4}-\d\d-\d\d(T[\d:.]+Z)?$/.test(String(written)) ? Date.parse(String(written)) : NaN),
   day: (t) => { const d = new Date(t); return { year: d.getUTCFullYear(), month: d.getUTCMonth(), date: d.getUTCDate(), hour: d.getUTCHours(), minute: d.getUTCMinutes() }; },
 };
+// A presentation as plain as it can be: the canvas's own cleaner stands in another file.
+export const cleanSlides = (d: unknown): SlidesDoc | null => { const o = d as SlidesDoc | null; return o && typeof o === 'object' && o.v === 1 && o.slides && typeof o.slides === 'object' ? { v: 1, slides: { ...o.slides } } : null; };
+const slides = (): Record<string, unknown> => {
+  const set = slidesKept({ clean: cleanSlides });
+  return { ...set, from: (held: SlidesHeld, journal: string | null) => { const known = { stored: {}, pics: {}, sure: {} }; return [set.from(held, journal, known), known]; } };      // what it writes into the records it is handed is told too
+};
 
 // Each piece as a page makes it, its functions by name.
 export const pieces: Record<string, (p: Page) => Record<string, unknown>> = {
@@ -47,5 +53,7 @@ export const pieces: Record<string, (p: Page) => Record<string, unknown>> = {
   icons: (p) => ownIcons({ small: p.small, longest: 12, again: p.told('again') }),
   ideas: (p) => ideasLookedAt({ small: p.small, visit: p.visit, rules: ideaRules }),
   copy: () => savedCopy(copyAsk),
+  slides,
+  tabs: (p) => tabsJoined({ said: p.told('said') }),
   board: () => ({ moveMine: oldBoardMoved({ copy: (v) => (v == null ? v : JSON.parse(JSON.stringify(v))) }) }),
 };

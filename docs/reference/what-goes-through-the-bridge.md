@@ -140,7 +140,7 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 | `cutSendtoOldMoved` | moved, was `sendto-old-moved.js` | 2: `sendto.js`, `workspace.js` |
 | `cutSheetJoinedSource` | moved, was `views/lib/sheet-joined-source.js` | 2: `views/sheet.js`, `workspace.js` |
 | `cutSheetfaceColumnFormulaWorked` | moved, was `sheetface-column-formula-worked.js` | 2: `sheetface.js`, `workspace.js` |
-| `cutShellKeepingRules` | moved, was `shell-keeping-rules.js` | 7: `shell/documents.js`, `shell/drive.js`, `shell/settings.js` and 4 more |
+| `cutShellKeepingRules` | moved, was `shell-keeping-rules.js` | 8: `shell/documents.js`, `shell/drive.js`, `shell/settings.js` and 5 more |
 | `cutShellSpeakRules` | moved, was `shell-speak-rules.js` | 2: `shell/speak.js`, `workspace.js` |
 | `cutSketchStrokesRead` | moved, was `sketch-strokes-read.js` | 2: `sketch.js`, `workspace.js` |
 | `cutSortcardOrderBegunLaid` | moved, was `sortcard-order-begun-laid.js` | 2: `sortcard.js`, `workspace.js` |

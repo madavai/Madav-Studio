@@ -333,6 +333,176 @@
     };
   }
 
+  // packages/ground-keeping/src/slides-database-read-written.ts
+  function slidesKept(ask) {
+    var PIC = String.fromCharCode(1) + "pic:", keys = typeof Map === "function" ? /* @__PURE__ */ new Map() : null;
+    function parse(raw) {
+      var d = null;
+      try {
+        d = typeof raw === "string" ? JSON.parse(raw || "null") : raw;
+      } catch (e) {
+      }
+      return ask.clean(d) || { v: 1, slides: {} };
+    }
+    function picKey(v) {
+      var k = keys ? keys.get(v) : null;
+      if (k) return k;
+      var a = 2166136261, b = 2538058380 ^ v.length, i, c;
+      for (i = 0; i < v.length; i++) {
+        c = v.charCodeAt(i);
+        a = Math.imul(a ^ c, 16777619);
+        b = Math.imul(b ^ c, 1540483477);
+        b ^= b >>> 15;
+      }
+      k = "p" + (a >>> 0).toString(36) + (b >>> 0).toString(36) + "x" + v.length.toString(36);
+      if (keys) keys.set(v, k);
+      return k;
+    }
+    function isPic(v) {
+      return typeof v === "string" && v.length >= 256 && v.charCodeAt(0) === 100 && v.slice(0, 5) === "data:";
+    }
+    function back(t, pics) {
+      return JSON.parse(t, function(k, v) {
+        return typeof v === "string" && v.indexOf(PIC) === 0 ? pics[v.slice(PIC.length)] || "" : v;
+      });
+    }
+    function all(db) {
+      return new Promise(function(ok) {
+        var out = { slides: {}, pics: {} }, tx;
+        try {
+          tx = db.transaction(["slides", "pics"], "readonly");
+          [["slides", out.slides], ["pics", out.pics]].forEach(function(p) {
+            var st = tx.objectStore(p[0]), ks = st.getAllKeys(), vs = st.getAll();
+            vs.onsuccess = function() {
+              var K = ks.result || [], V = vs.result || [];
+              for (var i = 0; i < K.length; i++) p[1][K[i]] = V[i];
+            };
+          });
+        } catch (e) {
+          ok(null);
+          return;
+        }
+        tx.oncomplete = function() {
+          ok(out);
+        };
+        tx.onerror = tx.onabort = function() {
+          ok(null);
+        };
+      });
+    }
+    function from(held, journal, known) {
+      var slides = {}, pics = held.pics, J = null;
+      Object.keys(pics).forEach(function(k) {
+        known.pics[k] = 1;
+        if (keys && typeof pics[k] === "string") keys.set(pics[k], k);
+      });
+      Object.keys(held.slides).forEach(function(id) {
+        var t = held.slides[id];
+        if (typeof t !== "string") return;
+        try {
+          slides[id] = back(t, pics);
+          known.stored[id] = known.sure[id] = t;
+        } catch (e) {
+        }
+      });
+      try {
+        J = journal ? JSON.parse(journal) : null;
+      } catch (e) {
+        J = null;
+      }
+      if (J && J.s && typeof J.s === "object") {
+        var jp = J.p && typeof J.p === "object" ? J.p : {}, both = {};
+        Object.keys(pics).forEach(function(k) {
+          both[k] = pics[k];
+        });
+        Object.keys(jp).forEach(function(k) {
+          if (typeof jp[k] === "string") both[k] = jp[k];
+        });
+        Object.keys(J.s).forEach(function(id) {
+          var t = J.s[id];
+          if (t == null) delete slides[id];
+          else if (typeof t === "string") {
+            try {
+              slides[id] = back(t, both);
+            } catch (e) {
+            }
+          }
+        });
+      }
+      return parse({ v: 1, slides: slides });
+    }
+    function unused(stored, pics) {
+      var used = {}, gone = [];
+      Object.keys(stored).forEach(function(id) {
+        var m, re = /\\u0001pic:([a-z0-9]+)/g;
+        while (m = re.exec(stored[id])) used[m[1]] = 1;
+      });
+      Object.keys(pics).forEach(function(k) {
+        if (!used[k]) gone.push(k);
+      });
+      return gone;
+    }
+    return { PIC: PIC, parse: parse, picKey: picKey, isPic: isPic, back: back, all: all, from: from, unused: unused };
+  }
+
+  // packages/ground-keeping/src/slides-two-tabs-joined.ts
+  function tabsJoined(ask) {
+    function tile(at) {
+      return /^\/[^/]+\/(views|inbox)\/[^/]+\/(items\/[^/]+\/(?!fx$)[^/]+|f|vs|ct|th)$/.test(at) || /^\/[^/]+\/inbox\/[^/]+$/.test(at);
+    }
+    function hold(T, line, got, mine) {
+      var has = function(l, id) {
+        return l.some(function(x) {
+          return x.id === id;
+        });
+      };
+      if (!T || !T.changed) return got;
+      if (T.end) {
+        var end = T.end;
+        if (line || !mine.some(function(d) {
+          return d.id === end[2] && d[end[1]] && !d[end[1]].off;
+        })) return got;
+        var held = false;
+        got = got.map(function(x) {
+          var e = x.id === end[2] ? x[end[1]] : null;
+          if (!e || !e.off) return x;
+          var g = Object.assign({}, x);
+          g[end[1]] = Object.assign({}, e);
+          delete g[end[1]].off;
+          held = true;
+          return g;
+        });
+        if (held) ask.said();
+        return got;
+      }
+      if (line) {
+        var at = mine.map(function(x) {
+          return x.id;
+        }).indexOf(T.id);
+        if (at < 0 || has(got, T.id)) return got;
+        got = got.slice();
+        got.splice(Math.min(at, got.length), 0, mine[at]);
+        ask.said();
+        return got;
+      }
+      if (got.some(function(g) {
+        return g.slides.indexOf(T.id) >= 0;
+      })) return got;
+      mine.forEach(function(d) {
+        var i = d.slides.indexOf(T.id);
+        if (i < 0) return;
+        got = got.map(function(x) {
+          if (x.id !== d.id) return x;
+          var l = x.slides.slice();
+          l.splice(Math.min(i, l.length), 0, T.id);
+          return Object.assign({}, x, { slides: l });
+        });
+      });
+      return got;
+    }
+    return { tile: tile, hold: hold };
+  }
+
   // packages/ground-keeping/src/themes-company-theme-shared.ts
   function sharedTheme(ask) {
     var KEY = "portal.company-shared", PART = 20 * 1048576, MOST = 8;
@@ -667,7 +837,7 @@
   }
 
   // apps/bridge/src/carried/shell-keeping-rules.ts
-  var names = { cutShellKeepingRules: { answersKept: answersKept, countsAsChange: countsAsChange, driveWork: driveWork, sharedStore: sharedStore, sharedTheme: sharedTheme, workBackup: workBackup } };
+  var names = { cutShellKeepingRules: { answersKept: answersKept, countsAsChange: countsAsChange, driveWork: driveWork, sharedStore: sharedStore, sharedTheme: sharedTheme, slidesKept: slidesKept, tabsJoined: tabsJoined, workBackup: workBackup } };
 
   // apps/bridge/src/the-bridge.ts
   carry(typeof window !== "undefined" ? window.PORTAL = window.PORTAL || {} : globalThis.PORTAL = globalThis.PORTAL || {}, names, { "from": "apps/bridge/src/carried/shell-keeping-rules.ts", "carried": ["cutShellKeepingRules"], "dropped": [], "where": [] });
