@@ -68,9 +68,12 @@ For steps 51 to 53. Its first pull request moved the small rows, its second the 
 - **Who loads the two scripts of the page** (`asPage`, and every list with both names) needs nothing.
 - **Who makes the reader by hand needs the store beside it**, for `ingest.js` makes both as it loads: `reader(ROOT)` in `old-studio/tools/sourcekit.mjs`, which the checks that break a line on purpose take their reader from, and `packages/ground-reading/test/the-page.ts`. One line in each; no check of its own changes.
 - **One was green for the wrong reason**: `check-cellrules.mjs` line 39 takes a reader that stops for a fault that is seen, so each of its faults was "seen" without being looked at. It is whole again with the line in `sourcekit.mjs`. Look at how many answers differ ("1 differ"), not only at the word "ok".
+- **`check-parts.mjs` line 71 held less too, without a sign**: it looks for a name given twice in the reader and `ingest.js` taken together, and the store's names were in neither. The line in `sourcekit.mjs` brings them back. The reviewer found it.
+- **The list of old names needs the new places of `dtc-portal-data`**: `tests/oldnames_allowed.json`, read by `test_oldnames.py`, names each file the old database's name may stand in. It stands in the part's file and in the made script now.
+  GitHub found it, and no search of mine: every start of a program was skipped there, and this check asks git for the files. Run such checks by themselves (`grep -l ls-files tests/test_*.py`).
 - **Who looks for a line of the store in the text of `ingest.js`** reads the part's file: `test_drive.py`, `test_records.py`, `test_sources.py`, `test_versions.py`, `test_cells.py`, `test_budgets.py`, `check-sources.mjs`, `check-unsaved.mjs`.
   The last of these had cut nothing out of the text since `unsaved` became a function, and so held half of what it says: it looked for `unsaved: {`.
-- **Right, and holding less until the part's file is in their text**: `test_kinds.py`, `test_kindstay.py`, `test_merged.py`, `test_twice.py`, `test_srctabs.py` (three places), `test_pictures.py`, and the second list of `test_budgets.py`. What each forbids was laid into the store's lines.
+- **Right, and holding less until the part's file is in their text**: `test_kinds.py`, `test_kindstay.py`, `test_merged.py`, `test_twice.py`, `test_srctabs.py` (two places), `test_pictures.py`, and the second list of `test_budgets.py`. What each forbids was laid into the store's lines.
 - A check that reads the whole folder `templates` still sees the moved lines, in the made script.
 
 ## How it was proved

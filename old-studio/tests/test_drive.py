@@ -81,7 +81,7 @@ class Drive(unittest.TestCase):
         self.assertNotIn("drTok", part.split("function kdGet")[1].split("function kdOffer")[0])
         self.assertIn('"portal.drive-keep": 1', read("templates", "workspace.js"))
         # a record kept is a change of the workspace, so an upload is saved too
-        self.assertIn("moved(); return v;", read("templates", "ingest.js"))
+        self.assertIn("moved(); return v;", read("..", "packages", "ground-keeping", "src", "ingest-browser-store-unsaved.ts"))
         # Settings asks for the row; Choose from my drive beside Watch a folder on a computer
         self.assertIn("PORTAL.shell.drive.keep.row(setRow, grp)", read("templates", "shell", "settings.js"))
         self.assertNotIn("function wtSide", read("templates", "shell", "watched.js"))      # the pair beside a page's Upload is deleted (step DA3c4b): Drive stands on the source's page
