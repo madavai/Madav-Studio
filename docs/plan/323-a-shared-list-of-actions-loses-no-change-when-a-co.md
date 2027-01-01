@@ -11,7 +11,7 @@ If the page is loaded again before anything is edited, all is right: nothing is 
 If the person edits any action before that, the doubled one is stamped as changed now and saved back: a later change of the colleague to it is overwritten in the store for good. If the person edits the older of the two doubled lines, their own edit is lost.
 This step counts the places after the new action is in, so that every action stands once and no change is written over. The cause is one line in `join` of `packages/ground-keeping/src/shared-store.ts` (before step 51: `shJoin` in `old-studio/templates/shell/shared.js`).
 Found on 1 January 2027 by the worker of step 51's second pull request, by running `main`'s own lines against the store's rules. The move did not cause it and did not change it; a check of the part holds today's behaviour and names it a known fault.
-Whether it is mended before the end of the move is the owner's word (decision 90): asked on 1 January. Not read back to the owner yet.
+Read to the owner on 1 January 2027 with its risk; he said when: "After the whole move" (decision 98).
 
 ## Why you want it
 
