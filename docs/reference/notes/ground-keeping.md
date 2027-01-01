@@ -242,8 +242,11 @@ Only what is new beside the two above. A person's slides: what was written for t
 
 ### Which old checks need what
 
-None is red. Three would hold less until what has left the shell is in their text (`moved.left()`), each shown with the fault laid in: `tests/test_join.py` line 28, `tests/test_direct.py` line 39, `tests/test_twotabs.py` line 33.
+Three files have their lines since this pull request. None was red: each was right and would have held less. The reviewer decided each, with the fault laid in.
 
+- `tests/test_join.py`, `tests/test_direct.py` and `tests/test_twotabs.py` ask `moved.left()` beside `slides.js`. A piece that joins the made script later is read there by itself.
+- **A rule that has left `slides.js` may hold no writing at all** (`.setItem(`), under whatever word it is handed the store: `test_join.py` names the two files. Who adds a third file of `slides.js` adds it there.
+- **A keeping is looked for as `IN.keep(` and as `ask.keep(`** (`test_twotabs.py`): a moved rule is handed what it asks under another word, and a check that knows the old word alone stays blind. The reviewer's own find, and so was the line before.
 - **How they were found**: every search a unit file makes was noted where its text holds `function cvBoot()`, and whether that text holds what has left. Only one that forbids or counts can go blind; one that goes through every file of `templates/` reads the made script by itself.
   The text has to stay watched when two are put together (`"".join` gives a plain one), and a file whose class asks for a browser is passed over unless a program's start answers something.
 
