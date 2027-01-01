@@ -49,8 +49,10 @@ The full walk on `main` at `1c58899` (run 53090164186, 1 January, 04:44 to about
   the reader joins the made script `brand-names-words-colours.js` and row 2 joins `deckread-sentences-left-out.js`, so no new made script and no new `cut` name; row 2 is handed the reader;
   the 14 named colours of the format are handed in too; the mark of the rules does not change; it expects 2 to 4 KB more.
   Accepted already: colours handed in under a name; the order of every script stays, lines that hand on instead; the emblem's rule and what needs the page stay in `brand.js`; no script file added; it stops before 6,352 KB; one kept question more for a workbook with single quotes.
-- Step 51, the second move of Keeping, into `packages/ground-keeping`: branch `claude/step-51-keeping-move-2-of-4`, brief `docs/briefs/051-keeping-move-2-of-4.md`. Worker `session_01R7sWUNmHpsrwLM2EUELF2X` since 1 January, 11:48 UTC; it owes its plan.
-  Eight of its ten rows are pieces of the joined shell, read before the first screen; the row of a person's slides is the most dangerous. It sends its plan first; two pull requests or more, each second one by a new worker.
+- Step 51, the second move of Keeping, into `packages/ground-keeping`: branch `claude/step-51-keeping-move-2-of-4`, brief `docs/briefs/051-keeping-move-2-of-4.md`. Worker `session_01R7sWUNmHpsrwLM2EUELF2X` since 1 January, 11:48 UTC.
+  Plan accepted at 12:00 UTC and it cuts: THREE pull requests. This worker: rows 9, 8, 10 and 3 (pure rules). A new worker: the pure rules of rows 1, 4, 7 and 2. A third, alone and last: the pure bits of rows 5 and 6 (a person's slides).
+  One new made script, `shell-keeping-rules.js`, in the tag `shell-app`, for all shell pieces of the step; no script file added, one new `cut` name; no order changes. It measured +2.1 KB and one nudge unchanged in a copy.
+  By the coordinator's word: what stays of row 2 (`shell/drive.js`: sign-in, the calls, the order of a save) goes with the first move of the shell; of rows 5 and 6 the seam, the start and the lines run at load stay, with the second move of Presentation.
 
 ## What comes next
 
@@ -101,6 +103,7 @@ Handed over by `session_01R7sWUKkZaWXZGhYbZrJEDz`. What this page held before: `
 - By the coordinator, each told to him: how TEXT writes stays inside the formula engine, not in `ground-figures` (decision 93);
   the formula engine was built in two pull requests, the second by a new worker; what another part will take of an old file stays in that file, and no file of its own is made for it.
 - By the owner himself, to the sixth coordinator: the Studio's link renewed now, ahead of the rule (decision 95). He asked on 31 December whether anything on the Studio's screen changes through the new moves: nothing, by design.
+- By the coordinator, to tell him at step 51's first merge: what stays of `shell/drive.js` goes with step 143.
 - By the owner himself, 1 January: step 317 with step 312 at the end of stage 3 (decision 97).
 - By the owner himself, 1 January: a full walk after step 48, ahead of the stage's close (decision 96). He asked about the status and why one session runs: every move left waits for step 48.
 - By the coordinator, told to him at step 42's merge on 31 December: a period in words moved into `ground-counting` with `periods.js`, not into `ground-figures` (step 30, row 10);
