@@ -224,6 +224,7 @@ Only what is new beside the two moves above. Rows 3 to 6; rows 1 and 2, the read
 - **Red, for they load one old script alone**: `check-sketch`, `check-pictures`, `check-bringin`, `check-core`; `test_pictures.py` and `test_core_engine.py` look for the list of pictures in the old file.
 - **Right, and holding less until the part's file is read too**: `test_pictures.py` (words in one language alone), `test_pasteany.py` (a copy put into a page), `test_cells.py` in three places (a cell read past its form, how a figure is written, a second of the table's rules).
 - **How they were found**: every search a check makes in a text was noted, in both trees, by standing in for Python's and Node's own searches. A search that met a moved line on `main` and no longer does is a check to look at. Then the fault was planted, on `main`, as it is, and with the line.
+- **A check that looks for a second of something reads both files, the old and the part's**: with the part's file alone, a second table of places laid into the old `pictures.js` passed unseen. The builder's own line had this fault; the review found it.
 - **Most needed nothing**: a check that loads the joined canvas or the built page has the made scripts with it.
 
 ### The time it took
