@@ -40,12 +40,14 @@ The chain of sessions: the sixth is at depth 5 of 8, its workers at 6. A seventh
 
 ## Running
 
-`main` is at `1c58899` and these papers. No pull request is open, and no reviewer runs. Two workers start when these papers are on `main`, each `claude-opus-5-6` at `xhigh`, each on ONE branch of its own, each told to send its plan in ten lines and wait.
+`main` is at `417627d` and these papers. No pull request is open, and no reviewer runs. Two workers run, each `claude-opus-5-6` at `xhigh`, each on ONE branch of its own, each told to send its plan in ten lines and wait.
 The full walk on `main` at `1c58899` (run 53090164186, 1 January, 04:44 to about 05:05 UTC; decision 96) ended "This run did not pass"; told to the owner as it is. No line of it shows a fault of the app.
 
-- Step 49, the third move of Reading a file, into `packages/ground-reading`: branch `claude/step-49-reading-a-file-move-3-of-3`, brief `docs/briefs/049-reading-a-file-move-3-of-3.md`. Its worker's session is written here when it is started.
-- Step 50, the first move of Keeping, the new part `packages/ground-keeping`: branch `claude/step-50-keeping-move-1-of-4`, brief `docs/briefs/050-keeping-move-1-of-4.md`. Its worker's session is written here when it is started.
-  The coordinator's word, to be given at its plan: row 1 (`functions/api/store.js`, a server's file) stays whole.
+- Step 49, the third move of Reading a file, into `packages/ground-reading`: branch `claude/step-49-reading-a-file-move-3-of-3`, brief `docs/briefs/049-reading-a-file-move-3-of-3.md`.
+  Worker `session_01R7sWULt1LFAxDzu9Xx93xB` since 1 January, 05:41 UTC; it owes its plan.
+- Step 50, the first move of Keeping, the new part `packages/ground-keeping`: branch `claude/step-50-keeping-move-1-of-4`, brief `docs/briefs/050-keeping-move-1-of-4.md`.
+  Worker `session_01R7sWUNTuJFeje3FeUwzuKV` since 1 January, 05:41 UTC; it owes its plan.
+  The coordinator's word, given at its start: row 1 (`functions/api/store.js`, a server's file) stays whole; row 5 (`editor/head.js`) stays unless something of it can leave with nothing changed.
 - No old file is common to the two; two names meet in `apps/bridge/src/names.json` alone. Whichever merges later keeps the other side's `names.json`, takes `main` in, runs `node tools/bridge.mjs --write --with` that file, and its reviewer looks at the join.
 - A second pull request of a step always comes from a NEW worker session on a branch of its own: the lock of one step a session (`tools/one-step.mjs`) refuses the first worker every branch once its pull request is merged.
 
