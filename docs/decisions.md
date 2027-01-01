@@ -137,3 +137,7 @@ A big one, hard to undo or long discussed, has a page with its reasons in `docs/
     two blocks are known red through the walk's own helper (decision 92, step 312, unchanged), so it says "did not pass" and is brought to him as it is. It does not close the stage: the stage's own walk still runs.
 97. 1 January 2027: step 317, the pressed point that expects a stamp without its year and is red since the year changed, is mended with step 312 at the end of stage 3, before the stage's walk: "With step 312, end of stage 3".
     Risk named to him first: none to the Studio, the app is right; any full walk before then shows that one line red again.
+98. 1 January 2027: step 323, the shared list of actions that can lose a colleague's change, is mended after the whole move: "After the whole move". It is not held critical (decision 90); the move carries it as it is.
+    Risk named to him first: the fault stays for weeks; it needs two people at one shared list behind the sign-in, and no real user is on it yet.
+99. 1 January 2027: step 320, the count of helper lines on his page (68 shown, 77 true), is mended with steps 312 and 317 at the end of stage 3, before the stage's walk: "End of stage 3".
+    Risk named to him first: none to the Studio; until then his page shows nine lines too few.
