@@ -13,8 +13,8 @@ It is for agents. The owner reads his own page, which takes "In one line" and "W
 
 ## In one line
 
-Stage 3, the ground is drawn out, is being built: 23 of its 35 moves are merged. The newest is step 49, the last move of Reading a file: the reader of presentation files is in the new project. Step 51 is two thirds in. Nothing a person sees has changed.
-The page weighs 6,346 KB before the first screen, under its limit of 6,430 KB. The full walk of 1 January did not pass, for two checks of its own that are behind and no fault of the app.
+Stage 3, the ground is drawn out, is being built: 24 of its 35 moves are merged. The newest is step 51, the second move of Keeping: the rules of a kept source, the backup, the shared list, the company's theme, the drive and a person's slides are in the new project. Nothing a person sees has changed.
+The page weighs 6,347 KB before the first screen, under its limit of 6,430 KB. The full walk of 1 January did not pass, for two checks of its own that are behind and no fault of the app.
 
 ## Which build
 
@@ -30,30 +30,24 @@ The chain of sessions: the sixth is at depth 5 of 8, its workers at 6. A seventh
 ## Merged
 
 - Stages 1 and 2, and stage 3 up to the first cut of the sheet: `docs/history/handover-the-move-2026-12-30-fourth.md` and the steps themselves. Stage 2 closed on the full walk of 29 December (run 52587241642 on `03caa9d`).
-- Stage 3, 23 of 35 moves, each with its reviewer's signature under "Tried" and its "Rows that stay" on its step: figures 1; Words 1 to 6; Counting 1 to 5 (the last: pull request 143, `f9a5d12`);
-  the sheet's own rules (three cuts); the switchboard; Keeping 1 (pull requests 154 and 158, `aff02f2` and `f09b975`); Reading a file 1 to 3 (pull requests 145; 150 and 152; 155 and 160, the last `7d331a8`); 
+- Stage 3, 24 of 35 moves, each with its reviewer's signature under "Tried" and its "Rows that stay" on its step: figures 1; Words 1 to 6; Counting 1 to 5 (the last: pull request 143, `f9a5d12`);
+  the sheet's own rules (three cuts); the switchboard; Keeping 1 and 2 (pull requests 154 and 158; 161, 166 and 169, the last `abc79f5`); Reading a file 1 to 3 (pull requests 145; 150 and 152; 155 and 160, the last `7d331a8`); 
   Formulas 1 to 3 (the engine: pull request 139, `88e369b`; the last: pull request 146, `2914be0`, the first merge of the sixth coordinator).
   The parts: `packages/ground-figures`, `ground-words`, `ground-counting`, `ground-sheet`, `ground-switchboard`, `ground-formulas`, `ground-reading`, `ground-keeping`. Their notes: `docs/reference/notes/`.
 - Beside the moves: the program of a move (step 300), strict made scripts (302), the rows that stayed and the helpers' counts on the owner's page (305, 307), the list of checks that hold less (306), 40 of them made whole (309), the made scripts shortened again (310, pull request 136, `a58b2f0`).
 - What each pull request of 31 December was, word for word as this page held it: `docs/history/handover-the-move-2026-12-31-fifth.md`.
-- On `main` now: `beforeAppKB` 6,346.4 of 6,430; 85 `cut` names, 77 thin lines (the owner's page says 68 until step 320 mends its count); 119 script files of 120 (a way to take one back: the first move of Formulas, "Tried"); one nudge of a slide 29,773 of 30,000; a scroll through data 83,392.
+- On `main` now: `beforeAppKB` 6,346.9 of 6,430; 85 `cut` names, 79 thin lines (the owner's page says 68 until step 320 mends its count); 119 script files of 120 (a way to take one back: the first move of Formulas, "Tried"); one nudge of a slide 29,773 of 30,000; a scroll through data 83,392.
 
 ## Running
 
-`main` is at `9babe0e` (papers, pull request 168) and these papers. Pull request 169 is open and under review. One worker and one reviewer run, each `claude-opus-5-6` at `xhigh`.
-
-- Step 51, the second move of Keeping, into `packages/ground-keeping`, in THREE pull requests: brief `docs/briefs/051-keeping-move-2-of-4.md`. The first, 161 (rows 3, 8, 9, 10), merged on 1 January, 15:08 UTC as `36c1a99`, signed for that part alone on the step.
-  The second, 166 (rows 1, 4, 7 and 2: backup, shared store, theme, drive, each in part), merged on 1 January, 19:01 UTC as `9c1316a`, signed for that part alone; both signatures in full: `docs/history/the-move-step-051-signatures.md`.
-  The third, alone and last, the pure bits of rows 5 and 6 (a person's slides, `shell/slides.js`):
-  NEW worker `session_01R7sWUKsN7GQcwYLcjgzTeh` since 19:02 UTC, on `claude/step-51-keeping-move-2-of-4-3`. Built at 20:56 UTC as pull request 169, head `0b53533`, GitHub green: 6,346.90 KB, a nudge 29,773 as before, two thin lines more (79); three older checks would hold less.
-  Reviewer `session_01R7sWULqaUxWoncqvpbE9zP` since 20:57 UTC.
-  By the coordinator's word: what stays of row 2 (`shell/drive.js`: sign-in, the calls, the order of a save) goes with the first move of the shell; of rows 5 and 6 the seam, the start and the lines run at load stay, with the second move of Presentation.
+`main` is at `abc79f5` (pull request 169, the twelfth merge of the sixth coordinator) and these papers. No pull request is open, and no reviewer runs.
+The second move of Keeping is Done in three pull requests (161, 166, 169), each signed on the step; the signatures in full: `docs/history/the-move-step-051-signatures.md`. What stays of its rows stands on the step, each with the step that takes it.
 
 ## What comes next
 
 - **Every new coordinator reads `docs/reference/how-the-move-goes.md` first**: "The owner's rules for the move" and "What every coordinator of the move does". Then "Project rules" in `CLAUDE.md`, and decisions 82 to 94 in `docs/decisions.md`.
 - **How many workers at once** is the coordinator's to decide, up to five, whenever it is safe (decision 94): no move before the one it waits for is merged, no two workers in the same files. `CLAUDE.md` is not changed, for decision 89 neither: "Do not change anything in CLAUDE.md."
-- **After step 51** is whole, three workers side by side, their old files do not meet: step 52 (`views/sheet.js`, one pull request), step 56 (one; rows 1 to 4 run on the server and most likely stay whole, with step 148), step 54 (two; its first is rows 1 and 5).
+- **Step 51 is whole**: three workers side by side, their old files do not meet: step 52 (`views/sheet.js`, one pull request), step 56 (one; rows 1 to 4 run on the server and most likely stay whole, with step 148), step 54 (two; its first is rows 1 and 5).
   Their briefs are in `docs/briefs/`, their rows put right on 1 January. Rows 3 and 4 of step 54 are never cut while step 56 has `shell/shared.js` in hand. 58 (the cleaners) needs 49 and 56. `node tools/plan.mjs --next`.
 - **For the plan**: row 6 of step 79 still names `sketch.for-object-chart.js`, never made. No step has a row yet for: the rest of `pictures.js` (reads and draws a picture); what is left of `brand.js` for the shell (the company's names, words and colours, the object on the shared name);
   the 19 lines of `deckread.js` that make the reader (step 105 takes two of its three askers). Row 3 of step 107 and row 7 of step 58 were put right on 1 January (`brand.js` itself, today's lines).
@@ -108,7 +102,7 @@ Handed over by `session_01R7sWUKkZaWXZGhYbZrJEDz`. What this page held before: `
 - In the product, none that the move caused. Old faults written as steps for after the move: a workbook's named tables in two orders (step 315) and a cancelled reading that leaves its helper (step 316), found with step 48;
   a pressed point behind since the year changed (step 317); unsaved typing offered back late (step 318); a first visit's own reload that takes half-typed words away (step 319); an older store that found no room and is not looked at again (step 321); 
   a chart point numbered very high that makes the page stand still for half a minute (step 322); a shared list that can lose a colleague's change for good (step 323, after the whole move on his word, decision 98); a theme's closing slide sent though "Nothing was changed" is said (step 324);
-  a colleague who looks just before a change arrives does not see it until a reload (step 325);
+  a colleague who looks just before a change arrives does not see it until a reload (step 325); two windows that set the same new filter on one chart are not joined, with an error (step 326);
   the note after a sort (step 293, now in `packages/ground-sheet/src/cells-app-alone.ts`); GitHub's check without its key (step 311);
   a controller worked out from others does not follow them on a dashboard (step 313) nor in a downloaded presentation (step 314), found by the worker of step 46, told to the owner on 31 December.
 - In the checks: two blocks of the full walk red since pull request 103 through the walk's own helper (step 312); one check that had gone blind (`test_frame`), mended with step 310.
