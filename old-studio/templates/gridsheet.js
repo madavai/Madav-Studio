@@ -6,6 +6,8 @@
   "use strict";
   var P = window.PORTAL, K = P.grid.kit, list = K.list, h = K.h, rowsOf = K.rowsOf, edgeDrag = K.edgeDrag, dropOff = K.dropOff, dropMark = K.dropMark, headCell = K.headCell, headSet = K.headSet, filterList = K.filterList,
     low = K.low, field = K.field, TALL = K.TALL, PLUS = K.PLUS;
+  // two small choices kept on this device: packages/ground-keeping, gridsheet-small-choices-kept.ts (the browser's small store is asked for each time). `kept1`: which totals under the sheet show, chosen by a right click there (step XH1): { sum: 0 } is one that does not
+  var CHOICES = P.cutGridsheetFrenchSpanish.smallChoices({ small: function () { return localStorage; } }), kept1 = CHOICES.sums;
   // ---- edit mode, a handmade sheet (step DA4a2 of docs/plan-data.md, Part A, A7; the owner's requirements of docs/handoff-data.md, D-6):
   // PORTAL.grid(host, { mode: "edit", id, sheet, label, note, icon, flat, kinds(id), kindOf(label, words), count(n), said: { change(), select(), menu({ x, y }), line() } })      (`flat`: a file's rows, never merged; `kinds`: what the column of that number is, { is, what, icon } or null; `kindOf`: what a new one is; `made(sheet, c)`: the words of the formula that makes its column c, "" for none)
   //   -> { el, cells(), sheet(), chosen(), act(a | [a, ...], o), pick(how), undo(), redo(), can(), copy(), paste(), stand(),
@@ -650,8 +652,6 @@
       put(null, true);
       (function run() { TOT.t = setTimeout(function () { if (mine !== TOT.n) return; var t0 = Date.now(), ok = false; while (!(ok = more()) && Date.now() - t0 < 12); if (ok) put(T.sum()); else run(); }, 0); })();
     }
-    // (step XH1) which of them show, chosen by a right click there and kept on this device: { sum: 0 } is one that does not
-    function kept1(k, on) { var o = {}; try { o = JSON.parse(localStorage.getItem("portal.sums") || "{}") || {}; if (k) { if (on) delete o[k]; else o[k] = 0; localStorage.setItem("portal.sums", JSON.stringify(o)); } } catch (e) {} return o; }
     tot.addEventListener("contextmenu", function (e) {
       e.preventDefault(); if (!P.ticks) return; var again = function () { TOT.key = ""; add_up(); };      // the app's one list of things to tick; Clear shows all of them again
       P.ticks.open({ at: { x: e.clientX, y: e.clientY }, id: id + "-sums", cls: "gd-pop", label: "What this line says", list: FIGS.map(function (f) { return [f[0], null, f[1]]; }), on: function (k) { return kept1()[k] !== 0; }, toggle: function (k) { kept1(k, kept1()[k] === 0); again(); }, clear: function () { FIGS.forEach(function (f) { kept1(f[0], true); }); again(); }, back: function () { stand(cur[0], cur[1], { keep: true, still: true }); } });
@@ -1330,7 +1330,7 @@
   }
   P.grid.sheet = sheetEdit;
   // whether a word of the column is offered while its first letters are typed (step XH1), kept on this device: `PORTAL.grid.guesses()` says it, `PORTAL.grid.guesses(false)` turns it off
-  P.grid.guesses = function (on) { try { if (on === false) localStorage.setItem("portal.offers", "0"); else if (on) localStorage.removeItem("portal.offers"); return localStorage.getItem("portal.offers") !== "0"; } catch (e) { return on !== false; } };
+  P.grid.guesses = CHOICES.offers;
   // its words in French and Spanish stand in gridsheet-french-spanish.js (step 33); what is asked of it here goes through the bridge
   P.shell.lang.more(P.cutGridsheetFrenchSpanish.SHEET_WORDS, P.cutGridsheetFrenchSpanish.SHEET_FRAMES);
 })();

@@ -200,17 +200,8 @@
     return rows.map(function (r) { return r.map(function (c) { var s = String(c == null ? "" : c); return /[",\n\r;]/.test(s) || /^\s|\s$/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }).join(","); }).join("\n") + "\n";
   }
 
-  // ---- the conversation, kept per document in this browser (the owner chose "kept per document"): what was said, never the
-  // page's figures; a description it offered is kept with it while it is small, so it can still be drawn after a reload
-  var KEY = "portal.assist", MAXDOC = 30, MAXMSG = 40;
-  function store() { try { var s = JSON.parse(localStorage.getItem(KEY) || "null"); return s && typeof s === "object" && s.docs && typeof s.docs === "object" ? s : { v: 1, docs: {} }; } catch (e) { return { v: 1, docs: {} }; } }
-  function talkOf(doc) { var l = store().docs[doc]; return Array.isArray(l) ? l.filter(function (m) { return m && (m.who === "me" || m.who === "ai") && (typeof m.text === "string" || m.card); }) : []; }
-  function keepTalk(doc, list) {
-    var s = store(); s.v = 1;
-    if (list && list.length) s.docs[doc] = list.slice(-MAXMSG); else delete s.docs[doc];
-    var ks = Object.keys(s.docs); if (ks.length > MAXDOC) ks.map(function (k) { var l = s.docs[k]; return [k, (l[l.length - 1] || {}).at || ""]; }).sort(function (a, b) { return a[1] < b[1] ? -1 : 1; }).slice(0, ks.length - MAXDOC).forEach(function (x) { delete s.docs[x[0]]; });
-    try { if (Object.keys(s.docs).length) localStorage.setItem(KEY, JSON.stringify(s)); else localStorage.removeItem(KEY); } catch (e) {}
-  }
+  // ---- the conversation, kept per document in this browser (the owner chose "kept per document"): packages/ground-keeping, assist-talk-kept.ts. The browser's small store is asked for each time
+  var TALKS = PORTAL.cutKeepingAppAlone.talkKept({ small: function () { return localStorage; } }), store = TALKS.store, talkOf = TALKS.talkOf, keepTalk = TALKS.keepTalk;
 
   // ---- what the page has: the shell hands it over once it stands (`mount`)
   var K = null, pane = null, dv = null, log = null, input = null, sugs = null, micB = null, sendB = null, isOpen = false, busy = false, doc = "home", api = {}, pendingCards = [];
