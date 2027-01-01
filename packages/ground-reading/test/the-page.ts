@@ -32,7 +32,7 @@ export interface Question { n?: string; t?: string; b?: string; t2?: string; how
 export async function answer(P: Any, q: Question): Promise<unknown> {
   const IN = P.ingest, PG = IN.page, enc = (t: string) => new TextEncoder().encode(t), name = q.n || '';
   const bytes = () => (q.b !== undefined ? new Uint8Array(Buffer.from(q.b, 'base64')) : enc(q.t || '')), map = q.map && JSON.parse(JSON.stringify(q.map));
-  if (q.how === 'tables' || q.how === 'any' || q.how === 'sheets' || q.how === 'read') return IN[q.how](name, bytes(), map);
+  if (q.how === 'tables' || q.how === 'any' || q.how === 'sheets' || q.how === 'read' || q.how === 'retyped') return IN[q.how](name, bytes(), map);
   if (q.how === 'team' || q.how === 'plan' || q.how === 'chr' || q.how === 'inc') return IN.kinds[q.how].read(name, bytes(), map);
   if (q.how === 'form') return [IN.form.kind(q.v), IN.form.fig(q.v), IN.form.of(q.v)];
   if (q.how === 'cell') {

@@ -6,11 +6,11 @@ import fs from "fs";
 import os from "os";
 import path from "path";
 import { execFileSync } from "child_process";
-import { fileURLToPath } from "url";
+import { fileURLToPath } from "url"; import { reader } from "./sourcekit.mjs";
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 let bad = 0; const check = (ok, name, said) => { console.log((ok ? "  ok    " : "  FAIL  ") + name + (ok || !said ? "" : "  (" + said + ")")); if (!ok) bad++; };
 globalThis.PORTAL = {};
-new Function(fs.readFileSync(path.join(ROOT, "templates", "ingest.js"), "utf8"))();
+new Function(fs.readFileSync(path.join(ROOT, "templates", "ingest-file-plain-values.js"), "utf8") + "\n" + fs.readFileSync(path.join(ROOT, "templates", "ingest.js"), "utf8"))();
 const IN = PORTAL.ingest;
 const kindOf = (n) => (/^(team|plan|chr|inc)-/.exec(n) || [])[1];
 const said = async (p) => { try { const g = await p; return JSON.stringify(g) + "|" + JSON.stringify(g && g.match || null); } catch (e) { return "error: " + e.message + "|" + JSON.stringify(e.match || null); } };
@@ -68,9 +68,9 @@ check(!off.length, "every untidy test file (" + files.length + ") reads the same
     const base = await rd({ "2026-01": kgs(1, 2, 3), "2026-02": kgs(4, 5, 6) }), bad = await rd({ "2026-01": kgs(1, 2, 3, 4, 5), "2026-02": kgs(4, 5).concat("500 g") }, base), j1 = IN.page.add(bad, await rd({ "2026-02": kgs(10, 20, 30) }, bad)), j2 = IN.page.add(bad, await rd({ "2026-03": kgs(10, 20, 30) }, bad)), j3 = IN.page.add(j2, await rd({ "2026-02": kgs(7, 8, 9) }, j2)), j4 = IN.page.add(base, await rd({ "2026-03": ["100 g", "200 g", "300 g"] }, base));
     check(st(bad) === "kg,g 0 " && st(j1) === " 75 kg" && st(j2) === "kg,g 0 " && st(j3) === " 99 kg" && st(j4) === "kg,g 0 ", "Add works the units out from the rows that stand: none of either table's old answer is carried on", J([bad, j1, j2, j3, j4].map(st))); }
   // a workbook's words with the marks its file writes them with, and no name of the reader given twice (a later one stood in the place of the table of those marks)
-  const src = fs.readFileSync(path.join(ROOT, "templates", "ingest.js"), "utf8"), top = {}; src.split("\n").forEach((l) => { const m = /^  function (\w+)/.exec(l) || /^  var (\w+) =/.exec(l); [m && m[1]].concat(/^  var /.test(l) ? [...l.replace(/"(?:[^"\\]|\\.)*"/g, "").matchAll(/, ([A-Z][A-Z_0-9]*) = /g)].map((x) => x[1]) : []).filter(Boolean).forEach((n) => { top[n] = (top[n] || 0) + 1; }); });
+  const src = reader(ROOT).replace(/ +=/g, " =") + fs.readFileSync(path.join(ROOT, "templates", "ingest.js"), "utf8").replace(/ \w+ = READS\.\w+[,;]/g, ""), top = {}; src.split("\n").forEach((l) => { const m = /^  function (\w+)/.exec(l) || /^  var (\w+) =/.exec(l); [m && m[1]].concat(/^  var /.test(l) ? [...l.replace(/"(?:[^"\\]|\\.)*"/g, "").matchAll(/, ([A-Z][A-Z_0-9]*) = /g)].map((x) => x[1]) : []).filter(Boolean).forEach((n) => { top[n] = (top[n] || 0) + 1; }); });
   const twice = Object.keys(top).filter((n) => top[n] > 1), marks = await IN.any("m.html", enc("<table><tr><th>Shop &amp; Co</th><th>Worth</th></tr><tr><td>A &lt; B</td><td>5</td></tr><tr><td>&quot;C&quot;</td><td>7</td></tr></table>")); check(!twice.length && J(marks.data.labels) === J({ d0: "Shop & Co", m0: "Worth" }) && J(marks.data.dims.d0) === J(["A < B", '"C"']), "each name of the reader is given once, and &amp; &lt; &quot; are read as what they stand for", J([twice, marks.data.labels, marks.data.dims]));
-  const codes = /var CODES = (\[[^\]]*\])/.exec(fs.readFileSync(path.join(ROOT, "templates", "ingest.js"), "utf8"))[1], coins = /COINS = \/\^\(\?:([A-Z|]+)\)/.exec(fs.readFileSync(path.join(ROOT, "templates", "cells-table-rules.js"), "utf8"))[1]; check(J(JSON.parse(codes)) === J(coins.split("|")), "the sheet and the reader of a file know the same money by its three letters");
+  const codes = /var CODES = (\[[^\]]*\])/.exec(fs.readFileSync(path.join(ROOT, "templates", "ingest-file-plain-values.js"), "utf8"))[1], coins = /COINS = \/\^\(\?:([A-Z|]+)\)/.exec(fs.readFileSync(path.join(ROOT, "templates", "cells-table-rules.js"), "utf8"))[1]; check(J(JSON.parse(codes)) === J(coins.split("|")), "the sheet and the reader of a file know the same money by its three letters");
 }
 
 // step IN2: what a workbook's number format says a cell is, told alike by the page's reader and its twin in Python

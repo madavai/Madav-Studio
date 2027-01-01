@@ -9,10 +9,10 @@
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
-import { write, put as cells } from "./workbooks.mjs";
+import { write, put as cells } from "./workbooks.mjs"; import { asPage, reader, swap } from "./sourcekit.mjs";
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), ".."), J = JSON.stringify, enc = (t) => new TextEncoder().encode(t);
 let bad = 0; const check = (ok, name, said) => { console.log((ok ? "  ok    " : "  FAIL  ") + name + (ok || !said ? "" : "  (" + said + ")")); if (!ok) bad++; };
-const SRC = fs.readFileSync(path.join(ROOT, "templates", "ingest.js"), "utf8"), swap = (s, a, b) => { if (s.split(a).length !== 2) throw new Error("not once in ingest.js: " + a); return s.replace(a, () => b); };
+const SRC = reader(ROOT) + fs.readFileSync(path.join(ROOT, "templates", "ingest.js"), "utf8");
 const load = (src) => { globalThis.PORTAL = {}; new Function(src)(); return PORTAL.ingest; };
 const JOIN = "function joinedRow(r, W, sep) {", TWO = "function twoHeads(best, sep) {";
 const OLD = process.argv[3] ? fs.readFileSync(process.argv[3], "utf8") : swap(swap(SRC, JOIN, JOIN + " return null;"), TWO, TWO + " return { at: namesAt(best), others: [], was: namesAt(best) };");
@@ -102,7 +102,7 @@ function holds(f, r) {
   return f.fig.every((x, i) => { if (!x || f.bare.has(i)) return true; const seen = hd.slice(0, i).filter((n) => n === hd[i]).length, k = d.cols.filter((c) => d.labels[c] === hd[i] + (seen ? " " + (seen + 1) : ""))[0]; if (!k) return false; if (d.sums.indexOf(k) < 0) return true; return Math.abs(tot(d, k) - f.sum[i]) < 1e-6; });
 }
 const N = +process.argv[2] || 12000, FAM = Array.from({ length: N }, made), show = (f) => f.hk + " under " + f.ok + (f.fault ? ", " + f.fault + " " + (f.longs.join("+") || [...f.miss].join("+")) : "") + ": " + J(f.text.slice(0, 260));
-const before = load(OLD), NOW = load(SRC), shape = (t) => ({ file: "list.csv", text: t.replace(/ \/ /g, "\n") + "\n" }), others = async (I, f, a) => { const l = []; for (const q of (a.nt.names || {}).others || []) l.push([q, await read(I, f, { head: q.at })]); return l; };
+const before = load(OLD), NOW = load(asPage(ROOT)), shape = (t) => ({ file: "list.csv", text: t.replace(/ \/ /g, "\n") + "\n" }), others = async (I, f, a) => { const l = []; for (const q of (a.nt.names || {}).others || []) l.push([q, await read(I, f, { head: q.at })]); return l; };
 // (`limit`: the rule takes a title over the headings for the names, as wide as they are, with the fault or without: no matter of the two points)
 for (const f of FAM) { f.was = await read(before, f); f.wasRight = holds(f, f.was); if (f.fault) { f.sound = await read(before, f.whole); f.limit = !holds(Object.assign({}, f, { miss: new Set(), longs: f.longs.filter((k) => k === "remark"), quiet: false }), f.sound) || NOW.page.namesAt((await NOW.tables(f.file, bytesOf(f)))[1][0].filter((r) => r.some((c) => c != null && String(c).trim() !== ""))) < f.at; } }
 // what is wrong with a reading of the shapes and of the family: [] is right. `count`: what was found, for the line that is printed

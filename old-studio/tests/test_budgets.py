@@ -108,7 +108,7 @@ class Budgets(unittest.TestCase):
         self.assertIn("partGet", c["works"]["data.page"])
         self.assertEqual(steps["data.pageAgain"]["partGet"], 0)
         # no stop on a file's rows stands in the reader
-        reader = open(os.path.join(ROOT, "templates", "ingest.js"), encoding="utf-8").read()
+        reader = open(os.path.join(ROOT, "templates", "ingest.js"), encoding="utf-8").read() + "".join(open(os.path.join(ROOT, "..", "packages", "ground-reading", "src", f), encoding="utf-8").read() for f in ("ingest-cells.ts", "ingest-figures.ts", "ingest-tables.ts", "ingest.ts"))
         self.assertNotIn("200000", reader)
         self.assertNotIn("Choose a smaller one", reader)
 

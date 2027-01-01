@@ -141,7 +141,7 @@ export function fileFigures(ask: ReaderAsk, cells: ReturnType<typeof fileCells>,
     return eu && !en;
   }
   // The currency a column's name says, or null: a three-letter code standing as a word ("CB in EUR", "Amount (USD)"), "euro" or
-  // "euros", or a sign ("Effort(€)"). The same rule as engine/ingest/table.py (currency_of): change the two together.
+  // "euros", or a sign ("Effort" with one in brackets). The same rule as engine/ingest/table.py (currency_of): change the two together.
   var CODES = ["EUR", "USD", "GBP", "JPY", "CNY", "INR", "KRW", "BRL", "CAD", "AUD", "MXN", "NZD", "HKD", "ILS", "VND", "PHP", "TWD",
     "CHF", "SEK", "NOK", "DKK", "PLN", "CZK", "HUF", "ZAR", "SGD", "TRY", "AED", "SAR", "IDR", "THB", "MYR", "EGP", "NGN"];
   var SIGNED = [["\u20ac", "EUR"], ["\u00a3", "GBP"], ["\u20b9", "INR"], ["\u00a5", "JPY"], ["\u20a9", "KRW"], ["\u20aa", "ILS"], ["\u20ab", "VND"], ["\u20b1", "PHP"], ["$", "USD"]];

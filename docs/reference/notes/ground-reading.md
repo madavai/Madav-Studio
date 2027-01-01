@@ -76,7 +76,7 @@ Only what is new beside the first move above. One old file, `ingest.js`; the sec
 | What | Where it is now | Goes with |
 |---|---|---|
 | **The cells of a file** (text, web page, JSON, workbook), **what a cell means** (figures, units, money, months, days, how it shows), **a table as a record** (`anyRead` and what it asks): 291 of the old file's 491 names | `packages/ground-reading/src/ingest-cells.ts`, `ingest-figures.ts`, `ingest-tables.ts`, made by `fileReader` (`ingest.ts`). The made script is `ingest-file-plain-values.js` | |
-| **Reading in parts, the queue, the reader beside the page** | Still `ingest.js`, every line as it was | This step's second pull request |
+| **Reading in parts, the queue, the reader beside the page**, and **what starts every reading**: `mapped`, `JOBS`, `job`, `cellNames`, which stand among the fixed readers and which every reading runs through | Still `ingest.js`, every line as it was | This step's second pull request |
 | **A record: a newer file, rows added, a kind changed, another table counted** | Still `ingest.js` | Step 59, row 7 |
 | **The browser's store, unsaved typing** | Still `ingest.js` | Step 50, row 9 |
 | **Five fixed readers**, and **`front`** (front page totals), which only counts what one of them read and which nobody asks for | Still `ingest.js` | Left behind (decision 22) |
@@ -109,6 +109,7 @@ Each stands once, in this part; the old file reads it back (`has = READS.has`). 
 ### Which old checks need what
 
 - **They load `ingest.js` by itself**: `ingest-file-plain-values.js` before it, in the same list or the same text. `ingest.js` makes the reader as it loads, so each is red at once and none stays green with half a reader.
+- **The right answers are asked of what the page has**, its two scripts in one text (`asPage` in `tools/sourcekit.mjs`); only a line broken on purpose is broken in the part's own lines (`reader(ROOT)`). A check that asks its right answers of the part's lines says nothing of the made script.
 - **They break a line of the reader on purpose** (`check-cellrules`, `-headfigs`, `-headrow`, `-kindpressed`, `-misread`, `-nextfile`, `-printed`, `-twotables`): the made script writes the same line over three lines, and leaves out brackets that say nothing. So they are handed the part's own lines with the types taken off
   (`stripTypeScriptTypes` of Node puts white space where a type stood), and look for a line whatever white space stands in it. No line they look for had to change. 111 such lines were looked up.
 - **`check-tablepressed` passes over its own fault without a word** where it does not find the line (`if (code.split(A1).length === 2)`): look that it does.

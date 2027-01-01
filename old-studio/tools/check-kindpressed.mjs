@@ -4,7 +4,7 @@
 // beside the plain answer, which knows nothing of what stood before: the same sheet as a new source with that reading chosen, and on it what was chosen on that very reading and nothing else, each column's kind and every row. PLAIN on top of it: on a
 // table a figure nobody chose for is added up. The whole sheet may
 // also stand as it does where no table of it was ever counted (`solo`: the same acts without them): there "Qty 2" turns "Qty" as the first Qty is typed anew, and the next file gives it back, which is a list with one heading twice, as it is without this step. Four layouts: under each other, beside each other from either side, and the names of the one in a lower row. Run by tests/test_twotables.py
-import path from "node:path"; import { fileURLToPath } from "node:url"; import { write, put as cells } from "./workbooks.mjs"; import { kit } from "./sourcekit.mjs";
+import path from "node:path"; import { fileURLToPath } from "node:url"; import { write, put as cells } from "./workbooks.mjs"; import { kit, swap } from "./sourcekit.mjs";
 const ROOT = process.env.AT || path.join(path.dirname(fileURLToPath(import.meta.url)), ".."), J = JSON.stringify, K = kit({ root: ROOT }), { P, S } = K, N = +process.argv[2] || 4, [PART, OF] = (process.argv[3] || "1/1").split("/").map(Number); let bad = 0, acts = 0, own = 0;
 const check = (ok, name, said) => { console.log((ok ? "  ok    " : "  FAIL  ") + name + (ok || !said ? "" : "\n        " + said)); if (!ok) bad++; };
 // the two tables; `t`: the column of the name they share (or stand at the same place); `anew`: what its heading is typed as, one after the other; the last: a name the other table has
@@ -83,7 +83,7 @@ async function paper(X) {
 if (PART === 1) {
   const off = await paper(K); check(!off.length, "on paper: Fee is 180 in the table nobody chose for and 6.75 on average in the other, by the whole sheet, a heading typed anew, a file without the one or the other", off.join("\n        "));
   for (const [name, a, b] of [["that what was chosen is put aside", 'CHOSEN.forEach(', '["face"].forEach('], ["that the Kind of a figure of one's own is put aside", 'var IN_LOOK = ["tot", "per"];', "var IN_LOOK = [];"], ["that a file is read by the choices of the table it brings", "if (turn9) {", "if (false) {"], ["that a Save notes the name the file gave", "if (v !== w) F[w] = v; });", "});"]]) {
-    const X = kit({ root: ROOT, ingest: (t) => { if (t.split(a).length !== 2) throw new Error("not once in ingest.js: " + a); return t.replace(a, () => b); } }); check((await paper(X)).length > 0, "taken out, a way on paper goes wrong: " + name); }
+    const X = kit({ root: ROOT, ingest: (t) => swap(t, a, b) }); check((await paper(X)).length > 0, "taken out, a way on paper goes wrong: " + name); }
 }
 K.use();
 // ---- the next file, and a Save, in another shape: one table pressed and averaged there (Qty of each says whose it is), then what a file may bring otherwise or rows and columns put in or taken out; the table that is counted, by its first column, its kind, and the other

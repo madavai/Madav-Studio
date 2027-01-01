@@ -2,10 +2,10 @@
 // On paper first, each as text and as a workbook: what is counted, with "Count them" and without, a Save, a heading typed anew, the next file. Then a made family, the same every time (SEED another), beside the same reader without the
 // rule, which is the one before the step: a file in which no line says the whole line of names again is read alike, record for record, as a new source, as the next file and after a Save; a list printed on pages is read as the list alone
 // is. Two tables of the same names one under the other are offered, and read when pressed, as before. Red with each condition of the rule taken out.
-import fs from "fs"; import path from "path"; import { fileURLToPath } from "url"; import { write, put } from "./workbooks.mjs"; import { kit } from "./sourcekit.mjs";
+import fs from "fs"; import path from "path"; import { fileURLToPath } from "url"; import { write, put } from "./workbooks.mjs"; import { kit, swap as once } from "./sourcekit.mjs";
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), ".."), J = JSON.stringify, P = String; let bad = 0;
 const check = (ok, name, said) => { console.log((ok ? "  ok    " : "  FAIL  ") + name + (ok || !said ? "" : "  (" + said + ")")); if (!ok) bad++; };
-const swap = (a, b) => (s) => { if (s.split(a).length !== 2) throw new Error("not once in ingest.js: " + a); return s.replace(a, () => b); }, FN = "function pagesIn(above, head, body, was, by, wide) {", NOW = kit({ root: ROOT }), OLD = kit({ root: ROOT, ingest: swap(FN, FN + " return null;") });
+const swap = (a, b) => (s) => once(s, a, b), FN = "function pagesIn(above, head, body, was, by, wide) {", NOW = kit({ root: ROOT }), OLD = kit({ root: ROOT, ingest: swap(FN, FN + " return null;") });
 const val = (v) => (/^-?\d+(\.\d+)?$/.test(v) ? +v : v === "" ? null : v), L = (t) => t.split(" / ").map((r) => r.split(","));
 const file = (rows, book) => ({ name: book ? "list.xlsx" : "list.csv", bytes: () => (book ? write({ sheets: [{ name: "List", cells: put({}, "A1", rows.map((r) => r.map(val))) }] }) : new TextEncoder().encode(rows.map((r) => r.join(",")).join("\n") + "\n")) });
 const read = async (K, rows, book, map) => { K.use(); const F = file(rows, book); try { const g = (await K.IN.sheets(F.name, F.bytes(), map))[0]; return g.data && g.data.cols.length ? { d: g.data, nt: g.notes } : { d: null, nt: {} }; } catch (e) { if (!e || !e.unreadable) throw e; return { d: null, nt: {}, no: e.message }; } };

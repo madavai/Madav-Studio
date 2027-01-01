@@ -46,11 +46,23 @@ test('a large list says how far it is read, step by step, as before', async () =
   assert.deepEqual(steps, [0, 175, 350, 525, 700, 750, 800, 881, 963].map((n) => `build ${n} of 1000`));
 });
 
+const none = () => undefined, ALONE = { words: none, currency: none, year: () => 2026, headAt: none, sources: none, names: none, tell: none, pgBare: none, pgFile: () => '', pgOthers: none, pgKept: none, figForm: none };
 test('a currency is told by the letters beside its sign', () => {
-  const none = () => undefined, R = fileReader({ words: none, currency: none, year: () => 2026, headAt: none, sources: none, names: none, tell: none, pgBare: none, pgFile: () => '', pgOthers: none, pgKept: none, figForm: none });
+  const R = fileReader(ALONE);
   const said = { US: 'USD', C: 'CAD', CA: 'CAD', A: 'AUD', AU: 'AUD', NZ: 'NZD', HK: 'HKD', S: 'SGD', R: 'BRL', MX: 'MXN', NT: 'TWD', CN: 'CNY', JP: 'JPY', UK: 'GBP', GB: 'GBP' };
   for (const [letters, code] of Object.entries(said)) { assert.equal(R.coinIn(`${letters}$ 5`), code, letters); assert.equal(R.coinIn(`5 $${letters}`), letters.length > 1 ? code : 'USD', letters); }
   assert.equal(R.coinIn('Rs. 5'), 'INR'); assert.equal(R.coinIn('5 k$'), 'USD'); assert.equal(R.coinIn('5 kg'), '');
+});
+
+// No question above hangs on these four: the old file asks them of the reader, or another rule mostly decides the same.
+test('the currency of a source, a page read as one, the look of names kept before looks were, and whether a column may hold days', () => {
+  for (const currency of [none, () => page(null, '').currency]) {
+    const R = fileReader({ ...ALONE, currency });
+    assert.deepEqual([{ source: { currency: 'USD' } }, { source: {} }, undefined].map((d) => R.codeOf(d)), ['USD', 'EUR', 'EUR']);
+    assert.deepEqual([{ bides: [{ stood: {} }] }, { bides: [{ stood: {}, sheet: 'A' }] }, {}, undefined].map((m) => R.readOnce(m)), [true, false, false, false]);
+    assert.deepEqual(R.faceWays({ dims: { d0: ['007', '7'], d1: ['Oslo'], d2: ['5 %'] } }), { d0: 0, d1: 0, d2: 0 });
+    assert.deepEqual([['2026-01-05', 'x', 'tbd'], ['a', 'b', 'c']].map((l) => R.mayDate('When', l)), [true, false]);
+  }
 });
 
 // Five small rules stood inside the stretches of others in the old file (values and their cleaners; the fixed readers). They moved with the reader, and the old file reads them back.

@@ -919,7 +919,7 @@ export function fileTables(ask: ReaderAsk, cells: ReturnType<typeof fileCells>, 
     // the rows where a figure's cell held words and no figure, by the figure's key; a
     // figure with none has an empty list, so a source kept before, which has no list, says nothing
     if (sums.length) { out.words = {}; out.sums.forEach(function (k: string) { out.words[k] = []; }); }
-    for (var cu = 0; cu < sums.length && !out.source.currency; cu++) { var said = currencyOf(sums[cu].label); if (said) out.source.currency = said; }     // "Amount (€)": the money's own name says its currency; none: the company's
+    for (var cu = 0; cu < sums.length && !out.source.currency; cu++) { var said = currencyOf(sums[cu].label); if (said) out.source.currency = said; }     // "Amount" with a sign in brackets: the money's own name says its currency; none: the company's
     // the day each date gave stands in the row after its columns, in the order of `said`, and in no column of its own: what is grouped, drawn and
     // counted is the month as before. A column whose dates are months, or all the first of one, has none
     var days: Raw = (mon ? [{ key: "month", j: mon.j, df: df, own: mon.own }] : []).concat(ix.filter(function (d: Loose) { return d.c.dates !== undefined; }).map(function (d: Loose) { return { key: d.key, j: d.c.j, df: d.c.dates }; }))

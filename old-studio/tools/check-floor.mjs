@@ -7,7 +7,7 @@ import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), ".."), KEPT = path.join(ROOT, "tests", "floor_main.json"), J = JSON.stringify, arg = (k) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : null; };
-const load = (f) => { globalThis.PORTAL = {}; new Function(fs.readFileSync(f, "utf8"))(); return PORTAL.ingest; }, IN = load(arg("--here") || path.join(ROOT, "templates", "ingest.js")), M = arg("--main") ? load(arg("--main")) : null, enc = (t) => new TextEncoder().encode(t);
+const load = (f, made = "") => { globalThis.PORTAL = {}; new Function(made + fs.readFileSync(f, "utf8"))(); return PORTAL.ingest; }, IN = load(arg("--here") || path.join(ROOT, "templates", "ingest.js"), arg("--here") ? "" : fs.readFileSync(path.join(ROOT, "templates", "ingest-file-plain-values.js"), "utf8") + "\n"), M = arg("--main") ? load(arg("--main")) : null, enc = (t) => new TextEncoder().encode(t);
 
 // how many of a table's last lines there is a reason to call notes, asked of the lines themselves and never of the reader: a line of one filled cell whose words say so ("Note:", "Source:", a star), or that begins the line and follows the one
 // empty line or a total. `rows` with the names first
