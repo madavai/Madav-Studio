@@ -83,7 +83,7 @@ None.
 - 1 January 2027, the reviewer of pull request 150 (`session_01R7sWUMtYboHK9gCa5WEq6q`), who did not build it: **step 48 signed for its first pull request alone, the rules of reading**, on `ded362a`; merged as `d6441ba`.
   Reading in parts and the background are not covered: the step is Done only when its second pull request is merged.
   291 names moved from `ingest.js` (3,809 to 1,879 lines) into `ingest.ts`, `ingest-cells.ts`, `ingest-figures.ts` and `ingest-tables.ts`: none lost, none twice, by the reviewer's own compare; they differ only in how they ask the page.
-  Old reader beside new, in a box: 137 files of the repository, 21 untidy ones and six thousand made ones, about 97,000 answers and 33,000 refusals: none differs, also when what is handed in may not be written.
+  Old reader beside new, in a box: 153 files of the repository, 19 untidy ones and six thousand made ones (the reviewer's own correction of its first figures), about 97,000 answers and 33,000 refusals: none differs, also when what is handed in may not be written.
   In the browser: 43 files, each with the background reader and with it off, on both builds: the same values, the same refusals, no error. Kept sources, 39 records, kept by `main` and opened here and the other way:
   the mark changes (`934a05126d` to `629365a865`), all else is the same, nothing is said. All 46 addresses, a dashboard made of a file, a presentation, the editing screen: no element differs.
   Three downloaded files: the same size, none carries the reader. 12 pressed points and 5 blocks of the walk: right.
