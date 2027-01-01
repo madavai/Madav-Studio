@@ -1,6 +1,7 @@
 // The reader as the app has it: the old script `ingest.js`, which still holds the rules of a record read before, made with the reader of this part; and beside it the two
 // scripts whose rules the reader asks, how a name shows (`names.js`) and what a source shows of its cells (`sources.js`), each with its made script. When those rules have
 // moved into a part, this one file changes; the kept questions and answers (`old/ingest.json`) stay as they are.
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import type { ReaderAsk } from '../src/index.ts';
 
@@ -12,26 +13,47 @@ const TERMS: Record<string, Record<string, [string, string]>> = { chr: { en: ['C
 export const Still = function (this: unknown, ...a: number[]): Date { return a.length ? new (Date as Any)(...a) : new Date(Date.UTC(2026, 11, 31, 12)); } as unknown as DateConstructor;
 Object.assign(Still, { UTC: Date.UTC, parse: Date.parse, now: () => Date.UTC(2026, 11, 31, 12) });
 
-export function page(reader: Reader | null, ingest: string = old('ingest.js')): Any {
+// Beside the page, without a browser: a worker is the same script run once more where there is no page, and what it is sent and says goes round by the next turn of the clock.
+// `beside`: how it goes there: `works`; `mute`, it never says it is ready; `breaks`, it stops at its first file; `throws`, none can be started. Left out: this page has no such thing.
+// A clock longer than a moment stands still until a test winds it (`P.wind()`, or those of one length alone), and what the page counts of its work stands in `P.ledger.done`.
+export function page(reader: Reader | null, ingest: string = old('ingest.js'), beside = ''): Any {
   const P: Any = {
     company: {}, currency: (s: Any) => (/^[A-Z]{3}$/.test((s && s.currency) || '') ? s.currency : 'EUR'), SIGNS: { EUR: '€', USD: '$', GBP: '£', JPY: '¥' },
     words: (s: Any, lang?: string) => String(s == null ? '' : s).replace(/\{(_?)([A-Za-z]+)(\+?)\}/g, (m, _mid, k: string, many: string) => { const t = TERMS[k]; return t ? t[lang || 'en']![many ? 1 : 0] : m; }),
   };
   if (reader) P.cutIngestFilePlainValues = { fileReader: reader };
-  const window = { PORTAL: P };
-  const run = (text: string) => { new Function('PORTAL', 'window', 'Date', text)(P, window, Still); };
+  const window = { PORTAL: P }, clocks: { act: () => void; ms: number }[] = [], log: string[] = [];
+  const later = (act: () => void, ms: number): Any => { if (!ms) return setTimeout(act, 0); const c = { act, ms }; clocks.push(c); return c; }, never = (c: Any) => { const i = clocks.indexOf(c); if (i >= 0) clocks.splice(i, 1); };
+  P.wind = (ms?: number) => clocks.filter((c) => !ms || c.ms === ms).map((c) => { never(c); c.act(); return c.ms; }); P.log = log;
+  P.ledger = { done: {}, did(k: string) { this.done[k] = (this.done[k] || 0) + 1; } };
+  class Beside {
+    onmessage: Any; onerror: Any; off = false; hears: Any;
+    constructor() {
+      if (beside === 'throws') throw new Error('no worker here');
+      const W: Any = { company: P.company, words: P.words }; if (reader) W.cutIngestFilePlainValues = { fileReader: reader }; log.push('started');
+      const says = (m: Any) => { setTimeout(() => { if (!this.off && !(beside === 'mute')) this.onmessage({ data: m }); }, 0); };
+      this.hears = new Function('PORTAL', 'window', 'Date', 'document', 'importScripts', 'postMessage', 'onmessage', 'setTimeout', 'clearTimeout', `${ingest}\n;return onmessage;`)(W, undefined, Still, undefined, () => 0, says, null, later, never);
+    }
+    postMessage(m: Any) { log.push(`sent ${m.id} ${m.name} ${m.piece}`); setTimeout(() => { if (this.off) return; if (beside === 'breaks') this.onerror({ message: 'out of memory' }); else this.hears({ data: m }); }, 0); }
+    terminate() { this.off = true; log.push('ended'); }
+  }
+  const made: Any = { createObjectURL: (b: Blob) => { log.push(`made ${b.type}`); return 'blob:1'; }, revokeObjectURL: (u: string) => { log.push(`dropped ${u}`); } };
+  const world: Any = beside ? { document: { getElementById: (id: string) => (id === 'shell-ingest' ? { textContent: '' } : null) }, Worker: Beside, URL: made } : {};
+  const run = (text: string) => { new Function('PORTAL', 'window', 'Date', 'document', 'Worker', 'URL', 'setTimeout', 'clearTimeout', text)(P, window, Still, world.document, world.Worker, world.URL, later, never); };
   for (const f of ['exact.js', 'exact.for-ground-counting.js', 'names-value-named-ordered.js', 'names.js', 'filters-filter-said-words.js', 'filters.js']) run(old(f));
   run(ingest);
   for (const f of ['sources-columns-changes-headings.js', 'sources.js']) run(old(f));
   return P;
 }
 
-// One kept question: a file (its name, its text or its bytes; `t2` a newer one) or the words of a cell, and how it is asked.
-export interface Question { n?: string; t?: string; b?: string; t2?: string; how: string; map?: Any; at?: [number, number]; to?: string; v?: Any; w?: string; eu?: boolean; op?: string; x?: number }
+// One kept question: a file (its name, its text or its bytes; `t2` a newer one) or the words of a cell, and how it is asked. `piece`: the file is handed over as itself and read so many bytes at a time
+// (-1: its bytes, whole). `more`: its last line stands there so many times more. `beside`: how it goes beside this page (`page`).
+export interface Question { piece?: number; act?: string; beside?: string; more?: number; n?: string; t?: string; b?: string; t2?: string; how: string; map?: Any; at?: [number, number]; to?: string; v?: Any; w?: string; eu?: boolean; op?: string; x?: number }
 
 export async function answer(P: Any, q: Question): Promise<unknown> {
   const IN = P.ingest, PG = IN.page, enc = (t: string) => new TextEncoder().encode(t), name = q.n || '';
-  const bytes = () => (q.b !== undefined ? new Uint8Array(Buffer.from(q.b, 'base64')) : enc(q.t || '')), map = q.map && JSON.parse(JSON.stringify(q.map));
+  const bytes = () => (q.b !== undefined ? new Uint8Array(Buffer.from(q.b, 'base64')) : enc((q.t || '') + (q.more ? (q.t || '').slice((q.t || '').lastIndexOf('\n', (q.t || '').length - 2) + 1).repeat(q.more) : ''))), map = q.map && JSON.parse(JSON.stringify(q.map));
+  if (q.piece !== undefined) return inPieces(P, q, name, bytes(), map);
   if (q.how === 'tables' || q.how === 'any' || q.how === 'sheets' || q.how === 'read' || q.how === 'retyped') return IN[q.how](name, bytes(), map);
   if (q.how === 'team' || q.how === 'plan' || q.how === 'chr' || q.how === 'inc') return IN.kinds[q.how].read(name, bytes(), map);
   if (q.how === 'form') return [IN.form.kind(q.v), IN.form.fig(q.v), IN.form.of(q.v)];
@@ -65,6 +87,22 @@ export async function answer(P: Any, q: Question): Promise<unknown> {
   return out;
 }
 
+// A file handed over as itself, and what is told of it meanwhile. `act`: what the one who waits does: `mine` stops this reading at its step `x`, `any` whichever is read then, `others` one that is not there,
+// `waits` one that waits in the line; with each, two more are in the line behind it. Without `act`: the tables, every sheet, and the file once more, which is not read anew.
+async function inPieces(P: Any, q: Question, name: string, bytes: Uint8Array, map: Any): Promise<unknown> {
+  const IN = P.ingest, blob: Any = q.piece === -1 ? bytes : new Blob([bytes as Any]), out: unknown[] = [], tell = (to: unknown[]) => (s: Any) => { to.push(s.done === undefined ? s.phase : [s.phase, s.done, s.total]); }; IN.piece = q.piece === -1 ? 0 : q.piece; P.log.length = 0; P.ledger.done = {};
+  const put = (k: string, f: Promise<unknown>) => f.then((v) => { out.push([k, v]); }, (e: Any) => { out.push([k, e.message, e.name, !!e.unreadable, !!e.cancelled, e.match]); });
+  if (!q.act) {
+    for (const how of q.how === 'tables' ? ['tables', 'sheets', 'any'] : [q.how]) { const steps: unknown[] = []; IN.progress = tell(steps); await put(how, how === 'team' ? IN.kinds.team.read(name, blob, map) : IN[how === 'chargeback' ? 'read' : how](name, blob, map)); out.push(steps); }
+  } else {
+    let n = 0; const steps: unknown[] = [], wait = () => 0, note = tell(steps), one = (s: Any) => { note(s); if (++n === (q.x || 1)) IN.cancel(q.act === 'mine' ? one : q.act === 'any' ? undefined : q.act === 'waits' ? wait : () => 0); };
+    IN.progress = one; const a = put('first', IN.any(name, blob, map)); IN.progress = wait; const b = put('second', IN.any('b.csv', new Blob(['Town,Cost\nOslo,5\nRome,7\n']))); IN.progress = null; const c = put('third', IN.any(name, blob, map));
+    let all = false; const end = Promise.all([a, b, c]).then(() => { all = true; }); while (!all && q.act === 'mute') { P.wind(5000); await new Promise((ok) => { setTimeout(ok, 0); }); }      // five seconds without a word: the page reads by itself
+    await end; out.push(steps);
+  }
+  IN.progress = null; out.push([IN.where(), P.ledger.done, P.log.slice(), P.wind(), P.log.slice()]); return out;
+}
+
 // An answer as a text, with what JSON cannot say said: a hole of a list, what a list wears beside its cells, a set, a map, a value that is not there.
 export function said(x: unknown): string {
   const w = (v: Any): Any => {
@@ -78,3 +116,5 @@ export function said(x: unknown): string {
 export async function asked(P: Any, q: Question): Promise<string> {
   try { return said(await answer(P, q)); } catch (x) { const e = x as Any; return `stopped: ${e && e.message}${e && e.unreadable ? ' (refused)' : ''}${e && e.match ? said(e.match) : ''}`; }
 }
+// An answer as it is kept: a short one whole, a long one by its length and a print.
+export const print = (a: string): string => (a.length <= 160 ? a : `${a.length} signs, ${createHash('sha256').update(a).digest('hex').slice(0, 20)}`);

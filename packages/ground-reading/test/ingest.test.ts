@@ -1,15 +1,13 @@
 // Any file of figures is read as the old Studio read it. The questions are asked through `PORTAL.ingest`, as the app asks them (`the-page.ts`); what its own lines answered
 // stands in `old/ingest.json`: a short answer whole, a long one by its length and a print. Each kept question was chosen because one place of the reader, broken by itself, changes its answer.
 import assert from 'node:assert/strict';
-import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import { test } from 'node:test';
 import { fileReader } from '../src/index.ts';
-import { asked, page, said, type Question } from './the-page.ts';
+import { asked, page, print, said, type Question } from './the-page.ts';
 
 type Any = any;
 const KEPT = JSON.parse(fs.readFileSync(new URL('./old/ingest.json', import.meta.url), 'utf8')) as { q: Question; a: string }[];
-export const print = (a: string): string => (a.length <= 160 ? a : `${a.length} signs, ${createHash('sha256').update(a).digest('hex').slice(0, 20)}`);
 const bytes = (t: string) => new TextEncoder().encode(t), LIST = 'Month,Town,Amount\n2026-01,Oslo,5\n2026-02,Rome,7\n', TWO = 'Town,Cost\nOslo,5\nRome,7\nBonn,9\n\n\nClient,Hours\nAcme,1\nBrenvo,2\nVandrel,3\n';
 
 test('every kept question has its old answer', async () => {
@@ -46,7 +44,8 @@ test('a large list says how far it is read, step by step, as before', async () =
   assert.deepEqual(steps, [0, 175, 350, 525, 700, 750, 800, 881, 963].map((n) => `build ${n} of 1000`));
 });
 
-const none = () => undefined, ALONE = { words: none, currency: none, year: () => 2026, headAt: none, sources: none, names: none, tell: none, pgBare: none, pgFile: () => '', pgOthers: none, pgKept: none, figForm: none };
+const none = () => undefined, ALONE = { words: none, currency: none, year: () => 2026, headAt: none, sources: none, names: none, pgBare: none, pgFile: () => '', pgOthers: none, pgKept: none, figForm: none,
+  progress: none, piece: none, alone: () => true, did: none, ruled: none, after: none, unafter: none, worker: { can: () => false, text: () => '', start: none, drop: none } };
 test('a currency is told by the letters beside its sign', () => {
   const R = fileReader(ALONE);
   const said = { US: 'USD', C: 'CAD', CA: 'CAD', A: 'AUD', AU: 'AUD', NZ: 'NZD', HK: 'HKD', S: 'SGD', R: 'BRL', MX: 'MXN', NT: 'TWD', CN: 'CNY', JP: 'JPY', UK: 'GBP', GB: 'GBP' };
