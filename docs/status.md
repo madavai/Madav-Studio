@@ -54,7 +54,6 @@ The full walk on `main` at `1c58899` (run 53090164186, 1 January, 04:44 to about
   Pull request 158 reported built at 10:13 UTC on `d00c987`; its reviewer: `session_01R7sWUJQ4G2cF2m2uEkYw3K` (`claude-opus-5-6`, `xhigh`) since 10:13 UTC.
   It says: 6,339.8 KB; 119 script files; nudge 29,773; the mark `8073108238` to `848ead6167`; the gate red until decided (9 old programs, 6 unit files with `test_budgets` among them, 16 tests of another part's `the-page.ts`); 7 unit files hold less.
   One more old fault it names, for the reviewer to show: an older store that finds no room is not looked at again, on `main` too.
-- A second pull request of a step always comes from a NEW worker session on a branch of its own: the lock of one step a session (`tools/one-step.mjs`) refuses the first worker every branch once its pull request is merged.
 
 ## What comes next
 
@@ -62,6 +61,7 @@ The full walk on `main` at `1c58899` (run 53090164186, 1 January, 04:44 to about
 - **How many workers at once** is the coordinator's to decide, up to five, whenever it is safe (decision 94): no move before the one it waits for is merged, no two workers in the same files. `CLAUDE.md` is not changed, for decision 89 neither: "Do not change anything in CLAUDE.md."
 - **After steps 49 and 50**, as the "Waits for" allow: 51 after 50; 52, 54 and 56 after 51; 58 (the cleaners) needs 49 and 56. `node tools/plan.mjs --next`.
 - **For the plan** (from the reviewer of pull request 155): row 6 of step 79 still names `sketch.for-object-chart.js`, never made; no step has a row for the rest of `pictures.js`, which reads and draws a picture.
+- **Step 51 is prepared** (it waits for step 50 whole): its brief is drafted on the papers branch, its rows carry today's lines. Eight of ten rows are pieces of the joined shell; the row of a person's slides is the most dangerous. Two pull requests or more.
 - **Steps 49 and 50**: their rows in the plan were put right on 1 January with today's lines and no file made for another part's stretch; what was found stands in their briefs and on the steps. Both come in two pull requests.
 - **When a brief is written**: where a step's row names a file for another part's stretch (`*.for-*.js`) that was never made, the row is put right first, in the form `Take \`<the old file>\`: what is left of it, ...` (`node --test tools/move.test.mjs` holds the form).
   Done for `formula.js` (the first moves of Links and of Reading a file).
