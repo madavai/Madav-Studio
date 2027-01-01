@@ -273,13 +273,13 @@ Only what is new beside the moves above. Rows 1 and 2, the last of this part.
 ### Which old checks need what
 
 - **None turned red.** Each check that loads one of the two old files by itself loads its made script before it since step 32, and the readers stand in those.
-- **Right, and holding less until the reader's files (`packages/ground-reading/src/brand-*.ts`) are read with the old one**: `tests/test_canvas.py` line 40 (a function of the canvas written a second time, the ribbon's drawings),
-  `tests/test_doors.py` line 52 (scripts searched for in place of the rule), `tests/test_theme.py` line 190 (rules that are gone), `tests/test_brand.py` line 101 (a shape read by its name).
+- **Right, and holding less, until each read every `brand-*.ts` of `packages/ground-reading/src/` with the old file** (the reviewer's four lines, in this pull request): `tests/test_canvas.py` line 40 (a function of the canvas written a second time, the ribbon's drawings),
+  `tests/test_doors.py` line 52 (scripts searched for in place of the rule), `tests/test_theme.py` line 190 (rules that are gone), `tests/test_brand.py` line 101 (a shape read by its name). They ask the folder, not a list of names, so a file cut in two later is still read.
 - **A made script is no place for a pattern that wants one line.** `tests/test_brand.py` reads the made script already, and is blind all the same: it looks for two words on one line, and the bridge writes them on two.
 
 ### Found on the way
 
-- **A file that says a very large number makes the page stand still**, before this move too: a point of a chart numbered 99,999,999, or a cell said to be as many columns wide, is walked one by one. Nothing of it was mended here.
+- **A chart whose point has a very large number makes the page stand still**, before this move too: with a point numbered 99,999,999 every row up to it is walked, about half a minute. Nothing of it was mended here. A cell of a table said to be as wide or as high does nothing of the kind.
 
 ### The time it took
 
