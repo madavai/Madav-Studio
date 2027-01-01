@@ -6,12 +6,12 @@
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
-import { write, put as cells } from "./workbooks.mjs";
+import { write, put as cells } from "./workbooks.mjs"; import { asPage, reader, swap } from "./sourcekit.mjs";
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), ".."), J = JSON.stringify, enc = (t) => new TextEncoder().encode(t);
 let bad = 0; const check = (ok, name, said) => { console.log((ok ? "  ok    " : "  FAIL  ") + name + (ok || !said ? "" : "  (" + said + ")")); if (!ok) bad++; };
-const SRC = fs.readFileSync(process.env.INGEST || path.join(ROOT, "templates", "ingest.js"), "utf8"), swap = (s, a, b) => { if (s.split(a).length !== 2) throw new Error("not once in ingest.js: " + a); return s.replace(a, () => b); };
+const SRC = (process.env.INGEST ? "" : reader(ROOT)) + fs.readFileSync(process.env.INGEST || path.join(ROOT, "templates", "ingest.js"), "utf8");
 const load = (src) => { globalThis.PORTAL = {}; new Function(src)(); return PORTAL.ingest; };
-const ASK = '|| kind === "text" ? tablesIn(bestT) : null', NOW = load(SRC), OLD = load(swap(SRC, ASK, '|| kind === "text" ? null : null'));
+const ASK = '|| kind === "text" ? tablesIn(bestT) : null', NOW = load(process.env.INGEST ? SRC : asPage(ROOT)), OLD = load(swap(SRC, ASK, '|| kind === "text" ? null : null'));
 const val = (v) => (typeof v !== "string" ? v : /^-?\d+(\.\d+)?$/.test(v) ? +v : v === "" ? null : v), tot = (d, k) => d.rows.reduce((a, q) => a + (q[d.cols.indexOf(k)] || 0), 0);
 const say = (d) => d.cols.map((c) => d.labels[c] + (d.sums.includes(c) ? "=" + +tot(d, c).toPrecision(12) : "")).join("|") + " # " + d.rows.length;
 const bytes = (rows, book) => (book ? write({ sheets: [{ name: "List", cells: cells({}, "A1", rows.map((r) => r.map(val))) }] }) : enc(rows.map((r) => r.join(",")).join("\n") + "\n"));

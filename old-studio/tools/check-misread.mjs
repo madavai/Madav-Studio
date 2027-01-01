@@ -5,11 +5,11 @@
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
-import { write, put } from "./workbooks.mjs";
+import { write, put } from "./workbooks.mjs"; import { asPage, reader, swap } from "./sourcekit.mjs";
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), ".."), J = JSON.stringify;
 let bad = 0; const check = (ok, name, said) => { console.log((ok ? "  ok    " : "  FAIL  ") + name + (ok || !said ? "" : "  (" + said + ")")); if (!ok) bad++; };
-const SRC = fs.readFileSync(path.join(ROOT, "templates", "ingest.js"), "utf8"), swap = (s, a, b) => { if (s.split(a).length !== 2) throw new Error("not once in ingest.js: " + a); return s.replace(a, () => b); };
-const load = (src) => { globalThis.PORTAL = {}; new Function(src)(); return PORTAL.ingest; }, FN = "function asRow(rows, hi) {", NOW = load(SRC), OLD = load(swap(SRC, FN, FN + " return false;"));
+const SRC = reader(ROOT) + fs.readFileSync(path.join(ROOT, "templates", "ingest.js"), "utf8");
+const load = (src) => { globalThis.PORTAL = {}; new Function(src)(); return PORTAL.ingest; }, FN = "function asRow(rows, hi) {", NOW = load(asPage(ROOT)), OLD = load(swap(SRC, FN, FN + " return false;"));
 const val = (v) => (/^-?\d+(\.\d+)?$/.test(v) ? +v : v === "" ? null : v), L = (t) => t.split(" / ").map((r) => r.split(",")), P = String;
 const bytes = (rows, book) => (book ? write({ sheets: [{ name: "List", cells: put({}, "A1", rows.map((r) => r.map(val))) }] }) : new TextEncoder().encode(rows.map((r) => r.join(",")).join("\n") + "\n"));
 const read = async (I, rows, book, map) => { try { const g = await I.any(book ? "list.xlsx" : "list.csv", bytes(rows, book), map); return { d: g.data, nt: g.notes }; } catch (e) { if (!e || !e.unreadable) throw e; return { d: null, nt: {}, no: e.message }; } };

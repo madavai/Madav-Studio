@@ -4,7 +4,7 @@
 //
 //   node tools/perf/shapes.js [cells] [<another ingest.js>]     one line a shape, then { over }; exit 1 where a shape is over. Run by tests/test_budgets.py
 const fs = require("fs"), path = require("path"), N = +process.argv[2] || 20000, CEIL = JSON.parse(fs.readFileSync(path.join(__dirname, "budgets.json"), "utf8")).shapes;
-globalThis.PORTAL = {}; new Function(fs.readFileSync(process.argv[3] || path.join(__dirname, "..", "..", "templates", "ingest.js"), "utf8"))();
+globalThis.PORTAL = {}; new Function((process.argv[3] ? "" : fs.readFileSync(path.join(__dirname, "..", "..", "templates", "ingest-file-plain-values.js"), "utf8") + "\n") + fs.readFileSync(process.argv[3] || path.join(__dirname, "..", "..", "templates", "ingest.js"), "utf8"))();
 const IN = PORTAL.ingest, H = N / 2, code = (i) => "ORD-" + i, SHAPES = {
   "a word, figures, the word again, codes": (i) => (i === 0 || i === H ? "TBC" : i < H ? i : code(i)), "figures, then codes": (i) => (i < H ? i : code(i)), "codes, then figures": (i) => (i < H ? code(i) : i),
   "a figure and a code by turns": (i) => (i % 2 ? i : code(i)), "the first word at every tenth": (i) => (i % 10 ? code(i) : "TBC 1"), "the first word at every tenth, figures between": (i) => (i % 10 ? i : i % 100 ? code(i) : "TBC 1"),

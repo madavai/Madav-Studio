@@ -14,7 +14,7 @@ let bad = 0; const check = (ok, name, said) => { console.log((ok ? "  ok    " : 
 const read = (...p) => fs.readFileSync(path.join(ROOT, ...p), "utf8"), J = JSON.stringify;
 globalThis.window = globalThis; globalThis.PORTAL = {};
 const SRC = read("templates", "masters.js"), code = (SRC + read("..", "packages", "ground-counting", "src", "masters.ts") + read("..", "packages", "ground-words", "src", "masters-sentences-three-languages.ts") + read("templates", "masters-sentences-three-languages.js")).replace(/^\s*\/\/.*$/gm, "").replace(/\s+\/\/ .*$/gm, "");
-for (const f of ["exact.js", "exact.for-ground-counting.js", "ingest.js", "profile-findings-facts-said.js", "profile.js", "sources-columns-changes-headings.js", "sources.js"]) new Function(read("templates", f))();
+for (const f of ["exact.js", "exact.for-ground-counting.js", "ingest-file-plain-values.js", "ingest.js", "profile-findings-facts-said.js", "profile.js", "sources-columns-changes-headings.js", "sources.js"]) new Function(read("templates", f))();
 new Function(read("templates", "masters-sentences-three-languages.js") + SRC)();
 const M = PORTAL.masters, PR = PORTAL.profile, S = PORTAL.sources;
 const rows = (p) => p.rows.map((r) => [r.name, r.state, r.how, r.to].concat(r.others.length ? [r.others] : [])), one = (v, list, kept) => rows(M.propose([v], list, kept))[0].slice(1);

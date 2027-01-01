@@ -209,7 +209,7 @@ for n in names:
     (copy / n).write_text(was, encoding="utf-8")
 print(len(names), "files")`);
   assert.equal(r.status, 0, r.said);
-  assert.match(r.said, /^9 files/);
+  assert.match(r.said, /^10 files/);
 });
 
 test('--write writes a door as the script is, keeps its reasons, and changes nothing else of the file', () => {

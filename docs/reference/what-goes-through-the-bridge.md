@@ -5,9 +5,9 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 
 ## The count
 
-- **598 names** hang on the shared name.
-- **598 are still asked for** by an old script: 589 by their own name, 9 because the name they hang under is. This is what shrinks as the parts move.
-- 505 are still offered by an old script, 87 have moved. Of those that moved, **87 go through the bridge today**.
+- **599 names** hang on the shared name.
+- **599 are still asked for** by an old script: 590 by their own name, 9 because the name they hang under is. This is what shrinks as the parts move.
+- 505 are still offered by an old script, 88 have moved. Of those that moved, **88 go through the bridge today**.
 - 6 are offered by no script: the old page builder or a check writes them.
 
 ## How to read it
@@ -86,7 +86,7 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 | `company` | no script: the page builder or a check writes it | 37: `anywhere.js`, `brand.js`, `canvas/renderer.js` and 34 more |
 | `core` | `core.js` | 37: `brand.js`, `bringin.js`, `chapters.js` and 34 more |
 | `core.tab` | `core.js` | 8: `chapters.js`, `register.js`, `shell/basket.js` and 5 more |
-| `currency` | `shell.html` | 4: `canvas/renderer.js`, `editor/drawing.js`, `shell/views.js` and 1 more |
+| `currency` | `shell.html` | 5: `canvas/renderer.js`, `editor/drawing.js`, `ingest.js` and 2 more |
 | `cutBlocksBudgetBurnDown` | moved, was `blocks-budget-burn-down.js` | 2: `blocks.js`, `workspace.js` |
 | `cutBlocksForecastOutlier` | moved, was `blocks-forecast-outlier.js` | 2: `blocks.js`, `workspace.js` |
 | `cutBlocksRecordsPaceStock` | moved, was `blocks-records-pace-stock.js` | 2: `blocks.js`, `workspace.js` |
@@ -116,6 +116,7 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 | `cutHandleSentenceIfPlan` | moved, was `handle-sentence-if-plan.js` | 2: `handle.js`, `workspace.js` |
 | `cutHomeplanNumberWrittenSame` | moved, was `homeplan-number-written-same.js` | 2: `homeplan.js`, `workspace.js` |
 | `cutHomeplanWrittenFigureRead` | moved, was `homeplan-written-figure-read.js` | 2: `homeplan.js`, `workspace.js` |
+| `cutIngestFilePlainValues` | moved, was `ingest-file-plain-values.js` | 2: `ingest.js`, `workspace.js` |
 | `cutJudgeRuleSentenceRead` | moved, was `judge-rule-sentence-read.js` | 2: `judge.js`, `workspace.js` |
 | `cutKpihostWords` | moved, was `views/lib/kpihost-words.js` | 2: `views/lib/kpihost.js`, `workspace.js` |
 | `cutLanguages` | moved, was `shell/languages.js` | 2: `shell-words.js`, `workspace.js` |

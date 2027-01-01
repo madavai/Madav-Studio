@@ -74,9 +74,9 @@ class SourceTabs(unittest.TestCase):
         for word in ("document.", "localStorage", "location."):
             self.assertNotIn(word, block)
         # what a sheet holds beside its cells is read once, for the whole reader and its streamed twin, and said by one rule
-        reader = code(read("templates", "ingest.js"))
+        reader = code("".join(read("..", "packages", "ground-reading", "src", f) for f in ("ingest-cells.ts", "ingest-figures.ts", "ingest-tables.ts")) + read("templates", "ingest.js"))
         self.assertEqual(len(re.findall(r"function beside\(", reader)), 1)
-        self.assertEqual(len(re.findall(r"\bbeside\(names, ", reader)), 3)      # its definition, the reader, the twin
+        self.assertEqual(len(re.findall(r"\bbeside\(names[^,)]*, ", reader)), 3)      # its definition, the reader, the twin
         self.assertEqual(len(re.findall(r"function tabBeside\(", rules + code(read("..", "packages", "ground-counting", "src", "sources-columns-changes-headings.ts") + read("..", "packages", "ground-formulas", "src", "sources-workbook-formulas.ts")))), 1)
         self.assertNotIn("is not brought in", shell)
         self.assertNotIn("A summary made from", shell)
@@ -118,7 +118,7 @@ class FileFormulas(unittest.TestCase):
         self.assertEqual(len(re.findall(r"\bpgFormulasNew\(", watched)), 1)
         self.assertEqual(len(re.findall(r"\bpgFormulasFile\(", watched)), 1)
         # the reader understands nothing of a formula: it names no function and asks the formula rules nothing
-        reader = code(read("templates", "ingest.js"))
+        reader = code("".join(read("..", "packages", "ground-reading", "src", f) for f in ("ingest-cells.ts", "ingest-figures.ts", "ingest-tables.ts")) + read("templates", "ingest.js"))
         self.assertNotIn("PORTAL.formula", reader)
         self.assertNotIn("P.formula", reader)
         # the page reads a workbook by the one way that finds its language (step MN2)
@@ -148,7 +148,7 @@ class BetweenSheets(unittest.TestCase):
         shell = code(read("templates", "shell", "documents.js"))
         for one in ("function farArea(", "function farMoved(", "area: farArea"):
             self.assertEqual(shell.count(one), 1, one)
-        reader = code(read("templates", "ingest.js"))
+        reader = code("".join(read("..", "packages", "ground-reading", "src", f) for f in ("ingest-cells.ts", "ingest-figures.ts", "ingest-tables.ts")) + read("templates", "ingest.js"))
         for one in ("function bookNames(", "tabled", "notes.book"):
             self.assertIn(one, reader)
 

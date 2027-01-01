@@ -10,7 +10,7 @@ import { day, write } from "./workbooks.mjs";
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), ".."), J = JSON.stringify;
 let bad = 0; const check = (ok, name, said) => { console.log((ok ? "  ok    " : "  FAIL  ") + name + (ok || !said ? "" : "  (" + said + ")")); if (!ok) bad++; };
 globalThis.PORTAL = {};
-new Function(fs.readFileSync(path.join(ROOT, "templates", "ingest.js"), "utf8"))();
+new Function(fs.readFileSync(path.join(ROOT, "templates", "ingest-file-plain-values.js"), "utf8") + "\n" + fs.readFileSync(path.join(ROOT, "templates", "ingest.js"), "utf8"))();
 const IN = PORTAL.ingest, MON = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" "), enc = (t) => (typeof t === "string" ? new TextEncoder().encode(t) : t);
 const dayW = (n) => { const x = new Date((Math.floor(n) - 25569) * 86400000); return x.getUTCDate() + " " + MON[x.getUTCMonth()] + " " + x.getUTCFullYear(); }, name = (i) => "n" + String.fromCharCode(97 + i % 26) + String.fromCharCode(97 + Math.floor(i / 26) % 26);
 // a file read whole and in parts of a few bytes, by the job a file of a person's own goes through

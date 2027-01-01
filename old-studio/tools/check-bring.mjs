@@ -11,7 +11,7 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 let bad = 0; const check = (ok, name, said) => { console.log((ok ? "  ok    " : "  FAIL  ") + name + (ok || !said ? "" : "  (" + said + ")")); if (!ok) bad++; };
 const J = JSON.stringify;
 globalThis.PORTAL = {};
-new Function(fs.readFileSync(path.join(ROOT, "templates", "ingest.js"), "utf8"))();
+new Function(fs.readFileSync(path.join(ROOT, "templates", "ingest-file-plain-values.js"), "utf8") + "\n" + fs.readFileSync(path.join(ROOT, "templates", "ingest.js"), "utf8"))();
 const SRC = fs.readFileSync(path.join(ROOT, "templates", "views", "lib", "widgets", "inserts.js"), "utf8");
 new Function("PORTAL", SRC)(globalThis.PORTAL);
 const IN = PORTAL.ingest, PK = PORTAL.inserts.picks;
@@ -61,7 +61,7 @@ check(!PK.all(l5, false).some((x) => x.on) && PK.all(l5, true).every((x) => x.on
 check(PK.same(l0, props) && !PK.same(l1, props) && !PK.same(l5, props), "whether the ticked ones are the proposals as they came");
 check(J(PK.fit({ form: "spark" })) === J([3, 6, 1]) && J(PK.fit({ form: "table", dims: ["d0"] })) === J([12, 12, 0]) && J(PK.fit({ form: "columns", dims: ["month"] })) === J([8, 12, 0]) && J(PK.fit({ form: "ring", dims: ["d0"] })) === J([4, 12, 0]) && J(PK.fit({ form: "bars", dims: ["d0"] })) === J([6, 12, 0]),
   "each chart's widths on the twelve columns: those of the dashboard built at once");
-const rowsSrc = fs.readFileSync(path.join(ROOT, "templates", "ingest.js"), "utf8"), fn = rowsSrc.slice(rowsSrc.indexOf("function rowsOut("), rowsSrc.indexOf("function anyRead("));
+const rowsSrc = fs.readFileSync(path.join(ROOT, "templates", "ingest-file-plain-values.js"), "utf8") + "\n" + fs.readFileSync(path.join(ROOT, "templates", "ingest.js"), "utf8"), fn = rowsSrc.slice(rowsSrc.indexOf("function rowsOut("), rowsSrc.indexOf("function anyRead("));
 check(!/\b(document|window|localStorage|querySelector|addEventListener)\b/.test(fn.replace(/^\s*\/\/.*$/gm, "")), "the rule of the rows names no page, no screen and no store");
 console.log(bad ? bad + " check(s) failed" : "all passed");
 process.exit(bad ? 1 : 0);

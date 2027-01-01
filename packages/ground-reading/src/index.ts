@@ -3,4 +3,5 @@ export { deckTexts, type Block, type Deck, type DeckAsk, type Element1, type Lin
 export { drawingRead, type DrawingAsk, type Form, type Icon, type Point, type Refused, type Run } from './forms-drawing-file-read.ts';
 export { fileFormula, type At, type Book, type Came, type Kept, type Round, type Tab, type Table, type TakenAsk } from './formula-file-taken.ts';
 export { workbookLanguage, type Language, type LanguageAsk, type Sheet, type Tongue } from './formula-language-workbook-writes.ts';
+export { fileReader, type ReaderAsk } from './ingest.ts';
 export { pastedCells, type Pasted, type PastedAsk } from './tabletools-pasted-cells.ts';
