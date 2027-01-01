@@ -8,6 +8,7 @@ import os
 import shutil
 import subprocess
 import unittest
+from tests import moved
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -29,7 +30,7 @@ class KindStays(unittest.TestCase):
         self.assertEqual(s.count("data.kinds = nw.kinds"), 0, "a reading never replaces the kinds a person chose")
         self.assertEqual(s.count("pgChose(data, old, nw.kinds)"), 1)
         with open(os.path.join(ROOT, "templates", "shell", "documents.js"), encoding="utf-8") as f:
-            page = f.read()
+            page = f.read() + moved.left()
         self.assertEqual(page.count("map.kinds = old.kinds"), 0, "a Save hands the choices with the record, each led to its heading once, never a second time by a heading typed anew")
 
 

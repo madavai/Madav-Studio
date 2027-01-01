@@ -55,7 +55,7 @@ check(B.fits("Photo.PNG", "", ".png,.jpg") && !B.fits("notes.txt", "text/plain",
   check(B.makeFor({ name: "orders.csv" }, B.makes(["source"])) === "source" && B.makeFor({ name: "deck.pptx" }, B.makes(["source"])) === "" && B.takes(B.makes(["source"])) === "A spreadsheet, CSV, JSON or a table in HTML",
     "DA3d1: a file of figures is made a data source there; a file that is none fits nothing and is refused in the engine's words");
   const doc = fs.readFileSync(path.join(ROOT, "templates", "shell", "documents.js"), "utf8");
-  check(/from: "source-new", where: "data", makes: \["source", "slides"\]/.test(doc) && !/id: "dash"|where: "dashboards"/.test(doc.slice(doc.indexOf("function brOpen("), doc.indexOf("function pgBase("))) && (doc.match(/function brOpen\(/g) || []).length === 1 && /bringin && SRC\) PORTAL\.bringin\.zone\(box, \{ where: BR_WAY\.where/.test(doc),
+  check(/from: "source-new", where: "data", makes: \["source", "slides"\]/.test(doc) && !/id: "dash"|where: "dashboards"/.test(doc.slice(doc.indexOf("function brOpen("), doc.indexOf("function pgBase("))) && ((doc + fs.readFileSync(path.join(ROOT, "..", "packages", "ground-keeping", "src", "documents-backup.ts"), "utf8")).match(/function brOpen\(/g) || []).length === 1 && /bringin && SRC\) PORTAL\.bringin\.zone\(box, \{ where: BR_WAY\.where/.test(doc),
     "DA3d1, DA3d3: New data source is the one window asked for the surface data with the make `source` (its rail and its drop zone alike; a presentation file chosen there is made as slides), never a second window; the window has no way that turns a file into a dashboard");
 }
 // 4. a folder's newest fitting file
@@ -83,7 +83,7 @@ check(B.fits("Photo.PNG", "", ".png,.jpg") && !B.fits("notes.txt", "text/plain",
   // a place of one control keeps Folder and Drive (the owner's rule "never remove a capability already built"): no place but a source's and
   // Bring your figures' own drop place asks the engine for Upload alone
   const ups = files.filter((p) => path.basename(p) !== "bringin.js" && /bringin\.go\(\s*"up"/.test(fs.readFileSync(p, "utf8"))).map(rel).sort();
-  check(J(ups) === J(["shell/documents.js"]) && (read("templates", "shell", "documents.js").match(/bringin\.go\(\s*"up"/g) || []).length === 1 && /function offer\(opts\)/.test(SRC) && /W\.length === 1\) return go\(W\[0\], opts\)/.test(SRC) && /function rail\(opts\)/.test(SRC),
+  check(J(ups) === J(["shell/documents.js"]) && ((read("templates", "shell", "documents.js") + read("..", "packages", "ground-keeping", "src", "documents-backup.ts")).match(/bringin\.go\(\s*"up"/g) || []).length === 1 && /function offer\(opts\)/.test(SRC) && /W\.length === 1\) return go\(W\[0\], opts\)/.test(SRC) && /function rail\(opts\)/.test(SRC),
     "every place that brings a file in keeps Upload, Folder and Drive: in its own screen as the one rail (`rail`), or right under a control of one button (`offer`, one way allowed: at once); Upload alone is asked only by Bring your figures' drop place, whose rail holds the three", J(ups));
   // one drop engine (observation 396): no file but the engine reads a dropped file or asks whether files are being dragged
   const DROP = /dataTransfer\s*\.\s*files|["']Files["']/, droppers = files.filter((p) => path.basename(p) !== "bringin.js" && DROP.test(fs.readFileSync(p, "utf8"))).map(rel);

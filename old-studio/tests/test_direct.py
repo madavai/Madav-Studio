@@ -5,6 +5,7 @@ import os
 import re
 import subprocess
 import unittest
+from tests import moved
 
 from tests.test_split import browser
 
@@ -32,7 +33,7 @@ class Direct(unittest.TestCase):
         self.assertIn("if (e.gone && !slRead()) return;", text("shell", "mine.js"), "nor is a dashboard deleted on another device taken away here before")
         self.assertIn("Promise.all(READY", text("workspace.js"), "nor a backup made")
         # what reads a source is never "nothing" before, and what comes late never draws over a hand
-        self.assertEqual(documents.count("unread: pgUnread("), 4, "the record, what a column is used by, in use or not, and the reason why its data is kept: each is told")
+        self.assertEqual((documents + moved.left()).count("unread: pgUnread("), 4, "the record, what a column is used by, in use or not, and the reason why its data is kept: each is told")
         self.assertIn("|| pgFar(id) || pgUnread(id)) return true;", documents)
         self.assertRegex(slides, r"PORTAL\.shell\.editing\(\) \|\| PORTAL\.menu\.any\(\) \|\| PORTAL\.win\.up\(\)", "a page being edited, a menu, a window are let go first")
         self.assertNotIn("route(); });\n        });", slides, "the late answer asks cvLand, never the router")

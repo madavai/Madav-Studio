@@ -201,3 +201,14 @@ Only what is new beside the first one above. What was written there for these ro
 - **Look whether the box reaches the lines at all.** The first round of row 2 compared 83,671 stories and none differed: the drive in it was "not set up", so nothing was ever saved. Five faults laid in were not seen, and that told it.
 - **The store's own rules are two files that run in Node** (`functions/api/store.js`, `objects/rules.js`): a browser test takes them behind `page.route`, and a fault can be followed into the store and back.
 - A drive at its own web address is stood in for the same way, so the page's real requests are read. What a real drive answers is not proved, and no test meets one.
+
+### Which old checks need what
+
+22 files have their lines since this pull request: seven were red, 15 were right and would have held less. The reviewer decided each, with the fault laid in.
+
+- **Six of the seven** looked for a line in the old file that stands in the part now: `test_drive` (the one writing of the drive's record), `test_sec` (the sentences of a refused save), `test_doors` (who reads an emblem's drawing), `test_core` and `test_site` (`admin` and `site` go with the theme),
+  `check-core.mjs` (the sections of a theme; `test_core_engine` runs it). The seventh is a list `test_oldnames` reads: `oldnames_allowed.json` names each old word and its file, and `dtc-backup` is read in the part.
+- **What `documents.js` and `themes.js` must not hold is asked of `moved.left()` too**: `test_behind`, `test_budgets`, `test_cells`, `test_direct`, `test_formfollow`, `test_inplace`, `test_keptorder`, `test_kinds`, `test_kindstay`, `test_sources`, `test_srctabs`, `test_volume_line`. A piece that joins the made script later is read there by itself.
+- Three check programs read the moved file beside the old one: `check-bringin.mjs`, `check-sources.mjs`, `check-offline.mjs`.
+- **A rule of this part never says `localStorage`**: it is handed the small store. A check that counts or forbids a writing looks for `.setItem(`, whatever stands before it, or a second writing under another word passes unseen.
+- Two of the 15 were the reviewer's own find, `test_budgets` and `test_direct`, and one more place in `test_srctabs`: each reads the shell under a name of its own (`shell`, `documents`), further down in a long test.

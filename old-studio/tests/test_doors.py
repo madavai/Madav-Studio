@@ -67,8 +67,10 @@ class Emblem(unittest.TestCase):
         self.assertEqual(writers, [("templates/shell/themes.js", "old.mark = m;")], "a block's mark is written in one place")
         themes = read("templates", "shell", "themes.js")
         self.assertIn("var m = CO.mark(CO.clean(rec.emblem.svg));", themes)
-        self.assertEqual(len(re.findall(r"emblem\.svg", themes)), 5, "a new place that reads an emblem's drawing goes through CO.clean: see coUse and coTake")
-        self.assertIn("var sv = CO.clean(c.emblem.svg);", themes)
+        rules = read("..", "packages", "ground-keeping", "src", "themes-company-theme-shared.ts")      # coUse, coSend and coTake read it there since step 51
+        self.assertEqual(len(re.findall(r"emblem\.svg", themes + rules)), 5, "a new place that reads an emblem's drawing goes through CO.clean: see coUse and coTake")
+        self.assertIn("var sv = ask.svg(c.emblem.svg);", rules)
+        self.assertIn("svg: function (t) { return CO.clean(t); }", themes)
 
     def test_what_is_set_as_markup_is_a_blocks_mark(self):
         # every place that sets the emblem as markup reads a data block's `mark`, which only the rule writes (above) and the build

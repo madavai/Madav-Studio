@@ -9,6 +9,7 @@ import os
 import shutil
 import subprocess
 import unittest
+from tests import moved
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -51,7 +52,7 @@ class Sources(unittest.TestCase):
         self.assertIn("/*@include sources.js*/", read("templates", "shell.html"))
 
     def test_the_shell_asks_them(self):
-        docs, watched = read("templates", "shell", "documents.js"), read("templates", "shell", "watched.js")
+        docs, watched = read("templates", "shell", "documents.js") + moved.left(), read("templates", "shell", "watched.js")
         self.assertIn("SRCS.acts(", docs)
         # "Open its page" alone is no action of a source any more: its pages are links
         self.assertNotIn('"Open its page"', docs)
@@ -70,7 +71,7 @@ class Sources(unittest.TestCase):
         self.assertIn("function keptWhy(e)", docs)
         said = "(a private window, or storage switched off or full)"
         for part in ("documents.js", "shared.js", "watched.js", "templates.js"):
-            text = read("templates", "shell", part)
+            text = read("templates", "shell", part) + (moved.left() if part in ("documents.js", "shared.js") else "")
             self.assertLessEqual(text.count("keep data here " + said) + text.count("keep more data here " + said), 1 if part == "documents.js" else 0, part + " says why a source could not be kept by itself")
             self.assertNotIn("pgFail()", text, part + ": the card is not told the refusal")
         self.assertIn("Promise.all([pagesIn, brandIn, heroIn]).then(begin, begin)", shell.split("setTimeout(function () {")[-1], "the app's start does not wait for the kept pages, the home's band and the default theme")
