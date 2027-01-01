@@ -2896,44 +2896,33 @@ IN.head("page:" + id).then(function (h) { return h ? null : IN.keep({ data: d, n
   // ---- everything kept in this browser as one file, and put back (the owner ticked "backup and restore"): uploads, pages
   // from files, slides, views, filters, notes, actions, settings. Whatever is kept under a name of the portal's own goes along,
   // so a later feature is carried without any work. The file is the reader's own data: it is written here and sent nowhere.
-  function bkKeys() { var out = []; try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (/^(portal\.|portal-)/.test(k) && k !== "portal-normal") out.push(k); } } catch (e) {} return out.sort(); }
+  // What goes along, the document's form, what it counts and what a backup is: packages/ground-keeping (documents-backup.ts).
+  var BKR = PORTAL.cutShellKeepingRules.workBackup({ small: function () { return localStorage; }, now: function () { return new Date().toISOString(); }, renamed: function (k) { return PORTAL.renamed(k); },
+    apart: function () { return WS ? function (doc) { return WS.apart(doc); } : null; } });
   function bkSave() {
     if (!slAsk()) return;
-    var local = {}; bkKeys().forEach(function (k) { local[k] = localStorage.getItem(k); });
+    var local = BKR.held();
     // the backup is the workspace's own document (templates/workspace.js, docs/workspace-contract.md); without the workspace, the form before it
-    (WS ? WS.read() : (IN && IN.everything ? IN.everything().then(null, function () { return {}; }) : Promise.resolve({})).then(function (kept) { return { kind: "portal.backup", v: 1, when: new Date().toISOString(), app: appName, local: local, kept: kept }; })).then(function (doc) {
-      offer(PORTAL.stem() + "-backup-" + new Date().toISOString().slice(0, 10) + ".json", JSON.stringify(doc), "application/json");
+    (WS ? WS.read() : (IN && IN.everything ? IN.everything().then(null, function () { return {}; }) : Promise.resolve({})).then(function (kept) { return BKR.form(appName, local, kept); })).then(function (doc) {
+      offer(BKR.fileName(PORTAL.stem()), JSON.stringify(doc), "application/json");
       wrote("Backup saved"); say("Backup saved: everything kept in this browser, as one file.");
     }, function (e) { say(PORTAL.shell.lang.t(String(e && e.message || e))); });
-  }
-  function bkCount(doc) {
-    function arr(k) { try { var a = JSON.parse(doc.local[k] || "[]"); return Array.isArray(a) ? a.length : 0; } catch (e) { return 0; } }
-    function keysOf(k) { try { var a = JSON.parse(doc.local[k] || "{}"); return a && typeof a === "object" ? Object.keys(a).length : 0; } catch (e) { return 0; } }
-    function co(k) { return k.indexOf("company|") === 0 || k === "company"; }
-    var up = Object.keys(doc.kept).filter(function (k) { return k.indexOf("page:") !== 0 && !co(k); }).length;
-    return [["Design themes", doc.local["portal.company"] || Object.keys(doc.kept).some(co) ? 1 : 0], ["Uploaded files", up], ["Pages from files", Object.keys(doc.kept).filter(function (k) { return k.indexOf("page:") === 0; }).length], ["Sections of your own", doc.head ? doc.head.sections.own.length : 0], ["Slides of your own", arr("portal.slides")], ["Pages with KPIs arranged", keysOf("portal.widgets")], ["Saved filters", keysOf("portal.saved-filters")], ["Actions and decisions", arr("portal.actions")]];
   }
   function bkPick() {
     if (!slAsk()) return;
     bringIn({ from: "backup", makes: ["backup"], done: function (f) {      // Upload, Folder, Drive right under Restore, each at once (observation 393)
       f.text().then(function (t) {
-        var doc = null; try { doc = JSON.parse(t); } catch (e) {}
-        // a workspace document, or a backup made before the workspace had one: both are taken apart the same way (local names, records)
-        var parts = WS ? WS.apart(doc) : null, ok;
-        if (parts) { doc = { kind: doc.kind, when: parts.when, local: parts.local, kept: parts.kept, head: parts.head }; ok = true; }
-        else ok = !WS && doc && (doc.kind === "portal.backup" || doc.kind === "dtc-backup") && doc.local && typeof doc.local === "object" && !Array.isArray(doc.local) && doc.kept && typeof doc.kept === "object" && !Array.isArray(doc.kept);
-        // a backup made before the names were neutral keeps dtc-<name>: each is read under its name of today
-        if (ok) { var L = {}; Object.keys(doc.local).forEach(function (k) { var n = PORTAL.renamed(k); if (/^(portal\.|portal-)/.test(n) && typeof doc.local[k] === "string" && (!(n in L) || k === n)) L[n] = doc.local[k]; }); doc.local = L; }
+        var got = BKR.read(t), doc = got.doc, ok = got.ok;
         if (!ok) { card("This is not a backup", [el("p", { text: f.name }), el("p", { class: "up-err", text: /"kind"\s*:\s*"(portal\.|dtc-)kpis"/.test(t.slice(0, 400)) ? "This file is an arrangement of KPIs. Load it on its page, with Load in the line of views." : "The file is not a backup made with “Back up” in Settings, or it is not complete." }), el("p", { text: "Nothing was changed." })]); return; }
         function row(k, v) { return el("div", { class: "up-row" }, [el("small", { text: k }), el("b", { text: String(v) })]); }
         var when = ""; try { when = new Date(doc.when).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }); } catch (e) {}
-        card("Restore this backup?", [el("p", { text: f.name + (when && when !== "Invalid Date" ? " · made on " + when : "") }), el("div", { class: "up-rows" }, bkCount(doc).map(function (x) { return row(x[0], x[1]); })),
+        card("Restore this backup?", [el("p", { text: f.name + (when && when !== "Invalid Date" ? " · made on " + when : "") }), el("div", { class: "up-rows" }, BKR.count(doc).map(function (x) { return row(x[0], x[1]); })),
           el("p", { class: "up-q", text: "Everything kept in this browser is replaced by what the backup holds." }), el("p", { text: "To keep what is here now, close this window and back it up first." }), el("p", { id: "bk-versions", text: "The earlier versions kept in this browser go with it." })],
           function (shut) {
             var go = tb("Restore", "pz-go", function () {
               go.disabled = true;
               (WS && doc.head ? WS.write(doc) : (IN && IN.restore ? IN.restore(doc.kept) : Promise.resolve()).then(function () {
-                bkKeys().forEach(function (k) { localStorage.removeItem(k); }); Object.keys(doc.local).forEach(function (k) { localStorage.setItem(k, doc.local[k]); }); PORTAL.shell.tabs.settle();
+                BKR.keys().forEach(function (k) { localStorage.removeItem(k); }); Object.keys(doc.local).forEach(function (k) { localStorage.setItem(k, doc.local[k]); }); PORTAL.shell.tabs.settle();
               })).then(function () {
                 wrote("Backup restored: " + f.name); location.reload();
               }).then(null, function (e) { shut(); keptWhy(e).then(function (why) { card("The backup could not be restored", [el("p", { text: why }), el("p", { text: "What was here is unchanged where it could not be written." })]); }); });

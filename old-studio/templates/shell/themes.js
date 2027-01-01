@@ -540,8 +540,13 @@
   // the store's usual answer carries a stamp, and a browser whose stamp differs asks for the settings, reads a cover's and a closing
   // slide's own file by the same rules as one chosen here, keeps them as its own and opens the page afresh, once. What was saved last
   // is everyone's. A viewer takes them and sends nothing. Without the store everything is as before, in this browser only.
-  var CO_AT = "portal.company-shared", coTaking = false;
-  function coStamp() { try { return localStorage.getItem(CO_AT) || ""; } catch (e) { return ""; } }
+  // What is sent and what is taken, field by field, and how a file goes in parts: packages/ground-keeping (themes-company-theme-shared.ts).
+  var COS = PORTAL.cutShellKeepingRules.sharedTheme({ small: function () { return localStorage; }, visit: function () { return sessionStorage; }, now: function () { return Date.now(); }, chance: function () { return Math.random(); },
+    names: function () { return CO.NAMES; }, basics: function (v) { return CO.basics(v); }, svg: function (t) { return CO.clean(t); }, admin: function () { return CO.admin.own(); }, site: function () { return CO.site.own(); },
+    dash: function (v) { return PORTAL.dlook && PORTAL.dlook.dash(v); }, data: function (v) { return PORTAL.dlook && PORTAL.dlook.data(v); }, file: function (v) { return PORTAL.filelook && PORTAL.filelook.fileKeep(v); }, sects: function (v) { return PORTAL.core && PORTAL.core.sectsKeep(v); },
+    source: coSrc, logos: coLogos, picture: function (src) { return CO_LOGO.test(src); }, canvas: function (v) { return v && PORTAL.canvas ? PORTAL.canvas.clean(v, "theme") : null; },
+    carried: function (plan, r) { return PORTAL.canvas && PORTAL.canvas.carry ? thCarryOne({ plan: plan }, r) : null; } });
+  var CO_AT = COS.KEY, coTaking = false;
   function coWords(t) { var e = new Error(t); e.words = true; return e; }
   function coPost(what, body) {
     return fetch("/api/store?company=" + what, { method: "POST", credentials: "same-origin", headers: { "content-type": typeof body === "string" ? "application/json" : "application/octet-stream" }, body: body })
@@ -550,73 +555,37 @@
   // The files of a cover and a closing slide of the theme's own go first, each in parts under a stamp of its own; the settings then
   // name them. The logos go with the settings: the list and which one is the main one.
   function coSend(o, r) {                                             // -> a promise of { at }
-    var PART = 20 * 1048576, go = Promise.resolve(), metas = {}, bad = null;
-    [["cover", "This cover slide's file is too large to share.", "cover slide"], ["closing", "This closing slide's file is too large to share.", "closing slide"]].forEach(function (w, at0) {
-      var t = r[w[0]], meta = t ? t.tpl || null : null;
-      if (t && !meta) {
-        var raw = t.raw; if (!raw) { bad = bad || coWords("Open this theme, choose its " + w[2] + "'s file once more and save: it is then shared with everyone."); return; }
-        var n = Math.max(1, Math.ceil(raw.length / PART)), at = (Date.now().toString(36) + at0 + Math.random().toString(36).slice(2, 8)).slice(0, 20);
-        if (n > 8) { bad = bad || coWords(w[1]); return; }
-        meta = { at: at, name: t.name, parts: n, size: raw.length };
-        for (var i = 0; i < n; i++) (function (i) { go = go.then(function () { return coPost("template&at=" + at + "&part=" + i, raw.subarray(i * PART, (i + 1) * PART)); }); })(i);
-      }
-      metas[w[0]] = meta;
-    });
-    if (bad) return Promise.reject(bad);
+    var f = COS.files(r), metas = f.metas, go = Promise.resolve();
+    f.parts.forEach(function (p) { go = go.then(function () { return coPost(p.what, p.body()); }); });
+    if (f.bad) return Promise.reject(coWords(f.bad));
     return go.then(function () {
-      var names = {}; CO.NAMES.forEach(function (k) { if (o[k]) names[k] = o[k]; });
-      var ll = coLogos(r), main = Math.max(0, ll.map(function (x) { return x.src; }).indexOf(coSrc(r.logo)));
-      return coPost("settings", JSON.stringify({ names: names, colours: o.colours || null, logos: ll.length ? ll : null, main: main, emblem: r.emblem ? { name: r.emblem.name, svg: r.emblem.svg } : null, gpic: r.gpic ? { name: r.gpic.name, src: r.gpic.src, w: r.gpic.w, h: r.gpic.h } : null, spics: Array.isArray(r.spics) && r.spics.some(Boolean) ? r.spics.map(function (x) { return x ? { name: x.name, src: x.src, w: x.w, h: x.h } : null; }) : null, cover: metas.cover, closing: metas.closing, canvas: o.canvas || null, basics: o.basics || null, dash: o.dash || null, data: o.data || null, file: o.file || null, sects: o.sects || null, app: o.app === 1 ? 1 : null, terms: o.terms || null, ops: o.ops || null, admin: CO.admin.own(), site: CO.site.own() }));
+      return coPost("settings", COS.form(o, r, metas));
     }).then(function (j) { if (r.cover) r.cover.tpl = metas.cover; if (r.closing) r.closing.tpl = metas.closing; return { at: j.company.at }; });
   }
   // busy: a theme's editing screen open (a change may still be waiting to be kept), or a presentation running
   function coBusy() { var d = document.documentElement; return d.hasAttribute("data-ed") || !!(PORTAL.editor && PORTAL.editor.current && PORTAL.editor.current()) || PORTAL.presenting(); }
   function coTake(st) {                                               // the store's stamp of the company's settings, or none
-    if (!CO || !st || typeof st.at !== "string" || !st.at || st.at === coStamp() || coTaking) return;
+    if (!CO || !st || typeof st.at !== "string" || !st.at || st.at === COS.stamp() || coTaking) return;
     if (coBusy()) return;                                             // not under a window or a presentation: at the next look
-    try { if (sessionStorage.getItem(CO_AT) === st.at) return; } catch (e) {}   // tried in this visit already: never a second fresh start for one stamp
+    if (COS.tried(st.at)) return;                                     // tried in this visit already: never a second fresh start for one stamp
     coTaking = true;
     var get = function (u) { return fetch(u, { credentials: "same-origin" }); };
     get("/api/store?company=settings").then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
       var c = j && j.company; if (!c || c.at !== st.at) return null;
       if (c.cleared) return { o: {}, r: {}, had: !!(CO.own() || coRec) };
-      var o = {}, r = {}, carried = false, nm = c.names && typeof c.names === "object" ? c.names : {};
-      CO.NAMES.forEach(function (k) { var v = String(nm[k] || "").replace(/\s+/g, " ").trim().slice(0, 80); if (v) o[k] = v; });
-      if (c.colours && /^#[0-9A-Fa-f]{6}$/.test(c.colours.brand || "")) o.colours = c.colours;
-      var bs = CO.basics(c.basics); if (bs) o.basics = bs;                                                       // Basics, while the theme's slides set their own (step DT1)
-      if (c.app === 1) o.app = 1;                                                                                // it was chosen in Settings, so it dresses the app here too (observation 464)
-      var DLK = PORTAL.dlook, dh = DLK && DLK.dash(c.dash), dt = DLK && DLK.data(c.data); if (dh) o.dash = dh; if (dt) o.data = dt;      // its sections Dashboards and Data, while each sets its own (step DT3)
-      var fk = PORTAL.filelook && PORTAL.filelook.fileKeep(c.file); if (fk) o.file = fk;                         // its section Downloaded file, while it sets its own (step DT4)
-      var sk = PORTAL.core && PORTAL.core.sectsKeep(c.sects); if (sk) o.sects = sk;                              // the sections the core engine's table adds, while each sets its own (step DT5)
-      if (c.terms && typeof c.terms === "object" && !Array.isArray(c.terms)) o.terms = c.terms;                // words only: the page cleans them (templates/brand.js, terms)
-      if (Array.isArray(c.ops)) o.ops = c.ops;                                                                   // the blocks of Ops KPIs: the page cleans them (templates/brand.js, ops)
-      if (c.site && typeof c.site === "object" && !Array.isArray(c.site)) o.site = c.site;                     // the app's own web address (step DM2): the page cleans it (templates/brand.js, site.clean)
-      if (c.admin && typeof c.admin === "object" && !Array.isArray(c.admin)) o.admin = c.admin;                // Admin Control's switches (plan step OL0): the page cleans them (templates/core.js, clean)
-      if (coSrc(c.logo)) r.logo = { name: String(c.logo.name || "Logo"), src: coSrc(c.logo) };
-      var ll = coLogos({ logos: Array.isArray(c.logos) ? c.logos : [] });                                         // the theme's logos, the main one the logo
-      if (ll.length) { r.logos = ll; r.logo = ll[Math.min(ll.length - 1, Math.max(0, Math.floor(+c.main || 0)))]; }
-      if (c.gpic && CO_LOGO.test(c.gpic.src || "")) r.gpic = { name: String(c.gpic.name || "Picture").slice(0, 120), src: c.gpic.src, w: +c.gpic.w || 1600, h: +c.gpic.h || 900 };
-      if (Array.isArray(c.spics)) { var sps = c.spics.slice(0, 8).map(function (x) { return x && CO_LOGO.test(x.src || "") ? { name: String(x.name || "Picture").slice(0, 120), src: x.src, w: +x.w || 800, h: +x.h || 600 } : null; }); if (sps.some(Boolean)) r.spics = sps; }      // the pictures shapes show (item w)      // the picture on the slides' ground
-      if (c.emblem && typeof c.emblem.svg === "string") { var sv = CO.clean(c.emblem.svg); if (/<svg[\s>]/i.test(sv)) r.emblem = { name: String(c.emblem.name || "Emblem"), svg: sv }; }
-      // the theme's look and its three canvases: values only, cleaned by the page's own rule (templates/canvas.js); a slide plan the store
-      // kept from a page of before plan step S9 is carried into canvases as it is taken, by the canvas's own rule (PORTAL.canvas.carry.theme,
-      // which reads each of its values by its name: the plan's own cleaners went with the old theme screen at plan step D1)
-      var cv = c.canvas && PORTAL.canvas ? PORTAL.canvas.clean(c.canvas, "theme") : null; if (cv && (cv.look || cv.cover || cv.main || cv.closing)) o.canvas = cv;
-      else if (c.plan && typeof c.plan === "object" && !Array.isArray(c.plan) && PORTAL.canvas && PORTAL.canvas.carry) { var pc = thCarryOne({ plan: c.plan }, r); if (pc) { o.canvas = pc; carried = true; } }
+      var got = COS.take(c), r = got.r;
       // the files: a cover and a closing slide of the theme's own; one this browser has already is not asked for again
       function file(t) {
         var parts = [], go = Promise.resolve();
-        for (var i = 0; i < t.parts; i++) (function (i) { go = go.then(function () { return get("/api/store?company=template&at=" + t.at + "&part=" + i); }).then(function (x) { if (!x.ok) throw new Error("part"); return x.arrayBuffer(); }).then(function (b) { parts.push(new Uint8Array(b)); }); })(i);
-        return go.then(function () { var n = parts.reduce(function (a, b) { return a + b.length; }, 0), all = new Uint8Array(n), at = 0; parts.forEach(function (b) { all.set(b, at); at += b.length; }); return all; });
+        for (var i = 0; i < t.parts; i++) (function (i) { go = go.then(function () { return get(COS.partAt(t, i)); }).then(function (x) { if (!x.ok) throw new Error("part"); return x.arrayBuffer(); }).then(function (b) { parts.push(new Uint8Array(b)); }); })(i);
+        return go.then(function () { return COS.whole(parts); });
       }
       var chain = Promise.resolve();
-      [["cover", c.cover], ["closing", c.closing]].forEach(function (w) {
-        var t = w[1], have = coRec && coRec[w[0]];
-        if (!t || typeof t !== "object" || !(t.parts >= 1 && t.parts <= 8)) return;
-        if (have && have.tpl && have.tpl.at === t.at) { r[w[0]] = have; return; }
-        chain = chain.then(function () { return file(t); }).then(function (all) { return CO.one(all, w[0], t.name); }).then(function (data) { r[w[0]] = { name: t.name, data: data, tpl: t }; });
+      COS.named(c, coRec).forEach(function (w) {
+        if (w.have) { r[w.which] = w.have; return; }
+        chain = chain.then(function () { return file(w.t); }).then(function (all) { return CO.one(all, w.which, w.t.name); }).then(function (data) { r[w.which] = { name: w.t.name, data: data, tpl: w.t }; });
       });
-      return chain.then(function () { return { o: o, r: r, had: true, carried: carried }; });
+      return chain.then(function () { return { o: got.o, r: r, had: true, carried: got.carried }; });
     }).then(function (got) {
       if (!got || coBusy()) return;                                   // a window or the editing screen opened meanwhile: taken at the next look
       var keep = Object.keys(got.r).length ? (got.r.when = st.at, IN.keep(got.r, "company")) : IN.forget("company");
