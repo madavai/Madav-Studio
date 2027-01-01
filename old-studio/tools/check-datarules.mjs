@@ -16,7 +16,7 @@ const read = (...p) => fs.readFileSync(path.join(ROOT, ...p), "utf8"), J = JSON.
 globalThis.window = globalThis; globalThis.PORTAL = {};
 const SRC = read("templates", "datarules.js"), code = (SRC + read("..", "packages", "ground-counting", "src", "datarules.ts") + read("..", "packages", "ground-words", "src", "datarules-check-result-said.ts")).replace(/^\s*\/\/.*$/gm, "");
 new Function(read("templates", "exact.js"))(); new Function(read("templates", "exact.for-ground-counting.js"))();
-new Function(read("templates", "ingest.js"))();
+new Function(read("templates", "ingest-file-plain-values.js") + "\n" + read("templates", "ingest.js"))();
 new Function(read("templates", "profile-findings-facts-said.js") + read("templates", "profile.js"))();
 new Function(read("templates", "datarules-check-result-said.js") + SRC)();
 const done = {}; PORTAL.ledger = { did: (k) => { done[k] = (done[k] || 0) + 1; } };

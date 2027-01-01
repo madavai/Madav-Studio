@@ -121,7 +121,7 @@ class Company(unittest.TestCase):
         signs = json.loads(re.search(r"PORTAL\.SIGNS = (\{.*?\});", boot).group(1))
         self.assertEqual(signs, company.SIGNS, "PORTAL.SIGNS in shell.html and SIGNS in engine/company.py are one table")
         from engine.ingest import table
-        ing = (TEMPLATES / "ingest.js").read_text(encoding="utf-8")
+        ing = (TEMPLATES.parent.parent / "packages" / "ground-reading" / "src" / "ingest-figures.ts").read_text(encoding="utf-8")
         codes = json.loads(re.search(r"var CODES = (\[.*?\]);", ing, re.S).group(1))
         self.assertEqual(tuple(codes), table.CODES, "CODES in ingest.js and engine/ingest/table.py are one list")
         signed = json.loads(re.search(r"var SIGNED = (\[.*?\]);", ing, re.S).group(1))

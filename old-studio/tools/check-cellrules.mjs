@@ -5,8 +5,8 @@
 // The memory and the rules it stands on, broken on purpose seven ways in a copy of the reader, are each seen, so the check cannot sleep.
 // Run by tests/test_cellrules.py.
 //   node tools/check-cellrules.mjs
-import fs from "node:fs"; import path from "node:path"; import { fileURLToPath } from "node:url";
-const SRC = fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "templates", "ingest.js"), "utf8"), J = JSON.stringify;
+import fs from "node:fs"; import path from "node:path"; import { fileURLToPath } from "node:url"; import { asPage, reader, swap } from "./sourcekit.mjs";
+const SRC = reader(path.join(path.dirname(fileURLToPath(import.meta.url)), "..")) + fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "templates", "ingest.js"), "utf8"), J = JSON.stringify;
 const load = (src) => { globalThis.PORTAL = {}; new Function(src)(); return PORTAL.ingest; };
 const csv = (rows) => new TextEncoder().encode(rows.map((r) => r.map((x) => '"' + String(x).replace(/"/g, '""') + '"').join(",")).join("\n"));
 // a column of what was read, by its heading: its kind and each row's value, a grouping's by its word, with what stands beside it (a day, a cell's own words)
@@ -33,9 +33,9 @@ async function seen(src) {
   return off;
 }
 let bad = 0; const check = (ok, name, extra) => { if (!ok) bad++; console.log((ok ? "  ok    " : "  FAIL  ") + name + (extra ? "  (" + extra + ")" : "")); };
-const now = await seen(SRC); check(!now.length, "every column beside others is read as it is by itself, and as worked out by hand: both orders of days, both decimal signs, units, sizes, per cents", now.slice(0, 3).join(" | "));
+const now = await seen(asPage(path.join(path.dirname(fileURLToPath(import.meta.url)), ".."))); check(!now.length, "every column beside others is read as it is by itself, and as worked out by hand: both orders of days, both decimal signs, units, sizes, per cents", now.slice(0, 3).join(" | "));
 for (const [what, from, to] of [["one month for both orders of days", "dayfirst !== false ? f.md : f.mm", "f.md !== undefined ? f.md : f.mm"], ["one figure for both decimal signs", "x = eu ? f.nu : f.ne;", "x = f.nu !== undefined ? f.nu : f.ne;"], ["the record of the text before for one as long", "if (s === FACT_LAST) return FACT_REC;", "if (FACT_LAST && s.length === FACT_LAST.length) return FACT_REC;"],
   ["a size lost", "v = f.sz = sizeIn0(s);", "v = f.sz = null;"], ["a record found by its place alone", "if (RUN[i] !== s) { RULED.looked += 3;", "if (i >= RUN.length) { RULED.looked += 3;"], ["a space of another kind not cleaned", "\\u00a0\\u202f\\u2007\\u2009\\r]|^", "\\r]|^"], ["a word that says nothing not looked up", "s.length > EMPTY_LEN", "s.length > 4"]]) {
-  const cut = SRC.split(from); check(cut.length === 2, "the reader still says " + JSON.stringify(from)); if (cut.length === 2) { const got = await seen(cut.join(to)).catch((e) => ["stopped: " + e.message]); check(got.length > 0, "broken on purpose, it is seen: " + what, got.length + " differ"); }
+  let cut = null; try { cut = swap(SRC, from, to); } catch (e) {} check(cut, "the reader still says " + JSON.stringify(from)); if (cut) { const got = await seen(cut).catch((e) => ["stopped: " + e.message]); check(got.length > 0, "broken on purpose, it is seen: " + what, got.length + " differ"); }
 }
 console.log(bad ? bad + " check(s) failed" : "all passed"); process.exit(bad ? 1 : 0);

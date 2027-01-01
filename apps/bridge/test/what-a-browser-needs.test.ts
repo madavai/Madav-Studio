@@ -36,7 +36,7 @@ for (const { file, text } of made) {
     vm.runInContext(`globalThis.PORTAL = {}; for (const n of ${JSON.stringify(names)}) { let at = PORTAL; for (const s of n.split('.').slice(0, -1)) at = at[s] = at[s] || {}; }`, page);
     vm.runInContext(text, page, { filename: file });
     for (const n of names) assert.equal(vm.runInContext(`typeof PORTAL.${n} !== 'undefined'`, page), true, `${n} is hung`);
-    const code = text.replace(/^\s*\/\/[^\n]*$/gm, '');
+    const code = text.replace(/^\s*\/\/[^\n]*$/gm, '').replace(/([{,] ?)"\?\?"(?=:)/g, '$1""');      // the text "??" as the name of an entry (a word a person writes for what is not known yet) is no sign
     for (const mark of NEWER) assert.doesNotMatch(code, mark, `${file} is written in what an older browser cannot read`);
   });
 }

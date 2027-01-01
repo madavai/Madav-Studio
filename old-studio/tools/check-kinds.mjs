@@ -10,7 +10,7 @@ let bad = 0; const check = (ok, name, said) => { console.log((ok ? "  ok    " : 
 const src = (...p) => fs.readFileSync(path.join(ROOT, ...p), "utf8"), page = src("templates", "shell.html"), signs = JSON.parse(/PORTAL\.SIGNS = (\{[^;]*\});/.exec(page)[1]);      // the app's one table of money signs, as the page hands it
 // the reader, the sources' rules and the sheet's own (how a figure is written in its form, how hours are read), as the page has them: the canvas last, which hands the sheet's rules what they read from
 globalThis.window = globalThis; globalThis.PORTAL = { theme: JSON.parse(src("themes", "house.json")), SIGNS: signs };
-["exact.js", "names-value-named-ordered.js", "names.js", "filters-filter-said-words.js", "filters.js", "profile-findings-facts-said.js", "profile.js", "ingest.js", "sources-columns-changes-headings.js", "sources.js", "cells-table-rules.js", "formula.js", "cells-app-alone.js", "cells.js"].forEach((f) => new Function(src("templates", f))());
+["exact.js", "names-value-named-ordered.js", "names.js", "filters-filter-said-words.js", "filters.js", "profile-findings-facts-said.js", "profile.js", "ingest-file-plain-values.js", "ingest.js", "sources-columns-changes-headings.js", "sources.js", "cells-table-rules.js", "formula.js", "cells-app-alone.js", "cells.js"].forEach((f) => new Function(src("templates", f))());
 new Function(execFileSync(process.env.PYTHON || "python3", ["-m", "engine.parts", "canvas.js"], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 27 }))();
 const P = globalThis.PORTAL, IN = P.ingest, S = P.sources;
 // a case's file as bytes: a text file's lines, or a workbook written from its rows
@@ -91,7 +91,7 @@ for (const fname of Object.keys(T.files)) {
     "hours made a grouping and set back are the four figures again, written as hours", J([tot(fg, "Hours"), col(fg, "Hours"), fg.forms, fg.words]));
   check(J(fg.forms[keyOf(fg, "Paid")]) === J(H.forms[pk]) && J(col(fg, "Paid")) === J(col(H, "Paid")) && J(tot(fg, "Paid")) === J(tot(H, "Paid")) && !fg.was, "money shown with two decimals over a third comes back with its two, every figure the same; nothing is kept of the way once it is a figure again", J([fg.forms, col(fg, "Paid"), fg.was]));
   // the rule of a column's form is the reader's own, one function: Column kinds writes none of its own
-  const code2 = src("templates", "ingest.js"), rule = code2.slice(code2.indexOf("  function pgRekind(d, kinds) {"), code2.indexOf("  function pgAdd(") > code2.indexOf("  function pgRekind(") ? code2.indexOf("  function pgAdd(") : undefined);
+  const code2 = src("templates", "ingest-file-plain-values.js") + "\n" + src("templates", "ingest.js"), rule = code2.slice(code2.indexOf("  function pgRekind(d, kinds) {"), code2.indexOf("  function pgAdd(") > code2.indexOf("  function pgRekind(") ? code2.indexOf("  function pgAdd(") : undefined);
   check((code2.match(/function figForm\(/g) || []).length === 1 && (code2.match(/figForm\(/g) || []).length === 3 && !/formIn/.test(code2) && !/kinds\.pct|least === most/.test(rule), "how a column writes its figures is one rule: the reader of a file and Column kinds both ask it");
 }
 // a Save and a newer file while the other kind stands (the second review: a dashboard said one "7" of 300 where the sheet said 007 and 7): the reader keeps the words as Column kinds does, so what the sheet says and what draws on it are the same, always

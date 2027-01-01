@@ -25,7 +25,7 @@ class KindStays(unittest.TestCase):
 
     def test_one_rule_in_one_place(self):
         with open(os.path.join(ROOT, "templates", "ingest.js"), encoding="utf-8") as f:
-            s = f.read()
+            s = f.read() + "".join(open(os.path.join(ROOT, "..", "packages", "ground-reading", "src", g), encoding="utf-8").read() for g in ("ingest-cells.ts", "ingest-figures.ts", "ingest-tables.ts", "ingest.ts"))
         self.assertEqual(s.count("data.kinds = nw.kinds"), 0, "a reading never replaces the kinds a person chose")
         self.assertEqual(s.count("pgChose(data, old, nw.kinds)"), 1)
         with open(os.path.join(ROOT, "templates", "shell", "documents.js"), encoding="utf-8") as f:

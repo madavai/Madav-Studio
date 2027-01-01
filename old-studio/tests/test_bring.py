@@ -39,9 +39,9 @@ class Bring(unittest.TestCase):
         self.assertIn("o.charts = d.charts", read("templates", "views", "sheet.js"))
 
     def test_nothing_is_left_out_by_itself(self):
-        src = read("templates", "ingest.js")
+        src = read("..", "packages", "ground-reading", "src", "ingest-tables.ts")
         start = src.index("function anyRead(")
-        body = src[start:src.index("function has(", start)]
+        body = src[start:]
         self.assertNotIn('why = "many"', body)
         self.assertNotIn('why = "same"', body)
         self.assertNotIn('"empty"; notes.left.push', body)

@@ -10,7 +10,7 @@ import { inflateRawSync } from "zlib";
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DIR = path.resolve(process.argv[2] || path.join(ROOT, "sample", "brenvo", "files"));
 globalThis.PORTAL = {};
-new Function(fs.readFileSync(path.join(ROOT, "templates", "ingest.js"), "utf8"))();
+new Function(fs.readFileSync(path.join(ROOT, "templates", "ingest-file-plain-values.js"), "utf8") + "\n" + fs.readFileSync(path.join(ROOT, "templates", "ingest.js"), "utf8"))();
 const IN = PORTAL.ingest;
 
 // what the requirement means: the month, the figures averaged, the figures added up, what is left out; every other column groups

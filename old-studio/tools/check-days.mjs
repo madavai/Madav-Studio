@@ -6,7 +6,7 @@ import { fileURLToPath } from "url";
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), ".."), C = JSON.parse(fs.readFileSync(path.join(ROOT, "tests", "days.json"), "utf8")), J = JSON.stringify;
 let bad = 0; const check = (ok, name, said) => { console.log((ok ? "  ok    " : "  FAIL  ") + name + (ok || !said ? "" : "  (" + said + ")")); if (!ok) bad++; };
 globalThis.PORTAL = {};
-new Function(fs.readFileSync(path.join(ROOT, "templates", "ingest.js"), "utf8"))();
+new Function(fs.readFileSync(path.join(ROOT, "templates", "ingest-file-plain-values.js"), "utf8") + "\n" + fs.readFileSync(path.join(ROOT, "templates", "ingest.js"), "utf8"))();
 const IN = PORTAL.ingest, bytes = (rows) => new TextEncoder().encode(rows.map((r) => r.join(";")).join("\n"));
 // a small file whose columns are given, read as any file is: each column's kind and its kept values
 const read = async (heads, cols) => {
