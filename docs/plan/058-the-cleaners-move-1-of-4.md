@@ -24,7 +24,7 @@ The move list:
    Put into `packages/ground-values/src/assist-cleaner-description.ts`.
 6. Take `old-studio/templates/board.for-ground-values.js`: cleaning and moving of cards. Step 42 cut it out of `board.js` (lines 28-69 of that file as it was read).
    Put into `packages/ground-values/src/board-cleaning-moving-cards.ts`.
-7. Take `old-studio/templates/brand.for-ground-values.js`: cleaner of drawings. Step 49 cut it out of `brand.js` (lines 1561-1695, 1727-1745 of that file as it was read).
+7. Take `old-studio/templates/brand.js`: what is left of it for this part, the emblem's rule and the cleaner of drawings. Step 49 left it there and made no file of its own for it (lines 217-350, 383-400 of that file as it is on 1 January 2027, after step 49).
    Put into `packages/ground-values/src/brand-cleaner-drawings.ts`.
 8. Take `old-studio/templates/callouts.js`, lines 22-42 (about 21 lines): what is kept of a note, and which notes have their point now.
    Put into `packages/ground-values/src/callouts-kept-note-notes.ts`.

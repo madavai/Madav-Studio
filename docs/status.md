@@ -13,8 +13,8 @@ It is for agents. The owner reads his own page, which takes "In one line" and "W
 
 ## In one line
 
-Stage 3, the ground is drawn out, is being built: 22 of its 35 moves are merged. The newest is step 50, the first move of Keeping, in two pull requests: what a person saves in the browser is in the new project. Step 49 is half in. Nothing a person sees has changed.
-The page weighs 6,340 KB before the first screen, under its limit of 6,430 KB. The full walk of 1 January did not pass, for two checks of its own that are behind and no fault of the app.
+Stage 3, the ground is drawn out, is being built: 23 of its 35 moves are merged. The newest is step 49, the last move of Reading a file: the reader of presentation files is in the new project. Step 51 has its first pull request in review. Nothing a person sees has changed.
+The page weighs 6,341 KB before the first screen, under its limit of 6,430 KB. The full walk of 1 January did not pass, for two checks of its own that are behind and no fault of the app.
 
 ## Which build
 
@@ -30,25 +30,19 @@ The chain of sessions: the sixth is at depth 5 of 8, its workers at 6. A seventh
 ## Merged
 
 - Stages 1 and 2, and stage 3 up to the first cut of the sheet: `docs/history/handover-the-move-2026-12-30-fourth.md` and the steps themselves. Stage 2 closed on the full walk of 29 December (run 52587241642 on `03caa9d`).
-- Stage 3, 22 of 35 moves, each with its reviewer's signature under "Tried" and its "Rows that stay" on its step: figures 1; Words 1 to 6; Counting 1 to 5 (the last: pull request 143, `f9a5d12`);
-  the sheet's own rules (three cuts); the switchboard; Keeping 1 (pull requests 154 and 158, `aff02f2` and `f09b975`); Reading a file 1 and 2 (pull request 145, `f0bfa3e`; pull requests 150 and 152, `d6441ba` and `1c58899`); 
+- Stage 3, 23 of 35 moves, each with its reviewer's signature under "Tried" and its "Rows that stay" on its step: figures 1; Words 1 to 6; Counting 1 to 5 (the last: pull request 143, `f9a5d12`);
+  the sheet's own rules (three cuts); the switchboard; Keeping 1 (pull requests 154 and 158, `aff02f2` and `f09b975`); Reading a file 1 to 3 (pull requests 145; 150 and 152; 155 and 160, the last `7d331a8`); 
   Formulas 1 to 3 (the engine: pull request 139, `88e369b`; the last: pull request 146, `2914be0`, the first merge of the sixth coordinator).
   The parts: `packages/ground-figures`, `ground-words`, `ground-counting`, `ground-sheet`, `ground-switchboard`, `ground-formulas`, `ground-reading`, `ground-keeping`. Their notes: `docs/reference/notes/`.
 - Beside the moves: the program of a move (step 300), strict made scripts (302), the rows that stayed and the helpers' counts on the owner's page (305, 307), the list of checks that hold less (306), 40 of them made whole (309), the made scripts shortened again (310, pull request 136, `a58b2f0`).
 - What each pull request of 31 December was, word for word as this page held it: `docs/history/handover-the-move-2026-12-31-fifth.md`.
-- On `main` now: `beforeAppKB` 6,339.8 of 6,430; 84 `cut` names, 77 thin lines (the owner's page says 68 until step 320 mends its count); 119 script files of 120 (a way to take one back: the first move of Formulas, "Tried"); one nudge of a slide 29,773 of 30,000; a scroll through data 83,392.
+- On `main` now: `beforeAppKB` 6,341.1 of 6,430; 84 `cut` names, 77 thin lines (the owner's page says 68 until step 320 mends its count); 119 script files of 120 (a way to take one back: the first move of Formulas, "Tried"); one nudge of a slide 29,773 of 30,000; a scroll through data 83,392.
 
 ## Running
 
-`main` is at `43f16f8` and these papers (the seventh merge of the sixth coordinator). Pull requests 160 (step 49) and 161 (step 51) are in review; the later one joins. Two workers run, each `claude-opus-5-6` at `xhigh`, each on ONE branch of its own, each told to send its plan in ten lines and wait.
+`main` is at `7d331a8` and these papers (the eighth merge of the sixth coordinator). Pull request 161 (step 51) is in review; both told to take `main` in. Two workers run, each `claude-opus-5-6` at `xhigh`, each on ONE branch of its own, each told to send its plan in ten lines and wait.
 The full walk on `main` at `1c58899` (run 53090164186, 1 January, 04:44 to about 05:05 UTC; decision 96) ended "This run did not pass"; told to the owner as it is. No line of it shows a fault of the app.
 
-- Step 49, the third move of Reading a file, into `packages/ground-reading`: brief `docs/briefs/049-reading-a-file-move-3-of-3.md`. Its first pull request, 155 (rows 3 to 6), merged on 1 January, 09:17 UTC as `f98b810`, signed for that part alone on the step.
-  The second, rows 1 and 2 (the reader of presentation files, `brand.js` and `deckread.js`, which move together): NEW worker `session_01R7sWULyZwXmhdko45FAu6j` since 09:18 UTC,
-  on `claude/step-49-reading-a-file-move-3-of-3-2`; told at 11:27 UTC to take `main` in and join. Plan accepted at 09:40 UTC and it cuts: one pull request, row 1 then row 2;
-  Pull request 160 reported built at 12:25 UTC on `5863fe1`; its reviewer: `session_01R7sWUKDoeNAcY5wwXUs6jv` (`claude-opus-5-6`, `xhigh`) since 12:25 UTC.
-  It says: 6,341.13 KB; 119 script files; nudge 29,773; `cut` names and the mark unchanged; no older check red, four hold less; `test_budgets` ran before its join with pull request 158.
-  An old fault it names, on `main` too, for the reviewer to show and then for the owner: a presentation file that says a very large number makes the page stand still.
 - Step 51, the second move of Keeping, into `packages/ground-keeping`: branch `claude/step-51-keeping-move-2-of-4`, brief `docs/briefs/051-keeping-move-2-of-4.md`. Worker `session_01R7sWUNmHpsrwLM2EUELF2X` since 1 January, 11:48 UTC.
   Plan accepted at 12:00 UTC and it cuts: THREE pull requests. This worker: rows 9, 8, 10 and 3 (pure rules). A new worker: the pure rules of rows 1, 4, 7 and 2. A third, alone and last: the pure bits of rows 5 and 6 (a person's slides).
   Pull request 161 reported built at 13:32 UTC on `b2eeeea`; its reviewer: `session_01R7sWUMCs9wAVpdgdhz1uKE` (`claude-opus-5-6`, `xhigh`) since 13:33 UTC.
@@ -60,7 +54,8 @@ The full walk on `main` at `1c58899` (run 53090164186, 1 January, 04:44 to about
 - **Every new coordinator reads `docs/reference/how-the-move-goes.md` first**: "The owner's rules for the move" and "What every coordinator of the move does". Then "Project rules" in `CLAUDE.md`, and decisions 82 to 94 in `docs/decisions.md`.
 - **How many workers at once** is the coordinator's to decide, up to five, whenever it is safe (decision 94): no move before the one it waits for is merged, no two workers in the same files. `CLAUDE.md` is not changed, for decision 89 neither: "Do not change anything in CLAUDE.md."
 - **After step 51**, as the "Waits for" allow: 52, 54 and 56 after 51; 58 (the cleaners) needs 49 and 56. `node tools/plan.mjs --next`.
-- **For the plan** (from the reviewer of pull request 155): row 6 of step 79 still names `sketch.for-object-chart.js`, never made; no step has a row for the rest of `pictures.js`, which reads and draws a picture.
+- **For the plan**: row 6 of step 79 still names `sketch.for-object-chart.js`, never made. No step has a row yet for: the rest of `pictures.js` (reads and draws a picture); what is left of `brand.js` for the shell (the company's names, words and colours, the object on the shared name);
+  the 19 lines of `deckread.js` that make the reader (step 105 takes two of its three askers). Row 3 of step 107 and row 7 of step 58 were put right on 1 January (`brand.js` itself, today's lines).
 - **Steps 49 and 50**: their rows in the plan were put right on 1 January with today's lines and no file made for another part's stretch; what was found stands in their briefs and on the steps. Both come in two pull requests.
 - **When a brief is written**: where a step's row names a file for another part's stretch (`*.for-*.js`) that was never made, the row is put right first, in the form `Take \`<the old file>\`: what is left of it, ...` (`node --test tools/move.test.mjs` holds the form).
   Done for `formula.js` (the first moves of Links and of Reading a file).
@@ -114,7 +109,8 @@ Handed over by `session_01R7sWUKkZaWXZGhYbZrJEDz`. What this page held before: `
 ### Faults found since the last handover
 
 - In the product, none that the move caused. Old faults written as steps for after the move: a workbook's named tables in two orders (step 315) and a cancelled reading that leaves its helper (step 316), found with step 48;
-  a pressed point behind since the year changed (step 317); unsaved typing offered back late (step 318); a first visit's own reload that takes half-typed words away (step 319); an older store that found no room and is not looked at again (step 321);
+  a pressed point behind since the year changed (step 317); unsaved typing offered back late (step 318); a first visit's own reload that takes half-typed words away (step 319); an older store that found no room and is not looked at again (step 321); 
+  a chart point numbered very high that makes the page stand still for half a minute (step 322);
   the note after a sort (step 293, now in `packages/ground-sheet/src/cells-app-alone.ts`); GitHub's check without its key (step 311);
   a controller worked out from others does not follow them on a dashboard (step 313) nor in a downloaded presentation (step 314), found by the worker of step 46, told to the owner on 31 December.
 - In the checks: two blocks of the full walk red since pull request 103 through the walk's own helper (step 312); one check that had gone blind (`test_frame`), mended with step 310.
