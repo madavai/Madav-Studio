@@ -15,7 +15,7 @@ The move list:
    Put into `packages/tool-hand-on/src/barplan-present-download-offer.ts`.
 2. Take `old-studio/templates/blocks.for-tool-hand-on.js`: file's plain shapes. Step 88 cut it out of `blocks.js` (lines 3720-3754 of that file as it was read).
    Put into `packages/tool-hand-on/src/blocks-file-plain-shapes.ts`.
-3. Take `old-studio/templates/brand.for-tool-hand-on.js`: a cover laid into a written file. Step 49 cut it out of `brand.js` (lines 1185-1255 of that file as it was read).
+3. Take `old-studio/templates/brand.js`: what is left of it for this part, a cover laid into a written file. Step 49 left it there and made no file of its own for it (lines 53-119 of that file as it is on 1 January 2027, after step 49).
    Put into `packages/tool-hand-on/src/brand-cover-laid-written.ts`.
 4. Take `old-studio/templates/canvas/tabletools.for-tool-hand-on.js`: files written. Step 77 cut it out of `tabletools.js` (lines 55-143 of that file as it was read).
    Put into `packages/tool-hand-on/src/tabletools-files-written.ts`.
