@@ -46,6 +46,7 @@ test('a join is the link and the mark of the joined source\'s rows, "" where the
   assert.equal(joined(() => {}), '[[{"id":"l1","a":"region","b":"area","to":"plan"},"zz99zz99"]]');
   assert.equal(joined((s) => { s.links[0].to = 'gone'; }), '[[{"id":"l1","a":"region","b":"area","to":"gone"},""]]'); assert.equal(joined((_, p) => { p.rows.v = 'short'; }), '[[{"id":"l1","a":"region","b":"area","to":"plan"},""]]');
   assert.equal(joined((_, p) => { p.rows = [[1]]; }, { mark: (rows) => (rows.length === 1 ? 'abc123' : '') }), '[[{"id":"l1","a":"region","b":"area","to":"plan"},"abc123"]]', 'rows that are read are asked of the store');
+  assert.equal(joined((_, p) => { p.rows = [[1]]; }, { mark: () => undefined }), '[[{"id":"l1","a":"region","b":"area","to":"plan"},null]]', 'a store that answers nothing at all: as the old lines had it');
   for (const none of [undefined, null, 'x', {}, []]) assert.equal(joined((s) => { s.links = none; }), '[]'); assert.equal(joined((s) => { s.links = [null, { to: 'plan' }]; }), '[[null,""],[{"to":"plan"},"zz99zz99"]]');
   const s = source(), made = (P: Raw): string => pageAnswersNamed(ask({ ledger: () => bare })).linesOf('dash', s, s, P)!.made; for (const P of [null, undefined, {}]) assert.ok(made(P).includes('"to":"plan"},""]]'), 'no page to ask');
 });
