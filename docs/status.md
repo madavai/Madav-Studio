@@ -13,8 +13,8 @@ It is for agents. The owner reads his own page, which takes "In one line" and "W
 
 ## In one line
 
-Stage 3, the ground is drawn out, is being built: 21 of its 35 moves are merged. Two more are half in: step 50, the first move of Keeping, whose small rows are merged, and step 49, whose first rows are in review. Nothing a person sees has changed.
-The page weighs 6,336 KB before the first screen, under its limit of 6,430 KB. The full walk of 1 January did not pass, for two checks of its own that are behind and no fault of the app.
+Stage 3, the ground is drawn out, is being built: 21 of its 35 moves are merged. Two more are half in, each with its first pull request merged: step 49, the last move of Reading a file, and step 50, the first move of Keeping. Nothing a person sees has changed.
+The page weighs 6,339 KB before the first screen, under its limit of 6,430 KB. The full walk of 1 January did not pass, for two checks of its own that are behind and no fault of the app.
 
 ## Which build
 
@@ -36,23 +36,19 @@ The chain of sessions: the sixth is at depth 5 of 8, its workers at 6. A seventh
   The parts: `packages/ground-figures`, `ground-words`, `ground-counting`, `ground-sheet`, `ground-switchboard`, `ground-formulas`, `ground-reading`, `ground-keeping`. Their notes: `docs/reference/notes/`.
 - Beside the moves: the program of a move (step 300), strict made scripts (302), the rows that stayed and the helpers' counts on the owner's page (305, 307), the list of checks that hold less (306), 40 of them made whole (309), the made scripts shortened again (310, pull request 136, `a58b2f0`).
 - What each pull request of 31 December was, word for word as this page held it: `docs/history/handover-the-move-2026-12-31-fifth.md`.
-- On `main` now: `beforeAppKB` 6,336.0 of 6,430; 82 `cut` names, 68 thin lines; 119 script files of 120 (a way to take one back: the first move of Formulas, "Tried"); one nudge of a slide 29,773 of 30,000; a scroll through data 83,392.
+- On `main` now: `beforeAppKB` 6,339.0 of 6,430; 84 `cut` names, 77 thin lines (the owner's page says 68 until step 320 mends its count); 119 script files of 120 (a way to take one back: the first move of Formulas, "Tried"); one nudge of a slide 29,773 of 30,000; a scroll through data 83,392.
 
 ## Running
 
-`main` is at `aff02f2` and these papers (the fifth merge of the sixth coordinator). Pull request 155 (step 49, rows 3 to 6) is in review;
-its worker and reviewer were told at 08:17 UTC to take `main` in and join. Two workers run, each `claude-opus-5-6` at `xhigh`, each on ONE branch of its own, each told to send its plan in ten lines and wait.
+`main` is at `f98b810` and these papers (the sixth merge of the sixth coordinator). No pull request is open, and no reviewer runs. Two workers run, each `claude-opus-5-6` at `xhigh`, each on ONE branch of its own, each told to send its plan in ten lines and wait.
 The full walk on `main` at `1c58899` (run 53090164186, 1 January, 04:44 to about 05:05 UTC; decision 96) ended "This run did not pass"; told to the owner as it is. No line of it shows a fault of the app.
 
-- Step 49, the third move of Reading a file, into `packages/ground-reading`: branch `claude/step-49-reading-a-file-move-3-of-3`, brief `docs/briefs/049-reading-a-file-move-3-of-3.md`.
-  Worker `session_01R7sWULt1LFAxDzu9Xx93xB` since 1 January, 05:41 UTC. Plan accepted at 05:46 UTC and it cuts: two pull requests; this worker builds rows 3 to 6, and a NEW worker rows 1 and 2 (the presentation reader) when the first is merged.
-  By the coordinator's word: colours are handed in by the old line under a name; the file's number format stays and `nfBook` is handed in; the order of `sheetbook.js` inside the canvas is NOT changed: eleven thin lines instead, written for the move that takes `tabletools.js`;
-  rows 3 and 5 join `cells-table-rules.js`, so the mark changes once and no name joins `RULED`; rows 4 and 6 stand in their own tags; no script file added, two new `cut` names.
-  Pull request 155 reported built at 07:24 UTC on `18f307c`; its reviewer: `session_01R7sWULXJe7Dpu4bLsdkoSD` (`claude-opus-5-6`, `xhigh`) since 07:25 UTC.
-  It says: 6,333.2 KB; 119 script files; nudge 29,773; `cut` names 77 to 79; thin lines 68 and nine more that the owner's page does not count (the reviewer says why);
-  a presentation's file carries `sketch.js` today, so its made script too; 6 older checks red, 5 hold less; `test_budgets` not run to its end by the worker.
+- Step 49, the third move of Reading a file, into `packages/ground-reading`: brief `docs/briefs/049-reading-a-file-move-3-of-3.md`. Its first pull request, 155 (rows 3 to 6), merged on 1 January, 09:17 UTC as `f98b810`, signed for that part alone on the step.
+  The second, rows 1 and 2 (the reader of presentation files, `brand.js` and `deckread.js`, which move together): NEW worker `session_01R7sWULyZwXmhdko45FAu6j` since 09:18 UTC, on `claude/step-49-reading-a-file-move-3-of-3-2`; it owes its plan.
+  Accepted already: colours handed in under a name; the order of every script stays, lines that hand on instead; the emblem's rule and what needs the page stay in `brand.js`; no script file added; it stops before 6,352 KB; one kept question more for a workbook with single quotes.
 - Step 50, the first move of Keeping, the new part `packages/ground-keeping`: brief `docs/briefs/050-keeping-move-1-of-4.md`. Its first pull request, 154 (the small rows), merged on 1 January, 08:17 UTC as `aff02f2`, signed for that part alone on the step.
-  The second, row 9 (the browser's store and unsaved typing in `ingest.js`): NEW worker `session_01R7sWUMLrMy49imRif5PtUZ` since 08:18 UTC, on `claude/step-50-keeping-move-1-of-4-2`; it sends only what differs from the accepted plan, then cuts.
+  The second, row 9 (the browser's store and unsaved typing in `ingest.js`): NEW worker `session_01R7sWUMLrMy49imRif5PtUZ` since 08:18 UTC, on `claude/step-50-keeping-move-1-of-4-2`; nothing differed from the accepted plan and it cuts since 08:30 UTC;
+  told at 09:17 UTC to take `main` in and join (the mark of the rules is `8073108238` now). It expects +0.8 KB and about 8 older checks of one kind.
   Accepted: one maker in the part, the members of `PORTAL.ingest` taken back in their old places, joined to the made script `ingest-file-plain-values.js`; no script file added; it stops before 6,350 KB. It carries the old fault of unsaved typing offered back late exactly as it is.
 - A second pull request of a step always comes from a NEW worker session on a branch of its own: the lock of one step a session (`tools/one-step.mjs`) refuses the first worker every branch once its pull request is merged.
 
@@ -61,6 +57,7 @@ The full walk on `main` at `1c58899` (run 53090164186, 1 January, 04:44 to about
 - **Every new coordinator reads `docs/reference/how-the-move-goes.md` first**: "The owner's rules for the move" and "What every coordinator of the move does". Then "Project rules" in `CLAUDE.md`, and decisions 82 to 94 in `docs/decisions.md`.
 - **How many workers at once** is the coordinator's to decide, up to five, whenever it is safe (decision 94): no move before the one it waits for is merged, no two workers in the same files. `CLAUDE.md` is not changed, for decision 89 neither: "Do not change anything in CLAUDE.md."
 - **After steps 49 and 50**, as the "Waits for" allow: 51 after 50; 52, 54 and 56 after 51; 58 (the cleaners) needs 49 and 56. `node tools/plan.mjs --next`.
+- **For the plan** (from the reviewer of pull request 155): row 6 of step 79 still names `sketch.for-object-chart.js`, never made; no step has a row for the rest of `pictures.js`, which reads and draws a picture.
 - **Steps 49 and 50**: their rows in the plan were put right on 1 January with today's lines and no file made for another part's stretch; what was found stands in their briefs and on the steps. Both come in two pull requests.
 - **When a brief is written**: where a step's row names a file for another part's stretch (`*.for-*.js`) that was never made, the row is put right first, in the form `Take \`<the old file>\`: what is left of it, ...` (`node --test tools/move.test.mjs` holds the form).
   Done for `formula.js` (the first moves of Links and of Reading a file).
