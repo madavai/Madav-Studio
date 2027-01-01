@@ -51,11 +51,9 @@ The full walk on `main` at `1c58899` (run 53090164186, 1 January, 04:44 to about
   Accepted already: colours handed in under a name; the order of every script stays, lines that hand on instead; the emblem's rule and what needs the page stay in `brand.js`; no script file added; it stops before 6,352 KB; one kept question more for a workbook with single quotes.
 - Step 50, the first move of Keeping, the new part `packages/ground-keeping`: brief `docs/briefs/050-keeping-move-1-of-4.md`. Its first pull request, 154 (the small rows), merged on 1 January, 08:17 UTC as `aff02f2`, signed for that part alone on the step.
   The second, row 9 (the browser's store and unsaved typing in `ingest.js`): NEW worker `session_01R7sWUMLrMy49imRif5PtUZ` since 08:18 UTC, on `claude/step-50-keeping-move-1-of-4-2`; nothing differed from the accepted plan and it cuts since 08:30 UTC;
-  told at 09:17 UTC to take `main` in and join (the mark of the rules is `8073108238` now). It expects +0.8 KB and about 8 older checks of one kind.
   Pull request 158 reported built at 10:13 UTC on `d00c987`; its reviewer: `session_01R7sWUJQ4G2cF2m2uEkYw3K` (`claude-opus-5-6`, `xhigh`) since 10:13 UTC.
   It says: 6,339.8 KB; 119 script files; nudge 29,773; the mark `8073108238` to `848ead6167`; the gate red until decided (9 old programs, 6 unit files with `test_budgets` among them, 16 tests of another part's `the-page.ts`); 7 unit files hold less.
   One more old fault it names, for the reviewer to show: an older store that finds no room is not looked at again, on `main` too.
-  Accepted: one maker in the part, the members of `PORTAL.ingest` taken back in their old places, joined to the made script `ingest-file-plain-values.js`; no script file added; it stops before 6,350 KB. It carries the old fault of unsaved typing offered back late exactly as it is.
 - A second pull request of a step always comes from a NEW worker session on a branch of its own: the lock of one step a session (`tools/one-step.mjs`) refuses the first worker every branch once its pull request is merged.
 
 ## What comes next
@@ -129,7 +127,13 @@ Handed over by `session_01R7sWUKkZaWXZGhYbZrJEDz`. What this page held before: `
 
 ## Waiting for the owner
 
-None.
+### When is the count of helper lines on your page mended (step 320)?
+
+Your page says 68 thin lines and 77 is true: nine that hand on are not seen by the counting program. Asked twice on 1 January; both times the question was closed by a restart before an answer.
+
+- **With step 312 and step 317, at the end of stage 3** (recommended). For: one worker and one reviewer mend the three small tool faults together, and the moves are not interrupted. Against: until then the page shows 68.
+- **Now**. For: the page is true within hours. Against: a worker and a reviewer beside the moves, on the program that makes the page.
+- **After the whole move**. For: your rule for faults found on the way. Against: the count stays too low the whole way; it can never read zero too early.
 
 ## Questions waiting for their step
 
