@@ -40,7 +40,7 @@ The chain of sessions: the sixth is at depth 5 of 8, its workers at 6. A seventh
 
 ## Running
 
-`main` is at `f98b810` and these papers (the sixth merge of the sixth coordinator). No pull request is open, and no reviewer runs. Two workers run, each `claude-opus-5-6` at `xhigh`, each on ONE branch of its own, each told to send its plan in ten lines and wait.
+`main` is at `f98b810` and these papers (the sixth merge of the sixth coordinator). Pull request 158 (step 50, row 9) is in review. Two workers run, each `claude-opus-5-6` at `xhigh`, each on ONE branch of its own, each told to send its plan in ten lines and wait.
 The full walk on `main` at `1c58899` (run 53090164186, 1 January, 04:44 to about 05:05 UTC; decision 96) ended "This run did not pass"; told to the owner as it is. No line of it shows a fault of the app.
 
 - Step 49, the third move of Reading a file, into `packages/ground-reading`: brief `docs/briefs/049-reading-a-file-move-3-of-3.md`. Its first pull request, 155 (rows 3 to 6), merged on 1 January, 09:17 UTC as `f98b810`, signed for that part alone on the step.
@@ -52,6 +52,9 @@ The full walk on `main` at `1c58899` (run 53090164186, 1 January, 04:44 to about
 - Step 50, the first move of Keeping, the new part `packages/ground-keeping`: brief `docs/briefs/050-keeping-move-1-of-4.md`. Its first pull request, 154 (the small rows), merged on 1 January, 08:17 UTC as `aff02f2`, signed for that part alone on the step.
   The second, row 9 (the browser's store and unsaved typing in `ingest.js`): NEW worker `session_01R7sWUMLrMy49imRif5PtUZ` since 08:18 UTC, on `claude/step-50-keeping-move-1-of-4-2`; nothing differed from the accepted plan and it cuts since 08:30 UTC;
   told at 09:17 UTC to take `main` in and join (the mark of the rules is `8073108238` now). It expects +0.8 KB and about 8 older checks of one kind.
+  Pull request 158 reported built at 10:13 UTC on `d00c987`; its reviewer: `session_01R7sWUJQ4G2cF2m2uEkYw3K` (`claude-opus-5-6`, `xhigh`) since 10:13 UTC.
+  It says: 6,339.8 KB; 119 script files; nudge 29,773; the mark `8073108238` to `848ead6167`; the gate red until decided (9 old programs, 6 unit files with `test_budgets` among them, 16 tests of another part's `the-page.ts`); 7 unit files hold less.
+  One more old fault it names, for the reviewer to show: an older store that finds no room is not looked at again, on `main` too.
   Accepted: one maker in the part, the members of `PORTAL.ingest` taken back in their old places, joined to the made script `ingest-file-plain-values.js`; no script file added; it stops before 6,350 KB. It carries the old fault of unsaved typing offered back late exactly as it is.
 - A second pull request of a step always comes from a NEW worker session on a branch of its own: the lock of one step a session (`tools/one-step.mjs`) refuses the first worker every branch once its pull request is merged.
 
