@@ -51,6 +51,9 @@ One worker, `claude-opus-5-6` at `xhigh`, told to send its plan in ten lines and
   The first pull request, 150 (the rules of reading: 291 names, `ingest.js` 3,809 to 1,879 lines), merged on 1 January, 01:19 UTC, signed for that part alone on step 48.
   The second, reading in parts and the background, is the same worker's, on `claude/step-48-reading-a-file-move-2-of-3-2`, told to start at 01:20 UTC; `mapped`, `JOBS`, `job` and `cellNames` go with it. It gets a new reviewer.
   For that review: `check-tablepressed` line 82 says nothing if it no longer finds its line.
+  At 01:52 UTC the lock of one step a session (`tools/one-step.mjs`) refused the worker's commit on the branch ending in `-2`: nothing was committed or pushed, the cut stood in its folder alone. The coordinator's word at 01:53 UTC:
+  the second part goes on the worker's OWN branch, with `main` taken in by a plain merge and no force, and the second pull request is opened from it; if the lock refuses there too, a new worker session builds it and gets the first one's programs as text.
+  The worker has been compacted once.
   Conditions: it tries the background reader first and stops if it does not work as read; it stops before one nudge passes 29,773, a script file is added, or the page passes 6,340 KB. It expects 40 to 55 older checks to need a line.
 
 ## What comes next
@@ -119,6 +122,8 @@ Handed over by `session_01R7sWUKkZaWXZGhYbZrJEDz`. What this page held before: `
   a controller worked out from others does not follow them on a dashboard (step 313) nor in a downloaded presentation (step 314), found by the worker of step 46, told to the owner on 31 December.
 - In the checks: two blocks of the full walk red since pull request 103 through the walk's own helper (step 312); one check that had gone blind (`test_frame`), mended with step 310.
 - The page's weight grew unseen by 230 KB over stage 3 until an older check turned red; mended by step 310. The engine was first handed the whole shared name, which hid what it asks; found by its second worker and mended before its pull request.
+- The sixth coordinator's own, 1 January: it told the worker of step 48 to build its second pull request on a second branch, which the lock of one step a session refuses; the worker stopped and asked, about half an hour of its work had to be laid again.
+  A second pull request of one step comes from the worker's own branch, or from a new worker: the fifth coordinator's engine went the second way.
 - In this session, the coordinator's own: it paused workers clumsily on 30 December and told the owner one "looked stopped" from a stale time; it committed the status file several times while its shape check was red;
   on 31 December it pushed papers twice that were not ready (a plan's row a program could not read; papers without the newest `main`), about forty minutes lost; it told the owner the engine would add about 90 KB where it added 46, and corrected it;
   it read "three for now" as a wish to change `CLAUDE.md` and was corrected by him: "Do not change anything in CLAUDE.md."
