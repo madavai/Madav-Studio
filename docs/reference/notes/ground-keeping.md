@@ -96,3 +96,6 @@ For steps 51 to 53. Its first pull request moved the small rows, its second the 
 
 About an hour and a half in one session, 1 January 2027, by its clock. The seven pieces stood, carried, compared and with their tests, a quarter of an hour after the word to cut.
 The rest was the proof in a browser, one round of the old check programs on each side (half an hour each, two programs at once), and the walk's twelve blocks.
+
+Row 9: about two hours and a half in one session, 1 January 2027, by its clock. The store stood, carried and compared, after three quarters of an hour. The stories and tests took another half an hour, the browser a third one.
+The rest was two rounds of the old check programs on each build: the first was thrown away, for `main` had moved meanwhile. What would have been quicker: to take `main` in just before the round, and not hours before it.
