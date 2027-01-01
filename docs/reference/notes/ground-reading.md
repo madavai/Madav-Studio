@@ -147,3 +147,20 @@ What is left of `ingest.js` (1,592 lines) is no piece of this part any more: val
 - **A reader made for a test hands in the page's things too**: `test/the-page.ts` has a worker, a clock and addresses without a browser. Its clock stands still until a test winds it.
 - **`STOP`, `CACHE`, `W`, `LINE` and the others are one reader's**: two readers made in one page would each have a line and a worker of their own. The app makes one.
 - **The two ways of reading are two sets of lines** (`delimited` and `lines`, `decode` and `textParts`, the workbook whole and `xlsxParts`): a rule changed in one is changed in both. `old-studio/tools/check-parts.mjs` holds them together.
+
+### How it was proved
+
+- **A box that notes every call is worth more than answers alone.** The worker, its address, the timers, the clock and the file itself were stand-ins that wrote down each call; old and new wrote the same list, in the same order, for 143 stories. Run `main` twice first: what differs from itself (one story did) is the box's own clock.
+- **A downloaded dashboard opened empty and was "the same" on both builds.** It was asked for by a call (`saveHtml`) that takes slides. A dashboard's file comes the way a person gets it: `#portal-save`, `#dl-as-html`, `#dl-go`, with the dashboard open. Count the tiles in it, and look at the picture.
+- A break that makes a reading go round for ever eats the memory of the machine: give each broken reader a limit of time and of room. A stand-in for the worker waits on its own clock, never on real milliseconds.
+- Nothing heavy beside two rounds of the old checks: with a browser and a third round beside them the load was 28 on four processors, a page was closed for want of memory and `check-membernames` was red on its time limit. Each was right alone.
+
+### Which old checks need what
+
+- **No check program needed a line**: each that reads the reader's lines already reads `ingest.ts` (`reader(ROOT)`) or both scripts of the page (`asPage`).
+- **Red**: `tests/test_srctabs.py` (it counts who asks `beside`), `tests/test_budgets.py` (it looks for the count of a text read here, `didPart("readHere")`, in `ingest.js` alone).
+- **Right, and holding less until `ingest.ts` is in their list of files**: `test_kinds.py`, `test_merged.py`, `test_twice.py`, and two more places of `test_srctabs.py`. They were found by planting in a moved line what each forbids.
+
+### The time it took
+
+About an hour and a half in this session, 1 January 2027, by its clock, beside what the first worker had made. The cut stood, carried and compared, after ten minutes; the rest was waiting for rounds, which ran too many at once at first.
