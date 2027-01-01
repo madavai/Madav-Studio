@@ -94,5 +94,6 @@ export function asked(S: Any, D: Any, calls: string[]): Record<string, (...given
     small: (t) => [K.rels(t), K.relsOf(t), K.attr(t, 'Id'), K.target('ppt/slides/a.xml', `<Relationship Target="${t}"/>`), K.b64(new TextEncoder().encode(t))],
     rest: (b, full) => { const o = S.rest(Uint8Array.from(atob(b), (c) => c.charCodeAt(0)), full); return [o.length, text.decode(o)]; },      // what can be read of a packed part, as the packer gave it in letters
     form: (t, w, h) => D.freeOf(K.parse(named(t)).kids[0], w, h),
+    doors: (names) => names.map((n: string) => K.Reader.prototype[n]()),      // what the second reader puts an answer of its own in place of: here each gives nothing
   };
 }
