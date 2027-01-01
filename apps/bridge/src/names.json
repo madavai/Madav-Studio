@@ -1,6 +1,6 @@
 {
   "what": "The names the old Studio's scripts hang on the shared name PORTAL. Made by node tools/bridge.mjs --write, never by hand.",
-  "count": {"names":601,"asked":601,"byName":592},
+  "count": {"names":604,"asked":604,"byName":595},
   "walks": ["workspace.js"],
   "unread": [],
   "names": {
@@ -80,6 +80,7 @@
     "cutDeckinTextWebPage": {"offers":[],"moved":["deckin-text-web-page.js"],"asks":["deckin.js"]},
     "cutDeckreadSentencesLeftOut": {"offers":[],"moved":["deckread-sentences-left-out.js"],"asks":["deckread.js"]},
     "cutDiveGroupingComesNext": {"offers":[],"moved":["dive-grouping-comes-next.js"],"asks":["dive.js"]},
+    "cutDriveSavedCopyParts": {"offers":[],"moved":["drive-saved-copy-parts.js"],"asks":["drive.js"]},
     "cutDyesColourNameShade": {"offers":[],"moved":["dyes-colour-name-shade.js"],"asks":["dyes.js"]},
     "cutDyesSentencesThreeLanguages": {"offers":[],"moved":["dyes-sentences-three-languages.js"],"asks":["dyes.js"]},
     "cutEditorTabletoolsFormulaTypedSaid": {"offers":[],"moved":["editor-tabletools-formula-typed-said.js"],"asks":["editor/tabletools.js"]},
@@ -98,6 +99,7 @@
     "cutHomeplanWrittenFigureRead": {"offers":[],"moved":["homeplan-written-figure-read.js"],"asks":["homeplan.js"]},
     "cutIngestFilePlainValues": {"offers":[],"moved":["ingest-file-plain-values.js"],"asks":["ingest.js"]},
     "cutJudgeRuleSentenceRead": {"offers":[],"moved":["judge-rule-sentence-read.js"],"asks":["judge.js"]},
+    "cutKeepingAppAlone": {"offers":[],"moved":["keeping-app-alone.js"],"asks":["assist.js","collect.js","icons.js","ideabox.js"]},
     "cutKpihostWords": {"offers":[],"moved":["views/lib/kpihost-words.js"],"asks":["views/lib/kpihost.js"]},
     "cutLanguages": {"offers":[],"moved":["shell/languages.js"],"asks":["shell-words.js"]},
     "cutLivingFiguresReadWorked": {"offers":[],"moved":["living-figures-read-worked.js"],"asks":["living.js"]},
@@ -115,6 +117,7 @@
     "cutRegisterDescriptions": {"offers":[],"moved":["register-descriptions.js"],"asks":["register.js"]},
     "cutRegisterJsonSentencePatternsNames": {"offers":[],"moved":["register-json-sentence-patterns-names.js"],"asks":["register.js"]},
     "cutRemarkLargestRiserFell": {"offers":[],"moved":["remark-largest-riser-fell.js"],"asks":["remark.js"]},
+    "cutSendtoOldMoved": {"offers":[],"moved":["sendto-old-moved.js"],"asks":["sendto.js"]},
     "cutSheetJoinedSource": {"offers":[],"moved":["views/lib/sheet-joined-source.js"],"asks":["views/sheet.js"]},
     "cutSheetfaceColumnFormulaWorked": {"offers":[],"moved":["sheetface-column-formula-worked.js"],"asks":["sheetface.js"]},
     "cutShellSpeakRules": {"offers":[],"moved":["shell-speak-rules.js"],"asks":["shell/speak.js"]},

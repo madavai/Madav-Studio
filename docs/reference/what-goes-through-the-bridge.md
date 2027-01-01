@@ -5,9 +5,9 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 
 ## The count
 
-- **601 names** hang on the shared name.
-- **601 are still asked for** by an old script: 592 by their own name, 9 because the name they hang under is. This is what shrinks as the parts move.
-- 505 are still offered by an old script, 90 have moved. Of those that moved, **90 go through the bridge today**.
+- **604 names** hang on the shared name.
+- **604 are still asked for** by an old script: 595 by their own name, 9 because the name they hang under is. This is what shrinks as the parts move.
+- 505 are still offered by an old script, 93 have moved. Of those that moved, **93 go through the bridge today**.
 - 6 are offered by no script: the old page builder or a check writes them.
 
 ## How to read it
@@ -100,6 +100,7 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 | `cutDeckinTextWebPage` | moved, was `deckin-text-web-page.js` | 2: `deckin.js`, `workspace.js` |
 | `cutDeckreadSentencesLeftOut` | moved, was `deckread-sentences-left-out.js` | 2: `deckread.js`, `workspace.js` |
 | `cutDiveGroupingComesNext` | moved, was `dive-grouping-comes-next.js` | 2: `dive.js`, `workspace.js` |
+| `cutDriveSavedCopyParts` | moved, was `drive-saved-copy-parts.js` | 2: `drive.js`, `workspace.js` |
 | `cutDyesColourNameShade` | moved, was `dyes-colour-name-shade.js` | 2: `dyes.js`, `workspace.js` |
 | `cutDyesSentencesThreeLanguages` | moved, was `dyes-sentences-three-languages.js` | 2: `dyes.js`, `workspace.js` |
 | `cutEditorTabletoolsFormulaTypedSaid` | moved, was `editor-tabletools-formula-typed-said.js` | 2: `editor/tabletools.js`, `workspace.js` |
@@ -118,6 +119,7 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 | `cutHomeplanWrittenFigureRead` | moved, was `homeplan-written-figure-read.js` | 2: `homeplan.js`, `workspace.js` |
 | `cutIngestFilePlainValues` | moved, was `ingest-file-plain-values.js` | 2: `ingest.js`, `workspace.js` |
 | `cutJudgeRuleSentenceRead` | moved, was `judge-rule-sentence-read.js` | 2: `judge.js`, `workspace.js` |
+| `cutKeepingAppAlone` | moved, was `keeping-app-alone.js` | 5: `assist.js`, `collect.js`, `icons.js` and 2 more |
 | `cutKpihostWords` | moved, was `views/lib/kpihost-words.js` | 2: `views/lib/kpihost.js`, `workspace.js` |
 | `cutLanguages` | moved, was `shell/languages.js` | 2: `shell-words.js`, `workspace.js` |
 | `cutLivingFiguresReadWorked` | moved, was `living-figures-read-worked.js` | 2: `living.js`, `workspace.js` |
@@ -135,6 +137,7 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 | `cutRegisterDescriptions` | moved, was `register-descriptions.js` | 2: `register.js`, `workspace.js` |
 | `cutRegisterJsonSentencePatternsNames` | moved, was `register-json-sentence-patterns-names.js` | 2: `register.js`, `workspace.js` |
 | `cutRemarkLargestRiserFell` | moved, was `remark-largest-riser-fell.js` | 2: `remark.js`, `workspace.js` |
+| `cutSendtoOldMoved` | moved, was `sendto-old-moved.js` | 2: `sendto.js`, `workspace.js` |
 | `cutSheetJoinedSource` | moved, was `views/lib/sheet-joined-source.js` | 2: `views/sheet.js`, `workspace.js` |
 | `cutSheetfaceColumnFormulaWorked` | moved, was `sheetface-column-formula-worked.js` | 2: `sheetface.js`, `workspace.js` |
 | `cutShellSpeakRules` | moved, was `shell-speak-rules.js` | 2: `shell/speak.js`, `workspace.js` |

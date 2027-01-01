@@ -1,4 +1,47 @@
 
+(function(){"use strict";var a=function(a){return(typeof a==="object"||typeof a==="function")&&a!==null};function c(i,h,b){if(!a(i))throw new Error("The bridge (".concat(b.from,"): the old shared name is not there."));var f=Object.keys(h);for(var c=0;c<f.length;c+=1){var name=f[c];if(!b.carried.includes(name)&&!b.dropped.includes(name)){throw new Error("The bridge (".concat(b.from,'): "').concat(name,'" is not on the list of what existed. The bridge only carries what existed: nothing new is written against it.'));}}
+var g=b.carried.slice().sort(function(a,b){return a.split(".").length-b.split(".").length||(a<b?-1:a>b?1:0)});for(var e=0;e<g.length;e+=1)d(i,h,b,g[e]);}
+function d(i,g,f,name){if(!Object.prototype.hasOwnProperty.call(g,name)||g[name]===void 0){throw new Error("The bridge (".concat(f.from,'): "').concat(name,'" is still asked for by an old script, and the moved part does not offer it.'));}
+var c=name.split(".");var h=c.pop();var d=i;for(var b=0;b<c.length;b+=1){var e=d[c[b]];if(!a(e)&&f.where.includes(name))return;if(!a(e)){throw new Error("The bridge (".concat(f.from,'): "').concat(name,'" cannot be hung, because "').concat(c.slice(0,b+1).join("."),'" is not there yet. What offers it must stand earlier in the page.'));}
+d=e;}
+d[h]=g[name];}
+function h(d){var a="portal.assist",c=30,e=40;function b(){try{var b=JSON.parse(d.small().getItem(a)||"null");return b&&typeof b==="object"&&b.docs&&typeof b.docs==="object"?b:{v:1,docs:{}};}catch(a){return{v:1,docs:{}};}}
+function g(c){var a=b().docs[c];return Array.isArray(a)?a.filter(function(a){return a&&(a.who==="me"||a.who==="ai")&&(typeof a.text==="string"||a.card);}):[];}
+function f(i,h){var f=b();f.v=1;if(h&&h.length)f.docs[i]=h.slice(-e);else delete f.docs[i];var g=Object.keys(f.docs);if(g.length>c)g.map(function(b){var a=f.docs[b];return[b,(a[a.length-1]||{}).at||""];}).sort(function(a,b){return a[1]<b[1]?-1:1;}).slice(0,g.length-c).forEach(function(a){delete f.docs[a[0]];});try{if(Object.keys(f.docs).length)d.small().setItem(a,JSON.stringify(f));else d.small().removeItem(a);}catch(a){}}
+return{store:b,talkOf:g,keepTalk:f};}
+function b(b){var c="portal.basket";var d=null,a=null,e=null;function g(){var f="";try{f=b.small().getItem(c)||"";}catch(a){f="";}
+if(f===d&&a)return{list:a.list.slice(),keep:a.keep};try{a=b.clean(f?JSON.parse(f):null);}catch(c){a=b.clean(null);}
+d=f;e={};a.list.forEach(function(a){e[b.sig(a)]=1;});return{list:a.list.slice(),keep:a.keep};}
+function f(){var e="";try{e=b.small().getItem(c)||"";}catch(a){e="";}
+if(!e)return 0;if(e!==d||!a)g();return a.list.length;}
+function h(c){if(!f())return false;var a=b.one(c);return!!a&&!!e[b.sig(a)];}
+function i(d){var a=b.clean(d);try{if(a.list.length||a.keep)b.small().setItem(c,JSON.stringify(a));else b.small().removeItem(c);}catch(a){return false;}
+try{b.told();}catch(a){}
+return true;}
+return{KEY:c,read:g,count:f,holds:h,keep:i};}
+function g(a){var b="portal.icons-own",c=60,j=/^[uy]-[a-z0-9]+(?:-[a-z0-9]+)*$/,k=/^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+\/=]+$/,i=/^[MLCZ0-9 .-]+$/;function d(a,b){return typeof a==="string"?a.replace(/[\u0000-\u001f<>]+/g," ").replace(/\s+/g," ").trim().slice(0,b):"";}
+function e(b){if(!b||typeof b!=="object"||typeof b.n!=="string"||b.n.length>a.longest||!j.test(b.n))return null;var c={n:b.n,t:d(b.t,60)||"My icon"};if(typeof b.src==="string"){if(b.src.length>3e5||!k.test(b.src))return null;c.src=b.src;return c;}
+if(!Array.isArray(b.s))return null;var e=0;c.s=b.s.slice(0,200).filter(function(a){return Array.isArray(a)&&(a[0]===0||a[0]===1)&&typeof a[1]==="string"&&a[1].length<=6e4&&i.test(a[1])&&(e+=a[1].length)<=12e4;}).map(function(a){return[a[0],a[1]];});return c.s.length?c:null;}
+function h(a){return a&&a.n.charAt(0)==="u";}
+function f(){try{var d=JSON.parse(a.small().getItem(b)||"{}");return(Array.isArray(d.list)?d.list:[]).map(e).filter(h).slice(0,c);}catch(a){return[];}}
+function n(a){return{v:1,list:(a&&Array.isArray(a.list)?a.list:[]).map(e).filter(h).slice(0,c)};}
+function g(c){try{a.small().setItem(b,JSON.stringify({v:1,list:c}));return true;}catch(a){return false;}}
+function m(h,i){var b=f(),c=b.filter(function(a){return a.n===h;})[0],e=d(i,60);if(!c||!e)return false;c.t=e;g(b);a.again();return true;}
+function l(d){var c=f(),b=c.filter(function(a){return a.n!==d;});if(b.length===c.length)return false;g(b);a.again();return true;}
+return{KEY:b,MOST:c,oneLine:d,clean:e,list:f,rule:n,put:g,named:m,dropped:l};}
+function e(b){var f="portal.ideas",d="portal.ideas.made",a=null,e={};function c(){if(a)return a;var c={};try{c=JSON.parse(b.small().getItem(f)||"{}");}catch(a){c={};}
+a=b.rules.cleanKept(c);return a;}
+function h(){try{b.small().setItem(f,JSON.stringify(a));}catch(a){}}
+function g(){try{var a=JSON.parse(b.visit().getItem(d)||"[]");return Array.isArray(a)?a.filter(function(a){return typeof a==="string";}).slice(0,40):[];}catch(a){return[];}}
+function i(c){var a=g();if(a.indexOf(c)<0)a.push(String(c));try{b.visit().setItem(d,JSON.stringify(a));}catch(a){}
+delete e[c];}
+function k(i,o){var j=(o||[]).map(String),m=j.join(","),f=g(),k=j.length>0&&f.indexOf(i)>=0;if(!k&&e[i]===m)return;e[i]=m;var n=JSON.stringify(a||c()),l=b.rules.meet(a,i,j,k?"made":"");if(k){f.splice(f.indexOf(i),1);try{b.visit().setItem(d,JSON.stringify(f));}catch(a){}}
+if(JSON.stringify(l)!==n){a=l;h();}}
+function m(e,d){return b.rules.stateOf(a||c(),e,d);}
+function j(e,d,f){a=b.rules.mark(a||c(),e,d,f);h();}
+function l(f,d,e){return b.rules.shown(a||c(),f,d,e);}
+return{made:i,meet:k,state:m,mark:j,shown:l};}
+var f={cutKeepingAppAlone:{talkKept:h,basketKept:b,ownIcons:g,ideasLookedAt:e}};c(typeof window!=="undefined"?window.PORTAL=window.PORTAL||{}:globalThis.PORTAL=globalThis.PORTAL||{},f,{"from":"apps/bridge/src/carried/keeping-app-alone.ts","carried":["cutKeepingAppAlone"],"dropped":[],"where":[]});})();
 (function(u){"use strict";var v=u.PORTAL=u.PORTAL||{},a=Object.prototype.hasOwnProperty;function b(a){return!!a&&typeof a==="object"&&!Array.isArray(a);}
 function c(a,b){if(a===b)return true;if(a===undefined||b===undefined)return false;var c=JSON.stringify(a),d=JSON.stringify(b);return c===d||(c.length===d.length&&l(a,b));}
 function l(c,b){if(c===b)return true;if(typeof c!=="object"||typeof b!=="object"||!c||!b)return JSON.stringify(c)===JSON.stringify(b);var a,e=0,d=0;if(Array.isArray(c)){if(!Array.isArray(b)||c.length!==b.length)return false;for(a=0;a<c.length;a++)if(c[a]!==b[a]&&!l(c[a],b[a]))return false;return true;}

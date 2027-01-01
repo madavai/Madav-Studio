@@ -7,7 +7,7 @@ import fs from "node:fs"; import path from "node:path"; import vm from "node:vm"
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const ctx = { window: {} }; vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(path.join(ROOT, "templates", "watch.js"), "utf8"), ctx);
-vm.runInContext(fs.readFileSync(path.join(ROOT, "templates", "drive.js"), "utf8"), ctx);
+vm.runInContext(fs.readFileSync(path.join(ROOT, "templates", "drive-saved-copy-parts.js"), "utf8") + fs.readFileSync(path.join(ROOT, "templates", "drive.js"), "utf8"), ctx);
 const D = ctx.window.PORTAL.drive, W = ctx.window.PORTAL.watch, J = (x) => JSON.stringify(x);
 export const CASES = [
   null, "x", [],
@@ -139,7 +139,7 @@ let bad = 0; const check = (ok, name, extra) => { if (!ok) bad++; console.log((o
   check(!comp.show && comp.label === "Folder" && comp.beside && comp.side === "Drive" && comp.ready.length === 1 && comp.work, "a computer that can watch a folder: Drive beside Folder (bug 1's names)", J(comp));
   check(!D.offer({ drives: D.settings(CASES[3]), picker: true, coarse: false }).beside, "no drive ready: nothing beside");
 }
-const src = fs.readFileSync(path.join(ROOT, "templates", "drive.js"), "utf8");
+const src = ["templates/drive.js", "templates/drive-saved-copy-parts.js", "../packages/ground-keeping/src/drive-saved-copy-parts.ts"].map((f) => fs.readFileSync(path.join(ROOT, f), "utf8")).join("\n");
 check(!/\bdocument\.|querySelector|fetch\(|localStorage|indexedDB|addEventListener|window\.open/.test(src), "the rules name no screen and call nothing");
 console.log(bad ? bad + " check(s) failed" : "All checks passed");
 process.exit(bad ? 1 : 0);

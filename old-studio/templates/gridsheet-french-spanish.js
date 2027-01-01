@@ -33,6 +33,33 @@
     holder[last] = offered[name];
   }
 
+  // packages/ground-keeping/src/gridsheet-small-choices-kept.ts
+  function smallChoices(ask) {
+    function sums(k, on) {
+      var o = {};
+      try {
+        o = JSON.parse(ask.small().getItem("portal.sums") || "{}") || {};
+        if (k) {
+          if (on) delete o[k];
+          else o[k] = 0;
+          ask.small().setItem("portal.sums", JSON.stringify(o));
+        }
+      } catch (e) {
+      }
+      return o;
+    }
+    function offers(on) {
+      try {
+        if (on === false) ask.small().setItem("portal.offers", "0");
+        else if (on) ask.small().removeItem("portal.offers");
+        return ask.small().getItem("portal.offers") !== "0";
+      } catch (e) {
+        return on !== false;
+      }
+    }
+    return { sums: sums, offers: offers };
+  }
+
   // packages/ground-words/src/gridsheet-french-spanish.ts
   var SHEET_WORDS = [
     // a row of the data that holds a total (step R-Twice)
@@ -71,7 +98,7 @@
   ];
 
   // apps/bridge/src/carried/gridsheet-french-spanish.ts
-  var names = { cutGridsheetFrenchSpanish: { SHEET_WORDS: SHEET_WORDS, SHEET_FRAMES: SHEET_FRAMES } };
+  var names = { cutGridsheetFrenchSpanish: { SHEET_WORDS: SHEET_WORDS, SHEET_FRAMES: SHEET_FRAMES, smallChoices: smallChoices } };
 
   // apps/bridge/src/the-bridge.ts
   carry(typeof window !== "undefined" ? window.PORTAL = window.PORTAL || {} : globalThis.PORTAL = globalThis.PORTAL || {}, names, { "from": "apps/bridge/src/carried/gridsheet-french-spanish.ts", "carried": ["cutGridsheetFrenchSpanish"], "dropped": [], "where": [] });

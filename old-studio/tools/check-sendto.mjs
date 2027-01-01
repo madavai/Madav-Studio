@@ -6,7 +6,7 @@ import fs from "node:fs"; import path from "node:path"; import vm from "node:vm"
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 let bad = 0; const check = (ok, name, extra) => { if (!ok) bad++; console.log((ok ? "  ok    " : "  FAIL  ") + name + (extra ? "  (" + extra + ")" : "")); };
 const ctx = { window: {} }; vm.createContext(ctx);
-vm.runInContext(fs.readFileSync(path.join(ROOT, "templates", "sendto.js"), "utf8"), ctx);
+vm.runInContext(fs.readFileSync(path.join(ROOT, "templates", "sendto-old-moved.js"), "utf8") + fs.readFileSync(path.join(ROOT, "templates", "sendto.js"), "utf8"), ctx);
 const S = ctx.window.PORTAL.sendto, J = (x) => JSON.stringify(x);
 
 // 1. the one rule of a Send to list: in order, once, never where it stands, never one that holds it

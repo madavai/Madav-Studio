@@ -60,7 +60,7 @@ class Cells(unittest.TestCase):
         cells = code(read("templates", "cells.js"))
         for name in ("rows", "cols", "cell", "raw", "look", "shows", "result", "width", "height", "has", "rich", "table", "sheet", "said", "more", "letters", "colId"):
             self.assertRegex(cells, r"\b%s: %s\b" % (name, name), "PORTAL.cells answers %s" % name)
-        edit = code(read("templates", "gridsheet.js"))
+        edit = code(read("templates", "gridsheet.js")) + code(read("templates", "gridsheet-french-spanish.js")) + code(read("..", "packages", "ground-keeping", "src", "gridsheet-small-choices-kept.ts"))
         self.assertFalse(re.search(r"\bs\.(rows|bands|cw|rh|co|at)\b", edit), "the grid reads a sheet through PORTAL.cells, never how it is held")
         self.assertFalse(re.search(r"\btcalc\(", edit), "the grid works no sheet out whole: a cell's result is asked when it is drawn (PORTAL.cells.shows)")
         for f in ("templates/views/data.js", "templates/shell/documents.js", "templates/sources.js", "../packages/ground-counting/src/sources-columns-changes-headings.ts", "../packages/ground-formulas/src/sources-workbook-formulas.ts", "templates/grid.js", "templates/gridsheet.js", "../packages/ground-words/src/gridsheet-french-spanish.ts", "templates/gridsheet-french-spanish.js"):

@@ -40,7 +40,7 @@ class SendTo(unittest.TestCase):
         self.assertIn("All checks passed", run.stdout)
 
     def test_the_rules_name_no_screen(self):
-        src = read("templates", "sendto.js")
+        src = read("templates", "sendto.js") + read("templates", "sendto-old-moved.js") + read("..", "packages", "ground-keeping", "src", "sendto-old-moved.ts")
         for word in ("document.", "querySelector", "localStorage", "indexedDB", "addEventListener"):
             self.assertNotIn(word, src, word)
         self.assertIn("/*@include sendto.js*/", read("templates", "shell.html"))
