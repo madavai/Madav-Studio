@@ -2,7 +2,7 @@
 
 - Kind: Guide
 
-48 rows of 15 steps stayed in the old folder. The list is made from the steps, never typed. A row leaves it when it has moved.
+51 rows of 16 steps stayed in the old folder. The list is made from the steps, never typed. A row leaves it when it has moved.
 
 ## The list
 
@@ -56,3 +56,6 @@
 | **45.** Formulas: move 2 of 3 | **Row 1** (`formula.js`), in part | A file's formula taken in, why one keeps the file's figure, and the language a workbook writes its months in stay, because they belong to Reading a file. | With step 47, which takes them. |
 | **46.** Formulas: move 3 of 3 | **Row 1** (`wired.js`), in part | One line stays, which hangs the part's rules on the shared name, because a downloaded file carries those who ask for it and not it. | With step 122, the rest of `canvas/moving.js` takes it. |
 | **47.** Reading a file: move 1 of 3 | **Row 2** (`canvas/tabletools.js`), in part | The table of 18 names of colours, handed in, because no part may hold a colour. | With step 77, which takes the rest of that file. Step 77's home, `packages/object-table/src/`, is under the same guard: step 77 decides where the table stands. |
+| **48.** Reading a file: move 2 of 3 | **Row 1** (`ingest.js`), in part | A record read again, the cleaners of values. | With step 59, which takes it. |
+| **48.** Reading a file: move 2 of 3 | **Row 1** (`ingest.js`), in part | The browser's store and unsaved typing. | With step 50, which takes it. |
+| **48.** Reading a file: move 2 of 3 | **Row 1** (`ingest.js`), in part | Five fixed readers with front page totals, which nothing in the app calls, left behind (decision 22); and what hands over to the part, the worker's five lines and the object hung on the shared name, which go with the last of them. | Not written on the step yet. |

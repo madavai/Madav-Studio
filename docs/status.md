@@ -13,8 +13,8 @@ It is for agents. The owner reads his own page, which takes "In one line" and "W
 
 ## In one line
 
-Stage 3, the ground is drawn out, is being built: 20 of its 35 moves are merged, thirteen of them on 31 December. Step 48, the second move of Reading a file, is half in: its first pull request, the rules of reading, is merged; the background reader follows. Nothing a person sees has changed.
-The page weighs 6,330 KB before the first screen, under its limit of 6,430 KB. A full walk runs when step 48 is whole (decision 96).
+Stage 3, the ground is drawn out, is being built: 21 of its 35 moves are merged. The newest is step 48, the second move of Reading a file, in two pull requests; the background reader is in the new project. Nothing a person sees has changed.
+The page weighs 6,330 KB before the first screen, under its limit of 6,430 KB. A full walk runs on these 21 moves; step 49 and step 50 start side by side.
 
 ## Which build
 
@@ -30,42 +30,32 @@ The chain of sessions: the sixth is at depth 5 of 8, its workers at 6. A seventh
 ## Merged
 
 - Stages 1 and 2, and stage 3 up to the first cut of the sheet: `docs/history/handover-the-move-2026-12-30-fourth.md` and the steps themselves. Stage 2 closed on the full walk of 29 December (run 52587241642 on `03caa9d`).
-- Stage 3, 20 of 35 moves, each with its reviewer's signature under "Tried" and its "Rows that stay" on its step: figures 1; Words 1 to 6; Counting 1 to 5 (the last: pull request 143, `f9a5d12`); the sheet's own rules (three cuts); the switchboard; Reading a file 1 (pull request 145, `f0bfa3e`); 
+- Stage 3, 21 of 35 moves, each with its reviewer's signature under "Tried" and its "Rows that stay" on its step: figures 1; Words 1 to 6; Counting 1 to 5 (the last: pull request 143, `f9a5d12`);
+  the sheet's own rules (three cuts); the switchboard; Reading a file 1 and 2 (pull request 145, `f0bfa3e`; pull requests 150 and 152, `d6441ba` and `1c58899`); 
   Formulas 1 to 3 (the engine: pull request 139, `88e369b`; the last: pull request 146, `2914be0`, the first merge of the sixth coordinator).
   The parts: `packages/ground-figures`, `ground-words`, `ground-counting`, `ground-sheet`, `ground-switchboard`, `ground-formulas`, `ground-reading`. Their notes: `docs/reference/notes/`.
 - Beside the moves: the program of a move (step 300), strict made scripts (302), the rows that stayed and the helpers' counts on the owner's page (305, 307), the list of checks that hold less (306), 40 of them made whole (309), the made scripts shortened again (310, pull request 136, `a58b2f0`).
 - What each pull request of 31 December was, word for word as this page held it: `docs/history/handover-the-move-2026-12-31-fifth.md`.
-- On `main` now: `beforeAppKB` 6,329.6 of 6,430; 77 `cut` names, 68 thin lines; 119 script files of 120 (a way to take one back: the first move of Formulas, "Tried"); one nudge of a slide 29,773 of 30,000; a scroll through data 83,392.
+- On `main` now: `beforeAppKB` 6,330.2 of 6,430; 77 `cut` names, 68 thin lines; 119 script files of 120 (a way to take one back: the first move of Formulas, "Tried"); one nudge of a slide 29,773 of 30,000; a scroll through data 83,392.
 
 ## Running
 
-One worker, `claude-opus-5-6` at `xhigh`, told to send its plan in ten lines and wait for the coordinator's word. It reports to the sixth coordinator.
-`main` is at `d6441ba` and these papers. The first of step 48's two pull requests is merged (150, `d6441ba`, the fourth merge of the sixth coordinator). The second, 152, is in review.
+`main` is at `1c58899` and these papers. No pull request is open, and no reviewer runs. Two workers start when these papers are on `main`, each `claude-opus-5-6` at `xhigh`, each on ONE branch of its own, each told to send its plan in ten lines and wait.
+A full walk runs on `main` at `1c58899` since 1 January, 04:44 UTC (run 53090164186; decision 96): its result goes to the owner as it is, the two known red blocks named beside anything new. It does not close the stage.
 
-- Step 48, the second move of Reading a file, into `packages/ground-reading`: branch `claude/step-48-reading-a-file-move-2-of-3`, brief `docs/briefs/048-reading-a-file-move-2-of-3.md`.
-  First worker `session_01R7sWUKsypPj4zMcDSVaFMS` since 31 December, 21:18 UTC (its part is merged; it builds nothing more); it sends its plan in ten lines first and waits for the coordinator's word.
-  The hardest of the part: one file of 3,809 lines, which also builds the background reader from its own script's text; it is one of the files of the mark of the rules.
-  Plan accepted at 21:23 UTC and it cuts, by the coordinator's word: two pull requests (first the rules of reading, about 1,690 lines, the background untouched; then reading in parts and the background, about 265 lines), each reviewed and signed by itself;
-  the moved readers stand in one made script inside the tag `shell-ingest`, before `ingest.js`, so the background reader gets them with the tag's text; no script file added; the made script joins `RULED` as the tenth name, so the mark holds what it held;
-  front page totals stay in what is left, beside the five fixed readers; five one-line helpers go along and the old file reads them back (`has`, `pgLow`, `I_MON3`, `blank`, `stem`); `bestT`, never declared, is declared once at the made script's level.
-  The first pull request, 150 (the rules of reading: 291 names, `ingest.js` 3,809 to 1,879 lines), merged on 1 January, 01:19 UTC, signed for that part alone on step 48.
-  The second, reading in parts and the background, is the same worker's, on `claude/step-48-reading-a-file-move-2-of-3-2`, told to start at 01:20 UTC; `mapped`, `JOBS`, `job` and `cellNames` go with it. It gets a new reviewer.
-  For that review: `check-tablepressed` line 82 says nothing if it no longer finds its line.
-  At 01:52 UTC the lock of one step a session (`tools/one-step.mjs`) refused the worker's commit on the branch ending in `-2`: nothing was committed or pushed, the cut stood in its folder alone. The coordinator's word at 01:53 UTC:
-  the second part goes on the worker's OWN branch, with `main` taken in by a plain merge and no force, and the second pull request is opened from it; if the lock refuses there too, a new worker session builds it and gets the first one's programs as text.
-  At 01:54 UTC the lock refused the worker's own branch too, because its pull request is merged. So a new worker builds the second pull request: `session_01R7sWUJXA9MDxgTfrZvoThX` (`claude-opus-5-6`, `xhigh`) since 01:54 UTC,
-  on `claude/step-48-reading-a-file-move-2-of-3-2`; the first worker sent it its programs and tests as text and is archived; the new one laid the cut anew and repeated the proofs.
-  Pull request 152 reported built at 03:20 UTC on `56bd9a1`; its reviewer: `session_01R7sWUKxNjxc1124Gkr5GXf` (`claude-opus-5-6`, `xhigh`) since 03:21 UTC.
-  It says: 36 statements, `ingest.js` 1,879 to 1,592 lines; 119 script files; 6,330.2 KB; nudge 29,773; the mark `629365a865` to `520826b413`; two older checks red (`test_srctabs` 77, `test_budgets` 233: the reviewer looks closely at the second), six lines hold less.
-  Conditions: it tries the background reader first and stops if it does not work as read; it stops before one nudge passes 29,773, a script file is added, or the page passes 6,340 KB. It expects 40 to 55 older checks to need a line.
+- Step 49, the third move of Reading a file, into `packages/ground-reading`: branch `claude/step-49-reading-a-file-move-3-of-3`, brief `docs/briefs/049-reading-a-file-move-3-of-3.md`. Its worker's session is written here when it is started.
+- Step 50, the first move of Keeping, the new part `packages/ground-keeping`: branch `claude/step-50-keeping-move-1-of-4`, brief `docs/briefs/050-keeping-move-1-of-4.md`. Its worker's session is written here when it is started.
+  The coordinator's word, to be given at its plan: row 1 (`functions/api/store.js`, a server's file) stays whole.
+- No old file is common to the two; two names meet in `apps/bridge/src/names.json` alone. Whichever merges later keeps the other side's `names.json`, takes `main` in, runs `node tools/bridge.mjs --write --with` that file, and its reviewer looks at the join.
+- A second pull request of a step always comes from a NEW worker session on a branch of its own: the lock of one step a session (`tools/one-step.mjs`) refuses the first worker every branch once its pull request is merged.
 
 ## What comes next
 
 - **Every new coordinator reads `docs/reference/how-the-move-goes.md` first**: "The owner's rules for the move" and "What every coordinator of the move does". Then "Project rules" in `CLAUDE.md`, and decisions 82 to 94 in `docs/decisions.md`.
 - **How many workers at once** is the coordinator's to decide, up to five, whenever it is safe (decision 94): no move before the one it waits for is merged, no two workers in the same files. `CLAUDE.md` is not changed, for decision 89 neither: "Do not change anything in CLAUDE.md."
-- **After step 48**, as the "Waits for" allow: 49 and 50 both wait for 48 and can run side by side if their files do not meet; 51 after 50; 58 (the cleaners) needs 49 and 56. Nothing else is free before 48 is merged.
-- **Steps 49 and 50 start side by side when step 48 is whole.** Their briefs are drafted on the coordinator's papers branch (`docs/briefs/049-...`, `docs/briefs/050-...`), not yet on `main`; no old file is common to both (two names meet in `names.json` alone).
-  Their rows in the plan were put right on 1 January, 01:50 UTC, with today's lines and no file made for another part's stretch (`node --test tools/move.test.mjs` 35 of 35). Row 9 of step 50 keeps the reading's lines of `ingest.js` until step 48 is whole. What was found:
+- **After steps 49 and 50**, as the "Waits for" allow: 51 after 50; 52, 54 and 56 after 51; 58 (the cleaners) needs 49 and 56. `node tools/plan.mjs --next`.
+- **Steps 49 and 50, what their rows and briefs found** (the briefs were drafted before the rows were put right, and say so); no old file is common to both (two names meet in `names.json` alone).
+  Their rows in the plan were put right on 1 January, 01:50 UTC, with today's lines and no file made for another part's stretch (`node --test tools/move.test.mjs` 35 of 35). Row 9 of step 50 carries the lines of `ingest.js` after step 48 (about 1176-1326 and 1398-1564). What was found:
   - Step 49, row 1 (`brand.js`, 1,708 lines today): names never-made `brand.for-tool-hand-on.js` (today 1151-1221) and `brand.for-ground-values.js` (today 1472-1606, 1638-1656);
     what Words left on its first move for the page's sake (31-40, 1376-1471, 1607-1637) and the hung object (1657-1707) stay too.
     What reads a presentation file is about 41-1150 and 1222-1375. It holds colours the shape check refuses in a part, and `deckread.js` (row 2) stands on it: the two move together. An older check holds the emblem's rule word for word equal in `brand.js` and `functions/api/store.js`.
@@ -85,12 +75,10 @@ One worker, `claude-opus-5-6` at `xhigh`, told to send its plan in ten lines and
 - **Papers**: tested by GitHub, merged by the coordinator without a reviewer (decision 89). Before pushing papers: `git fetch`, take `main` in, `node tools/report.mjs`, the shape check and the gate each alone, and `node --test tools/move.test.mjs` when a plan's row changed.
   Papers are held back while a move's pull request is about to merge and changes the report; a move's worker takes `main` in with its one push.
 - **GitHub's "checks" job** is sometimes red for a refused reading of the comments (403): run that one job again once (step 311 mends it after the move). A reason in a "Check behind" line that is too short is refused too.
-- **A full walk after step 48** (decision 96, the owner on 1 January): when both its pull requests are merged, dispatch it on `main`, let building carry on, and bring the result to him as it is, the two known red blocks named beside anything new.
-- **The full walk**: none has run since `03caa9d` (20 moves, the bridge's safety step, the shortening). It is due when stage 3 closes and may be run earlier. Two of its blocks are known red, the helper's fault and not the app's: step 312, at the end of stage 3 (decision 92).
+- **The full walk**: none has run since `03caa9d` (21 moves, the bridge's safety step, the shortening). It is due when stage 3 closes and may be run earlier. Two of its blocks are known red, the helper's fault and not the app's: step 312, at the end of stage 3 (decision 92).
 - **Step 308** (the forecast, `docs/pages/the-forecast.md`: stage 3 closes about 5 to 7 January 2027): renewed at each close of a stage; Done at its first renewal.
 - **Kept on the owner's word** ("Keep them."): `docs/materials/2026-12-30-five-observations.md`, and the briefs of the second move of Counting and of the rows that stayed.
-- Small things open (from the worker of step 48, on `main` too, not mended): the order of a workbook's named tables hangs on which sheet is unpacked first, an old race, seen by the reviewer on `main` (two orders in 25 readings of one made workbook) and unchanged by the move:
-  to be written as a step for after the move with the papers of step 48's second pull request;
+- Small things open (from step 48): the signature of pull request 150 said no check held less, and two did (`test_versions` 32, `test_pictures` 55); pull request 152 closed both, and step 48 says so;
   `tools/move.mjs`, lines 297 and 419, still say "eight files" where the mark of the rules has ten names; so do lines 134 and 151 of `docs/reference/how-the-move-goes.md`.
 - Small things open (from the reviewer of step 47): the table of 18 colour names stays in `canvas/tabletools.js` for the third move of the table, whose home is under the same guard against colours: that move decides where it stands;
   `bridge.mjs --check` does not see a reader carried into every downloaded file (a check of the part holds it now).
@@ -121,7 +109,8 @@ Handed over by `session_01R7sWUKkZaWXZGhYbZrJEDz`. What this page held before: `
 
 ### Faults found since the last handover
 
-- In the product, none that the move caused. Old faults written as steps for after the move: the note after a sort (step 293, now in `packages/ground-sheet/src/cells-app-alone.ts`); GitHub's check without its key (step 311);
+- In the product, none that the move caused. Old faults written as steps for after the move: a workbook's named tables in two orders (step 315) and a cancelled reading that leaves its helper (step 316), found with step 48;
+  the note after a sort (step 293, now in `packages/ground-sheet/src/cells-app-alone.ts`); GitHub's check without its key (step 311);
   a controller worked out from others does not follow them on a dashboard (step 313) nor in a downloaded presentation (step 314), found by the worker of step 46, told to the owner on 31 December.
 - In the checks: two blocks of the full walk red since pull request 103 through the walk's own helper (step 312); one check that had gone blind (`test_frame`), mended with step 310.
 - The page's weight grew unseen by 230 KB over stage 3 until an older check turned red; mended by step 310. The engine was first handed the whole shared name, which hid what it asks; found by its second worker and mended before its pull request.

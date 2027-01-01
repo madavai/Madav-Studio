@@ -1,6 +1,6 @@
 # 50. Keeping: move 1 of 4
 
-- State: Ready
+- State: Building
 - When: Next
 - Agreed: 29 December 2026, "yes"
 - Stage: 3. The ground is drawn out
@@ -29,7 +29,7 @@ The move list:
    Put into `packages/ground-keeping/src/icons.ts`.
 8. Take `old-studio/templates/ideabox.js`, lines 32-46 (about 15 lines): what is kept on this device.
    Put into `packages/ground-keeping/src/ideabox-kept-this-device.ts`.
-9. Take `old-studio/templates/ingest.js`: what is left of it for this part, the browser's store and unsaved typing. Step 48 left it there and made no file of its own for it (lines 2854-3004, 3075-3241 of that file as it was read).
+9. Take `old-studio/templates/ingest.js`: what is left of it for this part, the browser's store and unsaved typing. Step 48 left it there and made no file of its own for it (about lines 1176-1326 and 1398-1564 of that file as it is on 1 January 2027, after step 48).
    Put into `packages/ground-keeping/src/ingest-browser-store-unsaved.ts`.
    This file changed after it was read: find the stretch by what it does, not by the line numbers.
 10. Take `old-studio/templates/sendto.js`, lines 62-76 (about 15 lines): the old one moved.
