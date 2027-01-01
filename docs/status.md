@@ -6,13 +6,15 @@ It is for agents. The owner reads his own page, which takes "In one line" and "W
 
 - The report's link: https://claude.ai/artifact/22nGnXG1HKZp1EWAY2MzG3 (slug `0858c84a-68d0-4f09-8815-00a196a638bc`)
 - The Studio's link, where the owner sees the product (step 244): https://claude.ai/artifact/ALnimdxuPuTZs278jcpFXE
-  (slug `4ba58e3d-50de-4c49-af52-592a7e00b159`, version `1798531865-de78` of 29 December 2026: the Studio built from `main` at `4580e47`, the end of stage 2). It holds none of stage 3's moves: it is renewed when a stage has closed (decision 56).
-  The owner asked on 30 December what is new in it: nothing a person sees, by design. He was offered a renewal with today's build and has not answered.
+  (slug `4ba58e3d-50de-4c49-af52-592a7e00b159`, version `1798751871-fbb9` of 31 December 2026, 21:17 UTC: the Studio built from `main` at `f0bfa3e`, with 20 moves of stage 3).
+  Renewed ahead of the rule on the owner's word, "Renew it now" (decision 95); only `index.html` was replaced, the example's files and its abilities stayed.
+  The build is `main`'s built page byte for byte and was opened first, served as UTF-8: the home screen, no error but two files not found (404), not looked into.
+  It is renewed again when stage 3 has closed (decision 56).
 
 ## In one line
 
-Stage 3, the ground is drawn out, is being built: 20 of its 35 moves are merged, thirteen of them on 31 December. The newest is step 47, the first move of Reading a file, after step 46 and step 42. Nothing a person sees has changed.
-The page weighs 6,325 KB before the first screen, under its limit of 6,430 KB. Step 48, the second move of Reading a file, starts now.
+Stage 3, the ground is drawn out, is being built: 20 of its 35 moves are merged, thirteen of them on 31 December. Step 48, the second move of Reading a file, is half in: its first pull request, the rules of reading, is merged; the background reader follows. Nothing a person sees has changed.
+The page weighs 6,330 KB before the first screen, under its limit of 6,430 KB. A full walk runs when step 48 is whole (decision 96).
 
 ## Which build
 
@@ -33,17 +35,23 @@ The chain of sessions: the sixth is at depth 5 of 8, its workers at 6. A seventh
   The parts: `packages/ground-figures`, `ground-words`, `ground-counting`, `ground-sheet`, `ground-switchboard`, `ground-formulas`, `ground-reading`. Their notes: `docs/reference/notes/`.
 - Beside the moves: the program of a move (step 300), strict made scripts (302), the rows that stayed and the helpers' counts on the owner's page (305, 307), the list of checks that hold less (306), 40 of them made whole (309), the made scripts shortened again (310, pull request 136, `a58b2f0`).
 - What each pull request of 31 December was, word for word as this page held it: `docs/history/handover-the-move-2026-12-31-fifth.md`.
-- On `main` now: `beforeAppKB` 6,325.3 of 6,430; 77 `cut` names, 68 thin lines; 119 script files of 120 (a way to take one back: the first move of Formulas, "Tried"); one nudge of a slide 29,773 of 30,000; a scroll through data 83,392.
+- On `main` now: `beforeAppKB` 6,329.6 of 6,430; 77 `cut` names, 68 thin lines; 119 script files of 120 (a way to take one back: the first move of Formulas, "Tried"); one nudge of a slide 29,773 of 30,000; a scroll through data 83,392.
 
 ## Running
 
 One worker, `claude-opus-5-6` at `xhigh`, told to send its plan in ten lines and wait for the coordinator's word. It reports to the sixth coordinator.
-`main` is at `f0bfa3e` and these papers. No pull request is open, and no reviewer runs.
+`main` is at `d6441ba` and these papers. No pull request is open, and no reviewer runs. The first of step 48's two pull requests is merged (150, `d6441ba`, the fourth merge of the sixth coordinator); its worker builds the second.
 
 - Step 48, the second move of Reading a file, into `packages/ground-reading`: branch `claude/step-48-reading-a-file-move-2-of-3`, brief `docs/briefs/048-reading-a-file-move-2-of-3.md`.
-  Its worker is started when these papers are on `main`; its session is written here then.
+  Worker `session_01R7sWUKsypPj4zMcDSVaFMS` since 31 December, 21:18 UTC; it sends its plan in ten lines first and waits for the coordinator's word.
   The hardest of the part: one file of 3,809 lines, which also builds the background reader from its own script's text; it is one of the files of the mark of the rules.
-  Open, for the worker's plan and the coordinator's word: how the background reader gets the moved readers; whether front page totals (row 1 of the second move of Counting, left for this step) stay or go to Counting; whether it comes in two pull requests.
+  Plan accepted at 21:23 UTC and it cuts, by the coordinator's word: two pull requests (first the rules of reading, about 1,690 lines, the background untouched; then reading in parts and the background, about 265 lines), each reviewed and signed by itself;
+  the moved readers stand in one made script inside the tag `shell-ingest`, before `ingest.js`, so the background reader gets them with the tag's text; no script file added; the made script joins `RULED` as the tenth name, so the mark holds what it held;
+  front page totals stay in what is left, beside the five fixed readers; five one-line helpers go along and the old file reads them back (`has`, `pgLow`, `I_MON3`, `blank`, `stem`); `bestT`, never declared, is declared once at the made script's level.
+  The first pull request, 150 (the rules of reading: 291 names, `ingest.js` 3,809 to 1,879 lines), merged on 1 January, 01:19 UTC, signed for that part alone on step 48.
+  The second, reading in parts and the background, is the same worker's, on `claude/step-48-reading-a-file-move-2-of-3-2`, told to start at 01:20 UTC; `mapped`, `JOBS`, `job` and `cellNames` go with it. It gets a new reviewer.
+  For that review: `check-tablepressed` line 82 says nothing if it no longer finds its line.
+  Conditions: it tries the background reader first and stops if it does not work as read; it stops before one nudge passes 29,773, a script file is added, or the page passes 6,340 KB. It expects 40 to 55 older checks to need a line.
 
 ## What comes next
 
@@ -59,9 +67,13 @@ One worker, `claude-opus-5-6` at `xhigh`, told to send its plan in ten lines and
 - **Papers**: tested by GitHub, merged by the coordinator without a reviewer (decision 89). Before pushing papers: `git fetch`, take `main` in, `node tools/report.mjs`, the shape check and the gate each alone, and `node --test tools/move.test.mjs` when a plan's row changed.
   Papers are held back while a move's pull request is about to merge and changes the report; a move's worker takes `main` in with its one push.
 - **GitHub's "checks" job** is sometimes red for a refused reading of the comments (403): run that one job again once (step 311 mends it after the move). A reason in a "Check behind" line that is too short is refused too.
+- **A full walk after step 48** (decision 96, the owner on 1 January): when both its pull requests are merged, dispatch it on `main`, let building carry on, and bring the result to him as it is, the two known red blocks named beside anything new.
 - **The full walk**: none has run since `03caa9d` (20 moves, the bridge's safety step, the shortening). It is due when stage 3 closes and may be run earlier. Two of its blocks are known red, the helper's fault and not the app's: step 312, at the end of stage 3 (decision 92).
 - **Step 308** (the forecast, `docs/pages/the-forecast.md`: stage 3 closes about 5 to 7 January 2027): renewed at each close of a stage; Done at its first renewal.
 - **Kept on the owner's word** ("Keep them."): `docs/materials/2026-12-30-five-observations.md`, and the briefs of the second move of Counting and of the rows that stayed.
+- Small things open (from the worker of step 48, on `main` too, not mended): the order of a workbook's named tables hangs on which sheet is unpacked first, an old race, seen by the reviewer on `main` (two orders in 25 readings of one made workbook) and unchanged by the move:
+  to be written as a step for after the move with the papers of step 48's second pull request;
+  `tools/move.mjs`, lines 297 and 419, still say "eight files" where the mark of the rules has ten names; so do lines 134 and 151 of `docs/reference/how-the-move-goes.md`.
 - Small things open (from the reviewer of step 47): the table of 18 colour names stays in `canvas/tabletools.js` for the third move of the table, whose home is under the same guard against colours: that move decides where it stands;
   `bridge.mjs --check` does not see a reader carried into every downloaded file (a check of the part holds it now).
 - Small things open (from the reviewer of step 42): `mean` and `over` stop with an error when handed a frozen running state, where they passed over the write before; nobody hands one, and the part's page says it;
@@ -83,6 +95,8 @@ Handed over by `session_01R7sWUKkZaWXZGhYbZrJEDz`. What this page held before: `
   the page's limit raised to 6,600 KB while the made scripts were shortened, and back to 6,430 (91, fulfilled); the walk's helper at the end of stage 3 (92); the number of workers left to the coordinator, and no change to `CLAUDE.md` (94).
 - By the coordinator, each told to him: how TEXT writes stays inside the formula engine, not in `ground-figures` (decision 93);
   the formula engine was built in two pull requests, the second by a new worker; what another part will take of an old file stays in that file, and no file of its own is made for it.
+- By the owner himself, to the sixth coordinator: the Studio's link renewed now, ahead of the rule (decision 95). He asked on 31 December whether anything on the Studio's screen changes through the new moves: nothing, by design.
+- By the owner himself, 1 January: a full walk after step 48, ahead of the stage's close (decision 96). He asked about the status and why one session runs: every move left waits for step 48.
 - By the coordinator, told to him at step 42's merge on 31 December: a period in words moved into `ground-counting` with `periods.js`, not into `ground-figures` (step 30, row 10);
   `had` moved inside `figures.ts` (step 40, row 7). Both stand on their steps.
 - 31 December: about 180 more older checks were changed over ten moves and steps 309 and 310, every one decided by a reviewer, none by a builder.
@@ -99,8 +113,7 @@ Handed over by `session_01R7sWUKkZaWXZGhYbZrJEDz`. What this page held before: `
 
 ## Waiting for the owner
 
-- The Studio's link: on 30 December he asked what is new in it (nothing a person sees, by design) and was offered a renewal with today's build, ahead of the rule (decision 56: after a stage has closed).
-  He has not answered, and nothing waits for it. On his yes: renew it as "The Studio's link" says in `docs/reference/how-the-move-goes.md`, "What every coordinator of the move does".
+None.
 
 ## Questions waiting for their step
 
