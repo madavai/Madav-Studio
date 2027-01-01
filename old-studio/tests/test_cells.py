@@ -78,7 +78,8 @@ class Cells(unittest.TestCase):
         lists = re.search(r"var SHEET_LISTS = (\[[^\]]*\])", code(read("templates", "sources.js"))).group(1)
         self.assertTrue(set(json.loads(kinds)) - {"wide"} <= set(json.loads(lists)), "every kind a cell can hold is a list the store's one rule of parts cuts (wide, step FN2, is no kept kind: a formula's own shape says it)")
         self.assertNotRegex(own, r"\.wide = ", "nothing is written on a cell for it")
-        self.assertIn("PORTAL.sources.SHEET_LISTS", code(read("templates", "ingest.js")))
+        self.assertIn("ask.sources().SHEET_LISTS", code(read("..", "packages", "ground-keeping", "src", "ingest-browser-store-unsaved.ts")))
+        self.assertIn("SHEET_LISTS: S.SHEET_LISTS", code(read("templates", "ingest.js")))
 
     def test_a_save_hands_on_every_list_by_the_one_list(self):
         """step TE1c: what a record keeps of a sheet is handed on by PORTAL.sources.SHEET_LISTS and by the sheet's own rule, no list by its name"""

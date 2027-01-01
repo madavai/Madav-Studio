@@ -21,7 +21,7 @@ export function page(reader: Reader | null, ingest: string = old('ingest.js'), b
     company: {}, currency: (s: Any) => (/^[A-Z]{3}$/.test((s && s.currency) || '') ? s.currency : 'EUR'), SIGNS: { EUR: '€', USD: '$', GBP: '£', JPY: '¥' },
     words: (s: Any, lang?: string) => String(s == null ? '' : s).replace(/\{(_?)([A-Za-z]+)(\+?)\}/g, (m, _mid, k: string, many: string) => { const t = TERMS[k]; return t ? t[lang || 'en']![many ? 1 : 0] : m; }),
   };
-  if (reader) P.cutIngestFilePlainValues = { fileReader: reader };
+  if (reader) P.cutIngestFilePlainValues = { fileReader: reader, browserStore: () => ({}) };
   const window = { PORTAL: P }, clocks: { act: () => void; ms: number }[] = [], log: string[] = [];
   const later = (act: () => void, ms: number): Any => { if (!ms) return setTimeout(act, 0); const c = { act, ms }; clocks.push(c); return c; }, never = (c: Any) => { const i = clocks.indexOf(c); if (i >= 0) clocks.splice(i, 1); };
   P.wind = (ms?: number) => clocks.filter((c) => !ms || c.ms === ms).map((c) => { never(c); c.act(); return c.ms; }); P.log = log;
@@ -30,7 +30,7 @@ export function page(reader: Reader | null, ingest: string = old('ingest.js'), b
     onmessage: Any; onerror: Any; off = false; hears: Any;
     constructor() {
       if (beside === 'throws') throw new Error('no worker here'); if (beside === 'refused') { setTimeout(() => this.onerror({ message: 'refused' }), 0); return; }
-      const W: Any = { company: P.company, words: P.words }; if (reader) W.cutIngestFilePlainValues = { fileReader: reader }; log.push('started');
+      const W: Any = { company: P.company, words: P.words }; if (reader) W.cutIngestFilePlainValues = { fileReader: reader, browserStore: () => ({}) }; log.push('started');
       const says = (m: Any) => { setTimeout(() => { if (!this.off && !(beside === 'mute')) this.onmessage({ data: m }); }, 0); };
       this.hears = new Function('PORTAL', 'window', 'Date', 'document', 'importScripts', 'postMessage', 'onmessage', 'setTimeout', 'clearTimeout', `${ingest}\n;return onmessage;`)(W, undefined, Still, undefined, () => 0, says, null, later, never);
     }
