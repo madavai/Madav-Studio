@@ -1,6 +1,6 @@
 # 51. Keeping: move 2 of 4
 
-- State: Ready
+- State: Building
 - When: Next
 - Agreed: 29 December 2026, "yes"
 - Stage: 3. The ground is drawn out
