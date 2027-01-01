@@ -44,7 +44,10 @@ The chain of sessions: the sixth is at depth 5 of 8, its workers at 6. A seventh
 The full walk on `main` at `1c58899` (run 53090164186, 1 January, 04:44 to about 05:05 UTC; decision 96) ended "This run did not pass"; told to the owner as it is. No line of it shows a fault of the app.
 
 - Step 49, the third move of Reading a file, into `packages/ground-reading`: brief `docs/briefs/049-reading-a-file-move-3-of-3.md`. Its first pull request, 155 (rows 3 to 6), merged on 1 January, 09:17 UTC as `f98b810`, signed for that part alone on the step.
-  The second, rows 1 and 2 (the reader of presentation files, `brand.js` and `deckread.js`, which move together): NEW worker `session_01R7sWULyZwXmhdko45FAu6j` since 09:18 UTC, on `claude/step-49-reading-a-file-move-3-of-3-2`; it owes its plan.
+  The second, rows 1 and 2 (the reader of presentation files, `brand.js` and `deckread.js`, which move together): NEW worker `session_01R7sWULyZwXmhdko45FAu6j` since 09:18 UTC,
+  on `claude/step-49-reading-a-file-move-3-of-3-2`. Plan accepted at 09:40 UTC and it cuts: one pull request, row 1 then row 2;
+  the reader joins the made script `brand-names-words-colours.js` and row 2 joins `deckread-sentences-left-out.js`, so no new made script and no new `cut` name; row 2 is handed the reader;
+  the 14 named colours of the format are handed in too; the mark of the rules does not change; it expects 2 to 4 KB more.
   Accepted already: colours handed in under a name; the order of every script stays, lines that hand on instead; the emblem's rule and what needs the page stay in `brand.js`; no script file added; it stops before 6,352 KB; one kept question more for a workbook with single quotes.
 - Step 50, the first move of Keeping, the new part `packages/ground-keeping`: brief `docs/briefs/050-keeping-move-1-of-4.md`. Its first pull request, 154 (the small rows), merged on 1 January, 08:17 UTC as `aff02f2`, signed for that part alone on the step.
   The second, row 9 (the browser's store and unsaved typing in `ingest.js`): NEW worker `session_01R7sWUMLrMy49imRif5PtUZ` since 08:18 UTC, on `claude/step-50-keeping-move-1-of-4-2`; nothing differed from the accepted plan and it cuts since 08:30 UTC;
