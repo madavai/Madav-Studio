@@ -50,7 +50,7 @@ None was changed. The page's half decides which tools are shown; the store decid
 | `shared.js`, the answers | The sign-in's answer, or the store's; one that fails or never comes | The role until then stays: by the lists an editor where `others` is not "viewer", by groups a viewer |
 | `shared.js`, a late answer by the lists | It comes after 1,200 ms | The role is right at once, but `whoSet` is not asked, so the attribute stays as it was for the whole visit. By groups it is asked. An old fault, carried: below |
 | `shared-who-reads.ts`, `byLists` | The two lists the page holds | The role is worked out in the page |
-| `shared.js`, `signedAs` | `portal.signed`, which the page writes itself | Whether the offline copies of somebody else are cleared; a small store that refuses clears nothing |
+| `shared.js`, `signedAs` | `portal.signed`, which the page writes itself | Whether the offline copies of somebody else are cleared; a small store that cannot be read clears nothing, one that is full still does |
 | `store.js` and `assist.js`, `who` | Until the host's two settings are set: the header `cf-access-authenticated-user-email` | The address. Once they are set: the signed token alone |
 | `store.js`, `maySave` | Roles that cannot be read while the settings are not set | Nobody is refused; once they are set, everybody |
 | `store.js` and `assist.js`, `editor` | `roles.json` beside the page: no object, or both lists empty | Everybody is an editor |
