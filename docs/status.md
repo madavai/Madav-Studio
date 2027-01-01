@@ -24,7 +24,7 @@ The move: the Studio that exists is moved into this project, into three tiers, i
 
 `session_01R7sWUM1cUyQGuyP3sUPacT`, the sixth coordinator of the move, since 31 December 2026, 18:29 UTC, when the fifth (`session_01R7sWUKkZaWXZGhYbZrJEDz`) answered that it has stopped. It was told "The locks are on" at its start.
 Every coordinator's session has the Madav-Studio repository alone and never adds a second (decision 59). Model: `claude-fable-5-2`.
-The memory check said 60% at 20:30 UTC, not compacted: this file is whole as of step 47's merge (the third merge of the sixth coordinator).
+Compacted once, on 1 January about 15:10 UTC; the memory check said 14% at 15:16 UTC. It hands over at 70% of this round, or at once after a second compaction.
 The chain of sessions: the sixth is at depth 5 of 8, its workers at 6. A seventh can still start workers; the eighth could not, so the owner starts that one (the skill `handoff`, "When you cannot start it yourself").
 
 ## Merged
@@ -40,11 +40,11 @@ The chain of sessions: the sixth is at depth 5 of 8, its workers at 6. A seventh
 
 ## Running
 
-`main` is at `36c1a99` and these papers (the ninth merge of the sixth coordinator). No pull request is open, and no reviewer runs. Two workers run, each `claude-opus-5-6` at `xhigh`, each on ONE branch of its own, each told to send its plan in ten lines and wait.
-The full walk on `main` at `1c58899` (run 53090164186, 1 January, 04:44 to about 05:05 UTC; decision 96) ended "This run did not pass"; told to the owner as it is. No line of it shows a fault of the app.
+`main` is at `3c27434` (papers, pull request 163) and these papers. No pull request of a move is open, and no reviewer runs. One worker runs, `claude-opus-5-6` at `xhigh`, on ONE branch of its own.
 
 - Step 51, the second move of Keeping, into `packages/ground-keeping`, in THREE pull requests: brief `docs/briefs/051-keeping-move-2-of-4.md`. The first, 161 (rows 3, 8, 9, 10), merged on 1 January, 15:08 UTC as `36c1a99`, signed for that part alone on the step.
-  The second, the pure rules of rows 1, 4, 7 and 2 (the backup, the shared store, the company's theme, the drive): NEW worker `session_01R7sWUMF2dFsXvet4AAHjMu` since 15:09 UTC, on `claude/step-51-keeping-move-2-of-4-2`; it sends only what differs from the accepted plan, then cuts.
+  The second, rows 1, 4, 7 and 2 (backup, shared store, theme, drive): NEW worker `session_01R7sWUMF2dFsXvet4AAHjMu` since 15:09 UTC, on `claude/step-51-keeping-move-2-of-4-2`; its plan was accepted at 15:17 UTC, with a little more of rows 4 and 2 that is pure rule;
+  the cut is pushed (`ddb453f`), 6,346.3 KB, no thin line, no new `cut` name; the older checks and the browser are next.
   All of it goes into the one made script `shell-keeping-rules.js`; no order changes; it stops before 6,358 KB. The third, alone and last: the pure bits of rows 5 and 6 (a person's slides), by a third worker.
   By the coordinator's word: what stays of row 2 (`shell/drive.js`: sign-in, the calls, the order of a save) goes with the first move of the shell; of rows 5 and 6 the seam, the start and the lines run at load stay, with the second move of Presentation.
 
@@ -55,9 +55,7 @@ The full walk on `main` at `1c58899` (run 53090164186, 1 January, 04:44 to about
 - **After step 51**, as the "Waits for" allow: 52, 54 and 56 after 51; 58 (the cleaners) needs 49 and 56. `node tools/plan.mjs --next`.
 - **For the plan**: row 6 of step 79 still names `sketch.for-object-chart.js`, never made. No step has a row yet for: the rest of `pictures.js` (reads and draws a picture); what is left of `brand.js` for the shell (the company's names, words and colours, the object on the shared name);
   the 19 lines of `deckread.js` that make the reader (step 105 takes two of its three askers). Row 3 of step 107 and row 7 of step 58 were put right on 1 January (`brand.js` itself, today's lines).
-- **Steps 49 and 50**: their rows in the plan were put right on 1 January with today's lines and no file made for another part's stretch; what was found stands in their briefs and on the steps. Both come in two pull requests.
 - **When a brief is written**: where a step's row names a file for another part's stretch (`*.for-*.js`) that was never made, the row is put right first, in the form `Take \`<the old file>\`: what is left of it, ...` (`node --test tools/move.test.mjs` holds the form).
-  Done for `formula.js` (the first moves of Links and of Reading a file).
   Done for `ingest.js` on step 48 too, with today's lines. Open for it: row 9 of step 50 and the cleaners' row still name `ingest.for-ground-keeping.js` and `ingest.for-ground-values.js`, never made.
   Open: the rows that name stretches of the fourth and fifth moves of Counting (in the moves of the cleaners, the chart's forms, Hand on, Find) and of later moves.
 - **What every reviewer's start says** since today: sign each step by its own number (decision 85); name each check that holds less or say none does (decision 83); a row never stays for the checks alone (decision 82);
@@ -84,7 +82,6 @@ The full walk on `main` at `1c58899` (run 53090164186, 1 January, 04:44 to about
   line 332 of `tools/bridge.test.mjs` needs another example when `motion.js` moves.
 - Small things open (from the reviewer of step 46): `docs/reference/notes/the-bridge.md`, line 71, says `test_grid` is kept from going blind; it was not, and step 46's lines closed it for every part;
   the last row of `ledger.js` (step 41) is written "moved whole" and that of `wired.js` (step 46) "in part", though both stand the same way: one form for both;
-  `test_members` and `test_charts_file` were red beside others and right alone, as `test_scales` and `test_ownwords` are.
 - Small things open, older: `docs/reference/how-the-move-goes.md`, lines 141, 217 and 219, describe `shell/languages.js` and `speak.js` as they were; the rows of `shell/speak.js` and `shell-words.js` in `where-every-file-goes.md` name `apps/studio` as home on a reviewer's advice, in no decision,
   and no step takes them yet;
   on `docs/pages/rows-that-stayed.md` the third row of the first move of figures lacks its "Goes with".
@@ -103,15 +100,12 @@ Handed over by `session_01R7sWUKkZaWXZGhYbZrJEDz`. What this page held before: `
 - By the coordinator, to tell him at step 51's first merge: what stays of `shell/drive.js` goes with step 143.
 - By the owner himself, 1 January: step 317 with step 312 at the end of stage 3 (decision 97).
 - By the owner himself, 1 January: a full walk after step 48, ahead of the stage's close (decision 96). He asked about the status and why one session runs: every move left waits for step 48.
-- By the coordinator, told to him at step 42's merge on 31 December: a period in words moved into `ground-counting` with `periods.js`, not into `ground-figures` (step 30, row 10);
-  `had` moved inside `figures.ts` (step 40, row 7). Both stand on their steps.
-- 31 December: about 180 more older checks were changed over ten moves and steps 309 and 310, every one decided by a reviewer, none by a builder.
 
 ### Faults found since the last handover
 
 - In the product, none that the move caused. Old faults written as steps for after the move: a workbook's named tables in two orders (step 315) and a cancelled reading that leaves its helper (step 316), found with step 48;
   a pressed point behind since the year changed (step 317); unsaved typing offered back late (step 318); a first visit's own reload that takes half-typed words away (step 319); an older store that found no room and is not looked at again (step 321); 
-  a chart point numbered very high that makes the page stand still for half a minute (step 322);
+  a chart point numbered very high that makes the page stand still for half a minute (step 322); a shared list of actions that can lose a colleague's change for good (step 323, asked of the owner); a theme's closing slide sent though "Nothing was changed" is said (step 324);
   the note after a sort (step 293, now in `packages/ground-sheet/src/cells-app-alone.ts`); GitHub's check without its key (step 311);
   a controller worked out from others does not follow them on a dashboard (step 313) nor in a downloaded presentation (step 314), found by the worker of step 46, told to the owner on 31 December.
 - In the checks: two blocks of the full walk red since pull request 103 through the walk's own helper (step 312); one check that had gone blind (`test_frame`), mended with step 310.
@@ -131,6 +125,15 @@ Your page says 68 thin lines and 77 is true: nine that hand on are not seen by t
 - **With step 312 and step 317, at the end of stage 3** (recommended). For: one worker and one reviewer mend the three small tool faults together, and the moves are not interrupted. Against: until then the page shows 68.
 - **Now**. For: the page is true within hours. Against: a worker and a reviewer beside the moves, on the program that makes the page.
 - **After the whole move**. For: your rule for faults found on the way. Against: the count stays too low the whole way; it can never read zero too early.
+
+### When is the fault in the shared list of actions mended (step 323)?
+
+Two people at one shared list: a colleague changes one action and adds another; on the other's screen one line vanishes and one stands twice, and an edit made then can overwrite the colleague's later change for good.
+Old, on `main` too; it needs the shared store behind the sign-in. Asked on 1 January, 15:40 UTC.
+
+- **At the end of stage 3, as a step of its own** (recommended). For: a change can be lost silently, the cause is one line in the new part, a check already shows it. Against: one worker and one reviewer more before the stage's walk; it changes what the product does, during the move.
+- **Now, beside step 51**. For: mended within hours. Against: it touches the very file step 51 is moving; the two would meet.
+- **After the whole move**. For: your rule for faults found on the way; nobody real uses the shared store yet. Against: the fault stays for weeks.
 
 ## Questions waiting for their step
 
