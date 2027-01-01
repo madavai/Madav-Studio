@@ -30,8 +30,8 @@ For whoever moves row 9 of this step, and steps 51 to 53. Only what is new besid
 
 - **As a question, asked inside the same `try`**: `small: function () { return localStorage; }`. A browser that refuses its store throws when the name is said, not when it is read. Handed over as a value it would stop the whole script as it loads.
 - `test/handed.ts` has a store that can be full or refused, and writes down every asking. So the kept stories hold not only what comes out, but what was read and written, in its order.
-- **A question is a call, and the nudge of a slide counts them.** The ideas are asked at every nudge: with the rules of the ideas asked each time the nudge counted two calls more than `main`.
-  The rules are handed over by name, for `ideas.js` is read before and nobody replaces them, and what is held is asked as `kept || load()`. The count is `main`'s again. `tools/perf/budget.js`, stopped after its step `slide.undo`, says it in ten seconds.
+- **A question is a call, and the nudge of a slide counts them.** The ideas are asked at every nudge: the first cut counted 29,775, two calls more than `main`: one for the rules of the ideas (`rules`, asked by `shown`), one for the visit's store (`visit`, asked by `meet`).
+  The first is saved by handing the rules over by name, for `ideas.js` is read before and nobody replaces them; the other by asking what is held as `kept || load()`. The count is `main`'s again, 29,773. `tools/perf/budget.js`, stopped after its step `slide.undo`, says it in ten seconds.
 - A time is handed in twice over: how a written time is read (`read`), and how a time stands in the reader's own day (`day`, five figures). `test/values-alone.test.ts` refuses a clock's own hours.
 
 ## Which old checks need what
@@ -46,6 +46,8 @@ For whoever moves row 9 of this step, and steps 51 to 53. Only what is new besid
 - All are red as they load, none in silence. `tests/test_ideas.py` looks for the rules of the ideas being asked in `ideabox.js`, and finds two of the three in the part.
 - Right, and holding less: `check-drive.mjs` line 142, `tests/test_drive.py` line 67 and `tests/test_sendto.py` line 43 (no page and no store in the rules), `tests/test_slice.py` line 48 (what never goes into a downloaded dashboard, by name),
   `tests/test_assist.py` line 113 (the name of a secret), `tests/test_cells.py` line 63 (how a sheet is held), `check-ownforms.mjs` line 109 (the name of a shape in the icon picker).
+  Five more were found by the reviewer: `check-grid.mjs` line 168 (how often the rows are drawn), `tests/test_away.py` line 62 (a window that listens to its own veil), `tests/test_menu.py` line 69 (the old rows of themes), `tests/test_inplace.py` line 33 (a name typed in place), `tests/test_rails.py` line 98 (the class `co-seg`).
+- **The part's own tests are no reason to pass such a check over.** They hold that no piece names the page or a store. They do not know the words an older check forbids or counts (`.target === back`, `themeTiles`, `inplace.edit(`, `co-seg`, a fifth `rowsOf(sc, body`), and a piece with one of them in it stays green everywhere else.
 - They were found by a small file before each check: in Python `assertIn`, `assertNotIn`, `assertRegex` and `re` are wrapped and every start of a program is skipped, so that all unit files take some minutes; in Node `includes`, `indexOf`, `match`, `test` and `exec`.
   Each notes its line where the text holds a word of the moved lines, on both builds. Then each is shown what it forbids, laid into the moved lines.
 - `test_icons.py` holds that the tag `shell-icons` has `icons.js` alone, and `test_sec.py` that `icons.js` says `P.icons.keptRules[OWN] =`.
@@ -70,7 +72,8 @@ Nothing of it is moved. What was found, on `main` at `417627d`:
 - Old and new beside each other, each old file whole in a box, each asking of a store written down: 1.5 million made-up questions, a quarter with a store that is full or refused. No answer and no asking differs. A fault laid in was seen.
 - The kept stories were chosen by breaking one place at a time. Limits (60,000 letters, 200 outlines, 30 documents) are tests by hand: a made-up story that reaches them is too large to keep.
 - **The old lines of a strict file have to be recorded strict.** `portal.sums` holding a bare number was written by the loose box and not by the page.
-- **A browser's very first visit loads twice**: the example is laid in, and the page loads again by itself. What a test keeps in the second before that is gone, on `main` too. Wait, and load once more, before anything is kept.
+- **A browser's very first visit loads twice**: the example is laid in, and the page loads again by itself. What the example brings too is written whole as the page leaves, from a reading about a third of a second old: an idea looked at (`portal.ideas`) or a dashboard made (`portal.pages`) in between is gone, on `main` too.
+  The basket, own icons, the talk and the two small choices stay. Keeping the same kind of thing again just after hides it, for that writes the whole list anew. In a test: wait, and load once more, before anything is kept.
 - **Words typed into a source that other pages read go nowhere**, and a space among them scrolls the page. To try typing, make a source of one's own.
 - The same address for both builds, and only the files behind it exchanged: so both have the very same stores.
 
