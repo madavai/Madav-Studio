@@ -40,7 +40,7 @@ The chain of sessions: the sixth is at depth 5 of 8, its workers at 6. A seventh
 
 ## Running
 
-`main` is at `9c1316a` (pull request 166, the eleventh merge of the sixth coordinator) and these papers. No pull request is open, and no reviewer runs. One worker runs, `claude-opus-5-6` at `xhigh`, on ONE branch of its own, told to send its plan in ten lines and wait.
+`main` is at `99f3380` (papers, pull request 167) and these papers. No pull request is open, and no reviewer runs. One worker runs, `claude-opus-5-6` at `xhigh`, on ONE branch of its own, told to send its plan in ten lines and wait.
 
 - Step 51, the second move of Keeping, into `packages/ground-keeping`, in THREE pull requests: brief `docs/briefs/051-keeping-move-2-of-4.md`. The first, 161 (rows 3, 8, 9, 10), merged on 1 January, 15:08 UTC as `36c1a99`, signed for that part alone on the step.
   The second, 166 (rows 1, 4, 7 and 2: backup, shared store, theme, drive, each in part), merged on 1 January, 19:01 UTC as `9c1316a`, signed for that part alone; both signatures in full: `docs/history/the-move-step-051-signatures.md`.
@@ -51,7 +51,8 @@ The chain of sessions: the sixth is at depth 5 of 8, its workers at 6. A seventh
 
 - **Every new coordinator reads `docs/reference/how-the-move-goes.md` first**: "The owner's rules for the move" and "What every coordinator of the move does". Then "Project rules" in `CLAUDE.md`, and decisions 82 to 94 in `docs/decisions.md`.
 - **How many workers at once** is the coordinator's to decide, up to five, whenever it is safe (decision 94): no move before the one it waits for is merged, no two workers in the same files. `CLAUDE.md` is not changed, for decision 89 neither: "Do not change anything in CLAUDE.md."
-- **After step 51**, as the "Waits for" allow: 52, 54 and 56 after 51; 58 (the cleaners) needs 49 and 56. `node tools/plan.mjs --next`.
+- **After step 51** is whole, three workers side by side, their old files do not meet: step 52 (`views/sheet.js`, one pull request), step 56 (one; rows 1 to 4 run on the server and most likely stay whole, with step 148), step 54 (two; its first is rows 1 and 5).
+  Their briefs are in `docs/briefs/`, their rows put right on 1 January. Rows 3 and 4 of step 54 are never cut while step 56 has `shell/shared.js` in hand. 58 (the cleaners) needs 49 and 56. `node tools/plan.mjs --next`.
 - **For the plan**: row 6 of step 79 still names `sketch.for-object-chart.js`, never made. No step has a row yet for: the rest of `pictures.js` (reads and draws a picture); what is left of `brand.js` for the shell (the company's names, words and colours, the object on the shared name);
   the 19 lines of `deckread.js` that make the reader (step 105 takes two of its three askers). Row 3 of step 107 and row 7 of step 58 were put right on 1 January (`brand.js` itself, today's lines).
 - **When a brief is written**: where a step's row names a file for another part's stretch (`*.for-*.js`) that was never made, the row is put right first, in the form `Take \`<the old file>\`: what is left of it, ...` (`node --test tools/move.test.mjs` holds the form).
