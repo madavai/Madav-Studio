@@ -1,13 +1,14 @@
 # ground-links
 
-What this part does: says what one document tells of another. A formula that reads another data source, a chart on somebody's web page, a dashboard drawn from a source: each points at a thing that lives elsewhere, and this part finds it again. Two pieces today:
+What this part does: says what one document tells of another, and finds it again. A formula that reads another data source, a chart on somebody's web page, a dashboard drawn from a source: each points at a thing that lives elsewhere. Two pieces today:
 
 - a chart's description cleaned, written into an address and read back, and the code to paste on a web page (`src/anywhere-description-cleaned-written.ts`);
 - who reads what, how two sources are joined, a column renamed, and a sheet read by its address (`src/sources-who-reads-joins.ts`): one closed set of rules, `sourceLinks(ask)`.
 
 What holds for it:
 
-- **What was written is always read, letter by letter.** An address pasted into a web page years ago, a link to a view somebody kept, what a source keeps of another: each was written by an older build. Changed forms need a way for what is kept, and the owner's yes. `test/kept-forms.test.ts` holds them, written out:
+- **What was written is always read, letter by letter.** An address pasted into a web page years ago, a link to a view somebody kept, what a source keeps of another: each was written by an older build.
+  Changed forms need a way for what is kept, and the owner's yes. `test/kept-forms.test.ts` holds them, written out:
   - a tile's address `?tile=<code>`, the letters of the code, 6,000 letters of a description at most, the three sizes in pixels, every letter of the pasted code;
   - with a source: `reads` (`at`, `to`, `key`, `name`, `head`), `keys`, `names`, `called` (20 at most), `links`, `source.shape` (five letters for the columns, five for the rows), `source.past` (`w`, `out`, the last 8);
   - the order of the keys in what `adopt`, `rekey` and `renamed` give, for it is kept as it comes.

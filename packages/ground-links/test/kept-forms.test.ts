@@ -41,6 +41,19 @@ test('only at its web address is the app offered, or under its own address from 
   assert.equal(baseOf({ own: ' https://s.example:8443/app ', protocol: 'file:' }), 'https://s.example:8443/app'); assert.equal(baseOf({ own: 'https://s.example/?q', protocol: 'https:', origin: 'https://o.example', path: '/p' }), 'https://o.example/p');
 });
 
+test('what is not written by this part is read as nothing, or as it always was', () => {
+  assert.equal(unpack('MTIz'), 123); assert.equal(unpack('MTIz='), null); assert.equal(unpack(pack('\u{50000}\u{9abcd}')), '\u{50000}\u{9abcd}');
+  const bytes = (...b: number[]): string => Buffer.from([34, ...b, 34]).toString('base64url'); assert.equal(unpack(bytes(0xc0, 0xa1)), '!'); assert.equal(unpack(bytes(0xbf)), '\u00bf'); assert.equal(unpack(bytes(0xc1, 0x81)), 'A');
+});
+test('a code of 12,000 letters is read and one of more is not, though a description in letters of three bytes can be written so long', () => {
+  const of = (wide: number, thin: number) => ({ from: 'x1', kpi: Object.fromEntries([...Array.from({ length: 15 }, (_, i) => [`k${i}`, '地'.repeat(Math.min(200, Math.max(0, wide - i * 200)))]), ['z', 'z'.repeat(thin)]]) });
+  const long = of(2900, 150), bytes = (o: unknown) => Buffer.byteLength(JSON.stringify(clean(o))), at = of(2900, 150 + 9000 - bytes(long)); assert.equal(bytes(at), 9000); assert.equal(code(at).length, 12000); assert.ok(read(code(at)));
+  const more = of(3000, 300); assert.ok(code(more).length > 12000 && JSON.stringify(more.kpi).length < 6000); assert.equal(read(code(more)), null);
+});
+test('every sign a web page reads otherwise is escaped, each time it stands there', () => {
+  assert.equal(snippet('https://x.example/<a><b>&"&"', { from: 'x1', std: 's', name: 'a & b & "c" "d"' }, 's'), '<iframe src="https://x.example/&lt;a&gt;&lt;b&gt;&amp;&quot;&amp;&quot;?tile=eyJmcm9tIjoieDEiLCJzdGQiOiJzIiwibmFtZSI6ImEgJiBiICYgXCJjXCIgXCJkXCIifQ" title="a &amp; b &amp; &quot;c&quot; &quot;d&quot;" width="360" height="240" style="border:0;max-width:100%" loading="lazy"></iframe>');
+});
+
 // ---- what is kept with a source
 const rec = (more: Record<string, unknown> = {}) => ({ title: 'Price list', cols: ['month', 'd0', 'm0'], labels: { month: 'Month', d0: 'Region', m0: 'Price' }, sums: ['m0'], dims: { d0: ['North'] }, rows: [], ...more });
 
