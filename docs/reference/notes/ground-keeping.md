@@ -165,3 +165,14 @@ Lines as the files stand today, their door counted.
 - **A break that makes a loop endless takes all the memory of the machine**, not only its time: a limit of 1.8 seconds on each broken run, the test file started by itself (a test runner that is stopped leaves its file running).
 - **A figure on the home counts up**: two builds read at the same second differ. `reducedMotion: 'reduce'` holds it still.
 - **The record of a made-up block is swept away after eight seconds**, for it is no page of this browser. A test of two windows takes the name of a page that is there.
+
+### Which old checks need what
+
+- **One is red**: `tests/test_cells.py` line 78 reads the list `SHEET_LISTS` out of the text of `sources.js`. It reads the part's file instead.
+- **No check that loads a script alone needed a line**: rows 9 and 10 stand in made scripts their old files ask already, and no check loads `views.js` or `settings.js` by itself.
+- **Right, and holding less until the moved lines are in their text**, 24 files. Who reads the whole shell, or `views.js`, needs `shell-keeping-rules.js` with the two files of the part behind it: `test_assist`, `test_away`, `test_canvas` (two places), `test_core_engine`, `test_dashreads`, `test_dlook`, `test_filefoot`,
+  `test_frame`, `test_fullscale`, `test_handon`, `test_headdraw`, `test_homeplan`, `test_layouts`, `test_menu`, `test_pictures`, `test_records`, `check-filecut.mjs`, `check-history.mjs`, `check-judge.mjs`.
+  Who reads `sources.js` needs `sources-parts.ts`: `test_cells` (two places), `test_daycases`, `test_formfollow`, `test_sources`, `test_srctabs` (three places), `check-sources.mjs` (two places).
+- **The later two pull requests need none of these again for the made script**, for it is in their text by then. They add the part's own new files where a check reads those.
+- **How they were found**: every search each of the 214 unit files and 40 check programs makes of a text that holds a moved line was noted on both builds, no assertion stopping a test; what a search saw on `main` and no longer sees was planted in the moved lines, on `main`, as it is, and with the line. 50 faults.
+  Most of what the list holds looks for something that stands where it always did: only a check that forbids or counts can go blind.
