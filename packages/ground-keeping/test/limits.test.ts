@@ -30,9 +30,10 @@ test('a saved copy: a day by its month\'s short name, the same day by its hour a
 });
 test('a saved copy: the waiting times, also where the time came as a text', () => {
   assert.equal(copy.quiet, 3000); assert.equal(copy.safety, 300000); assert.equal(copy.limit, 4194304);
-  assert.equal(copy.due!({ now: '1000', first: '1000' }), 3000); assert.equal(copy.due!({ now: 1000, first: '1000', last: '2000' }), 4000); assert.equal(copy.due!({ now: 0, first: 1000, last: 1000, failed: '5000' }), 65000); assert.equal(copy.due!({ first: '5' }), 3005);
+  assert.equal(copy.due!({ now: '1000', first: '1000' }), 3000); assert.equal(copy.due!({ now: 1000, first: '1000', last: '2000' }), 4000); assert.equal(copy.due!({ now: 0, first: 1000, last: 1000, failed: '5000' }), 65000); assert.equal(copy.due!({ first: '5' }), 3005); assert.equal(copy.due!({ now: 'x', first: 1000 }), 4000, 'a time that is none counts as nought');
   assert.equal(copy.way!('4194304'), 'multipart'); assert.equal(copy.way!('4194305'), 'resumable'); assert.equal(copy.device!({ coarse: true, short: '599' }).kind, 'phone'); assert.equal(copy.device!({ coarse: true, short: '600' }).label, 'a tablet');
 });
 test('a saved copy: a name of forty letters, and no dash at either end', () => {
   const name = (k: string): string => copy.split!({ datasets: { [k]: 1 } }).parts[0].name; assert.match(name('--ab--'), /^data-ab-[0-9a-f]{8}\.json$/); assert.match(name('x'.repeat(50)), /^data-x{40}-[0-9a-f]{8}\.json$/); assert.match(name('é'), /^data--[0-9a-f]{8}\.json$/); assert.notEqual(name('a b'), name('a-b'));
+  assert.equal(copy.join!({ datasets: { a: { part: 5 } } }, { 5: '1' }), null, 'a part is named by a text, or the copy is not whole');
 });
