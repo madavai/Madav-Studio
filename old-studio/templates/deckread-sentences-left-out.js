@@ -1327,7 +1327,7 @@
     };
     WP.chart = function(p) {
       var self = this, z = this.z, d, spare = function(i2) {
-        return "#" + (self.colour["accent" + (i2 % 6 + 1)] || "3F6C8F");
+        return "#" + (self.colour["accent" + (i2 % 6 + 1)] || ask.ACCENT);
       };
       try {
         d = z.tree(p);
@@ -1546,7 +1546,7 @@
       }
       var tt = kid(d, "title")[0], fig = { kind: kind, rows: rows, title: tt ? clip(tt.iter(A + "t").map(function(x) {
         return x.text || "";
-      }).join(""), 80) : "", sers: [{ name: clip(names2, 60), as: kind, c: "#" + (self.colour.accent1 || "3F6C8F") }], leg: "" };
+      }).join(""), 80) : "", sers: [{ name: clip(names2, 60), as: kind, c: "#" + (self.colour.accent1 || ask.ACCENT) }], leg: "" };
       if (kind === "waterfall" && sums.length) fig.sums = sums;
       if (kid(ser, "dataLabels").length) fig.lab = 1;
       if (kid(d, "legend").length) fig.leg = "b";

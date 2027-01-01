@@ -13,7 +13,7 @@
     plan: function (chart) { return PORTAL.deckCharts.plan(chart); }, why: function (chart) { return PORTAL.deckCharts.why(chart); }, lay: function (slide, laid) { PORTAL.deckAppears.lay(slide, laid); },
     due: function () { return PORTAL.late && PORTAL.late.due("bo-data"); }, lands: function () { return PORTAL.late.of("bo-data"); }, pause: function () { return new Promise(function (ok) { setTimeout(ok, 0); }); },
     picture: function (bytes, type) { return PORTAL.pictures.fit(new Blob([bytes], { type: type }), "deck"); },
-    BLACK: "#000000", WHITE: "#FFFFFF", PLAIN: "FFFFFF",
+    BLACK: "#000000", WHITE: "#FFFFFF", PLAIN: "FFFFFF", ACCENT: "3F6C8F",
     THEME: [["dk1", "20262D"], ["lt1", "FFFFFF"], ["dk2", "3B4753"], ["lt2", "F1F4F6"], ["accent1", "3F6C8F"], ["accent2", "C27A45"], ["accent3", "5F8A62"], ["accent4", "A98A3D"], ["accent5", "77619A"], ["accent6", "4C939B"], ["hlink", "2B6CA8"], ["folHlink", "6B5B8C"]]
   });
 })();

@@ -16,7 +16,7 @@ export interface WholeAsk {
   // which chart of the app a file's chart is
   plan(chart: Loose): { near: string[] } | null;
   why(chart: Loose): string;                         // why a chart's figures are not kept: "long", or that there are none
-  BLACK: string; WHITE: string; PLAIN: string;       // what a file means where it says no colour, and white as the format writes it
+  BLACK: string; WHITE: string; PLAIN: string; ACCENT: string;      // what a file means where it says no colour; white, and a chart's colour where a theme has none, as the format writes them
 }
 
 export function slideWhole(ask: WholeAsk) {
@@ -393,7 +393,7 @@ export function slideWhole(ask: WholeAsk) {
     if (!sp) return ""; var f = line ? null : sp.find(A + "solidFill") || sp.find(A + "gradFill"), l = sp.find(A + "ln"); if (!f && l) f = l.find(A + "solidFill"); if (!f && line) f = sp.find(A + "solidFill"); var c = f && this.tone(firstColour(f)); return c ? c[0].toUpperCase() : "";
   };
   WP.chart = function (this: Raw, p: Raw) {
-    var self = this, z = this.z, d, spare = function (i: Raw) { return "#" + (self.colour["accent" + (i % 6 + 1)] || "3F6C8F"); }; try { d = z.tree(p); } catch (e) { return null; }
+    var self = this, z = this.z, d, spare = function (i: Raw) { return "#" + (self.colour["accent" + (i % 6 + 1)] || ask.ACCENT); }; try { d = z.tree(p); } catch (e) { return null; }
     var pa = d.iter(CH + "plotArea")[0]; if (!pa) return this.newer(d);
     var sers: Raw = [], kinds: Raw = {}, near = "", mode = "", lab = 0, tints: Raw = {}, tinted = 0, cats: Raw = null, axes: Raw = {}, xy = false, first = "", solid = 0, two = null, styled = 0, joined = 0;
     pa.findall(CH + "valAx").forEach(function (a: Raw) { var id = a.find(CH + "axId"), pos = a.find(CH + "crosses"); axes[id ? id.get("val") : ""] = pos && pos.get("val") === "max" ? "r" : "l"; });
@@ -441,7 +441,7 @@ export function slideWhole(ask: WholeAsk) {
     if (kind === "whisker" && all.length > 1) { rows = [rows[0]]; if (!S.length) rows[0][0] = "Category"; all.forEach(function (s: Raw, k: Raw) {
       var r = kid(s, "dataId")[0], q = data.filter(function (x: Raw) { return r && x.get("id") === r.get("val"); })[0], n0 = kid(s, "txData").map(function (t: Raw) { return kid(t, "v").map(function (x: Raw) { return x.text || ""; }).join(" "); })[0] || "Series " + (k + 1); if (!q) return; var C0 = (kid(q, "strDim").map(lv)[0] || [])[0] || [];
       ((kid(q, "numDim").map(lv)[0] || [])[0] || []).forEach(function (v: Raw, i: Raw) { if (v !== "" && v !== undefined) rows.push([clip([down(C0, i), n0].filter(Boolean).join(" \u00b7 "), 110), figure(v)]); }); }); rows[0][1] = "Value"; names = "Value"; if (rows.length < 2) return null; }
-    var tt = kid(d, "title")[0], fig: Raw = { kind: kind, rows: rows, title: tt ? clip(tt.iter(A + "t").map(function (x: Raw) { return x.text || ""; }).join(""), 80) : "", sers: [{ name: clip(names, 60), as: kind, c: "#" + (self.colour.accent1 || "3F6C8F") }], leg: "" }; if (kind === "waterfall" && sums.length) fig.sums = sums; if (kid(ser, "dataLabels").length) fig.lab = 1; if (kid(d, "legend").length) fig.leg = "b"; return fig;
+    var tt = kid(d, "title")[0], fig: Raw = { kind: kind, rows: rows, title: tt ? clip(tt.iter(A + "t").map(function (x: Raw) { return x.text || ""; }).join(""), 80) : "", sers: [{ name: clip(names, 60), as: kind, c: "#" + (self.colour.accent1 || ask.ACCENT) }], leg: "" }; if (kind === "waterfall" && sums.length) fig.sums = sums; if (kid(ser, "dataLabels").length) fig.lab = 1; if (kid(d, "legend").length) fig.leg = "b"; return fig;
   };
 
   // ---- a slide's ground: its own, its layout's, its master's or the theme's, a gradient whole ----------------------------------------------------
