@@ -12,7 +12,7 @@ One small move for "Keeping and sharing" (`packages/ground-keeping`): 1 piece cu
 
 The move list:
 
-1. Take `old-studio/templates/views/sheet.js`, lines 29-51 (about 23 lines): the name a page's answers are kept under. Step 40 took stretches out of this file before: the lines are those of the file as it was read.
+1. Take `old-studio/templates/views/sheet.js`, lines 15-37 (about 23 lines): the name a page's answers are kept under. Step 40 took stretches out of this file before: the lines are those of the file as it stands on 1 January 2027.
    Put into `packages/ground-keeping/src/sheet-name-page-answers.ts`.
 
 A piece is first cut out inside the old folder and the checks are run. Then it is moved, made TypeScript, and the checks are run again. The file it came from reaches it through the bridge. The line numbers are from the reading. The new names are proposals: a clearer name is
