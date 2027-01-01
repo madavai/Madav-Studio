@@ -230,7 +230,8 @@ class Budgets(unittest.TestCase):
         for k in ("cellRule", "cellAsk"):
             self.assertIn(k, known)
             self.assertIn("d." + k + " = ", reader, k + " is not counted by the reader")
-        self.assertIn('didPart("readHere")', reader)
+        reading = open(os.path.join(ROOT, "..", "packages", "ground-reading", "src", "ingest.ts"), encoding="utf-8").read()
+        self.assertEqual((reading.count('ask.did("readHere")'), reader.count("did: didPart, ruled: ruledDid,")), (2, 1), "a text read on the page is not counted, whole or in parts")
         self.assertIn("93781", tool, "the measure runs at the owner's 93,781 rows")
         cells = 93781 * 20
         for step in ("data.copyBig", "data.saveBig"):

@@ -81,3 +81,10 @@ test('beside the page a step is told eight times a second at most, and the last 
   assert.deepEqual(sent.map((m) => (m.step ? `${m.step.phase} ${m.step.done ?? ''}` : said(m).slice(0, 90))), ['read 2', 'read 8', 'read 14', 'read 20', 'read 26', 'read 31', 'build ', '{"done":{"rows":4},"match":null,"ruled":[{"worked":0,"asked":0},{"worked":0,"asked":0}]}']);
   sent.length = 0; hear({ data: { id: 'rows', name: 'b.csv', blob: blob(''), map: null, piece: 2, key: 2 } }); while (!sent.length) await tick(); assert.equal(said(sent), '[{"error":{"message":"This file is empty.","name":"Error","unreadable":true,"cancelled":false,"match":null}}]');
 });
+
+test('a workbook read on the page is stopped too; what fails beside the page keeps the name of its error', async () => {
+  const book = KEPT.find(({ q }) => q.n === 'b.xlsx' && q.b)!.q.b!, IN = page(fileReader).ingest, mine = (s: Any) => { if (s.phase === 'read') IN.cancel(mine); };
+  IN.progress = mine; await assert.rejects(IN.any('b.xlsx', new Blob([Buffer.from(book, 'base64')])), (e: Any) => e.cancelled === true && e.unreadable === true);
+  const bad: Any = blob(TOWNS); bad.slice = () => ({ arrayBuffer: () => Promise.reject(new RangeError('Invalid string length')) });
+  await assert.rejects(page(fileReader, undefined, 'works').ingest.any('a.csv', bad), (e: Any) => e.name === 'RangeError' && e.message === 'Invalid string length');
+});

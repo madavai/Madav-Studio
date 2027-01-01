@@ -52,7 +52,7 @@ class Pictures(unittest.TestCase):
 
     def test_the_database_opened_by_one(self):
         for f in ("ingest.js", "shell/watched.js", "shell/settings.js", "shell/views.js", "shell/slides.js"):
-            self.assertEqual(read("templates", *f.split("/")).count("PORTAL.dbOpen("), 1, f)
+            self.assertEqual((read("templates", *f.split("/")) + ("".join(read("..", "packages", "ground-reading", "src", g) for g in ("ingest-cells.ts", "ingest-figures.ts", "ingest-tables.ts", "ingest.ts")) if f == "ingest.js" else "")).count(".dbOpen("), 1, f)
         self.assertIn('id="shell-dbopen" data-part', read("templates", "shell.html"), "a copy of the portal carries it")
 
 

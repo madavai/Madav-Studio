@@ -23,7 +23,7 @@ class NothingTwice(unittest.TestCase):
         self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
 
     def test_one_question_in_one_place(self):
-        s = read("templates", "ingest.js") + "".join(read("..", "packages", "ground-reading", "src", f) for f in ("ingest-cells.ts", "ingest-figures.ts", "ingest-tables.ts"))
+        s = read("templates", "ingest.js") + "".join(read("..", "packages", "ground-reading", "src", f) for f in ("ingest-cells.ts", "ingest-figures.ts", "ingest-tables.ts", "ingest.ts"))
         self.assertEqual(s.count("var A_TOTAL ="), 1, "the words for a total stand once, in the reader")
         cells = read("templates", "cells.js") + read("..", "packages", "ground-sheet", "src", "cells.ts") + read("..", "packages", "ground-sheet", "src", "cells-app-alone.ts") + read("..", "packages", "ground-sheet", "src", "cells-table-rules.ts") + read("..", "packages", "ground-sheet", "src", "cells-cleaners.ts") + read("..", "packages", "ground-figures", "src", "cells-figures-dates.ts")
         self.assertEqual(cells.count("IN.totalWord(t)"), 1, "a sheet asks the reader's word, never a list of its own")

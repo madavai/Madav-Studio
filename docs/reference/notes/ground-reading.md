@@ -160,6 +160,7 @@ What is left of `ingest.js` (1,592 lines) is no piece of this part any more: val
 - **No check program needed a line**: each that reads the reader's lines already reads `ingest.ts` (`reader(ROOT)`) or both scripts of the page (`asPage`).
 - **Red**: `tests/test_srctabs.py` (it counts who asks `beside`), `tests/test_budgets.py` (it looks for the count of a text read here, `didPart("readHere")`, in `ingest.js` alone).
 - **Right, and holding less until `ingest.ts` is in their list of files**: `test_kinds.py`, `test_merged.py`, `test_twice.py`, and two more places of `test_srctabs.py`. They were found by planting in a moved line what each forbids.
+- **The same for `test_versions.py` and `test_pictures.py`** (found by the review): a store that is handed in is seen by neither until the part's files are read with the old one.
 
 ### The time it took
 
