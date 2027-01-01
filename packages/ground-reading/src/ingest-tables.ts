@@ -5,7 +5,7 @@ import type { fileCells, Loose, Raw } from './ingest-cells.ts';
 import type { fileFigures } from './ingest-figures.ts';
 import type { ReaderAsk } from './ingest.ts';
 
-export function fileTables(ask: ReaderAsk, cells: ReturnType<typeof fileCells>, figures: ReturnType<typeof fileFigures>) {
+export function fileTables(ask: ReaderAsk, cells: ReturnType<typeof fileCells>, figures: ReturnType<typeof fileFigures>, tell: (step: Loose) => void) {
   var bestT: Raw;
   const {
     pgLow, has, text, clean, isNum, factRun, coversIn, coversOf, mergesOf, PLAIN, wears1, I_MON3, Unreadable, saysIn, entire,
@@ -868,7 +868,7 @@ export function fileTables(ask: ReaderAsk, cells: ReturnType<typeof fileCells>, 
       for (var i = j + 1; i < width; i++) { var t: Raw = (text(head[i]) || "").replace(/\s+/g, " ").slice(0, 60), w = force[t.toLowerCase()], c; if (w === "month") return true; if (w || outC(i) || (!ac && skip.indexOf(i) >= 0)) continue; c = cellsOf(i); if (!c.vals.length || !mayDate(t, c.vals)) continue; c = colKind(t, c.vals, c.raw, true); if (c.dated && !c.loose) return true; } return false;
     };
     for (var j: Raw = 0; j < width; j++) {
-      ask.tell({ phase: "build", done: Math.floor(j * 700 / width), total: 1000 });      // how far the columns are read: the page says it, so a large sheet's reading never looks like a page that stands still
+      tell({ phase: "build", done: Math.floor(j * 700 / width), total: 1000 });      // how far the columns are read: the page says it, so a large sheet's reading never looks like a page that stands still
       if (outC(j) || (!ac && skip.indexOf(j) >= 0)) continue;                     // a column of a sheet with no heading and nothing in it: none of the table
       var label: Raw = LB[j];
       var vals: Raw[] = [], raw: Raw[] = [], sample: Raw[] = [], signs: Raw = !ac && best.nf && best.nf[j] ? [] : null; plain.forEach(function (r: Raw) { var v = given(r, j), t = text(v); if (t !== null) { vals.push(v); raw.push(t); if (signs) signs.push(wears(r, j)); if (sample.length < 3 && sample.indexOf(t) < 0) sample.push(t.slice(0, 40)); } });
@@ -927,7 +927,7 @@ export function fileTables(ask: ReaderAsk, cells: ReturnType<typeof fileCells>, 
     // how a column's figures are written: one currency, or per cents, on every figure that has a sign is the column's own form, the one the panel's card Number sets (`forms`);
     // with two signs in one column each cell keeps its own words (per cents of several lengths, 25% and 7.5%, each stand as typed), and so does a cell that holds words and no figure ("n/a"): they stand after the columns, as a date's day does
     sums.forEach(function (c: Loose, si) {
-      ask.tell({ phase: "build", done: 700 + Math.floor(si * 100 / sums.length), total: 1000 });
+      tell({ phase: "build", done: 700 + Math.floor(si * 100 / sums.length), total: 1000 });
       var key: Raw = "m" + si, FF = ask.figForm(c.eu); body.forEach(function (r: Raw[]) {
         var v = given(r, c.j), k = isNum(v) ? wears(r, c.j) : typeof v === "string" ? signIn(v) : ""; if (v === null || v === undefined) return;
         FF.cell(v, k, k.charAt(0) === "p" && c.j < r.length && isNum(r[c.j]) ? +wears(r, c.j).split(" ")[1] : null);
@@ -948,7 +948,7 @@ export function fileTables(ask: ReaderAsk, cells: ReturnType<typeof fileCells>, 
     });
     var nomonth = 0, notnum = 0, seenDays: Raw[] = [];      // `seenDays`: how each day of a month that is words by itself was written
     body.forEach(function (r: Raw[]) {
-      if (!(out.rows.length & 8191)) ask.tell({ phase: "build", done: 800 + Math.floor(out.rows.length * 200 / body.length), total: 1000 });      // and how far its rows are made
+      if (!(out.rows.length & 8191)) tell({ phase: "build", done: 800 + Math.floor(out.rows.length * 200 / body.length), total: 1000 });      // and how far its rows are made
       var row: Raw = ix.map(function (d: Loose) { var v0 = cell(r, d.c.j); var t = (d.c.dates !== undefined ? month(v0, null, d.c.dates) : null) || named0((d.c.word && v0 != null ? String(v0).replace(/\s+/g, " ").trim() : null) || text(v0)) || "Not given"; t = t.slice(0, 120); if (!has(d.at, t)) { d.at[t] = out.dims[d.key].length; out.dims[d.key].push(t); } return d.at[t]; });
       if (mon) { var m = month(cell(r, mon.j), null, df); if (m === null) nomonth++; row.push(m || ""); }
       sums.forEach(function (c, si) { var v = given(r, c.j), x = figure(v, c.eu, c.unit); if (x === null && typeof v === "string" && /%\s*$/.test(v)) x = number(v.replace(/%\s*$/, ""), c.eu); if (c.mixed) { x = null; out.mixed["m" + si].w.push(c.money ? coinWord(v, wears(r, c.j)) : sized(v, c.eu)); } else if (x === null && saysIn(v) && text(v) !== null) { notnum++; out.words["m" + si].push(out.rows.length); } row.push(x === null ? null : entire(x)); });      // an empty cell is kept as no value (null), never 0 (plan)

@@ -29,7 +29,7 @@ class Versions(unittest.TestCase):
         self.assertGreater(shell.index('id="shell-versions"'), shell.index('id="shell-app"'))
 
     def test_no_write_goes_past_the_versions(self):
-        store = text("templates", "ingest.js")
+        store = text("templates", "ingest.js") + "".join(text("..", "packages", "ground-reading", "src", f) for f in ("ingest-cells.ts", "ingest-figures.ts", "ingest-tables.ts", "ingest.ts"))
         self.assertEqual(len(re.findall(r"putPlain\(st, kind, record, then\)", store)), 3, "putPlain is asked by putParted alone, which asks the head first")
         self.assertIn("/^(unsaved|was):/.test(k)", store, "no backup carries a version")
 
