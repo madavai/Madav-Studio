@@ -1,6 +1,6 @@
 # Notes from "Keeping and sharing" (step 50)
 
-For whoever moves row 9 of this step, and steps 51 to 53. Only what is new beside the notes of the moves before it; `ground-reading.md` and `the-bridge.md` are read first.
+For steps 51 to 53. Its first pull request moved the small rows, its second the store (row 9). Only what is new beside the notes of the moves before it; `ground-reading.md` and `the-bridge.md` are read first.
 
 ## What moved, and what stays
 
@@ -14,7 +14,7 @@ For whoever moves row 9 of this step, and steps 51 to 53. Only what is new besid
 | **6**, `gridsheet.js`, two small choices | By hand, whole (`smallChoices`) | Nothing of the row | |
 | **7**, `icons.js`, icons of one's own | By hand, in part (`ownIcons`): the cleaner, the list, its keeping, the rule for a backup, a name given, an icon taken away, the limits | `markOf` (it draws), `builtIn` (it reads a block of the page), `mineTake` (it fills the picker), `mineAdd` (it reads a file, by `PORTAL.pictures` and the canvas) | Step 74 |
 | **8**, `ideabox.js`, ideas looked at | By hand, whole (`ideasLookedAt`) | Nothing of the row | |
-| **9**, `ingest.js`, the database and unsaved typing | Not yet: below | | The second pull request of step 50 |
+| **9**, `ingest.js`, the database and unsaved typing | By hand, whole (`browserStore`) | Nothing of the row. What is the page's is handed in | |
 | **10**, `sendto.js`, the old dashboard | By hand, whole (`oldBoardMoved`) | Nothing of the row. `rekey` was never of it | |
 
 ## Where the made scripts are
@@ -52,20 +52,16 @@ For whoever moves row 9 of this step, and steps 51 to 53. Only what is new besid
   Each notes its line where the text holds a word of the moved lines, on both builds. Then each is shown what it forbids, laid into the moved lines.
 - `test_icons.py` holds that the tag `shell-icons` has `icons.js` alone, and `test_sec.py` that `icons.js` says `P.icons.keptRules[OWN] =`.
 
-## Row 9, for the worker who moves it
+## Row 9: the browser's store and unsaved typing
 
-Nothing of it is moved. What was found, on `main` at `417627d`:
-
-- **The lines of `ingest.js`**: 1175-1325 (from the note over `DB` to the end of `tx1`), and of the object `PORTAL.ingest` the members `unsaved` (1397-1476), `everything` (1477-1487), `restore` (1488-1498), `versions: VT` (1499), `kept` (1507-1516), `NOTREAD` and `unread` (1517), `mark` (1518-1522), `head`, `behind`, `BEHIND`, `tile`, `marked`, `keep`, `forget` (1523-1563).
-  Between them stand members of others: `kinds`, `progress`, `cancel`, `piece`, `where`, `day`, `form`, `tables`.
-- **One maker in the part**, called once where line 1176 stands today. The object takes each member back at its own place, so its names keep their order.
-- **The agreed place** is the made script `ingest-file-plain-values.js`: every check that loads `ingest.js` has it already, the background reader's text holds it, no script file is added and no name joins `RULED`. The store's lines are in the mark of the rules today and stay in it.
-- **Handed in**: the opener of the database (`PORTAL.dbOpen` with the store's name), the deleting of the old one, `IDBKeyRange.bound`, the two small stores, `navigator.locks`, the clock, chance, `Date.parse`, the path, whether it stands in an artifact; of `PORTAL.sources` by name `parts`, `brief`, `health`, `pieces`, `bulk`, `whole`, `briefOf`, `SHEET_LISTS`, `MAPS`; of `PORTAL.versions` `put` and `room`; `PORTAL.late`; `didPart`, which stays, for the reader is handed it too; the telling that the workspace changed; `pad` and `beside` of the reader.
-- **In the background reader** the same lines run with no window and no store: `sessionStorage` is asked there inside a `try` and throws. `location` is there.
-- **Strict**: nothing found that would change. Every write goes to a record the store gave or the piece made; `keep` writes `wait` and `late` into what its caller hands it, and each caller hands a new object.
-- **An old fault, kept as it is**: `settle` (line 1451) calls `beside(id, by)`, the reader's rule of a sheet's pivot tables, where `nextTo` is meant. It throws, and the next line passes over it. The name has to be handed in so that it still throws.
-  Seen in a browser: the database busy, a window open with typing not saved, a second window on the same source that is typed in and left at once. Its words are not offered while the first window stays open, and are offered, joined to the first one's, once it is gone. Not tried: the first window saves.
-- **The browser proof** of the second pull request: an older store laid down as `dtc-portal-data`; a source kept in parts; typing found again after a reload; two windows, one of each build.
+- **One maker, `browserStore`**, called once in `ingest.js` (`KEEPS`), where the store's lines stood. The object `PORTAL.ingest` takes each member back at its old place, so its names keep their order.
+- **It stands in the made script `ingest-file-plain-values.js`**, which `ingest.js` finds already: no script file is added, no name joins `RULED`, `names.json` does not change. Both files are of the mark of the rules, so the mark changes once with this move, and with each later change of the store.
+  A kept source with a formula is then worked out once more as it is opened; no figure differs and nothing is said. Whoever moves `versions.js` or `dbopen.js` changes it too if their piece joins this script.
+- **`dbopen.js`, `versions.js` and `unsaved.js` (steps 51 to 53) are asked by three lines of `ingest.js`**: `open`, `versions`, `late`. When they stand in this part, the store can ask them without the page; `late` stays, for it names a tag of the page.
+- **`PORTAL.sources` is handed in by its nine names, or as nothing at all.** `return S ? { … } : S` made the bridge's list count `ingest.js` as one who asks for everything that hangs there: 29 names more. `: undefined` does not.
+- **What one window tells another is a kept form too**: the locks `unsaved.last.<mark>` and `unsaved.last.put`, the slots `unsaved.last.<mark>.<id>`, `portal.records-by`, `unsaved.window`. Two builds stand open side by side for hours.
+- **The old fault of `settle`** is carried as it was: `beside` is handed in by name and throws. Two tests hold it, one of them so that the words come back once the other window is gone. Who mends it after the move changes both.
+- **An older store that could not be written over for want of room is not looked at again**, for the new one is there by then. Nothing is lost, but nobody sees it. It is so on `main` and was left; a test says it.
 
 ## How it was proved
 
@@ -76,6 +72,15 @@ Nothing of it is moved. What was found, on `main` at `417627d`:
   The basket, own icons, the talk and the two small choices stay. Keeping the same kind of thing again just after hides it, for that writes the whole list anew. In a test: wait, and load once more, before anything is kept.
 - **Words typed into a source that other pages read go nowhere**, and a space among them scrolls the page. To try typing, make a source of one's own.
 - The same address for both builds, and only the files behind it exchanged: so both have the very same stores.
+
+### Row 9
+
+- **The part without its types is the old text**: a program replaced each asking of the page by what is handed in, and compared piece by piece, 558 of 558. So what had to be looked at is the lines that stay.
+- **A browser without a page** (`test/browser.ts`: databases with transactions, two small stores, locks, windows) ran the whole old `ingest.js`, the whole new one and the part by itself through the same made-up stories, every asking written down: 100,573 stories, and 53,719 more with the app's own rules of a source and of its versions. None differs.
+- **Give each run a copy of its story.** What is kept may write into what it is handed: the first run changed the story for the second, and one story in 57,000 "differed".
+- **Broken at one place at a time**: a break inside an `if` without brackets takes the `else` that follows it. The first count was wrong for that reason, and the run with no break at all was red. Look at that one first.
+- **A full database in a browser**: the limit set over the debugging line is not felt for some seconds, for the browser remembers its free room. Leave the page, wait nine seconds, set it, open the page.
+- Output of a browser test goes into a file, never through a pipe: a browser left behind holds the pipe open for ever.
 
 ## The time it took
 
