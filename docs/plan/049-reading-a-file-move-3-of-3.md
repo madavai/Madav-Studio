@@ -77,6 +77,15 @@ One small move: the rows of the list are taken from the copy and put at their ne
 
 None.
 
+### Rows that stay (1 January 2027, the first of two pull requests: none for the work on checks; each reason read by the reviewer)
+
+- Row 3 (`canvas/sheetbook.js`), in part: a file's number format, which is figures'. With step 30, row 3, when it moves.
+- Row 3 (`canvas/sheetbook.js`), in part: nine lines that hand on to the moved reader (`xun`, `figWords`, `gridTable`, `boxOf`, `boxSay`, `book`, `bookUsed`, `bookPeek`, `bookTable`),
+  because `canvas/tabletools.js` stands before it and takes them while it loads. With step 77, which takes `canvas/tabletools.js`.
+- Row 4 (`sketch.js`), in part: which figures a drawn chart is filled with (`fill`), for the chart. With step 79, which takes it.
+- Row 6 (`pictures.js`), in part: reading and drawing a picture, which needs the page (a reader of files, an image, a drawing surface). No step has a row for it yet.
+- Rows 1 and 2 (`brand.js`, `deckread.js`), whole for now: the second pull request of this step.
+
 ### Turned down, and why
 
 None.
@@ -91,4 +100,19 @@ None.
 
 ## Tried
 
-None.
+- 1 January 2027, the reviewer of pull request 155 (`session_01R7sWULXJe7Dpu4bLsdkoSD`), who did not build it: **step 49 signed for its first pull request alone, rows 3 to 6**, on `76c6334`, which holds the first pull request of step 50; merged as `f98b810`.
+  Rows 1 and 2 are not built: the step is Done only when its second pull request is merged.
+  Old and new printed by one printer: they differ only in what is handed in (black in two places, the logo's cleaner, the names), in `[#]x` for `#x`, and in the frozen table `BOOK`.
+  In a browser beside `main`, before the join and again after it: nine workbooks opened on the editing screen (up to four sheets, a range typed and placed as a table
+  with its formats, formulas, filter, colour rules and merged cells, Undo), a damaged file and one that is no workbook: 21,640 values, none different.
+  Words pasted: bold, links, lists, words beside a table, while typing; a copy holding scripts ran nothing and showed nothing of it. All thirteen drawings and a tangle drawn with the mouse: 207 values.
+  Thirteen picture files, each by choosing and all but the largest by dropping: taken, made smaller, or refused in the same words: 228 values. Made-up questions to both built pages: 442,971 before the join and 295,080 after, none different.
+  The order of every script in `scripts.json`, in the page and in the joined canvas is `main`'s. The nine functions `tabletools.js` takes while it loads are there at load and answer the same at every later call.
+  Downloaded files, opened by themselves: the same scripts by name. A dashboard +1,216 bytes; a presentation +2,940 (the made script +29,395, the canvas -28,171, the sketch's wrapping +1,716); `main`'s presentation carries `sketch.js` too. Neither carries the rule of a picture.
+  Before the first screen 6,336.0 to 6,339.0 KB; one nudge 29,773 on both, before and after the join; 119 script files; `test_budgets` whole 12 of 12 on both sides.
+  Kept sources, three each way: the mark goes `520826b413` to `8073108238`, the records the same otherwise, nothing said.
+  Older checks: eight files, eleven places, all "check behind"; the reviewer's own: `tests/test_pictures.py` line 31, where the worker's line would have let a second table pass unseen. No check holds less; five places would have and are whole in this pull request.
+  The part's tests 50 of 50; 189 inner functions emptied, each red. One thing that matters is held by no test, before the move neither: a workbook that writes its values in single quotes (`xat`). A kept question goes with the second pull request.
+  The helpers (decision 84): `cut` names 82 to 84. The owner's page will say 68 thin lines and 77 is the truth: the nine lines that hand on are not counted by `tools/move-helpers.mjs` (step 320).
+  GitHub on `76c6334`: green, 208 unit check files, none red and new.
+  Not done by the reviewer: the full walk; the walk's blocks again after the join; French, the dark face and phone width by hand.
