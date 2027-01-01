@@ -265,7 +265,7 @@ Only what is new beside the moves above. Rows 1 and 2, the last of this part.
 ### How it was proved
 
 - **Statements printed by one printer**: of what moved, 175 are the very same; 44 differ only by what is handed in or by a name the printer writes anew; two lines (the pause, the table of sentences) stay in the old file.
-- **Files taken apart.** The repository's 20 presentation files do not reach the rare lines: three faults laid there were not seen. So their shapes, tables, charts and movements were taken out one by one, each put alone on a slide of a small file, and changed by the dice.
+- **Files taken apart.** The repository's 20 presentation files do not reach the rare lines: faults laid there were not seen. So their shapes, tables, charts and movements were taken out one by one, each put alone on a slide of a small file, and changed by the dice.
   Lay a fault in a rare line first, and see whether the files you have find it.
 - **Kept questions chosen by breaking**, as in the moves before. What is worked out once, as a reader is made, is seen broken only when the reader is made anew for that break.
 - A date in a chart is `Date.UTC(1970, 0, 1) + n` now: 5.7 million numbers, also negative, very large, missing and no number, give the same day or the same text.
@@ -280,3 +280,8 @@ Only what is new beside the moves above. Rows 1 and 2, the last of this part.
 ### Found on the way
 
 - **A file that says a very large number makes the page stand still**, before this move too: a point of a chart numbered 99,999,999, or a cell said to be as many columns wide, is walked one by one. Nothing of it was mended here.
+
+### The time it took
+
+About three hours in this session, 1 January 2027, by its clock. The draft was made and compared while the plan waited for its word, so both rows stood, carried, half an hour after it. The rest was the proof: small files for the rare lines, the kept questions, two rounds of the 176 old programs of 23 minutes each, and the checks that hold less.
+What would have been quicker: to look for the faults the repository's own files do not find before the long comparison, not after it.
