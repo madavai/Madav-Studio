@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { slidesKept, type SlidesKnown } from '../src/index.ts';
-import { cleanSlides } from './handed.ts';
+import { cleanSlides } from './handed-slides.ts';
 
 const PNG = `data:image/png;base64,${'iVBORw0KGgo'.repeat(60)}`, SVG = `data:image/svg+xml;utf8,${'<é\u{1F600}>'.repeat(80)}`, KEY = 'p10fl1r8wbsr95xiy', KEY2 = 'p24nv5z1i645cuxbs';
 const ONE = `{"objs":[{"id":"o1","k":"pic","src":"\\u0001pic:${KEY}"}],"pic":{"src":"\\u0001pic:${KEY2}"}}`, TWO = '{"objs":[{"id":"o2","k":"text","paras":[{"t":"Second"}]}]}';

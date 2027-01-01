@@ -247,6 +247,11 @@ None is red. Three would hold less until what has left the shell is in their tex
 - **How they were found**: every search a unit file makes was noted where its text holds `function cvBoot()`, and whether that text holds what has left. Only one that forbids or counts can go blind; one that goes through every file of `templates/` reads the made script by itself.
   The text has to stay watched when two are put together (`"".join` gives a plain one), and a file whose class asks for a browser is passed over unless a program's start answers something.
 
+### The part's own tests
+
+- **An older test of the part is an older check too** (`node tools/old-checks.mjs`): a line changed in `test/handed.ts`, or `test/old/stories.json` written anew in another form, is named there, and only after it is committed. New pieces have files of their own: `handed-slides.ts`, `old/slides.json`, `old-slides.test.ts`.
+
 ### The time it took
 
-About an hour and a half in one session, 1 January 2027, by its clock: half an hour of reading, a quarter for the cut in a copy outside the project, so that the plan had figures. The box stood while the plan was being read.
+The cut stood, pushed, a quarter of an hour after the session began, 1 January 2027, by its clock, for it was made in a copy outside the project while the plan was being written. The box, the browser and the search of the older checks took twenty minutes more, and the long checks the rest.
+**A file of checks that runs ten minutes needs more than ten minutes' limit**, and who waits for its end must know how the end is written: forty minutes were lost to a wait for a line that never came.
