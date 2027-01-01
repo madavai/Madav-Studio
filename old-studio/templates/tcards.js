@@ -91,14 +91,9 @@ PORTAL.tcards = (function () {
 
   // ---- the reader's last choices of look (step PV2; the owner: "Used lately"), on this device alone and never sent: [[what, value], ...], the newest first. What is no choice a card
   // offers is dropped as it is read (`chip`), so nothing but values is kept; an act that changes the data is not kept here. However long the list, the newest of each kind stays:
-  // it is what the quick bar's button does (step QB2)
-  var LATELY = "portal.lately", KEPT = 24, SHOWN = 5, LK_F = /^(f\.(b|i|u|s|al|an|font|pt|wrap|ind|fill|c|hl|fw|case|dir|list|lh)|nf\.(k|p|d|cur|th|ng)|cv\.k|cs|bd)$/, BRIEF = { "f.fill": "Fill", "f.c": "Words", "f.hl": "Highlight" };
-  function lately(put) {
-    var l = null; try { l = JSON.parse(localStorage.getItem(LATELY) || "null"); } catch (e) {}
-    l = (Array.isArray(l) ? l : []).filter(function (x) { return Array.isArray(x) && x.length === 2 && LK_F.test(x[0]) && (typeof x[1] === "number" ? isFinite(x[1]) : typeof x[1] === "string" && x[1].length <= 80); });
-    if (put) { l = [put].concat(l.filter(function (x) { return x[0] !== put[0] || (x[1] !== put[1] && !/^(f\.(pt|ind|lh)|nf\.d)$/.test(x[0])); })).filter(function (x, i, a) { return i < KEPT || !a.slice(0, i).some(function (y) { return y[0] === x[0]; }); }); try { localStorage.setItem(LATELY, JSON.stringify(l)); } catch (e) {} }
-    return l;
-  }
+  // it is what the quick bar's button does (step QB2): packages/ground-keeping/src/tcards-looks-used-last.ts
+  var LOOKS = PORTAL.cutTcardsFrenchSpanishWords.looksUsedLast({ small: function () { return localStorage; } }), lately = LOOKS.lately, LK_F = LOOKS.LOOK;
+  var SHOWN = 5, BRIEF = { "f.fill": "Fill", "f.c": "Words", "f.hl": "Highlight" };
 
   function make(H) {
     var T = H.t || function (t) { return t; }, P = H.id, K = H.key + ".", X = PORTAL.cells, C = PORTAL.canvas, J = null, turn = 0, LIVE = false;

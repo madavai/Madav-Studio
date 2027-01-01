@@ -166,6 +166,7 @@ REFUSED = (
     "assist.js",                       # the assistant
     "assistant.json",
     "ideabox.js",
+    "shell-keeping-rules.js",          # what the shell keeps on this device: a page's answers, a kept record told as a change
 )
 
 MARK = "@@slice@@"

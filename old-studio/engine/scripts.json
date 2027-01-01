@@ -240,7 +240,7 @@
       { "file": "stamp.for-object-chart.js", "viewer": 261, "why": "the line itself (cut out of stamp.js, step 31)" },
       { "file": "filelook.js", "viewer": 270, "why": "the band, the forms, the count of lines, a strip as values (U11)" }
     ] },
-    { "script": "shell-app", "files": [ { "file": "shell-speak-rules.js", "never": 229 }, { "file": "shell.js", "never": 230, "parts": [
+    { "script": "shell-app", "files": [ { "file": "shell-speak-rules.js", "never": 229 }, { "file": "shell-keeping-rules.js", "never": 391, "why": "what the shell keeps on this device: a page's answers, a kept record told as a change" }, { "file": "shell.js", "never": 230, "parts": [
         { "file": "shell/head.js", "door": true, "note": "the router's tables, names the owner can change, the one divider, the one colour control" },
         { "file": "shell/bar.js", "door": true, "note": "the bar and its plan (no More since plan step U14)" },
         { "file": "shell/rail.js", "door": true, "note": "the rail one click from reading: the pill Add and the rail it opens (plan step RL1)" },

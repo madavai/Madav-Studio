@@ -8,3 +8,7 @@ export { ideasLookedAt, type IdeaRules, type Looked, type LookedAsk } from './id
 export { browserStore, type ListedStore, type StoreAsk } from './ingest-browser-store-unsaved.ts';
 export { oldBoardMoved, type Moved, type MovedAsk } from './sendto-old-moved.ts';
 export { type SmallStore } from './small-store.ts';
+export { countsAsChange, type CountsAsk, type Keeps } from './settings-kept-record-counts.ts';
+export { sourceParts, type Cut, type SourceRecord } from './sources-parts.ts';
+export { looksUsedLast, type LookUsed } from './tcards-looks-used-last.ts';
+export { answersKept, printOf, type AnswersAsk } from './views-answers-kept-between.ts';
