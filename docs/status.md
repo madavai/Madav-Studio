@@ -110,6 +110,7 @@ Handed over by `session_01R7sWUKkZaWXZGhYbZrJEDz`. What this page held before: `
   a pressed point behind since the year changed (step 317); unsaved typing offered back late (step 318); a first visit's own reload that takes half-typed words away (step 319); an older store that found no room and is not looked at again (step 321); 
   a chart point numbered very high that makes the page stand still for half a minute (step 322); a shared list that can lose a colleague's change for good (step 323, after the whole move on his word, decision 98); a theme's closing slide sent though "Nothing was changed" is said (step 324);
   a colleague who looks just before a change arrives does not see it until a reload (step 325); two windows that set the same new filter on one chart are not joined, with an error (step 326);
+  a viewer whose sign-in answers late keeps an editor's buttons for the visit (step 327, asked of the owner); a list of roles without a word for everybody else reads as editor on the page and viewer in the store (step 328);
   the note after a sort (step 293, now in `packages/ground-sheet/src/cells-app-alone.ts`); GitHub's check without its key (step 311);
   a controller worked out from others does not follow them on a dashboard (step 313) nor in a downloaded presentation (step 314), found by the worker of step 46, told to the owner on 31 December.
 - In the checks: two blocks of the full walk red since pull request 103 through the walk's own helper (step 312); one check that had gone blind (`test_frame`), mended with step 310.
@@ -122,7 +123,14 @@ Handed over by `session_01R7sWUKkZaWXZGhYbZrJEDz`. What this page held before: `
 
 ## Waiting for the owner
 
-Nothing.
+### When is the fault of the slow viewer mended (step 327)?
+
+A person on the list of viewers whose sign-in answers slowly (over 1.2 seconds) keeps an editor's buttons on a dashboard for that visit. They see nothing they should not, and the store refuses every save: only their own browser keeps what they did.
+It happens only where everybody else is an editor. Old, on `main` too. Asked on 1 January, 23:14 UTC; the question was closed by a restart before an answer.
+
+- **After the whole move** (recommended). For: your rule for faults found on the way, as for step 323; nothing shared can be changed. Against: a slow viewer keeps the extra buttons for weeks.
+- **At the end of stage 3**. For: it is about who may change things, and the cause is small. Against: one worker and one reviewer more before the stage's walk; the product's behaviour changes during the move.
+- **Now, beside the moves**. For: mended within hours. Against: it touches the very file a worker is moving now; the two would meet.
 
 ## Questions waiting for their step
 
