@@ -13,8 +13,8 @@ It is for agents. The owner reads his own page, which takes "In one line" and "W
 
 ## In one line
 
-Stage 3, the ground is drawn out, is being built: 21 of its 35 moves are merged. The newest is step 48, the second move of Reading a file, in two pull requests; the background reader is in the new project. Nothing a person sees has changed.
-The page weighs 6,330 KB before the first screen, under its limit of 6,430 KB. A full walk runs on these 21 moves; step 49 and step 50 start side by side.
+Stage 3, the ground is drawn out, is being built: 21 of its 35 moves are merged. Two more are half in: step 50, the first move of Keeping, whose small rows are merged, and step 49, whose first rows are in review. Nothing a person sees has changed.
+The page weighs 6,336 KB before the first screen, under its limit of 6,430 KB. The full walk of 1 January did not pass, for two checks of its own that are behind and no fault of the app.
 
 ## Which build
 
@@ -33,15 +33,15 @@ The chain of sessions: the sixth is at depth 5 of 8, its workers at 6. A seventh
 - Stage 3, 21 of 35 moves, each with its reviewer's signature under "Tried" and its "Rows that stay" on its step: figures 1; Words 1 to 6; Counting 1 to 5 (the last: pull request 143, `f9a5d12`);
   the sheet's own rules (three cuts); the switchboard; Reading a file 1 and 2 (pull request 145, `f0bfa3e`; pull requests 150 and 152, `d6441ba` and `1c58899`); 
   Formulas 1 to 3 (the engine: pull request 139, `88e369b`; the last: pull request 146, `2914be0`, the first merge of the sixth coordinator).
-  The parts: `packages/ground-figures`, `ground-words`, `ground-counting`, `ground-sheet`, `ground-switchboard`, `ground-formulas`, `ground-reading`. Their notes: `docs/reference/notes/`.
+  The parts: `packages/ground-figures`, `ground-words`, `ground-counting`, `ground-sheet`, `ground-switchboard`, `ground-formulas`, `ground-reading`, `ground-keeping`. Their notes: `docs/reference/notes/`.
 - Beside the moves: the program of a move (step 300), strict made scripts (302), the rows that stayed and the helpers' counts on the owner's page (305, 307), the list of checks that hold less (306), 40 of them made whole (309), the made scripts shortened again (310, pull request 136, `a58b2f0`).
 - What each pull request of 31 December was, word for word as this page held it: `docs/history/handover-the-move-2026-12-31-fifth.md`.
-- On `main` now: `beforeAppKB` 6,330.2 of 6,430; 77 `cut` names, 68 thin lines; 119 script files of 120 (a way to take one back: the first move of Formulas, "Tried"); one nudge of a slide 29,773 of 30,000; a scroll through data 83,392.
+- On `main` now: `beforeAppKB` 6,336.0 of 6,430; 82 `cut` names, 68 thin lines; 119 script files of 120 (a way to take one back: the first move of Formulas, "Tried"); one nudge of a slide 29,773 of 30,000; a scroll through data 83,392.
 
 ## Running
 
-`main` is at `417627d` and these papers. Pull requests 154 (step 50, the small rows) and 155 (step 49, rows 3 to 6) are in review, each by its own reviewer;
-whichever merges later joins the other's side. Two workers run, each `claude-opus-5-6` at `xhigh`, each on ONE branch of its own, each told to send its plan in ten lines and wait.
+`main` is at `aff02f2` and these papers (the fifth merge of the sixth coordinator). Pull request 155 (step 49, rows 3 to 6) is in review;
+its worker and reviewer were told at 08:17 UTC to take `main` in and join. Two workers run, each `claude-opus-5-6` at `xhigh`, each on ONE branch of its own, each told to send its plan in ten lines and wait.
 The full walk on `main` at `1c58899` (run 53090164186, 1 January, 04:44 to about 05:05 UTC; decision 96) ended "This run did not pass"; told to the owner as it is. No line of it shows a fault of the app.
 
 - Step 49, the third move of Reading a file, into `packages/ground-reading`: branch `claude/step-49-reading-a-file-move-3-of-3`, brief `docs/briefs/049-reading-a-file-move-3-of-3.md`.
@@ -51,14 +51,9 @@ The full walk on `main` at `1c58899` (run 53090164186, 1 January, 04:44 to about
   Pull request 155 reported built at 07:24 UTC on `18f307c`; its reviewer: `session_01R7sWULXJe7Dpu4bLsdkoSD` (`claude-opus-5-6`, `xhigh`) since 07:25 UTC.
   It says: 6,333.2 KB; 119 script files; nudge 29,773; `cut` names 77 to 79; thin lines 68 and nine more that the owner's page does not count (the reviewer says why);
   a presentation's file carries `sketch.js` today, so its made script too; 6 older checks red, 5 hold less; `test_budgets` not run to its end by the worker.
-- Step 50, the first move of Keeping, the new part `packages/ground-keeping`: branch `claude/step-50-keeping-move-1-of-4`, brief `docs/briefs/050-keeping-move-1-of-4.md`.
-  Worker `session_01R7sWUNTuJFeje3FeUwzuKV` since 1 January, 05:41 UTC. Plan accepted at 05:48 UTC and it cuts: two pull requests; this worker builds rows 2, 3, 4, 6, 7, 8 and 10 with the new part, and a NEW worker row 9 (the browser's store and unsaved typing) when the first is merged.
-  Rows 1 and 5 stay whole; row 7 in part. One made script for rows 2, 3, 7 and 8 in the tag `shell-join`, which no downloaded file carries; rows 4 and 10 in their own tags; row 6 joins `gridsheet-french-spanish.js`; row 9 will join `ingest-file-plain-values.js`. No script file added.
-  Conditions: the order of every script stays; each downloaded file carries after exactly what it carried before; it stops before 6,345 KB (it expects about 6,337).
-  An old fault it found, on `main` too and seen in a browser: typing kept as a page went away comes back late, not lost, when the store is busy and a second window holds typing on the same source (`ingest.js`, about line 1451): written down as a step for after the move, named under "Faults found".
-  Told to the owner on 1 January. Pull request 154 reported built at 07:11 UTC on `acc52b2`; its reviewer: `session_01R7sWULppLgyVJ7zuW2ci5f` (`claude-opus-5-6`, `xhigh`) since 07:11 UTC.
-  It says: 119 script files; 6,336.0 KB; one nudge 29,773; the mark unchanged; a downloaded presentation +3,374 bytes (the reviewer says what they are); 22 old programs and `test_ideas` red until 7 lines are decided; 7 places hold less.
-  A second old fault it names, for the reviewer to show: on a browser's very first visit the page loads a second time by itself, and what was kept in the second before is gone.
+- Step 50, the first move of Keeping, the new part `packages/ground-keeping`: brief `docs/briefs/050-keeping-move-1-of-4.md`. Its first pull request, 154 (the small rows), merged on 1 January, 08:17 UTC as `aff02f2`, signed for that part alone on the step.
+  The second, row 9 (the browser's store and unsaved typing in `ingest.js`): NEW worker `session_01R7sWUMLrMy49imRif5PtUZ` since 08:18 UTC, on `claude/step-50-keeping-move-1-of-4-2`; it sends only what differs from the accepted plan, then cuts.
+  Accepted: one maker in the part, the members of `PORTAL.ingest` taken back in their old places, joined to the made script `ingest-file-plain-values.js`; no script file added; it stops before 6,350 KB. It carries the old fault of unsaved typing offered back late exactly as it is.
 - A second pull request of a step always comes from a NEW worker session on a branch of its own: the lock of one step a session (`tools/one-step.mjs`) refuses the first worker every branch once its pull request is merged.
 
 ## What comes next
@@ -118,7 +113,8 @@ Handed over by `session_01R7sWUKkZaWXZGhYbZrJEDz`. What this page held before: `
 ### Faults found since the last handover
 
 - In the product, none that the move caused. Old faults written as steps for after the move: a workbook's named tables in two orders (step 315) and a cancelled reading that leaves its helper (step 316), found with step 48;
-  a pressed point behind since the year changed (step 317); unsaved typing offered back late (step 318); the note after a sort (step 293, now in `packages/ground-sheet/src/cells-app-alone.ts`); GitHub's check without its key (step 311);
+  a pressed point behind since the year changed (step 317); unsaved typing offered back late (step 318); a first visit's own reload that takes half-typed words away (step 319);
+  the note after a sort (step 293, now in `packages/ground-sheet/src/cells-app-alone.ts`); GitHub's check without its key (step 311);
   a controller worked out from others does not follow them on a dashboard (step 313) nor in a downloaded presentation (step 314), found by the worker of step 46, told to the owner on 31 December.
 - In the checks: two blocks of the full walk red since pull request 103 through the walk's own helper (step 312); one check that had gone blind (`test_frame`), mended with step 310.
 - The page's weight grew unseen by 230 KB over stage 3 until an older check turned red; mended by step 310. The engine was first handed the whole shared name, which hid what it asks; found by its second worker and mended before its pull request.
