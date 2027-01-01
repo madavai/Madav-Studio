@@ -136,44 +136,29 @@
   // by one fixed rule (the later change of an action stays; what was removed stays removed; a line of the trail once). Without
   // the store, in a file or in the artifact, nothing is asked twice and everything stays in this browser as before. A viewer
   // reads what is shared and sends nothing. Nothing else goes there: no figures, no uploaded file, no arrangement.
-  var SH_GONE = "portal.actions-gone", shBusy = null, shAgain = false, shT = 0, acWas = {};
+  // What is sent and taken, what was removed, and what a refusal says: packages/ground-keeping (shared-store.ts).
+  var SHR = PORTAL.cutShellKeepingRules.sharedStore({ small: function () { return localStorage; }, tidy: acTidy, known: trId, most: TR_MAX });
+  var shBusy = null, shAgain = false, shT = 0, acWas = {};
   // Changes only (step SC-store, decision 4535): where the store answers from its objects (`objects` in its answer), the page keeps
   // the store's last stamp (`shAt`) and what changed here since it was sent (`shPend`: the actions changed, those removed, the trail's
   // new lines); a send carries only those with `since`, and takes back only what changed since. A return to the tab with nothing
   // changed is a read (GET ?since=), never a write. With the one key (no object binding) everything is sent and taken as before.
   var shAt = "", shObj = false, shMore = false, shPend = { a: {}, g: {}, t: [] };
-  function acSig(a) { return JSON.stringify([a.kind, a.text, a.who, a.due, a.done]); }
-  function acSnap() { acWas = {}; acts.forEach(function (a) { acWas[a.id] = acSig(a); }); }
-  function goneGet() { try { var g = JSON.parse(localStorage.getItem(SH_GONE) || "{}"); return g && typeof g === "object" && !Array.isArray(g) ? g : {}; } catch (e) { return {}; } }
-  function goneKeep(g) { try { var ids = Object.keys(g).sort(function (x, y) { return g[x] < g[y] ? 1 : -1; }).slice(0, 600), g2 = {}; ids.forEach(function (id) { g2[id] = g[id]; }); localStorage.setItem(SH_GONE, JSON.stringify(g2)); } catch (e) {} }
+  function acSnap() { acWas = SHR.marks(acts); }
   function acStamp() {                                              // what changed since the last look gets the time of its change
-    var now = new Date().toISOString(), have = {}, gone = goneGet(), any = false;
-    acts.forEach(function (a) { have[a.id] = 1; if (acWas[a.id] !== acSig(a)) { a.ch = now; shPend.a[a.id] = 1; } });
-    Object.keys(acWas).forEach(function (id) { if (!have[id]) { gone[id] = now; shPend.g[id] = 1; delete shPend.a[id]; any = true; } });
-    if (any) goneKeep(gone);
+    SHR.stamp(acts, acWas, shPend, new Date().toISOString());
     acSnap();
   }
-  // what the store sent since the last stamp joined with what is here: of two forms of an action the one changed later stays,
-  // one changed here and not yet sent stays; what was removed goes; a line of the trail once
-  function shJoin(j) {
-    var by = {}, gone = j.gone && typeof j.gone === "object" ? j.gone : {}, g = goneGet();
-    acts.forEach(function (a, i) { by[a.id] = i; });
-    acTidy(j.actions).forEach(function (a) { var i = by[a.id]; if (i === undefined) { acts.unshift(a); return; } if (shPend.a[a.id] && (acts[i].ch || "") > (a.ch || "")) return; acts[i] = a; });
-    Object.keys(gone).forEach(function (id) { var t = String(gone[id] || ""); g[id] = t; acts = acts.filter(function (a) { return a.id !== id || shPend.a[id] && (a.ch || "") > t; }); });
-    goneKeep(g);
-    return (Array.isArray(j.trail) ? j.trail : []).concat(trails);
-  }
-  function trTidy(list) { var seen = {}; return list.filter(function (t) { if (!t || typeof t.what !== "string" || typeof t.at !== "string") return false; var k = t.at + "|" + t.what + "|" + (t.page || ""); if (seen[k]) return false; seen[k] = 1; return true; })
-    .sort(function (a, b) { return a.at < b.at ? 1 : a.at > b.at ? -1 : 0; }).slice(0, TR_MAX).map(trId); }
+  function shJoin(j) { var got = SHR.join(j, acts, shPend, trails); acts = got.acts; SHR.keepGone(got.gone); return got.trail; }
   function shTake(j) {
     if (!j || !j.ok || !j.store) { shared.can = false; return; }
     var first = !shared.on; shared.on = true; shared.you = String(j.you || "");
     shObj = !!j.objects; if (shObj && typeof j.at === "string") shAt = j.at; if (shObj && !j.delta) shMore = !!j.more;
-    if (shObj && j.delta) trails = trTidy(shJoin(j));
+    if (shObj && j.delta) trails = SHR.tidyTrail(shJoin(j));
     else {
       acts = acTidy(j.actions);
-      try { if (j.gone && typeof j.gone === "object") localStorage.setItem(SH_GONE, JSON.stringify(j.gone)); } catch (e) {}
-      if (Array.isArray(j.trail)) trails = trTidy(j.trail);
+      SHR.takeGone(j.gone);
+      if (Array.isArray(j.trail)) trails = SHR.tidyTrail(j.trail);
     }
     acSnap();
     try { localStorage.setItem(AC_KEY, JSON.stringify(acts)); localStorage.setItem(TR_KEY, JSON.stringify(trails)); } catch (e) {}
@@ -184,19 +169,11 @@
   }
   function shSend() {
     if (!shared.can) return; if (shBusy) { shAgain = true; return; }
-    var v = viewer(), out = shPend, url = "/api/store", o;
+    var v = viewer(), out = shPend, ask;
     shPend = { a: {}, g: {}, t: [] };
-    if (v || shObj && shAt && !(out.t.length || Object.keys(out.a).length || Object.keys(out.g).length)) {      // nothing changed here: a read of what changed since
-      if (shObj && shAt) url += "?since=" + encodeURIComponent(shAt); o = { credentials: "same-origin" };
-    } else {
-      var g = goneGet(), body;
-      if (shObj && shAt) { var gg = {}; Object.keys(out.g).forEach(function (id) { if (g[id]) gg[id] = g[id]; });
-        body = { actions: acts.filter(function (a) { return out.a[a.id]; }), gone: gg, trail: out.t, since: shAt }; }
-      else body = { actions: acts, gone: g, trail: trails };      // the first send, and always with the one key: everything, as before
-      o = { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify(body) };
-    }
-    function back() { Object.keys(out.a).forEach(function (id) { shPend.a[id] = 1; }); Object.keys(out.g).forEach(function (id) { shPend.g[id] = 1; }); shPend.t = out.t.concat(shPend.t); }
-    shBusy = fetch(url, o)
+    ask = SHR.send(!!v, shObj, shAt, out, acts, trails);
+    function back() { SHR.takeBack(out, shPend); }
+    shBusy = fetch(ask.url, ask.how)
       .then(function (r) { if (!r.ok && !v) shRefused(r.status); if (!r.ok && r.status !== 401 && r.status !== 403) back(); return r.ok ? r.json() : null; })
       .then(shTake, function () { back(); if (!shared.on) shared.can = false; })
       .then(function () { shBusy = null; if (shAgain) { shAgain = false; shSend(); } });
@@ -204,18 +181,14 @@
   // the older actions the store keeps beyond the latest shown (decision 4537): asked a page back, joined with those here
   function shOlder() {
     if (!shObj || !shMore) return Promise.resolve(false);
-    var last = acts.reduce(function (m, a) { var k = a.ch && a.ch + "|" + a.id; return k && (!m || k < m) ? k : m; }, "");      // the oldest itself, its stamp with its id: of two of the same millisecond none is skipped (step FX16)
-    return fetch("/api/store" + (last ? "?before=" + encodeURIComponent(last) : ""), { credentials: "same-origin" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
-      if (!j || !j.ok) return false; var have = {}; acts.forEach(function (a) { have[a.id] = 1; });
-      acTidy(j.actions).forEach(function (a) { if (!have[a.id]) acts.push(a); }); shMore = !!j.more; acSnap(); acPaint(); return true;
+    return fetch(SHR.olderAt(acts), { credentials: "same-origin" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      if (!j || !j.ok) return false; SHR.older(j.actions, acts); shMore = !!j.more; acSnap(); acPaint(); return true;
     }, function () { return false; });
   }
   // a save the store refuses is said, once a visit for each reason, never silently dropped (step SEC): the change stays in this
-  // browser. Three fixed sentences, so each speaks French and Spanish (the word list)
-  var SH_NO = { 401: "Your sign-in has run out: sign in again to share your changes.", 403: "Only an editor changes what everyone sees: your change is kept in this browser only." },
-    SH_NO_ELSE = "The shared store did not keep your change: it is kept in this browser only.", shSaid = {};
-  function shRefused(st) { if (!SH_NO[st] && st !== 503 && st !== 413 && !shared.on) return;      // an address with no store at all says nothing
-    var t = SH_NO[st] || SH_NO_ELSE; if (shSaid[t]) return; shSaid[t] = 1; say(t); }
+  // browser. The three fixed sentences are the rule's (`refusal`)
+  var shSaid = {};
+  function shRefused(st) { var t = SHR.refusal(st, shared.on); if (!t || shSaid[t]) return; shSaid[t] = 1; say(t); }
   function shSoon() { if (!shared.can) return; clearTimeout(shT); shT = setTimeout(shSend, 700); }
   function shProbe() { if (FILE || HOSTED || location.protocol !== "https:") return; shared.can = true; acSnap(); shSend(); }
   PORTAL.shell.shared = function () { return { on: shared.on, you: shared.you, objects: shObj, more: shMore, at: shAt, older: shOlder }; };

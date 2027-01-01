@@ -5,6 +5,7 @@ import json
 import os
 import re
 import unittest
+from tests import moved
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -22,7 +23,7 @@ class VolumeLine(unittest.TestCase):
         en = m.group(1)
         # the sentence is written once in the page code: every place asks the function
         for path in (("templates", "bringin.js"), ("templates", "shell", "documents.js"), ("templates", "views", "data.js")):
-            self.assertLessEqual(read(*path).count(en), 1 if path[1] == "bringin.js" else 0, "/".join(path))
+            self.assertLessEqual((read(*path) + (moved.left() if path[1] == "shell" else "")).count(en), 1 if path[1] == "bringin.js" else 0, "/".join(path))
         self.assertIn("volume()", read("templates", "shell", "documents.js"))
         # French and Spanish stand beside it in the languages' table
         row = re.search(r'\["' + re.escape(en) + r'", "([^"]+)", "([^"]+)"\]', read("..", "packages", "ground-words", "src", "languages.ts"))

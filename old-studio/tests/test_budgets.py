@@ -10,6 +10,7 @@ import os
 import shutil
 import subprocess
 import unittest
+from tests import moved
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -243,7 +244,7 @@ class Budgets(unittest.TestCase):
             self.assertLess(c["steps"][step]["cellRule"], 1.5 * cells, step + ": a cell's rule is worked out about once a cell")
             self.assertIn("cellRule", c["works"][step])
         self.assertIn('IN.copied("Typed figures.csv", new Blob(', shell, "a large copy's text is read by the reading worker")
-        self.assertNotIn('IN.any("Typed figures.csv"', shell, "a copy is never read by the page's own job again")
+        self.assertNotIn('IN.any("Typed figures.csv"', shell + moved.left(), "a copy is never read by the page's own job again")
 
     @unittest.skipUnless(shutil.which("node"), "Node is not installed")
     def test_the_reader_finds_a_cell_in_a_few_looks_whatever_the_column(self):

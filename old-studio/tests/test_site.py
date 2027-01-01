@@ -81,7 +81,8 @@ class Site(unittest.TestCase):
         body = b[b.index("var SITE_KEY"):b.index("function word(v)")]
         self.assertNotIn(".mark", body, "the block's mark keeps its one writer")
         t = parts.read("shell.js")
-        self.assertIn("site: CO.site.own() }", t, "sent with the company's settings")
+        self.assertIn("site: function () { return CO.site.own(); }", t, "sent with the company's settings")
+        self.assertIn("site: ask.site() }", read("..", "packages", "ground-keeping", "src", "themes-company-theme-shared.ts"), "sent with the company's settings")
         self.assertIn("CO.site.clean(got.o.site)", t, "taken from the store by the one rule")
         s = t[t.index("function siteOpen()"):t.index("PORTAL.shell.site = ")]
         self.assertIn("PORTAL.panel.build(host, secs, ctx", s, "the window's rows are the panel's own: name left, controls right")

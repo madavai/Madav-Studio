@@ -5,6 +5,7 @@ import os
 import shutil
 import subprocess
 import unittest
+from tests import moved
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -33,7 +34,7 @@ class TheKeptOrder(unittest.TestCase):
         self.assertEqual(text.count("F().live(") + text.count("formula().live("), 2)      # the sheet's calculator and that of a question asked meanwhile, both of `source`
         self.assertEqual(text.count("  function fmSeen("), 1)
         self.assertEqual(text.count("  function toKept("), 1)
-        self.assertNotIn("farStands", read("templates", "shell", "documents.js"))      # an order of another source's page takes no figure away
+        self.assertNotIn("farStands", read("templates", "shell", "documents.js") + moved.left())      # an order of another source's page takes no figure away
 
     def test_what_changed_of_the_answers_before_is_listed(self):
         since = json.loads(read("tests", "days_since.json"))

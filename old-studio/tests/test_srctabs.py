@@ -11,6 +11,7 @@ import re
 import shutil
 import subprocess
 import unittest
+from tests import moved
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -56,7 +57,7 @@ class SourceTabs(unittest.TestCase):
         self.assertEqual(read("templates", "shell.html").count("/*@include sheettabs.js*/"), 1)
 
     def test_one_way_of_everything(self):
-        shell = code(read("templates", "shell", "documents.js"))
+        shell = code(read("templates", "shell", "documents.js") + moved.left())
         rules = code(read("templates", "sources.js"))
         # the window of sheets makes one data source; a source of each sheet stays, as its second choice
         self.assertIn('"One data source with a tab for each sheet you tick."', shell)
@@ -104,7 +105,7 @@ class FileFormulas(unittest.TestCase):
             self.assertTrue(any(str(l[3]).startswith(why) for l in lines), why)
         src = code(read("templates", "sources.js") + read("..", "packages", "ground-keeping", "src", "sources-parts.ts") + read("..", "packages", "ground-counting", "src", "sources-columns-changes-headings.ts") + read("..", "packages", "ground-formulas", "src", "sources-workbook-formulas.ts"))
         self.assertEqual(len(re.findall(r"\bF\.come\(", src)), 1)      # the one place a file's formula is said anew
-        shell = code(read("templates", "shell", "documents.js"))
+        shell = code(read("templates", "shell", "documents.js") + moved.left())
         # (step WB1b) every sheet of a workbook at once: `pgFormulasAll` alone asks the rules, once for the sheets kept as they are (with the workbook round them), once for a table made of one
         self.assertEqual(len(re.findall(r"\bS\.formulasAll\(", shell)), 1)
         self.assertEqual(len(re.findall(r"\bS\.formulas\(", shell)), 1)
@@ -122,7 +123,7 @@ class FileFormulas(unittest.TestCase):
         self.assertNotIn("PORTAL.formula", reader)
         self.assertNotIn("P.formula", reader)
         # the page reads a workbook by the one way that finds its language (step MN2)
-        self.assertEqual([len(re.findall(r"\bIN\.sheets\(", code(read("templates", "shell", f)))) for f in ("documents.js", "watched.js")], [0, 0])
+        self.assertEqual([len(re.findall(r"\bIN\.sheets\(", code(read("templates", "shell", f) + moved.left()))) for f in ("documents.js", "watched.js")], [0, 0])
         # the Python twin keeps no formula
         self.assertNotIn("<f", read("engine", "ingest", "table.py"))
 
@@ -145,7 +146,7 @@ class BetweenSheets(unittest.TestCase):
         cells = code(read("templates", "cells.js") + read("..", "packages", "ground-sheet", "src", "cells.ts"))
         for one in ("function area(", "function reread(", "s.rd"):
             self.assertIn(one, cells)
-        shell = code(read("templates", "shell", "documents.js"))
+        shell = code(read("templates", "shell", "documents.js") + moved.left())
         for one in ("function farArea(", "function farMoved(", "area: farArea"):
             self.assertEqual(shell.count(one), 1, one)
         reader = code("".join(read("..", "packages", "ground-reading", "src", f) for f in ("ingest-cells.ts", "ingest-figures.ts", "ingest-tables.ts", "ingest.ts")) + read("templates", "ingest.js"))

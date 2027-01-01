@@ -15,6 +15,7 @@ import re
 import shutil
 import subprocess
 import unittest
+from tests import moved
 
 from engine import parts
 
@@ -63,7 +64,7 @@ class Cells(unittest.TestCase):
         edit = code(read("templates", "gridsheet.js")) + code(read("templates", "gridsheet-french-spanish.js")) + code(read("..", "packages", "ground-keeping", "src", "gridsheet-small-choices-kept.ts"))
         self.assertFalse(re.search(r"\bs\.(rows|bands|cw|rh|co|at)\b", edit), "the grid reads a sheet through PORTAL.cells, never how it is held")
         self.assertFalse(re.search(r"\btcalc\(", edit), "the grid works no sheet out whole: a cell's result is asked when it is drawn (PORTAL.cells.shows)")
-        for f in ("templates/views/data.js", "templates/shell/documents.js", "templates/sources.js", "../packages/ground-keeping/src/sources-parts.ts", "../packages/ground-counting/src/sources-columns-changes-headings.ts", "../packages/ground-formulas/src/sources-workbook-formulas.ts", "templates/grid.js", "templates/gridsheet.js", "../packages/ground-words/src/gridsheet-french-spanish.ts", "templates/gridsheet-french-spanish.js"):
+        for f in ("templates/views/data.js", "templates/shell/documents.js", "../packages/ground-keeping/src/documents-backup.ts", "templates/sources.js", "../packages/ground-keeping/src/sources-parts.ts", "../packages/ground-counting/src/sources-columns-changes-headings.ts", "../packages/ground-formulas/src/sources-workbook-formulas.ts", "templates/grid.js", "templates/gridsheet.js", "../packages/ground-words/src/gridsheet-french-spanish.ts", "templates/gridsheet-french-spanish.js"):
             t = code(read(*f.split("/")))
             self.assertFalse(re.search(r"\.bands\b|sheet\(\)\.rows\b|cellsOf\([^)]*\)\.rows\b", t), "%s reads how a sheet is held" % f)
 
@@ -86,7 +87,7 @@ class Cells(unittest.TestCase):
         d = code(read("templates", "shell", "documents.js"))
         lists = d[d.index("function pgLists("):d.index("function pgTotal(")]      # what stands beside the words, for a save and for a newer file under a total row (step SV1)
         keep, back = d[d.index("function pgBeside("):d.index("function pgRefresh(")] + lists, d[d.index("function pgSheet("):d.index("function pgSlices(")]
-        self.assertEqual(d.count("pgLists("), 3, "one function writes them, asked by the two")
+        self.assertEqual((d + moved.left()).count("pgLists("), 3, "one function writes them, asked by the two")
         self.assertIn("S.SHEET_LISTS", keep)
         self.assertIn("X.more(sh, a, b - 1, word || pgWord)", keep)      # a file's sheet that stands as it does in its file keeps its words as they are (step WB1)
         self.assertEqual((back.count("Object.assign({}, k && k.v === 2 ? k : null, { rows: "), back.count("pgStands(k, X.sheet(pgLaid(k, ")), (1, 1), "laid in one place (step SV1)")
@@ -112,7 +113,7 @@ class Cells(unittest.TestCase):
         """Step DA4a3 (the owner, 22 December 2026: "No ceiling, 250,000 fast"): the limit of 5,000 rows by 200 columns and its sentences are
         gone from the code, the three languages and the Help."""
         self.assertFalse(re.search(r"\bLIMIT\b", code(read("templates", "cells.js")) + RULES + SHEET + ALONE), "PORTAL.cells holds no limit of a sheet's own")
-        for f in ("templates/grid.js", "templates/gridsheet.js", "../packages/ground-words/src/gridsheet-french-spanish.ts", "templates/gridsheet-french-spanish.js", "templates/views/data.js", "templates/shell/documents.js", "templates/sources.js", "../packages/ground-keeping/src/sources-parts.ts", "../packages/ground-counting/src/sources-columns-changes-headings.ts", "../packages/ground-formulas/src/sources-workbook-formulas.ts", "templates/shell/languages.js", "templates/help/manual.json"):
+        for f in ("templates/grid.js", "templates/gridsheet.js", "../packages/ground-words/src/gridsheet-french-spanish.ts", "templates/gridsheet-french-spanish.js", "templates/views/data.js", "templates/shell/documents.js", "../packages/ground-keeping/src/documents-backup.ts", "templates/sources.js", "../packages/ground-keeping/src/sources-parts.ts", "../packages/ground-counting/src/sources-columns-changes-headings.ts", "../packages/ground-formulas/src/sources-workbook-formulas.ts", "templates/shell/languages.js", "templates/help/manual.json"):
             t = read(*f.split("/"))
             self.assertFalse(re.search(r"cells\.LIMIT|X\.LIMIT|COPY_LIMIT|A sheet holds up to|larger than a sheet holds|ds-fig-limit|cp-why", t), "%s still carries the sheet's limit or its sentence" % f)
 
