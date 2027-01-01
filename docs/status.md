@@ -44,7 +44,8 @@ The chain of sessions: the sixth is at depth 5 of 8, its workers at 6. A seventh
 
 - Step 51, the second move of Keeping, into `packages/ground-keeping`, in THREE pull requests: brief `docs/briefs/051-keeping-move-2-of-4.md`. The first, 161 (rows 3, 8, 9, 10), merged on 1 January, 15:08 UTC as `36c1a99`, signed for that part alone on the step.
   The second, 166 (rows 1, 4, 7 and 2: backup, shared store, theme, drive, each in part), merged on 1 January, 19:01 UTC as `9c1316a`, signed for that part alone; both signatures in full: `docs/history/the-move-step-051-signatures.md`.
-  The third, alone and last, the pure bits of rows 5 and 6 (a person's slides, `shell/slides.js`): NEW worker `session_01R7sWUKsN7GQcwYLcjgzTeh` since 19:02 UTC, on `claude/step-51-keeping-move-2-of-4-3`. Built at 20:56 UTC as pull request 169, head `0b53533`, GitHub green: 6,346.90 KB, a nudge 29,773 as before, two thin lines more (79); three older checks would hold less.
+  The third, alone and last, the pure bits of rows 5 and 6 (a person's slides, `shell/slides.js`):
+  NEW worker `session_01R7sWUKsN7GQcwYLcjgzTeh` since 19:02 UTC, on `claude/step-51-keeping-move-2-of-4-3`. Built at 20:56 UTC as pull request 169, head `0b53533`, GitHub green: 6,346.90 KB, a nudge 29,773 as before, two thin lines more (79); three older checks would hold less.
   Reviewer `session_01R7sWULqaUxWoncqvpbE9zP` since 20:57 UTC.
   By the coordinator's word: what stays of row 2 (`shell/drive.js`: sign-in, the calls, the order of a save) goes with the first move of the shell; of rows 5 and 6 the seam, the start and the lines run at load stay, with the second move of Presentation.
 
