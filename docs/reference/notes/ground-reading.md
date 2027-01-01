@@ -163,4 +163,4 @@ What is left of `ingest.js` (1,592 lines) is no piece of this part any more: val
 
 ### The time it took
 
-About an hour and a half in this session, 1 January 2027, by its clock, beside what the first worker had made. The cut stood, carried and compared, after ten minutes; the rest was waiting for rounds, which ran too many at once at first.
+About an hour and a half in this session, 1 January 2027, by its clock, and what the first worker had spent before it on making the cut. The cut stood, carried and compared, after ten minutes; the rest was waiting for rounds, which ran too many at once at first.
