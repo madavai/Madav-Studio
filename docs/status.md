@@ -40,7 +40,7 @@ The chain of sessions: the sixth is at depth 5 of 8, its workers at 6. A seventh
 
 ## Running
 
-`main` is at `43f16f8` and these papers (the seventh merge of the sixth coordinator). Pull request 160 (step 49, rows 1 and 2) is in review. Two workers run, each `claude-opus-5-6` at `xhigh`, each on ONE branch of its own, each told to send its plan in ten lines and wait.
+`main` is at `43f16f8` and these papers (the seventh merge of the sixth coordinator). Pull requests 160 (step 49) and 161 (step 51) are in review; the later one joins. Two workers run, each `claude-opus-5-6` at `xhigh`, each on ONE branch of its own, each told to send its plan in ten lines and wait.
 The full walk on `main` at `1c58899` (run 53090164186, 1 January, 04:44 to about 05:05 UTC; decision 96) ended "This run did not pass"; told to the owner as it is. No line of it shows a fault of the app.
 
 - Step 49, the third move of Reading a file, into `packages/ground-reading`: brief `docs/briefs/049-reading-a-file-move-3-of-3.md`. Its first pull request, 155 (rows 3 to 6), merged on 1 January, 09:17 UTC as `f98b810`, signed for that part alone on the step.
@@ -51,7 +51,8 @@ The full walk on `main` at `1c58899` (run 53090164186, 1 January, 04:44 to about
   An old fault it names, on `main` too, for the reviewer to show and then for the owner: a presentation file that says a very large number makes the page stand still.
 - Step 51, the second move of Keeping, into `packages/ground-keeping`: branch `claude/step-51-keeping-move-2-of-4`, brief `docs/briefs/051-keeping-move-2-of-4.md`. Worker `session_01R7sWUNmHpsrwLM2EUELF2X` since 1 January, 11:48 UTC.
   Plan accepted at 12:00 UTC and it cuts: THREE pull requests. This worker: rows 9, 8, 10 and 3 (pure rules). A new worker: the pure rules of rows 1, 4, 7 and 2. A third, alone and last: the pure bits of rows 5 and 6 (a person's slides).
-  One new made script, `shell-keeping-rules.js`, in the tag `shell-app`, for all shell pieces of the step; no script file added, one new `cut` name; no order changes. It measured +2.1 KB and one nudge unchanged in a copy.
+  Pull request 161 reported built at 13:32 UTC on `b2eeeea`; its reviewer: `session_01R7sWUMCs9wAVpdgdhz1uKE` (`claude-opus-5-6`, `xhigh`) since 13:33 UTC.
+  It says: 6,341.89 KB; 119 script files; nudge 29,773; one new `cut` name (85) in the one new made script `shell-keeping-rules.js`; the mark unchanged; one older check red (`test_cells.py` 78) and 25 files that hold less, each with its line.
   By the coordinator's word: what stays of row 2 (`shell/drive.js`: sign-in, the calls, the order of a save) goes with the first move of the shell; of rows 5 and 6 the seam, the start and the lines run at load stay, with the second move of Presentation.
 
 ## What comes next
