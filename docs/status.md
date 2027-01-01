@@ -40,7 +40,7 @@ The chain of sessions: the sixth is at depth 5 of 8, its workers at 6. A seventh
 
 ## Running
 
-`main` is at `417627d` and these papers. No pull request is open, and no reviewer runs. Two workers run, each `claude-opus-5-6` at `xhigh`, each on ONE branch of its own, each told to send its plan in ten lines and wait.
+`main` is at `417627d` and these papers. Pull request 154 (step 50, the small rows) is in review. Two workers run, each `claude-opus-5-6` at `xhigh`, each on ONE branch of its own, each told to send its plan in ten lines and wait.
 The full walk on `main` at `1c58899` (run 53090164186, 1 January, 04:44 to about 05:05 UTC; decision 96) ended "This run did not pass"; told to the owner as it is. No line of it shows a fault of the app.
 
 - Step 49, the third move of Reading a file, into `packages/ground-reading`: branch `claude/step-49-reading-a-file-move-3-of-3`, brief `docs/briefs/049-reading-a-file-move-3-of-3.md`.
@@ -53,7 +53,9 @@ The full walk on `main` at `1c58899` (run 53090164186, 1 January, 04:44 to about
   Rows 1 and 5 stay whole; row 7 in part. One made script for rows 2, 3, 7 and 8 in the tag `shell-join`, which no downloaded file carries; rows 4 and 10 in their own tags; row 6 joins `gridsheet-french-spanish.js`; row 9 will join `ingest-file-plain-values.js`. No script file added.
   Conditions: the order of every script stays; each downloaded file carries after exactly what it carried before; it stops before 6,345 KB (it expects about 6,337).
   An old fault it found, on `main` too and seen in a browser: typing kept as a page went away comes back late, not lost, when the store is busy and a second window holds typing on the same source (`ingest.js`, about line 1451): written down as a step for after the move, named under "Faults found".
-  Told to the owner on 1 January. At 06:04 UTC its seven rows were cut and pushed (`835a00b`), no pull request yet: 119 script files, 6,336.0 KB, one nudge 29,773.
+  Told to the owner on 1 January. Pull request 154 reported built at 07:11 UTC on `acc52b2`; its reviewer: `session_01R7sWULppLgyVJ7zuW2ci5f` (`claude-opus-5-6`, `xhigh`) since 07:11 UTC.
+  It says: 119 script files; 6,336.0 KB; one nudge 29,773; the mark unchanged; a downloaded presentation +3,374 bytes (the reviewer says what they are); 22 old programs and `test_ideas` red until 7 lines are decided; 7 places hold less.
+  A second old fault it names, for the reviewer to show: on a browser's very first visit the page loads a second time by itself, and what was kept in the second before is gone.
 - A second pull request of a step always comes from a NEW worker session on a branch of its own: the lock of one step a session (`tools/one-step.mjs`) refuses the first worker every branch once its pull request is merged.
 
 ## What comes next
