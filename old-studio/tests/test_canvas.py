@@ -8,6 +8,7 @@ import unittest
 from pathlib import Path
 from tests.test_oldnames import WORDS
 from engine import parts
+from tests import moved
 
 ROOT = Path(__file__).resolve().parent.parent
 TEMPLATES = ROOT / "templates"
@@ -38,7 +39,7 @@ class Canvas(unittest.TestCase):
         canvas's; the page's reader of a slide reads them there. Nothing is written twice."""
         canvas = parts.read("canvas.js"); self.assertNotRegex(parts.read("../../packages/ground-figures/src/guides-units.ts") + parts.read("../../packages/ground-figures/src/model-rounding.ts") + parts.read("canvas-guides-units.js") + parts.read("canvas-model-rounding.js"), r"\b(?:var|let|const) (?:ICONS|ICON_NAMES) = ")
         brand = (TEMPLATES / "brand.js").read_text(encoding="utf-8") + (ROOT.parent / "packages" / "ground-words" / "src" / "brand-names-words-colours.ts").read_text(encoding="utf-8") + "".join(p.read_text(encoding="utf-8") for p in sorted((ROOT.parent / "packages" / "ground-reading" / "src").glob("brand-*.ts")))
-        shell = parts.read("shell.js")
+        shell = moved.shell()
         for name in ("ICONS", "ICON_NAMES"):
             self.assertNotRegex(canvas + (TEMPLATES / "cells-table-rules.js").read_text(encoding="utf-8") + (TEMPLATES / "cells-app-alone.js").read_text(encoding="utf-8"), r"\b(?:var|let|const) %s = " % name, name)
         for name in ("IC", "SHAPES", "NUMS", "HEADS"):
@@ -123,7 +124,7 @@ class Canvas(unittest.TestCase):
         """Round step R4 (the owner's observations 39 and 43): New presentation, New dashboard and New slide open the Templates screen;
         the New slide window and the seven layouts are out of the codebase; the theme is the shell's one dropdown; the description pane
         reads a description pasted as people paste it, and its folder is handed on (a comment had swallowed `into`)."""
-        app = parts.read("shell.js")
+        app = moved.shell()
         canvas = parts.read("canvas.js") + parts.read("../../packages/ground-figures/src/guides-units.ts") + parts.read("../../packages/ground-figures/src/model-rounding.ts") + parts.read("canvas-guides-units.js") + parts.read("canvas-model-rounding.js")
         home = (TEMPLATES / "views" / "home.js").read_text(encoding="utf-8")
         assist = (TEMPLATES / "assist.js").read_text(encoding="utf-8")

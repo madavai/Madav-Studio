@@ -48,7 +48,7 @@ class HeadDraw(unittest.TestCase):
         self.assertIn("PORTAL.farNode.head = PORTAL.headDraw.head;", m)
         self.assertIn("PORTAL.farNode.dots = PORTAL.headDraw.dots;", m)
         self.assertNotRegex(m, r"wg-hpill|wg-mmenu|var FLAT")
-        sh = "".join(read("templates", "shell", f) for f in os.listdir(os.path.join(ROOT, "templates", "shell")) if f.endswith(".js"))
+        sh = "".join(read("templates", "shell", f) for f in os.listdir(os.path.join(ROOT, "templates", "shell")) if f.endswith(".js")) + read("templates", "shell-keeping-rules.js")
         self.assertNotIn("ar-rows", sh)
         self.assertIn("PORTAL.eyelist.open(src", sh)
 

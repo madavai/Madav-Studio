@@ -5,9 +5,9 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 
 ## The count
 
-- **604 names** hang on the shared name.
-- **604 are still asked for** by an old script: 595 by their own name, 9 because the name they hang under is. This is what shrinks as the parts move.
-- 505 are still offered by an old script, 93 have moved. Of those that moved, **93 go through the bridge today**.
+- **605 names** hang on the shared name.
+- **605 are still asked for** by an old script: 596 by their own name, 9 because the name they hang under is. This is what shrinks as the parts move.
+- 505 are still offered by an old script, 94 have moved. Of those that moved, **94 go through the bridge today**.
 - 6 are offered by no script: the old page builder or a check writes them.
 
 ## How to read it
@@ -140,6 +140,7 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 | `cutSendtoOldMoved` | moved, was `sendto-old-moved.js` | 2: `sendto.js`, `workspace.js` |
 | `cutSheetJoinedSource` | moved, was `views/lib/sheet-joined-source.js` | 2: `views/sheet.js`, `workspace.js` |
 | `cutSheetfaceColumnFormulaWorked` | moved, was `sheetface-column-formula-worked.js` | 2: `sheetface.js`, `workspace.js` |
+| `cutShellKeepingRules` | moved, was `shell-keeping-rules.js` | 3: `shell/settings.js`, `shell/views.js`, `workspace.js` |
 | `cutShellSpeakRules` | moved, was `shell-speak-rules.js` | 2: `shell/speak.js`, `workspace.js` |
 | `cutSketchStrokesRead` | moved, was `sketch-strokes-read.js` | 2: `sketch.js`, `workspace.js` |
 | `cutSortcardOrderBegunLaid` | moved, was `sortcard-order-begun-laid.js` | 2: `sortcard.js`, `workspace.js` |

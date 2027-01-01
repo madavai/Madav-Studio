@@ -63,7 +63,7 @@ class Cells(unittest.TestCase):
         edit = code(read("templates", "gridsheet.js")) + code(read("templates", "gridsheet-french-spanish.js")) + code(read("..", "packages", "ground-keeping", "src", "gridsheet-small-choices-kept.ts"))
         self.assertFalse(re.search(r"\bs\.(rows|bands|cw|rh|co|at)\b", edit), "the grid reads a sheet through PORTAL.cells, never how it is held")
         self.assertFalse(re.search(r"\btcalc\(", edit), "the grid works no sheet out whole: a cell's result is asked when it is drawn (PORTAL.cells.shows)")
-        for f in ("templates/views/data.js", "templates/shell/documents.js", "templates/sources.js", "../packages/ground-counting/src/sources-columns-changes-headings.ts", "../packages/ground-formulas/src/sources-workbook-formulas.ts", "templates/grid.js", "templates/gridsheet.js", "../packages/ground-words/src/gridsheet-french-spanish.ts", "templates/gridsheet-french-spanish.js"):
+        for f in ("templates/views/data.js", "templates/shell/documents.js", "templates/sources.js", "../packages/ground-keeping/src/sources-parts.ts", "../packages/ground-counting/src/sources-columns-changes-headings.ts", "../packages/ground-formulas/src/sources-workbook-formulas.ts", "templates/grid.js", "templates/gridsheet.js", "../packages/ground-words/src/gridsheet-french-spanish.ts", "templates/gridsheet-french-spanish.js"):
             t = code(read(*f.split("/")))
             self.assertFalse(re.search(r"\.bands\b|sheet\(\)\.rows\b|cellsOf\([^)]*\)\.rows\b", t), "%s reads how a sheet is held" % f)
 
@@ -75,7 +75,7 @@ class Cells(unittest.TestCase):
             self.assertIn(ask, own)
         self.assertFalse(re.search(r"\bLIMITS\.(rows|cols)\b|\.fmt\(c\.f\)|function (nfOf|edgeOf|cvOf|flOf|dvOf|tkeys)\(", own), "a sheet reads no limit of a table's rows and columns and holds no cleaner of its own")
         kinds = re.search(r"var KINDS = (\[[^\]]*\])", own).group(1)
-        lists = re.search(r"var SHEET_LISTS = (\[[^\]]*\])", code(read("templates", "sources.js"))).group(1)
+        lists = re.search(r"var SHEET_LISTS = (\[[^\]]*\])", code(read("..", "packages", "ground-keeping", "src", "sources-parts.ts"))).group(1)
         self.assertTrue(set(json.loads(kinds)) - {"wide"} <= set(json.loads(lists)), "every kind a cell can hold is a list the store's one rule of parts cuts (wide, step FN2, is no kept kind: a formula's own shape says it)")
         self.assertNotRegex(own, r"\.wide = ", "nothing is written on a cell for it")
         self.assertIn("ask.sources().SHEET_LISTS", code(read("..", "packages", "ground-keeping", "src", "ingest-browser-store-unsaved.ts")))
@@ -112,7 +112,7 @@ class Cells(unittest.TestCase):
         """Step DA4a3 (the owner, 22 December 2026: "No ceiling, 250,000 fast"): the limit of 5,000 rows by 200 columns and its sentences are
         gone from the code, the three languages and the Help."""
         self.assertFalse(re.search(r"\bLIMIT\b", code(read("templates", "cells.js")) + RULES + SHEET + ALONE), "PORTAL.cells holds no limit of a sheet's own")
-        for f in ("templates/grid.js", "templates/gridsheet.js", "../packages/ground-words/src/gridsheet-french-spanish.ts", "templates/gridsheet-french-spanish.js", "templates/views/data.js", "templates/shell/documents.js", "templates/sources.js", "../packages/ground-counting/src/sources-columns-changes-headings.ts", "../packages/ground-formulas/src/sources-workbook-formulas.ts", "templates/shell/languages.js", "templates/help/manual.json"):
+        for f in ("templates/grid.js", "templates/gridsheet.js", "../packages/ground-words/src/gridsheet-french-spanish.ts", "templates/gridsheet-french-spanish.js", "templates/views/data.js", "templates/shell/documents.js", "templates/sources.js", "../packages/ground-keeping/src/sources-parts.ts", "../packages/ground-counting/src/sources-columns-changes-headings.ts", "../packages/ground-formulas/src/sources-workbook-formulas.ts", "templates/shell/languages.js", "templates/help/manual.json"):
             t = read(*f.split("/"))
             self.assertFalse(re.search(r"cells\.LIMIT|X\.LIMIT|COPY_LIMIT|A sheet holds up to|larger than a sheet holds|ds-fig-limit|cp-why", t), "%s still carries the sheet's limit or its sentence" % f)
 

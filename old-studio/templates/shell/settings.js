@@ -581,5 +581,5 @@
   var IN = PORTAL.ingest && !SET ? PORTAL.ingest : null;
   // the workspace (templates/workspace.js): a record kept or forgotten is a change of it, as a name written is
   var WS = PORTAL.workspace || null, SEC = WS ? WS.sections : null;
-  if (WS && PORTAL.ingest && !PORTAL.ingest._ws) { PORTAL.ingest._ws = 1; ["keep", "forget", "restore"].forEach(function (k) { var f = PORTAL.ingest[k]; if (f) PORTAL.ingest[k] = function () { var r = f.apply(PORTAL.ingest, arguments); if (r && r.then) r.then(WS.touch, function () {}); return r; }; }); }
+  if (WS && PORTAL.ingest && !PORTAL.ingest._ws) { PORTAL.ingest._ws = 1; ["keep", "forget", "restore"].forEach(function (k) { var f = PORTAL.ingest[k]; if (f) PORTAL.ingest[k] = PORTAL.cutShellKeepingRules.countsAsChange(f, { home: function () { return PORTAL.ingest; }, told: function () { return WS.touch; } }); }); }
   // where a slide or a page of the reader's own stands: [section, its name], or nothing (a page from a file not put in a section)

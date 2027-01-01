@@ -18,7 +18,7 @@ def text(*p):
 
 class Records(unittest.TestCase):
     def test_who_asks(self):
-        shell = {n: text("shell", n) for n in ("slides.js", "decks.js", "themes.js", "templates.js", "shared.js", "views.js")}
+        shell = {n: text("shell", n) for n in ("slides.js", "decks.js", "themes.js", "templates.js", "shared.js", "views.js")}; shell["shell-keeping-rules.js"] = text("shell-keeping-rules.js")
         # no script of the shell reads one of these records past the one question of slides.js (the two readings of the start fail rather than say "none")
         for name, whole in shell.items():
             for kind in ("company", "hero", "theme:", "deckend:"):

@@ -54,6 +54,7 @@ class Pictures(unittest.TestCase):
         for f in ("ingest.js", "shell/watched.js", "shell/settings.js", "shell/views.js", "shell/slides.js"):
             self.assertEqual((read("templates", *f.split("/")) + ("".join(read("..", "packages", "ground-reading", "src", g) for g in ("ingest-cells.ts", "ingest-figures.ts", "ingest-tables.ts", "ingest.ts")) if f == "ingest.js" else "")).count(".dbOpen("), 1, f)
         self.assertEqual(read("..", "packages", "ground-keeping", "src", "ingest-browser-store-unsaved.ts").count("ask.open("), 1, "the store asks the one opener once")
+        self.assertEqual((read("..", "packages", "ground-keeping", "src", "views-answers-kept-between.ts").count("ask.open("), read("templates", "shell-keeping-rules.js").count(".dbOpen(")), (1, 0), "a page's answers ask it once, and nothing else the shell keeps does")
         self.assertIn('id="shell-dbopen" data-part', read("templates", "shell.html"), "a copy of the portal carries it")
 
 

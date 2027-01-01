@@ -33,6 +33,37 @@
     holder[last] = offered[name];
   }
 
+  // packages/ground-keeping/src/tcards-looks-used-last.ts
+  function looksUsedLast(ask) {
+    var LATELY = "portal.lately", KEPT = 24;
+    var LOOK = /^(f\.(b|i|u|s|al|an|font|pt|wrap|ind|fill|c|hl|fw|case|dir|list|lh)|nf\.(k|p|d|cur|th|ng)|cv\.k|cs|bd)$/;
+    function lately(put) {
+      var l = null;
+      try {
+        l = JSON.parse(ask.small().getItem(LATELY) || "null");
+      } catch (e) {
+      }
+      l = (Array.isArray(l) ? l : []).filter(function(x) {
+        return Array.isArray(x) && x.length === 2 && LOOK.test(x[0]) && (typeof x[1] === "number" ? isFinite(x[1]) : typeof x[1] === "string" && x[1].length <= 80);
+      });
+      if (put) {
+        l = [put].concat(l.filter(function(x) {
+          return x[0] !== put[0] || x[1] !== put[1] && !/^(f\.(pt|ind|lh)|nf\.d)$/.test(x[0]);
+        })).filter(function(x, i, a) {
+          return i < KEPT || !a.slice(0, i).some(function(y) {
+            return y[0] === x[0];
+          });
+        });
+        try {
+          ask.small().setItem(LATELY, JSON.stringify(l));
+        } catch (e) {
+        }
+      }
+      return l;
+    }
+    return { LOOK: LOOK, lately: lately };
+  }
+
   // packages/ground-words/src/tcards-french-spanish-words.ts
   var TCARDS_WORDS = [
     ["Looking for changes you have not saved\u2026", "Recherche de modifications non enregistr\xE9es\u2026", "Buscando cambios sin guardar\u2026"],
@@ -303,7 +334,7 @@
   ];
 
   // apps/bridge/src/carried/tcards-french-spanish-words.ts
-  var names = { cutTcardsFrenchSpanishWords: { TCARDS_WORDS: TCARDS_WORDS, TCARDS_FRAMES: TCARDS_FRAMES } };
+  var names = { cutTcardsFrenchSpanishWords: { TCARDS_WORDS: TCARDS_WORDS, TCARDS_FRAMES: TCARDS_FRAMES, looksUsedLast: looksUsedLast } };
 
   // apps/bridge/src/the-bridge.ts
   carry(typeof window !== "undefined" ? window.PORTAL = window.PORTAL || {} : globalThis.PORTAL = globalThis.PORTAL || {}, names, { "from": "apps/bridge/src/carried/tcards-french-spanish-words.ts", "carried": ["cutTcardsFrenchSpanishWords"], "dropped": [], "where": [] });

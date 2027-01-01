@@ -8,6 +8,7 @@ import subprocess
 import unittest
 
 from engine import parts
+from tests import moved
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -32,7 +33,7 @@ class HomePlan(unittest.TestCase):
     def test_the_folders_window_is_gone(self):
         """Its new section, "Your slides and pages" and the hidden pages' Put back are deleted from its code (observation 121, "Out, still
         reachable"); "Manage" left the folder row."""
-        shell, home = parts.read("shell.js"), parts.read("views/home.js")
+        shell, home = moved.shell(), parts.read("views/home.js")
         for gone in ("secOpen", "sx-new-name", "Your slides and pages", "sx-off", "PORTAL.shell.sections"):
             self.assertNotIn(gone, shell)
         for gone in ("docs-folders", "fd-manage", "PORTAL.shell.sections"):

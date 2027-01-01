@@ -1,6 +1,6 @@
-# Notes from "Keeping and sharing" (step 50)
+# Notes from "Keeping and sharing" (steps 50 and 51)
 
-For steps 51 to 53. Its first pull request moved the small rows, its second the store (row 9). Only what is new beside the notes of the moves before it; `ground-reading.md` and `the-bridge.md` are read first.
+For steps 51 to 53. The first pull request of step 50 moved the small rows, its second the store (row 9); step 51 begins below. Only what is new beside the notes of the moves before it; `ground-reading.md` and `the-bridge.md` are read first.
 
 ## What moved, and what stays
 
@@ -103,3 +103,83 @@ The rest was the proof in a browser, one round of the old check programs on each
 Row 9: about two hours in one session, 1 January 2027, by the clock of its commits. The cut was made once outside the project to have figures for the plan, so it stood, carried, a few minutes after the plan was sent.
 The stories and the tests took about half an hour, the browser a quarter. The rest was the rounds of the old check programs on each build: the first was thrown away halfway, for `main` had moved meanwhile.
 What would have been quicker: to take `main` in just before the round.
+
+## Move 2 of 4 (step 51), its first pull request: rows 9, 8, 10 and 3
+
+Only what is new beside step 50 above. The step comes in three pull requests, each by a worker of its own. What the two later ones meet stands below, row by row.
+
+### What moved, and what stays
+
+| Row | Moved | Stays in the old folder, and why | Goes with |
+|---|---|---|---|
+| **9**, `sources.js`, a source kept in parts | By hand, whole (`sourceParts`) | Nothing of the row. One line makes it and takes eight names back | |
+| **8**, `shell/views.js`, answers between visits | By hand, whole (`answersKept`, `printOf`) | Nothing of the row but the lines that make it and hang it. `dataOf` was never of it | |
+| **10**, `tcards.js`, the looks used last | By hand, whole (`looksUsedLast`) | `SHOWN` and `BRIEF`, which stood in the same `var`: how many chips a card shows and the words on them. They are the cards' own | Step 76 |
+| **3**, `shell/settings.js`, a kept record counts | By hand, in part: how a call is wrapped (`countsAsChange`) | `WS`, `SEC` and the line that wraps the three names: it runs as the script loads and gives names of the shared home another value | Step 144 |
+
+### Where the made scripts are
+
+- **`shell-keeping-rules.js` is the one made script for every piece of the shell in this step**, in the tag `shell-app`, between `shell-speak-rules.js` and `shell.js`. The later two pull requests add to its carried file (`apps/bridge/src/carried/shell-keeping-rules.ts`) and make no other.
+- Row 9 joined `sources-columns-changes-headings.js`, which now holds three parts' pieces, and row 10 `tcards-french-spanish-words.js`. Each old file asks that name already, so no check that loads one of the two alone needed a line.
+- No script file, no thin line, one name that begins with `cut`. 2.1 KB more before the first screen, most of it the bridge's own code in the new script.
+- **The program makes the new name known in two runs**: a stand-in of four lines that hangs the name, its row in the one list, `python3 -m engine.scripts --write`, `node tools/bridge.mjs --write`; then the carried file, the stand-in deleted, and `--write` again.
+
+### What the next one has to know
+
+- **`sources.js` knows the shared name as `P` alone.** `PORTAL` there works on the page and stops every check that hands it a `window`.
+- **What is asked at each call has to stay asked at each call**: the old wrap said `WS.touch` and `PORTAL.ingest` inside the function, so whoever gives one of them another value later is heard. They are questions, not values.
+- **A kept record tells the workspace twice**, on `main` too: once by the store itself (`moved` in `ingest-browser-store-unsaved.ts`), once by the wrap. Both only move a date. Nothing was changed.
+- **The answers read their database while the shell loads.** It is the 15th thing the page asks of an empty browser and the 12th of one with answers, before and after. A spy on `indexedDB.open`, both stores, `fetch` and `setTimeout` that notes `document.currentScript` shows it: what is asked while the scripts load is a list that can be compared letter by letter.
+- **A hoisted function becomes a `var`.** Nothing asks for `printOf`, `codePrint`, `lately` or the parts before their line. For the shell's other files look again: its parts share one function, and an earlier one may call what a later one declares.
+- Strict changes nothing in the four pieces.
+
+### For the second pull request: rows 1, 4, 7 and 2, their pure rules
+
+Lines as the files stand today, their door counted.
+
+| Row | Can leave | Cannot, and why | What is handed in |
+|---|---|---|---|
+| **1**, `shell/documents.js` 2896-2945 | Which names go along (`bkKeys`), the document's form and its file's name, what it counts (`bkCount`), what is a backup, and an older one's names read | The cards, the button, the file chosen, the two writings and the fresh start. With step 135 | The small store; `PORTAL.renamed`; the day; `WS.apart` and `WS.read`, which are `workspace.js`'s (step 53) |
+| **4**, `shell/shared.js` 133-222 | The mark of an action (`acSig`), what is gone and its 600 newest (`goneGet`, `goneKeep`), how the store's answer is joined (`shJoin`, `trTidy`), what a send holds and what goes back, the three sentences | `acts` (set by `archive.js` too), `trails`, `shPend` (`wrote` writes into it), `shared`, the timers, `fetch`, and lines 221 and 222, which run at load. With step 145 | The small store; the time; `acTidy` (`archive.js`); `trId` (above the row) |
+| **7**, `shell/themes.js` 537-634 | What is sent (`coSend`'s form, a file in parts of 20 MB, eight at most) and what is taken (`coTake`, field by field) | The calls, the order of the writings, the fresh start, `coTaking`. With step 119 | `CO`'s ten names one by one, the canvas's cleaner, `dlook`, `filelook`, `core`, `thCarryOne`; the clock and chance |
+| **2**, `shell/drive.js` 9-110 and 149-287 | The kept record read and cleaned (`kdGet`, `kdPut`), a request's body (`kdBody`), a refusal read by its number (`kdReq`, `drJson`), the question for the folder, what the drive holds (`kdLook`), which parts are needed (`kdUse`) | Signing in, every call, and the order of a save: they share `kdSt`, `kdRun`, `drTok` and `drWays` with lines 113-147 and 288-362, and no test can meet a real drive. With step 143 | The small store; chance |
+
+- **Row 1**: `bkSave` reads the small store outside any `try`, so a store that refuses stops there and nothing is said. `bkKeys` keeps what it had found when the store stops halfway. Both stay so.
+- **Row 4**: `shJoin` gives `acts` another value. The rule is handed the lists and gives the new ones back; the old line sets them.
+- **Row 7**: lines 627 and 630 write outside a `try`, and a full store throws there: the last `then` hears it. Line 585 tests the form of a colour: no colour may stand in the part, so the sign is made from its number.
+- **Row 2**: `kdGet` makes a device's name by chance where none is kept, also where the store refuses. It is asked once, as the script loads.
+
+### For the third pull request: rows 5 and 6, alone and last
+
+- **Row 5**, `shell/slides.js` 256-609. About 45 of its 354 lines can leave: a picture's key (`cvPicKey`, with the map it remembers by), what a picture is (`cvIsPic`), a slide's text with its pictures put back (`cvBack`), all that an open database holds (`cvAll`),
+  the presentation from it with the journal laid over (`cvFrom`, which then gives back what it sets today: `cvStored`, `cvPics`, `cvSure`), and which pictures no slide names (`cvSweep`'s list).
+- **What of row 5 cannot leave now**, with step 142: the seam on the browser's `Storage.prototype` (334-354), the start (575-609), `cvSave`, `cvSync`, `cvPut`, the questions whether the slides were read, the cover over the window, the listeners. More than twenty values of theirs are read and set by the whole shell.
+- **Row 6**, `shell/slides.js` 66-129: `tabTile` and the joining inside `tabHold` can leave. `TABS` is made with chance, the store and the clock as the script loads, and lines 94 to 101 say each kept name to it at load: with step 142.
+- **`cvIsPic` is asked for every value of every slide at every nudge.** Take it back as a value (`var cvIsPic = …`), never by a thin line: one nudge counts 29,773 calls of 30,000.
+- Read `cvBoot` before the cut: it runs as the script loads, and a `var` that stands below it is empty then.
+
+### How it was proved
+
+- Old and new lines beside each other, the new ones as the page has them (the made script, then the lines that stay), every asking written down: 493,957 made-up stories, none differs. Six faults laid in were each seen.
+- **The limits made small** (7 rows a piece instead of 100,000) let the dice reach every branch of the parts; 85 records at the true limits beside them.
+- **A break that makes a loop endless takes all the memory of the machine**, not only its time: a limit of 1.8 seconds on each broken run, the test file started by itself (a test runner that is stopped leaves its file running).
+- **A figure on the home counts up**: two builds read at the same second differ. `reducedMotion: 'reduce'` holds it still.
+- **The record of a made-up block is swept away after eight seconds**, for it is no page of this browser. A test of two windows takes the name of a page that is there.
+
+### Which old checks need what
+
+27 files have their lines since this pull request: one was red, 26 were right and would have held less. The reviewer decided each, with the fault laid in.
+
+- **The one that was red**: `tests/test_cells.py` line 78 read the list `SHEET_LISTS` out of the text of `sources.js`. It reads the part's file.
+- **What the shell must not hold is read through one helper, `old-studio/tests/moved.py`**: the made script `shell-keeping-rules.js`, and every file of a part that script names itself. Twelve checks ask it: `test_assist`, `test_canvas`, `test_dlook`, `test_eyes`, `test_filefoot`, `test_frame`,
+  `test_fullscale`, `test_handon`, `test_homeplan`, `test_layouts`, `test_menu`, `test_portal`.
+- **The next two pull requests need no line in those twelve**: they add their files to the made script, and the helper reads them there by itself. It stops with an error if the made script names no file.
+- Eight read the made script by its name, and so see what joins it too: `test_core_engine`, `test_dashreads`, `test_headdraw`, `test_records`, `test_split`, `check-filecut.mjs`, `check-history.mjs`, `check-judge.mjs`.
+- **`test_pictures` holds that the made script opens no database**, and that `views-answers-kept-between.ts` asks the one opener once. A later piece that needs the database is handed the opener as row 8 is (`ask.open`), and that check gets one more line to count it.
+- Who reads `sources.js` reads `sources-parts.ts` beside it: `test_cells` (lines 66 and 115 too), `test_daycases`, `test_formfollow`, `test_sources`, `test_srctabs` (three places), `check-sources.mjs` (two places).
+- **`test_away.py` needs nothing**: a listener of its own is refused in this part by `packages/ground-keeping/test/values-alone.test.ts`.
+- No check that loads a script alone needed a line: rows 9 and 10 stand in made scripts their old files ask already, and no check loads `views.js` or `settings.js` by itself.
+- **How they were found**: every search each of the 214 unit files and 40 check programs makes of a text that holds a moved line was noted on both builds, no assertion stopping a test. What a search saw on `main` and no longer sees was laid into the moved lines, on `main`, as it is, and with the line: red, green and red.
+  Most of what the list holds looks for something that stands where it always did: only a check that forbids or counts can go blind.
+- **That search passed over four, which the reviewer found** (`test_eyes` 28, `test_menu` 72, `test_portal` 142, `test_split` 106): `parts.read("shell.js")` joins the pieces of the shell with `"".join`, which gives an ordinary string, and a `.count(` or an `in` of it is not heard.
+  Wrap what `parts.read` gives back, keep every word of a line and not the first alone, and read by eye each check that joins files by itself (`grep -n '"".join' tests/test_*.py`).

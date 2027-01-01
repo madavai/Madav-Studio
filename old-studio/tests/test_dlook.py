@@ -12,6 +12,7 @@ import subprocess
 import unittest
 
 from engine import parts
+from tests import moved
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -51,7 +52,7 @@ class DashLook(unittest.TestCase):
         self.assertIn("dwear: slDash", parts.read("shell.js"))
         self.assertIn("SL.dwear(k)", eng)
         self.assertIn("PORTAL.dlook.clean(v.th)", read("templates", "views", "lib", "kpihost.js"))
-        sh = parts.read("shell.js")
+        sh = moved.shell()
         self.assertIn("has: slHas", sh)
         self.assertNotIn("wg-worn", sh, "the app's frame never wears a dashboard's theme")
         css = read("templates", "shell.css")

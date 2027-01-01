@@ -13,6 +13,7 @@ from pathlib import Path
 
 from engine import company, parts
 from engine.build import assist
+from tests import moved
 from tests.test_oldnames import WORDS
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -111,7 +112,7 @@ class Function(unittest.TestCase):
         self.assertIn("env.ANTHROPIC_API_KEY", fn)
         self.assertNotRegex(fn, r"sk-ant-[A-Za-z0-9]")
         for path in ("assist.js", "keeping-app-alone.js", "../../packages/ground-keeping/src/assist-talk-kept.ts", "shell.js", "assistant.json"):
-            self.assertNotIn("ANTHROPIC_API_KEY", parts.read(path), path)
+            self.assertNotIn("ANTHROPIC_API_KEY", parts.read(path) + (moved.left() if path == "shell.js" else ""), path)
 
 
 if __name__ == "__main__":

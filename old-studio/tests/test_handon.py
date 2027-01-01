@@ -7,6 +7,7 @@ import subprocess
 import unittest
 
 from engine import parts
+from tests import moved
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -27,7 +28,7 @@ class HandOn(unittest.TestCase):
         show = parts.read("present.js")
         self.assertIn("PORTAL.dashfit.tour(", show, "the show, the slides and the print ask the one tour")
         self.assertIn(".tour(", read("viewer.js"), "a downloaded file's Present too")
-        for name, text in (("present", show), ("viewer", read("viewer.js")), ("shell", parts.read("shell.js"))):
+        for name, text in (("present", show), ("viewer", read("viewer.js")), ("shell", moved.shell())):
             self.assertNotIn("dashfit.pages(", text, name + " cuts no tab itself: `tour` does")
 
     def test_one_function_makes_a_tile_a_picture(self):

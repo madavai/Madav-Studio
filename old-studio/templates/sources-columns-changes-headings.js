@@ -1224,8 +1224,171 @@
     return { sheets: sheets, tongued: tongued, formulas: formulas, stoodFm: stoodFm, formulasAll: formulasAll, formulasWhy: formulasWhy, rowsOld: rowsOld, tongueSaid: tongueSaid, namesOld: namesOld, macros: macros, formulasSaid: formulasSaid, formulasOther: formulasOther };
   }
 
+  // packages/ground-keeping/src/sources-parts.ts
+  function sourceParts() {
+    var PART = 1e5, PART_CELLS = 125e4;
+    function slices(list, per) {
+      var out = [], i;
+      for (i = 0; i < list.length; i += per) out.push(list.slice(i, i + per));
+      return out;
+    }
+    function isCut(v) {
+      return !!v && typeof v === "object" && !Array.isArray(v) && v.n >= 0 && v.parts >= 0;
+    }
+    var SHEET_LISTS = ["fm", "f", "at", "nf", "bd", "runs", "r", "mg", "hr", "wr", "ov", "fa"], MAPS = ["words", "made"], SHEET_LONG = 25e3;
+    function wide(list) {
+      var w = 1, i;
+      for (i = 0; i < list.length && i < 50; i++) if (Array.isArray(list[i]) && list[i].length > w) w = list[i].length;
+      return w;
+    }
+    function lists(d) {
+      var out = [];
+      if (d.dims && typeof d.dims === "object" && !Array.isArray(d.dims)) Object.keys(d.dims).forEach(function(g) {
+        var v = d.dims[g];
+        if (Array.isArray(v) && v.length > PART) out.push({ at: "dims", g: g, list: v, per: PART });
+      });
+      if (Array.isArray(d.typed) && d.typed.length) out.push({ at: "typed", list: d.typed, per: Math.max(1, Math.floor(PART_CELLS / wide(d.typed))) });
+      if (d.sheet && typeof d.sheet === "object" && Array.isArray(d.sheet.rows) && d.sheet.rows.length) out.push({ at: "sheet", list: d.sheet.rows, per: Math.max(1, Math.floor(PART_CELLS / 4 / wide(d.sheet.rows))) });
+      if (d.sheet && typeof d.sheet === "object") SHEET_LISTS.forEach(function(j) {
+        var v = d.sheet[j];
+        if (Array.isArray(v) && v.length > SHEET_LONG) out.push({ at: "sheet", g: j, list: v, per: PART });
+      });
+      MAPS.forEach(function(m) {
+        if (d[m] && typeof d[m] === "object") Object.keys(d[m]).forEach(function(g) {
+          var v = d[m][g];
+          if (Array.isArray(v) && v.length > SHEET_LONG) out.push({ at: m, g: g, list: v, per: PART });
+        });
+      });
+      return out;
+    }
+    function bulk(rec) {
+      var d = rec && typeof rec === "object" ? rec.data : null, rows = d && typeof d === "object" && Array.isArray(d.rows) ? d.rows : null;
+      return rows && rows.length ? [rows].concat(lists(d).map(function(x) {
+        return x.list;
+      })) : [];
+    }
+    function cut(rec) {
+      var d = rec && typeof rec === "object" ? rec.data : null, rows = d && typeof d === "object" && Array.isArray(d.rows) ? d.rows : null;
+      if (!rows || !rows.length) return { head: rec, parts: [] };
+      var per = Math.max(1, Math.min(PART, Math.floor(PART_CELLS / Math.max(1, Array.isArray(d.cols) ? d.cols.length : (rows[0] || []).length)))), parts = slices(rows, per);
+      var head = {}, data = {}, n = parts.length, mark = {};
+      lists(d).forEach(function(x) {
+        var sl = slices(x.list, x.per);
+        mark[x.at + (x.g == null ? "" : ":" + x.g)] = { n: x.list.length, parts: sl.length };
+        parts = parts.concat(sl);
+      });
+      Object.keys(d).forEach(function(k) {
+        if (k === "rows") {
+          data.rows = { n: rows.length, parts: n };
+          return;
+        }
+        if (k === "typed" && mark.typed) {
+          data.typed = mark.typed;
+          return;
+        }
+        if (k === "sheet" && d.sheet && typeof d.sheet === "object" && (mark.sheet || SHEET_LISTS.some(function(j) {
+          return mark["sheet:" + j];
+        }))) {
+          data.sheet = {};
+          Object.keys(d.sheet).forEach(function(j) {
+            data.sheet[j] = j === "rows" && mark.sheet ? mark.sheet : mark["sheet:" + j] || d.sheet[j];
+          });
+          return;
+        }
+        if (MAPS.indexOf(k) >= 0 && d[k] && typeof d[k] === "object") {
+          data[k] = {};
+          Object.keys(d[k]).forEach(function(g) {
+            data[k][g] = mark[k + ":" + g] || d[k][g];
+          });
+          return;
+        }
+        if (k !== "dims" || !d.dims || typeof d.dims !== "object" || Array.isArray(d.dims)) {
+          data[k] = d[k];
+          return;
+        }
+        data.dims = {};
+        Object.keys(d.dims).forEach(function(g) {
+          data.dims[g] = mark["dims:" + g] || d.dims[g];
+        });
+      });
+      Object.keys(rec).forEach(function(k) {
+        head[k] = k === "data" ? data : rec[k];
+      });
+      return { head: head, parts: parts };
+    }
+    function pieces(head) {
+      var d = head && typeof head === "object" ? head.data : null, n = 0;
+      if (!d || typeof d !== "object" || !isCut(d.rows)) return 0;
+      n = d.rows.parts;
+      if (d.dims && typeof d.dims === "object") Object.keys(d.dims).forEach(function(g) {
+        if (isCut(d.dims[g])) n += d.dims[g].parts;
+      });
+      if (isCut(d.typed)) n += d.typed.parts;
+      if (d.sheet && typeof d.sheet === "object" && isCut(d.sheet.rows)) n += d.sheet.rows.parts;
+      if (d.sheet && typeof d.sheet === "object") SHEET_LISTS.forEach(function(j) {
+        if (isCut(d.sheet[j])) n += d.sheet[j].parts;
+      });
+      MAPS.forEach(function(m) {
+        if (d[m] && typeof d[m] === "object") Object.keys(d[m]).forEach(function(g) {
+          if (isCut(d[m][g])) n += d[m][g].parts;
+        });
+      });
+      return n;
+    }
+    function whole2(head, parts) {
+      if (!pieces(head)) return head;
+      var d = head.data, at = 0, rec = {}, data = {};
+      var join = function(c) {
+        var out = new Array(c.n), o = 0, i, j, p;
+        for (i = 0; i < c.parts; i++) {
+          p = parts[at++] || [];
+          for (j = 0; j < p.length; j++) out[o++] = p[j];
+        }
+        out.length = o;
+        return out;
+      };
+      var rows = join(d.rows), dims = null, typed2 = null, sheet = null, maps = {};
+      if (d.dims && typeof d.dims === "object" && !Array.isArray(d.dims)) {
+        dims = {};
+        Object.keys(d.dims).forEach(function(g) {
+          dims[g] = isCut(d.dims[g]) ? join(d.dims[g]) : d.dims[g];
+        });
+      }
+      if (isCut(d.typed)) typed2 = join(d.typed);
+      if (d.sheet && typeof d.sheet === "object" && (isCut(d.sheet.rows) || SHEET_LISTS.some(function(j) {
+        return isCut(d.sheet[j]);
+      }))) {
+        var got = {};
+        if (isCut(d.sheet.rows)) got.rows = join(d.sheet.rows);
+        SHEET_LISTS.forEach(function(j) {
+          if (isCut(d.sheet[j])) got[j] = join(d.sheet[j]);
+        });
+        sheet = {};
+        Object.keys(d.sheet).forEach(function(j) {
+          sheet[j] = got[j] || d.sheet[j];
+        });
+      }
+      MAPS.forEach(function(m) {
+        if (d[m] && typeof d[m] === "object") {
+          maps[m] = {};
+          Object.keys(d[m]).forEach(function(g) {
+            maps[m][g] = isCut(d[m][g]) ? join(d[m][g]) : d[m][g];
+          });
+        }
+      });
+      Object.keys(d).forEach(function(k) {
+        data[k] = k === "rows" ? rows : maps[k] ? maps[k] : k === "dims" && dims ? dims : k === "typed" && typed2 ? typed2 : k === "sheet" && sheet ? sheet : d[k];
+      });
+      Object.keys(head).forEach(function(k) {
+        rec[k] = k === "data" ? data : head[k];
+      });
+      return rec;
+    }
+    return { PART: PART, SHEET_LISTS: SHEET_LISTS, MAPS: MAPS, isCut: isCut, bulk: bulk, cut: cut, pieces: pieces, whole: whole2 };
+  }
+
   // apps/bridge/src/carried/sources-columns-changes-headings.ts
-  var names = { cutSourcesColumnsChangesHeadings: { sourcesRules: sourcesRules, workbookFormulas: workbookFormulas } };
+  var names = { cutSourcesColumnsChangesHeadings: { sourcesRules: sourcesRules, workbookFormulas: workbookFormulas, sourceParts: sourceParts } };
 
   // apps/bridge/src/the-bridge.ts
   carry(typeof window !== "undefined" ? window.PORTAL = window.PORTAL || {} : globalThis.PORTAL = globalThis.PORTAL || {}, names, { "from": "apps/bridge/src/carried/sources-columns-changes-headings.ts", "carried": ["cutSourcesColumnsChangesHeadings"], "dropped": [], "where": [] });

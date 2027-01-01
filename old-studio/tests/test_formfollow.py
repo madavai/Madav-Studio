@@ -22,6 +22,6 @@ class AFormulaFollows(unittest.TestCase):
 
     def test_one_rule_each(self):
         """What the whole column takes, and where a formula that stood goes, are asked in one place each."""
-        self.assertEqual((read("templates", "sources.js") + read("..", "packages", "ground-counting", "src", "sources-columns-changes-headings.ts") + read("..", "packages", "ground-formulas", "src", "sources-workbook-formulas.ts")).count("function stoodFm("), 1)
+        self.assertEqual((read("templates", "sources.js") + read("..", "packages", "ground-keeping", "src", "sources-parts.ts") + read("..", "packages", "ground-counting", "src", "sources-columns-changes-headings.ts") + read("..", "packages", "ground-formulas", "src", "sources-workbook-formulas.ts")).count("function stoodFm("), 1)
         self.assertEqual((read("templates", "fcard.js") + read("..", "packages", "ground-formulas", "src", "fcard-first-rows-tried.ts")).count("F.rise("), 1)
         self.assertEqual(read("templates", "shell", "documents.js").count("S.stoodFm("), 1)
