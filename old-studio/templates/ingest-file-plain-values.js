@@ -2173,7 +2173,7 @@
   }
 
   // packages/ground-reading/src/ingest-tables.ts
-  function fileTables(ask, cells, figures) {
+  function fileTables(ask, cells, figures, tell) {
     var bestT;
     var pgLow = cells.pgLow,
       has = cells.has,
@@ -4876,7 +4876,7 @@
         return false;
       };
       for (var j = 0; j < width; j++) {
-        ask.tell({ phase: "build", done: Math.floor(j * 700 / width), total: 1e3 });
+        tell({ phase: "build", done: Math.floor(j * 700 / width), total: 1e3 });
         if (outC(j) || !ac && skip.indexOf(j) >= 0) continue;
         var label = LB[j];
         var vals = [], raw = [], sample = [], signs = !ac && best.nf && best.nf[j] ? [] : null;
@@ -5040,7 +5040,7 @@
         });
       });
       sums.forEach(function(c, si) {
-        ask.tell({ phase: "build", done: 700 + Math.floor(si * 100 / sums.length), total: 1e3 });
+        tell({ phase: "build", done: 700 + Math.floor(si * 100 / sums.length), total: 1e3 });
         var key = "m" + si, FF = ask.figForm(c.eu);
         body.forEach(function(r) {
           var v = given(r, c.j), k2 = isNum(v) ? wears(r, c.j) : typeof v === "string" ? signIn(v) : "";
@@ -5083,7 +5083,7 @@
       });
       var nomonth = 0, notnum = 0, seenDays = [];
       body.forEach(function(r) {
-        if (!(out.rows.length & 8191)) ask.tell({ phase: "build", done: 800 + Math.floor(out.rows.length * 200 / body.length), total: 1e3 });
+        if (!(out.rows.length & 8191)) tell({ phase: "build", done: 800 + Math.floor(out.rows.length * 200 / body.length), total: 1e3 });
         var row = ix.map(function(d) {
           var v0 = cell(r, d.c.j);
           var t = (d.c.dates !== void 0 ? month(v0, null, d.c.dates) : null) || named0((d.c.word && v0 != null ? String(v0).replace(/\s+/g, " ").trim() : null) || text(v0)) || "Not given";
@@ -5379,8 +5379,718 @@
   }
 
   // packages/ground-reading/src/ingest.ts
+  function readings(ask, cells, figures, tables) {
+    var readFile = cells.readFile,
+      forgetCells = cells.forgetCells,
+      RULED = cells.RULED,
+      Unreadable = cells.Unreadable,
+      starts = cells.starts,
+      OLD = cells.OLD,
+      clean = cells.clean,
+      delimiter = cells.delimiter,
+      NOT_BOOK = cells.NOT_BOOK,
+      NS = cells.NS,
+      sheetNames = cells.sheetNames,
+      beside = cells.beside,
+      bookForms = cells.bookForms,
+      strings = cells.strings,
+      sheet = cells.sheet,
+      isNum = cells.isNum,
+      worn = cells.worn,
+      listed = cells.listed,
+      openDoc = cells.openDoc,
+      OTHER = cells.OTHER, squeeze = figures.squeeze, MATCH = figures.MATCH, pgNamed = figures.pgNamed, keptIn = tables.keptIn;
+    var PIECE = 4194304, STOP = null, CACHE = null, CACHE_T = null, STEP = null;
+    function isBlob(x) {
+      return typeof Blob !== "undefined" && x instanceof Blob;
+    }
+    function run(id, name, src, map) {
+      if (isBlob(src)) return inParts(id, name, src, map);
+      return Promise.resolve().then(function() {
+        return readFile(name, src);
+      }).then(function(f) {
+        var r0 = ruledNow();
+        if (src && src.length > READ_HERE) ask.did("readHere");
+        var r = JOBS[id](name, f, map);
+        ask.ruled(r0, ruledNow());
+        return r;
+      }).then(function(r) {
+        forgetCells();
+        return r;
+      }, function(e) {
+        forgetCells();
+        throw e;
+      });
+    }
+    var READ_HERE = 2097152;
+    function ruledNow() {
+      return { worked: RULED.worked, asked: RULED.asked };
+    }
+    function piece() {
+      var n = +ask.piece();
+      return n > 0 ? n : PIECE;
+    }
+    function halted() {
+      var e = new Error("Reading was stopped. Nothing was changed.");
+      e.unreadable = true;
+      e.cancelled = true;
+      return e;
+    }
+    function tell(s) {
+      var f = STEP || NOWIN && NOWIN.here && NOWIN.say || ask.progress();
+      if (typeof f === "function") try {
+        f(s);
+      } catch (e) {
+      }
+    }
+    var BLOBS = typeof WeakMap !== "undefined" ? /* @__PURE__ */ new WeakMap() : null, BLOB_N = 0;
+    function idOf(blob) {
+      if (!BLOBS) return ++BLOB_N;
+      var k = BLOBS.get(blob);
+      if (!k) {
+        k = ++BLOB_N;
+        BLOBS.set(blob, k);
+      }
+      return k;
+    }
+    function interner() {
+      var maps = [];
+      return function(k, s) {
+        if (typeof s !== "string") return s;
+        var m = maps[k] || (maps[k] = /* @__PURE__ */ new Map()), v = m.get(s);
+        if (v !== void 0) return v;
+        v = s.length > 12 ? (" " + s).slice(1) : s;
+        if (m.size < 2e4) m.set(v, v);
+        return v;
+      };
+    }
+    function lines(d) {
+      var rows = [], row = [], cell = "", q = false, carry2 = "", keep = interner();
+      var SPECIAL = new RegExp('["\\r\\n' + (d === "	" ? "\\t" : d === "|" ? "\\|" : d) + "]", "g");
+      function put() {
+        row.push(keep(row.length, cell));
+        cell = "";
+      }
+      function brk(t) {
+        for (var x = t.indexOf("\n"); x >= 0; x = t.indexOf("\n", x + 1)) (rows.gap || (rows.gap = [])).push(rows.length + 1);
+        return t;
+      }
+      function endRow() {
+        put();
+        if (row.length > 1 || row[0] !== "") rows.push(row);
+        else (rows.gap || (rows.gap = [])).push(rows.length);
+        row = [];
+      }
+      rows.sep = d;
+      function eat(s, last) {
+        s = carry2 + s;
+        carry2 = "";
+        var n = s.length, lim = last ? n : n - 1, i = 0, j, m, c;
+        while (i < lim) {
+          if (q) {
+            j = s.indexOf('"', i);
+            if (j < 0 || j >= lim) {
+              cell += brk(s.slice(i, lim));
+              i = lim;
+              break;
+            }
+            cell += brk(s.slice(i, j));
+            if (j + 1 < n && s.charAt(j + 1) === '"') {
+              cell += '"';
+              i = j + 2;
+            } else {
+              q = false;
+              i = j + 1;
+            }
+          } else {
+            SPECIAL.lastIndex = i;
+            m = SPECIAL.exec(s);
+            j = m ? m.index : -1;
+            if (j < 0 || j >= lim) {
+              cell += s.slice(i, lim);
+              i = lim;
+              break;
+            }
+            cell += s.slice(i, j);
+            c = s.charAt(j);
+            i = j + 1;
+            if (c === '"') q = true;
+            else if (c === d) put();
+            else {
+              if (c === "\r" && i < n && s.charAt(i) === "\n") i++;
+              endRow();
+            }
+          }
+        }
+        carry2 = s.slice(i);
+      }
+      return { push: function(s) {
+        eat(s, false);
+      }, end: function() {
+        eat("", true);
+        endRow();
+        return rows;
+      } };
+    }
+    function pieces(blob, from, each) {
+      var size = blob.size, n = piece();
+      function next(at) {
+        if (STOP) return Promise.reject(halted());
+        if (at >= size) return Promise.resolve();
+        return blob.slice(at, Math.min(size, at + n)).arrayBuffer().then(function(buf) {
+          var end = Math.min(size, at + n);
+          each(new Uint8Array(buf), end >= size);
+          tell({ phase: "read", done: end, total: size });
+          return next(end);
+        });
+      }
+      return next(from);
+    }
+    function whole(name, blob) {
+      return blob.arrayBuffer().then(function(buf) {
+        if (STOP) throw halted();
+        tell({ phase: "read", done: blob.size, total: blob.size });
+        return readFile(name, new Uint8Array(buf));
+      });
+    }
+    var LONG = '<script type="application/json" id="sed-data">';
+    function textParts(name, blob) {
+      var size = blob.size;
+      return blob.slice(0, Math.min(size, 65536)).arrayBuffer().then(function(buf) {
+        var b = new Uint8Array(buf);
+        if (size === 0) throw Unreadable("This file is empty.");
+        if (starts(b, OLD)) return blob.arrayBuffer().then(function(all1) {
+          return readFile(name, new Uint8Array(all1));
+        });
+        if (starts(b, [37, 80, 68, 70])) return readFile(name, b);
+        var enc = "utf-8", skip = 0, fatal = true, i, n = Math.min(size, 2e3), odd = 0, even = 0;
+        if (b[0] === 239 && b[1] === 187 && b[2] === 191) {
+          skip = 3;
+          fatal = false;
+        } else if (b[0] === 255 && b[1] === 254) {
+          enc = "utf-16le";
+          skip = 2;
+          fatal = false;
+        } else if (b[0] === 254 && b[1] === 255) {
+          enc = "utf-16be";
+          skip = 2;
+          fatal = false;
+        } else if (n >= 4) {
+          for (i = 0; i < n; i++) if (b[i] === 0) {
+            if (i % 2) odd++;
+            else even++;
+          }
+          if (odd * 10 > n * 3 && even * 10 < n) {
+            enc = "utf-16le";
+            fatal = false;
+          } else if (even * 10 > n * 3 && odd * 10 < n) {
+            enc = "utf-16be";
+            fatal = false;
+          }
+        }
+        var isJson = /\.json$/.test(name.toLowerCase());
+        function pass(enc2, fatal2) {
+          var dec = fatal2 ? new TextDecoder(enc2, { fatal: true, ignoreBOM: true }) : new TextDecoder(enc2), head = "", p = null, tail = "", go = "";
+          function feed(t, last) {
+            if (go) return;
+            var look = (tail + t).toLowerCase();
+            if (look.indexOf("<table") >= 0 || (tail + t).indexOf(LONG) >= 0) {
+              go = "whole";
+              return;
+            }
+            tail = (tail + t).slice(-LONG.length);
+            if (!p) {
+              head += t;
+              if (head.length < 2e4 && !last) return;
+              var start = clean(head.slice(0, 200)).slice(0, 1);
+              if (isJson || start === "{" || start === "[" || /<html\b|<!doctype/i.test(head.slice(0, 2e3))) {
+                go = "whole";
+                return;
+              }
+              p = lines(delimiter(head));
+              p.push(head);
+              head = "";
+              return;
+            }
+            p.push(t);
+          }
+          return pieces(blob, skip, function(bytes, last) {
+            if (go) return;
+            feed(dec.decode(bytes, { stream: !last }), last);
+          }).then(function() {
+            if (go) return go;
+            if (!p) feed("", true);
+            if (go) return go;
+            return p.end();
+          });
+        }
+        return pass(enc, fatal).then(null, function(e) {
+          if (e && (e.cancelled || e.unreadable)) throw e;
+          if (fatal && e instanceof TypeError) return pass("windows-1252", false);
+          throw e;
+        }).then(function(rows) {
+          return rows === "whole" ? whole(name, blob) : ["text", [rows], {}];
+        });
+      });
+    }
+    function xlsxParts(blob) {
+      if (typeof DecompressionStream === "undefined") return Promise.reject(Unreadable("This browser cannot open Excel files. Save the sheet as CSV and choose that file."));
+      var size = blob.size, from = Math.max(0, size - 66022), files = {}, done = 0;
+      return blob.slice(from).arrayBuffer().then(function(buf) {
+        var t = new Uint8Array(buf), v = new DataView(buf), end = -1, i;
+        for (i = t.length - 22; i >= 0 && from + i >= size - 66e3; i--) if (v.getUint32(i, true) === 101010256) {
+          end = i;
+          break;
+        }
+        if (end < 0) throw 0;
+        var count = v.getUint16(end + 10, true), at = v.getUint32(end + 16, true);
+        return blob.slice(at, from + end).arrayBuffer().then(function(cb) {
+          var c = new DataView(cb), o = 0;
+          for (i = 0; i < count; i++) {
+            if (c.getUint32(o, true) !== 33639248) throw 0;
+            var nameLen = c.getUint16(o + 28, true), nm = new TextDecoder("utf-8").decode(new Uint8Array(cb, o + 46, nameLen));
+            files[nm] = { method: c.getUint16(o + 10, true), size: c.getUint32(o + 20, true), local: c.getUint32(o + 42, true) };
+            o += 46 + nameLen + c.getUint16(o + 30, true) + c.getUint16(o + 32, true);
+          }
+        });
+      }).then(null, function() {
+        throw Unreadable(NOT_BOOK);
+      }).then(function() {
+        var total = 0;
+        Object.keys(files).forEach(function(k) {
+          total += files[k].size;
+        });
+        function open(nm, take) {
+          var f = files[nm];
+          return blob.slice(f.local, f.local + 30).arrayBuffer().then(function(h) {
+            var hv = new DataView(h), start = f.local + 30 + hv.getUint16(26, true) + hv.getUint16(28, true), raw = blob.slice(start, start + f.size);
+            if (f.method !== 0 && f.method !== 8) throw 0;
+            var s = raw.stream().pipeThrough(new TransformStream({ transform: function(ch, ctl) {
+              for (var n = piece(), o = 0, part; o < ch.length; o += n) {
+                part = o || ch.length > n ? ch.subarray(o, o + n) : ch;
+                done += part.length;
+                tell({ phase: "read", done: Math.min(done, size), total: Math.max(total, 1) });
+                ctl.enqueue(part);
+              }
+            } }));
+            if (f.method === 8) s = s.pipeThrough(new DecompressionStream("deflate-raw"));
+            var rd = s.getReader(), dec = new TextDecoder("utf-8");
+            function pump() {
+              return rd.read().then(function(r) {
+                if (STOP) {
+                  try {
+                    rd.cancel();
+                  } catch (e) {
+                  }
+                  throw halted();
+                }
+                if (r.done) {
+                  take(dec.decode(), true);
+                  return;
+                }
+                take(dec.decode(r.value, { stream: true }), false);
+                return pump();
+              });
+            }
+            return pump();
+          });
+        }
+        function text(nm) {
+          var out = [];
+          return open(nm, function(t) {
+            out.push(t);
+          }).then(function() {
+            return out.join("");
+          });
+        }
+        function each(nm, tag, read) {
+          var buf = "", END = new RegExp("</" + NS + tag + ">$");
+          function cut(last) {
+            if (last) {
+              if (buf) read(buf);
+              buf = "";
+              return;
+            }
+            var k = buf.length, at = -1;
+            while ((k = buf.lastIndexOf(tag + ">", k - 1)) >= 0) {
+              if (END.test(buf.slice(Math.max(0, k - 40), k + tag.length + 1))) {
+                at = k + tag.length + 1;
+                break;
+              }
+              if (k === 0) break;
+            }
+            if (at > 0) {
+              read(buf.slice(0, at));
+              buf = buf.slice(at);
+            }
+          }
+          return open(nm, function(t, last) {
+            buf += t;
+            if (buf.length >= piece() || last) cut(last);
+          });
+        }
+        var SHEET = /^xl\/worksheets\/sheet([0-9]+)\.xml$/, names2 = Object.keys(files).filter(function(n) {
+          return SHEET.test(n);
+        }).sort(function(x, y) {
+          return SHEET.exec(x)[1] - SHEET.exec(y)[1];
+        });
+        if (!names2.length) throw Unreadable("This file is not an Excel workbook (.xlsx): no sheet was found in it.");
+        function titles() {
+          if (!files["xl/workbook.xml"]) return Promise.resolve({});
+          return Promise.all([text("xl/workbook.xml"), files["xl/_rels/workbook.xml.rels"] ? text("xl/_rels/workbook.xml.rels") : ""]).then(function(x) {
+            return sheetNames(x[0], x[1]);
+          }).then(null, function() {
+            return {};
+          });
+        }
+        var shared = [], tables2 = [], bs = {}, fm = null;
+        return beside(names2, function(n) {
+          return !!files[n];
+        }, text).then(function(x) {
+          bs = x;
+          return bookForms(files, text);
+        }).then(function(x) {
+          fm = x;
+        }).then(function() {
+          return files["xl/sharedStrings.xml"] ? each("xl/sharedStrings.xml", "si", function(xml) {
+            var got = strings(xml);
+            for (var i = 0; i < got.length; i++) shared.push(got[i]);
+          }) : null;
+        }).then(function() {
+          var k = 0;
+          function next() {
+            if (k >= names2.length) return Promise.resolve();
+            var rows = [], keep = interner();
+            tables2.push(rows);
+            rows.fx = [];
+            rows.dy = [];
+            rows.no = [];
+            rows.wk = {};
+            rows.mg = [];
+            return each(names2[k++], "row", function(xml) {
+              var had = Object.keys(rows.nf = rows.nf || {}), got = sheet(xml, shared, true, fm, rows.nf, rows.no.length ? rows.no[rows.no.length - 1] : -1), base = rows.length, q;
+              Object.keys(rows.nf).forEach(function(c) {
+                var x = rows.nf[c].x, mine;
+                if (had.indexOf(c) >= 0 || rows.nf[c].k.charAt(0) !== "p" || !base) return;
+                mine = Array.from(x);
+                x.clear();
+                for (q = 0; q < base; q++) if (isNum(rows[q][c])) x.set(rows[q], "");
+                mine.forEach(function(e) {
+                  x.set(e[0], e[1]);
+                });
+              });
+              rows.tm = rows.tm || {};
+              Object.keys(got.tm).forEach(function(c) {
+                rows.tm[c] = (rows.tm[c] || 0) + got.tm[c];
+              });
+              rows.hidR = (rows.hidR || 0) + got.hidR;
+              rows.hidC = (rows.hidC || []).concat(got.hidC);
+              for (q = 0; q < got.mg.length; q++) rows.mg.push(got.mg[q]);
+              for (q = 0; q < (got.no || []).length; q++) rows.no.push(got.no[q]);
+              for (q = 0; q < got.fx.length; q++) {
+                got.fx[q][0] += base;
+                rows.fx.push(got.fx[q]);
+              }
+              for (q = 0; q < (got.dy || []).length; q++) {
+                got.dy[q][0] += base;
+                rows.dy.push(got.dy[q]);
+              }
+              Object.keys(got.wk).forEach(function(c) {
+                for (q = 0; q < got.wk[c].length; q += 2) worn(rows.wk, c, got.wk[c][q] + base, got.wk[c][q + 1]);
+              });
+              got.forEach(function(r) {
+                for (var c = 0; c < r.length; c++) if (typeof r[c] === "string") r[c] = keep(c, r[c]);
+                rows.push(r);
+              });
+            }).then(next);
+          }
+          return next();
+        }).then(titles).then(function(by) {
+          return ["xlsx", listed(names2, tables2, by, bs), {}];
+        }).then(null, function(e) {
+          throw e && e.unreadable ? e : Unreadable(NOT_BOOK);
+        });
+      });
+    }
+    function fileParts(name, blob) {
+      if (blob.size === 0) return Promise.reject(Unreadable("This file is empty."));
+      return blob.slice(0, 90).arrayBuffer().then(function(b) {
+        if (openDoc(new Uint8Array(b))) throw Unreadable(OTHER);
+        return starts(new Uint8Array(b), [80, 75]) ? xlsxParts(blob) : textParts(name, blob);
+      });
+    }
+    function here(id, name, blob, map, key) {
+      if (CACHE_T) {
+        ask.unafter(CACHE_T);
+        CACHE_T = null;
+      }
+      STOP = null;
+      var got = map && map.kept ? Promise.resolve(keptIn(map.kept)) : CACHE && CACHE.key === key ? Promise.resolve(CACHE.f) : (CACHE = null, fileParts(name, blob).then(function(f) {
+        CACHE = { key: key, f: f };
+        return f;
+      }));
+      return got.then(function(f) {
+        tell({ phase: "build" });
+        return JOBS[id](name, f, map);
+      }).then(function(r) {
+        forgetSoon();
+        forgetCells();
+        return r;
+      }, function(e) {
+        forgetSoon();
+        forgetCells();
+        throw e;
+      });
+    }
+    function forgetSoon() {
+      if (CACHE_T) ask.unafter(CACHE_T);
+      CACHE_T = ask.after(function() {
+        CACHE = null;
+        CACHE_T = null;
+      }, 12e4);
+    }
+    var W = null, W_T = null, WHERE = "";
+    function plainErr(e) {
+      return { message: e && e.message ? e.message : String(e), name: e && e.name || "", unreadable: !!(e && e.unreadable), cancelled: !!(e && e.cancelled), match: e && e.match || null };
+    }
+    function fromErr(o) {
+      var e = new Error(o.message);
+      e.unreadable = o.unreadable;
+      if (o.cancelled) e.cancelled = true;
+      if (o.match) e.match = o.match;
+      if (o.name === "RangeError") e.name = "RangeError";
+      return e;
+    }
+    function worker() {
+      if (W === false || ask.alone()) return Promise.resolve(null);
+      if (W) return Promise.resolve(W);
+      return new Promise(function(ok) {
+        var w, url, settled = false;
+        function no() {
+          if (settled) return;
+          settled = true;
+          try {
+            if (w) w.terminate();
+          } catch (e) {
+          }
+          try {
+            if (url) ask.worker.drop(url);
+          } catch (e) {
+          }
+          W = false;
+          ok(null);
+        }
+        if (!ask.worker.can()) {
+          no();
+          return;
+        }
+        try {
+          url = ask.worker.text();
+          w = ask.worker.start(url);
+        } catch (e) {
+          no();
+          return;
+        }
+        var t = ask.after(no, 5e3);
+        w.onmessage = function(ev) {
+          if (settled || !ev.data || !ev.data.ready) return;
+          settled = true;
+          ask.unafter(t);
+          W = { w: w, url: url, job: null };
+          w.onmessage = heard;
+          w.onerror = broke;
+          ok(W);
+        };
+        w.onerror = function() {
+          ask.unafter(t);
+          no();
+        };
+      });
+    }
+    function heard(ev) {
+      var q = W && W.job, m = ev.data || {};
+      if (!q) return;
+      if (m.step) {
+        if (typeof q.say === "function") try {
+          q.say(m.step);
+        } catch (e) {
+        }
+        else tell(m.step);
+        return;
+      }
+      W.job = null;
+      idleSoon();
+      if (m.error) q.no(fromErr(m.error));
+      else {
+        if (m.ruled) ask.ruled(m.ruled[0], m.ruled[1]);
+        var got = m.done;
+        if (got && m.match) Object.defineProperty(got, "match", { value: m.match, enumerable: false });
+        q.ok(got);
+      }
+    }
+    function broke(ev) {
+      var q = W && W.job, m = ev && ev.message ? String(ev.message) : "";
+      try {
+        W.w.terminate();
+        ask.worker.drop(W.url);
+      } catch (e2) {
+      }
+      W = null;
+      if (q) {
+        var e = new Error("The reader stopped while reading this file" + (m ? " (" + m + ")" : "") + ": it is too large for the memory of this device.");
+        e.name = "RangeError";
+        q.no(e);
+      }
+    }
+    function idleSoon() {
+      if (W_T) ask.unafter(W_T);
+      W_T = ask.after(function() {
+        if (W && !W.job) {
+          try {
+            W.w.terminate();
+            ask.worker.drop(W.url);
+          } catch (e) {
+          }
+          W = null;
+        }
+      }, 12e4);
+    }
+    var LINE = [], NOWIN = null;
+    function inParts(id, name, blob, map) {
+      return new Promise(function(ok, no) {
+        var q = { id: id, name: name, blob: blob, map: map, say: ask.progress(), off: false };
+        q.ok = function(r) {
+          turned(q);
+          ok(r);
+        };
+        q.no = function(e) {
+          turned(q);
+          no(e);
+        };
+        LINE.push(q);
+        nextIn();
+      });
+    }
+    function turned(q) {
+      if (NOWIN === q) {
+        NOWIN = null;
+        ask.after(nextIn, 0);
+      }
+    }
+    function nextIn() {
+      if (NOWIN || !LINE.length) return;
+      var q = NOWIN = LINE.shift();
+      worker().then(function(w) {
+        if (q.off) return;
+        WHERE = w ? "worker" : "page";
+        if (!w) {
+          var r0 = ruledNow();
+          q.here = true;
+          if (q.blob.size > READ_HERE) ask.did("readHere");
+          here(q.id, q.name, q.blob, q.map, idOf(q.blob)).then(function(r) {
+            ask.ruled(r0, ruledNow());
+            return r;
+          }).then(q.ok, q.no);
+          return;
+        }
+        if (W_T) {
+          ask.unafter(W_T);
+          W_T = null;
+        }
+        w.job = q;
+        w.w.postMessage({ id: q.id, name: q.name, blob: q.blob, map: q.map || null, piece: piece(), key: idOf(q.blob) });
+      }).then(null, function(e) {
+        if (W) W.job = null;
+        q.no(e);
+      });
+    }
+    function stop(who) {
+      LINE.filter(function(q2) {
+        return !!who && q2.say === who;
+      }).forEach(function(q2) {
+        LINE.splice(LINE.indexOf(q2), 1);
+        q2.no(halted());
+      });
+      var q = NOWIN;
+      if (who && (!q || q.say !== who)) return;
+      STOP = true;
+      if (!q || q.here) return;
+      q.off = true;
+      if (W && W.job === q) {
+        W.job = null;
+        try {
+          W.w.terminate();
+          ask.worker.drop(W.url);
+        } catch (e) {
+        }
+        W = null;
+      }
+      q.no(halted());
+    }
+    function serve(post, now) {
+      STEP = /* @__PURE__ */ (function() {
+        var last = 0;
+        return function(s) {
+          var n = now();
+          if (s.phase === "read" && s.done < s.total && n - last < 120) return;
+          last = n;
+          post({ step: s });
+        };
+      })();
+      return function(ev) {
+        var q = ev.data || {};
+        if (q.piece) PIECE = q.piece;
+        var r0 = ruledNow();
+        here(q.id, q.name, q.blob, q.map, q.key).then(function(got) {
+          post({ done: got, match: got && got.match || null, ruled: [r0, ruledNow()] });
+        }, function(e) {
+          post({ error: plainErr(e) });
+        });
+      };
+    }
+    function where() {
+      return WHERE;
+    }
+    function readTables(name, src) {
+      return isBlob(src) ? (STOP = null, fileParts(name, src)) : Promise.resolve().then(function() {
+        return readFile(name, src);
+      });
+    }
+    function mapped(map, fn) {
+      var m = null, k;
+      if (map && typeof map === "object") {
+        m = {};
+        for (k in map) if (Object.prototype.hasOwnProperty.call(map, k)) m[squeeze(String(k))] = String(map[k] || "");
+      }
+      MATCH.told = m;
+      MATCH.seen = null;
+      try {
+        var got = fn();
+        if (got && MATCH.seen) Object.defineProperty(got, "match", { value: MATCH.seen, enumerable: false });
+        return got;
+      } finally {
+        MATCH.told = null;
+      }
+    }
+    var JOBS = {};
+    function job(id, fn) {
+      JOBS[id] = fn;
+      return function(name, src, map) {
+        return run(id, name, src, map).then(cellNames);
+      };
+    }
+    function cellNames(got) {
+      (Array.isArray(got) ? got : [got]).forEach(function(o) {
+        if (o && o.data && o.notes && o.notes.grid) pgNamed(o.data, o.notes.grid);
+        else if (o && o.data && o.data.dims && !o.data.face) o.data.face = {};
+      });
+      return got;
+    }
+    return { tell: tell, inParts: inParts, stop: stop, where: where, serve: serve, readTables: readTables, mapped: mapped, JOBS: JOBS, job: job, cellNames: cellNames };
+  }
   function fileReader(ask) {
-    var later = {}, cells = fileCells(later), figures = fileFigures(ask, cells, later), tables = fileTables(ask, cells, figures);
+    var tell = function(step) { return parts.tell(step) };
+    var later = {}, cells = fileCells(later), figures = fileFigures(ask, cells, later), tables = fileTables(ask, cells, figures, tell), parts = readings(ask, cells, figures, tables);
     later.currencyOf = figures.currencyOf;
     later.wideOf = tables.wideOf;
     later.wordAt = tables.wordAt;
@@ -5388,7 +6098,7 @@
     later.sizeOf = tables.sizeOf;
     later.signOf = tables.signOf;
     later.linesOf = tables.linesOf;
-    return Object.assign({}, cells, figures, tables);
+    return Object.assign({}, Object.assign({}, cells, figures), tables, parts);
   }
 
   // apps/bridge/src/carried/ingest-file-plain-values.ts

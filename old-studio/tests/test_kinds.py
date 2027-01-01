@@ -22,14 +22,14 @@ class Kinds(unittest.TestCase):
         self.assertEqual(cells, ["10", "20", "", "n/a", "word", "30"])
 
     def test_one_rule_changes_a_kind(self):
-        reader = (ROOT / "templates" / "ingest.js").read_text(encoding="utf-8") + "".join((ROOT.parent / "packages" / "ground-reading" / "src" / f).read_text(encoding="utf-8") for f in ("ingest-cells.ts", "ingest-figures.ts", "ingest-tables.ts"))
+        reader = (ROOT / "templates" / "ingest.js").read_text(encoding="utf-8") + "".join((ROOT.parent / "packages" / "ground-reading" / "src" / f).read_text(encoding="utf-8") for f in ("ingest-cells.ts", "ingest-figures.ts", "ingest-tables.ts", "ingest.ts"))
         shell = (ROOT / "templates" / "shell" / "documents.js").read_text(encoding="utf-8")
         rule = reader[reader.index("  function pgRekind(d, kinds) {"):reader.index("  var MODES = ")] if "  var MODES = " in reader else reader[reader.index("  function pgRekind(d, kinds) {"):]
         rule = rule[:rule.index("\n  }\n") + 5]
         self.assertNotIn("? 0 :", rule, "a cell that is no figure is no value, never 0")
         self.assertIn("S.says", rule)
         self.assertNotIn("formIn", reader, "how a column writes its figures is the reader's one rule, figForm")
-        self.assertEqual(reader.count("figForm("), 3, "defined once; asked by the reader of a file and by Column kinds")
+        self.assertEqual(reader.count("figForm("), 4, "defined once, named once in what the reader is handed; asked by the reader of a file and by Column kinds")
         self.assertEqual(shell.count("IN.page.rekind("), 2, "the window Column kinds and a column's card ask the one rule")
 
     @unittest.skipUnless(shutil.which("node"), "Node is not installed")
