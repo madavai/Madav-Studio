@@ -138,3 +138,13 @@ Handed over by `session_01R7sWUJKD4cro9jt2mD1big` to `session_01R7sWUKkZaWXZGhYb
   And: may a thing use another thing, a tool another tool, a layout another layout? The table "The parts, by tier" in `docs/reference/the-project-it-moves-into.md` names none, so the guard refuses them.
 - Before each of stages 4 to 11 begins: its details are read back to the owner (decision 44). Before the first step of stage 10: its details were written without a talk with him.
 - Older ones (two steps of later stages, the step that takes the old page builder away, the brief of the step that builds the shell, the project template): under "Questions waiting for their step" in `docs/history/handover-the-move-2026-12-30-fourth.md`.
+
+## Taken off the status page on 1 January 2027, word for word
+
+The full walk on `main` at `1c58899` (run 53090164186, 1 January, 04:44 to about 05:05 UTC; decision 96) ended "This run did not pass"; told to the owner as it is. No line of it shows a fault of the app.
+- **Steps 49 and 50**: their rows in the plan were put right on 1 January with today's lines and no file made for another part's stretch; what was found stands in their briefs and on the steps. Both come in two pull requests.
+  Done for `formula.js` (the first moves of Links and of Reading a file).
+  `test_members` and `test_charts_file` were red beside others and right alone, as `test_scales` and `test_ownwords` are.
+- By the coordinator, told to him at step 42's merge on 31 December: a period in words moved into `ground-counting` with `periods.js`, not into `ground-figures` (step 30, row 10);
+  `had` moved inside `figures.ts` (step 40, row 7). Both stand on their steps.
+- 31 December: about 180 more older checks were changed over ten moves and steps 309 and 310, every one decided by a reviewer, none by a builder.
