@@ -114,7 +114,7 @@ export function copiedWords(ask: CopiedAsk) {
       if (rs.some(function (r) { return Object.keys(r).length > 1; })) q.runs = rs; return q;
     }), got = wiFit(out, o); got.tables = tables; if (at < N && all > most) got.cut = Math.max(1, got.cut); return got;
   }
-  wordsIn.plain = function (t: unknown, o: Place | undefined) { return wiFit(String(t == null ? "" : t).slice(0, 2000000).replace(/\r\n?/g, "\n").replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f\u200b\ufeff]/g, "").split("\n").map(function (l) { return { t: l.replace(/\t/g, "\u2003").replace(/\u00a0/g, " ").replace(/\s+$/, "") }; }), o); };
+  wordsIn.plain = function (t: unknown, o?: Place) { return wiFit(String(t == null ? "" : t).slice(0, 2000000).replace(/\r\n?/g, "\n").replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f\u200b\ufeff]/g, "").split("\n").map(function (l) { return { t: l.replace(/\t/g, "\u2003").replace(/\u00a0/g, " ").replace(/\s+$/, "") }; }), o); };
   wordsIn.cells = function (html: unknown) { var L = wordsIn.parts(html); return L.some(function (x: Loose) { return x.table; }) && !L.some(function (x: Loose) { return x.words; }); };
   // the copy cut into its tables and the words that stand beside and between them, in their order; a table within a table is part of it. What stands in a note, a
   // script or a style sheet is no table. The style sheets go with each table: its cells name their looks there. From the first letter to the last, once

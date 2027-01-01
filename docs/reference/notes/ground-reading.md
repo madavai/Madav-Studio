@@ -165,3 +165,47 @@ What is left of `ingest.js` (1,592 lines) is no piece of this part any more: val
 ### The time it took
 
 About an hour and a half in this session, 1 January 2027, by its clock, and what the first worker had spent before it on making the cut. The cut stood, carried and compared, after ten minutes; the rest was waiting for rounds, which ran too many at once at first.
+
+## Move 3 of 3 (step 49), its first pull request: a spreadsheet file, copied words, rough strokes, a picture
+
+Only what is new beside the two moves above. Rows 3 to 6; rows 1 and 2, the reader of a presentation file, are the second pull request (below, "For the reader of a presentation file").
+
+### What moved, and what stays
+
+| Row | Moved | Stays in the old folder, and why | Goes with |
+|---|---|---|---|
+| **3**, `canvas/sheetbook.js`, a spreadsheet file | By hand (`workbookRead`, `src/sheetbook-workbook-read.ts`) | A file's number format (`NF_BUILT` to `nfBook`): figures' own, handed in as `nfBook`. And the lines that make the reader and hand nine of its names on | Step 77: the nine lines, with `canvas/tabletools.js`. The number format: step 30, row 3 |
+| **4**, `sketch.js`, rough strokes | By hand (`strokesRead`, `src/sketch-strokes-read.ts`) | Which figures a drawn chart is filled with (`fill`), and the line that hangs the names | The chart |
+| **5**, `canvas/wordsin.js`, copied words | By hand, whole (`copiedWords`, `src/wordsin-copied-words.ts`) | One line, which makes it | The canvas |
+| **6**, `pictures.js`, a picture brought in | By hand, in part (`pictureRules`, `src/pictures-brought-in.ts`): which files, how large, `KEEPS`, `kind`, `why`, `text`, the words | `read`, `image`, `through`, `drawn`, `fit`, `take`: they need a reader of files, an image and a drawing surface | Media |
+
+### Where the made scripts are, and what that costs
+
+- **No script file was added.** Rows 3 and 5 joined `cells-table-rules.js`, which every downloaded file carries, as it carried both readers before. It is one of the files of the mark of the rules, so the mark changed once. Rows 4 and 6 each have a made script inside the tag of their old file.
+- **A downloaded presentation carries `sketch.js`**, on `main` too: its tag has `data-part`. So it carries the made script as well. A downloaded dashboard carries neither.
+  The brief said that no file carries it: a row with no `viewer`, `handed` or `asked` says nothing of the tag. Look at the tag in `shell.html`.
+
+### The refusals, and what answered each
+
+- **`canvas/sheetbook.js`: "boxOf is used as a value both in the stretch and outside it"**, and "BOOK is no function": `tabletools.js` is read before this file and takes nine of its names while it is read (`var sheet = { book: book, ... }`). As functions they were there; as names of a made set they would be empty.
+  The order of the files was not touched. Nine functions stand in `sheetbook.js` and hand on: `function book(read, names) { return WORKBOOK.book.apply(this, arguments); }`.
+  **The count of thin lines on the status page does not see them**, for it counts only lines that ask the shared name itself. So say them by hand.
+- **`canvas/wordsin.js`: "it sets or hangs something while the script loads"** (`wordsIn.plain = ...`): inside the part these hang on the function that is given back.
+
+### What the next one has to know
+
+- **`PORTAL.canvas.sheet.LIMITS` is not there, and was not before**: the line that hangs it runs before `BOOK` has its value. An old fault that nobody asks about. Had the order of the two files been changed, it would have appeared. It is kept.
+- **A pattern that begins with `(#x` turns `what-a-browser-needs.test.ts` red**: it is taken for the private name of a class. `[#]x` is the same pattern. The reader of markup in `brand.js` has the same one.
+- **What pasted cells are handed has not changed** (`PastedAsk`): an older test of the part hands it in. `xun`, `figWords` and `gridTable` come from this part's own set now, through the old line.
+- **No colour**: black, which a cell keeps as no colour, is handed in (`BLACK`). `test/values-alone-colours.test.ts` holds it for every file of the part.
+- **For the movers of Values, Hand on and Chart**: nothing of this move waits for you but `fill` in `sketch.js` (chart). What waits in `brand.js` is the second pull request's.
+
+### For the reader of a presentation file (rows 1 and 2)
+
+- **`deckread.js` stands on `PORTAL.brand.core`**, and goes on unchanged as long as `core` is hung with the very same members: it writes on `core.Reader.prototype`. So row 1 can be cut and carried first, and the page works between the two.
+- **They cannot share one made script**: `brand.js` is read before the first screen, `deckread.js` (106 KB) after it.
+- **The colours**, by the shape check's own pattern: `brand.js` lines 432, 474, 564, 572, 758, 761 and 762 (black, white, and a glow's own), `deckread.js` lines 179, 218 and 369 (black, white). `NEUTRAL` and `rgb` (32, 33, 1659) belong to what stays.
+- **What it asks of the canvas**: `fixed`, `n`, `DASHES`, `preset`, `groupIn`, `standIn`, `FORMS`, `PRESETS`, `LINES`, `SHADED` in the reader's lines; `onAcc`, `lit`, `litShade`, `fitIn` and `fromFile` only in lines that stay. `deckread.js`: `web`, `wordsBox`, `PATTERNS`, `design`.
+- **Of the page**: `deckread.js` waits a moment between slides (`setTimeout`, 708), asks the borders (`PORTAL.late`, 719-720) and makes pictures (`PORTAL.pictures.fit` with a `Blob`, its last function). Unpacking uses what Node and a worker have too, as `ingest-cells.ts` does.
+- **About thirty old programs load `brand.js` by itself**, or `deckread.js`. `tests/test_doors.py` and `tools/check-store.mjs` read the emblem's rule, which stays.
+
