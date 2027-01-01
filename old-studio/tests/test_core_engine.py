@@ -680,8 +680,8 @@ def smalls(f, s):
         out.extend((line(s, m.start()), what, home) for m in re.finditer(rx, text) if c[m.start()] != " ")
     if f != PICTURES:
         seen(r"\breadAsDataURL\(", "reads a picture itself: one brought in is read by PORTAL.pictures alone", PICTURES, c)
-        if f != BRINGIN:      # its table holds the logo's own list (a web page too); that its pictures' list is the rule's: tests/test_pictures.py
-            seen(r'(?:accept|ACCEPT|PICS)\w*\s*[:=]\s*"[^"]*\.jpe?g\b', "says which pictures a place takes by a list of its own: PORTAL.pictures.ACCEPT", PICTURES)
+    if f not in (BRINGIN, T + "pictures-brought-in.js"):      # its table holds the logo's own list (a web page too); that its pictures' list is the rule's: tests/test_pictures.py
+        seen(r'(?:accept|ACCEPT|PICS)\w*\s*[:=]\s*"[^"]*\.jpe?g\b', "says which pictures a place takes by a list of its own: PORTAL.pictures.ACCEPT", PICTURES)
     if f not in DRAWN:
         seen(r"\.toDataURL\(", "makes a picture smaller itself: one brought in is made to fit by PORTAL.pictures alone", PICTURES, c)
     if f != MARKCARD:

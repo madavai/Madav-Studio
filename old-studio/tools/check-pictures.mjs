@@ -15,7 +15,7 @@ class Img { set src(v) { const m = said(v); setTimeout(() => { if (!m) return th
 const doc = { createElement: () => { const c = { getContext: () => cx, toDataURL: (t, q) => { const n = c.width * c.height, s = "data:" + t + ";base64,"; drew.push([t, c.width, c.height, q]); return s + "A".repeat(Math.round(t === "image/png" ? n : n / 8)); } }; let clear = false;
   const cx = { fillRect() { clear = false; c.ground = this.fillStyle; }, drawImage(im, ...a) { c.cut = a; if (im.clear && !c.ground) clear = true; }, getImageData: () => ({ data: [0, 0, 0, clear ? 0 : 255] }) }; return c; } };
 class Reader { readAsDataURL(f) { setTimeout(() => { this.result = "data:" + f.type + ";base64," + Buffer.from(f.body).toString("base64"); this.onload(); }, 0); } }
-new Function("window", "document", "Image", "FileReader", "URL", "btoa", read("templates", "pictures.js"))(W, doc, Img, Reader, { createObjectURL: (b) => b.at, revokeObjectURL() {} }, (t) => Buffer.from(t, "latin1").toString("base64"));
+new Function("window", "document", "Image", "FileReader", "URL", "btoa", read("templates", "pictures-brought-in.js") + read("templates", "pictures.js"))(W, doc, Img, Reader, { createObjectURL: (b) => b.at, revokeObjectURL() {} }, (t) => Buffer.from(t, "latin1").toString("base64"));
 const P = W.PORTAL.pictures;
 W.PORTAL.canvas = { LIMITS: { src: 700000 } };
 W.PORTAL.logoStill = { moves: (src) => /MOVES/.test(Buffer.from(src.slice(src.indexOf(",") + 1), "base64").toString("latin1")) };

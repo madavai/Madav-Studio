@@ -39,7 +39,7 @@ class PasteAnything(unittest.TestCase):
         run = subprocess.run(["node", os.path.join(ROOT, "tools", "check-wordsin.mjs")], capture_output=True, text=True, cwd=ROOT)
         self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
         self.assertIn("all passed", run.stdout)
-        paste, rule = read("templates", "editor", "pastein.js"), read("templates", "canvas", "wordsin.js")
+        paste, rule = read("templates", "editor", "pastein.js"), read("templates", "canvas", "wordsin.js") + read("..", "packages", "ground-reading", "src", "wordsin-copied-words.ts")
         for name in ("C.wordsIn(K.html, lim)", "P.pasteany.takes(", "picFile(f, at || (E.dash", "picReplace(q, f)"):
             self.assertIn(name, paste)
         for name in ("innerHTML", "DOMParser", "insertAdjacentHTML"):

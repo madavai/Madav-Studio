@@ -13,8 +13,8 @@ It is for agents. The owner reads his own page, which takes "In one line" and "W
 
 ## In one line
 
-Stage 3, the ground is drawn out, is being built: 21 of its 35 moves are merged. The newest is step 48, the second move of Reading a file, in two pull requests; the background reader is in the new project. Nothing a person sees has changed.
-The page weighs 6,330 KB before the first screen, under its limit of 6,430 KB. A full walk runs on these 21 moves; step 49 and step 50 start side by side.
+Stage 3, the ground is drawn out, is being built: 21 of its 35 moves are merged. Two more are half in: step 50, the first move of Keeping, whose small rows are merged, and step 49, whose first rows are in review. Nothing a person sees has changed.
+The page weighs 6,336 KB before the first screen, under its limit of 6,430 KB. The full walk of 1 January did not pass, for two checks of its own that are behind and no fault of the app.
 
 ## Which build
 
@@ -33,20 +33,27 @@ The chain of sessions: the sixth is at depth 5 of 8, its workers at 6. A seventh
 - Stage 3, 21 of 35 moves, each with its reviewer's signature under "Tried" and its "Rows that stay" on its step: figures 1; Words 1 to 6; Counting 1 to 5 (the last: pull request 143, `f9a5d12`);
   the sheet's own rules (three cuts); the switchboard; Reading a file 1 and 2 (pull request 145, `f0bfa3e`; pull requests 150 and 152, `d6441ba` and `1c58899`); 
   Formulas 1 to 3 (the engine: pull request 139, `88e369b`; the last: pull request 146, `2914be0`, the first merge of the sixth coordinator).
-  The parts: `packages/ground-figures`, `ground-words`, `ground-counting`, `ground-sheet`, `ground-switchboard`, `ground-formulas`, `ground-reading`. Their notes: `docs/reference/notes/`.
+  The parts: `packages/ground-figures`, `ground-words`, `ground-counting`, `ground-sheet`, `ground-switchboard`, `ground-formulas`, `ground-reading`, `ground-keeping`. Their notes: `docs/reference/notes/`.
 - Beside the moves: the program of a move (step 300), strict made scripts (302), the rows that stayed and the helpers' counts on the owner's page (305, 307), the list of checks that hold less (306), 40 of them made whole (309), the made scripts shortened again (310, pull request 136, `a58b2f0`).
 - What each pull request of 31 December was, word for word as this page held it: `docs/history/handover-the-move-2026-12-31-fifth.md`.
-- On `main` now: `beforeAppKB` 6,330.2 of 6,430; 77 `cut` names, 68 thin lines; 119 script files of 120 (a way to take one back: the first move of Formulas, "Tried"); one nudge of a slide 29,773 of 30,000; a scroll through data 83,392.
+- On `main` now: `beforeAppKB` 6,336.0 of 6,430; 82 `cut` names, 68 thin lines; 119 script files of 120 (a way to take one back: the first move of Formulas, "Tried"); one nudge of a slide 29,773 of 30,000; a scroll through data 83,392.
 
 ## Running
 
-`main` is at `1c58899` and these papers. No pull request is open, and no reviewer runs. Two workers start when these papers are on `main`, each `claude-opus-5-6` at `xhigh`, each on ONE branch of its own, each told to send its plan in ten lines and wait.
+`main` is at `aff02f2` and these papers (the fifth merge of the sixth coordinator). Pull request 155 (step 49, rows 3 to 6) is in review;
+its worker and reviewer were told at 08:17 UTC to take `main` in and join. Two workers run, each `claude-opus-5-6` at `xhigh`, each on ONE branch of its own, each told to send its plan in ten lines and wait.
 The full walk on `main` at `1c58899` (run 53090164186, 1 January, 04:44 to about 05:05 UTC; decision 96) ended "This run did not pass"; told to the owner as it is. No line of it shows a fault of the app.
 
-- Step 49, the third move of Reading a file, into `packages/ground-reading`: branch `claude/step-49-reading-a-file-move-3-of-3`, brief `docs/briefs/049-reading-a-file-move-3-of-3.md`. Its worker's session is written here when it is started.
-- Step 50, the first move of Keeping, the new part `packages/ground-keeping`: branch `claude/step-50-keeping-move-1-of-4`, brief `docs/briefs/050-keeping-move-1-of-4.md`. Its worker's session is written here when it is started.
-  The coordinator's word, to be given at its plan: row 1 (`functions/api/store.js`, a server's file) stays whole.
-- No old file is common to the two; two names meet in `apps/bridge/src/names.json` alone. Whichever merges later keeps the other side's `names.json`, takes `main` in, runs `node tools/bridge.mjs --write --with` that file, and its reviewer looks at the join.
+- Step 49, the third move of Reading a file, into `packages/ground-reading`: branch `claude/step-49-reading-a-file-move-3-of-3`, brief `docs/briefs/049-reading-a-file-move-3-of-3.md`.
+  Worker `session_01R7sWULt1LFAxDzu9Xx93xB` since 1 January, 05:41 UTC. Plan accepted at 05:46 UTC and it cuts: two pull requests; this worker builds rows 3 to 6, and a NEW worker rows 1 and 2 (the presentation reader) when the first is merged.
+  By the coordinator's word: colours are handed in by the old line under a name; the file's number format stays and `nfBook` is handed in; the order of `sheetbook.js` inside the canvas is NOT changed: eleven thin lines instead, written for the move that takes `tabletools.js`;
+  rows 3 and 5 join `cells-table-rules.js`, so the mark changes once and no name joins `RULED`; rows 4 and 6 stand in their own tags; no script file added, two new `cut` names.
+  Pull request 155 reported built at 07:24 UTC on `18f307c`; its reviewer: `session_01R7sWULXJe7Dpu4bLsdkoSD` (`claude-opus-5-6`, `xhigh`) since 07:25 UTC.
+  It says: 6,333.2 KB; 119 script files; nudge 29,773; `cut` names 77 to 79; thin lines 68 and nine more that the owner's page does not count (the reviewer says why);
+  a presentation's file carries `sketch.js` today, so its made script too; 6 older checks red, 5 hold less; `test_budgets` not run to its end by the worker.
+- Step 50, the first move of Keeping, the new part `packages/ground-keeping`: brief `docs/briefs/050-keeping-move-1-of-4.md`. Its first pull request, 154 (the small rows), merged on 1 January, 08:17 UTC as `aff02f2`, signed for that part alone on the step.
+  The second, row 9 (the browser's store and unsaved typing in `ingest.js`): NEW worker `session_01R7sWUMLrMy49imRif5PtUZ` since 08:18 UTC, on `claude/step-50-keeping-move-1-of-4-2`; it sends only what differs from the accepted plan, then cuts.
+  Accepted: one maker in the part, the members of `PORTAL.ingest` taken back in their old places, joined to the made script `ingest-file-plain-values.js`; no script file added; it stops before 6,350 KB. It carries the old fault of unsaved typing offered back late exactly as it is.
 - A second pull request of a step always comes from a NEW worker session on a branch of its own: the lock of one step a session (`tools/one-step.mjs`) refuses the first worker every branch once its pull request is merged.
 
 ## What comes next
@@ -54,18 +61,7 @@ The full walk on `main` at `1c58899` (run 53090164186, 1 January, 04:44 to about
 - **Every new coordinator reads `docs/reference/how-the-move-goes.md` first**: "The owner's rules for the move" and "What every coordinator of the move does". Then "Project rules" in `CLAUDE.md`, and decisions 82 to 94 in `docs/decisions.md`.
 - **How many workers at once** is the coordinator's to decide, up to five, whenever it is safe (decision 94): no move before the one it waits for is merged, no two workers in the same files. `CLAUDE.md` is not changed, for decision 89 neither: "Do not change anything in CLAUDE.md."
 - **After steps 49 and 50**, as the "Waits for" allow: 51 after 50; 52, 54 and 56 after 51; 58 (the cleaners) needs 49 and 56. `node tools/plan.mjs --next`.
-- **Steps 49 and 50, what their rows and briefs found** (the briefs were drafted before the rows were put right, and say so); no old file is common to both (two names meet in `names.json` alone).
-  Their rows in the plan were put right on 1 January, 01:50 UTC, with today's lines and no file made for another part's stretch (`node --test tools/move.test.mjs` 35 of 35). Row 9 of step 50 carries the lines of `ingest.js` after step 48 (about 1176-1326 and 1398-1564). What was found:
-  - Step 49, row 1 (`brand.js`, 1,708 lines today): names never-made `brand.for-tool-hand-on.js` (today 1151-1221) and `brand.for-ground-values.js` (today 1472-1606, 1638-1656);
-    what Words left on its first move for the page's sake (31-40, 1376-1471, 1607-1637) and the hung object (1657-1707) stay too.
-    What reads a presentation file is about 41-1150 and 1222-1375. It holds colours the shape check refuses in a part, and `deckread.js` (row 2) stands on it: the two move together. An older check holds the emblem's rule word for word equal in `brand.js` and `functions/api/store.js`.
-  - Step 49, row 3 (`canvas/sheetbook.js`, 400 lines): no step took a stretch out of it; a file's number format (58-108) stayed on the first move of figures and the reader cannot run without it: handed in, or to `ground-figures`, on the worker's advice.
-    Row 4 names never-made `sketch.for-object-chart.js` (188-197, `fill`). Row 6 (`pictures.js`): more than half is the page's; only the rule is values.
-  - Step 50, row 9: names never-made `ingest.for-ground-keeping.js`; the stretch is in `ingest.js` itself (1462-1612 and 1684-1850 after step 48's first pull request, to shift with its second), and half of it is members of the one object `PORTAL.ingest`, with an older store moved on opening:
-    the riskiest row.
-  - Step 50, row 1 (`functions/api/store.js`) runs on a server: the bridge cannot carry it. The coordinator's word, to be given at the plan: it stays whole, with the step that takes the rest of `store.js` to the host.
-  - Step 50, stale lines: row 3 (`collect.js` has 72 lines; the stretch is 55-70), row 5 (`editor/head.js`, 906-948 today, every line on the live state `E`: most likely stays), row 1 (`merge` is 48-70), row 10 (`sendto.js`, 62-76; 77-83 is not of it). Row 7 (`icons.js`) is keeping only in part.
-  Both are large. Each worker says in its plan whether it comes in one pull request or two; for step 49 the small rows first and the presentation reader after is the likely cut.
+- **Steps 49 and 50**: their rows in the plan were put right on 1 January with today's lines and no file made for another part's stretch; what was found stands in their briefs and on the steps. Both come in two pull requests.
 - **When a brief is written**: where a step's row names a file for another part's stretch (`*.for-*.js`) that was never made, the row is put right first, in the form `Take \`<the old file>\`: what is left of it, ...` (`node --test tools/move.test.mjs` holds the form).
   Done for `formula.js` (the first moves of Links and of Reading a file).
   Done for `ingest.js` on step 48 too, with today's lines. Open for it: row 9 of step 50 and the cleaners' row still name `ingest.for-ground-keeping.js` and `ingest.for-ground-values.js`, never made.
@@ -117,7 +113,8 @@ Handed over by `session_01R7sWUKkZaWXZGhYbZrJEDz`. What this page held before: `
 ### Faults found since the last handover
 
 - In the product, none that the move caused. Old faults written as steps for after the move: a workbook's named tables in two orders (step 315) and a cancelled reading that leaves its helper (step 316), found with step 48;
-  a pressed point behind since the year changed (step 317); the note after a sort (step 293, now in `packages/ground-sheet/src/cells-app-alone.ts`); GitHub's check without its key (step 311);
+  a pressed point behind since the year changed (step 317); unsaved typing offered back late (step 318); a first visit's own reload that takes half-typed words away (step 319);
+  the note after a sort (step 293, now in `packages/ground-sheet/src/cells-app-alone.ts`); GitHub's check without its key (step 311);
   a controller worked out from others does not follow them on a dashboard (step 313) nor in a downloaded presentation (step 314), found by the worker of step 46, told to the owner on 31 December.
 - In the checks: two blocks of the full walk red since pull request 103 through the walk's own helper (step 312); one check that had gone blind (`test_frame`), mended with step 310.
 - The page's weight grew unseen by 230 KB over stage 3 until an older check turned red; mended by step 310. The engine was first handed the whole shared name, which hid what it asks; found by its second worker and mended before its pull request.

@@ -28,7 +28,7 @@ class Pictures(unittest.TestCase):
         self.assertIn("all passed", run.stdout)
 
     def test_every_place_asks_it(self):
-        keeps = set(re.findall(r"^    (\w+): \{", read("templates", "pictures.js"), re.M))
+        keeps = set(re.findall(r"^    (\w+): \{", read("templates", "pictures.js") + read("..", "packages", "ground-reading", "src", "pictures-brought-in.ts"), re.M))
         used = set()
         for f, names in PLACES.items():
             s = read("templates", *f.split("/"))
@@ -45,7 +45,7 @@ class Pictures(unittest.TestCase):
             self.assertRegex(s, r"    %s: \{[^\n]*accept: PICS, takes: PIC_SAID \}" % make)
 
     def test_its_words_in_three_languages(self):
-        s, words = read("templates", "pictures.js"), read("templates", "shell", "languages.js")
+        s, words = read("templates", "pictures.js") + read("..", "packages", "ground-reading", "src", "pictures-brought-in.ts"), read("templates", "shell", "languages.js")
         said = re.findall(r'(?:BAD = |LARGE = |big: |Error\()"([^"]+)"', s) + ["This file is larger than 20 MB. Choose a lighter one.", "PNG, JPEG, WebP, GIF or SVG", "Choose a picture."]
         for w in said:
             self.assertIn('["%s", ' % w, words)
