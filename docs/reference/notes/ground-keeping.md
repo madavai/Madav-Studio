@@ -44,7 +44,11 @@ For whoever moves row 9 of this step, and steps 51 to 53. Only what is new besid
 | `sendto.js` (`check-sendto.mjs`) | `sendto-old-moved.js` |
 
 - All are red as they load, none in silence. `tests/test_ideas.py` looks for the rules of the ideas being asked in `ideabox.js`, and finds two of the three in the part.
-- Right, and holding less: `check-drive.mjs` line 142, `tests/test_drive.py` line 67 and `tests/test_sendto.py` line 43 (no page and no store in the rules), `tests/test_slice.py` line 48 (what never goes into a downloaded dashboard, by name).
+- Right, and holding less: `check-drive.mjs` line 142, `tests/test_drive.py` line 67 and `tests/test_sendto.py` line 43 (no page and no store in the rules), `tests/test_slice.py` line 48 (what never goes into a downloaded dashboard, by name),
+  `tests/test_assist.py` line 113 (the name of a secret), `tests/test_cells.py` line 63 (how a sheet is held), `check-ownforms.mjs` line 109 (the name of a shape in the icon picker).
+- They were found by a small file before each check: in Python `assertIn`, `assertNotIn`, `assertRegex` and `re` are wrapped and every start of a program is skipped, so that all unit files take some minutes; in Node `includes`, `indexOf`, `match`, `test` and `exec`.
+  Each notes its line where the text holds a word of the moved lines, on both builds. Then each is shown what it forbids, laid into the moved lines.
+- `test_icons.py` holds that the tag `shell-icons` has `icons.js` alone, and `test_sec.py` that `icons.js` says `P.icons.keptRules[OWN] =`.
 
 ## Row 9, for the worker who moves it
 
@@ -69,3 +73,8 @@ Nothing of it is moved. What was found, on `main` at `417627d`:
 - **A browser's very first visit loads twice**: the example is laid in, and the page loads again by itself. What a test keeps in the second before that is gone, on `main` too. Wait, and load once more, before anything is kept.
 - **Words typed into a source that other pages read go nowhere**, and a space among them scrolls the page. To try typing, make a source of one's own.
 - The same address for both builds, and only the files behind it exchanged: so both have the very same stores.
+
+## The time it took
+
+About an hour and a half in one session, 1 January 2027, by its clock. The seven pieces stood, carried, compared and with their tests, a quarter of an hour after the word to cut.
+The rest was the proof in a browser, one round of the old check programs on each side (half an hour each, two programs at once), and the walk's twelve blocks.
