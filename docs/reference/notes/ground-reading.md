@@ -209,3 +209,23 @@ Only what is new beside the two moves above. Rows 3 to 6; rows 1 and 2, the read
 - **Of the page**: `deckread.js` waits a moment between slides (`setTimeout`, 708), asks the borders (`PORTAL.late`, 719-720) and makes pictures (`PORTAL.pictures.fit` with a `Blob`, its last function). Unpacking uses what Node and a worker have too, as `ingest-cells.ts` does.
 - **About thirty old programs load `brand.js` by itself**, or `deckread.js`. `tests/test_doors.py` and `tools/check-store.mjs` read the emblem's rule, which stays.
 
+### How it was proved
+
+- **The whole canvas in a box, not the files alone.** Both builds' joined canvas ran side by side, each with the same dice and with a page that writes down every call: 198,631 questions, none different. Faults were laid in first and were seen.
+  A made-up workbook has to be one that the reader can read: cells, formats, colours, filters, formulas and damage drawn by the dice, or nearly every answer is "no table".
+- **Statements printed by one printer** (types and notes taken off): 63 of 68 are the very same, and the five others are named in the pull request. It takes a minute and finds a slip of the hand that no dice find.
+- **Kept questions chosen by breaking**: one place broken at a time, and a question kept when it alone sees a break. Then each moved function emptied by itself, inner ones and those handed on without a name too: 193, and each turns the test files red.
+  A number that is wrong only past a limit wants the limit itself: `limits-books.test.ts` stands at each one and one past it.
+- **A kept source opened by the other build**, both ways, on one address: the mark changes, the record is the same letter for letter otherwise.
+- **Pictures for the pull request**: the page pictured about once a second while a block of the walk runs, and the good ones taken. No program for each screen.
+
+### Which old checks need what
+
+- **Red, for they load one old script alone**: `check-sketch`, `check-pictures`, `check-bringin`, `check-core`; `test_pictures.py` and `test_core_engine.py` look for the list of pictures in the old file.
+- **Right, and holding less until the part's file is read too**: `test_pictures.py` (words in one language alone), `test_pasteany.py` (a copy put into a page), `test_cells.py` in three places (a cell read past its form, how a figure is written, a second of the table's rules).
+- **How they were found**: every search a check makes in a text was noted, in both trees, by standing in for Python's and Node's own searches. A search that met a moved line on `main` and no longer does is a check to look at. Then the fault was planted, on `main`, as it is, and with the line.
+- **Most needed nothing**: a check that loads the joined canvas or the built page has the made scripts with it.
+
+### The time it took
+
+About two hours in this session, 1 January 2027, by its clock. The cut stood, carried, after about ten minutes of work; the rest was the proof: the dice, the kept questions, two rounds of the 176 old programs, and the search for checks that hold less.
