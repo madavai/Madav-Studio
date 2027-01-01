@@ -19,10 +19,10 @@ The move list:
    This file changed after it was read: find the stretch by what it does, not by the line numbers.
 3. Take `old-studio/templates/shell/archive.js`, lines 313-344 (about 32 lines): saved view.
    Put into `packages/ground-links/src/archive-saved-view.ts`.
-4. Take `old-studio/templates/shell/documents.js`, lines 1409-1557 (about 149 lines): formulas across sources. Step 51 took stretches out of this file before: the lines are those of the file as it was read.
+4. Take `old-studio/templates/shell/documents.js`, lines 1475-1623 (about 149 lines): formulas across sources. Step 51 took stretches out of this file before: the lines are those of the file as it was read.
    Put into `packages/ground-links/src/documents-formulas-across-sources.ts`.
    This file changed after it was read: find the stretch by what it does, not by the line numbers.
-5. Take `old-studio/templates/sources.js`, lines 287-383, 749-830, 1136-1351 (about 395 lines): who reads what, joins, sheets read by address. Steps 39, 44 and 51 took stretches out of this file before: the lines are those of the file as it was read.
+5. Take `old-studio/templates/sources.js`, lines 287-383, 509-590, 815-1031 (about 396 lines): who reads what, joins, sheets read by address. Steps 39, 44 and 51 took stretches out of this file before: the lines are those of the file as it was read.
    Put into `packages/ground-links/src/sources-who-reads-joins.ts`.
    This file changed after it was read: find the stretch by what it does, not by the line numbers.
 

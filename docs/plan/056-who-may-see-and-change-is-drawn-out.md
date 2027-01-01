@@ -16,9 +16,9 @@ The move list:
    Put into `packages/ground-access/src/assist-who-asking.ts`.
 2. Take `old-studio/functions/api/assist.js`, lines 33-41 (about 9 lines): who is an editor.
    Put into `packages/ground-access/src/assist-who-editor.ts`.
-3. Take `old-studio/functions/api/store.js`, lines 918-976 (about 59 lines): roles. Step 50 took stretches out of this file before: the lines are those of the file as it was read.
+3. Take `old-studio/functions/api/store.js`, lines 918-976 (about 59 lines): roles.
    Put into `packages/ground-access/src/store-roles.ts`.
-4. Take `old-studio/functions/api/store.js`, lines 1064-1121 (about 58 lines): who asks. Step 50 took stretches out of this file before: the lines are those of the file as it was read.
+4. Take `old-studio/functions/api/store.js`, lines 1064-1121 (about 58 lines): who asks.
    Put into `packages/ground-access/src/store-who-asks.ts`.
 5. Take `old-studio/templates/shell/shared.js`, lines 46-89 (about 44 lines): who reads. Step 51 took stretches out of this file before: the lines are those of the file as it was read.
    Put into `packages/ground-access/src/shared-who-reads.ts`.
