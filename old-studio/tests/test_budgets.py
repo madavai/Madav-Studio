@@ -95,10 +95,11 @@ class Budgets(unittest.TestCase):
         self.assertIn("data.keep", steps)
         self.assertIn("partPut", c["works"]["data.keep"])
         self.assertEqual(steps["data.keep"]["partGet"], 0)
-        store = open(os.path.join(ROOT, "templates", "ingest.js"), encoding="utf-8").read()
+        store = open(os.path.join(ROOT, "..", "packages", "ground-keeping", "src", "ingest-browser-store-unsaved.ts"), encoding="utf-8").read()
         for k in ("partPut", "partGet", "headGet"):
             self.assertIn(k, known)
-            self.assertIn('didPart("%s")' % k, store, k + " is not counted by the store")
+            self.assertIn('ask.did("%s")' % k, store, k + " is not counted by the store")
+        self.assertIn("did: didPart, touch:", open(os.path.join(ROOT, "templates", "ingest.js"), encoding="utf-8").read())
         # step DA3p2b: the app's start with ten sources kept reads their heads alone, no part; a source's page reads its parts once
         for step in ("data.start", "data.page", "data.pageAgain"):
             self.assertIn(step, steps)
@@ -108,7 +109,7 @@ class Budgets(unittest.TestCase):
         self.assertIn("partGet", c["works"]["data.page"])
         self.assertEqual(steps["data.pageAgain"]["partGet"], 0)
         # no stop on a file's rows stands in the reader
-        reader = open(os.path.join(ROOT, "templates", "ingest.js"), encoding="utf-8").read() + "".join(open(os.path.join(ROOT, "..", "packages", "ground-reading", "src", f), encoding="utf-8").read() for f in ("ingest-cells.ts", "ingest-figures.ts", "ingest-tables.ts", "ingest.ts"))
+        reader = open(os.path.join(ROOT, "templates", "ingest.js"), encoding="utf-8").read() + "".join(open(os.path.join(ROOT, "..", "packages", "ground-reading", "src", f), encoding="utf-8").read() for f in ("ingest-cells.ts", "ingest-figures.ts", "ingest-tables.ts", "ingest.ts")) + open(os.path.join(ROOT, "..", "packages", "ground-keeping", "src", "ingest-browser-store-unsaved.ts"), encoding="utf-8").read()
         self.assertNotIn("200000", reader)
         self.assertNotIn("Choose a smaller one", reader)
 

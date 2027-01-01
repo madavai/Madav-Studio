@@ -1,7 +1,8 @@
 # ground-keeping
 
-What this part does: keeps a person's work, on this device and in a drive of their own, and gives it back as it was. It holds seven small pieces today:
+What this part does: keeps a person's work, on this device and in a drive of their own, and gives it back as it was. It holds the browser's store and seven small pieces today:
 
+- this browser's database of a person's files and data sources, with what was typed and not saved yet (`src/ingest-browser-store-unsaved.ts`);
 - the talk with the assistant, kept per document (`src/assist-talk-kept.ts`);
 - the basket of what was collected while reading (`src/collect-read-kept.ts`);
 - icons of one's own, with their one cleaner and their limits (`src/icons.ts`);
@@ -12,14 +13,18 @@ What this part does: keeps a person's work, on this device and in a drive of the
 
 What holds for it:
 
-- **What a person has saved opens the same.** The names things are kept under (`portal.…`), the names of a copy's parts in a drive (`partName`, `hash`) and the form of what is kept under them never change, not by a letter. `test/kept-names.test.ts` holds each, written out.
+- **What a person has saved opens the same.** The names things are kept under (`portal.…`), the names of a copy's parts in a drive (`partName`, `hash`) and the form of what is kept under them never change, not by a letter.
+  `test/kept-names.test.ts` and, for the database, `test/kept-store.test.ts` hold each, written out.
   A new name or a new form needs a way for what is kept already, and the owner's yes.
 - Other parts use it only through `src/index.ts`, its front door.
 - It is the ground (tier 3): it uses no part of a higher tier, and names no page, store, database, network, clock or chance (`test/values-alone.test.ts`, `test/handed-in.test.ts`). A store is handed in as a question, `small()` or `visit()`, and asked each time.
-- **A store may be full or refused.** Then asking for it, reading or writing stops with an error, so it is asked inside the very `try` that catches it, never before. Each piece says what it said before and loses nothing it holds (`test/stores.test.ts`).
-- Two pieces remember something between two calls: the basket what it read last, the ideas what they read once and which tiles stood at a place. So a page makes one set of each and keeps it.
-- What is kept is cleaned as it is read, and never read raw. The cleaner of a piece in the basket and the rule of the ideas stand in other files: they are handed in by name, never brought in.
+- **A store may be full or refused.** Then asking for it, reading or writing stops with an error, so it is asked inside the very `try` that catches it, never before. Each piece says what it said before and loses nothing it holds (`test/stores.test.ts`, `test/store-windows.test.ts`).
+- Three pieces remember something between two calls: the basket what it read last, the ideas what they read once and which tiles stood at a place, the store what it read and wrote and whose typing it goes on with. So a page makes one set of each and keeps it.
+- **Two windows never take each other's work.** What another window wrote since is not written over (`keep` with `on`), and what an open one typed is given to no other. Two builds may be open side by side: what one tells the other, by a key, a lock or a slot, is a kept form too.
+- The store knows no screen and no source: how a source is cut (`sources`) and its earlier versions (`versions`) are handed in by name. It stands in the made script of the file reader, which the reader in the background has too.
+- An old fault stands in `settle` on purpose (its note says it), and a test holds it.
+- What the small pieces keep is cleaned as it is read, and never read raw; the store gives a record back as it lies, and who asks for it cleans it. The cleaner of a piece in the basket and the rule of the ideas stand in other files: they are handed in by name, never brought in.
 - A slide asks the ideas at every nudge, and how many calls a nudge makes is held by an older check: a question more there is a call more each time.
 - A written time and the reader's own hours of a day are handed in (`SavedCopyAsk`).
-- No answer changes without the owner: `test/old/stories.json` holds what the old Studio answered, also with a store that is full or refused.
+- No answer changes without the owner: `test/old/stories.json` and `test/old/store.json` hold what the old Studio answered, also with a store that is full or refused. `test/browser.ts` is a browser without a page, for the store.
 - Its checks: `node --test "packages/ground-keeping/test/*.test.ts"`

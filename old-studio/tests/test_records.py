@@ -27,7 +27,7 @@ class Records(unittest.TestCase):
         slides = shell["slides.js"]
         self.assertIn("REC_WAIT = 15000", slides, "the longest wait is the slides' own")
         self.assertIn("if (was ? slThDue(p.th) : dkDue(did, w)) throw new Error(END_WHY);", shell["decks.js"], "a cover's files are never written before they have been read, or are read by the act that writes them")
-        ingest = text("ingest.js")
+        ingest = text("..", "..", "packages", "ground-keeping", "src", "ingest-browser-store-unsaved.ts")
         self.assertEqual(ingest.count("var no = unreadOf(kind); if (no) return Promise.reject(no);"), 2, "nor does the browser's store write or take away a record whose reading failed")
         self.assertIn("IN.kept(k, true).then(function (r) { return r ? null : IN.keep(", text("workspace.js"), "nor a document added beside what is kept")
 
