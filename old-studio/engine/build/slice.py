@@ -145,6 +145,7 @@ REFUSED = (
     "ingest-file-plain-values.js",     # the readers and the joins
     "ingest.js",
     "bringin.js",
+    "pictures-brought-in.js",
     "pictures.js",
     "dbopen.js",
     "sources-columns-changes-headings.js",

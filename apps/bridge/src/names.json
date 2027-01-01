@@ -1,6 +1,6 @@
 {
   "what": "The names the old Studio's scripts hang on the shared name PORTAL. Made by node tools/bridge.mjs --write, never by hand.",
-  "count": {"names":599,"asked":599,"byName":590},
+  "count": {"names":601,"asked":601,"byName":592},
   "walks": ["workspace.js"],
   "unread": [],
   "names": {
@@ -74,7 +74,7 @@
     "cutBrandNamesWordsColours": {"offers":[],"moved":["brand-names-words-colours.js"],"asks":["brand.js"]},
     "cutCanvasModelRounding": {"offers":[],"moved":["canvas/model-rounding.js"],"asks":["canvas/model.js"]},
     "cutCellsAppAlone": {"offers":[],"moved":["cells-app-alone.js"],"asks":["canvas/forms.js","cells.js"]},
-    "cutCellsTableRules": {"offers":[],"moved":["cells-table-rules.js"],"asks":["canvas/tabletools.js","cells.js","formula.js"]},
+    "cutCellsTableRules": {"offers":[],"moved":["cells-table-rules.js"],"asks":["canvas/sheetbook.js","canvas/tabletools.js","canvas/wordsin.js","cells.js","formula.js"]},
     "cutCoreSwitchboard": {"offers":[],"moved":["core-switchboard.js"],"asks":["core.js"]},
     "cutDatarulesCheckResultSaid": {"offers":[],"moved":["datarules-check-result-said.js"],"asks":["datarules.js"]},
     "cutDeckinTextWebPage": {"offers":[],"moved":["deckin-text-web-page.js"],"asks":["deckin.js"]},
@@ -107,6 +107,7 @@
     "cutNewerSentencesThreeLanguages": {"offers":[],"moved":["newer-sentences-three-languages.js"],"asks":["newer.js"]},
     "cutNoticeCountsSpikeRecord": {"offers":[],"moved":["notice-counts-spike-record.js"],"asks":["notice.js"]},
     "cutNoticeSentenceLanguage": {"offers":[],"moved":["notice-sentence-language.js"],"asks":["notice.js"]},
+    "cutPicturesBroughtIn": {"offers":[],"moved":["pictures-brought-in.js"],"asks":["pictures.js"]},
     "cutPivotSaidSentences": {"offers":[],"moved":["pivot-said-sentences.js"],"asks":["pivot.js"]},
     "cutPresentWordsFrenchSpanish": {"offers":[],"moved":["present-words-french-spanish.js"],"asks":["present/words.js"]},
     "cutProfileFindingsFactsSaid": {"offers":[],"moved":["profile-findings-facts-said.js"],"asks":["profile.js"]},
@@ -117,6 +118,7 @@
     "cutSheetJoinedSource": {"offers":[],"moved":["views/lib/sheet-joined-source.js"],"asks":["views/sheet.js"]},
     "cutSheetfaceColumnFormulaWorked": {"offers":[],"moved":["sheetface-column-formula-worked.js"],"asks":["sheetface.js"]},
     "cutShellSpeakRules": {"offers":[],"moved":["shell-speak-rules.js"],"asks":["shell/speak.js"]},
+    "cutSketchStrokesRead": {"offers":[],"moved":["sketch-strokes-read.js"],"asks":["sketch.js"]},
     "cutSortcardOrderBegunLaid": {"offers":[],"moved":["sortcard-order-begun-laid.js"],"asks":["sortcard.js"]},
     "cutSortcardSentencesThreeLanguages": {"offers":[],"moved":["sortcard-sentences-three-languages.js"],"asks":["sortcard.js"]},
     "cutSourceoutSentencesFrenchSpanish": {"offers":[],"moved":["sourceout-sentences-french-spanish.js"],"asks":["sourceout.js"]},

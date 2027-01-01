@@ -186,7 +186,7 @@
     { "script": "view-data", "files": [ { "file": "views/data.js" } ] },
     { "script": "view-slide", "files": [ { "file": "views/lib/slide.js", "never": 70 } ] },
     { "script": "shell-core", "files": [ { "file": "core-switchboard.js", "never": 219 }, { "file": "core.js", "never": 220 } ] },
-    { "script": "shell-pictures", "files": [ { "file": "pictures.js", "never": 260 } ] },
+    { "script": "shell-pictures", "files": [ { "file": "pictures-brought-in.js", "never": 259 }, { "file": "pictures.js", "never": 260 } ] },
     { "script": "shell-bringin", "files": [ { "file": "bringin.js", "never": 250 } ] },
     { "script": "shell-brand", "files": [ { "file": "brand-names-words-colours.js", "never": 159 }, { "file": "brand.js", "never": 160 } ] },
     { "script": "shell-workspace", "files": [ { "file": "workspace.js", "never": 340, "why": "the shared store, a drive, what is kept" } ] },
@@ -263,7 +263,7 @@
         { "file": "shell/example.js", "door": true, "note": "the example every browser gets once: the fictional company's dashboards, How to and presentation (step NV1)" },
         { "file": "shell/shared.js", "door": true, "note": "the Sections window, roles, the audit trail, the shared store, the assistant" }
       ] } ] },
-    { "script": "shell-sketch", "files": [ { "file": "sketch.js" } ] },
+    { "script": "shell-sketch", "files": [ { "file": "sketch-strokes-read.js" }, { "file": "sketch.js" } ] },
     { "script": "shell-phrase", "files": [ { "file": "phrase.js" } ] },
     { "script": "shell-chooser", "files": [ { "file": "chooser.js", "never": 50 } ] },
     { "script": "shell-deckin", "files": [
