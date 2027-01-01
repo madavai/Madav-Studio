@@ -5,5 +5,6 @@ export { savedCopy, type Answer, type LocalDay, type Part, type SavedCopyAsk, ty
 export { smallChoices, type ChoicesAsk } from './gridsheet-small-choices-kept.ts';
 export { ownIcons, type OwnIcon, type OwnIconsAsk } from './icons.ts';
 export { ideasLookedAt, type IdeaRules, type Looked, type LookedAsk } from './ideabox-kept-this-device.ts';
+export { browserStore, type ListedStore, type StoreAsk } from './ingest-browser-store-unsaved.ts';
 export { oldBoardMoved, type Moved, type MovedAsk } from './sendto-old-moved.ts';
 export { type SmallStore } from './small-store.ts';
