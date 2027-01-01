@@ -40,7 +40,7 @@ The chain of sessions: the sixth is at depth 5 of 8, its workers at 6. A seventh
 
 ## Running
 
-`main` is at `f09b975` and these papers (the seventh merge of the sixth coordinator). No pull request is open, and no reviewer runs. Two workers run, each `claude-opus-5-6` at `xhigh`, each on ONE branch of its own, each told to send its plan in ten lines and wait.
+`main` is at `43f16f8` and these papers (the seventh merge of the sixth coordinator). No pull request is open, and no reviewer runs. Two workers run, each `claude-opus-5-6` at `xhigh`, each on ONE branch of its own, each told to send its plan in ten lines and wait.
 The full walk on `main` at `1c58899` (run 53090164186, 1 January, 04:44 to about 05:05 UTC; decision 96) ended "This run did not pass"; told to the owner as it is. No line of it shows a fault of the app.
 
 - Step 49, the third move of Reading a file, into `packages/ground-reading`: brief `docs/briefs/049-reading-a-file-move-3-of-3.md`. Its first pull request, 155 (rows 3 to 6), merged on 1 January, 09:17 UTC as `f98b810`, signed for that part alone on the step.
@@ -49,7 +49,7 @@ The full walk on `main` at `1c58899` (run 53090164186, 1 January, 04:44 to about
   the reader joins the made script `brand-names-words-colours.js` and row 2 joins `deckread-sentences-left-out.js`, so no new made script and no new `cut` name; row 2 is handed the reader;
   the 14 named colours of the format are handed in too; the mark of the rules does not change; it expects 2 to 4 KB more.
   Accepted already: colours handed in under a name; the order of every script stays, lines that hand on instead; the emblem's rule and what needs the page stay in `brand.js`; no script file added; it stops before 6,352 KB; one kept question more for a workbook with single quotes.
-- Step 51, the second move of Keeping, into `packages/ground-keeping`: branch `claude/step-51-keeping-move-2-of-4`, brief `docs/briefs/051-keeping-move-2-of-4.md`. Its worker's session is written here when it is started, once these papers are on `main`.
+- Step 51, the second move of Keeping, into `packages/ground-keeping`: branch `claude/step-51-keeping-move-2-of-4`, brief `docs/briefs/051-keeping-move-2-of-4.md`. Worker `session_01R7sWUNmHpsrwLM2EUELF2X` since 1 January, 11:48 UTC; it owes its plan.
   Eight of its ten rows are pieces of the joined shell, read before the first screen; the row of a person's slides is the most dangerous. It sends its plan first; two pull requests or more, each second one by a new worker.
 
 ## What comes next
