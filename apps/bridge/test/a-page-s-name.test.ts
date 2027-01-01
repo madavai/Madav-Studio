@@ -44,6 +44,9 @@ test('each of them that is not there yet stops nothing and keeps nothing; the ne
   }
   for (const [k, less] of [['ingest', {}], ['ledger', {}], ['keptAnswers', {}]] as [string, Raw][]) { const v = view(); v.make(); const p = page(v.home); if (k === 'ingest') p.sources.ab12.rows = [[1]]; v.home[k] = less; v.home.sheetWake('page-ab12'); assert.deepEqual(p.read, [], `${k} without what is asked of it`); }
 });
+test('a store that gives no mark, or cannot be asked for one, leaves the drawn page without a name, and the page is drawn', () => {
+  for (const ingest of [undefined, {}, { mark: () => '' }]) { const v = view(), p = page(v.home); v.make(); p.sources.ab12.rows = [[1]]; p.state.ab12 = ''; v.home.ingest = ingest; v.home.sheetWake('page-ab12'); assert.deepEqual(p.drawn.map((o) => o.lines), [null]); }
+});
 test('another one in its place is asked from then on', () => {
   const v = view(); v.make(); const p = page(v.home), wake = (): unknown => { const id = `x${100 + p.read.length}`; p.sources[id] = p.sources.ab12; p.state[id] = 'reading'; v.home.sheetWake(`page-${id}`); return p.read.at(-1)?.[1]; }; assert.equal(wake(), NAME);
   v.home.ledger = { print: () => 'other', once: () => '' }; assert.equal(wake(), 'mark01.other'); v.home.sources.derive = (b: Raw) => ({ ...b, cols: [...b.cols, 'more'] }); v.home.ledger = { print: (t: unknown) => String(t), once: () => 'o' }; assert.match(String(wake()), /^mark01\.\[\["n","more"\],.*\["g:o"\]\]$/);
