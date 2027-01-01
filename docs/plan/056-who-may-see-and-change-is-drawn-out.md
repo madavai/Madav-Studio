@@ -1,6 +1,6 @@
 # 56. Who may see and change is drawn out
 
-- State: Ready
+- State: Building
 - When: Next
 - Agreed: 29 December 2026, "yes"
 - Stage: 3. The ground is drawn out

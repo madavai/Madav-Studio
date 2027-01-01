@@ -1,6 +1,6 @@
 # 54. Links: move 1 of 2
 
-- State: Ready
+- State: Building
 - When: Next
 - Agreed: 29 December 2026, "yes"
 - Stage: 3. The ground is drawn out
