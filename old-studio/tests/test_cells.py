@@ -209,12 +209,12 @@ class Cells(unittest.TestCase):
         rest = [l.strip()[:120] for l in cells.split("\n") if re.search(r"\btnum\((c|x|q|y|cell|R\[i\]\[j\])\.t\)", l)]
         ok = ("function tfig(", "WORKS.kin =", "function isPerCol", "function tper", "var out: Read[] = []; for (var i = B[0]")
         self.assertEqual([l for l in rest if not l.startswith(ok) and "var k = c.nf && c.nf.k, x = k ===" not in l], [])
-        for f in ("templates/canvas/tabletools.js", "templates/canvas/sheetbook.js", "templates/grid.js", "../packages/ground-reading/src/tabletools-pasted-cells.ts"):
+        for f in ("templates/canvas/tabletools.js", "templates/canvas/sheetbook.js", "templates/grid.js", "../packages/ground-reading/src/tabletools-pasted-cells.ts", "../packages/ground-reading/src/sheetbook-workbook-read.ts"):
             self.assertFalse(re.search(r"\btnum\((c|q|r\[k\])\.t\)", code(read(*f.split("/")))), "%s reads a cell's words past its form" % f)
         for f, t in self.scripts().items():
             if f not in ("templates/cells-table-rules.js", "templates/canvas/tabletools.js", "templates/canvas/sheetbook.js", "templates/tcards.js"):      # (sheetbook.js: the workbook's reader, moved out of tabletools.js by step WB1, not a line changed)
                 self.assertNotRegex(t, r"k === \"(acc|sci|frac|dur)\"", "%s decides how a figure is written" % f)
-        self.assertNotRegex(SHEET + code(read("..", "packages", "ground-formulas", "src", "formula.ts") + read("..", "packages", "ground-reading", "src", "formula-file-taken.ts") + read("..", "packages", "ground-reading", "src", "formula-language-workbook-writes.ts")), r"k === [\"'](acc|sci|frac|dur)[\"']", "the sheet or the formula engine decides how a figure is written")
+        self.assertNotRegex(SHEET + code(read("..", "packages", "ground-formulas", "src", "formula.ts") + read("..", "packages", "ground-reading", "src", "formula-file-taken.ts") + read("..", "packages", "ground-reading", "src", "formula-language-workbook-writes.ts") + read("..", "packages", "ground-reading", "src", "wordsin-copied-words.ts")), r"k === [\"'](acc|sci|frac|dur)[\"']", "the sheet or the formula engine decides how a figure is written")
         self.assertEqual(len(re.findall(r"\bfunction laid\(", read("templates", "canvas", "tables.js"))), 1, "accounting and an angle are laid by one rule")
 
     def test_the_rules_file_is_read_with_the_canvas(self):
@@ -271,7 +271,7 @@ class Cells(unittest.TestCase):
                     out.append("%s holds a second %s" % (f, name))
             if re.search(r"\bfunction %s[(<]" % name, code(read("..", "packages", "ground-formulas", "src", "formula.ts"))):
                 out.append("packages/ground-formulas/src/formula.ts holds a second %s" % name)
-            for f in ("formula-file-taken.ts", "formula-language-workbook-writes.ts"):
+            for f in ("formula-file-taken.ts", "formula-language-workbook-writes.ts", "sheetbook-workbook-read.ts", "wordsin-copied-words.ts"):
                 if re.search(r"\bfunction %s[(<]" % name, code(read("..", "packages", "ground-reading", "src", f))):
                     out.append("packages/ground-reading/src/%s holds a second %s" % (f, name))
             if re.search(r"\bfunction %s\(" % name, SHEET):

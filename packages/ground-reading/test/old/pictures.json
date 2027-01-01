@@ -1,0 +1,40 @@
+{
+"rules": [
+[[],[20,".png,.apng,.jpg,.jpeg,.webp,.gif,.svg,image/png,image/jpeg,image/webp,image/gif,image/svg+xml","PNG, JPEG, WebP, GIF or SVG",{"slide":{"most":1600},"slidelogo":{"most":1600,"moves":1,"big":"This animated logo is too large to keep on one slide (500 KB at most). Put it in the theme's Basics, which takes up to 3 MB."},"theme":{"most":2400,"letters":4200000,"svg":1},"ground":{"most":2400,"letters":7000000,"svg":1},"band":{"most":2400,"letters":4200000,"svg":1,"moves":1,"big":"This moving picture is larger than 3 MB: it is kept whole so that it moves. Choose a lighter one."},"icon":{"most":512,"letters":300000},"block":{"square":[96,0.5],"letters":60000},"file":{"most":2400,"moves":1},"deck":{"most":1280,"as":"webp","q":0.82}},"This picture could not be shown: the file may be damaged.","This picture is too large to keep here. Choose a lighter one.","/^data:image\\/(png|jpeg|webp|gif|svg\\+xml);base64,/"]]
+],
+"kind": [
+[[null],""],
+[[{"name":"a.png"}],"png"],
+[[{"type":"image/gif"}],"gif"],
+[[{"name":"b.JPG","type":"","size":1}],"jpeg"],
+[[{"name":"b.jpeg","type":"","size":1}],"jpeg"],
+[[{"name":"c.svg","type":"","size":1}],"svg"],
+[[{"name":"d.gif","type":"","size":1}],"gif"],
+[[{"name":"e.webp","type":"","size":1}],"webp"],
+[[{"name":"i.apng","type":"","size":1}],"png"],
+[[{"name":"j.png.exe","type":"","size":1}],""],
+[[{"name":"x.y","type":"image/png"}],"png"],
+[[{"name":"x.y","type":"image/apng"}],"png"],
+[[{"name":"x.y","type":"image/jpeg"}],"jpeg"],
+[[{"name":"x.y","type":"image/jpg"}],"jpeg"],
+[[{"name":"x.y","type":"image/webp"}],"webp"],
+[[{"name":"x.y","type":"image/svg+xml"}],"svg"]
+],
+"why": [
+[[null],"Choose a picture."],
+[[{}],"This file does not fit here. This place takes: PNG, JPEG, WebP, GIF or SVG."],
+[[{"name":"a.png","type":"","size":20971520}],""],
+[[{"name":"a.png","type":"","size":20971521}],"This file is larger than 20 MB. Choose a lighter one."]
+],
+"text": [
+[[null,"drawing"],{"error":"Choose a picture."}],
+[[{"name":"a.svg","size":0},"drawing"],"data:image/svg+xml;base64,PHN2Zz7DqTwvc3ZnPg=="],
+[[{"name":"a.svg","size":0},"elsewhere"],{"error":"This page could not be read as a logo."}],
+[[{"name":"F.HTM","size":0},"none"],{"error":"This page holds no drawing."}],
+[[{"name":"f.htmlx","size":0},"none"],{"error":"This file is not an SVG drawing."}],
+[[{"name":"a.svg","size":0},"away"],{"error":"This page could not be read."}]
+],
+"no": [
+[["x"],{"error":"x"}]
+]
+}

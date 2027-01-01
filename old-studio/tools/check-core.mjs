@@ -200,7 +200,7 @@ check(TAB && TAB.rows.length === RAW.core.rows.length && TAB.groups.length === R
   const more = K.kinds().filter((k) => K.of(k, { mode: "dash", own: true, allowed: yes }).some((c) => K.of(k, { mode: "slide", own: true, allowed: yes }).indexOf(c) < 0));
   const less = K.kinds().filter((k) => canvasOnly(k).some((c) => c !== "arrange" && !(k === "strip" && c === "size")));
   check(!more.length && !less.length, "(c) one row of cards for a kind on both surfaces: with everything allowed, a dashboard shows a kind's cards as a slide does, but what the table marks as a canvas's (Arrange: a grid has no order; the strip's Size: its tile's is the grid's)", more.concat(less).join(", "));
-  const B = {}; for (const f of ["pictures.js", "bringin.js"]) new Function("window", "globalThis", read("templates", f))(B, B);
+  const B = {}; for (const f of ["pictures-brought-in.js", "pictures.js", "bringin.js"]) new Function("window", "globalThis", read("templates", f))(B, B);
   check(B.PORTAL.bringin.WAYS.every((w) => ids.indexOf(w) >= 0 && C.row(w).group === "data") && TAB.rows.filter((r) => r.group === "data").every((r) => B.PORTAL.bringin.WAYS.indexOf(r.id) >= 0), "(a) the ways of the one Bring in window are the table's rows of bringing data in, each way a row and each row a way");
   // step AF-H (audit finding F11): where the core engine is not carried, a chart's head answers as its row starts (the allow-list's
   // `chead-alone`, step AF-E1); run alone, it must agree with the table's `offAt` on both surfaces, never a second rule of its own
