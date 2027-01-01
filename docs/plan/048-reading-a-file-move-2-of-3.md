@@ -1,6 +1,6 @@
 # 48. Reading a file: move 2 of 3
 
-- State: Building
+- State: Done
 - When: Next
 - Agreed: 29 December 2026, "yes"
 - Stage: 3. The ground is drawn out
@@ -66,6 +66,12 @@ One small move: the rows of the list are taken from the copy and put at their ne
 
 None.
 
+### Rows that stay (1 January 2027: none for the work on checks; each reason read by the two reviewers)
+
+- Row 1 (`ingest.js`), in part: a record read again, the cleaners of values. With step 59, which takes it.
+- Row 1 (`ingest.js`), in part: the browser's store and unsaved typing. With step 50, which takes it.
+- Row 1 (`ingest.js`), in part: five fixed readers with front page totals, which nothing in the app calls, left behind (decision 22); and what hands over to the part, the worker's five lines and the object hung on the shared name, which go with the last of them.
+
 ### Turned down, and why
 
 None.
@@ -94,3 +100,17 @@ None.
   Sent back and mended in the one push: four names counted among the fixed readers by mistake; ten moved functions that could be emptied unseen by the part's tests (three are left, which only save time and room); two notes that held a currency's sign.
   One nudge 29,773; before the first screen 6,325.3 to 6,329.6 KB of 6,430; 119 script files. GitHub on `ded362a`: green, 208 unit check files, none red.
   Not done by the reviewer: the full walk; any browser but Chromium; phone width and dark. The browser compare and the round of 176 ran on `75fe2ce` with the lines laid; the built page is the same byte for byte on the merged head.
+- 1 January 2027, the reviewer of pull request 152 (`session_01R7sWUKxNjxc1124Gkr5GXf`), who did not build it: **step 48 signed for its second pull request, reading in parts and the background**, on `2c02ca5`; merged as `1c58899`.
+  With pull request 150 the whole step holds: the step is Done.
+  The cut, by the reviewer's own compare: 36 statements (44 names) moved into `ingest.ts`, none lost, none twice; `ingest.js` 1,879 to 1,592 lines; the object `PORTAL.ingest` has the same members in the same order.
+  A box on the two built scripts, each outside call noted in order: 2,599 made stories (a worker that works, is silent, dies, is refused or cannot start; several at once; Cancel at any step), 632,068 calls: none differs, no reading hangs.
+  A real browser, both builds: 548 readings each, 202 of them refusals: the same values and refusals (in 2 the step "read" was told on one build only: the clock, 1 in 30 on both).
+  Five at once with one refused and one stopped; stopped halfway in a list of 60,000 rows; the worker breaking; the page left and closed while it reads, and opened again: the same, no error; two minutes later no worker, address or clock is left.
+  Kept sources, 10 each way: the mark goes `629365a865` to `520826b413`, nothing is said, no value differs. 45 addresses and the editing screen, 324,079 elements: none differs.
+  Downloaded dashboard: the same bytes; downloaded presentation: 9 bytes differ, all in the mark; neither carries the reader.
+  One nudge 29,773 on both; 6,330.2 KB before the first screen; 119 script files. `test_budgets` was behind, nothing is called more often: its twelfth is a search of text that moved.
+  Older checks: nine files "check behind". The worker had changed two older test files of the part before any decision, found by GitHub's guard and the reviewer, and decided as they stand.
+  No check holds less after the push. Seven places did before it, two that nobody had named: `test_versions` 32 and `test_pictures` 55, which had held less since pull request 150, whose signature above says none did; the new lines close it for both.
+  Each of the 36 statements fails a test when emptied. The walk's block "reading in parts" is red on `main` in the same words (step 312).
+  An old fault, on `main` too: a reading cancelled while its worker is still starting leaves that worker until the next file (step 316).
+  Not done by the reviewer: the full walk; any browser but Chromium; phone width and dark.

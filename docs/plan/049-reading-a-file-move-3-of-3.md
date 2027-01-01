@@ -1,6 +1,6 @@
 # 49. Reading a file: move 3 of 3
 
-- State: Ready
+- State: Building
 - When: Next
 - Agreed: 29 December 2026, "yes"
 - Stage: 3. The ground is drawn out
@@ -8,28 +8,29 @@
 
 ## What we agreed
 
-One small move for "Reading a file" (`packages/ground-reading`): 6 files moved. A spreadsheet, an export, a presentation file: read into values. What each of them does is not changed.
+One small move for "Reading a file" (`packages/ground-reading`): 6 files moved, four of them in part. A spreadsheet, an export, a presentation file: read into values. What each of them does is not changed.
 
 The move list:
 
-1. Take `old-studio/templates/brand.js`, the rest of the file (about 1,347 lines): The company's names, words and colours, and the reader that turns a slide of a presentation file into a drawing and values. Step 32 took stretches out of this file before: the lines are those of
-the file as it was read. First cut out, each into a file of its own in the old folder, for a later step: lines 1561-1695, 1727-1745 into `old-studio/templates/brand.for-ground-values.js`; lines 1185-1255 into `old-studio/templates/brand.for-tool-hand-on.js`.
+1. Take `old-studio/templates/brand.js`: what is left of it for this part, the reader that turns a slide of a presentation file into a drawing and values (about lines 41-1150 and 1222-1375 of the file as it is on 1 January 2027, 1,708 lines).
+   What stays in the old file, each until its own step, and no file of its own is made for it: the company's names, words and colours that need the page, which the first move of Words left (lines 31-40, 1376-1471, 1607-1637);
+   the stretch of Hand on (lines 1151-1221); the emblem's rule and the cleaners of values (lines 1472-1606, 1638-1656); the object it hangs on the shared name (lines 1657-1707).
    Put into `packages/ground-reading/src/brand.ts`.
-2. Take `old-studio/templates/deckread.js`, the rest of the file (about 767 lines): Reads a presentation file slide by slide into plain values: places, words, pictures, tables, charts and notes. Step 32 took stretches out of this file before: the lines are those of the file as
-it was read.
+2. Take `old-studio/templates/deckread.js`, the whole file (about 769 lines): Reads a presentation file slide by slide into plain values: places, words, pictures, tables, charts and notes. It stands on the reader of row 1: the two move together.
    Put into `packages/ground-reading/src/deckread.ts`.
-3. Take `old-studio/templates/canvas/sheetbook.js`, the rest of the file (about 335 lines): Reads a spreadsheet file: its sheets, cells, formats, formulas, filters and colour rules, and turns a chosen range into a table as values. Step 30 took stretches out of this file before:
-the lines are those of the file as it was read.
+3. Take `old-studio/templates/canvas/sheetbook.js`: what is left of it for this part, the reader of a spreadsheet file: its sheets, cells, formats, formulas, filters and colour rules, and a chosen range turned into a table as values (400 lines today).
+   No step took a stretch out of this file before. What stays in the old file: a file's number format (lines 58-108), which the first move of figures left; the reader cannot run without it, so it is handed in.
    Put into `packages/ground-reading/src/sheetbook.ts`.
-4. Take `old-studio/templates/sketch.js`, the rest of the file (about 190 lines): Reads rough strokes by fixed rules as one of thirteen simple drawings, and says which figures a drawn chart is filled with. First cut out, each into a file of its own in the old folder, for a later
-step: lines 188-197 into `old-studio/templates/sketch.for-object-chart.js`.
+4. Take `old-studio/templates/sketch.js`: what is left of it for this part, rough strokes read by fixed rules as one of thirteen simple drawings (199 lines today).
+   What stays in the old file until its own step, and no file of its own is made for it: which figures a drawn chart is filled with (lines 188-197), for the chart.
    Put into `packages/ground-reading/src/sketch.ts`.
 5. Take `old-studio/templates/canvas/wordsin.js`, the whole file (about 125 lines): Reads words copied in another program into clean text values: bold, links, lists, line by line; never runs or shows the copy.
    Put into `packages/ground-reading/src/wordsin.ts`.
-6. Take `old-studio/templates/pictures.js`, the whole file (about 98 lines): The one rule for a picture brought in: which files, how large, made smaller to what each place keeps, and the words when refused.
+6. Take `old-studio/templates/pictures.js`: what is left of it for this part, the one rule for a picture brought in: which files, how large, and the words when refused (97 lines today).
+   What stays in the old file: making a picture smaller to what each place keeps, which needs the page (a reader of files, an image, a drawing surface); a part of the ground names no page.
    Put into `packages/ground-reading/src/pictures.ts`.
 
-"The rest of the file" is what is left once the stretches of other parts are cut out. Those stretches stay in the old folder, each as a file of its own, until their own steps. The line numbers are from the reading. The new names are proposals: a clearer name is written on this
+What is left of a file for this part is what remains once the stretches of other parts are set aside. Those stretches stay in the old file until their own steps. The line numbers are from the reading. The new names are proposals: a clearer name is written on this
 step.
 
 ## Why you want it

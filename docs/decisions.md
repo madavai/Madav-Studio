@@ -135,3 +135,5 @@ A big one, hard to undo or long discussed, has a page with its reasons in `docs/
     Risk named to him first: no full walk has run on these moves, so a fault could show in the link; none to the project. Decision 56 stands for the close of each stage.
 96. 1 January 2027: one full walk runs once both pull requests of step 48 are merged, before stage 3 closes: "Walk after step 48". Risk named to him first: none to the Studio;
     two blocks are known red through the walk's own helper (decision 92, step 312, unchanged), so it says "did not pass" and is brought to him as it is. It does not close the stage: the stage's own walk still runs.
+97. 1 January 2027: step 317, the pressed point that expects a stamp without its year and is red since the year changed, is mended with step 312 at the end of stage 3, before the stage's walk: "With step 312, end of stage 3".
+    Risk named to him first: none to the Studio, the app is right; any full walk before then shows that one line red again.
