@@ -49,8 +49,11 @@ The full walk on `main` at `1c58899` (run 53090164186, 1 January, 04:44 to about
   rows 3 and 5 join `cells-table-rules.js`, so the mark changes once and no name joins `RULED`; rows 4 and 6 stand in their own tags; no script file added, two new `cut` names.
   Conditions: each downloaded file carries after exactly what it carried before (whether one carries `sketch.js` today is looked up first); it stops before 6,345 KB and measures one nudge before it pushes the carried script.
 - Step 50, the first move of Keeping, the new part `packages/ground-keeping`: branch `claude/step-50-keeping-move-1-of-4`, brief `docs/briefs/050-keeping-move-1-of-4.md`.
-  Worker `session_01R7sWUNTuJFeje3FeUwzuKV` since 1 January, 05:41 UTC; it owes its plan.
-  The coordinator's word, given at its start: row 1 (`functions/api/store.js`, a server's file) stays whole; row 5 (`editor/head.js`) stays unless something of it can leave with nothing changed.
+  Worker `session_01R7sWUNTuJFeje3FeUwzuKV` since 1 January, 05:41 UTC. Plan accepted at 05:48 UTC and it cuts: two pull requests; this worker builds rows 2, 3, 4, 6, 7, 8 and 10 with the new part, and a NEW worker row 9 (the browser's store and unsaved typing) when the first is merged.
+  Rows 1 and 5 stay whole; row 7 in part. One made script for rows 2, 3, 7 and 8 in the tag `shell-join`, which no downloaded file carries; rows 4 and 10 in their own tags; row 6 joins `gridsheet-french-spanish.js`; row 9 will join `ingest-file-plain-values.js`. No script file added.
+  Conditions: the order of every script stays; each downloaded file carries after exactly what it carried before; it stops before 6,345 KB (it expects about 6,337).
+  An old fault it found by reading, on `main` too: `ingest.js` line 1451 calls `beside` where `nextTo` is meant, so typing kept as the page went away is not offered again when something else stands under the same source.
+  Not yet seen in a browser. Not mended here; when seen, to the owner: after the move, or earlier on his word (decision 90).
 - A second pull request of a step always comes from a NEW worker session on a branch of its own: the lock of one step a session (`tools/one-step.mjs`) refuses the first worker every branch once its pull request is merged.
 
 ## What comes next
@@ -58,18 +61,7 @@ The full walk on `main` at `1c58899` (run 53090164186, 1 January, 04:44 to about
 - **Every new coordinator reads `docs/reference/how-the-move-goes.md` first**: "The owner's rules for the move" and "What every coordinator of the move does". Then "Project rules" in `CLAUDE.md`, and decisions 82 to 94 in `docs/decisions.md`.
 - **How many workers at once** is the coordinator's to decide, up to five, whenever it is safe (decision 94): no move before the one it waits for is merged, no two workers in the same files. `CLAUDE.md` is not changed, for decision 89 neither: "Do not change anything in CLAUDE.md."
 - **After steps 49 and 50**, as the "Waits for" allow: 51 after 50; 52, 54 and 56 after 51; 58 (the cleaners) needs 49 and 56. `node tools/plan.mjs --next`.
-- **Steps 49 and 50, what their rows and briefs found** (the briefs were drafted before the rows were put right, and say so); no old file is common to both (two names meet in `names.json` alone).
-  Their rows in the plan were put right on 1 January, 01:50 UTC, with today's lines and no file made for another part's stretch (`node --test tools/move.test.mjs` 35 of 35). Row 9 of step 50 carries the lines of `ingest.js` after step 48 (about 1176-1326 and 1398-1564). What was found:
-  - Step 49, row 1 (`brand.js`, 1,708 lines today): names never-made `brand.for-tool-hand-on.js` (today 1151-1221) and `brand.for-ground-values.js` (today 1472-1606, 1638-1656);
-    what Words left on its first move for the page's sake (31-40, 1376-1471, 1607-1637) and the hung object (1657-1707) stay too.
-    What reads a presentation file is about 41-1150 and 1222-1375. It holds colours the shape check refuses in a part, and `deckread.js` (row 2) stands on it: the two move together. An older check holds the emblem's rule word for word equal in `brand.js` and `functions/api/store.js`.
-  - Step 49, row 3 (`canvas/sheetbook.js`, 400 lines): no step took a stretch out of it; a file's number format (58-108) stayed on the first move of figures and the reader cannot run without it: handed in, or to `ground-figures`, on the worker's advice.
-    Row 4 names never-made `sketch.for-object-chart.js` (188-197, `fill`). Row 6 (`pictures.js`): more than half is the page's; only the rule is values.
-  - Step 50, row 9: names never-made `ingest.for-ground-keeping.js`; the stretch is in `ingest.js` itself (1462-1612 and 1684-1850 after step 48's first pull request, to shift with its second), and half of it is members of the one object `PORTAL.ingest`, with an older store moved on opening:
-    the riskiest row.
-  - Step 50, row 1 (`functions/api/store.js`) runs on a server: the bridge cannot carry it. The coordinator's word, to be given at the plan: it stays whole, with the step that takes the rest of `store.js` to the host.
-  - Step 50, stale lines: row 3 (`collect.js` has 72 lines; the stretch is 55-70), row 5 (`editor/head.js`, 906-948 today, every line on the live state `E`: most likely stays), row 1 (`merge` is 48-70), row 10 (`sendto.js`, 62-76; 77-83 is not of it). Row 7 (`icons.js`) is keeping only in part.
-  Both are large. Each worker says in its plan whether it comes in one pull request or two; for step 49 the small rows first and the presentation reader after is the likely cut.
+- **Steps 49 and 50**: their rows in the plan were put right on 1 January with today's lines and no file made for another part's stretch; what was found stands in their briefs and on the steps. Both come in two pull requests.
 - **When a brief is written**: where a step's row names a file for another part's stretch (`*.for-*.js`) that was never made, the row is put right first, in the form `Take \`<the old file>\`: what is left of it, ...` (`node --test tools/move.test.mjs` holds the form).
   Done for `formula.js` (the first moves of Links and of Reading a file).
   Done for `ingest.js` on step 48 too, with today's lines. Open for it: row 9 of step 50 and the cleaners' row still name `ingest.for-ground-keeping.js` and `ingest.for-ground-values.js`, never made.
