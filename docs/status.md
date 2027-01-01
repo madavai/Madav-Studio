@@ -52,8 +52,8 @@ The full walk on `main` at `1c58899` (run 53090164186, 1 January, 04:44 to about
   Worker `session_01R7sWUNTuJFeje3FeUwzuKV` since 1 January, 05:41 UTC. Plan accepted at 05:48 UTC and it cuts: two pull requests; this worker builds rows 2, 3, 4, 6, 7, 8 and 10 with the new part, and a NEW worker row 9 (the browser's store and unsaved typing) when the first is merged.
   Rows 1 and 5 stay whole; row 7 in part. One made script for rows 2, 3, 7 and 8 in the tag `shell-join`, which no downloaded file carries; rows 4 and 10 in their own tags; row 6 joins `gridsheet-french-spanish.js`; row 9 will join `ingest-file-plain-values.js`. No script file added.
   Conditions: the order of every script stays; each downloaded file carries after exactly what it carried before; it stops before 6,345 KB (it expects about 6,337).
-  An old fault it found by reading, on `main` too: `ingest.js` line 1451 calls `beside` where `nextTo` is meant, so typing kept as the page went away is not offered again when something else stands under the same source.
-  Not yet seen in a browser. Not mended here; when seen, to the owner: after the move, or earlier on his word (decision 90).
+  An old fault it found, on `main` too and seen in a browser: typing kept as a page went away comes back late, not lost, when the store is busy and a second window holds typing on the same source (`ingest.js`, about line 1451): written down as a step for after the move, named under "Faults found".
+  Told to the owner on 1 January. At 06:04 UTC its seven rows were cut and pushed (`835a00b`), no pull request yet: 119 script files, 6,336.0 KB, one nudge 29,773.
 - A second pull request of a step always comes from a NEW worker session on a branch of its own: the lock of one step a session (`tools/one-step.mjs`) refuses the first worker every branch once its pull request is merged.
 
 ## What comes next
@@ -113,7 +113,7 @@ Handed over by `session_01R7sWUKkZaWXZGhYbZrJEDz`. What this page held before: `
 ### Faults found since the last handover
 
 - In the product, none that the move caused. Old faults written as steps for after the move: a workbook's named tables in two orders (step 315) and a cancelled reading that leaves its helper (step 316), found with step 48;
-  a pressed point behind since the year changed (step 317); the note after a sort (step 293, now in `packages/ground-sheet/src/cells-app-alone.ts`); GitHub's check without its key (step 311);
+  a pressed point behind since the year changed (step 317); unsaved typing offered back late (step 318); the note after a sort (step 293, now in `packages/ground-sheet/src/cells-app-alone.ts`); GitHub's check without its key (step 311);
   a controller worked out from others does not follow them on a dashboard (step 313) nor in a downloaded presentation (step 314), found by the worker of step 46, told to the owner on 31 December.
 - In the checks: two blocks of the full walk red since pull request 103 through the walk's own helper (step 312); one check that had gone blind (`test_frame`), mended with step 310.
 - The page's weight grew unseen by 230 KB over stage 3 until an older check turned red; mended by step 310. The engine was first handed the whole shared name, which hid what it asks; found by its second worker and mended before its pull request.
