@@ -14,7 +14,8 @@ The move list:
 
 1. Take `old-studio/templates/ingest.js`: what is left of it for this part, the readers that turn any file of figures into plain values, also in the background. No step took a stretch out of this file before.
    What stays in the old file, each until its own step, and no file of its own is made for it: the browser's saved files and unsaved typing, for Keeping (lines 3393-3543, 3615-3781 of the file as it is on 31 December 2026);
-   the cleaners of values (lines 945-956, 1514-1593, 2623-3097); front page totals, a piece of Counting that step 39 left (lines 1190-1225). Left behind, not moved: five fixed readers that nothing in the app calls (lines 1039-1513, 1594-1683).
+   the cleaners of values (lines 945-956, 1514-1593, 2623-3097); front page totals, a piece of Counting that step 39 left (lines 1190-1225). Left behind, not moved: five fixed readers that nothing in the app calls (inside lines 1039-1513, 1594-1683;
+   `mapped`, `JOBS`, `job` and `cellNames` stand among them and are not of them: every reading runs through them, and they move with this step).
    Put into `packages/ground-reading/src/ingest.ts`.
    This file changed after it was read: find the stretch by what it does, not by the line numbers.
 
@@ -79,4 +80,17 @@ None.
 
 ## Tried
 
-None.
+- 1 January 2027, the reviewer of pull request 150 (`session_01R7sWUMtYboHK9gCa5WEq6q`), who did not build it: **step 48 signed for its first pull request alone, the rules of reading**, on `ded362a`; merged as `d6441ba`.
+  Reading in parts and the background are not covered: the step is Done only when its second pull request is merged.
+  291 names moved from `ingest.js` (3,809 to 1,879 lines) into `ingest.ts`, `ingest-cells.ts`, `ingest-figures.ts` and `ingest-tables.ts`: none lost, none twice, by the reviewer's own compare; they differ only in how they ask the page.
+  Old reader beside new, in a box: 137 files of the repository, 21 untidy ones and six thousand made ones, about 97,000 answers and 33,000 refusals: none differs, also when what is handed in may not be written.
+  In the browser: 43 files, each with the background reader and with it off, on both builds: the same values, the same refusals, no error. Kept sources, 39 records, kept by `main` and opened here and the other way:
+  the mark changes (`934a05126d` to `629365a865`), all else is the same, nothing is said. All 46 addresses, a dashboard made of a file, a presentation, the editing screen: no element differs.
+  Three downloaded files: the same size, none carries the reader. 12 pressed points and 5 blocks of the walk: right.
+  `bestT`, a name of the page before, declared once in the made script: thousands of readings one after another, after refused ones, one begun inside another, several at once: as `main`.
+  The made script stands in the tag `shell-ingest` and joins the mark of the rules as its tenth name; in `portal.py`, `move.mjs` and `doors.test.mjs` only the agreed line changed.
+  Older checks: 53 files with 86 lines and the count in `doors.test.mjs`, all "check behind"; all 176 old programs right with them. The reviewer's own: `asPage` in `sourcekit.mjs` for five checks, `check-parts` 71 and 73, `what-a-browser-needs` 39.
+  No check holds less. About 30 faults planted, each seen.
+  Sent back and mended in the one push: four names counted among the fixed readers by mistake; ten moved functions that could be emptied unseen by the part's tests (three are left, which only save time and room); two notes that held a currency's sign.
+  One nudge 29,773; before the first screen 6,325.3 to 6,329.6 KB of 6,430; 119 script files. GitHub on `ded362a`: green, 208 unit check files, none red.
+  Not done by the reviewer: the full walk; any browser but Chromium; phone width and dark. The browser compare and the round of 176 ran on `75fe2ce` with the lines laid; the built page is the same byte for byte on the merged head.
