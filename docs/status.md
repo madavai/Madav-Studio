@@ -43,7 +43,7 @@ One worker, `claude-opus-5-6` at `xhigh`, told to send its plan in ten lines and
 `main` is at `d6441ba` and these papers. No pull request is open, and no reviewer runs. The first of step 48's two pull requests is merged (150, `d6441ba`, the fourth merge of the sixth coordinator); its worker builds the second.
 
 - Step 48, the second move of Reading a file, into `packages/ground-reading`: branch `claude/step-48-reading-a-file-move-2-of-3`, brief `docs/briefs/048-reading-a-file-move-2-of-3.md`.
-  Worker `session_01R7sWUKsypPj4zMcDSVaFMS` since 31 December, 21:18 UTC; it sends its plan in ten lines first and waits for the coordinator's word.
+  First worker `session_01R7sWUKsypPj4zMcDSVaFMS` since 31 December, 21:18 UTC (its part is merged; it builds nothing more); it sends its plan in ten lines first and waits for the coordinator's word.
   The hardest of the part: one file of 3,809 lines, which also builds the background reader from its own script's text; it is one of the files of the mark of the rules.
   Plan accepted at 21:23 UTC and it cuts, by the coordinator's word: two pull requests (first the rules of reading, about 1,690 lines, the background untouched; then reading in parts and the background, about 265 lines), each reviewed and signed by itself;
   the moved readers stand in one made script inside the tag `shell-ingest`, before `ingest.js`, so the background reader gets them with the tag's text; no script file added; the made script joins `RULED` as the tenth name, so the mark holds what it held;
@@ -53,7 +53,8 @@ One worker, `claude-opus-5-6` at `xhigh`, told to send its plan in ten lines and
   For that review: `check-tablepressed` line 82 says nothing if it no longer finds its line.
   At 01:52 UTC the lock of one step a session (`tools/one-step.mjs`) refused the worker's commit on the branch ending in `-2`: nothing was committed or pushed, the cut stood in its folder alone. The coordinator's word at 01:53 UTC:
   the second part goes on the worker's OWN branch, with `main` taken in by a plain merge and no force, and the second pull request is opened from it; if the lock refuses there too, a new worker session builds it and gets the first one's programs as text.
-  The worker has been compacted once.
+  At 01:54 UTC the lock refused the worker's own branch too, because its pull request is merged. So a new worker builds the second pull request: `session_01R7sWUJXA9MDxgTfrZvoThX` (`claude-opus-5-6`, `xhigh`) since 01:54 UTC,
+  on `claude/step-48-reading-a-file-move-2-of-3-2`; the first worker sends it its programs and tests as text and stays an hour for questions; the new one repeats every proof itself.
   Conditions: it tries the background reader first and stops if it does not work as read; it stops before one nudge passes 29,773, a script file is added, or the page passes 6,340 KB. It expects 40 to 55 older checks to need a line.
 
 ## What comes next
@@ -123,7 +124,7 @@ Handed over by `session_01R7sWUKkZaWXZGhYbZrJEDz`. What this page held before: `
 - In the checks: two blocks of the full walk red since pull request 103 through the walk's own helper (step 312); one check that had gone blind (`test_frame`), mended with step 310.
 - The page's weight grew unseen by 230 KB over stage 3 until an older check turned red; mended by step 310. The engine was first handed the whole shared name, which hid what it asks; found by its second worker and mended before its pull request.
 - The sixth coordinator's own, 1 January: it told the worker of step 48 to build its second pull request on a second branch, which the lock of one step a session refuses; the worker stopped and asked, about half an hour of its work had to be laid again.
-  A second pull request of one step comes from the worker's own branch, or from a new worker: the fifth coordinator's engine went the second way.
+  A second pull request of one step always comes from a NEW worker session on a branch of its own: the lock refuses the first worker every branch once its pull request is merged.
 - In this session, the coordinator's own: it paused workers clumsily on 30 December and told the owner one "looked stopped" from a stale time; it committed the status file several times while its shape check was red;
   on 31 December it pushed papers twice that were not ready (a plan's row a program could not read; papers without the newest `main`), about forty minutes lost; it told the owner the engine would add about 90 KB where it added 46, and corrected it;
   it read "three for now" as a wish to change `CLAUDE.md` and was corrected by him: "Do not change anything in CLAUDE.md."
