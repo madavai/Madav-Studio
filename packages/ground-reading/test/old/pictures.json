@@ -33,5 +33,8 @@
 [[{"name":"F.HTM","size":0},"none"],{"error":"This page holds no drawing."}],
 [[{"name":"f.htmlx","size":0},"none"],{"error":"This file is not an SVG drawing."}],
 [[{"name":"a.svg","size":0},"away"],{"error":"This page could not be read."}]
+],
+"no": [
+[["x"],{"error":"x"}]
 ]
 }
