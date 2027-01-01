@@ -40,7 +40,7 @@ The chain of sessions: the sixth is at depth 5 of 8, its workers at 6. A seventh
 ## Running
 
 One worker, `claude-opus-5-6` at `xhigh`, told to send its plan in ten lines and wait for the coordinator's word. It reports to the sixth coordinator.
-`main` is at `d6441ba` and these papers. No pull request is open, and no reviewer runs. The first of step 48's two pull requests is merged (150, `d6441ba`, the fourth merge of the sixth coordinator); its worker builds the second.
+`main` is at `d6441ba` and these papers. The first of step 48's two pull requests is merged (150, `d6441ba`, the fourth merge of the sixth coordinator). The second, 152, is in review.
 
 - Step 48, the second move of Reading a file, into `packages/ground-reading`: branch `claude/step-48-reading-a-file-move-2-of-3`, brief `docs/briefs/048-reading-a-file-move-2-of-3.md`.
   First worker `session_01R7sWUKsypPj4zMcDSVaFMS` since 31 December, 21:18 UTC (its part is merged; it builds nothing more); it sends its plan in ten lines first and waits for the coordinator's word.
@@ -54,7 +54,9 @@ One worker, `claude-opus-5-6` at `xhigh`, told to send its plan in ten lines and
   At 01:52 UTC the lock of one step a session (`tools/one-step.mjs`) refused the worker's commit on the branch ending in `-2`: nothing was committed or pushed, the cut stood in its folder alone. The coordinator's word at 01:53 UTC:
   the second part goes on the worker's OWN branch, with `main` taken in by a plain merge and no force, and the second pull request is opened from it; if the lock refuses there too, a new worker session builds it and gets the first one's programs as text.
   At 01:54 UTC the lock refused the worker's own branch too, because its pull request is merged. So a new worker builds the second pull request: `session_01R7sWUJXA9MDxgTfrZvoThX` (`claude-opus-5-6`, `xhigh`) since 01:54 UTC,
-  on `claude/step-48-reading-a-file-move-2-of-3-2`; the first worker sends it its programs and tests as text and stays an hour for questions; the new one repeats every proof itself.
+  on `claude/step-48-reading-a-file-move-2-of-3-2`; the first worker sent it its programs and tests as text and is archived; the new one laid the cut anew and repeated the proofs.
+  Pull request 152 reported built at 03:20 UTC on `56bd9a1`; its reviewer: `session_01R7sWUKxNjxc1124Gkr5GXf` (`claude-opus-5-6`, `xhigh`) since 03:21 UTC.
+  It says: 36 statements, `ingest.js` 1,879 to 1,592 lines; 119 script files; 6,330.2 KB; nudge 29,773; the mark `629365a865` to `520826b413`; two older checks red (`test_srctabs` 77, `test_budgets` 233: the reviewer looks closely at the second), six lines hold less.
   Conditions: it tries the background reader first and stops if it does not work as read; it stops before one nudge passes 29,773, a script file is added, or the page passes 6,340 KB. It expects 40 to 55 older checks to need a line.
 
 ## What comes next
