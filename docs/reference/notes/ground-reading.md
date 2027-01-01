@@ -230,3 +230,58 @@ Only what is new beside the two moves above. Rows 3 to 6; rows 1 and 2, the read
 ### The time it took
 
 About two hours in this session, 1 January 2027, by its clock. The cut stood, carried, after about ten minutes of work; the rest was the proof: the dice, the kept questions, two rounds of the 176 old programs, and the search for checks that hold less.
+
+## Move 3 of 3 (step 49), its second pull request: the reader of a presentation file
+
+Only what is new beside the moves above. Rows 1 and 2, the last of this part.
+
+### What moved, and what stays
+
+| Row | Moved | Stays in the old folder, and why | Goes with |
+|---|---|---|---|
+| **1**, `brand.js`, a slide as a drawing and as values, its movements, a cover or a closing with all it needs | By hand (`slideReader`, `src/brand-slide-read.ts` and the four files it makes) | The lines that make it and hand on nine of its names; the company's names, words and colours that need the page; `esc`, which a written cover asks too | Hand on (`scaleXml`, `graft`, `sameSize`), the cleaners (the emblem's rule, `drawing`, `filesRule`, `keptRules`), the shell (the rest) |
+| **2**, `deckread.js`, a whole presentation read once | By hand, whole (`presentationRead`, `src/deckread-presentation-read.ts` and the three files it stands on) | The lines that make it: what is asked of the page and of the canvas, and the colours | The canvas and Media |
+
+### Where the made scripts are, and what each holds now
+
+- **No script file and no name that begins with `cut` was added.** Each reader joined the made script its old file asks already: **`brand-names-words-colours.js` holds a company's names, words and colours and the reader of a slide**;
+  **`deckread-sentences-left-out.js` holds the sentences for what is left out and the reading of a whole presentation**. The names say half of it; the first lines of the two carried files say all.
+- So every check that loads `brand.js` or `deckread.js` by itself had the new lines already, and none needed a line to load them.
+- **The page has one reader of a slide, not two.** The second reader is handed what `brand.js` made (`core`, `unzip`) and brings in its types alone. A value brought in from `brand-*.ts` would put a second copy on the page, of about 60 KB. `test/slides-alone.test.ts` holds it.
+- Neither script is in a downloaded file: their tags have no `data-part`, and both files are `never`.
+
+### What the next one has to know
+
+- **A short name at the top of a file of a part changes scripts that have nothing to do with it.** `A`, `P`, `R` and `said` stood there at first, and five other made scripts came out with other names in them (`P2`), three of them files of the mark of the rules.
+  So nothing but the makers stands at the top of these files. After each `--write`, `git status` is to name only the made scripts of the step.
+- **For Hand on**: `graft` asks `PRES` of the reader (`READER.PRES`), and `esc`, which stands twice now, once in each. `graft` lays over a package what `one` gave; the two meet in that value alone.
+- **For the cleaners**: nothing of their stretch asks the reader.
+- **`Reader.prototype` is a door.** The second reader hangs nothing on it: it makes its own (`Object.create`) and answers `formMore`, `photoMore`, `fillMore`, `lineMore`, `seeMore`, `cellFill`, `cellMore`, `runMore` and `laid`, which give nothing here.
+- **What is asked of the canvas is handed in as it was asked**: what the old file took while it loaded (`fixed`, `n`, `DASHES`) as it is; the rest as a question, so a name that comes later is still found, and one that is missing is still missing.
+- **Colours without their sign.** The guard of the shape looks for the sign. The format writes a colour as six letters alone, and four places held some: the table of 14 named colours, white twice as a ground, the 12 colours of the plain theme given to a file that brings none, and an accent used twice for a chart.
+  All are handed in. The last one was found by the test, not by reading.
+- A key of a table can be a name of the page (`window`, a transition of the format): written with its quotes.
+
+### How it was proved
+
+- **Statements printed by one printer**: of what moved, 175 are the very same; 44 differ only by what is handed in or by a name the printer writes anew; two lines (the pause, the table of sentences) stay in the old file.
+- **Files taken apart.** The repository's 20 presentation files do not reach the rare lines: faults laid there were not seen. So their shapes, tables, charts and movements were taken out one by one, each put alone on a slide of a small file, and changed by the dice.
+  Lay a fault in a rare line first, and see whether the files you have find it.
+- **Kept questions chosen by breaking**, as in the moves before. What is worked out once, as a reader is made, is seen broken only when the reader is made anew for that break.
+- A date in a chart is `Date.UTC(1970, 0, 1) + n` now: 5.7 million numbers, also negative, very large, missing and no number, give the same day or the same text.
+
+### Which old checks need what
+
+- **None turned red.** Each check that loads one of the two old files by itself loads its made script before it since step 32, and the readers stand in those.
+- **Right, and holding less, until each read every `brand-*.ts` of `packages/ground-reading/src/` with the old file** (the reviewer's four lines, in this pull request): `tests/test_canvas.py` line 40 (a function of the canvas written a second time, the ribbon's drawings),
+  `tests/test_doors.py` line 52 (scripts searched for in place of the rule), `tests/test_theme.py` line 190 (rules that are gone), `tests/test_brand.py` line 101 (a shape read by its name). They ask the folder, not a list of names, so a file cut in two later is still read.
+- **A made script is no place for a pattern that wants one line.** `tests/test_brand.py` reads the made script already, and is blind all the same: it looks for two words on one line, and the bridge writes them on two.
+
+### Found on the way
+
+- **A chart whose point has a very large number makes the page stand still**, before this move too: with a point numbered 99,999,999 every row up to it is walked, about half a minute. Nothing of it was mended here. A cell of a table said to be as wide or as high does nothing of the kind.
+
+### The time it took
+
+About three hours in this session, 1 January 2027, by its clock. The draft was made and compared while the plan waited for its word, so both rows stood, carried, half an hour after it. The rest was the proof: small files for the rare lines, the kept questions, two rounds of the 176 old programs of 23 minutes each, and the checks that hold less.
+What would have been quicker: to look for the faults the repository's own files do not find before the long comparison, not after it.
