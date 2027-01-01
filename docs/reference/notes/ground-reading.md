@@ -76,7 +76,7 @@ Only what is new beside the first move above. One old file, `ingest.js`; the sec
 | What | Where it is now | Goes with |
 |---|---|---|
 | **The cells of a file** (text, web page, JSON, workbook), **what a cell means** (figures, units, money, months, days, how it shows), **a table as a record** (`anyRead` and what it asks): 291 of the old file's 491 names | `packages/ground-reading/src/ingest-cells.ts`, `ingest-figures.ts`, `ingest-tables.ts`, made by `fileReader` (`ingest.ts`). The made script is `ingest-file-plain-values.js` | |
-| **Reading in parts, the queue, the reader beside the page**, and **what starts every reading**: `mapped`, `JOBS`, `job`, `cellNames`, which stand among the fixed readers and which every reading runs through | Still `ingest.js`, every line as it was | This step's second pull request |
+| **Reading in parts, the queue, the reader beside the page**, and **what starts every reading**: `mapped`, `JOBS`, `job`, `cellNames`, which stand among the fixed readers and which every reading runs through | `packages/ground-reading/src/ingest.ts` | Moved with this step's second pull request, below |
 | **A record: a newer file, rows added, a kind changed, another table counted** | Still `ingest.js` | Step 59, row 7 |
 | **The browser's store, unsaved typing** | Still `ingest.js` | Step 50, row 9 |
 | **Five fixed readers**, and **`front`** (front page totals), which only counts what one of them read and which nobody asks for | Still `ingest.js` | Left behind (decision 22) |
@@ -126,3 +126,24 @@ Each stands once, in this part; the old file reads it back (`has = READS.has`). 
 
 About three hours in one session, 31 December 2026, by the clock of the commits. The three files stood, carried and compared, after half an hour. The rest was the kept questions and one round of old checks after another.
 What would have been quicker: one round at a time. Three at once made each three times as slow, and four checks had to be run again alone.
+
+## Move 2 of 3 (step 48), its second pull request: reading in parts and the background
+
+Only what is new beside the first pull request above.
+
+### What moved, and what stays
+
+| What | Where it is now |
+|---|---|
+| **Reading in parts, the queue, Cancel, the reader beside the page, what starts every reading** (`run` to `stop`; `mapped`, `JOBS`, `job`, `cellNames`): 36 of the old file's statements | `packages/ground-reading/src/ingest.ts`, one closed function, `readings`. The made script is the same one, `ingest-file-plain-values.js`: no script file is added and no name of the bridge changes |
+| **What is the page's**: the worker and its address, the clock, who listens, the page's ledger (`ruledDid`, `didPart`) | `ingest.js`, in what it hands to `fileReader`. The bridge's list knows `ledger.done.cellRule` and `cellAsk` as offered by `ingest.js`, so `ruledDid` stays there |
+| **The five lines only the worker runs** (`onmessage`, `postMessage`) | `ingest.js`. They take their work from `READS.serve(post, now)` |
+
+What is left of `ingest.js` (1,592 lines) is no piece of this part any more: values (step 59), the store (step 50), the five fixed readers with `front` (left behind), and the object that hangs the names.
+
+### What the next one has to know
+
+- **The worker's text is made by the page** (`worker.text`): both scripts of the tag, with the company's words before them. Whoever takes the last stretch out of `ingest.js` has to leave a script in the tag `shell-ingest` that makes the reader and runs the five lines, or the worker never says that it is ready and the page reads by itself, without a word.
+- **A reader made for a test hands in the page's things too**: `test/the-page.ts` has a worker, a clock and addresses without a browser. Its clock stands still until a test winds it.
+- **`STOP`, `CACHE`, `W`, `LINE` and the others are one reader's**: two readers made in one page would each have a line and a worker of their own. The app makes one.
+- **The two ways of reading are two sets of lines** (`delimited` and `lines`, `decode` and `textParts`, the workbook whole and `xlsxParts`): a rule changed in one is changed in both. `old-studio/tools/check-parts.mjs` holds them together.

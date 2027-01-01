@@ -63,6 +63,11 @@ test('where the page asks for none, no reader stands beside it', async () => {
   const P = page(fileReader, undefined, 'works'); P.ingest.worker = false; assert.equal((await P.ingest.any('a.csv', blob(TOWNS))).data.rows.length, 3); assert.equal(P.ingest.where(), 'page'); assert.deepEqual(P.log, []);
 });
 
+test('a reader beside the page that stops before it is ready is let go at once, and the page reads by itself from then on', async () => {
+  const P = page(fileReader, undefined, 'refused'); for (const n of [3, 4]) { assert.equal((await P.ingest.any('a.csv', blob(n === 3 ? TOWNS : `${TOWNS}Kiel,2\n`))).data.rows.length, n); assert.equal(P.ingest.where(), 'page'); }
+  assert.deepEqual(P.log, ['made text/javascript', 'ended', 'dropped blob:1'], 'none is started for the second file'); assert.deepEqual(P.wind(5000), [], 'nobody waits the five seconds');
+});
+
 test('a text of more than two million signs read on the page is counted, one beside it is not', async () => {
   const large = `Town,Cost\n${'"Oslo, by the sea and far from it",5\n'.repeat(60000)}`, count = async (beside: string, src: Any) => { const P = page(fileReader, undefined, beside); await P.ingest.tables('a.csv', src); await P.ingest.any('a.csv', src, { count: true }); return P.ledger.done.readHere || 0; };
   assert.ok(large.length > 2097152); assert.deepEqual([await count('', blob(large)), await count('', new TextEncoder().encode(large)), await count('works', blob(large)), await count('', blob(TOWNS))], [1, 1, 0, 0]);

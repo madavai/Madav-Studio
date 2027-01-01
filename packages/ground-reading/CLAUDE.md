@@ -2,7 +2,8 @@
 
 What this part does: reads what comes in from outside into plain values: a file, or what was copied from another program. It holds six readers today:
 
-- any file of figures (a workbook, a text with any delimiter, a web page, a list in JSON) read into plain values (`src/ingest.ts`), in three files that ask each other:
+- any file of figures (a workbook, a text with any delimiter, a web page, a list in JSON) read into plain values, in four files that ask each other:
+  how a reading goes (`src/ingest.ts`: whole or a piece at a time, on the page or beside it, one after the other, told and stopped),
   its cells (`src/ingest-cells.ts`), what a cell means (`src/ingest-figures.ts`), a table of it as a record (`src/ingest-tables.ts`);
 - a drawing file read into outlines (`src/forms-drawing-file-read.ts`);
 - cells copied from a spreadsheet, as a table with its look (`src/tabletools-pasted-cells.ts`);
@@ -18,9 +19,12 @@ What holds for it:
 - The one formula engine and the sheet's rules stand in other parts of the ground: they are handed in by name (each file's `…Ask` type), never brought in. There is no second reader of a formula here.
 - A formula that cannot be said exactly as its file meant it keeps the file's figure and says why. Never one that looks right and means another row.
 - Each reader is a function that is handed what it asks and gives its rules; a page makes one of each. Two remember something between two calls: `workbookLanguage` the names of the
-  months and days; `fileReader` what a cell's words were found to mean while one file is read (`forgetCells` lets it go), and the sheet it read last (`bestT`).
+  months and days; `fileReader` what a cell's words were found to mean while one file is read (`forgetCells` lets it go), the sheet it read last (`bestT`),
+  the tables of the file it read last in parts, for two minutes, the readings that wait for their turn, and the worker it started.
 - While it looks for a workbook's language it answers for the other sheets itself (`at.host`), and puts back who answered before, also when it stops with an error.
-- `fileReader` is made twice in the app: by the page, and by the reader beside the page (a worker), which starts from the text of the same script and has no page round it. So nothing may stand in it that only a page has.
+- `fileReader` is made twice in the app: by the page, and by the reader beside the page (a worker), which starts from the text of the same script and has no page round it. So nothing may stand in it that only a page has:
+  the worker and its address, the clock, who listens and the page's ledger are handed in (`ReaderAsk`), and a worker answers through `serve`.
+- A file read in parts gives the very tables it gives read whole, whatever the size of a piece: a rule of cells changed in one way of reading is changed in both (`delimited` and `lines`, `decode` and `textParts`, the workbook in `ingest-cells.ts` and `xlsxParts`).
 - Its rules have a twin in the page builder (`old-studio/engine/ingest/table.py`): a rule changed here is changed there too. A change here is another mark of the rules (`RULED`).
 - No answer changes without the owner: `test/` holds what the old Studio answered, value by value.
 - Its checks: `node --test "packages/ground-reading/test/*.test.ts"`

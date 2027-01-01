@@ -14,7 +14,7 @@ export const Still = function (this: unknown, ...a: number[]): Date { return a.l
 Object.assign(Still, { UTC: Date.UTC, parse: Date.parse, now: () => Date.UTC(2026, 11, 31, 12) });
 
 // Beside the page, without a browser: a worker is the same script run once more where there is no page, and what it is sent and says goes round by the next turn of the clock.
-// `beside`: how it goes there: `works`; `mute`, it never says it is ready; `breaks`, it stops at its first file; `throws`, none can be started. Left out: this page has no such thing.
+// `beside`: how it goes there: `works`; `mute`, it never says it is ready; `refused`, it stops before it is; `breaks`, it stops at its first file; `throws`, none can be started. Left out: this page has no such thing.
 // A clock longer than a moment stands still until a test winds it (`P.wind()`, or those of one length alone), and what the page counts of its work stands in `P.ledger.done`.
 export function page(reader: Reader | null, ingest: string = old('ingest.js'), beside = ''): Any {
   const P: Any = {
@@ -29,7 +29,7 @@ export function page(reader: Reader | null, ingest: string = old('ingest.js'), b
   class Beside {
     onmessage: Any; onerror: Any; off = false; hears: Any;
     constructor() {
-      if (beside === 'throws') throw new Error('no worker here');
+      if (beside === 'throws') throw new Error('no worker here'); if (beside === 'refused') { setTimeout(() => this.onerror({ message: 'refused' }), 0); return; }
       const W: Any = { company: P.company, words: P.words }; if (reader) W.cutIngestFilePlainValues = { fileReader: reader }; log.push('started');
       const says = (m: Any) => { setTimeout(() => { if (!this.off && !(beside === 'mute')) this.onmessage({ data: m }); }, 0); };
       this.hears = new Function('PORTAL', 'window', 'Date', 'document', 'importScripts', 'postMessage', 'onmessage', 'setTimeout', 'clearTimeout', `${ingest}\n;return onmessage;`)(W, undefined, Still, undefined, () => 0, says, null, later, never);
