@@ -27,7 +27,7 @@ test('the same choice again goes to the front; another value of a figure takes t
 });
 test('twenty-four are kept, and past them the newest of each kind', () => {
   const list: LookUsed[] = Array.from({ length: 23 }, (_, i) => ['f.c', `c${i}`]); assert.equal(made([...list, ['f.c', 'last']]).lately(['f.hl', 'x']).length, 24, 'the twenty-fifth of a kind that stands before is gone');
-  assert.deepEqual(made([...list, ['cs', 'a'], ['cs', 'b'], ['bd', 'c']]).lately(['f.hl', 'x']).slice(23), [['f.c', 'c22'], ['cs', 'a'], ['bd', 'c']]); const now = made(list); now.lately(['f.hl', 'x']); assert.equal(JSON.parse(now.text()!).length, 24); assert.equal(now.lately(['cs', 'a']).length, 24);
+  assert.deepEqual(made([...list, ['cs', 'a'], ['cs', 'b'], ['bd', 'c']]).lately(['f.hl', 'x']).slice(23), [['f.c', 'c22'], ['cs', 'a'], ['bd', 'c']]); assert.equal(made([...list, ['f.hl', 'old']]).lately(['f.hl', 'x']).length, 24, 'nor one of the kind chosen now'); const now = made(list); now.lately(['f.hl', 'x']); assert.equal(JSON.parse(now.text()!).length, 24); assert.equal(now.lately(['cs', 'a']).length, 24);
 });
 test('a store that is full, or refused, loses nothing of what was chosen now, and stops nothing', () => {
   const full = made([['f.b', 1]]); full.page.mode = 'full'; assert.deepEqual(full.lately(['cs', 'a']), [['cs', 'a'], ['f.b', 1]]); assert.equal(full.text(), '[["f.b",1]]', 'what was kept stays as it was');

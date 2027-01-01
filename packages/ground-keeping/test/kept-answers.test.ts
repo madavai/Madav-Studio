@@ -29,6 +29,11 @@ test('an answer is kept under the name of its lines and its filters, in one reco
   const two = page(b); two.K.load('kpi', 'kpi:x'); assert.equal(two.K.get('kpi:x', 'count'), undefined, 'not before it has been read'); await quiet(); assert.deepEqual(two.K.get('kpi:x|north', 'sum'), { v1: { a: 1 } }); assert.equal(two.K.get('kpi:x', 'count'), 0); assert.equal(two.K.get('kpi:x', 'other'), undefined); assert.equal(two.K.get('kpi:y', 'count'), undefined);
   assert.deepEqual(two.K.state('kpi'), { ready: true, n: 2 }); assert.equal(two.K.state('none'), null); assert.equal(two.waits.length, 0, 'what was read is not written again');
 });
+test('only the block that has a new answer is written, and each time anew', async () => {
+  const b = new Browser(), p = page(b); await quiet(); p.K.load('one', 'r1'); p.K.load('two', 'r2'); p.K.load('bare', ''); await quiet(); p.K.put('r2|f', 's', 2); await p.go(); assert.deepEqual(rows(b), { two: { root: 'r2', a: { 'r2|f\u0002s': 2 } } }); assert.equal(p.K.get('r1|f', 's'), undefined);
+  b.log.length = 0; p.K.put('r1', 's', 1); assert.equal(p.waits.length, 1, 'a second writing has its own wait'); await p.go(); assert.deepEqual(b.log, ['open portal.answers a', 'readwrite', 'put one {"root":"r1","a":{"r1\\u0002s":1}}', 'close portal.answers']);
+  p.K.put('|f', 's', null); p.K.put('|f', 't', { v1: null, cell: 'x' }); await p.go(); assert.deepEqual(rows(b).bare, { root: '', a: { '|f\u0002s': null, '|f\u0002t': { v1: null, cell: 'x' } } }, 'a name that is its filters alone, and an answer that is nothing');
+});
 test('a record under another name of lines is not believed, and is replaced', async () => {
   const b = laid({ kpi: { root: 'kpi:old', a: { 'kpi:new\u0002s': 9 } } }), p = page(b); p.K.load('kpi', 'kpi:new'); await quiet(); assert.equal(p.K.get('kpi:new', 's'), undefined); p.K.put('kpi:new', 's', 1); await p.go(); assert.deepEqual(rows(b), { kpi: { root: 'kpi:new', a: { 'kpi:new\u0002s': 1 } } });
   for (const odd of [null, 'x', { root: 'kpi:new' }, { root: 'kpi:new', a: 'x' }]) { const q = page(laid({ kpi: odd })); q.K.load('kpi', 'kpi:new'); await quiet(); assert.deepEqual(q.K.state('kpi'), { ready: true, n: 0 }); }
@@ -52,7 +57,7 @@ test('the engine\'s code: both scripts, one of them, or none', () => {
   const at = (tags: Record<string, string>): string => page(new Browser(), { text: (id) => tags[id] ?? null }).K.lines('p', 'm').slice(4); assert.equal(at({ 'view-lib-kpi': 'text of it' }), '1b3rcu719cq4c8-b'); assert.equal(at({}), '0'); assert.equal(at({ 'shell-exact': '' }), '1jiw9c14v5xa2-1', 'a script without a text is not none'); let asked = 0; const p = page(new Browser(), { text: () => { asked += 1; return 'a'; } }); p.K.lines('p', 'm'); p.K.lines('q', 'm'); assert.equal(asked, 2, 'asked once');
 });
 test('the record of a page that is gone is let go, once a visit; the last readings and what is in hand stay', async () => {
-  const b = laid({ 'page-ab12': { root: 'a', a: {} }, 'page-gone': { root: 'b', a: {} }, kpi: { root: 'c', a: {} }, [LAST]: { p: {} } }), p = page(b); await quiet(); p.K.load('kpi', 'c'); p.K.lines('page-new1', 'm'); await p.go(); assert.deepEqual(Object.keys(rows(b)).sort(), ['kpi', LAST, 'page-ab12'].sort());
+  const b = laid({ 'page-ab12': { root: 'a', a: {} }, 'page-gone': { root: 'b', a: {} }, kpi: { root: 'c', a: {} }, [LAST]: { p: {} } }), p = page(b); await quiet(); p.K.load('kpi', 'c'); p.K.lines('page-new1', 'm'); await p.go(); assert.equal(b.log.filter((l) => l === 'readwrite').length, 1); assert.deepEqual(Object.keys(rows(b)).sort(), ['kpi', LAST, 'page-ab12'].sort());
   const c = laid({ 'page-gone': { root: 'b', a: {} } }), q = page(c, { pages: () => { throw new Error('not yet'); } }); q.K.lines('page-new1', 'm'); await q.go(); assert.deepEqual(Object.keys(rows(c)), ['page-gone'], 'where the pages cannot be asked nothing goes');
 });
 test('the last readings: one record, last-readings, each page\'s key, cleaned as it is read and as it is kept', async () => {
@@ -62,14 +67,14 @@ test('the last readings: one record, last-readings, each page\'s key, cleaned as
 });
 test('two hundred readings, the ones written last', async () => {
   const many = (n: number, at = 0): Raw => Object.fromEntries(Array.from({ length: n }, (_, i) => [`p${i + at}`, { rem: 'k' }])), b = laid({ [LAST]: { p: many(205) } }), p = page(b); await quiet(); assert.equal(p.K.readState().n, 200); assert.equal(p.K.reading('p4'), null); assert.ok(p.K.reading('p5'));
-  p.K.read('p5', { rem: 'k9' }); p.K.read('new', { rem: 'k' }); assert.equal(p.K.readState().n, 200); assert.equal(p.K.reading('p6'), null, 'the oldest goes'); assert.ok(p.K.reading('p5'), 'one written again is the newest');
+  const few = page(laid({ [LAST]: { p: many(150) } })); await quiet(); few.K.read('new', { rem: 'k' }); assert.equal(few.K.readState().n, 151); p.K.read('p5', { rem: 'k9' }); p.K.read('new', { rem: 'k' }); assert.equal(p.K.readState().n, 200); assert.equal(p.K.reading('p6'), null, 'the oldest goes'); assert.ok(p.K.reading('p5'), 'one written again is the newest');
 });
 test('a reading kept before the database has answered waits for it, and stands before what was there', async () => {
   const b = laid({ [LAST]: { p: { 'page-a': { rem: 'old' }, 'page-b': { rem: 'k' } } } }), p = page(b); p.K.read('page-a', { rem: 'new' }); assert.equal(p.waits.length, 0); await quiet(); assert.deepEqual(p.waits.map((w) => w[1]), [1500]); await p.go(); assert.deepEqual(rows(b)[LAST], { p: { 'page-a': { rem: 'new' }, 'page-b': { rem: 'k' } } });
 });
 test('no database, one that cannot be begun, one that fails, one that is full: nothing is said, and everything is worked out as before', async () => {
   for (const how of ['none', 'stuck', 'fails', 'full'] as const) {
-    const b = new Browser(); if (how === 'full') b.room = 0; else b[how] = true; const p = page(b); await quiet(); p.K.load('kpi', 'r'); await quiet(); assert.deepEqual(p.K.state('kpi'), { ready: true, n: 0 }, how); p.K.put('r', 's', 5); p.K.read('page-a', { rem: 'k' }); p.K.lines('page-a', 'm'); await p.go(); assert.equal(p.K.get('r', 's'), 5, `${how}: the visit has it`); assert.deepEqual(p.K.reading('page-a'), { rem: 'k' }); assert.deepEqual(rows(b), {});
+    const b = new Browser(); if (how === 'full') b.room = 0; else b[how] = true; const p = page(b); await quiet(); assert.deepEqual(p.K.readState(), { ready: true, n: 0 }, how); p.K.load('kpi', 'r'); await quiet(); assert.deepEqual(p.K.state('kpi'), { ready: true, n: 0 }, how); p.K.put('r', 's', 5); p.K.read('page-a', { rem: 'k' }); p.K.lines('page-a', 'm'); await p.go(); assert.equal(p.K.get('r', 's'), 5, `${how}: the visit has it`); assert.deepEqual(p.K.reading('page-a'), { rem: 'k' }); assert.deepEqual(rows(b), {});
     assert.equal(b.log.filter((l) => l.startsWith('close')).length >= (how === 'none' ? 0 : 5), true, `${how}: what was opened is closed`);
   }
 });

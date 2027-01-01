@@ -30,11 +30,11 @@ test('the order of the parts: the rows, the groupings by their place, the cells 
 test('how many rows a piece holds: 1,250,000 cells, never more than 100,000 rows, never under one', () => {
   const at = (cols: number, rows: number, o: Raw = {}): number[] => sizes(source({ cols: many(cols, 'c'), rows: many(rows, [1]), ...o }));
   assert.deepEqual(at(12, 100000), [100000]); assert.deepEqual(at(12, 100001), [100000, 1]); assert.deepEqual(at(13, 100000), [96153, 3847]); assert.deepEqual(at(50, 50001), [25000, 25000, 1]); assert.deepEqual(at(0, 100001), [100000, 1]);
-  assert.deepEqual(at(1250001, 2), [1, 1], 'a row wider than a piece is a piece'); assert.deepEqual(sizes(source({ rows: many(25001, many(50, 1)) })), [25000, 1], 'without a list of columns the first row says how wide it is'); assert.deepEqual(sizes(source({ rows: [null, 1] })), [2]);
+  assert.deepEqual(at(138889, 9), [8, 1], 'nine such rows are one cell too many'); assert.deepEqual(at(1250001, 2), [1, 1], 'a row wider than a piece is a piece'); assert.deepEqual(sizes(source({ rows: many(25001, many(50, 1)) })), [25000, 1], 'without a list of columns the first row says how wide it is'); assert.deepEqual(sizes(source({ rows: [null, 1] })), [2]);
 });
 test('the cells as typed by the widest of their first fifty rows, a sheet\'s by a quarter of it', () => {
   const at = (typed: Raw[]): number[] => sizes(source({ cols: ['a'], rows: [[1]], typed })).slice(1), sheet = (rows: Raw[]): number[] => sizes(source({ cols: ['a'], rows: [[1]], sheet: { rows } })).slice(1), wide = many(500000, 1);
-  assert.deepEqual(at([wide, [], []]), [2, 1]); assert.deepEqual(at([...many(49, []), wide]), many(25, 2)); assert.deepEqual(at([...many(50, []), wide]), [51], 'the fifty-first is not looked at'); assert.deepEqual(at(['a', 'b']), [2]);
+  assert.deepEqual(at([wide, [], []]), [2, 1]); assert.deepEqual(at([...many(49, []), wide]), many(25, 2)); assert.deepEqual(at([...many(50, []), wide]), [51], 'the fifty-first is not looked at'); assert.deepEqual(at(many(625001, 'a')), [625001], 'a row that is no list is one cell');
   assert.deepEqual(sheet([many(200000, 1), [], []]), [1, 1, 1]); assert.deepEqual(sheet([many(156250, 1), [], []]), [2, 1]); assert.deepEqual(sheet([many(400000, 1), []]), [1, 1]); assert.deepEqual(at([many(1250001, 1), []]), [1, 1]);
 });
 test('a list of a sheet and of the words is cut past 25,000, in pieces of 100,000', () => {
@@ -45,6 +45,9 @@ test('a list of a sheet and of the words is cut past 25,000, in pieces of 100,00
 test('a record that has no rows, or is kept as one value, is its own head and whole as it is', () => {
   for (const r of [null, 'x', { id: 'a' }, { data: null }, { data: 'x' }, source({ rows: [] }), source({ of: 'x', typed: [[1]] }), source({ rows: 'x' })]) { const c = S.cut(r); assert.equal(c.head, r); assert.deepEqual(c.parts, []); assert.equal(S.pieces(r), 0); assert.equal(S.whole(r, [[1]]), r); assert.deepEqual(S.bulk(r), []); }
   const old = source({ rows: [[1]], cols: ['a'] }); assert.equal(S.whole(old, []), old); assert.equal(S.pieces(old), 0);
+});
+test('a record with nothing where a list could be is cut and put together as it is', () => {
+  for (const no of [null, undefined, 0, 'x', ['a']]) { const r = source({ cols: ['a'], rows: [[1], [2]], dims: no, typed: no, sheet: no, words: no, made: no }), c = S.cut(r); if (no && typeof no === 'object') { delete r.data.typed; delete c.head.data.typed; c.parts.splice(1); } assert.deepEqual(c.parts, [[[1], [2]]], String(no)); assert.equal(S.pieces(c.head), 1); assert.deepEqual(S.whole(c.head, c.parts).data.rows, [[1], [2]]); assert.equal(S.whole(c.head, c.parts).data.dims, no); }
 });
 test('what is no cut stands as it is: a list, a text, half a mark', () => {
   for (const v of [null, undefined, 0, 'x', [], { n: 1 }, { parts: 1 }, { n: -1, parts: 1 }, { n: 1, parts: -1 }, {}]) assert.equal(S.isCut(v), false, text(v)); for (const v of [{ n: 0, parts: 0 }, { n: 5, parts: 1, v: 'x' }]) assert.equal(S.isCut(v), true);
