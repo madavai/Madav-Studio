@@ -110,7 +110,7 @@ class Function(unittest.TestCase):
         fn = (ROOT / "functions" / "api" / "assist.js").read_text(encoding="utf-8")
         self.assertIn("env.ANTHROPIC_API_KEY", fn)
         self.assertNotRegex(fn, r"sk-ant-[A-Za-z0-9]")
-        for path in ("assist.js", "shell.js", "assistant.json"):
+        for path in ("assist.js", "keeping-app-alone.js", "../../packages/ground-keeping/src/assist-talk-kept.ts", "shell.js", "assistant.json"):
             self.assertNotIn("ANTHROPIC_API_KEY", parts.read(path), path)
 
 

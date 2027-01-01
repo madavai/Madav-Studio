@@ -64,7 +64,7 @@ class Drive(unittest.TestCase):
         self.assertIn("drive.js", read("templates", "shell", "parts.txt"))
         self.assertIn("/*@include drive.js*/", read("templates", "shell.html"))
         for word in ("document.", "fetch(", "localStorage", "window.open"):
-            self.assertNotIn(word, read("templates", "drive.js").replace("officedocument.", ""), word)
+            self.assertNotIn(word, (read("templates", "drive.js") + read("templates", "drive-saved-copy-parts.js") + read("..", "packages", "ground-keeping", "src", "drive-saved-copy-parts.ts")).replace("officedocument.", ""), word)
 
     def test_the_work_is_kept_in_the_drive_by_the_rules(self):
         # step DS1 (observation 154): the shell's part asks PORTAL.drive.keep for what is saved, when, newer or not and the words;

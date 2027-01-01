@@ -13,7 +13,7 @@
 //   read() -> the basket of this browser;  keep(b) (tells `portal:basket`);  count(), holds(piece): the same, asked cheaply at every drawing
 (function () {
   var P = (window.PORTAL = window.PORTAL || {});
-  var KEY = "portal.basket", MAX = 40;
+  var MAX = 40;
   function text(v, n) { return String(v == null ? "" : v).replace(/[\u0000-\u001f<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, n); }
   function okKey(k) { return /^[a-z0-9][a-z0-9-]{0,60}$/.test(String(k || "")); }
   function one(p) {
@@ -51,22 +51,7 @@
     if (q.std) { o.std = q.std; if (q.name) o.name = q.name; } else { o.kpi = q.kpi; if (q.kpi.size && /^w(3|4|5|6|8|9|12)$/.test(String(q.kpi.size))) o.size = q.kpi.size; delete o.kpi.size; }
     return o;
   }
-  // read once and kept until what is kept changes (a tile asks at every drawing: the common case, an empty basket, costs one look)
-  var RAW = null, HELD = null, SIGS = null;
-  function read() {
-    var raw = ""; try { raw = localStorage.getItem(KEY) || ""; } catch (e) { raw = ""; }
-    if (raw === RAW && HELD) return { list: HELD.list.slice(), keep: HELD.keep };
-    try { HELD = clean(raw ? JSON.parse(raw) : null); } catch (e) { HELD = clean(null); }
-    RAW = raw; SIGS = {}; HELD.list.forEach(function (x) { SIGS[sig(x)] = 1; });
-    return { list: HELD.list.slice(), keep: HELD.keep };
-  }
-  function count() { var raw = ""; try { raw = localStorage.getItem(KEY) || ""; } catch (e) { raw = ""; } if (!raw) return 0; if (raw !== RAW || !HELD) read(); return HELD.list.length; }
-  function holds(p) { if (!count()) return false; var q = one(p); return !!q && !!SIGS[sig(q)]; }
-  function keep(b) {
-    var c = clean(b);
-    try { if (c.list.length || c.keep) localStorage.setItem(KEY, JSON.stringify(c)); else localStorage.removeItem(KEY); } catch (e) { return false; }
-    try { document.dispatchEvent(new CustomEvent("portal:basket")); } catch (e) {}
-    return true;
-  }
-  P.collect = { KEY: KEY, MAX: MAX, clean: clean, count: count, holds: holds, has: has, add: add, drop: drop, empty: empty, keeping: keeping, pages: pages, says: says, tile: tile, read: read, keep: keep };
+  // what is kept, read once and held until it changes: packages/ground-keeping, collect-read-kept.ts. The browser's small store is asked for each time, and the page is told here
+  var KEPT = P.cutKeepingAppAlone.basketKept({ small: function () { return localStorage; }, clean: clean, one: one, sig: sig, told: function () { document.dispatchEvent(new CustomEvent("portal:basket")); } });
+  P.collect = { KEY: KEPT.KEY, MAX: MAX, clean: clean, count: KEPT.count, holds: KEPT.holds, has: has, add: add, drop: drop, empty: empty, keeping: keeping, pages: pages, says: says, tile: tile, read: KEPT.read, keep: KEPT.keep };
 })();

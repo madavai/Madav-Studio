@@ -30,7 +30,7 @@ class InPlace(unittest.TestCase):
 
     def test_every_place_asks_it(self):
         for f, n in PLACES.items():
-            self.assertEqual(len(re.findall(r"\binplace\.(?:edit|field)\(", read("templates", *f.split("/")))), n, f)
+            self.assertEqual(len(re.findall(r"\binplace\.(?:edit|field)\(", read("templates", *f.split("/")) + (read("templates", "keeping-app-alone.js") if f == "icons.js" else ""))), n, f)
 
     def test_what_was_there_is_gone(self):
         self.assertNotIn("fa-typing", read("templates", "views", "home.js") + read("templates", "styles", "portal.css"))

@@ -39,8 +39,11 @@ class Ideas(unittest.TestCase):
     def test_the_page_carries_them_and_the_screens_ask_them(self):
         self.assertIn('<script id="shell-ideas">\n/*@include ideas.js*/', read("templates", "shell.html"))
         box = read("templates", "ideabox.js")
-        for ask in ("P.ideas.top(", "P.ideas.find(", "P.ideas.meet(", "P.ideas.mark(", "P.ideas.cleanKept("):
+        for ask in ("P.ideas.top(", "P.ideas.find(", "meet: P.ideas.meet,", "mark: P.ideas.mark,", "cleanKept: P.ideas.cleanKept,"):
             self.assertIn(ask, box, ask)
+        kept = read("..", "packages", "ground-keeping", "src", "ideabox-kept-this-device.ts")
+        for ask in ("ask.rules.meet(", "ask.rules.mark(", "ask.rules.cleanKept("):
+            self.assertIn(ask, kept, ask)
         heads = read("templates", "views", "lib", "widgets", "heads.js")
         self.assertIn("PORTAL.ideas.forThing(", heads)              # a tile's chart ideas as a slide's chart's (step AF-I, audit AU3 F7)
         self.assertNotIn("PORTAL.ideas.forTile(", heads)

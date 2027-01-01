@@ -158,8 +158,10 @@ REFUSED = (
     "views/lib/kpihost-words.js",
     "views/lib/kpihost.js",
     "workspace.js",                    # the shared store, a drive, what is kept
+    "drive-saved-copy-parts.js",
     "drive.js",
     "history.js",
+    "keeping-app-alone.js",            # what the app alone keeps on this device: the talk, the basket, icons of one's own, ideas looked at
     "assist.js",                       # the assistant
     "assistant.json",
     "ideabox.js",
