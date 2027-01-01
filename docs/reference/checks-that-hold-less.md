@@ -72,6 +72,7 @@ Named before as holding less, and looked at again on 31 December 2026:
 | `check-cells.mjs` | 43, whole since its second cut | planted |
 | `test_canvas.py` line 43, `test_cells.py` lines 125 and 131, `test_keptorder.py`, `test_merged.py`, `test_twice.py`, for the table's rules | 43, whole since its third cut | planted |
 | `test_blocks.py`, `check-dive.mjs` | 38 | planted |
+| `test_drive.py`, `test_sendto.py`, `test_slice.py`, `test_assist.py`, `test_cells.py` line 63, `test_away.py`, `test_menu.py`, `test_inplace.py`, `test_rails.py` line 98, `check-drive.mjs`, `check-ownforms.mjs`, `check-grid.mjs`, for what left with Keeping | 50, whole in the same pull request | planted; `test_slice.py` read |
 | `test_cards.py`, `test_dsteps.py`, `test_eyes.py`, `test_frame.py`, `test_optrows.py` (line 39 too, the old list of a chart's forms), `test_rails.py`, `test_slice.py`, `test_tables.py`, `test_tabs.py`, `test_ticks.py`, `check-history.mjs`, for what left the chart's engine | 41, whole since step 42 | planted |
 | `check-exact.mjs` | 31 | planted: for the lines of step 31; for step 34 see below |
 | `test_names.py` | 37 | planted: it reads every file of `packages/*/src/` |
