@@ -120,7 +120,7 @@
     "cutSendtoOldMoved": {"offers":[],"moved":["sendto-old-moved.js"],"asks":["sendto.js"]},
     "cutSheetJoinedSource": {"offers":[],"moved":["views/lib/sheet-joined-source.js"],"asks":["views/sheet.js"]},
     "cutSheetfaceColumnFormulaWorked": {"offers":[],"moved":["sheetface-column-formula-worked.js"],"asks":["sheetface.js"]},
-    "cutShellKeepingRules": {"offers":[],"moved":["shell-keeping-rules.js"],"asks":["shell/documents.js","shell/drive.js","shell/settings.js","shell/shared.js","shell/themes.js","shell/views.js"]},
+    "cutShellKeepingRules": {"offers":[],"moved":["shell-keeping-rules.js"],"asks":["shell/documents.js","shell/drive.js","shell/settings.js","shell/shared.js","shell/slides.js","shell/themes.js","shell/views.js"]},
     "cutShellSpeakRules": {"offers":[],"moved":["shell-speak-rules.js"],"asks":["shell/speak.js"]},
     "cutSketchStrokesRead": {"offers":[],"moved":["sketch-strokes-read.js"],"asks":["sketch.js"]},
     "cutSortcardOrderBegunLaid": {"offers":[],"moved":["sortcard-order-begun-laid.js"],"asks":["sortcard.js"]},

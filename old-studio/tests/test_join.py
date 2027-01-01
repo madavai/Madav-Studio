@@ -6,6 +6,8 @@ import re
 import subprocess
 import unittest
 
+from tests import moved
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
@@ -25,7 +27,9 @@ class Join(unittest.TestCase):
         parts = {n: text("templates", "shell", n) for n in ("slides.js", "decks.js", "speak.js", "speak.for-process-presentation.js")}
         for name, key in (("slides.js", "SL_KEY"), ("decks.js", "DK_KEY"), ("speak.for-process-presentation.js", "NT_KEY"), ("speak.for-process-presentation.js", "ST_KEY")):
             self.assertIn("TABS.keep(%s)" % key, parts[name], "what every tab holds is kept through the one rule PORTAL.join.tabs")
-            self.assertNotIn("setItem(%s" % key, "".join(parts.values()), "and written nowhere else")
+            self.assertNotIn("setItem(%s" % key, "".join(parts.values()) + moved.left(), "and written nowhere else")
+        for n in ("slides-database-read-written.ts", "slides-two-tabs-joined.ts"):
+            self.assertNotIn(".setItem(", text("..", "packages", "ground-keeping", "src", n), "nor by a rule that left slides.js, under whatever word it is handed the store")
         self.assertIn("TABS.over(k9, String(arguments[1]), old9)", parts["slides.js"], "a kept list written by another way (Restore) is told as a change of its own")
         for part, name in ((("editor", "screen.js"), "paintDeck"), (("views", "home.js"), "drawnBy")):
             self.assertRegex(text("templates", *part), name + r"[\s\S]{0,260}inplace\.wait\(", "a name in hand is never drawn over")

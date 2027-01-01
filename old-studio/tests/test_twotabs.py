@@ -5,6 +5,7 @@ import re
 import subprocess
 import unittest
 
+from tests import moved
 from tests.test_split import browser
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -30,7 +31,7 @@ class TwoTabs(unittest.TestCase):
         alone = {"portal.canvas", "portal.admin", "portal.site", "portal.slide-layouts", "portal.assist", "portal.bookmarks", "portal-theme", "portal.lang"}
         self.assertEqual(sorted(parts - said - alone), [], "written whole by every tab and said to nobody: a line of `tabWay` (templates/shell/slides.js)")
         for kind in ("deckend:", "theme:", "company", "hero"):
-            for m in re.finditer(r'IN\.keep\(([^,\n]+), "%s' % kind, text("shell", "decks.js") + text("shell", "slides.js")):
+            for m in re.finditer(r'\b(?:IN|ask)\.keep\(([^,\n]+), "%s' % kind, text("shell", "decks.js") + text("shell", "slides.js") + moved.left()):
                 self.assertEqual(m.group(1), "null", "%s is kept by the join of the database alone" % kind)
 
     @unittest.skipUnless(browser(), "Node, Playwright or its browser is not installed")
