@@ -13,7 +13,7 @@ from engine.paths import ROOT
 
 class Merged(unittest.TestCase):
     def test_one_rule(self):
-        reader = (ROOT / "templates" / "ingest.js").read_text(encoding="utf-8") + "".join((ROOT.parent / "packages" / "ground-reading" / "src" / f).read_text(encoding="utf-8") for f in ("ingest-cells.ts", "ingest-figures.ts", "ingest-tables.ts", "ingest.ts"))
+        reader = (ROOT / "templates" / "ingest.js").read_text(encoding="utf-8") + "".join((ROOT.parent / "packages" / "ground-reading" / "src" / f).read_text(encoding="utf-8") for f in ("ingest-cells.ts", "ingest-figures.ts", "ingest-tables.ts", "ingest.ts")) + (ROOT.parent / "packages" / "ground-keeping" / "src" / "ingest-browser-store-unsaved.ts").read_text(encoding="utf-8")
         self.assertEqual(reader.count("function coveredIn("), 1, "which rows a merged cell covers is found in one place")
         self.assertEqual(reader.count("coveredIn("), 5, "its note, itself, and who asks: it is asked by the reader of a file and of a Save, and by the sheet kept beside a record")
         cells = "".join(p.read_text(encoding="utf-8") for p in (ROOT / "templates" / "cells.js", ROOT.parent / "packages" / "ground-sheet" / "src" / "cells.ts", ROOT.parent / "packages" / "ground-sheet" / "src" / "cells-app-alone.ts", ROOT.parent / "packages" / "ground-sheet" / "src" / "cells-table-rules.ts", ROOT.parent / "packages" / "ground-sheet" / "src" / "cells-cleaners.ts", ROOT.parent / "packages" / "ground-figures" / "src" / "cells-figures-dates.ts"))

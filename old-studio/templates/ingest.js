@@ -1172,157 +1172,19 @@
     onmessage = READS.serve(function (m) { postMessage(m); }, function () { return Date.now(); });
     postMessage({ ready: true });
   }
-  // the files kept in this browser; kept before under the name dtc-portal-data, they are carried over once (then that store is removed)
-  var DB = "portal.data", OLD_DB = "dtc-portal-data", STORE = "uploads", DBP = null;
-  // Whose records these are, the end of every key: at a web address and in a file, this address's; inside the Claude artifact, where
-  // every published version opens at an address of its own, the whole origin's, one place as the browser's small store is (step FX3)
-  var IN_ART = typeof window !== "undefined" && !!(window.claude && window.claude.use), TAIL = "|" + (IN_ART ? "artifact" : typeof location !== "undefined" ? location.pathname : "");
-  function keyOf(kind) { return (kind || "chargeback") + TAIL; }
-  // A data source is kept in parts (step DA3p2a, decisions 9095 to 9099): the browser's store takes at most about 127 MB as one
-  // value, so a record of the kind `page:<id>` is its head under the kind's key and each part (`PORTAL.sources.parts`: slices of
-  // its rows, then of a long grouping) under `page:<id>#<n>|<path>`, a form no kind takes. Nobody above this file knows: `kept`
-  // and `everything` give the record whole, `keep` and `restore` write it in parts, `forget` deletes them. A record kept before
-  // (one value, its rows inside) reads as it is and is written in parts the next time it is kept.
-  var PARTED = /^page:/, PART_KEY = /^(page:[^#|]+)#(\d+)$/;
-  // a source's small summary for the home's tile goes with its head (step DA3p2b, the owner's DA3p2b-1: "Keep a small summary"),
-  // made by the one rule from the whole record as it is kept (`tile`)
-  function cutFor(kind, record) {
-    var S = PORTAL.sources; if (!(S && S.parts && PARTED.test(kind || ""))) return { head: record, parts: [] };
-    var whole = record && record.data && Array.isArray(record.data.rows), t = S.brief && whole ? S.brief(record.data) : null;
-    // and its health (step DA5b): the two counts of its kept checks, by the record's own rule (PORTAL.sources.health), none where no check is kept
-    var hl = S.health && whole ? S.health(record.data) : null;
-    if (t || hl || (whole && record.health)) { var r2 = {}; Object.keys(record).forEach(function (k) { if (k !== "health" && (k !== "tile" || !t)) r2[k] = record[k]; }); if (t) r2.tile = t; if (hl) r2.health = hl; record = r2; }
-    return S.parts(record);
-  }
-  function piecesOf(kind, head) { var S = PORTAL.sources; return S && S.pieces && PARTED.test(kind || "") ? S.pieces(head) : 0; }
-  // the store says what it does with parts, as the engines count their work (PF11): `partPut` a part written, `partGet` one read
+  // what the store and the reader do, counted as the engines count their work (PF11): `partPut` a part written, `partGet` one read
   function didPart(k) { try { if (PORTAL.ledger && PORTAL.ledger.did) PORTAL.ledger.did(k); } catch (e) {} }
-  // (the store, a kind, its record): the head and each part put; the parts a smaller record no longer has deleted (their keys
-  // alone are read, never a value).
-  // A save that changes no row writes the head alone (step DA3p2d, decision 9146), decided here and never by the caller: the lists
-  // a record is cut from (`PORTAL.sources.bulk`: its rows, a long grouping, a handmade sheet's cells) are the very lists this page
-  // wrote or read as that kind's parts (HELD, by the rows' list itself, held weakly: no save changes a kept list in place, it hands
-  // over a new one), and the head in the store still carries the mark of that writing (`rows.v`, given anew each time the parts
-  // are written: another tab that wrote other rows since has left another mark). Then no part is read, cut or written: `headPut`
-  // counts it. In any other case everything is written, as before. A record kept before this step has no mark, so its first save
-  // writes it whole.
-  var HELD = typeof WeakMap === "function" ? new WeakMap() : null;
-  function heldAs(kind, of, v) { if (HELD && v && of.length) HELD.set(of[0], { kind: kind, of: of, v: v }); }
-  // how a head says its record is cut (each { n, parts } in its place): equal for the head in the store and the head to write, or everything is written
-  function cutsOf(head) {
-    var d = (head && head.data) || {}, m = function (c) { return c && typeof c === "object" && !Array.isArray(c) ? [c.n, c.parts] : null; }, dm = d.dims && typeof d.dims === "object" ? d.dims : {};
-    return JSON.stringify([m(d.rows), Object.keys(dm).map(function (g) { return m(dm[g]) && [g].concat(m(dm[g])); }).filter(Boolean), m(d.typed)].concat(["rows"].concat(PORTAL.sources.SHEET_LISTS).map(function (k) { return m(d.sheet && d.sheet[k]); })).concat(PORTAL.sources.MAPS.map(function (x) { var o = d[x] && typeof d[x] === "object" ? d[x] : {}; return Object.keys(o).map(function (g) { return m(o[g]) && [g].concat(m(o[g])); }).filter(Boolean); })));
-  }
-  function markOf(head) { var r = head && head.data && head.data.rows; return (r && typeof r.v === "string" && r.v) || ""; }
-  // A source with earlier versions (step VS1; PORTAL.versions, read after the shell) is written by their rule, which shares the parts: `o` { was: the record as this page holds it, made: what the
-  // save did }. Every write asks the head first, so no part a version still names is written over: where the rule has not come yet, nothing is written and `o.wait` says so
-  function putParted(st, kind, record, then, o) {
-    if (!PARTED.test(kind || "")) { putPlain(st, kind, record, then); return; }
-    if (o.made && PORTAL.versions) { PORTAL.versions.put(st, VT, kind, record, o, then); return; }
-    var q = st.get(keyOf(kind)); q.onsuccess = function () { var h = q.result, r = h && h.data && h.data.rows; if (!(h && h.made) && !(r && r.names)) putPlain(st, kind, record, then); else if (PORTAL.versions) PORTAL.versions.put(st, VT, kind, record, o, then); else o.wait = true; };
-  }
-  var VT = { get tail() { return TAIL; }, key: keyOf, cut: cutFor, mark: markOf, held: function (rows) { var h = HELD && HELD.get(rows); return h ? h.v : ""; }, did: didPart, drop: dropParts, tx: function (mode, fn, once) { return tx(mode, fn, once); } };
-  // Whose writing a record in memory is of (step WB1b, after its second review): `when` of the record it was read from or written by, held weakly by its data; and the last writing of each kind this
-  // window made. The record in the store is another window's where its `when` is neither: what that window saved is never written over by a copy that is behind (`keep` with `on`, `behind`)
-  var WHENS = typeof WeakMap === "function" ? new WeakMap() : null, WROTE = {}, BEHIND = "behind";
-  // the kinds whose last reading failed (step HF12; "none": the browser opened no database). A data source has its own guard (`behind`, and its rows said not to be read)
-  var LOST = {}, NOTREAD = "This has not been read yet. It is still kept, and nothing was changed.";
-  function unreadOf(kind) { return !LOST[kind] || PARTED.test(kind || "") ? null : new Error(LOST[kind] === "none" ? "This browser does not let the page keep files here (a private window, or storage switched off or full)." : NOTREAD); }
-  function whenHeld(v) { if (WHENS && v && v.data && typeof v.data === "object") WHENS.set(v.data, String(v.when || "")); return v; }
-  function isBehind(kind, h, data) { var w = WHENS && data ? WHENS.get(data) : undefined; return !!h && w !== undefined && String(h.when || "") !== w && String(h.when || "") !== WROTE[kind]; }
-  // another tab is told that a record of files was kept (`portal.records-by`, this browser's alone): the kind, whose, when
-  function tellAll(kind) { try { localStorage.setItem("portal.records-by", kind + " " + Math.random().toString(36).slice(2, 10)); } catch (e) {} }
-  function versed() { return PORTAL.versions || !PORTAL.late ? Promise.resolve() : PORTAL.late.of("shell-versions"); }
-  function putPlain(st, kind, record, then) {
-    var c = cutFor(kind, record), parted = PARTED.test(kind || ""), S = PORTAL.sources, of = parted && S && S.bulk ? S.bulk(record) : [], h = HELD && of.length ? HELD.get(of[0]) : null;
-    var all = function () {
-      var v = c.parts.length ? Date.now().toString(36) + Math.random().toString(36).slice(2, 8) : "";
-      if (v) c.head.data.rows.v = v;
-      st.put(c.head, keyOf(kind)); c.parts.forEach(function (p, i) { st.put(p, kind + "#" + i + TAIL); didPart("partPut"); });
-      if (parted) dropParts(st, kind, c.parts.length);
-      if (then) then(of, v);
-    };
-    if (!(h && h.kind === kind && of.length === h.of.length && of.every(function (l, i) { return l === h.of[i]; }))) return all();
-    var q = st.get(keyOf(kind));
-    q.onsuccess = function () {
-      var was = q.result; if (markOf(was) !== h.v || cutsOf(was) !== cutsOf(c.head)) return all();
-      c.head.data.rows.v = h.v; st.put(c.head, keyOf(kind)); didPart("headPut");
-    };
-  }
-  function dropParts(st, kind, from) {
-    var q = st.getAllKeys(IDBKeyRange.bound(kind + "#", kind + "#\uffff"));
-    q.onsuccess = function () { (q.result || []).forEach(function (k) { var s = splitKey(k), m = s && PART_KEY.exec(s.kind); if (m && s.tail === TAIL && m[1] === kind && +m[2] >= from) st["delete"](k); }); };
-  }
-  function opened(name) { return PORTAL.dbOpen(name, [STORE]); }      // the one opener of the browser's database (templates/dbopen.js, step EN11)
-  function carry(d) {
-    return opened(OLD_DB).then(function (o) {
-      var old = o.d;
-      if (o.made) { old.close(); try { indexedDB.deleteDatabase(OLD_DB); } catch (e) {} return; }
-      return new Promise(function (ok) {
-        var all = [], t = old.transaction(STORE, "readonly"), c = t.objectStore(STORE).openCursor();
-        c.onsuccess = function () { var r = c.result; if (r) { all.push([r.key, r.value]); r["continue"](); } };
-        t.oncomplete = function () {
-          old.close(); if (!all.length) { try { indexedDB.deleteDatabase(OLD_DB); } catch (e) {} ok(); return; }
-          var w = d.transaction(STORE, "readwrite"), ws = w.objectStore(STORE);
-          all.forEach(function (x) { ws.put(x[1], x[0]); });
-          w.oncomplete = function () { try { indexedDB.deleteDatabase(OLD_DB); } catch (e) {} ok(); }; w.onerror = w.onabort = function () { ok(); };
-        };
-        t.onerror = t.onabort = function () { try { old.close(); } catch (e) {} ok(); };
-      });
-    }, function () {});
-  }
-  // Inside the Claude artifact (step BX7, observation 432: "What happened to dashboards? They just vanished from my homepage"; step
-  // FX3, the owner: "why is it getting replaced with default every time something is getting merged?") a record kept before FX3 stands
-  // under the address of the version that wrote it. As the store opens, a kind whose newest copy (its `when`) stands under an address is
-  // moved from there to the one place (TAIL), its parts with it. Nothing else is touched: an older copy under an address stays where it
-  // is, never deleted unread, and goes only when the person removes that kind (`forget`) or restores a backup. The keys are read first;
-  // values only of the kinds an address holds. Elsewhere (a web address, a file) each address keeps its own records, as before.
-  function splitKey(k) { k = String(k); var i = k.lastIndexOf("|"); return i < 0 ? null : { key: k, kind: k.slice(0, i), tail: k.slice(i) }; }
-  function follow(d) {
-    if (!IN_ART) return Promise.resolve();
-    return new Promise(function (ok) {
-      var t, any = false; try { t = d.transaction(STORE, "readwrite"); } catch (e) { ok(); return; }
-      var st = t.objectStore(STORE), q = st.getAllKeys();
-      q.onsuccess = function () {
-        var at = {}, away = {};
-        (q.result || []).map(splitKey).forEach(function (s) { if (!s || PART_KEY.test(s.kind)) return; (at[s.kind] = at[s.kind] || []).push(s.tail); if (s.tail !== TAIL) away[s.kind] = 1; });
-        Object.keys(away).forEach(function (kind) {
-          var tails = at[kind].sort(function (a, b) { return (b === TAIL) - (a === TAIL); }), best = null, from = "", when = -1, n = 0;      // the one place first: on the same date it stays
-          tails.forEach(function (tail) { var g = st.get(kind + tail); g.onsuccess = function () {
-            var v = g.result, s = v && typeof v === "object" ? Date.parse(v.when) || 0 : 0; if (v != null && s > when) { when = s; best = v; from = tail; }
-            if (++n < tails.length || best == null || from === TAIL) return;
-            any = true; st.put(best, kind + TAIL); st["delete"](kind + from); dropParts(st, kind, piecesOf(kind, best));
-            for (var i = 0; i < piecesOf(kind, best); i++) (function (i) { var pg = st.get(kind + "#" + i + from); pg.onsuccess = function () { if (pg.result != null) { st.put(pg.result, kind + "#" + i + TAIL); st["delete"](kind + "#" + i + from); } }; })(i);
-          }; });
-        });
-      };
-      t.oncomplete = function () { if (any) moved(); ok(); }; t.onerror = t.onabort = function () { ok(); };
-    });
-  }
-  // the keys the person's own removal reaches: this copy's; inside the artifact, an older copy left under an address too, so that what
-  // is removed never comes back
-  function mineKey(s) { return !!s && (IN_ART || s.tail === TAIL); }
-  function db() {
-    if (DBP) return DBP;
-    DBP = opened(DB).then(function (o) { return o.made ? carry(o.d).then(function () { return o.d; }) : o.d; }).then(function (d) { return follow(d).then(function () { return d; }, function () { return d; }); }).then(null, function (e) { try { e.none = true; } catch (x) {} throw e; });
-    DBP.then(function (d) { d.onversionchange = function () { d.close(); DBP = null; }; }, function () { DBP = null; });
-    return DBP;
-  }
-  function moved() { try { if (PORTAL.workspace && PORTAL.workspace.touch) PORTAL.workspace.touch(); } catch (e) {} }
-  function tx(mode, fn, once) {
-    return tx1(mode, fn).then(null, function (e) {      // no room: the oldest earlier versions make some, whatever is being kept (step VS1)
-      if (once || mode !== "readwrite" || !e || e.name !== "QuotaExceededError") throw e;
-      return versed().then(function () { return PORTAL.versions ? PORTAL.versions.room() : 0; }).then(null, function () { return 0; }).then(function (n) { if (!n) throw e; return tx(mode, fn); });
-    });
-  }
-  function tx1(mode, fn) {
-    return db().then(function (d) {
-      return new Promise(function (ok, no) {
-        var t = d.transaction(STORE, mode), q = fn(t.objectStore(STORE));
-        t.oncomplete = function () { ok(q && q.result); }; t.onerror = t.onabort = function () { no(t.error); };
-      });
-    });
-  }
+  // What is kept in this browser (the files, the sources, what was typed and not saved yet) stands in packages/ground-keeping: its made script comes right before this one, in the same script of
+  // the page. What is the page's is asked here, each time it is needed and inside the store's own `try`: a browser that refuses its store stops as the name is said
+  var KEEPS = PORTAL.cutIngestFilePlainValues.browserStore({
+    inArtifact: typeof window !== "undefined" && !!(window.claude && window.claude.use), path: typeof location !== "undefined" ? location.pathname : "",
+    open: function (name, stores) { return PORTAL.dbOpen(name, stores); }, unmake: function (name) { return indexedDB.deleteDatabase(name); }, between: function (from, to) { return IDBKeyRange.bound(from, to); },
+    small: function () { return localStorage; }, visit: function () { return sessionStorage; }, locks: function () { return typeof navigator === "object" && navigator.locks; },
+    now: function () { return Date.now(); }, chance: function () { return Math.random(); }, read: function (when) { return Date.parse(when); }, pad: pad, beside: beside,
+    sources: function () { var S = PORTAL.sources; return S ? { parts: S.parts, pieces: S.pieces, whole: S.whole, bulk: S.bulk, brief: S.brief, briefOf: S.briefOf, health: S.health, SHEET_LISTS: S.SHEET_LISTS, MAPS: S.MAPS } : undefined; },
+    versions: function () { var V = PORTAL.versions; return V ? { put: V.put, room: V.room } : undefined; }, late: function () { return PORTAL.late ? PORTAL.late.of("shell-versions") : Promise.resolve(); },
+    did: didPart, touch: function () { if (PORTAL.workspace && PORTAL.workspace.touch) PORTAL.workspace.touch(); }
+  });
   PORTAL.ingest = {
     units: { at: unitAt, one: unitFor, bare: bareOf },
     ruled: function () { return { worked: RULED.worked, asked: RULED.asked, looked: RULED.looked }; },      // how often a cell's rule was worked out, and how often one was asked (step HF8)
@@ -1394,109 +1256,8 @@
     totalWord: totalWord, rowsOut: rowsOut,                                                // which rows are not counted (U10): a pure rule, values in and out
     other: OTHER,
     page: { sameLine: sameLine, saysNames: saysNames, given: keysGiven, went: pgWent, bides: pgBides, left: leftOut, named: pgNamed, under: pgUnder, over: pgOver, shown: shown0, faces: faceWays, align: pgAlign, add: pgAdd, meet: pgMeet, unread: pgUnread, swapped: pgSwapped, typed: pgTyped, coins: coins2, coined: coined, tabled: tablesNow, rekind: pgRekind, bare: pgBare, noted: pgNoted, lookOf: pgLookOf, kindOf: kindOf, rated: rated, namesAt: namesAt, twoHeads: twoHeads, rowsIn: linesOf, adds: "With a month column, the months in this file take the place of the same months and every other month stays; without one, its rows are put after the rows that are there." },
-    // What was typed and not saved yet (step SV1, PORTAL.unsaved): beside the records and none of them, so no backup, no other device and no list has it. The head under `unsaved:<id>`, each part under
-    // `unsaved:<id>#<n>`: `put` writes the head and at most one part and takes away those past it (`going`: the page goes away and the browser may not finish it, so it is written beside the store too, at once,
-    // and put in its place before anything is read again; `was`: whose parts it took over); `head`, `get` (with its parts), `heads` every one, the newest first: [{ id, head, live: open in another window now }]; `drop`
-    // Each window keeps its own (step IN2, F54): the head's `by` is the window that wrote it, a mark it holds in the browser's list of locks for as long as it is open. What a window that is open has kept is
-    // never given to another one nor written over: where it stands under `unsaved:<id>` the next window's stands under `unsaved:<id>~<mark>`. A window loaded again finds its own first (`MINE`: the marks this
-    // window had before), else what a closed one left. `room()` false: the browser has no room left beside the store, so the last half second of typing could not be kept (F55)
-    unsaved: (function () {
-      var OLD = "portal.unsaved", SLOT = "unsaved.last.", ROOM = "unsaved.room", TAB = "unsaved.window", WIN = Math.random().toString(36).slice(2, 10), MINE = [], AT = {}, BY = {}, held = false, more = 0, all = function (k) { return IDBKeyRange.bound(k + "#", k + "#\uffff"); };
-      try { MINE = String(sessionStorage.getItem(TAB) || "").split(",").filter(Boolean); } catch (e) {}
-      function locks() { try { return typeof navigator === "object" && navigator.locks && navigator.locks.query ? navigator.locks : null; } catch (e) { return null; } }
-      function hold() {      // from the first thing kept or asked for on: this window's mark, and room beside the store for its last words
-        if (held) return; held = true; var L = locks(); if (L) L.request(SLOT + WIN, function () { return new Promise(function () {}); })["catch"](function () {});
-        try { sessionStorage.setItem(TAB, MINE.concat(WIN).slice(-8).join(",")); } catch (e) {} spare();
-      }
-      function spare() { try { if (localStorage.getItem(ROOM) == null) localStorage.setItem(ROOM, new Array(65537).join(" ")); return true; } catch (e) { return false; } }
-      function open() { var L = locks(); return L ? L.query().then(function (q) { var o = {}; q.held.forEach(function (x) { if (x.name.indexOf(SLOT) === 0) o[x.name.slice(SLOT.length)] = 1; }); delete o[WIN]; return o; }, function () { return {}; }) : Promise.resolve({}); }
-      function atOnce(id, v) {      // what a page that goes away writes beside the store, a slot for each window and each thing; where there is no room for it, that it was lost
-        var k = SLOT + WIN + "." + id, set = function (x) { try { localStorage.setItem(k, JSON.stringify(x)); return true; } catch (e) { return false; } };
-        try { if (!v) { if (localStorage.getItem(k) != null) localStorage.removeItem(k); return; } if (set(v)) return; localStorage.removeItem(ROOM); if (!set(v)) set(Object.assign({}, v, { lost: 1, acts: [], keep: v.keep, head: Object.assign({}, v.head, { lost: 1, bar: undefined }) })); } catch (e) {}
-      }
-      function slots() { var out = []; try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k !== OLD && k.indexOf(SLOT) !== 0) continue; var v = JSON.parse(localStorage.getItem(k) || "null"); out.push({ k: k, t: v && v.id && v.head && Array.isArray(v.acts) ? v : null }); } } catch (e) {} return out; }
-      function every() {
-        var out = []; return tx("readonly", function (s) {
-          var c = s.openCursor(IDBKeyRange.bound("unsaved:", "unsaved:\uffff")); c.onsuccess = function () { var r = c.result, k = r && String(r.key); if (!r) return; if (k.slice(-TAIL.length) === TAIL && k.indexOf("#") < 0) out.push({ id: k.slice(8, -TAIL.length), head: r.value }); r["continue"](); }; return null;
-        }).then(function () { return open(); }).then(function (o) { out.forEach(function (x) { x.live = !!o[x.head.by]; }); return out.sort(function (a, b) { return a.head.when < b.head.when ? 1 : -1; }); });
-      }
-      // what this window goes on with for `id`: its own first, else the newest a closed window left; of a thing that is another one since, only what stands under its very name (it is put aside then). `base`: what the thing is known by now, or a function that says it
-      function pick(l, id, base, mine) {
-        l = l.filter(function (x) { return !x.live && (x.id === id || x.id.indexOf(id + "~") === 0); }); if (!l.length) return null; var b = typeof base === "function" ? base() : base, rank = function (x) { return mine.lastIndexOf(x.head.by); };
-        return l.filter(function (x) { return b == null || x.head.base === b; }).sort(function (x, y) { return rank(y) - rank(x); })[0] || l.filter(function (x) { return x.id === id; })[0] || null;
-      }
-      function find(id, base) { return first().then(every).then(function (l) { var x = pick(l, id, base, MINE.concat(WIN)); if (x) { AT[id] = x.id; BY[id] = x.head.by; } else delete AT[id]; return x; }); }
-      function write(rid, head, keep, acts, was, token) {
-        var ok = true; return tx("readwrite", function (s) {
-          var k = "unsaved:" + rid, on = !!(acts && acts.length), q = s.get(k + TAIL); q.onsuccess = function () {
-            var r = q.result, theirs = r && r.by !== head.by && !(was && (r.by || "-") === was);
-            if (keep < 0) { if (r && r.token === token) return; var c0 = s.count(all(k)); c0.onsuccess = function () { if (on) s.put(acts, k + "#" + pad(r ? c0.result : 0, 6) + TAIL); s.put(Object.assign({}, head, { token: token }), k + TAIL); }; return; }      // after whatever is kept there: written as the page went away, before that was known
-            if (theirs || (keep && !r)) { ok = false; return; }
-            if (on) { s.put(acts, k + "#" + pad(keep, 6) + TAIL); didPart("unsavedPut"); } s.put(head, k + TAIL); s["delete"](IDBKeyRange.bound(k + "#" + pad(keep + (on ? 1 : 0), 6), k + "#\uffff"));
-          }; return null;
-        }).then(function () { return ok; });
-      }
-      function nextTo(id, by) { return id + "~" + by + (more++ ? "." + more : ""); }
-      function apart(rid) {
-        return tx("readwrite", function (s) {
-          var k = "unsaved:" + rid, q = s.get(k + TAIL); if (rid.indexOf("~") > 0) return null; q.onsuccess = function () {
-            if (!q.result) return; var to = k + "~" + String(q.result.when).replace(/[^0-9]/g, ""), c = s.openCursor(all(k)); s.put(q.result, to + TAIL); s["delete"](k + TAIL);
-            c.onsuccess = function () { var r = c.result, key = r && String(r.key); if (!r) return; if (key.slice(-TAIL.length) === TAIL) { s.put(r.value, to + key.slice(k.length)); r["delete"](); } r["continue"](); };
-          }; return null;
-        });
-      }
-      function settle(x) {      // one slot into the store
-        var t = x.t, id = t && String(t.id), rid = t && String(t.at || t.id), gone = function () { try { localStorage.removeItem(x.k); } catch (e) {} }; if (!t) { gone(); return Promise.resolve(); }
-        return (t.keep < 0 ? every().then(function (l) {
-          var p = pick(l, id, t.head.base, t.mine || []); if (p && p.head.base === t.head.base) return write(p.id, t.head, -1, t.acts, "", x.k + t.head.when); return write(l.some(function (y) { return y.id === id; }) ? beside(id, t.head.by || "0") : id, t.head, 0, t.acts);
-        }) : write(rid, t.head, t.keep | 0, t.acts, t.was).then(function (on) { return on || t.keep ? on : write(nextTo(id, t.head.by || "0"), t.head, 0, t.acts); })).then(gone, function () {});
-      }
-      // one window at a time puts away what closed ones wrote as they went
-      function first() { var go = function () { return slots().reduce(function (p, x) { return p.then(function () { return settle(x); }); }, Promise.resolve()); }, L = locks(); if (!slots().length) return Promise.resolve(); return L ? L.request(SLOT + "put", go).then(null, function () {}) : go(); }
-      return { settle: first, room: function () { hold(); return spare(); },
-        heads: function () { return first().then(every).then(null, function () { return []; }); },
-        // what was kept of a thing that is another one since, put away under `<id>~<when>`, so nothing typed after it is ever written over it: it goes only when it is let go, or with the thing itself (`drop` with `all1`)
-        aside: function (id) { var rid = AT[id] || id; delete AT[id]; return first().then(function () { return apart(rid); }).then(null, function () {}); },
-        // -> false where another window's stands there: the next one goes beside it, whole. (`keep` -1: after what is kept, written as the page goes away before that is known; into the store as things are read again)
-        put: function (id, head, keep, acts, going, was) {
-          hold(); head = Object.assign({}, head, { by: WIN }); atOnce(id, going ? { id: id, at: AT[id], head: head, keep: keep, acts: acts || [], was: was, mine: MINE } : null); if (keep < 0) return Promise.resolve(true);
-          return write(AT[id] || id, head, keep, acts, was).then(function (on) { if (!on) AT[id] = nextTo(id, WIN); return on; });
-        },
-        head: function (id, base) { return find(id, base).then(function (x) { return x && x.head; }, function () { return null; }); },
-        get: function (id, base) {
-          var parts = [], x; hold(); return find(id, base).then(function (y) { x = y; return x && tx("readonly", function (s) {
-            var c = s.openCursor(all("unsaved:" + x.id)); c.onsuccess = function () { var r = c.result; if (!r) return; if (String(r.key).slice(-TAIL.length) === TAIL) parts.push(r.value); r["continue"](); }; return null;
-          }); }).then(function () { return x ? { head: x.head, parts: parts } : null; }, function () { return null; });
-        },
-        drop: function (id, all1) { var rid = AT[id] || id, by = AT[id] ? BY[id] : WIN; delete AT[id]; atOnce(id); return tx("readwrite", function (s) {
-            var k = "unsaved:" + rid, q = s.get(k + TAIL), away = function (x) { s["delete"](all(x)); s["delete"](x + TAIL); }; if (all1) { s["delete"](IDBKeyRange.bound("unsaved:" + id + "~", "unsaved:" + id + "~\uffff")); away("unsaved:" + id); return null; }
-            q.onsuccess = function () { if (q.result && (q.result.by === WIN || q.result.by === by)) away(k); }; return null;      // never what another window keeps there
-          }).then(null, function () {}); }
-      };
-    })(),
-    // Everything kept for this copy of the page, by kind, and all of it put back (the backup): { kind: record }
-    everything: function () {
-      return db().then(function (d) {
-        return new Promise(function (ok, no) {
-          var out = {}, tail = TAIL, t = d.transaction(STORE, "readonly"), q = t.objectStore(STORE).openCursor();
-          var parts = {};                                              // a source's parts are no kind: each kind once, whole (step DA3p2a)
-          q.onsuccess = function () { var c = q.result; if (!c) return; var k = String(c.key); if (k.slice(-tail.length) === tail) { k = k.slice(0, -tail.length); var m = PART_KEY.exec(k); if (m) (parts[m[1]] = parts[m[1]] || [])[+m[2]] = c.value; else if (!/^(unsaved|was):/.test(k)) out[k] = c.value; } c.continue(); };
-          t.oncomplete = function () { Object.keys(out).forEach(function (k) { if (piecesOf(k, out[k])) out[k] = PORTAL.sources.whole(out[k], parts[k] || []); }); ok(out); }; t.onerror = t.onabort = function () { no(t.error); };
-        });
-      });
-    },
-    restore: function (all) {
-      // every key of this copy goes, a source's parts with its head (their keys alone are read), then every given kind is put
-      return tx("readwrite", function (st) {
-        var q = st.getAllKeys();
-        q.onsuccess = function () {
-          (q.result || []).forEach(function (k) { if (mineKey(splitKey(k))) st["delete"](k); });
-          Object.keys(all).forEach(function (k) { var c = cutFor(k, all[k]); st.put(c.head, keyOf(k)); c.parts.forEach(function (p, i) { st.put(p, k + "#" + i + TAIL); didPart("partPut"); }); });
-        };
-        return null;
-      });
-    },
-    versions: VT,                                                    // what PORTAL.versions keeps with (step VS1)
+    // kept in this browser (packages/ground-keeping, `browserStore`): what was typed and not saved yet; everything kept, and all of it put back; what the earlier versions keep with
+    unsaved: KEEPS.unsaved, everything: KEEPS.everything, restore: KEEPS.restore, versions: KEEPS.versions,
     kinds: KINDS,                                                                  // the other files: team (the roster), plan (the project plan), chr (the CHRs)
     // reading in parts: progress(step) is told { phase: "read", done, total } (bytes) and { phase: "build" }; cancel() stops the
     // reading. piece (bytes a piece) and worker (false: read on this page) are set only by the checks.
@@ -1504,63 +1265,9 @@
     day: dayOf,
     form: { kind: formatKind, fig: figureKind, of: formatOf, formats: formats, said: formatted },      // for the checks: what a workbook's number format says a cell is
     tables: READS.readTables,      // for the checks: the tables, read whole or in parts on this page
-    // `sure` (step HF12): it fails where the record could not be read, in place of the null that says none is kept: asked by whatever writes the record anew. Either way a record
-    // whose reading failed is written over and taken away by nobody (`unreadOf`) until it has been read: not read is never taken for empty
-    kept: function (kind, sure) {
-      var parts = [];
-      return tx("readonly", function (s) {
-        var q = s.get(keyOf(kind));
-        q.onsuccess = function () { for (var n = piecesOf(kind, q.result), i = 0; i < n; i++) (function (i) { var g = s.get(kind + "#" + i + TAIL); g.onsuccess = function () { parts[i] = g.result; didPart("partGet"); }; })(i); };
-        return q;
-      }).then(function (v) { if (!v) return null; if (!piecesOf(kind, v)) return whenHeld(v); var w = PORTAL.sources.whole(v, parts); heldAs(kind, PORTAL.sources.bulk ? PORTAL.sources.bulk(w) : [], markOf(v)); return whenHeld(w); }).then(function (v) { delete LOST[kind]; return v; }, function (e) { LOST[kind] = e && e.none ? "none" : 1; if (sure) throw e || new Error(NOTREAD); return null; });
-    },
-    NOTREAD: NOTREAD, unread: function (kind) { return !!unreadOf(kind); },      // (its last reading failed: a write would be refused)
-    // a record's head alone (step DA3p2b, decision 9114): the kind's key and never a part, so a source's rows stay where they are kept
-    // until its page or a dashboard of it is opened (`kept` then gives it whole). A record kept before in the single form is its own
-    // head, its rows in it. Counted: `headGet` a head read (`partGet` stays the count of parts read)
-    // the mark of the writing a list of rows was read from or written by (step SP3, observation 476: the name a file's lines are kept under between visits); "" where it has none
-    mark: function (rows) { var h = HELD && rows && typeof rows === "object" ? HELD.get(rows) : null; return h ? h.v : ""; },
-    head: function (kind) {
-      return tx("readonly", function (s) { didPart("headGet"); return s.get(keyOf(kind)); }).then(function (v) { return v == null ? null : whenHeld(v); }, function () { return null; });
-    },
-    // whether another window kept this kind since the record in hand (`data`) was read or written here (step WB1b): one head read; a record not kept yet is not behind
-    behind: function (kind, data) { return tx("readonly", function (s) { didPart("headGet"); return s.get(keyOf(kind)); }).then(function (h) { return isBehind(kind, h, data); }, function () { return false; }); },
-    BEHIND: BEHIND,
-    // a source kept before this summary was, read once in a visit (step DA3p2b): its summary written beside its head, nothing else;
-    // and a source kept before its health was (step DA5b): `hl` its two counts written beside its head where none stands
-    tile: function (kind, t, hl) {
-      if (!PARTED.test(kind || "") || !(t || hl)) return Promise.resolve(null);
-      return tx("readwrite", function (s) { var q = s.get(keyOf(kind)); q.onsuccess = function () { var h = q.result, ch = false; if (h && typeof h === "object" && h.data) { if (t && !(PORTAL.sources && PORTAL.sources.briefOf(h.tile))) { h.tile = t; ch = true; } if (hl && !h.health) { h.health = hl; ch = true; } if (ch) s.put(h, keyOf(kind)); } }; return null; }).then(null, function () { return null; });
-    },
-    // the rules a source's formulas are worked out by now, written in its head and nothing else (step DW1, F579): its rows stand, no other tab has anything to read again
-    marked: function (kind, mark, data) {
-      return tx("readwrite", function (s) { var q = s.get(keyOf(kind)); q.onsuccess = function () { var h = q.result; if (h && h.data && h.data.source && !isBehind(kind, h, data)) { h.data = Object.assign({}, h.data, { source: Object.assign({}, h.data.source, { ruled: mark }) }); s.put(h, keyOf(kind)); } }; return null; }).then(null, function () { return null; });
-    },
-    // a record kept or forgotten is a change of the workspace (step DS1: what Keep my work in my drive saves). A head alone is never
-    // kept as a record (step DA3p2b): it would stand for a source with no rows and its parts would be deleted
-    // `o` (step VS1): what the save did, so what stood before it joins the earlier versions
-    // `o.join` (step HF13): `join(what stands)` -> the record to put in its place (null: none), asked in the very transaction that writes, so another tab's writing cannot come between the two. The promise
-    // then gives what was put; the other tabs of the browser are told (`tellAll`)
-    // `o.on` (step WB1b): the record's data the new one was made from. Where the store holds another window's writing since, nothing is written and the promise fails with `BEHIND`: asked in the very transaction that writes
-    keep: function (record, kind, o) {
-      if (piecesOf(kind, record)) return Promise.reject(new Error("A data source's rows are not read yet: nothing was kept."));
-      var no = unreadOf(kind); if (no) return Promise.reject(no);
-      var held = null; o = o || {};
-      if (o.join) return tx("readwrite", function (s) { var q = s.get(keyOf(kind)); q.onsuccess = function () { record = o.join(q.result || null); if (record) s.put(record, keyOf(kind)); else s["delete"](keyOf(kind)); }; return null; }).then(function () { moved(); tellAll(kind); return record; });
-      var go = function () { return tx("readwrite", function (s) {
-        var put = function () { putParted(s, kind, record, function (of, v) { held = [of, v]; }, o); }; o.wait = o.late = false; if (!o.on) { put(); return null; }
-        var q = s.get(keyOf(kind)); q.onsuccess = function () { if (isBehind(kind, q.result, o.on)) o.late = true; else put(); }; return null;
-      }).then(function (v) { if (o.late) throw new Error(BEHIND); if (!o.wait) { whenHeld(record); if (PARTED.test(kind || "")) WROTE[kind] = String((record && record.when) || ""); } if (o.wait) return versed().then(function () { if (!PORTAL.versions) throw new Error("kept"); return go(); }); if (held) heldAs(kind, held[0], held[1]); moved(); return v; }); };
-      return o.made ? versed().then(go) : go();
-    },
-    forget: function (kind) {
-      var no = unreadOf(kind); if (no) return Promise.reject(no);
-      return tx("readwrite", function (s) {
-        if (PARTED.test(kind || "")) { dropParts(s, kind, 0); var w = "was:" + kind, qw = s.getAllKeys(IDBKeyRange.bound(w, w + "\uffff")); qw.onsuccess = function () { (qw.result || []).forEach(function (k) { var x = splitKey(k); if (mineKey(x) && x.kind.split(/[~#]/)[0] === w) s["delete"](k); }); }; }      // its earlier versions with it
-        if (IN_ART) { var q = s.getAllKeys(), own = keyOf(kind).slice(0, -TAIL.length); q.onsuccess = function () { (q.result || []).forEach(function (k) { var x = splitKey(k), m = x && PART_KEY.exec(x.kind); if (x && (m ? m[1] : x.kind) === own) s["delete"](k); }); }; }
-        return s["delete"](keyOf(kind));
-      }).then(function (v) { moved(); return v; });
-    }
+    // and one record: whole, its head alone, its summary, its mark; whether another window wrote it since; kept, and taken away
+    kept: KEEPS.kept, NOTREAD: KEEPS.NOTREAD, unread: KEEPS.unread, mark: KEEPS.mark, head: KEEPS.head, behind: KEEPS.behind, BEHIND: KEEPS.BEHIND,
+    tile: KEEPS.tile, marked: KEEPS.marked, keep: KEEPS.keep, forget: KEEPS.forget
   };
   // ---- the company's own blocks of Ops KPIs (`ops` in its settings, audit 4.1; the owner chose "app upload only for now"): each
   // takes a file of any shape, read by the rules of a page from a file (anyRead above, so there is no Python twin), kept in this

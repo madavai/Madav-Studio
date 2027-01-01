@@ -63,10 +63,10 @@ class Sources(unittest.TestCase):
     def test_a_source_is_kept_in_parts_by_the_one_rule(self):
         # step DA3p2a (decisions 9095 to 9099): the store cuts a `page:` kind by PORTAL.sources' rule and joins it by the same; every path
         # that says a source could not be kept asks one function; the app never begins before the kept pages are in
-        store, docs, shell = read("templates", "ingest.js"), read("templates", "shell", "documents.js"), read("templates", "shell", "shared.js")
-        for name in ("S.parts(record)", "S.pieces(head)", "PORTAL.sources.whole("):
+        store, docs, shell = read("templates", "ingest.js") + read("..", "packages", "ground-keeping", "src", "ingest-browser-store-unsaved.ts"), read("templates", "shell", "documents.js"), read("templates", "shell", "shared.js")
+        for name in ("S.parts(record)", "S.pieces(head)", "ask.sources().whole(", "whole: S.whole,"):
             self.assertIn(name, store, name)
-        self.assertEqual(store.count("PORTAL.dbOpen(name, [STORE])"), 1, "one database, one store: a source's parts are keys of it")      # opened by the one opener since step EN11
+        self.assertEqual((store.count("ask.open("), store.count("ask.open(name, [STORE])"), store.count("PORTAL.dbOpen(name, stores)")), (1, 1, 1), "one database, one store: a source's parts are keys of it")      # opened by the one opener since step EN11
         self.assertIn("function keptWhy(e)", docs)
         said = "(a private window, or storage switched off or full)"
         for part in ("documents.js", "shared.js", "watched.js", "templates.js"):

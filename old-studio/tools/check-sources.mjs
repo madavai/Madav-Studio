@@ -559,7 +559,7 @@ check(J(S.tiles([], {})) === "[]" && J(S.tiles([recB], {}).map((g) => g.id)) ===
   check(g5[0].health === DR.head(h5) && g5[0].health === "1 check found something" && g5[0].found === true && g5[1].health === "All checks pass" && g5[1].found === false && g5[2].health === "" && g5[2].found === false,
     "DA5b: a tile says its health in the words of PORTAL.datarules.head, found where something was; a source with no check kept says nothing more", J(g5.map((t) => [t.health, t.found])));
   check(!S.attn && !/srcFound|paintBell/.test(fs.readFileSync(path.join(ROOT, "templates", "shell", "documents.js"), "utf8")), "CL7: nothing lists a source's health in a bell any more (the group \"In the data\" left the code with Needs attention, observation 477)");
-  const docs5 = fs.readFileSync(path.join(ROOT, "templates", "shell", "documents.js"), "utf8"), ing5 = fs.readFileSync(path.join(ROOT, "templates", "ingest.js"), "utf8");
+  const docs5 = fs.readFileSync(path.join(ROOT, "templates", "shell", "documents.js"), "utf8"), ing5 = fs.readFileSync(path.join(ROOT, "..", "packages", "ground-keeping", "src", "ingest-browser-store-unsaved.ts"), "utf8");
   check(/S\.health && whole \? S\.health\(record\.data\)/.test(ing5) && /PORTAL\.sources\.issuesOf\(d, table, checks\)/.test(docs5) && !/DR\.check\(table, checks\)/.test(docs5), "DA5b: every keep works the health out by the one rule beside the head, and the page's record asks the same rule for its issues");
 }
 
