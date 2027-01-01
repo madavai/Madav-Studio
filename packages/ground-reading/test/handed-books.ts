@@ -14,7 +14,9 @@ const at = (m: readonly (string | undefined)[], k: number) => ({ r: Number(m[k +
 const refSay = (x: Any): string => `${x.ac ? '$' : ''}${colAZ(x.c)}${x.ar ? '$' : ''}${x.r + 1}`;
 const two = (n: number) => String(n).padStart(2, '0');
 const clock = (v: number) => { const s = Math.round((v % 1) * 86400); return `${Math.floor(s / 3600)}:${two(Math.floor(s / 60) % 60)}:${two(s % 60)}`; };
-const tnum = (t: string) => { const m = /^\s*(-?\d+(?:\.\d+)?)\s*(%?)\s*$/.exec(String(t)); return m ? { v: m[2] ? Number(m[1]) / 100 : Number(m[1]) } : null; };
+// a figure as the sheet's rule writes it: with a comma, so that it is told from one that was only made a text
+const numSay = (v: number) => String(v).replace('.', ',');
+const tnum = (t: string) => { const m = /^\s*(-?\d+(?:[.,]\d+)?)\s*(%?)\s*$/.exec(String(t)); if (!m) return null; const v = Number(m[1]!.replace(',', '.')); return { v: m[2] ? v / 100 : v }; };
 const FORMATS: Record<number, Any> = { 1: { k: 'num', d: 0 }, 9: { k: 'pct', d: 0 }, 14: { k: 'date', p: 'd' }, 20: { k: 'date', p: 't' }, 46: { k: 'dur', p: 's' }, 49: { k: 'text' }, 70: { k: 'num', d: 2, lost: 1 } };
 
 // What the canvas hands the reader of a spreadsheet file.
@@ -29,7 +31,7 @@ export const canvas = () => ({
   fmSay: (f: string, one: (t: Any) => string | null, pair: (a: Any, z: Any) => string | null) => f.replace(TWO, (...m) => (m[5] !== undefined && m[6] !== undefined ? pair(at(m, 1), at(m, 5)) : one(at(m, 1))) ?? '#REF!'),
   fmShift: (f: string, dr: number, dc: number) => f.replace(ONE, (...m) => { const x = at(m, 1); return refSay({ ...x, r: x.ar ? x.r : x.r + dr, c: x.ac ? x.c : x.c + dc }); }),
   refSay, colNo, colAZ,
-  numSay: (v: number) => String(v), tnum, tfig: (c: Any) => tnum(c.t || ''), tfmt: (f: Any, nf: Any) => (nf.k === 'dur' ? clock(f) : `${typeof f === 'number' ? f : f.v}<${nf.k}>`),
+  numSay, tnum, tfig: (c: Any) => tnum(c.t || ''), tfmt: (f: Any, nf: Any) => (nf.k === 'dur' ? clock(f) : `${typeof f === 'number' ? f : f.v}<${nf.k}>`),
   tdOf: (t: string) => { const m = /^day (\d+)/.exec(String(t)); return m ? { v: Number(m[1]) } : null; }, tdfmt: (v: number, p: string) => (p === 's' ? clock(v) : `day ${v} ${p}`),
   table: (o: Any) => JSON.parse(JSON.stringify(o)), tput: (t: Any) => { t.put = 1; },
   line: (v: unknown, cap: number) => (typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().slice(0, cap) : ''), words: (v: unknown, cap: number) => (typeof v === 'string' ? v.slice(0, cap) : ''), r2: (x: number) => Math.round(x * 100) / 100,

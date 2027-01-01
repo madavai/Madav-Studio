@@ -38,3 +38,22 @@ test('a copy longer than three times what its place holds is not read to its end
   const small = copiedWords({ ...words(), LIMITS: { chars: 10, paras: 100 } }), rows = (n: number) => '<p>a</p>'.repeat(n);
   assert.deepEqual([small(rows(10)).cut, small(rows(11)).cut, small(rows(30)).cut, small(rows(31)).cut, small(rows(90)).cut], [0, 1, 20, 21, 21]);
 });
+test('of each list a file brings, so many entries are read and not one more', () => {
+  const many = (n: number, one: string | ((i: number) => string)) => Array.from({ length: n }, (_, i) => (typeof one === 'string' ? one : one(i))).join('');
+  const styles = (text: string) => open({ 'xl/styles.xml': `<styleSheet>${text}</styleSheet>` }), tail = (text: string) => W.bookSheet(open({ 'xl/worksheets/s.xml': `<worksheet><sheetData/>${text}</worksheet>` }), 0)!, head = (text: string) => W.bookSheet(open({ 'xl/worksheets/s.xml': `<worksheet>${text}<sheetData/></worksheet>` }), 0)!;
+  const rels = (n: number, type: string, more: Record<string, string> = {}) => W.bookSheet(open({ 'xl/worksheets/_rels/s.xml.rels': `<R>${many(n, `<Relationship Type="x/${type}" Target="../drawings/d.xml"/>`)}</R>`, ...more }), 0)!;
+  const lists: [string, number, (n: number) => number][] = [
+    ['number formats', 4000, (n) => Object.keys(styles(`<numFmts>${many(n, (i) => `<numFmt numFmtId="${i}" formatCode="0"/>`)}</numFmts>`).nf).length], ['fonts', 4000, (n) => styles(`<fonts>${many(n, '<font><b/></font>')}</fonts>`).fonts.length], ['fills', 4000, (n) => styles(`<fills>${many(n, '<fill></fill>')}</fills>`).fills.length],
+    ['borders', 4000, (n) => styles(`<borders>${many(n, '<border></border>')}</borders>`).borders.length], ['looks of cells', 8000, (n) => styles(`<cellXfs>${many(n, '<xf/>')}</cellXfs>`).xf.length], ['looks of rules', 4000, (n) => styles(`<dxfs>${many(n, '<dxf></dxf>')}</dxfs>`).dxf.length], ['texts', 400000, (n) => open({ 'xl/sharedStrings.xml': many(n, '<si/>') }).shared.length],
+    ['widths', 400, (n) => Math.max(...Object.values(head(`<cols>${many(n, (i) => `<col min="${(i % 200) + 1}" max="${(i % 200) + 1}" width="${i + 1}"/>`)}</cols>`).cols as Record<string, { w: number }>).map((c) => c.w))], ['merged cells', 4000, (n) => tail(many(n, '<mergeCell ref="A1:B2"/>')).merges.length], ['lists in cells', 400, (n) => tail(many(n, '<dataValidation type="list" sqref="A1"><formula1>"a"</formula1></dataValidation>')).dv.length],
+    ['ranges with rules', 200, (n) => tail(many(n, '<conditionalFormatting sqref="A1"><cfRule type="x"/></conditionalFormatting>')).cf.length], ['rules of a range', 40, (n) => tail(`<conditionalFormatting sqref="A1">${many(n, '<cfRule type="x"/>')}</conditionalFormatting>`).cf.length],
+    ['formulas of a rule', 3, (n) => tail(`<conditionalFormatting sqref="A1"><cfRule>${many(n, '<formula>1</formula>')}</cfRule></conditionalFormatting>`).cf[0].f.length], ['colours of a rule', 6, (n) => tail(`<conditionalFormatting sqref="A1"><cfRule>${many(n, '<color rgb="FF010203"/>')}</cfRule></conditionalFormatting>`).cf[0].cols.length],
+    ['filtered columns', 400, (n) => tail(`<autoFilter ref="A1:B9">${many(n, '<filterColumn colId="0"></filterColumn>')}</autoFilter>`).af.cols.length], ['values of a filter', 2000, (n) => tail(`<autoFilter ref="A1:B9"><filterColumn colId="0"><filters>${many(n, '<filter val="1"/>')}</filters></filterColumn></autoFilter>`).af.cols[0].v.length], ['conditions of a filter', 4, (n) => tail(`<autoFilter ref="A1:B9"><filterColumn colId="0"><customFilters>${many(n, '<customFilter val="1"/>')}</customFilters></filterColumn></autoFilter>`).af.cols[0].ops.length],
+    ['what hangs on a sheet', 400, (n) => rels(n, 'pivotTable').pivots], ['charts of a drawing', 400, (n) => rels(1, 'drawing', { 'xl/drawings/_rels/d.xml.rels': `<R>${many(n, '<Relationship Type="x/chart"/>')}</R>` }).charts],
+  ];
+  for (const [what, most, read] of lists) assert.deepEqual([read(most - 1), read(most), read(most + 1)], [most - 1, most, most], what);
+});
+test("the filter of a table of the file is read where the table's own text is shorter than two million letters", () => {
+  const S = (n: number) => W.bookSheet(open({ 'xl/worksheets/_rels/s.xml.rels': '<R><Relationship Type="x/table" Target="../tables/t.xml"/></R>', 'xl/tables/t.xml': fill('<autoFilter ref="A1:B9"/>', '', n) }), 0)!.af;
+  assert.deepEqual([!!S(2e6 - 1), !!S(2e6)], [true, false]);
+});

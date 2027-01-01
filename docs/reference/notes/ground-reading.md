@@ -175,9 +175,9 @@ Only what is new beside the two moves above. Rows 3 to 6; rows 1 and 2, the read
 | Row | Moved | Stays in the old folder, and why | Goes with |
 |---|---|---|---|
 | **3**, `canvas/sheetbook.js`, a spreadsheet file | By hand (`workbookRead`, `src/sheetbook-workbook-read.ts`) | A file's number format (`NF_BUILT` to `nfBook`): figures' own, handed in as `nfBook`. And the lines that make the reader and hand nine of its names on | Step 77: the nine lines, with `canvas/tabletools.js`. The number format: step 30, row 3 |
-| **4**, `sketch.js`, rough strokes | By hand (`strokesRead`, `src/sketch-strokes-read.ts`) | Which figures a drawn chart is filled with (`fill`), and the line that hangs the names | The chart |
+| **4**, `sketch.js`, rough strokes | By hand (`strokesRead`, `src/sketch-strokes-read.ts`) | Which figures a drawn chart is filled with (`fill`), and the line that hangs the names | Step 79, row 6 |
 | **5**, `canvas/wordsin.js`, copied words | By hand, whole (`copiedWords`, `src/wordsin-copied-words.ts`) | One line, which makes it | The canvas |
-| **6**, `pictures.js`, a picture brought in | By hand, in part (`pictureRules`, `src/pictures-brought-in.ts`): which files, how large, `KEEPS`, `kind`, `why`, `text`, the words | `read`, `image`, `through`, `drawn`, `fit`, `take`: they need a reader of files, an image and a drawing surface | Media |
+| **6**, `pictures.js`, a picture brought in | By hand, in part (`pictureRules`, `src/pictures-brought-in.ts`): which files, how large, `KEEPS`, `kind`, `why`, `text`, the words | `read`, `image`, `through`, `drawn`, `fit`, `take`: they need a reader of files, an image and a drawing surface | Media (step 73; no row names them yet) |
 
 ### Where the made scripts are, and what that costs
 
