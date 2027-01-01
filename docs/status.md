@@ -13,8 +13,8 @@ It is for agents. The owner reads his own page, which takes "In one line" and "W
 
 ## In one line
 
-Stage 3, the ground is drawn out, is being built: 23 of its 35 moves are merged. The newest is step 49, the last move of Reading a file: the reader of presentation files is in the new project. Step 51 is a third in. Nothing a person sees has changed.
-The page weighs 6,343 KB before the first screen, under its limit of 6,430 KB. The full walk of 1 January did not pass, for two checks of its own that are behind and no fault of the app.
+Stage 3, the ground is drawn out, is being built: 23 of its 35 moves are merged. The newest is step 49, the last move of Reading a file: the reader of presentation files is in the new project. Step 51 is two thirds in. Nothing a person sees has changed.
+The page weighs 6,346 KB before the first screen, under its limit of 6,430 KB. The full walk of 1 January did not pass, for two checks of its own that are behind and no fault of the app.
 
 ## Which build
 
@@ -36,16 +36,15 @@ The chain of sessions: the sixth is at depth 5 of 8, its workers at 6. A seventh
   The parts: `packages/ground-figures`, `ground-words`, `ground-counting`, `ground-sheet`, `ground-switchboard`, `ground-formulas`, `ground-reading`, `ground-keeping`. Their notes: `docs/reference/notes/`.
 - Beside the moves: the program of a move (step 300), strict made scripts (302), the rows that stayed and the helpers' counts on the owner's page (305, 307), the list of checks that hold less (306), 40 of them made whole (309), the made scripts shortened again (310, pull request 136, `a58b2f0`).
 - What each pull request of 31 December was, word for word as this page held it: `docs/history/handover-the-move-2026-12-31-fifth.md`.
-- On `main` now: `beforeAppKB` 6,343.2 of 6,430; 85 `cut` names, 77 thin lines (the owner's page says 68 until step 320 mends its count); 119 script files of 120 (a way to take one back: the first move of Formulas, "Tried"); one nudge of a slide 29,773 of 30,000; a scroll through data 83,392.
+- On `main` now: `beforeAppKB` 6,346.4 of 6,430; 85 `cut` names, 77 thin lines (the owner's page says 68 until step 320 mends its count); 119 script files of 120 (a way to take one back: the first move of Formulas, "Tried"); one nudge of a slide 29,773 of 30,000; a scroll through data 83,392.
 
 ## Running
 
-`main` is at `1cecf52` (papers, pull request 164) and these papers. No pull request of a move is open, and no reviewer runs. One worker runs, `claude-opus-5-6` at `xhigh`, on ONE branch of its own.
+`main` is at `9c1316a` (pull request 166, the eleventh merge of the sixth coordinator) and these papers. No pull request is open, and no reviewer runs. One worker runs, `claude-opus-5-6` at `xhigh`, on ONE branch of its own, told to send its plan in ten lines and wait.
 
 - Step 51, the second move of Keeping, into `packages/ground-keeping`, in THREE pull requests: brief `docs/briefs/051-keeping-move-2-of-4.md`. The first, 161 (rows 3, 8, 9, 10), merged on 1 January, 15:08 UTC as `36c1a99`, signed for that part alone on the step.
-  The second, rows 1, 4, 7 and 2 (backup, shared store, theme, drive): NEW worker `session_01R7sWUMF2dFsXvet4AAHjMu` since 15:09 UTC, on `claude/step-51-keeping-move-2-of-4-2`; its plan was accepted at 15:17 UTC, with a little more of rows 4 and 2 that is pure rule;
-  the cut is pushed (`ddb453f`), 6,346.3 KB, no thin line, no new `cut` name; the older checks and the browser are next.
-  All of it goes into the one made script `shell-keeping-rules.js`; no order changes; it stops before 6,358 KB. The third, alone and last: the pure bits of rows 5 and 6 (a person's slides), by a third worker.
+  The second, 166 (rows 1, 4, 7 and 2: backup, shared store, theme, drive, each in part), merged on 1 January, 19:01 UTC as `9c1316a`, signed for that part alone; both signatures in full: `docs/history/the-move-step-051-signatures.md`.
+  The third, alone and last, the pure bits of rows 5 and 6 (a person's slides, `shell/slides.js`): NEW worker `session_01R7sWUKsN7GQcwYLcjgzTeh` since 19:02 UTC, on `claude/step-51-keeping-move-2-of-4-3`. It adds no call to a nudge of a slide (29,773 of 30,000) and stops before 6,358 KB.
   By the coordinator's word: what stays of row 2 (`shell/drive.js`: sign-in, the calls, the order of a save) goes with the first move of the shell; of rows 5 and 6 the seam, the start and the lines run at load stay, with the second move of Presentation.
 
 ## What comes next
@@ -106,6 +105,7 @@ Handed over by `session_01R7sWUKkZaWXZGhYbZrJEDz`. What this page held before: `
 - In the product, none that the move caused. Old faults written as steps for after the move: a workbook's named tables in two orders (step 315) and a cancelled reading that leaves its helper (step 316), found with step 48;
   a pressed point behind since the year changed (step 317); unsaved typing offered back late (step 318); a first visit's own reload that takes half-typed words away (step 319); an older store that found no room and is not looked at again (step 321); 
   a chart point numbered very high that makes the page stand still for half a minute (step 322); a shared list that can lose a colleague's change for good (step 323, after the whole move on his word, decision 98); a theme's closing slide sent though "Nothing was changed" is said (step 324);
+  a colleague who looks just before a change arrives does not see it until a reload (step 325);
   the note after a sort (step 293, now in `packages/ground-sheet/src/cells-app-alone.ts`); GitHub's check without its key (step 311);
   a controller worked out from others does not follow them on a dashboard (step 313) nor in a downloaded presentation (step 314), found by the worker of step 46, told to the owner on 31 December.
 - In the checks: two blocks of the full walk red since pull request 103 through the walk's own helper (step 312); one check that had gone blind (`test_frame`), mended with step 310.

@@ -84,11 +84,15 @@ One small move: the rows of the list are taken from the copy and put at their ne
 
 None.
 
-### Rows that stay (1 January 2027, the first of three pull requests: none for the work on checks; each reason read by the reviewer)
+### Rows that stay (1 January 2027, the first two of three pull requests: none for the work on checks; each reason read by the reviewer)
 
 - Row 3 (`shell/settings.js`), in part: `WS`, `SEC` and the line that wraps the three names as the script loads; ten other files of the shell use them. With step 144, which takes the rest of `settings.js`.
 - Row 10 (`tcards.js`), in part: how many chips a card shows and the words on them, the cards' own. With step 76, which takes the rest of `tcards.js`.
-- Rows 1, 2, 4 and 7, whole for now: the second pull request of this step. Rows 5 and 6, whole for now: the third.
+- Row 1 (`shell/documents.js`), in part: `bkSave` and `bkPick`: the cards, the button, the file chosen, the two writings and the fresh start, the screen and the order of a restore. With step 135, which takes the rest of `documents.js`.
+- Row 2 (`shell/drive.js`), in part: signing in, every call and the order of a save; they share the sign-in and the running state with the lines between and below. With step 143, the first move of the shell.
+- Row 4 (`shell/shared.js`), in part: the live lists of actions and lines, what waits to be sent, the timers, the calls, and the two lines that run as the script loads. With step 145, which takes the rest of `shared.js`.
+- Row 7 (`shell/themes.js`), in part: the calls, the order of the writings, the fresh start and the mark that a theme is being taken. With step 119, which takes the rest of `themes.js`.
+- Rows 5 and 6, whole for now: the third pull request of this step.
 
 ### Turned down, and why
 
@@ -104,17 +108,12 @@ None.
 
 ## Tried
 
-- 1 January 2027, the reviewer of pull request 161 (`session_01R7sWUMCs9wAVpdgdhz1uKE`), who did not build it: **step 51 signed for its first pull request alone**: rows 8, 9 and 10 whole, row 3 in part, on `d0e74e5`, which holds step 49; merged as `36c1a99`.
-  The step is Done only when the other two are merged.
-  Old lines beside new, every asking written down: 1,441,200 questions (rows 3, 9, 10) and 48,000 stories with 1,640,978 notes (row 8; no database, one that is stuck, fails or is full): no difference.
-  Kept by one build and opened by the other, both ways, in a real browser: a source of 120,050 rows letter for letter; a record of 100,001 rows in 16 parts, the same bytes whichever build cut them;
-  the answers of four dashboards, each found, none worked out again; the 300th answer there and the 301st not; 200 readings; the looks used last, by pressing; a backup restored.
-  Two windows, one of each build; six stores that fail: every word the same. What is asked while the scripts load: the same list in the same order on both builds, and the first screen's words at its first moment the same.
-  Screens (home, dashboard, presentation, slide, editing, Settings, themes, a sheet with its cards, dark, phone width): the same, no error.
-  A downloaded dashboard the same byte for byte; a presentation +2,143 bytes in two of 93 pieces, the made script less what left the shell.
-  `test_budgets` 12 of 12 on both sides; one nudge 29,773 and Undo 28,388 on both; before the first screen 6,341.13 to 6,343.22 KB; 119 script files; 85 `cut` names.
-  Older checks: 27 files "check behind", none "work wrong"; one was red (`test_cells.py` 78), 26 would have held less. The reviewer's own: `test_eyes.py` 28, `test_portal.py` 142, `test_split.py` 106, `test_menu.py` 72.
-  Twelve checks now ask one helper, `old-studio/tests/moved.py`, which reads the made script and each part's file it names. No check holds less.
-  The part's tests: all 85 functions emptied turn one red; one small thing was not held (the form of a name in the last readings) and has a test now.
-  Two things on `main` too, harmless: a kept record tells the workspace twice and writes once; `scales-check.js` draws other charts at each run, so `test_scales` would pass a chart that never appears (for step 298).
-  GitHub on `d0e74e5`: every check green, 208 unit files, none red and new. Not done by the reviewer: another browser; a real drive; the full walk; all 182 check programs after the join.
+Each signature in the reviewer's full words: `docs/history/the-move-step-051-signatures.md`. The step is Done only when the third pull request is merged.
+
+- 1 January 2027, the reviewer of pull request 161 (`session_01R7sWUMCs9wAVpdgdhz1uKE`), who did not build it: **step 51 signed for its first pull request alone**: rows 8, 9 and 10 whole, row 3 in part, on `d0e74e5`; merged as `36c1a99`.
+  Old beside new, 1,441,200 questions and 48,000 stories: no difference. Kept by one build, opened by the other, in a browser: the same. Older checks: 27 files "check behind"; none holds less. 6,341.13 to 6,343.22 KB. GitHub green.
+- 1 January 2027, the reviewer of pull request 166 (`session_01R7sWUKg7wbsn5oNpRi7ppV`), who did not build it: **step 51 signed for its second pull request alone**: rows 1, 2, 4 and 7, each in part, on `1c8e7f8`, its older checks on `5ebda11`; merged as `9c1316a`.
+  Old lines beside new, 176,000 stories: no difference; 18 faults laid in were each seen. Kept by one build and opened by the other, both ways, in a browser: a backup, the shared actions, the theme in both forms, the drive's record (stood in for), two windows, a full store: the same.
+  Screens in light, dark and at phone width: the same, no error. The downloaded dashboard the same byte for byte, the presentation 3,197 bytes more. Before the first screen 6,343.22 to 6,346.35 KB; 119 script files; 85 `cut` names.
+  Older checks: 22 files "check behind", none "work wrong"; 7 unit files were red, the others would have held less; three lines are the reviewer's own (`test_budgets.py`, `test_direct.py`, `test_srctabs.py`). No check holds less.
+  Three old faults, the same on both builds, carried as they are: steps 323, 324 and 325. Not done: a real drive, the store's real host, another browser, the full walk, all check programs by hand.
