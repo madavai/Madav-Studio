@@ -232,10 +232,10 @@
   // and the workspace carry it), named "u-…"; built in from the repository's folder assets/icons/yours/ (the block yo-data,
   // engine/build/yours.py), named "y-…". They lead the grid under "Yours"; one's own is renamed and removed in the picker.
   // What is kept of them, its cleaning and its limits: packages/ground-keeping, icons.ts. The browser's small store is asked for each time
-  var OWNS = P.cutKeepingAppAlone.ownIcons({ small: function () { return localStorage; }, longest: MAXN, again: mineTake }), OWN_MAX = OWNS.MOST, oneLine = OWNS.oneLine, ownClean = OWNS.clean, ownList = OWNS.list, ownPut = OWNS.put;
+  var OWNS = P.cutKeepingAppAlone.ownIcons({ small: function () { return localStorage; }, longest: MAXN, again: mineTake }), OWN = OWNS.KEY, OWN_MAX = OWNS.MOST, oneLine = OWNS.oneLine, ownClean = OWNS.clean, ownList = OWNS.list, ownPut = OWNS.put;
   var YOURS = [];
   // a document from someone else (step SEC2): one's own icons read by the same rule before Restore keeps them (PORTAL.workspace.clean)
-  P.icons.keptRules = {}; P.icons.keptRules[OWNS.KEY] = OWNS.rule;
+  P.icons.keptRules = {}; P.icons.keptRules[OWN] = OWNS.rule;
   // as the package gives an icon: [name, how it moves, its animation, its shapes, its words]; the outlines on the icon's 24
   function markOf(v) {
     if (v.src) return ['<image href="' + v.src + '" x="0" y="0" width="24" height="24" preserveAspectRatio="xMidYMid meet"/>'];
@@ -273,7 +273,7 @@
       mineTake(); return c.n;
     });
   }
-  P.icons.mine = { take: mineTake, add: mineAdd, name: OWNS.named, drop: OWNS.dropped, list: function () { return YOURS.slice(); }, KEY: OWNS.KEY };
+  P.icons.mine = { take: mineTake, add: mineAdd, name: OWNS.named, drop: OWNS.dropped, list: function () { return YOURS.slice(); }, KEY: OWN };
 
   var LAST = "portal.icon-last", BATCH = 180, W = null;
   var IC = { mag: ["M21 21l-4.3-4.3", "M11 19a8 8 0 1 0 0-16a8 8 0 1 0 0 16z"], drop: ["M12 3.5c3 4 5 6.8 5 9.5a5 5 0 0 1-10 0c0-2.7 2-5.5 5-9.5z"],
