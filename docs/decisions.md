@@ -133,3 +133,5 @@ A big one, hard to undo or long discussed, has a page with its reasons in `docs/
     No line of `CLAUDE.md` is proposed to him, for decision 89 neither, unless he asks.
 95. 31 December 2026: the Studio's link is renewed with today's build, 20 moves into stage 3, ahead of decision 56 (after a stage has closed): "Renew it now".
     Risk named to him first: no full walk has run on these moves, so a fault could show in the link; none to the project. Decision 56 stands for the close of each stage.
+96. 1 January 2027: one full walk runs once both pull requests of step 48 are merged, before stage 3 closes: "Walk after step 48". Risk named to him first: none to the Studio;
+    two blocks are known red through the walk's own helper (decision 92, step 312, unchanged), so it says "did not pass" and is brought to him as it is. It does not close the stage: the stage's own walk still runs.
