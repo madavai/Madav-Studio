@@ -36,7 +36,7 @@ class Direct(unittest.TestCase):
         self.assertEqual((documents + moved.left()).count("unread: pgUnread("), 4, "the record, what a column is used by, in use or not, and the reason why its data is kept: each is told")
         self.assertIn("|| pgFar(id) || pgUnread(id)) return true;", documents)
         self.assertRegex(slides, r"PORTAL\.shell\.editing\(\) \|\| PORTAL\.menu\.any\(\) \|\| PORTAL\.win\.up\(\)", "a page being edited, a menu, a window are let go first")
-        self.assertNotIn("route(); });\n        });", slides, "the late answer asks cvLand, never the router")
+        self.assertNotIn("route(); });\n        });", slides + moved.left(), "the late answer asks cvLand, never the router")
         self.assertIn("cvFrom(r.all, r.jour)", slides, "another tab's journal is the one of the moment the database answers, never the one of the start")
         # whatever a person does with slides asks the one question itself, not only the screen that offers it
         for part, names in (("slides.js", "slNew slCopy slPractice slPut slOn slFromDash slApply"), ("templates.js", "slRemove slBring tpOpen0 slLayouts dkBring0"), ("decks.js", "dkRemove slEdit histDo histUndo histRedo"),

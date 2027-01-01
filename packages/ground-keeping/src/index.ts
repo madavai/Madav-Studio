@@ -12,6 +12,8 @@ export { oldBoardMoved, type Moved, type MovedAsk } from './sendto-old-moved.ts'
 export { sharedStore, type SharedAct, type SharedAsk, type TrailLine, type Unsent } from './shared-store.ts';
 export { type SmallStore } from './small-store.ts';
 export { countsAsChange, type CountsAsk, type Keeps } from './settings-kept-record-counts.ts';
+export { slidesKept, type SlidesAsk, type SlidesDoc, type SlidesHeld, type SlidesKnown } from './slides-database-read-written.ts';
+export { tabsJoined, type OpenSlide, type TabsAsk } from './slides-two-tabs-joined.ts';
 export { sourceParts, type Cut, type SourceRecord } from './sources-parts.ts';
 export { looksUsedLast, type LookUsed } from './tcards-looks-used-last.ts';
 export { sharedTheme, type FileMeta, type FilePart, type SharedThemeAsk } from './themes-company-theme-shared.ts';

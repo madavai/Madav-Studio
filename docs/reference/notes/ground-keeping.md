@@ -106,7 +106,7 @@ What would have been quicker: to take `main` in just before the round.
 
 ## Move 2 of 4 (step 51), its first pull request: rows 9, 8, 10 and 3
 
-Only what is new beside step 50 above. The step comes in three pull requests, each by a worker of its own. What the two later ones meet stands below, row by row.
+Only what is new beside step 50 above. The step comes in three pull requests, each by a worker of its own. The two later ones stand below it.
 
 ### What moved, and what stays
 
@@ -132,15 +132,6 @@ Only what is new beside step 50 above. The step comes in three pull requests, ea
 - **The answers read their database while the shell loads.** It is the 15th thing the page asks of an empty browser and the 12th of one with answers, before and after. A spy on `indexedDB.open`, both stores, `fetch` and `setTimeout` that notes `document.currentScript` shows it: what is asked while the scripts load is a list that can be compared letter by letter.
 - **A hoisted function becomes a `var`.** Nothing asks for `printOf`, `codePrint`, `lately` or the parts before their line. For the shell's other files look again: its parts share one function, and an earlier one may call what a later one declares.
 - Strict changes nothing in the four pieces.
-
-### For the third pull request: rows 5 and 6, alone and last
-
-- **Row 5**, `shell/slides.js` 256-609. About 45 of its 354 lines can leave: a picture's key (`cvPicKey`, with the map it remembers by), what a picture is (`cvIsPic`), a slide's text with its pictures put back (`cvBack`), all that an open database holds (`cvAll`),
-  the presentation from it with the journal laid over (`cvFrom`, which then gives back what it sets today: `cvStored`, `cvPics`, `cvSure`), and which pictures no slide names (`cvSweep`'s list).
-- **What of row 5 cannot leave now**, with step 142: the seam on the browser's `Storage.prototype` (334-354), the start (575-609), `cvSave`, `cvSync`, `cvPut`, the questions whether the slides were read, the cover over the window, the listeners. More than twenty values of theirs are read and set by the whole shell.
-- **Row 6**, `shell/slides.js` 66-129: `tabTile` and the joining inside `tabHold` can leave. `TABS` is made with chance, the store and the clock as the script loads, and lines 94 to 101 say each kept name to it at load: with step 142.
-- **`cvIsPic` is asked for every value of every slide at every nudge.** Take it back as a value (`var cvIsPic = …`), never by a thin line: one nudge counts 29,773 calls of 30,000.
-- Read `cvBoot` before the cut: it runs as the script loads, and a `var` that stands below it is empty then.
 
 ### How it was proved
 
@@ -212,3 +203,58 @@ Only what is new beside the first one above. What was written there for these ro
 - Three check programs read the moved file beside the old one: `check-bringin.mjs`, `check-sources.mjs`, `check-offline.mjs`.
 - **A rule of this part never says `localStorage`**: it is handed the small store. A check that counts or forbids a writing looks for `.setItem(`, whatever stands before it, or a second writing under another word passes unseen.
 - Two of the 15 were the reviewer's own find, `test_budgets` and `test_direct`, and one more place in `test_srctabs`: each reads the shell under a name of its own (`shell`, `documents`), further down in a long test.
+
+## Move 2 of 4 (step 51), its third pull request: rows 5 and 6
+
+Only what is new beside the two above. A person's slides: what was written for these rows there is built, so it was taken out.
+
+### What moved, and what stays
+
+| Row | Moved, by hand, in part | Stays in the old folder, and why | Goes with |
+|---|---|---|---|
+| **5**, `shell/slides.js`, the database | `slidesKept`: a picture's key with the map it remembers by, what a picture is, a slide's text with its pictures put back, how a whole presentation is read, all that an open database holds, the journal laid over it, the pictures nobody names | The seam on the browser's `Storage.prototype`, the start (`cvBoot`), `cvSave`, `cvSync`, `cvPut`, `cvDone`, `cvDbRead`, the questions whether slides and records were read, the cover, the listeners, every name of a store, mark and journal. They set what the whole shell reads, or run as the script loads | Step 142 |
+| **6**, `shell/slides.js`, two tabs | `tabsJoined`: which places of a dashboard's tiles are one value, what stays of a slide, a cover or a closing deleted there and changed here | `TABS` and the lines that say each kept name to it, run at load; `tabOpen`, `tabWhere`, `tabStands`, `tabMoved`, which ask the screen and the lists | Step 142 |
+
+- Both stand in `shell-keeping-rules.js`. Two lines make them (`TBR`, `CVR`), where `tabTile` and the database's names stood. No script file, no new name.
+- **Two lines hand on: `cvFrom` and `tabHold`.** The others are taken back as values, so no question costs a call more.
+- 0.5 KB more before the first screen. One nudge and its Undo are `main`'s, 29,773 and 28,388.
+
+### What the next one has to know
+
+- **`cvFrom` empties its four records first and hands three of them over to be filled.** A rule that gives them back would leave the old ones standing where the canvas's cleaner stops; this way they stand as they always did.
+- **`all` asks the database the same four questions in the same order in the same act, and answers at the same waiting point.** When the slides have been read decides when the app begins.
+- **A sign nobody types is made from its number** (`String.fromCharCode(1)` before `pic:`). The builder writes `\u0001` bare into the made script; where one was lost on the way to a browser, no picture of a slide would be found again.
+- `cvParse`, `cvPicKey`, `cvIsPic`, `cvBack`, `cvAll` and `tabTile` are `var` now. Nobody asks one before its line: `cvBoot` runs as the script loads, and it stands below them.
+- **`cvSync` and `cvSave` can leave as one piece with the records they set** (`cvStored`, `cvSure`, `cvLost`, `cvPics`, `cvJour`), once step 142 moves the start with them. Cut apart, each would have to be handed all five.
+- Strict changes nothing in the two pieces.
+- **An old fault, found and left: the joining rule stops with an error where one side has an empty list, the other one whose things have no id, and the common start has no such list** (`PORTAL.join.three`: `bl` is then nothing and is gone through).
+  `{ paras: [] }` and `{ paras: [{ t: "x" }] }` over `{}` shows it. In `cvSync` the error is caught and the slide is passed over; in the start it is not. Whether a slide of the app can hold an empty list is not known. For step 53, which moves `join.js`.
+
+### How it was proved
+
+- **Both stretches whole in a box**, the start, the seam, the listeners and the lines run at load with them: a stand-in for the small store, its events, and one database with transactions, several tabs over them, the real `join.js`. Each made-up story was run with the old lines, with the new, and with one tab of each.
+  Every asking and every word was written down with the waiting point at which it came. 43,355 stories, none differs; 771,128 questions put to the moved functions by themselves, none differs.
+- The database in it is there, empty, slow, stuck, fails, fails halfway, has no room, refuses to open, or is closed under the page; the small store full or refused; the cleaner stops. 31 faults laid into the moved lines: 30 were seen, among them one more waiting point and two questions changed round.
+  The one not seen changes only how often a key is worked out; a test of the part counts it.
+- **A story that cannot be told twice proves nothing**: the same seed was run twice with the old lines first.
+- In a browser nine stories with four pairs of builds (`main` and `main`, one of each both ways, the new and the new): every record of the database, every writing, every word said and every slide drawn the same.
+  To lose a writing with its page, the transaction is undone as it begins: the journal alone then holds the nudge.
+
+### Which old checks need what
+
+Three files have their lines since this pull request. None was red: each was right and would have held less. The reviewer decided each, with the fault laid in.
+
+- `tests/test_join.py`, `tests/test_direct.py` and `tests/test_twotabs.py` ask `moved.left()` beside `slides.js`. A piece that joins the made script later is read there by itself.
+- **A rule that has left `slides.js` may hold no writing at all** (`.setItem(`), under whatever word it is handed the store: `test_join.py` names the two files. Who adds a third file of `slides.js` adds it there.
+- **A keeping is looked for as `IN.keep(` and as `ask.keep(`** (`test_twotabs.py`): a moved rule is handed what it asks under another word, and a check that knows the old word alone stays blind. The reviewer's own find, and so was the line before.
+- **How they were found**: every search a unit file makes was noted where its text holds `function cvBoot()`, and whether that text holds what has left. Only one that forbids or counts can go blind; one that goes through every file of `templates/` reads the made script by itself.
+  The text has to stay watched when two are put together (`"".join` gives a plain one), and a file whose class asks for a browser is passed over unless a program's start answers something.
+
+### The part's own tests
+
+- **An older test of the part is an older check too** (`node tools/old-checks.mjs`): a line changed in `test/handed.ts`, or `test/old/stories.json` written anew in another form, is named there, and only after it is committed. New pieces have files of their own: `handed-slides.ts`, `old/slides.json`, `old-slides.test.ts`.
+
+### The time it took
+
+The cut stood, pushed, a quarter of an hour after the session began, 1 January 2027, by its clock, for it was made in a copy outside the project while the plan was being written. The box, the browser and the search of the older checks took twenty minutes more, and the long checks the rest.
+**A file of checks that runs ten minutes needs more than ten minutes' limit**, and who waits for its end must know how the end is written: forty minutes were lost to a wait for a line that never came.

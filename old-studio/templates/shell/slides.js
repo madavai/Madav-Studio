@@ -90,7 +90,7 @@
     clearTimeout(tabFt); var now = JSON.stringify(PORTAL.workspace.sections.kept()); if (now === tabFs || current !== "home") return;
     if (tabBusy() || PORTAL.shell.editing()) { tabFt = setTimeout(tabFolders, 300); return; } tabFs = now; if (PORTAL.docsAgain) PORTAL.docsAgain(true);
   }
-  function tabTile(at) { return /^\/[^/]+\/(views|inbox)\/[^/]+\/(items\/[^/]+\/(?!fx$)[^/]+|f|vs|ct|th)$/.test(at) || /^\/[^/]+\/inbox\/[^/]+$/.test(at); }      // of a dashboard: each value of a tile (its place, what it is grouped by) but its look, a view's filters
+  var TBR = PORTAL.cutShellKeepingRules.tabsJoined({ said: tabHoldSay }), tabTile = TBR.tile;      // of a dashboard: each value of a tile (its place, what it is grouped by) but its look, a view's filters
   ["portal.pages", "portal.shelf", "portal.themes", "portal.company", "portal.measures", "portal.docicons", "portal.icons-own", "portal.shapes-own", "portal.basket", "portal.templates"].forEach(function (k) { tabWay(k); });
   ["portal.plans", "portal.boards", "portal.slide-views", "portal.left"].forEach(function (k) { tabWay(k, { one: function (at) { return /^\/[^/]+$/.test(at); } }); });
   tabWay("portal.sheet-views", { one: function (at) { return /^\/[^/]+\/(now|views\/[^/]+\/st)$/.test(at); } });      // a data source's kept filter and order, and its named views (step FL2): each is one value, views named in either tab stand
@@ -107,17 +107,7 @@
     return { id: id, end: end, changed: !!(ed.changed && ed.changed()) };
   }
   function tabHoldSay() { setTimeout(function () { say("Deleted in another tab and changed here: this slide is kept."); }, 0); }
-  function tabHold(S, got, mine) {
-    var T = tabOpen(), has = function (l, id) { return l.some(function (x) { return x.id === id; }); }; if (!T || !T.changed) return got;
-    if (T.end) {
-      if (S || !mine.some(function (d) { return d.id === T.end[2] && d[T.end[1]] && !d[T.end[1]].off; })) return got; var held = false;
-      got = got.map(function (x) { var e = x.id === T.end[2] ? x[T.end[1]] : null; if (!e || !e.off) return x; var g = Object.assign({}, x); g[T.end[1]] = Object.assign({}, e); delete g[T.end[1]].off; held = true; return g; }); if (held) tabHoldSay(); return got;
-    }
-    if (S) { var at = mine.map(function (x) { return x.id; }).indexOf(T.id); if (at < 0 || has(got, T.id)) return got; got = got.slice(); got.splice(Math.min(at, got.length), 0, mine[at]); tabHoldSay(); return got; }
-    if (got.some(function (g) { return g.slides.indexOf(T.id) >= 0; })) return got;
-    mine.forEach(function (d) { var i = d.slides.indexOf(T.id); if (i < 0) return; got = got.map(function (x) { if (x.id !== d.id) return x; var l = x.slides.slice(); l.splice(Math.min(i, l.length), 0, T.id); return Object.assign({}, x, { slides: l }); }); });
-    return got;
-  }
+  function tabHold(S, got, mine) { return TBR.hold(tabOpen(), S, got, mine); }
   // the routes, the names and the open screen follow a list taken in; `where`: the page of slides as it stood before
   function tabWhere() { var T = tabOpen(), k = !T ? "" : T.end ? T.end[0] : "slide-" + T.id, ctx = k ? ctxKey(k) : "", c = ctx ? ctxOf(ctx) : null; return T ? { k: k, T: T, ctx: ctx, keys: c ? c.items.map(function (it) { return it.key; }) : [] } : null; }
   function tabStands(W) { var T = W.T, d; if (T.end) { d = dkGet(T.end[2]); return !!d && !!d[T.end[1]] && !d[T.end[1]].off; } return !!slGet(T.id) || decks.some(function (x) { return x.slides.indexOf(T.id) >= 0; }); }
@@ -286,8 +276,9 @@
   // seeds, a page made before, a tab not yet moved) is taken as the presentation and carried into the database, the name removed once it
   // is there; removing the name or clearing the store empties the presentation; reading the name gives the presentation as the page
   // holds it, as one text, its pictures inside, as before. Only this page's own writes (`cvSelf`) are none of these.
-  var CV_DB = "portal-canvas", CV_MARK = "portal.canvas-db", CV_JOUR = "portal.canvas-new", CV_PIC = "\u0001pic:";
-  var cvMode = "ls", cvDb = null, cvStored = {}, cvPics = {}, cvPicOf = typeof Map === "function" ? new Map() : null, cvJour = null, cvPend = 0, cvDoor = false, cvWipe = false, cvSelf = 0, cvTick = 0, cvCarried = false, cvOffSaid = false;
+  var CV_DB = "portal-canvas", CV_MARK = "portal.canvas-db", CV_JOUR = "portal.canvas-new";
+  var CVR = PORTAL.cutShellKeepingRules.slidesKept({ clean: function (d) { return PORTAL.canvas && PORTAL.canvas.clean(d, "slide"); } }), CV_PIC = CVR.PIC, cvParse = CVR.parse, cvPicKey = CVR.picKey, cvIsPic = CVR.isPic, cvBack = CVR.back, cvAll = CVR.all;
+  var cvMode = "ls", cvDb = null, cvStored = {}, cvPics = {}, cvJour = null, cvPend = 0, cvDoor = false, cvWipe = false, cvSelf = 0, cvTick = 0, cvCarried = false, cvOffSaid = false;
   var cvTab = Math.random().toString(36).slice(2, 10), cvReady = Promise.resolve(), cvIn = cvReady, cvGet0 = null;
   // TWO TABS WRITING THE SAME SLIDE (step HF6, point F418, decision 6069). A slide is written only where the database still holds what this tab takes it to
   // hold (`was`, asked inside the same writing of the database, which the browser lets one tab at a time do): another tab that wrote it in between is
@@ -306,7 +297,6 @@
     cvRaw = raw; cvDoc = cvParse(raw);
     return cvDoc;
   }
-  function cvParse(raw) { var d = null; try { d = typeof raw === "string" ? JSON.parse(raw || "null") : raw; } catch (e) {} return (PORTAL.canvas && PORTAL.canvas.clean(d, "slide")) || { v: 1, slides: {} }; }
   // a document from someone else (step SEC2): the slides' canvases read by the same rule before Restore keeps them (PORTAL.workspace.clean)
   (PORTAL.shell.keptRules = PORTAL.shell.keptRules || {})["portal.canvas"] = function (v) { return cvParse(v); };
   function cvNew() { cvRaw = "d" + (++cvTick); cvGen++; }            // what this page holds of the canvases changed: an answer worked out from them is asked again (`cvMem`, `slStandOn`)
@@ -447,18 +437,6 @@
     if (!slRead()) { if (!cvOffSaid) { cvOffSaid = true; setTimeout(function () { say("Your slides could not be read from this browser's database: a change is shown, not kept."); }, 2600); } return; }
     if (!cvSaid) { cvSaid = true; setTimeout(function () { say("A slide could not be kept in its new form: this browser has no room left. It shows as it is and is kept next time."); }, 2600); }
   }      // said once a visit
-  // a picture's key is its content: two hashes of its characters and its length; worked out once a visit (the map from a picture to its key)
-  function cvPicKey(v) {
-    var k = cvPicOf ? cvPicOf.get(v) : null; if (k) return k;
-    var a = 0x811c9dc5, b = 0x9747b28c ^ v.length, i, c;
-    for (i = 0; i < v.length; i++) { c = v.charCodeAt(i); a = Math.imul(a ^ c, 16777619); b = Math.imul(b ^ c, 0x5bd1e995); b ^= b >>> 15; }
-    k = "p" + (a >>> 0).toString(36) + (b >>> 0).toString(36) + "x" + v.length.toString(36);
-    if (cvPicOf) cvPicOf.set(v, k);
-    return k;
-  }
-  function cvIsPic(v) { return typeof v === "string" && v.length >= 256 && v.charCodeAt(0) === 100 && v.slice(0, 5) === "data:"; }
-  // a slide's text as the database keeps it, from its text there: its pictures by key, put back from `pics` (one missing reads empty)
-  function cvBack(t, pics) { return JSON.parse(t, function (k, v) { return typeof v === "string" && v.indexOf(CV_PIC) === 0 ? (pics[v.slice(CV_PIC.length)] || "") : v; }); }
   function cvStore(tx, n) { return tx.objectStore(n); }
   // the slides whose text changed handed to the database (`clear`: the whole presentation, the stores emptied first), the journal first
   function cvSave(clear) {
@@ -507,40 +485,11 @@
   function cvOpen() {
     return PORTAL.dbOpen(CV_DB, ["slides", "pics"]).then(function (o) { var d = o.d; d.onversionchange = function () { try { d.close(); } catch (e) {} }; return d; }, function () { return null; });
   }
-  // everything the database holds: { slides: { id: text }, pics: { key: picture } } (null: it could not be read)
-  function cvAll(db) {
-    return new Promise(function (ok) {
-      var out = { slides: {}, pics: {} }, tx;
-      try {
-        tx = db.transaction(["slides", "pics"], "readonly");
-        [["slides", out.slides], ["pics", out.pics]].forEach(function (p) {
-          var st = cvStore(tx, p[0]), ks = st.getAllKeys(), vs = st.getAll();
-          vs.onsuccess = function () { var K = ks.result || [], V = vs.result || []; for (var i = 0; i < K.length; i++) p[1][K[i]] = V[i]; };
-        });
-      } catch (e) { ok(null); return; }
-      tx.oncomplete = function () { ok(out); };
-      tx.onerror = tx.onabort = function () { ok(null); };
-    });
-  }
   // the presentation from what the database holds, the journal of a page that closed before its save was committed laid over it
-  function cvFrom(all, jt) {
-    var slides = {}, pics = all.pics, J = null;
-    cvStored = {}; cvPics = {}; cvSure = {}; cvLost = {};
-    Object.keys(pics).forEach(function (k) { cvPics[k] = 1; if (cvPicOf && typeof pics[k] === "string") cvPicOf.set(pics[k], k); });
-    Object.keys(all.slides).forEach(function (id) { var t = all.slides[id]; if (typeof t !== "string") return; try { slides[id] = cvBack(t, pics); cvStored[id] = cvSure[id] = t; } catch (e) {} });
-    try { J = jt ? JSON.parse(jt) : null; } catch (e) { J = null; }
-    if (J && J.s && typeof J.s === "object") {
-      var jp = J.p && typeof J.p === "object" ? J.p : {}, both = {};
-      Object.keys(pics).forEach(function (k) { both[k] = pics[k]; }); Object.keys(jp).forEach(function (k) { if (typeof jp[k] === "string") both[k] = jp[k]; });
-      Object.keys(J.s).forEach(function (id) { var t = J.s[id]; if (t == null) delete slides[id]; else if (typeof t === "string") { try { slides[id] = cvBack(t, both); } catch (e) {} } });
-    }
-    return cvParse({ v: 1, slides: slides });
-  }
+  function cvFrom(all, jt) { cvStored = {}; cvPics = {}; cvSure = {}; cvLost = {}; return CVR.from(all, jt, { stored: cvStored, pics: cvPics, sure: cvSure }); }
   // pictures no slide names any more go (at the start, once a visit)
   function cvSweep() {
-    if (!cvDb) return; var used = {}, gone = [];
-    Object.keys(cvStored).forEach(function (id) { var m, re = /\\u0001pic:([a-z0-9]+)/g; while ((m = re.exec(cvStored[id]))) used[m[1]] = 1; });
-    Object.keys(cvPics).forEach(function (k) { if (!used[k]) { gone.push(k); delete cvPics[k]; } });
+    if (!cvDb) return; var gone = CVR.unused(cvStored, cvPics); gone.forEach(function (k) { delete cvPics[k]; });
     if (!gone.length) return;
     try { var tx = cvDb.transaction(["pics"], "readwrite"), P = cvStore(tx, "pics"); gone.forEach(function (k) { P["delete"](k); }); } catch (e) {}
   }
