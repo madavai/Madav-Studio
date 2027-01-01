@@ -65,6 +65,12 @@ test('the last readings: one record, last-readings, each page\'s key, cleaned as
   p.K.read('page-a', { rem: 'k1', more: 2 }); assert.equal(p.waits.length, 0, 'the same is not written'); p.K.read('page-e', { rem: 'k2', x: 1 }); p.K.read('a b', { rem: 'k' }); assert.deepEqual(p.waits.map((w) => w[1]), [1500]); await p.go(); assert.deepEqual(rows(b), { [LAST]: { p: { 'page-a': { rem: 'k1' }, 'page-e': { rem: 'k2' } } } });
   p.K.read('page-a', null); await p.go(); assert.deepEqual(rows(b)[LAST], { p: { 'page-e': { rem: 'k2' } } }); p.K.read('page-e', { rem: '' }); await p.go(); assert.deepEqual(rows(b)[LAST], { p: {} });
 });
+test('the form of a name in the last readings: sixty letters and not one more, and no other sign in front or behind, read or kept', async () => {
+  const L = 'x'.repeat(60), M = 'x'.repeat(61), Y = 'y'.repeat(60), Z = 'z'.repeat(60), odd: Record<string, Raw> = { [M]: { rem: 'k' }, '!a': { rem: 'k' }, 'a!': { rem: 'k' }, long: { rem: M }, front: { rem: '!k' }, behind: { rem: 'k!' } };
+  const b = laid({ [LAST]: { p: { [L]: { rem: L }, ...odd } } }), p = page(b); await quiet(); for (const k of Object.keys(odd)) assert.equal(p.K.reading(k), null, `read: ${k}`); assert.deepEqual(p.K.reading(L), { rem: L }); assert.deepEqual(p.K.readState(), { ready: true, n: 1 });
+  for (const [k, v] of Object.entries(odd)) { p.K.read(k, v); assert.equal(p.K.reading(k), null, `kept: ${k}`); } assert.equal(p.waits.length, 0, 'nothing of it is written');
+  p.K.read(Y, { rem: Z }); await p.go(); assert.deepEqual(rows(b)[LAST], { p: { [L]: { rem: L }, [Y]: { rem: Z } } });
+});
 test('two hundred readings, the ones written last', async () => {
   const many = (n: number, at = 0): Raw => Object.fromEntries(Array.from({ length: n }, (_, i) => [`p${i + at}`, { rem: 'k' }])), b = laid({ [LAST]: { p: many(205) } }), p = page(b); await quiet(); assert.equal(p.K.readState().n, 200); assert.equal(p.K.reading('p4'), null); assert.ok(p.K.reading('p5'));
   const few = page(laid({ [LAST]: { p: many(150) } })); await quiet(); few.K.read('new', { rem: 'k' }); assert.equal(few.K.readState().n, 151); p.K.read('p5', { rem: 'k9' }); p.K.read('new', { rem: 'k' }); assert.equal(p.K.readState().n, 200); assert.equal(p.K.reading('p6'), null, 'the oldest goes'); assert.ok(p.K.reading('p5'), 'one written again is the newest');

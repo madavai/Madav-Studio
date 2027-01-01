@@ -168,11 +168,18 @@ Lines as the files stand today, their door counted.
 
 ### Which old checks need what
 
-- **One is red**: `tests/test_cells.py` line 78 reads the list `SHEET_LISTS` out of the text of `sources.js`. It reads the part's file instead.
-- **No check that loads a script alone needed a line**: rows 9 and 10 stand in made scripts their old files ask already, and no check loads `views.js` or `settings.js` by itself.
-- **Right, and holding less until the moved lines are in their text**, 25 files. Who reads the whole shell, or `views.js`, needs `shell-keeping-rules.js` with the two files of the part behind it: `test_assist`, `test_away`, `test_canvas` (two places), `test_core_engine`, `test_dashreads`, `test_dlook`, `test_filefoot`,
-  `test_frame`, `test_fullscale`, `test_handon`, `test_headdraw`, `test_homeplan`, `test_layouts`, `test_menu`, `test_pictures`, `test_records`, `check-filecut.mjs`, `check-history.mjs`, `check-judge.mjs`.
-  Who reads `sources.js` needs `sources-parts.ts`: `test_cells` (two places), `test_daycases`, `test_formfollow`, `test_sources`, `test_srctabs` (three places), `check-sources.mjs` (two places).
-- **The later two pull requests need none of these again for the made script**, for it is in their text by then. They add the part's own new files where a check reads those.
-- **How they were found**: every search each of the 214 unit files and 40 check programs makes of a text that holds a moved line was noted on both builds, no assertion stopping a test; what a search saw on `main` and no longer sees was planted in the moved lines, on `main`, as it is, and with the line: 48 faults, each red, green and red.
+27 files have their lines since this pull request: one was red, 26 were right and would have held less. The reviewer decided each, with the fault laid in.
+
+- **The one that was red**: `tests/test_cells.py` line 78 read the list `SHEET_LISTS` out of the text of `sources.js`. It reads the part's file.
+- **What the shell must not hold is read through one helper, `old-studio/tests/moved.py`**: the made script `shell-keeping-rules.js`, and every file of a part that script names itself. Twelve checks ask it: `test_assist`, `test_canvas`, `test_dlook`, `test_eyes`, `test_filefoot`, `test_frame`,
+  `test_fullscale`, `test_handon`, `test_homeplan`, `test_layouts`, `test_menu`, `test_portal`.
+- **The next two pull requests need no line in those twelve**: they add their files to the made script, and the helper reads them there by itself. It stops with an error if the made script names no file.
+- Eight read the made script by its name, and so see what joins it too: `test_core_engine`, `test_dashreads`, `test_headdraw`, `test_records`, `test_split`, `check-filecut.mjs`, `check-history.mjs`, `check-judge.mjs`.
+- **`test_pictures` holds that the made script opens no database**, and that `views-answers-kept-between.ts` asks the one opener once. A later piece that needs the database is handed the opener as row 8 is (`ask.open`), and that check gets one more line to count it.
+- Who reads `sources.js` reads `sources-parts.ts` beside it: `test_cells` (lines 66 and 115 too), `test_daycases`, `test_formfollow`, `test_sources`, `test_srctabs` (three places), `check-sources.mjs` (two places).
+- **`test_away.py` needs nothing**: a listener of its own is refused in this part by `packages/ground-keeping/test/values-alone.test.ts`.
+- No check that loads a script alone needed a line: rows 9 and 10 stand in made scripts their old files ask already, and no check loads `views.js` or `settings.js` by itself.
+- **How they were found**: every search each of the 214 unit files and 40 check programs makes of a text that holds a moved line was noted on both builds, no assertion stopping a test. What a search saw on `main` and no longer sees was laid into the moved lines, on `main`, as it is, and with the line: red, green and red.
   Most of what the list holds looks for something that stands where it always did: only a check that forbids or counts can go blind.
+- **That search passed over four, which the reviewer found** (`test_eyes` 28, `test_menu` 72, `test_portal` 142, `test_split` 106): `parts.read("shell.js")` joins the pieces of the shell with `"".join`, which gives an ordinary string, and a `.count(` or an `in` of it is not heard.
+  Wrap what `parts.read` gives back, keep every word of a line and not the first alone, and read by eye each check that joins files by itself (`grep -n '"".join' tests/test_*.py`).
