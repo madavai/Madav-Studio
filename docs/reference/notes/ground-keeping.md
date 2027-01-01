@@ -43,7 +43,7 @@ For steps 51 to 53. Its first pull request moved the small rows, its second the 
 | `drive.js` (`check-drive.mjs`) | `drive-saved-copy-parts.js` |
 | `sendto.js` (`check-sendto.mjs`) | `sendto-old-moved.js` |
 
-- All are red as they load, none in silence. `tests/test_ideas.py` looks for the rules of the ideas being asked in `ideabox.js`, and finds two of the three in the part.
+- All are red as they load, none in silence (row 9 has one that is: below). `tests/test_ideas.py` looks for the rules of the ideas being asked in `ideabox.js`, and finds two of the three in the part.
 - Right, and holding less: `check-drive.mjs` line 142, `tests/test_drive.py` line 67 and `tests/test_sendto.py` line 43 (no page and no store in the rules), `tests/test_slice.py` line 48 (what never goes into a downloaded dashboard, by name),
   `tests/test_assist.py` line 113 (the name of a secret), `tests/test_cells.py` line 63 (how a sheet is held), `check-ownforms.mjs` line 109 (the name of a shape in the icon picker).
   Five more were found by the reviewer: `check-grid.mjs` line 168 (how often the rows are drawn), `tests/test_away.py` line 62 (a window that listens to its own veil), `tests/test_menu.py` line 69 (the old rows of themes), `tests/test_inplace.py` line 33 (a name typed in place), `tests/test_rails.py` line 98 (the class `co-seg`).
@@ -62,6 +62,16 @@ For steps 51 to 53. Its first pull request moved the small rows, its second the 
 - **What one window tells another is a kept form too**: the locks `unsaved.last.<mark>` and `unsaved.last.put`, the slots `unsaved.last.<mark>.<id>`, `portal.records-by`, `unsaved.window`. Two builds stand open side by side for hours.
 - **The old fault of `settle`** is carried as it was: `beside` is handed in by name and throws. Two tests hold it, one of them so that the words come back once the other window is gone. Who mends it after the move changes both.
 - **An older store that could not be written over for want of room is not looked at again**, for the new one is there by then. Nothing is lost, but nobody sees it. It is so on `main` and was left; a test says it.
+
+### Row 9: which old checks need what
+
+- **Who loads the two scripts of the page** (`asPage`, and every list with both names) needs nothing.
+- **Who makes the reader by hand needs the store beside it**, for `ingest.js` makes both as it loads: `reader(ROOT)` in `old-studio/tools/sourcekit.mjs`, which the checks that break a line on purpose take their reader from, and `packages/ground-reading/test/the-page.ts`. One line in each; no check of its own changes.
+- **One was green for the wrong reason**: `check-cellrules.mjs` line 39 takes a reader that stops for a fault that is seen, so each of its faults was "seen" without being looked at. It is whole again with the line in `sourcekit.mjs`. Look at how many answers differ ("1 differ"), not only at the word "ok".
+- **Who looks for a line of the store in the text of `ingest.js`** reads the part's file: `test_drive.py`, `test_records.py`, `test_sources.py`, `test_versions.py`, `test_cells.py`, `test_budgets.py`, `check-sources.mjs`, `check-unsaved.mjs`.
+  The last of these had cut nothing out of the text since `unsaved` became a function, and so held half of what it says: it looked for `unsaved: {`.
+- **Right, and holding less until the part's file is in their text**: `test_kinds.py`, `test_kindstay.py`, `test_merged.py`, `test_twice.py`, `test_srctabs.py` (three places), `test_pictures.py`, and the second list of `test_budgets.py`. What each forbids was laid into the store's lines.
+- A check that reads the whole folder `templates` still sees the moved lines, in the made script.
 
 ## How it was proved
 
