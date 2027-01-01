@@ -14,7 +14,7 @@ export function load() {                                          // the page's 
   globalThis.PORTAL = globalThis.PORTAL || {};
   if (!globalThis.PORTAL.theme) globalThis.PORTAL.theme = house();
   new Function(script("canvas-model-rounding.js"))(); new Function(script("cells-table-rules.js") + script("cells-app-alone.js") + script("canvas.js"))(); new Function(script("canvas-guides-units.js"))(); new Function(fs.readFileSync(path.join(ROOT, "templates", "morefns.js"), "utf8") + fs.readFileSync(path.join(ROOT, "templates", "morefns-handed.js"), "utf8"))(); new Function(fs.readFileSync(path.join(ROOT, "templates", "fillfns.js"), "utf8") + fs.readFileSync(path.join(ROOT, "templates", "fillfns-handed.js"), "utf8"))();      // (with the later functions, step FN3)
-  new Function(fs.readFileSync(path.join(ROOT, "templates", "icons.js"), "utf8"))();      // the one icon picker's rule (step S11c): the cleaner reads its OLD names
+  new Function(fs.readFileSync(path.join(ROOT, "templates", "keeping-app-alone.js"), "utf8") + fs.readFileSync(path.join(ROOT, "templates", "icons.js"), "utf8"))();      // the one icon picker's rule (step S11c): the cleaner reads its OLD names
   return globalThis.PORTAL.canvas;
 }
 // the icons' data as the package gives it (assets/icons/madav-icon-picker/madav-icon-data.js), for the checks that draw an icon

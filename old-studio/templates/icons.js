@@ -231,22 +231,11 @@
   // a filled one the colour; a PNG (or JPEG, WebP) is a fixed picture of its own colours. Kept in this browser (portal.icons-own: Back up
   // and the workspace carry it), named "u-…"; built in from the repository's folder assets/icons/yours/ (the block yo-data,
   // engine/build/yours.py), named "y-…". They lead the grid under "Yours"; one's own is renamed and removed in the picker.
-  var OWN = "portal.icons-own", OWN_MAX = 60, OWN_ID = /^[uy]-[a-z0-9]+(?:-[a-z0-9]+)*$/, PICT = /^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+\/=]+$/, DPATH = /^[MLCZ0-9 .-]+$/;
+  // What is kept of them, its cleaning and its limits: packages/ground-keeping, icons.ts. The browser's small store is asked for each time
+  var OWNS = P.cutKeepingAppAlone.ownIcons({ small: function () { return localStorage; }, longest: MAXN, again: mineTake }), OWN = OWNS.KEY, OWN_MAX = OWNS.MOST, oneLine = OWNS.oneLine, ownClean = OWNS.clean, ownList = OWNS.list, ownPut = OWNS.put;
   var YOURS = [];
-  function oneLine(v, n) { return typeof v === "string" ? v.replace(/[\u0000-\u001f<>]+/g, " ").replace(/\s+/g, " ").trim().slice(0, n) : ""; }
-  // a kept icon, cleaned: { n, t, s: [[0 | 1, "M…"]] } (whole numbers on 2400) or { n, t, src } (a picture of at most 300,000 letters)
-  function ownClean(v) {
-    if (!v || typeof v !== "object" || typeof v.n !== "string" || v.n.length > MAXN || !OWN_ID.test(v.n)) return null;
-    var o = { n: v.n, t: oneLine(v.t, 60) || "My icon" };
-    if (typeof v.src === "string") { if (v.src.length > 300000 || !PICT.test(v.src)) return null; o.src = v.src; return o; }
-    if (!Array.isArray(v.s)) return null; var len = 0;
-    o.s = v.s.slice(0, 200).filter(function (x) { return Array.isArray(x) && (x[0] === 0 || x[0] === 1) && typeof x[1] === "string" && x[1].length <= 60000 && DPATH.test(x[1]) && (len += x[1].length) <= 120000; }).map(function (x) { return [x[0], x[1]]; });
-    return o.s.length ? o : null;
-  }
-  function ownList() { try { var v = JSON.parse(localStorage.getItem(OWN) || "{}"); return (Array.isArray(v.list) ? v.list : []).map(ownClean).filter(function (x) { return x && x.n.charAt(0) === "u"; }).slice(0, OWN_MAX); } catch (e) { return []; } }
   // a document from someone else (step SEC2): one's own icons read by the same rule before Restore keeps them (PORTAL.workspace.clean)
-  P.icons.keptRules = {}; P.icons.keptRules[OWN] = function (v) { return { v: 1, list: (v && Array.isArray(v.list) ? v.list : []).map(ownClean).filter(function (x) { return x && x.n.charAt(0) === "u"; }).slice(0, OWN_MAX) }; };
-  function ownPut(list) { try { localStorage.setItem(OWN, JSON.stringify({ v: 1, list: list })); return true; } catch (e) { return false; } }
+  P.icons.keptRules = {}; P.icons.keptRules[OWN] = OWNS.rule;
   // as the package gives an icon: [name, how it moves, its animation, its shapes, its words]; the outlines on the icon's 24
   function markOf(v) {
     if (v.src) return ['<image href="' + v.src + '" x="0" y="0" width="24" height="24" preserveAspectRatio="xMidYMid meet"/>'];
@@ -284,9 +273,7 @@
       mineTake(); return c.n;
     });
   }
-  function mineName(n, words) { var list = ownList(), v = list.filter(function (x) { return x.n === n; })[0], w = oneLine(words, 60); if (!v || !w) return false; v.t = w; ownPut(list); mineTake(); return true; }
-  function mineDrop(n) { var list = ownList(), k = list.filter(function (x) { return x.n !== n; }); if (k.length === list.length) return false; ownPut(k); mineTake(); return true; }
-  P.icons.mine = { take: mineTake, add: mineAdd, name: mineName, drop: mineDrop, list: function () { return YOURS.slice(); }, KEY: OWN };
+  P.icons.mine = { take: mineTake, add: mineAdd, name: OWNS.named, drop: OWNS.dropped, list: function () { return YOURS.slice(); }, KEY: OWN };
 
   var LAST = "portal.icon-last", BATCH = 180, W = null;
   var IC = { mag: ["M21 21l-4.3-4.3", "M11 19a8 8 0 1 0 0-16a8 8 0 1 0 0 16z"], drop: ["M12 3.5c3 4 5 6.8 5 9.5a5 5 0 0 1-10 0c0-2.7 2-5.5 5-9.5z"],

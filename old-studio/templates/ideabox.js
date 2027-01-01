@@ -18,7 +18,7 @@
 //   close(), isOpen(), id()     shut it (what was previewed is taken back); whether it is open, and for which tile or thing
 (function () {
   "use strict";
-  var P = window.PORTAL = window.PORTAL || {}, KEY = "portal.ideas", MADE = "portal.ideas.made", kept = null, memo = {}, POP = null, NS = "http://www.w3.org/2000/svg";
+  var P = window.PORTAL = window.PORTAL || {}, POP = null, NS = "http://www.w3.org/2000/svg";
   function T(s) { return P.shell && P.shell.lang && P.shell.lang.t ? P.shell.lang.t(s) : s; }
   function lang() { return P.shell && P.shell.lang && P.shell.lang.now ? P.shell.lang.now() : "en"; }
   function colon(a, b) { var L = P.shell && P.shell.lang, s = a + (lang() === "fr" ? " : " : ": ") + b; return L && L.said ? L.said(s) : s; }
@@ -29,21 +29,9 @@
   function icon(d) { var s = document.createElementNS(NS, "svg"); s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("class", "icon"); s.setAttribute("aria-hidden", "true"); (Array.isArray(d) ? d : [d]).forEach(function (x) { var p = document.createElementNS(NS, "path"); p.setAttribute("d", x); s.appendChild(p); }); return s; }
   var IC = { find: ["M11 4a7 7 0 1 0 0 14a7 7 0 0 0 0-14z", "M20 20l-3.5-3.5"], chev: "M6 9l6 6l6-6" };
 
-  // ---- what is kept on this device: cleaned by the rule, never read raw
-  function load() { if (kept) return kept; var raw = {}; try { raw = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { raw = {}; } kept = P.ideas.cleanKept(raw); return kept; }
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(kept)); } catch (e) {} }
-  function madeList() { try { var l = JSON.parse(sessionStorage.getItem(MADE) || "[]"); return Array.isArray(l) ? l.filter(function (x) { return typeof x === "string"; }).slice(0, 40) : []; } catch (e) { return []; } }
-  function made(place) { var l = madeList(); if (l.indexOf(place) < 0) l.push(String(place)); try { sessionStorage.setItem(MADE, JSON.stringify(l)); } catch (e) {} delete memo[place]; }
-  function meet(place, ids) {
-    ids = (ids || []).map(String); var sig = ids.join(","), l = madeList(), m = ids.length > 0 && l.indexOf(place) >= 0;
-    if (!m && memo[place] === sig) return; memo[place] = sig;
-    var was = JSON.stringify(load()), now = P.ideas.meet(kept, place, ids, m ? "made" : "");
-    if (m) { l.splice(l.indexOf(place), 1); try { sessionStorage.setItem(MADE, JSON.stringify(l)); } catch (e) {} }
-    if (JSON.stringify(now) !== was) { kept = now; save(); }
-  }
-  function state(place, id) { return P.ideas.stateOf(load(), place, id); }
-  function mark(place, id, st) { kept = P.ideas.mark(load(), place, id, st); save(); }
-  function shown(place, ids, o) { return P.ideas.shown(load(), place, ids, o); }
+  // ---- what is kept on this device: packages/ground-keeping, ideabox-kept-this-device.ts. The browser's two stores are asked for each time; the rule of the ideas (ideas.js, read before this) is handed by name, for a slide asks at every nudge
+  var LOOKED = P.cutKeepingAppAlone.ideasLookedAt({ small: function () { return localStorage; }, visit: function () { return sessionStorage; },
+    rules: { cleanKept: P.ideas.cleanKept, meet: P.ideas.meet, stateOf: P.ideas.stateOf, mark: P.ideas.mark, shown: P.ideas.shown } }), made = LOOKED.made, meet = LOOKED.meet, state = LOOKED.state, mark = LOOKED.mark, shown = LOOKED.shown;
 
   // ---- the marker: small and quiet, a button of the house
   function label(n) { return "✦ " + T(n === 1 ? "1 idea" : n + " ideas"); }

@@ -95,7 +95,7 @@ class Rails(unittest.TestCase):
             src = parts.read(f)
             for b in bits:
                 self.assertIn(b, src, f + ": " + b)
-        for f in ("panel.js", "icons.js", "editor/screen.js", "present/deck.js", "shell/admin.js", "shell/head.js", "editor/drawing.js"):
+        for f in ("panel.js", "icons.js", "keeping-app-alone.js", "../../packages/ground-keeping/src/icons.ts", "editor/screen.js", "present/deck.js", "shell/admin.js", "shell/head.js", "editor/drawing.js"):
             self.assertNotIn("co-seg", parts.read(f), f)
         self.assertNotIn("bi-rail", parts.read("bringin.js"))
         self.assertNotIn("wg-seg", parts.read("views/lib/widgets.js") + parts.read("../../packages/ground-words/src/plot-whether-less-measure.ts") + parts.read("../../packages/ground-counting/src/ledger.ts") + parts.read("views/lib/widgets-ledger-figure-asked-once.js") + parts.read("../../packages/ground-counting/src/columns.ts") + parts.read("views/lib/widgets-columns-lines-added.js") + parts.read("../../packages/ground-counting/src/figures.ts") + parts.read("views/lib/widgets-figures-rules-right.js") + parts.read("../../packages/ground-counting/src/order.ts") + parts.read("views/lib/widgets-order-members-stand.js") + "".join(parts.read("../../packages/ground-counting/src/" + f + ".ts") for f in ("beside-figures-several-measures", "dctl-does-line-pass", "dctl-press-mark", "fillmap-name-matched-country", "goal-borders-change-same", "lines-let-through-sums", "noted-period-over-whether", "tablook-totals-averages-changes", "times-period-line")))      # the KPI engine makes no rail of its own (step EN7): the home's tiles keep theirs

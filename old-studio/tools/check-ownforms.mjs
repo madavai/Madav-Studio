@@ -106,7 +106,7 @@ check(stA.br > 0.2 && stA.br < 0.8 && stB.br === 0 && M.state([bq], { ms: 2000 }
   const store = fs.readFileSync(path.join(ROOT, "functions", "api", "store.js"), "utf8");
   check(DEPTH.concat(SYM).every((k) => store.indexOf('"' + k + '"') >= 0) && /CV_FTAGS = \["lt", "ltl", "dk", "dkl"\]/.test(store), "the store's strict copy knows the nineteen kinds and the faces");
   // shapes, never icons ("Just make sure you're not confusing shapes with icons"): no kind or name of the two families is an icon's
-  const icons = fs.readFileSync(path.join(ROOT, "templates", "icons.js"), "utf8"), names = C.SHAPES.slice(-2).reduce((l, f) => l.concat(f[1]), []);
+  const icons = ["templates/icons.js", "templates/keeping-app-alone.js", "../packages/ground-keeping/src/icons.ts"].map((f) => fs.readFileSync(path.join(ROOT, f), "utf8")).join("\n"), names = C.SHAPES.slice(-2).reduce((l, f) => l.concat(f[1]), []);
   check(names.every((x) => icons.indexOf('"' + x[0] + '"') < 0 && icons.indexOf('"' + x[1] + '"') < 0), "nothing of Shapes with depth or Symbols for work stands in the icon picker");
   const sy = C.sites({ k: "shape", p: "server", x: 0, y: 0, w: 2, h: 1.6 });
   check(sy.length === 4 && sy.every((s) => s.x >= 0 && s.x <= 1 && s.y >= 0 && s.y <= 1), "a symbol is joined at its own outermost points");

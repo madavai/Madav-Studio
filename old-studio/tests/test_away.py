@@ -59,7 +59,7 @@ class Away(unittest.TestCase):
         wins = ["chooser.js", "bringin.js", "anywhere.js", "eyelist.js", "assist.js", "icons.js", "dive.js", "present/deck.js", "shell/documents.js", "shell/templates.js",
                 "shell/archive.js", "views/lib/widgets/window.js", "views/lib/widgets/options.js", "views/lib/widgets/reading.js", "views/lib/widgets/model.js", "editor/drawing.js"]
         for p in wins:
-            s = read("templates", *p.split("/")) + (read("..", "packages", "ground-counting", "src", "dive-grouping-comes-next.ts") + read("templates", "dive-grouping-comes-next.js") if p == "dive.js" else "")
+            s = read("templates", *p.split("/")) + (read("..", "packages", "ground-counting", "src", "dive-grouping-comes-next.ts") + read("templates", "dive-grouping-comes-next.js") if p == "dive.js" else "") + (read("templates", "keeping-app-alone.js") + read("..", "packages", "ground-keeping", "src", "icons.ts") + read("..", "packages", "ground-keeping", "src", "assist-talk-kept.ts") if p in ("assist.js", "icons.js") else "")
             self.assertRegex(s, r"\b(PORTAL|P)\.(win\.open|figuresWin|chooser\.open)\(", p)      # the chooser is one of them (step AC1: the window that adds a chart opens by it)
             self.assertIsNone(re.search(r"\.target === (back|panel|helpBox|win|aboutBox|lnBox|dlg)\b", s), p)
         # the band's panel on a tablet: since observation 458 the slide's editing screen's own pane, a pop-up in the middle (editor/hero.js)

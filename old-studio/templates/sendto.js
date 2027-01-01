@@ -26,7 +26,7 @@
 // the home's order, folders, archive and recent list follow the move.
 (function () {
   var P = (window.PORTAL = window.PORTAL || {});
-  var OLD = "mine", WS = ["w3", "w4", "w5", "w6", "w8", "w9", "w12"];
+  var WS = ["w3", "w4", "w5", "w6", "w8", "w9", "w12"];
   function text(v, n) { return String(v == null ? "" : v).replace(/[\u0000-\u001f<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, n); }
   function okKey(k) { return /^[a-z0-9][a-z0-9-]{0,60}$/.test(String(k || "")); }
   function copy(v) { return v == null ? v : JSON.parse(JSON.stringify(v)); }
@@ -59,21 +59,6 @@
     if (o.std != null && !/^[\w-]{1,40}$/.test(o.std)) return null;
     return o;
   }
-  function holds(m) {
-    if (!m || typeof m !== "object") return false;
-    if (Array.isArray(m.inbox) && m.inbox.length) return true;
-    if (Array.isArray(m.items) && m.items.length) return true;
-    return (Array.isArray(m.views) ? m.views : []).some(function (v) { return v && Array.isArray(v.items) && v.items.length; });
-  }
-  function moveMine(w, id) {
-    var all = w && typeof w === "object" && !Array.isArray(w) ? copy(w) : {};
-    if (!Object.prototype.hasOwnProperty.call(all, OLD)) return { widgets: all, page: null, moved: false };
-    var m = all[OLD]; delete all[OLD];
-    if (!holds(m) || !/^[a-z0-9]{4,12}$/.test(String(id || ""))) return { widgets: all, page: null, moved: true };
-    var key = "page-" + id; m.at = "#" + key; m.page = "My dashboard"; m.key = "";
-    all[key] = m;
-    return { widgets: all, page: { id: String(id), title: "My dashboard" }, moved: true };
-  }
   function rekey(v, from, to) {
     if (typeof v === "string") return v === from ? to : v;
     if (Array.isArray(v)) return v.filter(function (x) { return !(to === null && x === from); }).map(function (x) { return rekey(x, from, to); });
@@ -81,5 +66,5 @@
     var o = {}; Object.keys(v).forEach(function (k) { var nk = k === from ? to : k; if (nk === null) return; o[nk] = rekey(v[k], from, to); });
     return o;
   }
-  P.sendto = { targets: targets, dashboards: dashboards, land: land, moveMine: moveMine, rekey: rekey };
+  P.sendto = { targets: targets, dashboards: dashboards, land: land, moveMine: P.cutSendtoOldMoved.oldBoardMoved({ copy: copy }), rekey: rekey };
 })();
