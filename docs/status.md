@@ -40,11 +40,11 @@ The chain of sessions: the sixth is at depth 5 of 8, its workers at 6. A seventh
 
 ## Running
 
-`main` is at `1cecf52` (papers, pull request 164) and these papers. No pull request of a move is open, and no reviewer runs. One worker runs, `claude-opus-5-6` at `xhigh`, on ONE branch of its own.
+`main` is at `7adc171` (papers, pull request 165) and these papers. Pull request 166 is open and under review. One worker and one reviewer run, each `claude-opus-5-6` at `xhigh`, on ONE branch of its own.
 
 - Step 51, the second move of Keeping, into `packages/ground-keeping`, in THREE pull requests: brief `docs/briefs/051-keeping-move-2-of-4.md`. The first, 161 (rows 3, 8, 9, 10), merged on 1 January, 15:08 UTC as `36c1a99`, signed for that part alone on the step.
   The second, rows 1, 4, 7 and 2 (backup, shared store, theme, drive): NEW worker `session_01R7sWUMF2dFsXvet4AAHjMu` since 15:09 UTC, on `claude/step-51-keeping-move-2-of-4-2`; its plan was accepted at 15:17 UTC, with a little more of rows 4 and 2 that is pure rule;
-  the cut is pushed (`ddb453f`), 6,346.3 KB, no thin line, no new `cut` name; the older checks and the browser are next.
+  built at 17:34 UTC as pull request 166, head `1c8e7f8`: 6,346.3 KB, no thin line, no new `cut` name; seven older checks red for a moved line, 13 more would hold less. Reviewer `session_01R7sWUKg7wbsn5oNpRi7ppV` since 17:34 UTC decides their lines.
   All of it goes into the one made script `shell-keeping-rules.js`; no order changes; it stops before 6,358 KB. The third, alone and last: the pure bits of rows 5 and 6 (a person's slides), by a third worker.
   By the coordinator's word: what stays of row 2 (`shell/drive.js`: sign-in, the calls, the order of a save) goes with the first move of the shell; of rows 5 and 6 the seam, the start and the lines run at load stay, with the second move of Presentation.
 
