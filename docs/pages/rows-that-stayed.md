@@ -2,7 +2,7 @@
 
 - Kind: Guide
 
-62 rows of 18 steps stayed in the old folder. The list is made from the steps, never typed. A row leaves it when it has moved.
+68 rows of 19 steps stayed in the old folder. The list is made from the steps, never typed. A row leaves it when it has moved.
 
 ## The list
 
@@ -70,3 +70,9 @@
 | **50.** Keeping: move 1 of 4 | **Row 1** (`functions/api/store.js`), whole | Joining lists runs on a server, and the bridge carries a part into the page alone. | With step 148, which takes the rest of `store.js`. |
 | **50.** Keeping: move 1 of 4 | **Row 5** (`editor/head.js`), whole | Every line reads or sets the live state `E` or calls the screen. | With step 130, which takes the rest of `editor/head.js`. |
 | **50.** Keeping: move 1 of 4 | **Row 7** (`icons.js`), in part | A kept icon drawn, the ones built into the app, the picker's list filled, an icon taken from a file. | With step 74, which takes the rest of `icons.js`. |
+| **51.** Keeping: move 2 of 4 | **Row 3** (`shell/settings.js`), in part | `WS`, `SEC` and the line that wraps the three names as the script loads; ten other files of the shell use them. | With step 144, which takes the rest of `settings.js`. |
+| **51.** Keeping: move 2 of 4 | **Row 10** (`tcards.js`), in part | How many chips a card shows and the words on them, the cards' own. | With step 76, which takes the rest of `tcards.js`. |
+| **51.** Keeping: move 2 of 4 | **Row 1**, one of rows 1, 2, 4 and 7: whole for now | The second pull request of this step. Rows 5 and 6, whole for now: the third. | Not written on the step yet. |
+| **51.** Keeping: move 2 of 4 | **Row 2**, one of rows 1, 2, 4 and 7: whole for now | The second pull request of this step. Rows 5 and 6, whole for now: the third. | Not written on the step yet. |
+| **51.** Keeping: move 2 of 4 | **Row 4**, one of rows 1, 2, 4 and 7: whole for now | The second pull request of this step. Rows 5 and 6, whole for now: the third. | Not written on the step yet. |
+| **51.** Keeping: move 2 of 4 | **Row 7**, one of rows 1, 2, 4 and 7: whole for now | The second pull request of this step. Rows 5 and 6, whole for now: the third. | Not written on the step yet. |

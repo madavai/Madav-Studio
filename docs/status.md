@@ -13,8 +13,8 @@ It is for agents. The owner reads his own page, which takes "In one line" and "W
 
 ## In one line
 
-Stage 3, the ground is drawn out, is being built: 23 of its 35 moves are merged. The newest is step 49, the last move of Reading a file: the reader of presentation files is in the new project. Step 51 has its first pull request in review. Nothing a person sees has changed.
-The page weighs 6,341 KB before the first screen, under its limit of 6,430 KB. The full walk of 1 January did not pass, for two checks of its own that are behind and no fault of the app.
+Stage 3, the ground is drawn out, is being built: 23 of its 35 moves are merged. The newest is step 49, the last move of Reading a file: the reader of presentation files is in the new project. Step 51 is a third in. Nothing a person sees has changed.
+The page weighs 6,343 KB before the first screen, under its limit of 6,430 KB. The full walk of 1 January did not pass, for two checks of its own that are behind and no fault of the app.
 
 ## Which build
 
@@ -36,17 +36,16 @@ The chain of sessions: the sixth is at depth 5 of 8, its workers at 6. A seventh
   The parts: `packages/ground-figures`, `ground-words`, `ground-counting`, `ground-sheet`, `ground-switchboard`, `ground-formulas`, `ground-reading`, `ground-keeping`. Their notes: `docs/reference/notes/`.
 - Beside the moves: the program of a move (step 300), strict made scripts (302), the rows that stayed and the helpers' counts on the owner's page (305, 307), the list of checks that hold less (306), 40 of them made whole (309), the made scripts shortened again (310, pull request 136, `a58b2f0`).
 - What each pull request of 31 December was, word for word as this page held it: `docs/history/handover-the-move-2026-12-31-fifth.md`.
-- On `main` now: `beforeAppKB` 6,341.1 of 6,430; 84 `cut` names, 77 thin lines (the owner's page says 68 until step 320 mends its count); 119 script files of 120 (a way to take one back: the first move of Formulas, "Tried"); one nudge of a slide 29,773 of 30,000; a scroll through data 83,392.
+- On `main` now: `beforeAppKB` 6,343.2 of 6,430; 85 `cut` names, 77 thin lines (the owner's page says 68 until step 320 mends its count); 119 script files of 120 (a way to take one back: the first move of Formulas, "Tried"); one nudge of a slide 29,773 of 30,000; a scroll through data 83,392.
 
 ## Running
 
-`main` is at `7d331a8` and these papers (the eighth merge of the sixth coordinator). Pull request 161 (step 51) is in review; both told to take `main` in. Two workers run, each `claude-opus-5-6` at `xhigh`, each on ONE branch of its own, each told to send its plan in ten lines and wait.
+`main` is at `36c1a99` and these papers (the ninth merge of the sixth coordinator). No pull request is open, and no reviewer runs. Two workers run, each `claude-opus-5-6` at `xhigh`, each on ONE branch of its own, each told to send its plan in ten lines and wait.
 The full walk on `main` at `1c58899` (run 53090164186, 1 January, 04:44 to about 05:05 UTC; decision 96) ended "This run did not pass"; told to the owner as it is. No line of it shows a fault of the app.
 
-- Step 51, the second move of Keeping, into `packages/ground-keeping`: branch `claude/step-51-keeping-move-2-of-4`, brief `docs/briefs/051-keeping-move-2-of-4.md`. Worker `session_01R7sWUNmHpsrwLM2EUELF2X` since 1 January, 11:48 UTC.
-  Plan accepted at 12:00 UTC and it cuts: THREE pull requests. This worker: rows 9, 8, 10 and 3 (pure rules). A new worker: the pure rules of rows 1, 4, 7 and 2. A third, alone and last: the pure bits of rows 5 and 6 (a person's slides).
-  Pull request 161 reported built at 13:32 UTC on `b2eeeea`; its reviewer: `session_01R7sWUMCs9wAVpdgdhz1uKE` (`claude-opus-5-6`, `xhigh`) since 13:33 UTC.
-  It says: 6,341.89 KB; 119 script files; nudge 29,773; one new `cut` name (85) in the one new made script `shell-keeping-rules.js`; the mark unchanged; one older check red (`test_cells.py` 78) and 25 files that hold less, each with its line.
+- Step 51, the second move of Keeping, into `packages/ground-keeping`, in THREE pull requests: brief `docs/briefs/051-keeping-move-2-of-4.md`. The first, 161 (rows 3, 8, 9, 10), merged on 1 January, 15:08 UTC as `36c1a99`, signed for that part alone on the step.
+  The second, the pure rules of rows 1, 4, 7 and 2 (the backup, the shared store, the company's theme, the drive): NEW worker `session_01R7sWUMF2dFsXvet4AAHjMu` since 15:09 UTC, on `claude/step-51-keeping-move-2-of-4-2`; it sends only what differs from the accepted plan, then cuts.
+  All of it goes into the one made script `shell-keeping-rules.js`; no order changes; it stops before 6,358 KB. The third, alone and last: the pure bits of rows 5 and 6 (a person's slides), by a third worker.
   By the coordinator's word: what stays of row 2 (`shell/drive.js`: sign-in, the calls, the order of a save) goes with the first move of the shell; of rows 5 and 6 the seam, the start and the lines run at load stay, with the second move of Presentation.
 
 ## What comes next
@@ -74,6 +73,8 @@ The full walk on `main` at `1c58899` (run 53090164186, 1 January, 04:44 to about
   The stage's own walk is still due when stage 3 closes; steps 312 and 317 are mended together just before it, by one worker and one reviewer (decisions 92 and 97).
 - **Step 308** (the forecast, `docs/pages/the-forecast.md`: stage 3 closes about 5 to 7 January 2027): renewed at each close of a stage; Done at its first renewal.
 - **Kept on the owner's word** ("Keep them."): `docs/materials/2026-12-30-five-observations.md`, and the briefs of the second move of Counting and of the rows that stayed.
+- Small things open (from the reviewer of pull request 161): if the helper `old-studio/tests/moved.py` also read `shell-speak-rules.js`, ten of the rows step 37 left on the list of checks that hold less would be whole (tried green, no fault laid in yet);
+  `test_scales` asks only that what was drawn is right, never how many, so a chart that never appears would pass.
 - Small things open: `tools/bridge.test.mjs` line 382 was red once on papers (pull request 153): it counts the names on the page, 316 where it had counted 318, while scripts still come in after the first screen; a count that hangs on timing, for the page of the red checks.
 - Small things open (from step 48): the signature of pull request 150 said no check held less, and two did (`test_versions` 32, `test_pictures` 55); pull request 152 closed both, and step 48 says so;
   `tools/move.mjs`, lines 297 and 419, still say "eight files" where the mark of the rules has ten names; so do lines 134 and 151 of `docs/reference/how-the-move-goes.md`.

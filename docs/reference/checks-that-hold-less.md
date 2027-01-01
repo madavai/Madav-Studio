@@ -58,6 +58,7 @@ These old checks look at less too, and the fault is seen elsewhere. They are not
 | `test_shrink.py` | That every script of the page can be made short: a made script is let through | 30, and every move since | `apps/bridge/test/shortened.test.ts`, red for a made script that stays long and is not on its short list (step 310, planted) |
 | `test_chartforms.py`, line 32 | That the map's rules ask for no store, no page and no clock | 40 | `packages/ground-counting/test/values-alone.test.ts` |
 | `test_workspace.py`, line 57 | That nothing is kept under an old `dtc-` name: it looks for the word `localStorage`, and the store is handed in now | 50 | `test_oldnames.py`, red for such a name in the part's file and in the made script (planted), and the part's own tests |
+| `test_away.py`, line 52 | That a piece cut out of the shell keeps no press listener of its own | 51 | `packages/ground-keeping/test/values-alone.test.ts`, red for `addEventListener` in any file of the part (planted) |
 
 ## Seen whole again
 
@@ -73,6 +74,7 @@ Named before as holding less, and looked at again on 31 December 2026:
 | `check-cells.mjs` | 43, whole since its second cut | planted |
 | `test_canvas.py` line 43, `test_cells.py` lines 125 and 131, `test_keptorder.py`, `test_merged.py`, `test_twice.py`, for the table's rules | 43, whole since its third cut | planted |
 | `test_blocks.py`, `check-dive.mjs` | 38 | planted |
+| `test_assist.py`, `test_canvas.py`, `test_cells.py` lines 66 and 115, `test_core_engine.py`, `test_dashreads.py`, `test_daycases.py`, `test_dlook.py`, `test_eyes.py`, `test_filefoot.py`, `test_formfollow.py`, `test_frame.py`, `test_fullscale.py`, `test_handon.py`, `test_headdraw.py`, `test_homeplan.py`, `test_layouts.py`, `test_menu.py`, `test_pictures.py`, `test_portal.py`, `test_records.py`, `test_sources.py`, `test_split.py`, `test_srctabs.py`, `check-filecut.mjs`, `check-history.mjs`, `check-judge.mjs`, `check-sources.mjs`, for what left the shell and `sources.js` with Keeping | 51, whole in the same pull request | planted |
 | `test_drive.py`, `test_sendto.py`, `test_slice.py`, `test_assist.py`, `test_cells.py` line 63, `test_away.py`, `test_menu.py`, `test_inplace.py`, `test_rails.py` line 98, `check-drive.mjs`, `check-ownforms.mjs`, `check-grid.mjs`, for what left with Keeping | 50, whole in the same pull request | planted; `test_slice.py` read |
 | `test_cards.py`, `test_dsteps.py`, `test_eyes.py`, `test_frame.py`, `test_optrows.py` (line 39 too, the old list of a chart's forms), `test_rails.py`, `test_slice.py`, `test_tables.py`, `test_tabs.py`, `test_ticks.py`, `check-history.mjs`, for what left the chart's engine | 41, whole since step 42 | planted |
 | `check-exact.mjs` | 31 | planted: for the lines of step 31; for step 34 see below |
