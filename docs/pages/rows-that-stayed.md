@@ -2,7 +2,7 @@
 
 - Kind: Guide
 
-95 rows of 24 steps stayed in the old folder. The list is made from the steps, never typed. A row leaves it when it has moved.
+96 rows of 25 steps stayed in the old folder. The list is made from the steps, never typed. A row leaves it when it has moved.
 
 ## The list
 
@@ -101,5 +101,6 @@
 | **58.** The cleaners: move 1 of 4 | **Row 4**, one of rows 1 to 4 (`functions/api/assist.js`, `functions/api/store.js`), whole | They run on a server, which takes the file as it lies. | With step 148. |
 | **58.** The cleaners: move 1 of 4 | **Row 8** (`callouts.js`), in part | How a point is named (it asks the page), where a note stands and its drawing. | With step 82. |
 | **58.** The cleaners: move 1 of 4 | **Row 10** | Holding stays with the sheet for good; the two ask each other. No step takes it. Row 6 leaves nothing; what is left of `board.js` goes with step 85. | Not written on the step yet. |
-| **58.** The cleaners: move 1 of 4 | **Row 5**, one of rows 5 and 7: whole for now | The second pull request. | Not written on the step yet. |
-| **58.** The cleaners: move 1 of 4 | **Row 7**, one of rows 5 and 7: whole for now | The second pull request. | Not written on the step yet. |
+| **58.** The cleaners: move 1 of 4 | **Row 5** (`assist.js`), in part | `coarse`, one line that asks the page whether a finger points. | With step 115. |
+| **58.** The cleaners: move 1 of 4 | **Row 7** (`brand.js`), in part | `isObj`, because the only two that ask it, `siteFoot` and Admin Control's kept rule, stay and the cleaner asks it nowhere; and the three `keptRules` lines, which ask the page. | With the step that takes what is left of `brand.js` for the shell; none has that row yet. |
+| **63.** The door for actions: what exists: move 1 of 2 | **Row 2** (`shell/shared.js`), in part | `trails`, `TR_KEY`, `TR_MAX`, the small store, the way of two tabs, `trailDrop` and what waits to be sent: the whole shell reads them, or they run as the script loads. And `wrote`, whole, with its three rules inside it (160 letters, one line a minute, the new line's form): it is the page's own act from first line to last, and taken out now the same lines would be cut twice and each nudge would count one call more. | With step 145, which takes the rest of `shell/shared.js`. |
