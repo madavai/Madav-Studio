@@ -80,6 +80,13 @@ One small move: the rows of the list are taken from the copy and put at their ne
 
 None.
 
+### Rows that stay (2 January 2027, the first of two pull requests: none for the work on checks; the reason read by the reviewer)
+
+- Rows 1 to 4 (`functions/api/assist.js`, `functions/api/store.js`), whole: they run on a server, which takes the file as it lies. With step 148.
+- Row 8 (`callouts.js`), in part: how a point is named (it asks the page), where a note stands and its drawing. With step 82.
+- Row 10: holding stays with the sheet for good; the two ask each other. No step takes it. Row 6 leaves nothing; what is left of `board.js` goes with step 85.
+- Rows 5 and 7, whole for now: the second pull request.
+
 ### Turned down, and why
 
 None.
@@ -94,4 +101,8 @@ None.
 
 ## Tried
 
-None.
+- 2 January 2027, the reviewer of pull request 180 (`session_01R7sWUKqcSNnBBhL1VLebh3`), who did not build it: **step 58 signed for its first part alone**, rows 10, 6 and 9 whole, row 8 in part, on `3450884`,
+  its older checks and the papers on `4a4d12d`; merged as `d618603`. The step is Done only when its second pull request (rows 5 and 7) is merged.
+  Old beside new, 1,248,677 questions: no difference. 23 faults laid in, each seen by the part's tests. Kept by one build and opened by the other, both orders: the same; the mark changes once, `848ead6167` to `1715656891`.
+  Screens in light, dark and phone width the same but for a few edge pixels, as `main` beside itself. `test_budgets` 12 of 12; 6,351.04 to 6,353.08 KB; 119 script files; 87 `cut` names.
+  Older checks: 39 files "check behind"; none holds less. Not done: a real phone, another browser, the full walk.
