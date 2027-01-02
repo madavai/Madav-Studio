@@ -5,9 +5,9 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 
 ## The count
 
-- **612 names** hang on the shared name.
-- **612 are still asked for** by an old script: 603 by their own name, 9 because the name they hang under is. This is what shrinks as the parts move.
-- 505 are still offered by an old script, 101 have moved. Of those that moved, **101 go through the bridge today**.
+- **613 names** hang on the shared name.
+- **613 are still asked for** by an old script: 604 by their own name, 9 because the name they hang under is. This is what shrinks as the parts move.
+- 505 are still offered by an old script, 102 have moved. Of those that moved, **102 go through the bridge today**.
 - 6 are offered by no script: the old page builder or a check writes them.
 
 ## How to read it
@@ -113,6 +113,7 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 | `cutFcardHeadingsValuesPart` | moved, was `fcard-headings-values-part.js` | 2: `fcard.js`, `workspace.js` |
 | `cutFhowSentencesPartsRemedies` | moved, was `fhow-sentences-parts-remedies.js` | 2: `fhow.js`, `workspace.js` |
 | `cutFigsDatesClock` | moved, was `figs-dates-clock.js` | 2: `figs.js`, `workspace.js` |
+| `cutFilelookLogoCleaner` | moved, was `filelook-logo-cleaner.js` | 2: `filelook.js`, `workspace.js` |
 | `cutFillfns` | moved, was `fillfns.js` | 2: `fillfns-handed.js`, `workspace.js` |
 | `cutFiltersFilterSaidWords` | moved, was `filters-filter-said-words.js` | 2: `filters.js`, `workspace.js` |
 | `cutFilterwaysWordsFrenchSpanish` | moved, was `filterways-words-french-spanish.js` | 2: `filterways.js`, `workspace.js` |

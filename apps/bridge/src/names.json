@@ -1,6 +1,6 @@
 {
   "what": "The names the old Studio's scripts hang on the shared name PORTAL. Made by node tools/bridge.mjs --write, never by hand.",
-  "count": {"names":612,"asked":612,"byName":603},
+  "count": {"names":613,"asked":613,"byName":604},
   "walks": ["workspace.js"],
   "unread": [],
   "names": {
@@ -93,6 +93,7 @@
     "cutFcardHeadingsValuesPart": {"offers":[],"moved":["fcard-headings-values-part.js"],"asks":["fcard.js"]},
     "cutFhowSentencesPartsRemedies": {"offers":[],"moved":["fhow-sentences-parts-remedies.js"],"asks":["fhow.js"]},
     "cutFigsDatesClock": {"offers":[],"moved":["figs-dates-clock.js"],"asks":["figs.js"]},
+    "cutFilelookLogoCleaner": {"offers":[],"moved":["filelook-logo-cleaner.js"],"asks":["filelook.js"]},
     "cutFillfns": {"offers":[],"moved":["fillfns.js"],"asks":["fillfns-handed.js"]},
     "cutFiltersFilterSaidWords": {"offers":[],"moved":["filters-filter-said-words.js"],"asks":["filters.js"]},
     "cutFilterwaysWordsFrenchSpanish": {"offers":[],"moved":["filterways-words-french-spanish.js"],"asks":["filterways.js"]},
