@@ -56,8 +56,8 @@ The chain of sessions: the seventh is at depth 6 of 8, its workers at 7. The eig
   The second, rows 2, 3 and 4, by a NEW worker on `claude/step-54-links-move-1-of-2-2`: it starts only after the cleaners' first pull request is merged, for both change the mark of the rules.
 - Step 63, the first move of the door for actions, in ONE pull request: brief `docs/briefs/063-the-door-for-actions-what-exists-move-1-of-2.md`, branch `claude/step-63-the-door-for-actions-what-exists-move-1-of-2`.
   A new part `packages/ground-door`. Its rows were put right on 2 January (`icons.js` lines 62-124, `shell/shared.js` lines 92-116). Its files meet no open pull request, but for the made lists.
-  Worker `session_01R7sWUJZq8un9JAqjj5XrZv` since 2 January, 06:06 UTC; it sends its plan first. Open for its plan: where the made script of row 1 stands (a downloaded presentation must keep its icons), and how much of row 2 leaves by hand.
-Who may see and change is Done: pull request 174, merged on 2 January, 01:36 UTC as `4a4a289`, signed on the step; a new part `packages/ground-access`; rows 1 to 4 stay whole on the server; no rule looser.
+  Worker `session_01R7sWUJZq8un9JAqjj5XrZv` since 2 January, 06:06 UTC; its plan was accepted at 06:17 UTC: row 1 whole, its made script of its own in `shell-icons` before `icons.js`;
+  row 2 in part (the three rules of `wrote` stay, each would add a call to a nudge of a slide). It stops before a nudge counts more than `main`'s.
 
 ## What comes next
 
