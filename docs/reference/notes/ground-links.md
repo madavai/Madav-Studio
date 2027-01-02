@@ -157,3 +157,61 @@ None turned red. Four files are right and hold less; each line was shown the fau
 
 - Two of these places were the reviewer's find (no ceiling of a sheet; a second `brOpen`): every word the older checks forbid or count was laid into the moved lines, one by one. Do that before you call the list whole.
 - Who asks `moved.left()` needs nothing. Ten unit files stop the program that listens at a skipped start; they were read by eye.
+
+## Move 2 of 2 (step 55): a link to a view, and the view a chart shows
+
+Only what is new beside the two above. For step 143, which takes what is left of both files.
+
+### What moved, and what stays
+
+| Row | Moved, by hand, in part | Stays in the old folder, and why | Goes with |
+|---|---|---|---|
+| **1**, `chapters.js` | `chartViews` (`src/chapters-view-chart-shows.ts`): the view a chart shows, and where "See the detail" stands | The going: it reads and sets the address, makes the Back button, waits 160 ms and hears `hashchange`. And the lines that make the rules and hang them | Step 143 |
+| **2**, `viewlink.js` | `viewLinks` (`src/viewlink-view-in-address.ts`): a link's value cleaned, written and read, the address, the base | What waits for its page (`WAIT`, `take`, `put`): `catch` writes into it, and the part remembers nothing. The address caught, the browser's history, the two sentences, `here`, `behind` | Step 143 |
+
+- **Both pieces stand in one made script, `chapters-view-shown-linked.js`**, right before `chapters.js` in the tag `shell-chapters`. `viewlink.js` asks it from another tag, `view-lib-kpi`, which is read later; whoever moves one of the two tags keeps that order. Both tags have `data-part`, neither file has `viewer`, `handed` or `asked`.
+- One name that begins with `cut`, no script file, no thin line. 2.16 KB more before the first screen and 2,210 bytes more in a downloaded presentation, nearly all of it the bridge's own code. A downloaded dashboard is the same, byte for byte.
+
+### The refusals of the program
+
+Four, each right: `chapters.js` sets or hangs something while the script loads; the stretch of `viewlink.js` ends inside its function; and each row wants a `*.for-apps-studio.js` cut out first. Neither file was made: what is left of each old file is that file.
+Named without them, the rows read "0 refused, 2 to do" and mean the whole files. A new made script is carried in two runs (a stand-in that hangs the name, `--write`, then the carried file).
+
+### What the next one has to know
+
+- **The code of a link is asked for, though it stands in this part** (`ask.anywhere`). The first chapter above says that step 55 can bring it in by name. It cannot: a downloaded presentation has `viewlink.js` and has no `PORTAL.anywhere`, and today it writes no link and reads none. Brought in, it would.
+- **The limit of 12,000 letters is the tile's address' own** (`read` in `anywhere-description-cleaned-written.ts`), not `unpack`'s. A link to a view is read up to 24,000, which is what 6,000 letters of three bytes come to, so every link that is written is read. Step 330 does not touch it.
+- **`this` is `PORTAL.viewlink` when Keeping asks `clean`**, and nothing here reads it.
+- `core` is handed over as three names and only where the table is there; `on` asks it once a chart's head. One nudge of a slide and its Undo are `main`'s, 29,773 and 28,388.
+- **`tools/check-chapters.mjs`, which the old note named, was never there.** `packages/ground-links/test/chart-views.test.ts` is the first test of these rules by themselves.
+- Strict changes nothing: both files were strict.
+
+### The print of the code changed, once
+
+- From `1a8281d1cc` to `2c444a0a4c` (the built file's own name, `view-lib-kpi.<print>.js`). The names a dashboard's answers are kept under change with it. `shell-exact` and the mark of the rules are `main`'s.
+- On "How to", the largest dashboard of the example, opened eight times by the two builds in turn: each works its 365 answers out once under its own name, takes none of the other's, finds them the next time, and shows the same words.
+- **On a busy machine a second opening misses some**, on `main` too (57 of 365); on a quiet one 35 are asked and all found: the page waits a quarter of a second at most for what is kept.
+
+### How it was proved
+
+- Old files whole beside the new ones with the made script before them, every asking written down: 1,220,000 questions and 123,000 stories of an address, half of all that is handed in frozen. None differs; five faults laid in first were seen.
+- 280 breaks of the moved lines: 269 are seen, the 11 others change no answer. Each of the 20 functions emptied once turns the tests red. 13 breaks of the lines that stay are seen by `apps/bridge/test/a-view-in-an-address.test.ts`. The same kept tests pass on `main`'s old lines.
+- **In one browser at one address, each page tied to the files of one build, in all four orders**: the walk's own small dashboard with six shops named in several scripts and signs, 36 sellers of 190 letters, two tabs, two saved views and two controllers.
+  The saved view that the page opens with is changed after the link is made, or the link would have nothing to do. A view with things added to it is no longer that view until it is saved (`.wg-vupd`): my first story had no saved view in its link, and both builds agreed.
+- **A link to a figure's limits is made by the page** (`#wg-link` after the limits are set). One put together by hand names the column otherwise, and the page rightly says that it is not there.
+- A first visit loads twice, and on a busy machine the second load comes late: wait for `portal.example`, then six seconds.
+
+### Which old checks need what
+
+| It loads | It needs too, before it |
+|---|---|
+| `viewlink.js` by itself (`tools/check-viewlink.mjs` line 9, which `tests/test_filters.py` runs) | `chapters-view-shown-linked.js` |
+
+- It is red as it loads. No check loads `chapters.js` by itself, and none names either file but this one: whoever reads them goes through the whole folder or the built page, and reads the made script at the same line.
+  Found by a note at each opening of the files, every start of a program skipped.
+
+### The time it took
+
+2 January 2027, by its clock. The cut was made and measured in a copy before the plan was sent, so it stood in the branch, pushed, a quarter of an hour after the start, and the tests a quarter of an hour later.
+The rest was the proof in a browser (each order of the two builds takes two to three minutes) beside one round of 173 old programs on both builds, 45 minutes at two at once.
+**What would have been quicker: the browser alone first, then the round.** Three things at once made the second load of a first visit come late, and two of the four orders had to be told again.
