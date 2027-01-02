@@ -36,7 +36,7 @@ For whoever moves the rest: step 145 (the rest of `shell/shared.js`) and step 14
 | Both lists empty | everybody an editor (`on` is false, nobody is asked) | everybody an editor | everybody |
 | By groups | what the store answered; a viewer until then | by the verified token's groups | everybody who is signed in (step 230) |
 
-  The build always writes `others`, so the first row is met only with a block or a `roles.json` written by hand.
+  The build always writes `others`, so the first row is met only with a block or a `roles.json` written by hand (step 328).
 
 ## Every place where it is decided by something the page or the asker could change
 
@@ -48,7 +48,7 @@ None was changed. The page's half decides which tools are shown; the store decid
 | `shared.js`, `who.role`, and the attribute `data-viewer` | Values in the page | Every tool asks the first; three files read the attribute (`reading.js`, `hand.js`, `spotbox.js`) |
 | `shared.js`, the condition | `SNAP`, `HOSTED`, `FILE` (the attribute `data-file`), `location.protocol`, and whether the browser has `fetch`, `crypto.subtle` and `TextEncoder` | Each of them ends the asking, and everybody is an editor there |
 | `shared.js`, the answers | The sign-in's answer, or the store's; one that fails or never comes | The role until then stays: by the lists an editor where `others` is not "viewer", by groups a viewer |
-| `shared.js`, a late answer by the lists | It comes after 1,200 ms | The role is right at once, but `whoSet` is not asked, so the attribute stays as it was for the whole visit. By groups it is asked. An old fault, carried: below |
+| `shared.js`, a late answer by the lists | It comes after 1,200 ms | The role is right at once, but `whoSet` is not asked, so the attribute stays as it was for the whole visit. By groups it is asked. An old fault, carried: step 327, below |
 | `shared-who-reads.ts`, `byLists` | The two lists the page holds | The role is worked out in the page |
 | `shared.js`, `signedAs` | `portal.signed`, which the page writes itself | Whether the offline copies of somebody else are cleared; a small store that cannot be read clears nothing, one that is full still does |
 | `store.js` and `assist.js`, `who` | Until the host's two settings are set: the header `cf-access-authenticated-user-email` | The address. Once they are set: the signed token alone |
@@ -59,7 +59,7 @@ None was changed. The page's half decides which tools are shown; the store decid
 | `assist.js`, `editor` | It does not know groups | Everybody it lets ask is an editor (step 230) |
 | `store.js` and `assist.js`, `foreign` | `Origin` and `sec-fetch-site` | Another site is refused; only a browser sends the two truly |
 
-## An old fault, carried: a late answer by the lists
+## An old fault, carried: a late answer by the lists (step 327)
 
 Where everybody else is an editor and the sign-in names a viewer after more than 1.2 seconds, `who.role` is "viewer" and the attribute `data-viewer` is never set. The shell asks the first and refuses; the dashboard's tiles ask the second (`canHand` in `hand.js`) and do not.
 On `main`, in a browser: 188 buttons on a dashboard instead of 119, and Duplicate in a tile's three dots is done and kept in that browser. Nothing is seen that a viewer does not get anyway, and the store refuses what is shared (403).
