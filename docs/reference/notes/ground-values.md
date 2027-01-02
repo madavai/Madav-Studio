@@ -168,3 +168,15 @@ Only what is new beside the two above. Row 5 stands below it. Rows 3 and 7 have 
 - **None turned red**, and no check that loads one of these files alone needs a line: each loads the made script already, or nobody loads it (`collect.js`).
 - **Right, and holding less**, each shown the fault three times (on `main`, as it is, with its line): `check-filters.mjs` 9 and `check-handle.mjs` 13 (no page, no clock in the text of the old file); for the eight lines of the band `test_dsteps` 38, `test_inserts` 29, `test_join` 46 and 52, `test_core_engine` 104 and 421.
 - **How they were found**: every opening of an old file by a unit check was noted with its line, and the made script's beside it: what opens the one and not the other is the list. 65 places open `collect.js`, and every one opens its made script too, for all of them walk over the folder. Only the editing screen has places that do not (26).
+
+### Row 5: pasted text split into cells, its own commit
+
+- `grid.js`, whole (`typedCells`), into a made script of its own in the tag `view-lib-kpi`, right before `grid.js`: one more name that begins with `cut`, no script file, 1.74 KB more before the first screen. A downloaded dashboard is the same; a presentation carries it. The rest of `grid.js` goes with step 77.
+- **What it remembers is made once and let go from outside**: `grid.kit.pasted` is the set's own `pasted` now.
+- **`list` stands twice**, one line, here and in `grid.js`, whose other lines ask it too.
+- **The print of the code changed once**, from `81a52c7bfa` to `1a8281d1cc`. On "How to", the largest dashboard of the example, opened eight times by the two builds in turn: each build works its answers out once and finds them the next time, under a name of its own; the same words each time, and nothing is said.
+- 464 breaks, 427 seen, 12 of them endless; the 37 others change no answer. A loop that never ends was stopped by a count of its rounds, and by a limit of time where the tests run as they are written.
+- **Who loads `grid.js` by itself needs `grid-pasted-text-split.js` before it**: it makes the set as it loads, so each is red at once. 19 check programs name it, and `sourcekit.mjs`, from which four more take it; and `the-sheet-in-two-halves.test.ts` of the bridge.
+  Four name it without its ending (`"grid"` and `".js"`: `check-daycases`, `check-fillfns`, `check-hourcases`, `check-keptorder`).
+- **Right, and holding less**, each shown the fault three times: `test_cells` 53, 67, 116 and 214, `test_sheetface` 60, and five places of `check-grid`, whose line 17 reads both files as one text and is whole with that alone, but for line 162, which cuts the table's rules out of the text: it reads the part's file.
+- **A downloaded dashboard is where a filter's own rules run** (`.pz-kinds [data-k="html"]` in the Download window); the page's `reportHtml` gives another file, without them. The first comparison of mine pressed a file that held nothing of this move.

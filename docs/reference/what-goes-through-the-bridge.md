@@ -5,9 +5,9 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 
 ## The count
 
-- **611 names** hang on the shared name.
-- **611 are still asked for** by an old script: 602 by their own name, 9 because the name they hang under is. This is what shrinks as the parts move.
-- 505 are still offered by an old script, 100 have moved. Of those that moved, **100 go through the bridge today**.
+- **612 names** hang on the shared name.
+- **612 are still asked for** by an old script: 603 by their own name, 9 because the name they hang under is. This is what shrinks as the parts move.
+- 505 are still offered by an old script, 101 have moved. Of those that moved, **101 go through the bridge today**.
 - 6 are offered by no script: the old page builder or a check writes them.
 
 ## How to read it
@@ -118,6 +118,7 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 | `cutFilterwaysWordsFrenchSpanish` | moved, was `filterways-words-french-spanish.js` | 2: `filterways.js`, `workspace.js` |
 | `cutFpicksFunctionsDoExamples` | moved, was `fpicks-functions-do-examples.js` | 2: `fpicks.js`, `workspace.js` |
 | `cutFwordsFrenchSpanish` | moved, was `fwords-french-spanish.js` | 2: `fwords.js`, `workspace.js` |
+| `cutGridPastedTextSplit` | moved, was `grid-pasted-text-split.js` | 2: `grid.js`, `workspace.js` |
 | `cutGridsheetFrenchSpanish` | moved, was `gridsheet-french-spanish.js` | 2: `gridsheet.js`, `workspace.js` |
 | `cutHandleSentenceIfPlan` | moved, was `handle-sentence-if-plan.js` | 2: `handle.js`, `workspace.js` |
 | `cutHomeplanNumberWrittenSame` | moved, was `homeplan-number-written-same.js` | 2: `homeplan.js`, `workspace.js` |

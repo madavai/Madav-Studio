@@ -15,6 +15,7 @@ What this part does: what is kept is values, cleaned by one rule. Values in, val
   names accepted when they were matched to a list (`src/masters-was-accepted-cleaned.ts`, `acceptedNames`); what is kept of a comparison with a newer file (`src/newer-kept-comparison-cleaned.ts`, `keptComparison`).
   The rules that use each of the five stand in `ground-counting`, in the same made script. A filter's and a rule's cleaner asks them back: the old line hands over one object and puts `ends`, or the lists, the limits and `span`, into it as soon as they are there.
 - The home's band as the editing screen holds it (`src/hero-band-kept.ts`, `bandGround`): its ground made of what is kept. The way back, and another tab's band, stay with the editing screen.
+- A table of typed cells (`src/grid-pasted-text-split.ts`, `typedCells`): pasted text split into cells, the table grown and cut. Made once: it remembers the last paste into an empty table until the sheet says it is done (`pasted`).
 - Other parts use it only through `src/index.ts`, its front door.
 - It is the ground (tier 3). It uses the types of `ground-figures` and no other part: the sheet, counting, words and keeping all ask the cleaners, and two parts may not use each other.
 - It names no page, store, database, network, clock or chance (`test/values-alone.test.ts`). What a cleaner needs of others is handed in (`ask`), by name, and asked when the rule runs.
@@ -35,6 +36,8 @@ What never changes:
 - **Marks a person moved**: -50 to 50 per cent, whole, no nought; 24 names of 60 letters, each once.
 - **Rules**: the limits stand in `ground-counting` (100 rules, 20 conditions, 3 results, 60 values, 120, 60 and 80 letters) and are handed in; two groups deep; a draft is never cut; ids `u` and `r` with 1 to 6 figures.
 - **Accepted names**: a name as its source writes it, never cut; a key of 80 letters, 200 for what a person types; a pair once, the later one wins. **A comparison**: `v` is 1; 80 finds in the order of their kinds, 3 examples each, 4 sentences an example; texts of 40, 60 and 120 letters.
+- **Typed cells**: 32,767 letters a cell, a new line in it one mark; a cell in quotes is one cell; three by three when none came, every row as wide as the widest, nothing past the place's limits.
+  The made script `grid-pasted-text-split.js` stands in the tag the print of the code is made of: a change of this piece works every dashboard's kept answers out anew, once.
 - **The band's ground**: the angle a quarter round from a stylesheet's, 90 left out; a picture takes the gradient's place, never the colour's.
 - **A drawing**: 2,200,000 letters (8,000,000 for a kept one), 40 deep, 20,000 elements, 200 attributes an element, 200,000 letters a value; the elements and attributes of its lists and no other; an address names a part of the drawing alone; every id begins with `emb-`.
 

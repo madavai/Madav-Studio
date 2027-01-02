@@ -1,6 +1,6 @@
 {
   "what": "The names the old Studio's scripts hang on the shared name PORTAL. Made by node tools/bridge.mjs --write, never by hand.",
-  "count": {"names":611,"asked":611,"byName":602},
+  "count": {"names":612,"asked":612,"byName":603},
   "walks": ["workspace.js"],
   "unread": [],
   "names": {
@@ -98,6 +98,7 @@
     "cutFilterwaysWordsFrenchSpanish": {"offers":[],"moved":["filterways-words-french-spanish.js"],"asks":["filterways.js"]},
     "cutFpicksFunctionsDoExamples": {"offers":[],"moved":["fpicks-functions-do-examples.js"],"asks":["fpicks.js"]},
     "cutFwordsFrenchSpanish": {"offers":[],"moved":["fwords-french-spanish.js"],"asks":["fwords.js"]},
+    "cutGridPastedTextSplit": {"offers":[],"moved":["grid-pasted-text-split.js"],"asks":["grid.js"]},
     "cutGridsheetFrenchSpanish": {"offers":[],"moved":["gridsheet-french-spanish.js"],"asks":["gridsheet.js"]},
     "cutHandleSentenceIfPlan": {"offers":[],"moved":["handle-sentence-if-plan.js"],"asks":["handle.js"]},
     "cutHomeplanNumberWrittenSame": {"offers":[],"moved":["homeplan-number-written-same.js"],"asks":["homeplan.js"]},
