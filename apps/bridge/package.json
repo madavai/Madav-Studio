@@ -7,6 +7,7 @@
   "dependencies": {
     "@madav-studio/ground-access": "0.0.0",
     "@madav-studio/ground-counting": "0.0.0",
+    "@madav-studio/ground-door": "0.0.0",
     "@madav-studio/ground-figures": "0.0.0",
     "@madav-studio/ground-formulas": "0.0.0",
     "@madav-studio/ground-keeping": "0.0.0",

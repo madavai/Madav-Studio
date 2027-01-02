@@ -101,7 +101,7 @@ MENU_ART = (T + "helpview.js",)
 PANEL = T + "panel.js"
 CHOOSER = T + "chooser.js"
 SWITCH_NOT = (T + "shell/admin.js", T + "shell/drive.js", T + "editor/timeplay.js", T + "editor/thennow.js", T + "editor/figart.js")
-SELECT_IN = re.compile(r"^templates/(?:shell/|shell-keeping-rules\.js$|present/|editor/|(?:icons|bringin|anywhere|anywhere-description-cleaned-written|chooser)\.js$)")
+SELECT_IN = re.compile(r"^templates/(?:shell/|shell-keeping-rules\.js$|present/|editor/|(?:icons|icons-unpacking|bringin|anywhere|anywhere-description-cleaned-written|chooser)\.js$)")
 ROW_WORDS = ("pn-row", "up-name", "mt-row", "pz-o-row", "pz-sw", "pz-stepsr", "pz-form", "icp-row", "cz-srow", "ed-rrow", "aw-row", "br-name")
 START_WORDS = ("tp-tile", "tp-start", "cz-card")
 # the one small card (step EN3, observation 459, rows 2, 3 and 11 of the audit EN1): a card that opens from a button is PORTAL.menu.card's.

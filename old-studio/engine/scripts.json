@@ -96,7 +96,7 @@
       ] } ] },
     { "script": "shell-canvas-units", "files": [ { "file": "canvas-guides-units.js" } ] },
     { "script": "shell-shapeart", "files": [ { "file": "shapeart.js" } ] },
-    { "script": "shell-icons", "files": [ { "file": "icons.js" } ] },
+    { "script": "shell-icons", "files": [ { "file": "icons-unpacking.js" }, { "file": "icons.js" } ] },
     { "script": "shell-sorter", "files": [
       { "file": "sorter.js", "never": 40 },
       { "file": "inplace.js", "never": 30 }
