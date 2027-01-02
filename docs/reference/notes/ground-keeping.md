@@ -379,7 +379,7 @@ Only what is new beside the moves above. Typed words kept (`unsaved.js`), how a 
 
 | Row | Moved, by hand | Stays in the old folder, and why | Goes with |
 |---|---|---|---|
-| **5**, `unsaved.js` | `unsavedKept` (`src/unsaved-typed-kept.ts`): `keeper`, `since`, `leaving`, `left`, with the list of keepers and of who listens | The two listeners and the lines run at load (`settle`, a sheet's typed changes made): they hear the browser. The lines that hand the page in and hang it | Step 136, `views/data.js` |
+| **5**, `unsaved.js` | `unsavedKept` (`src/unsaved-typed-kept.ts`): `keeper`, `since`, `leaving`, `left`, with the list of keepers and of who listens | The two listeners and the lines run at load (`settle`, a sheet's typed changes made): they hear the browser. The lines that hand the page in and hang it | Step 144, whose `views/home.js` is the last that asks it (`since`); before it go 136 (`views/data.js`) and 139 (`views/lib/kpihost.js`) |
 | **6**, `leftas.js` | `leftAsKept` (`src/leftas-how-dashboard-left.ts`): what is kept, cleaned, cut to its limits and given back | The three listeners that count a person's presses, the end in a downloaded file, the line that makes and hangs it | Step 139, `views/lib/kpihost.js` |
 | **7**, `dbopen.js` | `databaseOpener` (`src/dbopen-browser-database-opened.ts`), whole | One line: it hands over the browser's database and hangs `PORTAL.dbOpen` | Step 144, `shell/settings.js`; before it go 142 (`slides.js`) and 136 (`watched.js`) |
 
@@ -414,9 +414,10 @@ Only what is new beside the moves above. Typed words kept (`unsaved.js`), how a 
 
 ### Which old checks need what
 
-- `tests/test_unsaved.py` line 30 is red: it looks for `setTimeout(K.now, REST)` in `unsaved.js`.
-- `apps/bridge/test/ideas-handed-by-name.test.ts` line 21 is red: `leftas.js` is the sixth that asks `keeping-app-alone.js`.
-- Two are right and hold less: `tests/test_join.py` line 48 (who hears the page go away, counted) and `tools/check-unsaved.mjs` line 15 (the keeper names no page and no store).
+Four files have their lines since this pull request. Two were red, two were right and held less; the reviewer decided each, with the fault laid in.
+
+- **Red**: `tests/test_unsaved.py` lines 28 and 30 look for the half second in the made script, and for the browser's own timer where it is handed in. `apps/bridge/test/ideas-handed-by-name.test.ts` line 21 has `leftas.js` as the sixth that asks `keeping-app-alone.js`: who adds a seventh names that line.
+- **Held less**: `tests/test_join.py` line 48 counts who hears the page go away in the made script too, and `tools/check-unsaved.mjs` line 15 reads the keeper's own file (no page and no store is named there).
 - No check reads `leftas.js`, and the one that reads `dbopen.js` by its name (`test_core_engine.py`) walks over the made scripts too.
 
 ### The time it took
