@@ -457,7 +457,7 @@ class Canvas(unittest.TestCase):
         it names nothing of what is measured. The editing screen asks it for its rulers, its fields, its measure, its grid and its snap;
         the panel turns a figure through the description it is handed (`as`) and knows no unit; the new words speak French and Spanish."""
         canvas = parts.read("canvas.js")
-        self.assertNotIn("UNIT_OF", canvas + (TEMPLATES / "cells-table-rules.js").read_text(encoding="utf-8") + (TEMPLATES / "cells-app-alone.js").read_text(encoding="utf-8"))
+        self.assertNotIn("UNIT_OF", canvas + (TEMPLATES / "canvas-model-rounding.js").read_text(encoding="utf-8") + (TEMPLATES / "cells-table-rules.js").read_text(encoding="utf-8") + (TEMPLATES / "cells-app-alone.js").read_text(encoding="utf-8"))
         row = '{ "script": "shell-canvas-units", "files": [ { "file": "canvas-guides-units.js" } ] }'      # the app's alone: a downloaded file says no length
         self.assertIn(row, (ROOT / "engine" / "scripts.json").read_text(encoding="utf-8"))
         self.assertNotIn("canvas-guides-units.js", (ROOT / "engine" / "build" / "slice.py").read_text(encoding="utf-8"))

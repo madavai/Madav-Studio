@@ -9,9 +9,9 @@ import { fileURLToPath } from "url";
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 let bad = 0; const check = (ok, name, said) => { console.log((ok ? "  ok    " : "  FAIL  ") + name + (ok || !said ? "" : "  (" + said + ")")); if (!ok) bad++; };
 const read = (...p) => fs.readFileSync(path.join(ROOT, ...p), "utf8"), J = JSON.stringify;
-const CANVAS = fs.readFileSync(path.join(ROOT, "templates", "cells-table-rules.js"), "utf8") + fs.readFileSync(path.join(ROOT, "templates", "cells-app-alone.js"), "utf8") + execFileSync(process.env.PYTHON || "python3", ["-m", "engine.parts", "canvas.js"], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 27 });
-const W = {}; new Function("window", "globalThis", CANVAS)(W, W); new Function("window", "globalThis", read("templates", "callouts.js"))(W, W);
-const CO = W.PORTAL.callouts, SRC = read("templates", "callouts.js"), pure = SRC.slice(0, SRC.indexOf("// ---- the drawing"));
+const CANVAS = fs.readFileSync(path.join(ROOT, "templates", "canvas-model-rounding.js"), "utf8") + fs.readFileSync(path.join(ROOT, "templates", "cells-table-rules.js"), "utf8") + fs.readFileSync(path.join(ROOT, "templates", "cells-app-alone.js"), "utf8") + execFileSync(process.env.PYTHON || "python3", ["-m", "engine.parts", "canvas.js"], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 27 });
+const W = {}; new Function("window", "globalThis", CANVAS)(W, W); new Function("window", "globalThis", read("templates", "callouts-kept-note-notes.js") + read("templates", "callouts.js"))(W, W);
+const CO = W.PORTAL.callouts, SRC = read("templates", "callouts.js"), pure = read("..", "packages", "ground-values", "src", "callouts-kept-note-notes.ts") + read("templates", "callouts-kept-note-notes.js") + SRC.slice(0, SRC.indexOf("// ---- the drawing"));
 check(!/\b(document|localStorage|querySelector|addEventListener|Date|Math\.random)\b/.test(pure.replace(/^\s*\/\/.*$/gm, "")), "the pure rules name no page, no screen, no store, no clock and no chance");
 // 1. clean
 check(J(CO.clean([{ p: " 2026-03 ", t: "Peak  month", x: 1 }])) === J([{ p: "2026-03", t: "Peak month" }]), "a note kept: its point by the canvas's naming rule, its words; anything else dropped");
