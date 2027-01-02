@@ -7,7 +7,7 @@ For whoever takes the next cut of `cells.js`, and for the steps this one frees. 
 | What | Where it is now |
 |---|---|
 | **The table's rules** (`tableRules`: merged and hidden cells, colour by value, filters, groups, totals, what a cell says, words found, `tmend`) | `packages/ground-sheet/src/cells-table-rules.ts` |
-| **The cleaners** (cell, form, edge, a rule of colour, filter, list, the table's own values) | `packages/ground-sheet/src/cells-cleaners.ts`, alone in its file, for step 58 |
+| **The cleaners** (cell, form, edge, a rule of colour, filter, list, the table's own values) | `packages/ground-values/src/cells-cleaners.ts`, since step 58; until then it stood alone in its file here |
 | **How a figure and a day are read and written** (step 30, row 4) | `packages/ground-figures/src/cells-figures-dates.ts` |
 | **A table's styles and signs** (`HAIR`, `FIRM`, `RULE`, `TSTYLES`, `TSTYLE`, `signOf`) | Still in `cells.js`, inside `tableRules`, and handed in: they are drawing. For step 75 |
 | **The sheet itself**, about 3,100 lines | Still in `cells.js`: the second cut |
