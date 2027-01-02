@@ -418,3 +418,9 @@ Only what is new beside the moves above. Typed words kept (`unsaved.js`), how a 
 - `apps/bridge/test/ideas-handed-by-name.test.ts` line 21 is red: `leftas.js` is the sixth that asks `keeping-app-alone.js`.
 - Two are right and hold less: `tests/test_join.py` line 48 (who hears the page go away, counted) and `tools/check-unsaved.mjs` line 15 (the keeper names no page and no store).
 - No check reads `leftas.js`, and the one that reads `dbopen.js` by its name (`test_core_engine.py`) walks over the made scripts too.
+
+### The time it took
+
+An hour and a half in one session, 2 January 2027, by the clock of its commits. The cut was made and measured in a copy outside the project while the plan was being written, so it stood in the branch, pushed, with its tests, about twenty-five minutes after the plan was sent. The browser took half an hour.
+The rest was the round of the 180 old check programs, both builds side by side (half an hour), and `test_budgets` (10 minutes a build).
+**The three programs that need the machine alone need it alone across both builds too**: `check-totalacts.mjs` ran on both at once, the machine ran out of memory, and the one it stopped looked like a fault of the move.
