@@ -11,7 +11,7 @@ Nothing is seen that should not be: a viewer gets the same page and data anyway.
 Remove as that viewer is done too, and the tile is still gone when the page is opened again, in their own browser alone; the store answered 403. Not tried: a store with the company's objects.
 It can happen only with lists where everybody else is an editor. Where everybody else is a viewer, which the build writes by itself as soon as an editor is listed, a late answer errs the safe way. By groups the late answer is painted. The example's build has no roles.
 This step paints the page when the late answer comes, so that every place that asks gets the same role.
-Found on 1 January 2027 by the worker of the step that draws out who may see and change, in a browser on `main`. The move did not cause it and carries it letter for letter. When it is mended is the owner's word (decision 90): asked on 1 January.
+Found on 1 January 2027 by the worker of the step that draws out who may see and change, in a browser on `main`. The move did not cause it and carries it letter for letter. Read to the owner on 1 and 2 January 2027 with its risk; he said when: "End of stage 3" (decision 100).
 
 ## Why you want it
 

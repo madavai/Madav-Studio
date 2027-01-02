@@ -40,14 +40,16 @@ The chain of sessions: the sixth is at depth 5 of 8, its workers at 6. A seventh
 
 ## Running
 
-`main` is at `4a4a289` (pull request 174, the fourteenth merge of the sixth coordinator) and these papers. Pull request 175 is open: its review passed on `436a232`, and it takes `main` in with the reviewer's 12 lines before it merges.
-One worker and one reviewer run, each `claude-opus-5-6` at `xhigh`.
+`main` is at `0d3cb87` (papers, pull request 176) and these papers. Pull request 175 is open: its review passed on `436a232`, and it takes `main` in with the reviewer's 12 lines before it merges.
+Two workers and one reviewer run, each `claude-opus-5-6` at `xhigh`; a third worker starts when these papers are on `main`.
 The second move of Keeping is Done in three pull requests (161, 166, 169); the signatures in full: `docs/history/the-move-step-051-signatures.md`.
 
 The third move of Keeping is Done: pull request 173, merged on 2 January, 01:17 UTC as `6f2edc4`, signed on the step; `after` stays in `views/sheet.js`.
 
 - Step 53, the last move of Keeping, in THREE pull requests: brief `docs/briefs/053-keeping-move-4-of-4.md`, branch `claude/step-53-keeping-move-4-of-4`. The first is row 2 (`join.js`) alone; the second rows 5, 6, 7 and the third rows 1, 3, 4, each by a NEW worker (`-2`, `-3`).
-  The third starts only after pull request 174 is merged. Not one call more on a nudge. Worker: starts when these papers are on `main`.
+  The third starts only after pull request 174 is merged. Not one call more on a nudge. Worker of the first `session_01R7sWUJH5aArZgvQvKUT4AY` since 2 January, 01:56 UTC; it sends its plan and waits.
+- Step 58, the first move of the cleaners, in TWO pull requests: brief `docs/briefs/058-the-cleaners-move-1-of-4.md`, branch `claude/step-58-the-cleaners-move-1-of-4`. The first makes `packages/ground-values` and moves rows 10, 6, 8 and 9; the second, rows 5 and 7, by a NEW worker.
+  Rows 1 to 4 run on the server and stay whole. Row 10 changes the mark of the rules once, and so does the second part of Links: never both open at once; the cleaners go first. Worker: starts when these papers are on `main`.
 - Step 54, the first move of Links, in TWO pull requests: brief `docs/briefs/054-links-move-1-of-2.md`, branch `claude/step-54-links-move-1-of-2`.
   The first makes the part and moves rows 1 and 5 (`anywhere.js`, `sources.js`); the second, rows 2, 3 and 4, by a NEW worker on `-2`. Worker `session_01R7sWUKqYxx1xqVzKf8vcpu`.
 Who may see and change is Done: pull request 174, merged on 2 January, 01:36 UTC as `4a4a289`, signed on the step; a new part `packages/ground-access`; rows 1 to 4 stay whole on the server; no rule looser.
@@ -72,7 +74,7 @@ Who may see and change is Done: pull request 174, merged on 2 January, 01:36 UTC
   and one is the pressed point `F466`, a check that went behind at the turn of the year (the app writes a stamp's year when it is not this year's): step 317. Red and known 27; red beside others and right alone 12.
   Not found out: block 17044, "A table on a dashboard as on a slide", stopped once on a null element beside others and was right alone; `F354`, `F263`, 17044 and 40539 are new on the right-alone list and not yet on the page of the red checks.
   "Reading in parts" (line 3486, the empty field `face`) is entry 5 of `docs/reference/the-red-checks.md`, an old known red, not step 312.
-  The stage's own walk is still due when stage 3 closes; steps 312, 317 and 320 are mended together just before it, by one worker and one reviewer (decisions 92, 97 and 99).
+  The stage's own walk is still due when stage 3 closes; steps 312, 317 and 320 are mended together just before it, by one worker and one reviewer (decisions 92, 97 and 99); step 327 too, by a worker and a reviewer of its own, since it changes what the product does (decision 100).
 - **Step 308** (the forecast, `docs/pages/the-forecast.md`: stage 3 closes about 5 to 7 January 2027): renewed at each close of a stage; Done at its first renewal.
 - **Kept on the owner's word** ("Keep them."): `docs/materials/2026-12-30-five-observations.md`, and the briefs of the second move of Counting and of the rows that stayed.
 - Small things open (from the reviewer of pull request 161): if the helper `old-studio/tests/moved.py` also read `shell-speak-rules.js`, ten of the rows step 37 left on the list of checks that hold less would be whole (tried green, no fault laid in yet);
@@ -102,7 +104,7 @@ Handed over by `session_01R7sWUKkZaWXZGhYbZrJEDz`. What this page held before: `
   the formula engine was built in two pull requests, the second by a new worker; what another part will take of an old file stays in that file, and no file of its own is made for it.
 - By the owner himself, to the sixth coordinator: the Studio's link renewed now, ahead of the rule (decision 95). He asked on 31 December whether anything on the Studio's screen changes through the new moves: nothing, by design.
 - By the coordinator, to tell him at step 51's first merge: what stays of `shell/drive.js` goes with step 143.
-- By the owner himself, 1 January: step 317 with step 312 at the end of stage 3 (decision 97); step 323 after the whole move (98); step 320 with them at the end of stage 3 (99).
+- By the owner himself, 1 January: step 317 with step 312 at the end of stage 3 (decision 97); step 323 after the whole move (98); step 320 with them at the end of stage 3 (99). 2 January: step 327 at the end of stage 3 (100).
 - By the owner himself, 1 January: a full walk after step 48, ahead of the stage's close (decision 96). He asked about the status and why one session runs: every move left waits for step 48.
 
 ### Faults found since the last handover
@@ -111,7 +113,7 @@ Handed over by `session_01R7sWUKkZaWXZGhYbZrJEDz`. What this page held before: `
   a pressed point behind since the year changed (step 317); unsaved typing offered back late (step 318); a first visit's own reload that takes half-typed words away (step 319); an older store that found no room and is not looked at again (step 321); 
   a chart point numbered very high that makes the page stand still for half a minute (step 322); a shared list that can lose a colleague's change for good (step 323, after the whole move on his word, decision 98); a theme's closing slide sent though "Nothing was changed" is said (step 324);
   a colleague who looks just before a change arrives does not see it until a reload (step 325); two windows that set the same new filter on one chart are not joined, with an error (step 326);
-  a viewer whose sign-in answers late keeps an editor's buttons for the visit (step 327, asked of the owner); a list of roles without a word for everybody else reads as editor on the page and viewer in the store (step 328);
+  a viewer whose sign-in answers late keeps an editor's buttons for the visit (step 327, mended at the end of stage 3 on his word, decision 100); a list of roles without a word for everybody else reads as editor on the page and viewer in the store (step 328);
   a tile's address that opens nothing when its description is very long in Chinese or Japanese (step 330);
   the note after a sort (step 293, now in `packages/ground-sheet/src/cells-app-alone.ts`); GitHub's check without its key (step 311);
   a controller worked out from others does not follow them on a dashboard (step 313) nor in a downloaded presentation (step 314), found by the worker of step 46, told to the owner on 31 December.
@@ -125,18 +127,11 @@ Handed over by `session_01R7sWUKkZaWXZGhYbZrJEDz`. What this page held before: `
 
 ## Waiting for the owner
 
-### When is the fault of the slow viewer mended (step 327)?
-
-A person on the list of viewers whose sign-in answers slowly (over 1.2 seconds) keeps an editor's buttons on a dashboard for that visit. They see nothing they should not, and the store refuses every save: only their own browser keeps what they did.
-It happens only where everybody else is an editor. Old, on `main` too. Asked on 1 January, 23:14 UTC; the question was closed by a restart before an answer.
-
-- **After the whole move** (recommended). For: your rule for faults found on the way, as for step 323; nothing shared can be changed. Against: a slow viewer keeps the extra buttons for weeks.
-- **At the end of stage 3**. For: it is about who may change things, and the cause is small. Against: one worker and one reviewer more before the stage's walk; the product's behaviour changes during the move.
-- **Now, beside the moves**. For: mended within hours. Against: it touches the very file a worker is moving now; the two would meet.
+Nothing.
 
 ## Questions waiting for their step
 
-- For the first move of the cleaners: take `packages/ground-sheet/src/cells-cleaners.ts` whole (`cellsCleaners`, 20 names) into `packages/ground-values/src/`, through its front door; `cells-table-rules.ts` then brings it in from there. Holding (`cells.js` 158-418) stays with the sheet.
+- For the second part of the cleaners' first move: the emblem's rule (row 7) is held today as ONE TEXT with `store.js` by `test_doors.py` 36, 37, 55 and `check-store.mjs` 310-313; once it is TypeScript that promise needs another way to be held: the reviewer's decision, possibly the owner's.
 - Freed by the table's rules and not yet moved: rows 4, 5 and 6 of the first move of Counting, and row 3 of the first move of figures; what each still needs stands in `docs/reference/notes/ground-sheet.md`.
 - For the program (`tools/move.mjs`), limits found and not mended: it cuts few stretches by itself (most are cut by hand and carried by it); a hand-cut piece is refused at its first carrying and carried at the second run, and its sentence misleads;
   `--dry` said 0 refused for step 46 where the real run refuses;
