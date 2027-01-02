@@ -1,6 +1,6 @@
 {
   "what": "The names the old Studio's scripts hang on the shared name PORTAL. Made by node tools/bridge.mjs --write, never by hand.",
-  "count": {"names":607,"asked":607,"byName":598},
+  "count": {"names":608,"asked":608,"byName":599},
   "walks": ["workspace.js"],
   "unread": [],
   "names": {
@@ -73,7 +73,8 @@
     "cutBlocksRecordsPaceStock": {"offers":[],"moved":["blocks-records-pace-stock.js"],"asks":["blocks.js"]},
     "cutBoardFootWordsThree": {"offers":[],"moved":["board-foot-words-three.js"],"asks":["board.js"]},
     "cutBrandNamesWordsColours": {"offers":[],"moved":["brand-names-words-colours.js"],"asks":["brand.js"]},
-    "cutCanvasModelRounding": {"offers":[],"moved":["canvas/model-rounding.js"],"asks":["canvas/model.js"]},
+    "cutCalloutsKeptNoteNotes": {"offers":[],"moved":["callouts-kept-note-notes.js"],"asks":["callouts.js"]},
+    "cutCanvasModelRounding": {"offers":[],"moved":["canvas/model-rounding.js"],"asks":["canvas/model.js","canvas/tabletools.js"]},
     "cutCellsAppAlone": {"offers":[],"moved":["cells-app-alone.js"],"asks":["canvas/forms.js","cells.js"]},
     "cutCellsTableRules": {"offers":[],"moved":["cells-table-rules.js"],"asks":["canvas/sheetbook.js","canvas/tabletools.js","canvas/wordsin.js","cells.js","formula.js"]},
     "cutCoreSwitchboard": {"offers":[],"moved":["core-switchboard.js"],"asks":["core.js"]},

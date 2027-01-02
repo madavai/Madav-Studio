@@ -12,7 +12,7 @@ let bad = 0; const check = (ok, name, extra) => { if (!ok) bad++; console.log((o
 const J = (x) => JSON.stringify(x);
 globalThis.window = globalThis; globalThis.PORTAL = { theme: JSON.parse(read("themes", "house.json")) }; if (typeof globalThis.addEventListener !== "function") globalThis.addEventListener = () => {};
 // the canvas, whose first part is the one formula engine (step MS1b: a workbook's formulas become the app's own by its rule), read as the page reads it
-new Function(fs.readFileSync(path.join(ROOT, "templates", "cells-table-rules.js"), "utf8") + fs.readFileSync(path.join(ROOT, "templates", "cells-app-alone.js"), "utf8") + execFileSync(process.env.PYTHON || "python3", ["-m", "engine.parts", "canvas.js"], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 27 }))();
+new Function(fs.readFileSync(path.join(ROOT, "templates", "canvas-model-rounding.js"), "utf8") + fs.readFileSync(path.join(ROOT, "templates", "cells-table-rules.js"), "utf8") + fs.readFileSync(path.join(ROOT, "templates", "cells-app-alone.js"), "utf8") + execFileSync(process.env.PYTHON || "python3", ["-m", "engine.parts", "canvas.js"], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 27 }))();
 ["fpicks-functions-do-examples.js", "fpicks.js", "ingest-file-plain-values.js", "ingest.js", "sources-columns-changes-headings.js", "sources.js", "datarules-check-result-said.js", "datarules.js", "views/lib/kpihost.js"].forEach((f) => new Function(read("templates", ...f.split("/")))());
 const IN = PORTAL.ingest, S = PORTAL.sources, T = S.tabs, C = JSON.parse(read("tests", "sheets_cases.json")), by = {}; C.cases.forEach((c) => { by[c.id] = c; });
 const bytes = (list) => book(sheetsOf(list), C.tables), sheets = async (list, map) => IN.sheets("book.xlsx", bytes(list), map);

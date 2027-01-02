@@ -2,10 +2,10 @@
 // their totals, what each cell says, words found and given way, and a table made before per cents had one meaning, read the new way.
 // Two closed sets of rules stand under them: how a figure and a day are read and written (`figuresDates`), and the cleaners (`cellsCleaners`). The three
 // ask each other through `given`, which also holds what the canvas and the page hand in. Nothing is kept here between two calls but that.
+import { cellsCleaners } from '@madav-studio/ground-values';
 import { figuresDates, flat } from '@madav-studio/ground-figures';
 import type { Cell, Figure, FiguresAsk, FormulaRules, Loose, Raw, Said, SignSaid, Table } from '@madav-studio/ground-figures';
-import { cellsCleaners } from './cells-cleaners.ts';
-import type { CleanersAsk } from './cells-cleaners.ts';
+import type { CleanersAsk } from '@madav-studio/ground-values';
 
 // Which rows and columns are hidden by hand, and how many; for each cell the cell that shows there ([row, column]).
 export interface Hidden { r: Record<number, 1>; c: Record<number, 1>; nr: number; nc: number }

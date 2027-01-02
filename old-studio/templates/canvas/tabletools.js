@@ -338,23 +338,6 @@
   }
 
   // ---- a live chart's description (slides only): plain values, the engine's own `clean` reads it when it is drawn
-  // the colours a chart's members wear, by their names, which are the reader's own words ("North bay"): a name as it is, a colour as six digits (step OP1: `plain` keeps the keys of a
-  // description alone, so a member of two words lost its colour on a slide)
-  function namedInks(c) { var o = {}; Object.keys(c).slice(0, 60).forEach(function (k) { if (k.length <= 200 && !/[\u0000-\u001f]/.test(k) && k !== "__proto__" && typeof c[k] === "string" && HEX.test(c[k])) o[k] = c[k].toUpperCase(); }); return o; }
-  // a chart's description as a slide keeps it: `plain`, and what it keeps by a reader's own words as it is: the colours of its legend and of its parts, and its order by hand,
-  // whose list for several groupings together stands under "*" (step CP1b)
-  function chartPlain(k) {
-    var o = plain(k, 0); ["colors", "pc"].forEach(function (x) { if (isObj(k[x])) o[x] = namedInks(k[x]); });
-    if (isObj(k.hand) && Array.isArray(k.hand["*"])) { o.hand = isObj(o.hand) ? o.hand : {}; o.hand["*"] = plain(k.hand["*"], 1); } return o;
-  }
-  function plain(v, d) {
-    if (v === null || typeof v === "boolean") return v;
-    if (typeof v === "number") return isFinite(v) ? v : undefined;
-    if (typeof v === "string") return v.slice(0, 600);
-    if (d >= 6 || typeof v !== "object") return undefined;
-    if (Array.isArray(v)) { var a = []; v.slice(0, 60).forEach(function (x) { x = plain(x, d + 1); if (x !== undefined) a.push(x); }); return a; }
-    var o = {};
-    Object.keys(v).slice(0, 60).forEach(function (k) { if (!/^[A-Za-z_$][\w$-]{0,39}$/.test(k) || k === "__proto__" || k === "constructor" || k === "prototype") return; var x = plain(v[k], d + 1); if (x !== undefined) o[k] = x; });
-    return o;
-  }
+  // (packages/ground-values, read with canvas-model-rounding.js). Each name is taken once, as this file is read: the canvas cleans a slide at every nudge
+  var PLAINS = G.PORTAL.cutCanvasModelRounding.chartCleaner({ isObj: isObj, HEX: HEX }), chartPlain = PLAINS.chartPlain, plain = PLAINS.plain;
 

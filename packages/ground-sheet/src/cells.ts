@@ -10,7 +10,7 @@
 // list of bands, the band it writes in and that band's one column: a cell typed there visits about a thousand values, never the sheet. Nobody outside this
 // file and the rules a downloaded file leaves out reads that shape. No ceiling: a sheet holds what its device's memory holds.
 import type { Cell, FormulaRules, Loose, Raw, Said } from '@madav-studio/ground-figures';
-import type { Edge } from './cells-cleaners.ts';
+import type { Edge } from '@madav-studio/ground-values';
 import type { cellsTableRules } from './cells-table-rules.ts';
 
 // A cell as it is held: its words alone, or an object where it holds more than words, by the table's own keys, with a formula's own `g`, `sh` and `so`: how many

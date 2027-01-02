@@ -1,0 +1,32 @@
+{
+ "chartPlain": [
+  [[{"pc":{}}],{"pc":{}}],
+  [[{"pc":{"":"\u0023aa33ff"}}],{"pc":{"":"\u0023AA33FF"}}],
+  [[{"pc":{"":"\u0023123456","\u6771\u4eac":5}}],{"pc":{"":"\u0023123456"}}],
+  [[{"pc":{"":"brand"}}],{"pc":{}}],
+  [[{"pc":{"\u0000":"\u0023aa33ff"}}],{"pc":{}}],
+  [[{"pc":{"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx":"\u0023AA33FF"}}],{"pc":{}}],
+  [[{"colors":{"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx":"\u0023AA33FF"}}],{"colors":{"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx":"\u0023AA33FF"}}],
+  [[{"pc":{"a ":"\u0023aa33ff"}}],{"pc":{"a ":"\u0023AA33FF"}}],
+  [[{"colors":{"a\u001f":"\u0023AA33FF"}}],{"colors":{}}],
+  [[{"deep":{"a":[[{"a":[]}]]}}],{"deep":{"a":[[{"a":[]}]]}}],
+  [[{"deep":{"a":{"a":[[[{}]]]}}}],{"deep":{"a":{"a":[[[]]]}}}],
+  [[{"hand":{"*":[]}}],{"hand":{"*":[]}}],
+  [[{"hand":{}}],{"hand":{}}],
+  [[{"hand":{"*":[],"by":["a","b"]}}],{"hand":{"by":["a","b"],"*":[]}}],
+  [[{"pc":{},"hand":{"*":["tab\tbed",{"t":{"a b":"a\r\nb","_y":{"a b":{},"form":{"-a":" ","form":"1e3"}},"pc":[" "]}}]}}],{"pc":{},"hand":{"*":["tab\tbed",{"t":{"_y":{"form":{"form":"1e3"}},"pc":[" "]}}]}}],
+  [[{"prototype":{}}],{}]
+ ],
+ "plain": [
+  [[true,5],true],
+  [[1,0],1],
+  [[{"is":"NaN"},0],{"is":"undefined"}],
+  [["zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",0],"zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"],
+  [[{"constructor":{}},1],{}],
+  [[{"A9":[]},0],{"A9":[]}],
+  [[{"a-b":[]},0],{"a-b":[]}],
+  [[{"kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk":{}},2],{}],
+  [[{"kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk":{}},0],{"kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk":{}}],
+  [[{"a":{}},5],{}]
+ ]
+}
