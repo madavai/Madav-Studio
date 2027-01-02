@@ -40,16 +40,14 @@ The chain of sessions: the sixth is at depth 5 of 8, its workers at 6. A seventh
 
 ## Running
 
-`main` is at `b0d35da` (papers, pull request 179) and these papers. Pull request 178 is open and under review; 180 is a draft. One reviewer runs.
+`main` is at `19567ef` (pull request 178, the sixteenth merge of the sixth coordinator) and these papers. Pull request 180 is open as a draft. No reviewer runs.
 Two workers run, each `claude-opus-5-6` at `xhigh`, each on ONE branch; both were told to take `main` at `c59d08e` in before they report.
 The second move of Keeping is Done in three pull requests (161, 166, 169); the signatures in full: `docs/history/the-move-step-051-signatures.md`.
 
 The third move of Keeping is Done: pull request 173, merged on 2 January, 01:17 UTC as `6f2edc4`, signed on the step; `after` stays in `views/sheet.js`.
 
-- Step 53, the last move of Keeping, in THREE pull requests: brief `docs/briefs/053-keeping-move-4-of-4.md`, branch `claude/step-53-keeping-move-4-of-4`. The first is row 2 (`join.js`) alone; the second rows 5, 6, 7 and the third rows 1, 3, 4, each by a NEW worker (`-2`, `-3`).
-  The third starts only after pull request 174 is merged. Not one call more on a nudge.
-  Worker of the first `session_01R7sWUJH5aArZgvQvKUT4AY` since 2 January, 01:56 UTC; its plan was accepted at 02:03 UTC: the rule joins `keeping-app-alone.js`, `join.js` stays as one line, no weight and no call more.
-  Built 2 January, 03:23 UTC as pull request 178, head `8f7106a`: two older checks red (`check-join.mjs` 11, the bridge's list of who asks). Reviewer `session_01R7sWUJp9N4oWToucKqSXFk` since 03:23 UTC.
+- Step 53, the last move of Keeping, in THREE pull requests: brief `docs/briefs/053-keeping-move-4-of-4.md`. The first, 178 (row 2, the rules that join), merged on 2 January, 04:25 UTC as `19567ef`, signed for that part alone.
+  The second, rows 5, 6 and 7 (`unsaved.js`, `leftas.js`, `dbopen.js`): NEW worker `session_01R7sWUJAb9ZqwTjHGfpJzg3` since 04:25 UTC on `claude/step-53-keeping-move-4-of-4-2`; it sends its plan and waits. The third, rows 1, 3 and 4, by another NEW worker on `-3`.
 - Step 58, the first move of the cleaners, in TWO pull requests: brief `docs/briefs/058-the-cleaners-move-1-of-4.md`, branch `claude/step-58-the-cleaners-move-1-of-4`. The first makes `packages/ground-values` and moves rows 10, 6, 8 and 9; the second, rows 5 and 7, by a NEW worker.
   Rows 1 to 4 run on the server and stay whole. Row 10 changes the mark of the rules once, and so does the second part of Links: never both open at once; the cleaners go first.
   Worker of the first `session_01R7sWUKviXQUtJqVZ95gJcZ` since 2 January, 02:21 UTC; plan accepted 02:28: the mark goes from `848ead6167` to `1715656891` by one line of a note; about 30 older check programs need the chart cleaner's script loaded before the canvas.
@@ -80,7 +78,7 @@ Who may see and change is Done: pull request 174, merged on 2 January, 01:36 UTC
   The stage's own walk is still due when stage 3 closes; steps 312, 317 and 320 are mended together just before it, by one worker and one reviewer (decisions 92, 97 and 99); step 327 too, by a worker and a reviewer of its own, since it changes what the product does (decision 100).
 - **Step 308** (the forecast, `docs/pages/the-forecast.md`: stage 3 closes about 5 to 7 January 2027): renewed at each close of a stage; Done at its first renewal.
 - **Kept on the owner's word** ("Keep them."): `docs/materials/2026-12-30-five-observations.md`, and the briefs of the second move of Counting and of the rows that stayed.
-- Small things open (from the worker of pull request 178): on a busy machine `main` itself counts 29,871 and once 29,909 calls for one nudge of a slide, of the ceiling of 30,000: a 400 ms timer of `portal.workspace` falls into the step. Quiet, it is 29,773. To be shown by the reviewer.
+- Small things open (from pull request 178, seen by its worker and its reviewer): on a busy machine `main` itself counts 29,871 and once 29,909 calls for one nudge of a slide, of the ceiling of 30,000: the 98 calls of a timer of `portal.workspace` fall into the step. Quiet, it is 29,773.
 - Small things open (from the reviewer of pull request 161): if the helper `old-studio/tests/moved.py` also read `shell-speak-rules.js`, ten of the rows step 37 left on the list of checks that hold less would be whole (tried green, no fault laid in yet);
   `test_scales` asks only that what was drawn is right, never how many, so a chart that never appears would pass.
 - Small things open: `tools/bridge.test.mjs` line 382 was red once on papers (pull request 153): it counts the names on the page, 316 where it had counted 318, while scripts still come in after the first screen; a count that hangs on timing, for the page of the red checks.
@@ -118,7 +116,7 @@ Handed over by `session_01R7sWUKkZaWXZGhYbZrJEDz`. What this page held before: `
   a chart point numbered very high that makes the page stand still for half a minute (step 322); a shared list that can lose a colleague's change for good (step 323, after the whole move on his word, decision 98); a theme's closing slide sent though "Nothing was changed" is said (step 324);
   a colleague who looks just before a change arrives does not see it until a reload (step 325); two windows that set the same new filter on one chart are not joined, with an error (step 326);
   a viewer whose sign-in answers late keeps an editor's buttons for the visit (step 327, mended at the end of stage 3 on his word, decision 100); a list of roles without a word for everybody else reads as editor on the page and viewer in the store (step 328);
-  a tile's address that opens nothing when its description is very long in Chinese or Japanese (step 330);
+  a tile's address that opens nothing when its description is very long in Chinese or Japanese (step 330); a slide deleted in one tab and changed in another that is lost where the browser gives no database (step 331, to be asked of the owner);
   the note after a sort (step 293, now in `packages/ground-sheet/src/cells-app-alone.ts`); GitHub's check without its key (step 311);
   a controller worked out from others does not follow them on a dashboard (step 313) nor in a downloaded presentation (step 314), found by the worker of step 46, told to the owner on 31 December.
 - In the checks: two blocks of the full walk red since pull request 103 through the walk's own helper (step 312); one check that had gone blind (`test_frame`), mended with step 310.

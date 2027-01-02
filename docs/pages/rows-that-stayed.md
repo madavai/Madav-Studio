@@ -2,7 +2,7 @@
 
 - Kind: Guide
 
-80 rows of 22 steps stayed in the old folder. The list is made from the steps, never typed. A row leaves it when it has moved.
+84 rows of 23 steps stayed in the old folder. The list is made from the steps, never typed. A row leaves it when it has moved.
 
 ## The list
 
@@ -79,6 +79,10 @@
 | **51.** Keeping: move 2 of 4 | **Row 5** (`shell/slides.js`), in part | The seam on the browser's `Storage.prototype`, the start (`cvBoot`), `cvSave`, `cvSync`, `cvPut`, `cvDone`, `cvDbRead`, the cover, the listeners, and every name of a store, mark and journal: run at load or read by the whole shell. | With step 142. |
 | **51.** Keeping: move 2 of 4 | **Row 6** (`shell/slides.js`), in part | `TABS` and the lines that say each kept name to it, run as the script loads; `tabOpen`, `tabWhere`, `tabStands` and `tabMoved`, which ask the screen and the lists. | With step 142, which takes the rest of `slides.js`. |
 | **52.** Keeping: move 3 of 4 | **Row 1** (`views/sheet.js`), in part | `after`, which waits for the kept answers with the clock and a timer before the page is drawn, the drawing's own turn. | With step 139, which takes the rest of `sheet.js`. |
+| **53.** Keeping: move 4 of 4 | **Row 2** (`join.js`), in part | One line, which makes the rule once for the page and hangs it. Hung by the bridge, the rule would have to go into a downloaded presentation, which never had it. | With step 144, whose `views/home.js` is the last that asks for it. |
+| **53.** Keeping: move 4 of 4 | **Row 5**, one of rows 5, 6 and 7: whole for now | The second pull request. Rows 1, 3 and 4, whole for now: the third. | Not written on the step yet. |
+| **53.** Keeping: move 4 of 4 | **Row 6**, one of rows 5, 6 and 7: whole for now | The second pull request. Rows 1, 3 and 4, whole for now: the third. | Not written on the step yet. |
+| **53.** Keeping: move 4 of 4 | **Row 7**, one of rows 5, 6 and 7: whole for now | The second pull request. Rows 1, 3 and 4, whole for now: the third. | Not written on the step yet. |
 | **54.** Links: move 1 of 2 | None of rows 1 and 5 | Both moved whole. Two lines stay in the old files and go with them; they are no rows: in `anywhere.js` the line that takes the eleven names back, with step 111; in `sources.js` the lines that make the set and take its 38 names back, with step 136. | Not written on the step yet. |
 | **54.** Links: move 1 of 2 | **Row 2**, one of rows 2, 3 and 4: whole for now | The second pull request of this step. | Not written on the step yet. |
 | **54.** Links: move 1 of 2 | **Row 3**, one of rows 2, 3 and 4: whole for now | The second pull request of this step. | Not written on the step yet. |
