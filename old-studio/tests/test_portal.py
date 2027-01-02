@@ -140,6 +140,7 @@ class OnePage(unittest.TestCase):
     def scripts(self):
         out = {f.name: f.read_text(encoding="utf-8") for f in (TEMPLATES / "views").glob("*.js")}
         out["sheet.js"] += (TEMPLATES.parent.parent / "packages" / "ground-counting" / "src" / "sheet-joined-source.ts").read_text(encoding="utf-8")      # the figures of a joined source, moved in step 40
+        out["sheet.js"] += (TEMPLATES / "views" / "lib" / "sheet-joined-source.js").read_text(encoding="utf-8")      # and the name a page's answers are kept under, moved in step 52: the made script has every piece cut out of this view, its types taken off
         out["shell.js"] = moved.shell()
         return out
 

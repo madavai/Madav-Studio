@@ -12,27 +12,10 @@ PORTAL.view("sheet", function (root, ctx) {
     PORTAL.cutSheetJoinedSource.sheetJoined(d, measures, { other: function (to) { return PORTAL.sources.renamed(P.data(to)); }, meet: function (all, n, theirs, ours) { return PORTAL.names.meet(all, n, theirs, ours); },
       hundred: function (o, k) { return H.hundred(o, k); }, percent: function (o, k) { return H.percent(o, k); }, mean: PORTAL.figures.mean, value: PORTAL.figures.value, word: function (label) { return PORTAL.exact.word(label); } });
   }
-  // The name a page's answers are kept under between visits: what its lines were made of, as a short text (step SP3, observation 476,
-  // cause 6: nothing of a dashboard made from a file was kept, because its lines had no name). The rule, agreed with the data build:
-  // the mark the store gave the writing of its source's rows (`rows.v` in its head, PORTAL.ingest.mark once they are read: given anew
-  // each time the rows are written, so a newer file, a row changed in the Data Factory or figures typed again is another mark),
-  // TOGETHER WITH a print of everything of the head the lines are made from, since a save that changes no row writes the head alone
-  // and keeps the mark: its columns in order, which are added up and which averaged, its month, the kinds chosen for its columns,
-  // the reader's own columns (`calc`), its renames, its joins with the mark of each joined source's rows, and each grouping's names (a
-  // grouping long enough to be kept in parts with the rows stands under their mark). The same text for the same lines, in any
-  // visit; a column added, a join made, a kind changed, a row edited, a newer file: another. It stands in the head before a row is
-  // read. A new thing the lines read beside the rows goes into this print in the same step.
-  // -> { id: the record its answers are kept under (its source's), made } or null where the rows have no mark (nothing is kept then)
-  function markOf(b) { var IN = PORTAL.ingest, r = b && b.rows, m = Array.isArray(r) ? (IN && IN.mark ? IN.mark(r) : "") : r && typeof r.v === "string" ? r.v : ""; return /^[a-z0-9]{6,30}$/.test(m) ? m : ""; }
-  function linesOf(id, base, d, P) {
-    var L = PORTAL.ledger, S = PORTAL.sources, mark = markOf(base); if (!mark || !L || !L.print || !d || !Array.isArray(d.cols)) return null;
-    var most = (S && S.PART) || 100000, dims = d.dims && typeof d.dims === "object" ? d.dims : {};
-    var names = Object.keys(dims).sort().map(function (k) { var v = dims[k]; return k + ":" + (Array.isArray(v) && v.length <= most ? L.once(v, "\u0001names", function () { return L.print([v]); }) : ""); });
-    var joins = (Array.isArray(base.links) ? base.links : []).map(function (l) { return [l, l && P && P.data ? markOf(P.data(l.to)) : ""]; });
-    return { id: "page-" + (base.of && base.of.id ? base.of.id : id), made: mark + "." + L.print(JSON.stringify([d.cols, d.sums || [], d.avg || [], d.month || "", base.kinds || null, base.calc || [], base.names || null, joins, names].concat(base.look && base.look.mine ? [base.look.mine] : [], d.over ? [d.over] : []))) };      // (`over`: which of its columns are a division, step R-Total-3)
-  }
-  // its kept answers read ahead, while its rows are still being read (the name stands in the head)
-  function ahead(id, P) { var K = PORTAL.keptAnswers, b = id && P ? P.data(id) : null, n = null; try { n = b && K && K.lines ? linesOf(id, b, PORTAL.sources.derive(b), P) : null; } catch (e) { n = null; } if (n) K.lines(n.id, n.made); return n ? n.id : ""; }
+  // The name a page's answers are kept under between visits (`linesOf`), and those answers read ahead while its rows are still being read (`ahead`): rules of the part "Keeping and sharing" since step 52, reached through
+  // the bridge. What a new thing the lines read beside the rows adds to that name is written there, in the same step. What is the page's is handed in, and asked at each call: most of it is hung after this script was read
+  var NAMED = PORTAL.cutSheetJoinedSource.pageAnswersNamed({ mark: function (rows) { var IN = PORTAL.ingest; return IN && IN.mark ? IN.mark(rows) : ""; }, ledger: function () { var L = PORTAL.ledger; return L ? { print: L.print, once: L.once } : null; },
+    part: function () { var S = PORTAL.sources; return S && S.PART; }, derive: function (b) { return PORTAL.sources.derive(b); }, kept: function () { return PORTAL.keptAnswers; } }), linesOf = NAMED.linesOf, ahead = NAMED.ahead;
   // then `fn`, in a task of its own, once those kept answers are in (at most a quarter of a second: they were asked for before the rows)
   function after(rec, fn) { var K = PORTAL.keptAnswers, t0 = Date.now(); (function wait() { setTimeout(function () { var s = rec && K && K.state ? K.state(rec) : null; if (!s || s.ready || Date.now() - t0 > 250) fn(); else wait(); }, 0); })(); }
   // the page as the engine is handed it, its figures and how it was built: the same for the page that shows and for one made ready for a

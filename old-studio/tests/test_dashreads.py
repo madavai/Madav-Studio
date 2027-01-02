@@ -206,7 +206,7 @@ class Guard(unittest.TestCase):
         self.assertEqual(sorted(MAKER_LEFT), [("templates/shell/shared.js", "described")], "an entry is added on the owner's word alone")
 
     def test_the_two_tools_of_step_DA3g_are_gone(self):
-        sheet = self.src["templates/views/sheet.js"] + read("..", "packages", "ground-counting", "src", "sheet-joined-source.ts")
+        sheet = self.src["templates/views/sheet.js"] + read("..", "packages", "ground-counting", "src", "sheet-joined-source.ts") + read("templates", "views", "lib", "sheet-joined-source.js")
         for word in ("sheet-column", "sheet-link", "P.column(", "P.link(", "P.drop(", "sh-own", "sh-chip"):
             self.assertNotIn(word, sheet, "a dashboard drawn from another source has no Add a column, no Link with another file and no line of its own")
 
