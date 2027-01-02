@@ -48,7 +48,7 @@
     { "script": "shell-blocks", "handed": 50, "why": "the living blocks (L4)", "files": [ { "file": "blocks.js" } ] },
     { "script": "shell-cutfigsdatesclock", "handed": 59, "files": [ { "file": "figs-dates-clock.js" } ] },
     { "script": "shell-figs", "handed": 60, "why": "figures as a thing writes them, asked by the canvas", "files": [ { "file": "figs.js" } ] },
-    { "script": "shell-callouts", "asked": 20, "by": "co", "why": "notes on a chart's marks, a chart then and now, one drawn as art or as a town: only where the page holds one (step VF2, F687)", "files": [ { "file": "callouts.js" } ] },
+    { "script": "shell-callouts", "asked": 20, "by": "co", "why": "notes on a chart's marks, a chart then and now, one drawn as art or as a town: only where the page holds one (step VF2, F687)", "files": [ { "file": "callouts-kept-note-notes.js" }, { "file": "callouts.js" } ] },
     { "script": "shell-chapters", "files": [ { "file": "chapters.js" } ] },
     { "script": "shell-cutlivingfiguresreadworked", "handed": 69, "files": [ { "file": "living-figures-read-worked.js" } ] },
     { "script": "shell-living", "handed": 70, "why": "figures that count by themselves in words", "files": [ { "file": "living.js" } ] },
