@@ -1,6 +1,6 @@
 # 58. The cleaners: move 1 of 4
 
-- State: Ready
+- State: Building
 - When: Next
 - Agreed: 29 December 2026, "yes"
 - Stage: 3. The ground is drawn out
@@ -22,17 +22,16 @@ The move list:
    Put into `packages/ground-values/src/store-templates.ts`.
 5. Take `old-studio/templates/assist.js`, lines 27-201 (about 175 lines): the cleaner of a description. Step 50 took stretches out of this file before: the lines are those of the file as it was read.
    Put into `packages/ground-values/src/assist-cleaner-description.ts`.
-6. Take `old-studio/templates/board.for-ground-values.js`: cleaning and moving of cards. Step 42 cut it out of `board.js` (lines 28-69 of that file as it was read).
+6. Take `old-studio/templates/board.js`: what is left of it, cleaning and moving of cards. Step 42 left it there and made no file of its own for it (lines 28-70 of that file as it stands on 2 January 2027).
    Put into `packages/ground-values/src/board-cleaning-moving-cards.ts`.
-7. Take `old-studio/templates/brand.js`: what is left of it for this part, the emblem's rule and the cleaner of drawings. Step 49 left it there and made no file of its own for it (lines 217-350, 383-400 of that file as it is on 1 January 2027, after step 49).
+7. Take `old-studio/templates/brand.js`: what is left of it for this part, the emblem's rule and the cleaner of drawings. Step 49 left it there and made no file of its own for it (lines 217-351, 383-401 of that file as it stands on 2 January 2027).
    Put into `packages/ground-values/src/brand-cleaner-drawings.ts`.
 8. Take `old-studio/templates/callouts.js`, lines 22-42 (about 21 lines): what is kept of a note, and which notes have their point now.
    Put into `packages/ground-values/src/callouts-kept-note-notes.ts`.
-9. Take `old-studio/templates/canvas/tabletools.js`, lines 416-432 (about 17 lines): chart cleaner. Steps 38 and 47 took stretches out of this file before: the lines are those of the file as it was read.
+9. Take `old-studio/templates/canvas/tabletools.js`, lines 332-351 (about 20 lines): chart cleaner. Steps 38 and 47 took stretches out of this file before: the lines are those of the file as it stands on 2 January 2027.
    Put into `packages/ground-values/src/tabletools-chart-cleaner.ts`.
-10. Take `old-studio/templates/cells.for-ground-values.js`: holding, cleaners. Step 43 cut it out of `cells.js` (lines 155-410, 1878-2060 of that file as it was read).
-   Put into `packages/ground-values/src/cells-holding-cleaners.ts`.
-   This file changed after it was read: find the stretch by what it does, not by the line numbers.
+10. Take `packages/ground-sheet/src/cells-cleaners.ts`, the whole file (about 196 lines): the cleaners of a table. Step 43 wrote it there as TypeScript and made no file of its own for it in the old folder; holding stays with the sheet.
+   Put into `packages/ground-values/src/cells-cleaners.ts`.
 
 A piece is first cut out inside the old folder and the checks are run. Then it is moved, made TypeScript, and the checks are run again. The file it came from reaches it through the bridge. The line numbers are from the reading. The new names are proposals: a clearer name is
 written on this step.

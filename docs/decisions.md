@@ -141,3 +141,5 @@ A big one, hard to undo or long discussed, has a page with its reasons in `docs/
     Risk named to him first: the fault stays for weeks; it needs two people at one shared list behind the sign-in, and no real user is on it yet.
 99. 1 January 2027: step 320, the count of helper lines on his page (68 shown, 77 true), is mended with steps 312 and 317 at the end of stage 3, before the stage's walk: "End of stage 3".
     Risk named to him first: none to the Studio; until then his page shows nine lines too few.
+100. 2 January 2027: step 327, the viewer whose sign-in answers late and who keeps an editor's buttons for the visit, is mended at the end of stage 3, before the stage's walk: "End of stage 3". The coordinator had advised after the whole move.
+    Risk named to him first: it changes what the product does during the move, and costs one worker and one reviewer more before the stage's walk. It is built by a worker and a reviewer of its own, after the last move of stage 3 is merged.
