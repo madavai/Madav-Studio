@@ -13,7 +13,7 @@ It is for agents. The owner reads his own page, which takes "In one line" and "W
 
 ## In one line
 
-Stage 3, the ground is drawn out, is being built: 28 of its 35 moves are Done in the plan; one more is partly in.
+Stage 3, the ground is drawn out, is being built: 29 of its 35 moves are Done in the plan; one more is partly in.
   The newest is step 54, the first move of Links, now whole (pull request 191): how a formula names another source, saved views and formulas across sources are in the new project. Every kept sheet is worked out once more on first opening. Nothing else a person sees has changed.
 The page weighs 6,360 KB before the first screen, under its limit of 6,430 KB. The full walk of 1 January did not pass, for two checks of its own that are behind and no fault of the app.
 
@@ -30,7 +30,7 @@ The chain of sessions: the seventh is at depth 6 of 8, its workers at 7. The eig
 ## Merged
 
 - Stages 1 and 2, and stage 3 up to the first cut of the sheet: `docs/history/handover-the-move-2026-12-30-fourth.md` and the steps themselves. Stage 2 closed on the full walk of 29 December (run 52587241642 on `03caa9d`).
-- Stage 3, 28 of 35 moves Done (steps 30 to 52, 54, 56, 57, 58 and 63), each with its reviewer's signature under "Tried" and its "Rows that stay" on its step: figures 1; Words 1 to 6; Counting 1 to 5 (the last: pull request 143, `f9a5d12`);
+- Stage 3, 29 of 35 moves Done (steps 30 to 52, 54, 56, 57, 58, 63 and 64, whose one row stays whole), each with its reviewer's signature under "Tried" and its "Rows that stay" on its step: figures 1; Words 1 to 6; Counting 1 to 5 (the last: pull request 143, `f9a5d12`);
   the sheet's own rules (three cuts); the switchboard; who may see and change (pull request 174, `4a4a289`); Keeping 1 to 3 (pull requests 154 and 158; 161, 166 and 169; 173, `6f2edc4`); Reading a file 1 to 3 (pull requests 145; 150 and 152; 155 and 160, the last `7d331a8`); 
   Formulas 1 to 3 (the engine: pull request 139, `88e369b`; the last: pull request 146, `2914be0`, the first merge of the sixth coordinator).
   The parts: `packages/ground-figures`, `ground-words`, `ground-counting`, `ground-sheet`, `ground-switchboard`, `ground-formulas`, `ground-reading`, `ground-keeping`, `ground-access`, `ground-links`, `ground-values`, `ground-door`. Their notes: `docs/reference/notes/`.
@@ -40,13 +40,11 @@ The chain of sessions: the seventh is at depth 6 of 8, its workers at 7. The eig
 
 ## Running
 
-`main` is at `d080885` (pull request 191, Links' first move done) and the papers after it. Pull request 193 (step 64, notes alone) is passed and takes `main` in once more. Three workers run, each `claude-opus-5-6` at `xhigh`.
+`main` is at `d080885` (pull request 191, the last move that changed the Studio; pull request 193, the door's second move, notes alone, after it) and the papers after it. No pull request of a move is open. Three workers run, each `claude-opus-5-6` at `xhigh`.
 
 - Step 53, the last move of Keeping, in THREE pull requests: brief `docs/briefs/053-keeping-move-4-of-4.md`. The first, 178 (row 2, the rules that join), merged on 2 January, 04:25 UTC as `19567ef`, signed for that part alone.
   The second, 184 (rows 5, 6 and 7, each in part), merged on 2 January, 07:16 UTC as `92a6fed`, signed for that part alone; the print of the code went from `90e512ae1f` to `81a52c7bfa`.
   The third, rows 1, 3 and 4: NEW worker `session_01R7sWUNDLhZ9Hz3xEe8WJ4k` since 11:34 UTC on `claude/step-53-keeping-move-4-of-4-3`; it sends its plan first. It joins `shell-keeping-rules.js` and `keeping-app-alone.js`; it must change neither mark.
-- Step 64, the second and last move of the door for actions (`endless.js`, one row): brief `docs/briefs/064-the-door-for-actions-what-exists-move-2-of-2.md`, branch `claude/step-64-the-door-for-actions-what-exists-move-2-of-2`.
-  Nearly all of it hears and patches the page, and a made script would be the 120th of 120. Worker `session_01R7sWULLE8WwPjvSguxoYgj` since 10:43 UTC: the row stays whole (answered 10:51 UTC); pull request 193 holds its notes alone; reviewer `session_01R7sWULuztyWwWCWQAiJroi` since 10:58 UTC.
 - Step 59, the second move of the cleaners (ten rows into `packages/ground-values`), in THREE pull requests: brief `docs/briefs/059-the-cleaners-move-2-of-4.md`, branch `claude/step-59-the-cleaners-move-2-of-4`.
   The first: rows 1, 2, 4, 6, 8, 9, 10 and 5: worker `session_01R7sWUJv7HDSva1kTiVicB8` (11:05 UTC); plan accepted 11:17: row 2 in part; row 5 (`grid.js`) its last commit, it changes the print of the code (to about `1a8281d1cc`); stop at 6,366 KB.
   The second, row 3 (`filelook.js`, the logo's cleaner, a safety door), by a NEW worker on `-2`. The third, row 7 (`ingest.js`, it changes the mark of the rules), by a NEW worker on `-3`, only after the second part of Links is merged.
