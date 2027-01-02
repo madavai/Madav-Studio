@@ -40,23 +40,23 @@ The chain of sessions: the seventh is at depth 6 of 8, its workers at 7. The eig
 
 ## Running
 
-`main` is at `19567ef` (pull request 178, the last merged move) and the papers after it. Pull request 180 is open and under review; pull request 184, the second of step 53, is a draft. One worker builds, one waits for its reviewer's lines, and one reviewer runs, each `claude-opus-5-6` at `xhigh`.
-The second move of Keeping is Done in three pull requests (161, 166, 169); the signatures in full: `docs/history/the-move-step-051-signatures.md`.
+`main` is at `19567ef` (pull request 178, the last merged move) and the papers after it. Pull request 180 is open and under review; pull request 184, the second of step 53, is built and under review. Three workers and two reviewers run, each `claude-opus-5-6` at `xhigh`.
 
 - Step 53, the last move of Keeping, in THREE pull requests: brief `docs/briefs/053-keeping-move-4-of-4.md`. The first, 178 (row 2, the rules that join), merged on 2 January, 04:25 UTC as `19567ef`, signed for that part alone.
   The second, rows 5, 6 and 7 (`unsaved.js`, `leftas.js`, `dbopen.js`):
   NEW worker `session_01R7sWUJAb9ZqwTjHGfpJzg3` since 04:25 UTC on `claude/step-53-keeping-move-4-of-4-2`, draft pull request 184;
   its plan was accepted at 04:32 UTC: row 6 moves now and changes the print of the code once (`90e512ae1f` to `81a52c7bfa`), so every dashboard works its kept answers out once more;
   `leftas.js` is left out of a downloaded presentation if nothing there asks for it; row 7 moves with one new `cut` name. It stops before 6,358 KB. The third, rows 1, 3 and 4, by another NEW worker on `-3`.
+  Built 06:02 UTC as pull request 184, head `6c26587`: 6,352.89 KB, 87 `cut` names; red `test_unsaved.py` 30 and the bridge's `ideas-handed-by-name.test.ts` 21. Reviewer `session_01R7sWULqpNCPfbpmrXPkzsh` since 06:03 UTC.
 - Step 58, the first move of the cleaners, in TWO pull requests: brief `docs/briefs/058-the-cleaners-move-1-of-4.md`, branch `claude/step-58-the-cleaners-move-1-of-4`. The first makes `packages/ground-values` and moves rows 10, 6, 8 and 9; the second, rows 5 and 7, by a NEW worker.
   Rows 1 to 4 run on the server and stay whole. Row 10 changes the mark of the rules once, and so does the second part of Links: never both open at once; the cleaners go first.
   Worker of the first `session_01R7sWUKviXQUtJqVZ95gJcZ`: built 2 January, 04:37 UTC as pull request 180, head `3450884`, which holds `19567ef`: the mark goes from `848ead6167` to `1715656891` by one line of a note; 6,353.08 KB; one new `cut` name (87).
-  GitHub is red on it for 31 unit files and 34 old check programs that load the canvas alone: 43 lines proposed in 39 files, none changed by the worker. Reviewer `session_01R7sWUKqcSNnBBhL1VLebh3` since 04:37 UTC decides each.
+  GitHub is red on it for 31 unit files and 34 old check programs that load the canvas alone: 43 lines proposed in 39 files, none changed by the worker. Reviewer `session_01R7sWUKqcSNnBBhL1VLebh3` since 04:37 UTC decided each "check behind"; head `789b488` (06:06 UTC).
 - Step 54, the first move of Links, in TWO pull requests: brief `docs/briefs/054-links-move-1-of-2.md`. The first, 175 (rows 1 and 5, the new `packages/ground-links`), merged on 2 January, 02:33 UTC as `c59d08e`, signed for that part alone.
   The second, rows 2, 3 and 4, by a NEW worker on `claude/step-54-links-move-1-of-2-2`: it starts only after the cleaners' first pull request is merged, for both change the mark of the rules.
 - Step 63, the first move of the door for actions, in ONE pull request: brief `docs/briefs/063-the-door-for-actions-what-exists-move-1-of-2.md`, branch `claude/step-63-the-door-for-actions-what-exists-move-1-of-2`.
   A new part `packages/ground-door`. Its rows were put right on 2 January (`icons.js` lines 62-124, `shell/shared.js` lines 92-116). Its files meet no open pull request, but for the made lists.
-  Its worker starts once these papers are merged. Open for its plan: where the made script of row 1 stands (a downloaded presentation must keep its icons), and how much of row 2 leaves by hand.
+  Worker `session_01R7sWUJZq8un9JAqjj5XrZv` since 2 January, 06:06 UTC; it sends its plan first. Open for its plan: where the made script of row 1 stands (a downloaded presentation must keep its icons), and how much of row 2 leaves by hand.
 Who may see and change is Done: pull request 174, merged on 2 January, 01:36 UTC as `4a4a289`, signed on the step; a new part `packages/ground-access`; rows 1 to 4 stay whole on the server; no rule looser.
 
 ## What comes next
