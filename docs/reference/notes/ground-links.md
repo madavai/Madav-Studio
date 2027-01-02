@@ -53,4 +53,20 @@ One rule writes into what it is handed (`calledNext`, the field `called` of a re
 - **A newer file is made by acts on the older one** (a row moved, put in, taken out, a heading changed, every year moved on by one). Two tables made apart from each other are nearly always two other sheets, and the rules of the rows are then never reached.
 - The kept questions were chosen by breaking one place at a time, the shortest question first, then the fewest that still see all. Each was answered by the old lines.
 - **Read what no question sees.** Most of it is a mark of 1 that is only asked whether it is there. The rest was worth it: the limits, the ends of a pattern, and a row put in where an empty one stood had no question at all. They are tests by hand (`limits`, `rows-stand`, `kept-forms`), and the old lines pass them too.
+- **Two builds behind one address** (one profile, one port; the files exchanged between two openings), with the chance made the same in each page: then even the ids are the same, and every word and every kept record can be compared as text.
+  A join's id is made from the time, so it is named before the comparison. A notice with its Undo goes after some seconds: press it before looking at another page.
 
+### Which old checks need what
+
+- **Two load `anywhere.js` by itself** (`check-anywhere.mjs`, `check-viewlink.mjs`) and need `anywhere-description-cleaned-written.js` before it. The first also cuts the pure rules out of the text, and has to read the part's file there.
+- **Who loads `sources.js` needs nothing**: its piece stands in a made script they all load already.
+- **Fourteen places in ten files are right and hold less**: whoever forbids or counts something in the text of `sources.js` (`test_sources`, `test_cells` twice, `test_daycases`, `test_formfollow`, `test_srctabs` three times, `check-sources.mjs` twice) or of `anywhere.js` (`test_anywhere`, `test_site`, `test_away`, `test_core_engine`).
+  Each was shown what it forbids: on `main`, here, and here with its line. `check-sources.mjs` 652 reads the made script beside the old file, and is whole.
+- A text that is watched stays watched when two are put together, split into lines or cut (`W` in Python, an own string with its own `+`, `in`, `count`, `split`): then the checks that join files by themselves are heard too.
+- Two check programs (`check-totalacts`, `check-twice`) read a setting named `ONLY` of the shell they are started from. A runner of one's own that uses the name stops them at once, and it looks like a fault of the move.
+
+### The time it took
+
+About two hours in one session, 1 January 2027, by its clock. The pieces were typed by a program of replacements and cut in a copy outside the project while the plan was being answered; they stood in the branch a quarter of an hour after the word to cut.
+The tests took half an hour, the browser a quarter. The rest was the rounds of the old checks.
+What would have been quicker: not to start the check programs, the breaks and the search of the older checks at the same time. At a load of sixty the machine ran out of memory, and three of them had to run again.
