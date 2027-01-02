@@ -40,16 +40,16 @@ The chain of sessions: the sixth is at depth 5 of 8, its workers at 6. A seventh
 
 ## Running
 
-`main` is at `0d3cb87` (papers, pull request 176) and these papers. Pull request 175 is open: its review passed on `436a232`, and it takes `main` in with the reviewer's 12 lines before it merges.
-Two workers and one reviewer run, each `claude-opus-5-6` at `xhigh`; a third worker starts when these papers are on `main`.
+`main` is at `ec6336f` (papers, pull request 177) and these papers. Pull request 175 is open: its review passed on `436a232`; the worker pushed the reviewer's lines with `main` taken in (head `5783899`, 6,351.08 KB), and the reviewer's last word is awaited.
+Three workers and one reviewer run, each `claude-opus-5-6` at `xhigh`.
 The second move of Keeping is Done in three pull requests (161, 166, 169); the signatures in full: `docs/history/the-move-step-051-signatures.md`.
 
 The third move of Keeping is Done: pull request 173, merged on 2 January, 01:17 UTC as `6f2edc4`, signed on the step; `after` stays in `views/sheet.js`.
 
 - Step 53, the last move of Keeping, in THREE pull requests: brief `docs/briefs/053-keeping-move-4-of-4.md`, branch `claude/step-53-keeping-move-4-of-4`. The first is row 2 (`join.js`) alone; the second rows 5, 6, 7 and the third rows 1, 3, 4, each by a NEW worker (`-2`, `-3`).
-  The third starts only after pull request 174 is merged. Not one call more on a nudge. Worker of the first `session_01R7sWUJH5aArZgvQvKUT4AY` since 2 January, 01:56 UTC; it sends its plan and waits.
+  The third starts only after pull request 174 is merged. Not one call more on a nudge. Worker of the first `session_01R7sWUJH5aArZgvQvKUT4AY` since 2 January, 01:56 UTC; its plan was accepted at 02:03 UTC: the rule joins `keeping-app-alone.js`, `join.js` stays as one line, no weight and no call more.
 - Step 58, the first move of the cleaners, in TWO pull requests: brief `docs/briefs/058-the-cleaners-move-1-of-4.md`, branch `claude/step-58-the-cleaners-move-1-of-4`. The first makes `packages/ground-values` and moves rows 10, 6, 8 and 9; the second, rows 5 and 7, by a NEW worker.
-  Rows 1 to 4 run on the server and stay whole. Row 10 changes the mark of the rules once, and so does the second part of Links: never both open at once; the cleaners go first. Worker: starts when these papers are on `main`.
+  Rows 1 to 4 run on the server and stay whole. Row 10 changes the mark of the rules once, and so does the second part of Links: never both open at once; the cleaners go first. Worker of the first `session_01R7sWUKviXQUtJqVZ95gJcZ` since 2 January, 02:21 UTC.
 - Step 54, the first move of Links, in TWO pull requests: brief `docs/briefs/054-links-move-1-of-2.md`, branch `claude/step-54-links-move-1-of-2`.
   The first makes the part and moves rows 1 and 5 (`anywhere.js`, `sources.js`); the second, rows 2, 3 and 4, by a NEW worker on `-2`. Worker `session_01R7sWUKqYxx1xqVzKf8vcpu`.
 Who may see and change is Done: pull request 174, merged on 2 January, 01:36 UTC as `4a4a289`, signed on the step; a new part `packages/ground-access`; rows 1 to 4 stay whole on the server; no rule looser.
