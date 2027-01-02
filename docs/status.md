@@ -40,7 +40,7 @@ The chain of sessions: the seventh is at depth 6 of 8, its workers at 7. The eig
 
 ## Running
 
-`main` is at `92a6fed` (pull request 184, the second merge of a move by the seventh coordinator) and the papers after it. No pull request of a move is open. Three workers run, each `claude-opus-5-6` at `xhigh`.
+`main` is at `92a6fed` (pull request 184, the second merge of a move by the seventh coordinator) and the papers after it. Pull request 189 (step 63) is open and under review. Three workers and one reviewer run, each `claude-opus-5-6` at `xhigh`.
 
 - Step 53, the last move of Keeping, in THREE pull requests: brief `docs/briefs/053-keeping-move-4-of-4.md`. The first, 178 (row 2, the rules that join), merged on 2 January, 04:25 UTC as `19567ef`, signed for that part alone.
   The second, 184 (rows 5, 6 and 7, each in part), merged on 2 January, 07:16 UTC as `92a6fed`, signed for that part alone; the print of the code went from `90e512ae1f` to `81a52c7bfa`.
@@ -56,6 +56,7 @@ The chain of sessions: the seventh is at depth 6 of 8, its workers at 7. The eig
   A new part `packages/ground-door`. Its rows were put right on 2 January (`icons.js` lines 62-124, `shell/shared.js` lines 92-116). Its files meet no open pull request, but for the made lists.
   Worker `session_01R7sWUJZq8un9JAqjj5XrZv` since 2 January, 06:06 UTC; its plan was accepted at 06:17 UTC: row 1 whole, its made script of its own in `shell-icons` before `icons.js`;
   row 2 in part (the three rules of `wrote` stay, each would add a call to a nudge of a slide). It stops before a nudge counts more than `main`'s.
+  Built 07:44 UTC as pull request 189, head `f7acc59`: 6,356.63 KB, 89 `cut` names, mark and print `main`'s; ten lines in nine older checks proposed. Reviewer `session_01R7sWUNnJqaRX2okLpzoR4R` since 07:44 UTC.
 
 ## What comes next
 
