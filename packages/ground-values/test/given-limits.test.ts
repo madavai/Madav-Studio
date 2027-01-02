@@ -34,14 +34,14 @@ test('a long text that never ends costs its length and no more', () => {
   for (const s of ['<script ', '<g>', '<a "', '<x></x>', '<!--', '<![CDATA[', '<a>', '</a>', '<g ', "<g a='"]) { const at = Date.now(); G.clean('<svg>' + s.repeat(60000)); assert.ok(Date.now() - at < 4000, s); }
 });
 test('the 48 drawings read last are remembered, each once; the 49th sends the oldest away', () => {
-  const H = drawingsCleaner(), nth = (i: number) => `<path d="M${i}"/>`, old = String.prototype.indexOf; let asked = 0;
+  const H = drawingsCleaner(), nth = (i: number) => `<path d="M${i}" onload="x()"/>`, gives = (i: number) => `<path d="M${i}"/>`, old = String.prototype.indexOf; let asked = 0;
   const reads = (i: number): boolean => {      // whether the drawing was read again: a remembered one is given without a look at its text
     asked = 0; String.prototype.indexOf = function (this: string, ...a: [string, number?]) { asked += 1; return old.apply(this, a); };
-    try { assert.equal(H.drawing(nth(i)), nth(i)); } finally { String.prototype.indexOf = old; }
+    try { assert.equal(H.drawing(nth(i)), gives(i)); } finally { String.prototype.indexOf = old; }
     return asked > 0;
   };
   for (let i = 1; i <= 48; i++) assert.equal(reads(i), true, `${i}, the first time`);
   for (let i = 1; i <= 48; i++) assert.equal(reads(i), false, `${i}, remembered`);
   assert.equal(reads(49), true); assert.equal(reads(2), false, 'the second is there still'); assert.equal(reads(1), true, 'the first has gone'); assert.equal(reads(2), true, 'and now the second, for the first is back');
-  assert.equal(drawingsCleaner().drawing(nth(1)), nth(1));
+  assert.equal(drawingsCleaner().drawing(nth(1)), gives(1));
 });

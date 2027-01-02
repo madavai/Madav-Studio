@@ -1,5 +1,11 @@
 {
  "clean": [
+  [["<svg>-->.<!-- x --><g/></svg>"],"<svg><g/></svg>"],
+  [["<svg>]]><![CDATA[x]]><g/></svg>"],"<svg><g/></svg>"],
+  [["<svg><g/>words"],"<svg><g/></svg>"],
+  [["<svg>words"],"<svg></svg>"],
+  [["<svg><g/><g fill='1>"],"<svg><g/></svg>"],
+  [["<svg><g fill=\"1"],"<svg></svg>"],
   [[0],""],
   [[-5],""],
   [[""],""],
