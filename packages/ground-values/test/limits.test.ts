@@ -53,6 +53,10 @@ test('a chart\'s description: 60 keys, 60 entries, 600 letters, six deep', () =>
   const deep = (k: number): Any => (k ? { a: deep(k - 1) } : 'end');
   assert.deepEqual(C.plain(deep(6), 0), deep(6), 'six groups, one in the other, and the words in the last'); assert.deepEqual(C.plain(deep(7), 0), { a: { a: { a: { a: { a: {} } } } } }, 'the seventh group is not kept');
 });
+test('a chart\'s description: nothing at all is kept as nothing, a function is not kept, and the order by hand begins one deeper', () => {
+  assert.deepEqual(C.plain({ a: null, b: [null, () => 1, undefined, NaN], c: () => 1, d: true, e: Infinity }, 0), { a: null, b: [null], d: true }); assert.equal(C.plain(null, 9), null);
+  const list = (k: number): Any => (k ? [list(k - 1)] : []); assert.deepEqual(C.chartPlain({ hand: { '*': list(4) } }).hand['*'], list(4)); assert.deepEqual(C.chartPlain({ hand: { '*': list(5) } }).hand['*'], list(4));
+});
 test('a chart\'s description: a key by its pattern, and never one that reaches into every object', () => {
   const letters = many(128, (i) => String.fromCharCode(i)), first = letters.filter((c) => c in C.plain(own(c, 1), 0)).join(''), then = letters.filter((c) => 'a' + c in C.plain(own('a' + c, 1), 0)).join('');
   assert.equal(first, '$ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz'); assert.equal(then, '$-0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz');
@@ -89,6 +93,15 @@ test('a cell\'s form: every letter of a currency, both limits of its places, and
   const cur = (c: unknown): Any => T.nfOf({ k: 'cur', cur: c })?.cur; for (const c of 'ABCDEFGHIJKLMNOPQRSTUVWXYZ') assert.equal(cur(c.repeat(3)), c.repeat(3)); for (const c of ['@', '[', 'a', 'z', '1']) assert.equal(cur('AB' + c), undefined, c); assert.equal(cur(['EUR']), undefined);
   assert.deepEqual(T.nfOf({ k: 'own', pre: 'a\nb\nc', suf: '\n\n' }), { k: 'own', pre: 'a b c', suf: '  ' }); assert.equal(T.cellOf({ t: '', fm: '=A\n+\nB' }).fm, '=A + B');
   for (const p of ['d', 'n', 'm', 'q', 't', 'dt', 'w', 'l', 's']) assert.deepEqual(T.nfOf({ k: 'date', p }), { k: 'date', p }); for (const p of ['99', '2', '4', '8', '10']) assert.deepEqual(T.nfOf({ k: 'frac', p }), { k: 'frac', p });
+});
+test('the lists of a table\'s cleaners, each word of them', () => {
+  assert.deepEqual([T.NFS, T.CVS, T.NF_P, T.NF_NG, T.NF_FR, T.CV_OP, T.FLS].map((l) => l.join(' ')), ['num cur pct short date acc text sci frac dur own', 'scale bars hi icons top dup spark goal', 'd n m q t dt w l s', 'r b rb', '99 2 4 8 10', 'gt lt bt has', 'v gt lt bt top mo r dye']);
+});
+test('an odd thing where a word, a look or a margin is expected', () => {
+  const t = (o: object): Any => T.table({ pc: 1, rows: [[{ t: 'a' }]], ...o }); assert.equal(t({ st: 'light' }).st, 'light'); assert.equal(t({ st: ['light'] }).st, undefined, 'a style in a list is no style');
+  assert.deepEqual(t({ cpad: [-0.5, 0, 1, 2] }).cpad, [0, 0, 1, 1]); assert.deepEqual(t({ ln: { s: 'abcd', c: [['xd1', 'x'], ['bmonth', 'x'], ['month', 'Month']] } }).ln.c, [['month', 'Month']]);
+  assert.equal(T.cellOf({ t: 'a', fm: 'A1=2' }).fm, undefined, 'a formula begins with its sign'); assert.deepEqual(T.cellOf({ t: 'a', f: { font: 'h', b: 'justify', al: 'justify', dir: 'h' } }).f, { font: 'h', b: 'justify' });
+  assert.deepEqual(T.dvOf({ c: 0, k: 'list', v: ['a\nb\nc'] }, 1), { c: 0, k: 'list', v: ['a b c'] });
 });
 test('what is handed in is asked as the old lines asked it', () => {
   const most: number[] = [], W = tables({ words: (v, n) => { most.push(n); return typeof v === 'string' ? v.slice(0, n) : ''; } }); W.cellOf({ t: 'a', fm: '=A' }); assert.deepEqual(most, [100000, 20], 'a cell\'s words are read whole first, for its runs');
