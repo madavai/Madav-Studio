@@ -73,6 +73,11 @@ One small move: the rows of the list are taken from the copy and put at their ne
 
 None.
 
+### Rows that stay (2 January 2027, the first of two pull requests: none for the work on checks; read by the reviewer)
+
+- None of rows 1 and 5: both moved whole. Two lines stay in the old files and go with them; they are no rows: in `anywhere.js` the line that takes the eleven names back, with step 111; in `sources.js` the lines that make the set and take its 38 names back, with step 136.
+- Rows 2, 3 and 4, whole for now: the second pull request of this step.
+
 ### Turned down, and why
 
 None.
@@ -87,4 +92,11 @@ None.
 
 ## Tried
 
-None.
+- 2 January 2027, the reviewer of pull request 175 (`session_01R7sWUKReHiBJWmykteNAwX`), who did not build it: **step 54 signed for its first pull request alone**: rows 1 and 5, both whole, on `436a232`, its older checks and the join on `5783899`; merged as `c59d08e`.
+  The step is Done only when the second is merged.
+  Old beside new, 313,709 questions: no difference but one the app never asks (`calledNext` given a text in place of a record stops now).
+  `PORTAL.sources` has the same 163 members; an empty hand-over laid in five ways was seen each time by `check-sources` or `check-srctabs`; 14 faults in the moved rules were each seen.
+  Written by one build and read by the other, both ways: the same. Screens in light, dark, phone width: the same. A downloaded dashboard is the same byte for byte, a presentation 1,521 bytes larger.
+  `test_budgets` 12 of 12 on both builds, a nudge 29,773 on both; 6,347.78 to 6,351.08 KB; the mark of the rules is the same; one `cut` name more (86), no script file, no thin line.
+  Older checks: 12 files "check behind", two of them red; none holds less, and `check-anywhere` reads the rules for the first time (it was blind before). Carried as it is: an address whose code is longer than 12,000 letters opens nothing (step 330).
+  Not done: the full walk, a real phone, another browser.
