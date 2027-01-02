@@ -48,6 +48,8 @@ The third move of Keeping is Done: pull request 173, merged on 2 January, 01:17 
 
 - Step 53, the last move of Keeping, in THREE pull requests: brief `docs/briefs/053-keeping-move-4-of-4.md`, branch `claude/step-53-keeping-move-4-of-4`. The first is row 2 (`join.js`) alone; the second rows 5, 6, 7 and the third rows 1, 3, 4, each by a NEW worker (`-2`, `-3`).
   The third starts only after pull request 174 is merged. Not one call more on a nudge. Worker: starts when these papers are on `main`.
+- Step 58, the first move of the cleaners, in TWO pull requests: brief `docs/briefs/058-the-cleaners-move-1-of-4.md`, branch `claude/step-58-the-cleaners-move-1-of-4`. The first makes `packages/ground-values` and moves rows 10, 6, 8 and 9; the second, rows 5 and 7, by a NEW worker.
+  Rows 1 to 4 run on the server and stay whole. Row 10 changes the mark of the rules once, and so does the second part of Links: never both open at once; the cleaners go first. Worker: starts when these papers are on `main`.
 - Step 54, the first move of Links, in TWO pull requests: brief `docs/briefs/054-links-move-1-of-2.md`, branch `claude/step-54-links-move-1-of-2`.
   The first makes the part and moves rows 1 and 5 (`anywhere.js`, `sources.js`); the second, rows 2, 3 and 4, by a NEW worker on `-2`. Worker `session_01R7sWUKqYxx1xqVzKf8vcpu`.
 Who may see and change is Done: pull request 174, merged on 2 January, 01:36 UTC as `4a4a289`, signed on the step; a new part `packages/ground-access`; rows 1 to 4 stay whole on the server; no rule looser.
@@ -129,7 +131,7 @@ Nothing.
 
 ## Questions waiting for their step
 
-- For the first move of the cleaners: take `packages/ground-sheet/src/cells-cleaners.ts` whole (`cellsCleaners`, 20 names) into `packages/ground-values/src/`, through its front door; `cells-table-rules.ts` then brings it in from there. Holding (`cells.js` 158-418) stays with the sheet.
+- For the second part of the cleaners' first move: the emblem's rule (row 7) is held today as ONE TEXT with `store.js` by `test_doors.py` 36, 37, 55 and `check-store.mjs` 310-313; once it is TypeScript that promise needs another way to be held: the reviewer's decision, possibly the owner's.
 - Freed by the table's rules and not yet moved: rows 4, 5 and 6 of the first move of Counting, and row 3 of the first move of figures; what each still needs stands in `docs/reference/notes/ground-sheet.md`.
 - For the program (`tools/move.mjs`), limits found and not mended: it cuts few stretches by itself (most are cut by hand and carried by it); a hand-cut piece is refused at its first carrying and carried at the second run, and its sentence misleads;
   `--dry` said 0 refused for step 46 where the real run refuses;
