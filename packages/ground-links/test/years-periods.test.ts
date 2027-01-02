@@ -23,6 +23,8 @@ test('a year, however it is written, and a day', () => all(year, [
   "2299", "2300", "1899", "25", "EJ2025", "Q123 2025", "KW 12 2025", "Dec-25E", "2025X", "Plan2025", "Plan 3025", "Plan 25", "Room 26", "A25",
   "PN-2044", "31.12-2025", "2026-02-01 1030", "hello",
 ]));
+test('nothing may stand before or after it', () => all(year, ['fy25/26', 'Plan  2025  final'], ['x31.12.2025', '31.12.2025x', 'x2025-12', '2025-12x', '125', '251']));
+test('three digits under that heading are none', () => all((x) => year(x, 'Year'), ['25'], ['125', '251']));
 test('two digits alone are a year only under a heading that says so', () => all((h) => year('25', h), [
   "Year", "yr", "FY", "CY", "Fiscal year", "financial yr", "calendar year", "Business year", "school year", "budget year", "Année", "année fiscale", "année budgétaire", "année civile",
   "exercice comptable", "exercice", "Año", "año fiscal", "ejercicio contable", "ejercicio natural",

@@ -44,3 +44,15 @@ test('a name that begins as a formula does is refused, and no other', () => { as
 test('what is read and gone is told once, each column of each source by itself', () => {
   const r = (to: string, key: string) => ({ to, key, name: 'N', head: 'H' }); assert.deepEqual(L.gone({ ab12: { reads: [r('cd34', 'd0'), r('cd34', 'd0'), r('cd3', '4d0'), { to: 'ef56', key: 'd0', name: 'N' }] }, gh78: { reads: [r('cd34', 'd0')] } }).map((x) => `${x.id} ${x.key}`), ['cd34 d0', 'cd3 4d0']);
 });
+test('what a dashboard opens with: its one arrangement kept the older way, a filter of its view that no list shows, and the name a tile opens with', () => {
+  const at = (kept: unknown, open?: unknown) => use({ pages: [{ id: 'ab12', name: 'A' }], kept: { 'page-ab12': kept }, open: open ? { ab12: open } : {} }).dashboards[0];
+  assert.deepEqual(at({ cur: 'x', items: [{ type: 'kpi', m: 'd0', title: 'T' }] }).charts, ['T']); assert.equal(at({ v: 3, star: 'v1', views: [{ id: 'v1', items: [], shown: [], f: { d0: ['North'] } }] }).filter, true); assert.equal(at({ v: 3, star: 'v1', views: [{ id: 'v1', items: [], shown: [], f: { m0: 1 } }] }), undefined);
+  const opens = [{ id: 't1', name: 'Opens', kpi: { m: 'd0' } }]; assert.deepEqual(at({ v: 2, cur: 'M', views: [{ name: 'M', items: [{ type: 'kpi', id: 't1', m: 'd0' }] }] }, opens).charts, ['']); assert.deepEqual(at({ v: 2, cur: 'M', views: [{ name: 'M', items: [{ id: 't1' }] }] }, opens).charts, ['Opens']);
+});
+test('with no key to change the value is given back as it is, never copied', () => { const v = { a: ['d0'] }; assert.equal(L.rekey(v, {}), v); assert.notEqual(L.rekey(v, { d1: 'd2' }), v); });
+test('every sign that cannot be seen goes from a name', () => { assert.equal(L.tidy('a\u200bb\u00adc\ufeffd'), 'abcd'); });
+test('a column as a formula reads it: a figure typed with its power of ten in the first column too, and a month only where it is one', () => {
+  assert.deepEqual(L.columnOf({ cols: ['m0', 'd0'], labels: { m0: 'Cost', d0: 'Region' }, sums: ['m0'], dims: { d0: ['N'] }, rows: [[1000, 0]], typed: [['Cost', 'Region'], ['1e3', 'N']], calc: [] }, 'm0').vals, [1000]);
+  assert.deepEqual(L.columnOf({ cols: ['month'], labels: {}, sums: [], dims: {}, month: 'month', rows: [['2026-03'], ['12026-03'], ['2026-031'], [null]], calc: [] }, 'month').vals, ['Mar 2026', null, null, null]);
+});
+test('who reads a column is found by the key it was read under before', () => { const recs = { ab12: rec({ keys: { old1: 'd0' } }), cd34: rec({ reads: [{ at: 'm0', to: 'ab12', key: 'old1' }] }) }; assert.deepEqual(L.readBy('ab12', recs, 'd0'), [{ id: 'cd34', name: 'S', cols: ['Cost'], cells: false }]); assert.deepEqual(L.readBy('ab12', recs, 'm0'), []); });

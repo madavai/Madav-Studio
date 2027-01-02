@@ -48,3 +48,13 @@ test('a sheet kept as its table says the same as one kept as its words', () => {
   assert.equal(L.stoodBy({ typed: [['Only']], cols: ['c0'], source: { whole: true } }, { typed: [['Only']], cols: ['c0'], source: { whole: true } }).went, 0); assert.equal(L.stoodBy({ typed: [['Only']], cols: ['c0'], source: {} }, sheet(A)).went, 3); assert.equal(L.stoodBy({ typed: [['Only']], cols: ['c0'] }, sheet(A)).went, 3);
   const none = { typed: [['a', null], ['b', '5']], cols: [], source: {} }; assert.deepEqual(L.stoodBy(none, none), { went: 0, by: [''], twice: '' });
 });
+test('spaces round a word and a cell with nothing in it are no other name', () => {
+  assert.deepEqual(by(A, [A[0]!, [' Rent ', '1'], A[2]!, A[3]!]), [0, 'Name']); assert.equal(L.stoodBy(sheet([['Name', 'Kind'], ['Rent', null], ['Rent', 'x']]), sheet([['Name', 'Kind'], ['Rent', ''], ['Rent', 'x']])).went, 0);
+  const t = (v: unknown) => ({ cols: ['d9', 'm0'], labels: { m0: 'Cost' }, sums: ['m0'], dims: { d9: ['Rent', 'Water'] }, rows: [[0, 1], [1, 2], [v, 3]] }); assert.deepEqual(L.stoodBy(t(null), t(7)), { went: 0, by: ['d9'], twice: '' });
+});
+test('a heading that is a figure is said as its digits, and a period may be a figure', () => {
+  assert.deepEqual(by([['2025', 'Cost'], ['Rent', '1'], ['Water', '2']]), [0, '2025']); const q = (n: number) => [['Quarter', '2024', 'Cost'], ['1', `Room ${n}`, '5'], ['3', `Room ${n}`, '5']]; assert.deepEqual(by(q(25), q(26)), [1, 'Quarter,2024']);
+});
+test('a row put in between the last two is seen where others are not followed', () => {
+  const T = [...A, ['Total', '6'], ['Total', '6']], at = [0, 1, 2, 3, 5, 7]; assert.deepEqual(L.apartRows(sheet(T, at), sheet(T, at)), [5, 7]); assert.equal(L.apartRows(sheet(T, at), sheet([...T.slice(0, 5), ['New', '1'], T[5]!], [0, 1, 2, 3, 5, 6, 7])), null);
+});
