@@ -23,10 +23,9 @@ The move: the Studio that exists is moved into this project, into three tiers, i
 
 ## Who coordinates
 
-`session_01R7sWUM1cUyQGuyP3sUPacT`, the sixth coordinator of the move, since 31 December 2026, 18:29 UTC, when the fifth (`session_01R7sWUKkZaWXZGhYbZrJEDz`) answered that it has stopped. It was told "The locks are on" at its start.
-Every coordinator's session has the Madav-Studio repository alone and never adds a second (decision 59). Model: `claude-fable-5-2`.
-It hands the build over on 2 January 2027, at 68% of its round after one compaction, to a seventh coordinator it starts itself; until that one has written its own session here, the sixth coordinates. Read first: `docs/reference/how-the-move-goes.md`.
-The chain of sessions: the sixth is at depth 5 of 8, its workers at 6. A seventh can still start workers; the eighth could not, so the owner starts that one (the skill `handoff`, "When you cannot start it yourself").
+`session_01R7sWUKw66hDGnuRizbE6cY`, the seventh coordinator of the move, since 2 January 2027, 05:22 UTC, when the sixth (`session_01R7sWUM1cUyQGuyP3sUPacT`) answered that it has stopped. It was told "The locks are on" at its start.
+Every coordinator's session has the Madav-Studio repository alone and never adds a second (decision 59). Model: `claude-fable-5-2`. Read first: `docs/reference/how-the-move-goes.md`.
+The chain of sessions: the seventh is at depth 6 of 8, its workers at 7. The eighth could start no workers, so the owner starts that one (the skill `handoff`, "When you cannot start it yourself").
 
 ## Merged
 
@@ -41,7 +40,7 @@ The chain of sessions: the sixth is at depth 5 of 8, its workers at 6. A seventh
 
 ## Running
 
-`main` is at `19567ef` (pull request 178, the sixteenth merge of the sixth coordinator) and the papers after it. Pull request 180 is open and under review. One worker builds, one waits for its reviewer's lines, and one reviewer runs, each `claude-opus-5-6` at `xhigh`.
+`main` is at `19567ef` (pull request 178, the last merged move) and the papers after it. Pull request 180 is open and under review; pull request 184, the second of step 53, is a draft. One worker builds, one waits for its reviewer's lines, and one reviewer runs, each `claude-opus-5-6` at `xhigh`.
   The sixth coordinator's reminders are cancelled and no papers of its wait on a branch.
 The second move of Keeping is Done in three pull requests (161, 166, 169); the signatures in full: `docs/history/the-move-step-051-signatures.md`.
 
@@ -49,7 +48,8 @@ The third move of Keeping is Done: pull request 173, merged on 2 January, 01:17 
 
 - Step 53, the last move of Keeping, in THREE pull requests: brief `docs/briefs/053-keeping-move-4-of-4.md`. The first, 178 (row 2, the rules that join), merged on 2 January, 04:25 UTC as `19567ef`, signed for that part alone.
   The second, rows 5, 6 and 7 (`unsaved.js`, `leftas.js`, `dbopen.js`):
-  NEW worker `session_01R7sWUJAb9ZqwTjHGfpJzg3` since 04:25 UTC on `claude/step-53-keeping-move-4-of-4-2`; its plan was accepted at 04:32 UTC: row 6 moves now and changes the print of the code once (`90e512ae1f` to `81a52c7bfa`), so every dashboard works its kept answers out once more;
+  NEW worker `session_01R7sWUJAb9ZqwTjHGfpJzg3` since 04:25 UTC on `claude/step-53-keeping-move-4-of-4-2`, draft pull request 184;
+  its plan was accepted at 04:32 UTC: row 6 moves now and changes the print of the code once (`90e512ae1f` to `81a52c7bfa`), so every dashboard works its kept answers out once more;
   `leftas.js` is left out of a downloaded presentation if nothing there asks for it; row 7 moves with one new `cut` name. It stops before 6,358 KB. The third, rows 1, 3 and 4, by another NEW worker on `-3`.
 - Step 58, the first move of the cleaners, in TWO pull requests: brief `docs/briefs/058-the-cleaners-move-1-of-4.md`, branch `claude/step-58-the-cleaners-move-1-of-4`. The first makes `packages/ground-values` and moves rows 10, 6, 8 and 9; the second, rows 5 and 7, by a NEW worker.
   Rows 1 to 4 run on the server and stay whole. Row 10 changes the mark of the rules once, and so does the second part of Links: never both open at once; the cleaners go first.
