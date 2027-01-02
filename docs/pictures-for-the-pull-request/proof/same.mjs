@@ -1,4 +1,0 @@
-// node same.mjs a.json b.json: the cases, and each that differs
-import fs from 'node:fs'; const [a, b] = process.argv.slice(2, 4).map((f) => JSON.parse(fs.readFileSync(f, 'utf8'))), keys = [...new Set([...Object.keys(a), ...Object.keys(b)])]; let n = 0, l = 0; const bare = (t) => t && t.replace(/"[A-Za-z]+\[e\] is not a function"/g, '"?[e] is not a function"');
-for (const k of keys) { const x = JSON.stringify(a[k]), y = JSON.stringify(b[k]); if (x !== y && bare(x) === bare(y)) { l++; console.log('the same but for the letter of a shortened name, in the browser\'s own sentence:', k); } else if (x !== y) { n++; if (n < 9) { let i = 0; while (x && y && x[i] === y[i]) i++; console.log('DIFFERS', k, '\n  ', (x || 'none').slice(Math.max(0, i - 60), i + 160), '\n  ', (y || 'none').slice(Math.max(0, i - 60), i + 160)); } } }
-console.log(keys.length, 'cases,', n, 'differ,', l, 'differ in that letter alone');

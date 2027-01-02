@@ -1,5 +1,0 @@
-// made-up stories, old lines beside new: node many.mjs <root> <from> <to> [fault]
-const [root, from, to, fault] = process.argv.slice(2), H = await import(root + '/packages/ground-host/test/the-page-half.ts'), { hostMessages } = await import(root + '/packages/ground-host/src/index.ts');
-const rules = fault ? (a) => { const m = hostMessages(a); return { ...m, wanted: (x) => { const w = m.wanted(x); return w.rows === 200 ? { ...w, rows: 199 } : w; } }; } : hostMessages; let n = 0, lines = 0, sent = 0, believed = 0;
-for (let i = +from; i < +to; i++) { const a = await H.tell(H.OLD, H.made(i)), b = await H.tell(H.NOW, H.made(i), rules); lines += a.length; sent += a.filter((x) => / to (page|second): |^to (page|second): /.test(x)).length; believed += a.filter((x) => x === 'asks source').length; if (a.join('\n') !== b.join('\n')) { if (!n++) { const k = a.findIndex((x, j) => x !== b[j]); console.log(i, a[k], '\n', b[k]); } } }
-console.log(from, to, 'differ', n, 'lines', lines, 'sent', sent, 'believed', believed);

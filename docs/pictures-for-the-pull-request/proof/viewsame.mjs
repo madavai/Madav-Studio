@@ -1,3 +1,0 @@
-import fs from 'node:fs'; const [a, b] = process.argv.slice(2), A = JSON.parse(fs.readFileSync(a + '/words.json')), B = JSON.parse(fs.readFileSync(b + '/words.json')); let n = 0, d = 0;
-for (const k of Object.keys(A)) { if (!Array.isArray(A[k])) { console.log(k, A[k] === B[k]); continue; } n += /heard|errors/.test(k) ? 0 : A[k].length; A[k].forEach((x, i) => { if (x !== B[k][i]) { if (d++ < 6) console.log(k, x, '<>', B[k][i]); } }); if (A[k].length !== B[k].length) console.log('LENGTH', k); }
-for (const f of fs.readdirSync(a).filter((f) => f.endsWith('.png'))) console.log(f, fs.readFileSync(a + '/' + f).equals(fs.readFileSync(b + '/' + f)) ? 'the same picture' : 'ANOTHER PICTURE'); console.log(n, 'elements,', d, 'differ');
