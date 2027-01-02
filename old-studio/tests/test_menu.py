@@ -67,7 +67,7 @@ class Menu(unittest.TestCase):
 
     def test_a_theme_is_chosen_by_the_one_dropdown(self):
         """the owner (22 December 2026): "The dropdown everywhere": the right panel's cards and the windows' row of cards are gone"""
-        shell, ed, whole = moved.shell(), parts.read("editor.js"), moved.shell() + parts.read("editor.js") + parts.read("editor-tabletools-formula-typed-said.js") + parts.read("shell.css") + parts.read("assist.js") + parts.read("assist-cleaner-description.js") + parts.read("../../packages/ground-values/src/assist-cleaner-description.ts") + parts.read("keeping-app-alone.js") + parts.read("../../packages/ground-keeping/src/assist-talk-kept.ts")
+        shell, ed, whole = moved.shell(), parts.read("editor.js"), moved.shell() + parts.read("editor.js") + parts.read("editor-tabletools-formula-typed-said.js") + parts.read("shell.css") + parts.read("assist.js") + parts.read("assist-cleaner-description.js") + parts.read("../../packages/ground-values/src/assist-cleaner-description.ts") + parts.read("../../packages/ground-host/src/assist-messages-page-holds.ts") + parts.read("keeping-app-alone.js") + parts.read("../../packages/ground-keeping/src/assist-talk-kept.ts")
         for gone in ("themeTiles", "slThemeRow", "slThemeItems", "pickTheme", "ed-tcs", "cz-themes"):
             self.assertNotIn(gone, whole)
         self.assertEqual(shell.count("function thDrop("), 1)
