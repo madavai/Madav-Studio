@@ -77,7 +77,8 @@ The other way round, an editor who comes late lacks tools until the page is open
 ## Which old checks need what
 
 - **None turned red**: no check looks for one of the moved lines, and none loads `shared.js` by itself.
-- **One is right and holds less**: `tools/check-offline.mjs` line 48 forbids that the address itself is kept under `portal.signed`, in the text of `shared.js` and of `shared-store.ts`. A writing laid into `shared-who-reads.ts` passes unseen until that file is in its text too.
+- **One was right and held less, and has its lines since this pull request**: `tools/check-offline.mjs` lines 47 and 48 hold that only a mark of the address is kept under `portal.signed`. They read `shared-who-reads.ts` too, and that file may hold no `setItem` and no `portal.signed` at all.
+  The first line proposed looked there for `.setItem("portal.signed", e)` alone. The reviewer found what it passes over: the piece has the sign-in's address as `j.email`. **Where a rule has a value under another name than the old line did, forbid the act and not the name.**
 - The unit checks that say what the shell must not hold read the made script by `moved.left()` or by its name, and so this part's file too: nothing to add.
 
 ## The time it took
