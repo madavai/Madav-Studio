@@ -42,6 +42,9 @@ test('what was kept and could not be marked as this window\'s is written whole',
   const w = puts(await tell([['kept', 'a', { head: { base: '1', by: 'x', lost: 1, name: 'N' }, parts: [['k'], ['l']] }], ['open', 'a', '1', all], ['no', 'put', true], ['back', 0, true], ['no', 'put', false], ['wait', 600]], 7));
   assert.match(w[0]!, /put a \{"base":"1","by":"\w+","lost":"\(nothing\)","name":"N"\} 2 \[\] false x$/, 'the head as it was, this window\'s now, and whose it was till then');
 });
+test('what was kept and could not be marked for want of room is written whole as there is room again', async () => {
+  const w = puts(await tell([['kept', 'a', { head: { base: '1', by: 'x' }, parts: [['k'], ['l']] }], ['open', 'a', '1', all], ['slow', 0, 1], ['back', 0, true], ['mood', 'bad'], ['wait', 0], ['mood', 'good'], ['wait', 600]], 7)); assert.match(w[0]!, / 2 \[\] false x$/); assert.match(w[1]!, / 0 \["k","l"\] false "\(nothing\)"$/);
+});
 test('whoever listens is told after the keepers wrote, one that stops holds up nobody, and one that left is not told', async () => {
   const log = await tell([['open', 'a', '1', all], ['ear', 0, true], ['ear', 1, false], ['ear', 2, false], ['word', 0, 'w'], ['deaf', 1], ['left', true]]), at = (r: RegExp): number => log.findIndex((l) => r.test(l));
   assert.ok(at(/ put a/) > 0 && at(/ put a/) < at(/ ear 0 true/) && at(/ ear 0 true/) < at(/ ear 2 true/)); assert.equal(at(/ ear 1 true/), -1);
