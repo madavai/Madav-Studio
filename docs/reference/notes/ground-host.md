@@ -43,8 +43,12 @@ None of them lets in a page that is not on the company's list.
 
 ## Which old checks need what
 
-- **One is right and holds less**: `test_away.py`, "work panels stay", reads `assist.js` alone. It did since step 58. It reads the made script and the part's file with its line.
-- Three more read the made script already, and so see the moved lines: `test_assist.py` 114, `test_away.py` 62, `test_menu.py` 70. What stands in a note of the part's file they see only where that file is read too, for the builder drops every note.
+Three files have their lines since this pull request, in four places. None was red: each was right and held less. The reviewer decided each, with the fault laid in.
+
+- **`test_away.py` line 71, "work panels stay"**, read `assist.js` alone, and so held less since step 50, when the kept talk left that file. It reads all five files the lines of `assist.js` stand in today: two made scripts, and the files of `ground-keeping`, `ground-values` and this part.
+  My own line read two of the five. The reviewer laid the fault into each. **A check that fell behind is looked at for every move since, not for the last one alone.**
+- `test_assist.py` 114, `test_away.py` 62 and `test_menu.py` 70 read the made script already, and so saw the moved lines. They read the part's file too now, for the builder drops every note.
+- **Who takes the rest of `assist.js` (step 115)** adds its new files in the same four places.
 - **None turned red.** Nobody looks for one of the moved lines, and who loads `assist.js` by itself has the made script before it since step 58.
 - **No quick check heard a message before.** `check-assist.mjs` runs the file in a box whose `addEventListener` does nothing, and the walk's block "piece 9, a place for Madav.ai" sends nine. `apps/bridge/test/a-page-that-holds-the-app.test.ts` hears them now, with the page's two real scripts; it is right on the old file too.
 
