@@ -19,17 +19,11 @@
   // last carried is remembered per kind (`portal.mine`, this browser's own: its stamp at the store and a short sign of the text), so a
   // return with nothing changed asks only the stamps. With no object binding, in a file, for a viewer and in the artifact nothing here runs.
   //   MINE: [kind, the name kept under, read() -> value | Promise, write(value) | null (carried up only)]
-  var MINE_REC = "portal.mine", mineOn = false, mineBusy = false, mineAgain = false, mineT = 0, mineSaid = {};
-  function mineLS(k) { return { read: function () { try { var v = JSON.parse(localStorage.getItem(k) || "null"); return v && typeof v === "object" ? v : null; } catch (e) { return null; } },
-    write: function (v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { mineSay("This browser has no room left: your work is kept in your store only."); } } }; }
-  // what is carried follows the workspace's one rule of what is kept (step DM3, `PORTAL.workspace.keeps`): a source set aside is carried
-  // with when it was set aside (`aside`), nothing is dropped from the person's object by it; a source the person removed is no longer carried
-  function mineSources() {                                            // the figures typed or pasted (a page from no file): values, carried up
-    var IN0 = PORTAL.ingest, out = {}, l = []; try { l = pgApart().filter(function (p) { return KP ? KP.typed(p) : !p.file || /^(Typed|Pasted) figures/.test(p.file); }); } catch (e) { l = []; }
-    if (!IN0 || !IN0.kept || !l.length) return Promise.resolve(null);
-    return Promise.all(l.map(function (p) { return IN0.kept("page:" + p.id).then(function (r) { if (r && r.data) { out[p.id] = { at: String(p.when || ""), title: p.title, file: p.file || "", data: r.data }; if (KP && KP.older(p)) out[p.id].aside = String(p.aside); } }, function () {}); }))
-      .then(function () { return Object.keys(out).length ? out : null; });
-  }
+  // What is remembered of the last carrying, what is carried and in what form, whether a kind is sent, taken or left: packages/ground-keeping/src/mine-own-work-carried.ts, made here as a piece of shell-keeping-rules.js.
+  var mineOn = false, mineBusy = false, mineAgain = false, mineT = 0, mineSaid = {}, OWK = PORTAL.cutShellKeepingRules.ownWorkCarried({
+    small: function () { return localStorage; }, you: function () { return shared.you; }, say: mineSay, pages: function () { return pgApart(); }, keeps: function () { return KP; },
+    kept: function () { var IN0 = PORTAL.ingest; return IN0 && IN0.kept ? function (k) { return IN0.kept(k); } : null; }
+  }), MINE_REC = OWK.REC, mineSig = OWK.sign, stampOk = OWK.stampOk;
   // ---- dashboards follow the person by themselves (step DRV2, docs/briefs/DRV-build.md part 2; the owner, 21 December 2026: "The shared
   // store", "The data travels too", "Deleted on both"). The kind `dashboards` is an index, one entry a dashboard of one's own: { at (when it
   // last changed), t (its title), s and w (Archived or Recently deleted, and since when), by (the dashboard it was put away with), d (its
@@ -152,13 +146,9 @@
       var s = SHF.read(); [s.archived, s.deleted].forEach(function (l) { l.forEach(function (x) { if (x.key === key && stampOk(e.w)) x.when = e.w; }); }); SHF.keep(s);
     });
   }
-  function stampOk(t) { return /^\d{4}-\d{2}-\d{2}T[\d:.]+Z$/.test(String(t || "")); }
-  var MINE = [["boards", "portal.boards"], ["plans", "portal.plans"]].map(function (x) { var s = mineLS(x[1]); return { kind: x[0], key: x[1], read: s.read, write: s.write }; })
-    .concat([{ kind: "sources", key: "portal.pages", read: mineSources, write: null },
+  var MINE = [["boards", "portal.boards"], ["plans", "portal.plans"]].map(function (x) { var s = OWK.kept(x[1]); return { kind: x[0], key: x[1], read: s.read, write: s.write }; })
+    .concat([{ kind: "sources", key: "portal.pages", read: OWK.sources, write: null },
       { kind: "dashboards", key: "", read: mdRead, write: mdWrite, text: mdSteady, on: function () { return !!(MD.files && IN && WS && WS.piece && WS.give); } }]);
-  function mineSig(s) { var h = 5381; s = String(s || ""); for (var i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0; return s.length + "." + h.toString(36); }
-  function mineRec() { try { var r = JSON.parse(localStorage.getItem(MINE_REC) || "null"); return r && typeof r === "object" && r.you === shared.you && r.k && typeof r.k === "object" ? r : { you: shared.you, k: {} }; } catch (e) { return { you: shared.you, k: {} }; } }
-  function mineKeep(r) { try { localStorage.setItem(MINE_REC, JSON.stringify(r)); } catch (e) {} }
   function mineSay(t) { if (mineSaid[t]) return; mineSaid[t] = 1; say(t); }
   function mineAsk(q, o) { return fetch("/api/store?" + q, Object.assign({ credentials: "same-origin" }, o || {})).then(function (r) { return r.json().then(function (j) { j.status = r.status; return j; }, function () { return { ok: false, status: r.status }; }); }); }
   // one kind: sent when it changed here since it was last carried (the store joins it when another device saved since), else taken
@@ -166,18 +156,18 @@
   function mineOne(m, at, rec) {
     var was = rec.k[m.kind] || null, txt = m.text || JSON.stringify;      // `text`: a kind's own steady text (dashboards: keys in order)
     return Promise.resolve(m.read(rec)).then(function (v) {
-      var text = v == null ? "" : txt(v), sig = mineSig(text), here = !was ? !!text : sig !== was.sig;
-      if (here) return mineAsk("mine=" + m.kind, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ v: v, base: was ? was.at : "" }) }).then(function (j) {
-        if (!j || !j.ok) { if (j && j.status === 413) mineSay("Some of your own work is too large for your store: it stays in this browser."); return; }
-        return Promise.resolve(j.joined && m.write ? m.write(j.v, rec) : null).then(function () { rec.k[m.kind] = { at: j.at, sig: j.joined && m.write ? mineSig(txt(j.v)) : sig }; });
+      var turn = OWK.turn(was, v == null ? "" : txt(v), at, !!m.write);
+      if (turn.act === "send") return mineAsk("mine=" + m.kind, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(OWK.sent(v, was)) }).then(function (j) {
+        if (!j || !j.ok) { var no = OWK.refused(j); if (no) mineSay(no); return; }
+        return Promise.resolve(j.joined && m.write ? m.write(j.v, rec) : null).then(function () { rec.k[m.kind] = OWK.holds(j, txt, j.joined && m.write ? null : turn.sig); });
       });
-      if (!at || was && was.at === at || !m.write) return;
-      return mineAsk("mine=" + m.kind).then(function (j) { if (!j || !j.ok || j.v == null) return; return Promise.resolve(m.write(j.v, rec)).then(function () { rec.k[m.kind] = { at: j.at, sig: mineSig(txt(j.v)) }; }); });
+      if (turn.act !== "take") return;
+      return mineAsk("mine=" + m.kind).then(function (j) { if (!j || !j.ok || j.v == null) return; return Promise.resolve(m.write(j.v, rec)).then(function () { rec.k[m.kind] = OWK.holds(j, txt, null); }); });
     });
   }
   function mineGo() {
     if (!mineOn || viewer() || !shared.you) return; if (mineBusy) { mineAgain = true; return; }
-    mineBusy = true; var rec = mineRec();
+    mineBusy = true; var rec = OWK.rec();
     mineAsk("mine=stamps").then(function (j) {
       if (!j || !j.ok || !j.mine) { mineOn = false; return; }
       var st = j.stamps || {}, p = Promise.resolve();
@@ -186,7 +176,7 @@
         if (m.on && !m.on()) { if (m.kind === "dashboards" && pgList().some(function (x) { return mdOwn()(x.id); })) mineSay("Your dashboards stay in this browser: your store keeps no files yet."); return; }
         p = p.then(function () { return mineOne(m, st[m.kind] || "", rec); }).then(null, function () {});
       });
-      return p.then(function () { mineKeep(rec); });
+      return p.then(function () { OWK.keep(rec); });
     }).then(null, function () {}).then(function () { mineBusy = false; if (mineAgain) { mineAgain = false; mineSoon(); } });
   }
   function mineSoon() { if (!mineOn) return; clearTimeout(mineT); mineT = setTimeout(mineGo, 3000); }

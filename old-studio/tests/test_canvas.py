@@ -90,7 +90,7 @@ class Canvas(unittest.TestCase):
         self.assertLess(shell.index('<script id="shell-app"'), shell.index('<script id="shell-panel"'))
         self.assertLess(shell.index('<script id="shell-panel"'), shell.index('<script id="shell-editor"'))
         self.assertLess(shell.index('<script id="shell-editor"'), shell.index("<!--/page-->", shell.index('<script id="shell-editor"')))
-        self.assertIn('"portal.editor": 1', (TEMPLATES / "workspace.js").read_text(encoding="utf-8"))
+        self.assertIn('"portal.editor": 1', (TEMPLATES / "keeping-app-alone.js").read_text(encoding="utf-8"))
         css = (TEMPLATES / "shell.css").read_text(encoding="utf-8")
         self.assertIn("/* ---- the editing screen (templates/editor.js", css)
         for f in ("editor.js", "panel.js"):

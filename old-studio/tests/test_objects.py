@@ -35,7 +35,7 @@ class Objects(unittest.TestCase):
             self.assertIn('"%s"' % key, m)
         rules = read("objects", "rules.js")
         self.assertIn('export const KINDS = ["boards", "plans", "stickers", "sources", "dashboards"]', rules)
-        self.assertIn('"portal.mine": 1', read("templates", "workspace.js"))      # this browser's own, never in a backup
+        self.assertIn('"portal.mine": 1', read("templates", "keeping-app-alone.js"))      # this browser's own, never in a backup
         parts = read("templates", "shell", "parts.txt").split()
         self.assertLess(parts.index("mine.js"), parts.index("shared.js"))     # inside the shell's closure, which shared.js ends
 

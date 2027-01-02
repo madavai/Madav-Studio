@@ -77,7 +77,7 @@ class Site(unittest.TestCase):
     def test_kept_apart_and_backed_up(self):
         b = read("templates", "brand.js")
         self.assertIn('SITE_KEY = "portal.site"', b)
-        self.assertIn('["site", "portal.site"]', read("templates", "workspace.js"), "a part of the backup")
+        self.assertIn('["site", "portal.site"]', read("templates", "keeping-app-alone.js"), "a part of the backup")
         body = b[b.index("var SITE_KEY"):b.index("function word(v)")]
         self.assertNotIn(".mark", body, "the block's mark keeps its one writer")
         t = parts.read("shell.js")
