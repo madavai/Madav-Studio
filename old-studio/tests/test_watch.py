@@ -34,7 +34,7 @@ class Watch(unittest.TestCase):
             self.assertIn(call, part, call)
         self.assertIn("watched.js", read("templates", "shell", "parts.txt"))
         self.assertIn("/*@include watch.js*/", read("templates", "shell.html"))
-        self.assertIn('"portal.watch": 1', read("templates", "workspace.js"))
+        self.assertIn('"portal.watch": 1', read("templates", "keeping-app-alone.js"))
 
 
 if __name__ == "__main__":

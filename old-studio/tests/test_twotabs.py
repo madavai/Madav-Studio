@@ -26,7 +26,8 @@ class TwoTabs(unittest.TestCase):
             said.add(key)
         for key in ("SL_KEY", "DK_KEY", "SHOW_KEY", "NT_KEY", "ST_KEY"):
             said.add({"SL_KEY": "portal.slides", "DK_KEY": "portal.decks", "SHOW_KEY": "portal.show", "NT_KEY": "portal.notes", "ST_KEY": "portal.story"}[key])
-        parts = set(re.findall(r'\["[a-z.]+", "(portal[.-][a-z-]+)"\]', text("workspace.js")))
+        parts = set(re.findall(r'\["[a-z.]+", "(portal[.-][a-z-]+)"\]', text("keeping-app-alone.js")))
+        self.assertGreater(len(parts), 20, "the parts of the document are read")
         # one value or a switch each, nothing of a person's work to join: the words asked of an assistant, the company's address, Admin Control's switches; the slides' own door; what is kept unread
         alone = {"portal.canvas", "portal.admin", "portal.site", "portal.slide-layouts", "portal.assist", "portal.bookmarks", "portal-theme", "portal.lang"}
         self.assertEqual(sorted(parts - said - alone), [], "written whole by every tab and said to nobody: a line of `tabWay` (templates/shell/slides.js)")

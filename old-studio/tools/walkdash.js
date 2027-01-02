@@ -26,7 +26,7 @@ let apart = null;
 function parts() {
   if (apart) return apart;
   const none = { getItem: () => null, setItem() {}, removeItem() {}, key: () => null, length: 0 }, g = { localStorage: none, Storage: function () {}, location: { hash: "" }, setTimeout, clearTimeout, document: { documentElement: { hasAttribute: () => false }, getElementById: () => null }, PORTAL: { company: {} } };
-  g.Storage.prototype = none; vm.createContext(g); vm.runInContext(fs.readFileSync(path.join(ROOT, "templates", "workspace.js"), "utf8"), g);
+  g.Storage.prototype = none; vm.createContext(g); ["keeping-app-alone.js", "workspace.js"].forEach((f) => vm.runInContext(fs.readFileSync(path.join(ROOT, "templates", f), "utf8"), g));
   const a = g.PORTAL.workspace.apart(DOC);
   return apart = JSON.parse(JSON.stringify({ local: a.local, kept: a.kept }));
 }

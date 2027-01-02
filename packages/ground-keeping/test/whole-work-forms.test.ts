@@ -81,3 +81,24 @@ test('what is sent, what is remembered after, and the words of a refusal', () =>
   const W = own(), txt = (v: Raw): string => `<${v}>`; assert.deepEqual([W.sent([1], null), W.sent(null, { at: 's1', sig: '' })], [{ v: [1], base: '' }, { v: null, base: 's1' }]); assert.deepEqual(W.holds({ at: 's2', v: 5 }, txt, 'mine'), { at: 's2', sig: 'mine' }); assert.deepEqual(W.holds({ at: 's2', v: 5 }, txt, null), { at: 's2', sig: W.sign('<5>') }); assert.deepEqual(W.holds({ at: 's2', v: 5 }, txt, ''), { at: 's2', sig: '' });
   assert.equal(W.refused({ status: 413 }), 'Some of your own work is too large for your store: it stays in this browser.'); for (const j of [null, undefined, {}, { status: 500 }]) assert.equal(W.refused(j), ''); assert.equal(W.REC, 'portal.mine'); assert.equal(W.sign('abc'), '3.375fut'); assert.equal(W.sign(null), '0.45h');
 });
+test('what was carried for somebody else is not taken for this person’s: another name signed in starts anew', () => {
+  const kept = { 'portal.mine': '{"you":"ann","k":{"boards":{"at":"s1","sig":"1.a"}}}' }, rec = (you: string): Raw => own({ small: texts(kept, '', []), you: () => you }).rec();
+  assert.deepEqual(rec('ann').k, { boards: { at: 's1', sig: '1.a' } }); assert.deepEqual(rec('ben'), { you: 'ben', k: {} });
+});
+test('a source is carried with when it was set aside only where it was', async () => {
+  const out = (await own({ pages: () => [{ id: 'a', when: 'w', title: 'A' }, { id: 'b', when: 'w', title: 'B', aside: 't' }], keeps: () => ({ typed: () => true, older: (p: Raw) => !!p.aside }), kept: () => () => Promise.resolve({ data: 1 }) }).sources())!;
+  assert.deepEqual(out, { a: { at: 'w', title: 'A', file: '', data: 1 }, b: { at: 'w', title: 'B', file: '', data: 1, aside: 't' } });
+});
+test('an older backup that holds a name twice: what stands under the name of today wins, whichever came first', () => {
+  for (const local of [{ 'portal.pages': '[2]', 'dtc-pages': '[1]' }, { 'dtc-pages': '[1]', 'portal.pages': '[2]' }]) assert.deepEqual(D.apart({ kind: 'dtc-backup', local, kept: {} })!.local, { 'portal.pages': '[2]' });
+});
+test('a document laid beside that has no default design theme keeps its band under its own name', () => {
+  assert.deepEqual(D.beside({ local: {}, kept: { hero: { a: 1 } }, head: HEAD }), { hero: { a: 1 } });
+});
+test('a save that makes no version leaves no part behind that no version names', async () => {
+  const put: string[] = [], now = '2026-12-31T10:00:00.000Z', was = { data: { rows: { n: 2, parts: 2, v: 'm', names: ['p0', 'p1'], cuts: [[1, 1]] } } }, index = [{ id: 'v1', at: now, left: now, made: null, rows: 2, names: ['p1'] }], stands: Raw = { a: was, 'was:a': index, 'a#0': [[1]], 'a#1': [[2]] };
+  const W = earlierVersions({ store: () => ({}) as Raw, sources: () => ({ SHEET_LISTS: [], MAPS: [], bulk: (r: Raw) => [r.data.rows], rowsOf: () => 2 }) as Raw, small: texts({}, '', []), between: () => null, now: () => 1, written: () => now, chance: () => 0.5, read: Date.parse, time: (t) => +new Date(t), day: at });
+  const T: Raw = { tail: '', key: (k: string) => k, cut: (_: string, r: Raw) => ({ head: { data: { rows: { n: 2, parts: 2 } } }, parts: r.data.rows.map((x: Raw) => [x]) }), mark: () => 'm', held: () => '', did: () => {}, drop: () => {} };
+  await new Promise<void>((ok) => { W.put({ get: (k: string) => { const r: Raw = { result: stands[k] }; queueMicrotask(() => r.onsuccess?.()); return r; }, put: (_: Raw, k: string) => put.push(k), delete: () => {} }, T, 'a', { data: { rows: [[8], [9]] } }, {}, () => ok()); });
+  assert.deepEqual(put.filter((k) => k.startsWith('was:a#')), ['was:a#p1'], 'the part the version names is kept for it, the other is not');
+});
