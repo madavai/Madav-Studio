@@ -24,7 +24,7 @@ The move: the Studio that exists is moved into this project, into three tiers, i
 
 `session_01R7sWUM1cUyQGuyP3sUPacT`, the sixth coordinator of the move, since 31 December 2026, 18:29 UTC, when the fifth (`session_01R7sWUKkZaWXZGhYbZrJEDz`) answered that it has stopped. It was told "The locks are on" at its start.
 Every coordinator's session has the Madav-Studio repository alone and never adds a second (decision 59). Model: `claude-fable-5-2`.
-Compacted once, on 1 January about 15:10 UTC; the memory check said 14% at 15:16 UTC. It hands over at 70% of this round, or at once after a second compaction.
+It hands the build over on 2 January 2027, at 68% of its round after one compaction, to a seventh coordinator it starts itself; until that one has written its own session here, the sixth coordinates. Read first: `docs/reference/how-the-move-goes.md`.
 The chain of sessions: the sixth is at depth 5 of 8, its workers at 6. A seventh can still start workers; the eighth could not, so the owner starts that one (the skill `handoff`, "When you cannot start it yourself").
 
 ## Merged
@@ -40,18 +40,20 @@ The chain of sessions: the sixth is at depth 5 of 8, its workers at 6. A seventh
 
 ## Running
 
-`main` is at `c59d08e` (pull request 175, the fifteenth merge of the sixth coordinator) and these papers. No pull request is open, and no reviewer runs.
+`main` is at `19567ef` (pull request 178, the sixteenth merge of the sixth coordinator) and the papers after it. Pull request 180 is open and under review. Two workers and one reviewer run, each `claude-opus-5-6` at `xhigh`.
 Two workers run, each `claude-opus-5-6` at `xhigh`, each on ONE branch; both were told to take `main` at `c59d08e` in before they report.
 The second move of Keeping is Done in three pull requests (161, 166, 169); the signatures in full: `docs/history/the-move-step-051-signatures.md`.
 
 The third move of Keeping is Done: pull request 173, merged on 2 January, 01:17 UTC as `6f2edc4`, signed on the step; `after` stays in `views/sheet.js`.
 
-- Step 53, the last move of Keeping, in THREE pull requests: brief `docs/briefs/053-keeping-move-4-of-4.md`, branch `claude/step-53-keeping-move-4-of-4`. The first is row 2 (`join.js`) alone; the second rows 5, 6, 7 and the third rows 1, 3, 4, each by a NEW worker (`-2`, `-3`).
-  The third starts only after pull request 174 is merged. Not one call more on a nudge.
-  Worker of the first `session_01R7sWUJH5aArZgvQvKUT4AY` since 2 January, 01:56 UTC; its plan was accepted at 02:03 UTC: the rule joins `keeping-app-alone.js`, `join.js` stays as one line, no weight and no call more.
+- Step 53, the last move of Keeping, in THREE pull requests: brief `docs/briefs/053-keeping-move-4-of-4.md`. The first, 178 (row 2, the rules that join), merged on 2 January, 04:25 UTC as `19567ef`, signed for that part alone.
+  The second, rows 5, 6 and 7 (`unsaved.js`, `leftas.js`, `dbopen.js`):
+  NEW worker `session_01R7sWUJAb9ZqwTjHGfpJzg3` since 04:25 UTC on `claude/step-53-keeping-move-4-of-4-2`; its plan was accepted at 04:32 UTC: row 6 moves now and changes the print of the code once (`90e512ae1f` to `81a52c7bfa`), so every dashboard works its kept answers out once more;
+  `leftas.js` is left out of a downloaded presentation if nothing there asks for it; row 7 moves with one new `cut` name. It stops before 6,358 KB. The third, rows 1, 3 and 4, by another NEW worker on `-3`.
 - Step 58, the first move of the cleaners, in TWO pull requests: brief `docs/briefs/058-the-cleaners-move-1-of-4.md`, branch `claude/step-58-the-cleaners-move-1-of-4`. The first makes `packages/ground-values` and moves rows 10, 6, 8 and 9; the second, rows 5 and 7, by a NEW worker.
   Rows 1 to 4 run on the server and stay whole. Row 10 changes the mark of the rules once, and so does the second part of Links: never both open at once; the cleaners go first.
-  Worker of the first `session_01R7sWUKviXQUtJqVZ95gJcZ` since 2 January, 02:21 UTC; plan accepted 02:28: the mark goes from `848ead6167` to `1715656891` by one line of a note; about 30 older check programs need the chart cleaner's script loaded before the canvas.
+  Worker of the first `session_01R7sWUKviXQUtJqVZ95gJcZ`: built 2 January, 04:37 UTC as pull request 180, head `3450884`, which holds `19567ef`: the mark goes from `848ead6167` to `1715656891` by one line of a note; 6,353.08 KB; one new `cut` name (87).
+  GitHub is red on it for 31 unit files and 34 old check programs that load the canvas alone: 43 lines proposed in 39 files, none changed by the worker. Reviewer `session_01R7sWUKqcSNnBBhL1VLebh3` since 04:37 UTC decides each.
 - Step 54, the first move of Links, in TWO pull requests: brief `docs/briefs/054-links-move-1-of-2.md`. The first, 175 (rows 1 and 5, the new `packages/ground-links`), merged on 2 January, 02:33 UTC as `c59d08e`, signed for that part alone.
   The second, rows 2, 3 and 4, by a NEW worker on `claude/step-54-links-move-1-of-2-2`: it starts only after the cleaners' first pull request is merged, for both change the mark of the rules.
 Who may see and change is Done: pull request 174, merged on 2 January, 01:36 UTC as `4a4a289`, signed on the step; a new part `packages/ground-access`; rows 1 to 4 stay whole on the server; no rule looser.
@@ -79,6 +81,7 @@ Who may see and change is Done: pull request 174, merged on 2 January, 01:36 UTC
   The stage's own walk is still due when stage 3 closes; steps 312, 317 and 320 are mended together just before it, by one worker and one reviewer (decisions 92, 97 and 99); step 327 too, by a worker and a reviewer of its own, since it changes what the product does (decision 100).
 - **Step 308** (the forecast, `docs/pages/the-forecast.md`: stage 3 closes about 5 to 7 January 2027): renewed at each close of a stage; Done at its first renewal.
 - **Kept on the owner's word** ("Keep them."): `docs/materials/2026-12-30-five-observations.md`, and the briefs of the second move of Counting and of the rows that stayed.
+- Small things open (from pull request 178, seen by its worker and its reviewer): on a busy machine `main` itself counts 29,871 and once 29,909 calls for one nudge of a slide, of the ceiling of 30,000: the 98 calls of a timer of `portal.workspace` fall into the step. Quiet, it is 29,773.
 - Small things open (from the reviewer of pull request 161): if the helper `old-studio/tests/moved.py` also read `shell-speak-rules.js`, ten of the rows step 37 left on the list of checks that hold less would be whole (tried green, no fault laid in yet);
   `test_scales` asks only that what was drawn is right, never how many, so a chart that never appears would pass.
 - Small things open: `tools/bridge.test.mjs` line 382 was red once on papers (pull request 153): it counts the names on the page, 316 where it had counted 318, while scripts still come in after the first screen; a count that hangs on timing, for the page of the red checks.
@@ -96,40 +99,35 @@ Who may see and change is Done: pull request 174, merged on 2 January, 01:36 UTC
 
 ## The short list of the handover
 
-Handed over by `session_01R7sWUKkZaWXZGhYbZrJEDz`. What this page held before: `docs/history/handover-the-move-2026-12-31-fifth.md`.
+Handed over by `session_01R7sWUM1cUyQGuyP3sUPacT`. What this page held before: `docs/history/handover-the-move-2027-01-02-sixth.md`.
 
 ### Decided for the owner since the last handover
 
-- By the owner himself: his five observations of 30 December (decisions 82 to 86); the checks that hold less made whole now, a worker pushes after each piece, papers tested only, a critical fault only on his word (87 to 90);
-  the page's limit raised to 6,600 KB while the made scripts were shortened, and back to 6,430 (91, fulfilled); the walk's helper at the end of stage 3 (92); the number of workers left to the coordinator, and no change to `CLAUDE.md` (94).
-- By the coordinator, each told to him: how TEXT writes stays inside the formula engine, not in `ground-figures` (decision 93);
-  the formula engine was built in two pull requests, the second by a new worker; what another part will take of an old file stays in that file, and no file of its own is made for it.
-- By the owner himself, to the sixth coordinator: the Studio's link renewed now, ahead of the rule (decision 95). He asked on 31 December whether anything on the Studio's screen changes through the new moves: nothing, by design.
-- By the coordinator, to tell him at step 51's first merge: what stays of `shell/drive.js` goes with step 143.
-- By the owner himself, 1 January: step 317 with step 312 at the end of stage 3 (decision 97); step 323 after the whole move (98); step 320 with them at the end of stage 3 (99). 2 January: step 327 at the end of stage 3 (100).
-- By the owner himself, 1 January: a full walk after step 48, ahead of the stage's close (decision 96). He asked about the status and why one session runs: every move left waits for step 48.
+- By the owner himself: the Studio's link renewed ahead of the rule (decision 95); a full walk after step 48 (96); step 317 with step 312 at the end of stage 3 (97); step 323 after the whole move (98); step 320 at the end of stage 3 (99); step 327 at the end of stage 3 (100).
+  On 2 January he said again: up to five workers where it disrupts nothing, by the coordinator's judgment (decision 94 already).
+- By the coordinator, each told to him: step 51 in three pull requests with one made script; what stays of `shell/drive.js` with the first move of the shell; rows that run on the server stay whole (steps 50, 56, 58);
+  `after` stays in `views/sheet.js` (step 52); the join's rule is carried in `keeping-app-alone.js` and `join.js` stays one line (step 53);
+  the table's cleaners move with one change of the mark of the rules, and row 6 of step 53 with one change of the print of the code: each makes kept work be worked out once more, with no loss.
+- About 150 more older checks were changed over steps 42 to 58, every one decided by a reviewer, none by a builder.
 
 ### Faults found since the last handover
 
-- In the product, none that the move caused. Old faults written as steps for after the move: a workbook's named tables in two orders (step 315) and a cancelled reading that leaves its helper (step 316), found with step 48;
-  a pressed point behind since the year changed (step 317); unsaved typing offered back late (step 318); a first visit's own reload that takes half-typed words away (step 319); an older store that found no room and is not looked at again (step 321); 
-  a chart point numbered very high that makes the page stand still for half a minute (step 322); a shared list that can lose a colleague's change for good (step 323, after the whole move on his word, decision 98); a theme's closing slide sent though "Nothing was changed" is said (step 324);
-  a colleague who looks just before a change arrives does not see it until a reload (step 325); two windows that set the same new filter on one chart are not joined, with an error (step 326);
-  a viewer whose sign-in answers late keeps an editor's buttons for the visit (step 327, mended at the end of stage 3 on his word, decision 100); a list of roles without a word for everybody else reads as editor on the page and viewer in the store (step 328);
-  a tile's address that opens nothing when its description is very long in Chinese or Japanese (step 330);
-  the note after a sort (step 293, now in `packages/ground-sheet/src/cells-app-alone.ts`); GitHub's check without its key (step 311);
-  a controller worked out from others does not follow them on a dashboard (step 313) nor in a downloaded presentation (step 314), found by the worker of step 46, told to the owner on 31 December.
-- In the checks: two blocks of the full walk red since pull request 103 through the walk's own helper (step 312); one check that had gone blind (`test_frame`), mended with step 310.
-- The page's weight grew unseen by 230 KB over stage 3 until an older check turned red; mended by step 310. The engine was first handed the whole shared name, which hid what it asks; found by its second worker and mended before its pull request.
-- The sixth coordinator's own, 1 January: it told the worker of step 48 to build its second pull request on a second branch, which the lock of one step a session refuses; the worker stopped and asked, about half an hour of its work had to be laid again.
-  A second pull request of one step always comes from a NEW worker session on a branch of its own: the lock refuses the first worker every branch once its pull request is merged.
-- In this session, the coordinator's own: it paused workers clumsily on 30 December and told the owner one "looked stopped" from a stale time; it committed the status file several times while its shape check was red;
-  on 31 December it pushed papers twice that were not ready (a plan's row a program could not read; papers without the newest `main`), about forty minutes lost; it told the owner the engine would add about 90 KB where it added 46, and corrected it;
-  it read "three for now" as a wish to change `CLAUDE.md` and was corrected by him: "Do not change anything in CLAUDE.md."
+- In the product, none that the move caused. Old faults written as steps for after the move: steps 313 to 316, 318, 319, 321 to 326, 328, 330.
+  Placed by the owner: step 317 and step 327 at the end of stage 3, step 323 after the whole move. To be asked of him: step 331, where work is lost.
+- In the move's own tools: the count of thin lines (step 320, the owner's page says 68 where 79 is true); the guard of older checks does not see a changed check program in `old-studio/tools/` (step 329);
+  on a busy machine `main` itself counts up to 29,909 calls for a nudge of a slide, of 30,000 (a timer falls into the step; quiet it is 29,773).
+- The sixth coordinator's own: it told a worker to build a second pull request on a second branch, which the lock refuses (about half an hour lost; the rule stands in `how-the-move-goes.md`);
+  it asked the owner a question before giving him the walk's result; it passed on a worker's unproved sentence about a wide table and corrected it;
+  it tried to start three workers before their steps said Building on `main`, and lost about half an hour (the rule stands in `how-the-move-goes.md` now).
 
 ## Waiting for the owner
 
-Nothing.
+### When is the slide lost in a private window mended (step 331)?
+
+In a private window, where the browser gives no database, a slide deleted in one tab and changed in the other is said to be kept, but it is gone, also after opening again. Work is lost. Rare; old, on `main` too. Asked on 2 January, 04:28 UTC, in words.
+
+- **At the end of stage 3, with step 327** (recommended). For: work is lost, so it should not wait for weeks. Against: one more small mend before the stage's walk; the product changes during the move.
+- **After the whole move**. For: your rule for faults found on the way. Against: the loss stays possible for weeks.
 
 ## Questions waiting for their step
 
