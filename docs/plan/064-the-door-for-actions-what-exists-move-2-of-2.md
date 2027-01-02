@@ -1,6 +1,6 @@
 # 64. The door for actions: what exists: move 2 of 2
 
-- State: Building
+- State: Done
 - When: Next
 - Agreed: 29 December 2026, "yes"
 - Stage: 3. The ground is drawn out
@@ -62,6 +62,12 @@ One small move: the rows of the list are taken from the copy and put at their ne
 
 None.
 
+### Rows that stay (2 January 2027: none for the work on checks; the reason read by the reviewer)
+
+- Row 1 (`templates/endless.js`), whole: it finds, measures and pauses what moves on the page, and changes the browser's own `attachShadow` as it loads, and a part of the ground names no page.
+  Its few rules are short expressions inside those lines: cut out, they cost calls (one more in every frame of a loop) and the page is asked as before.
+  With step 97, which takes `rowfit.js`, the other script that changes `attachShadow`, and `away.js`; where its home is (decision 47: the ground's door) is the owner's question, asked before step 69, the first that moves a script which asks for it.
+
 ### Turned down, and why
 
 None.
@@ -76,4 +82,9 @@ None.
 
 ## Tried
 
-None.
+- 2 January 2027, the reviewer of pull request 193 (`session_01R7sWULuztyWwWCWQAiJroi`), who did not build it: **step 64 signed: its one row stays whole**, on `da58875`; merged with notes alone.
+  `main` and the branch built fresh twice: all 149 built files the same, byte for byte; the mark of the rules and the print of the code are `main`'s. Types, shape, tiers, the bridge's check, the one list and the doors hold; the part's tests 30 of 30.
+  The reason holds and is not about checks: of 87 lines with code 38 name the page, and its 15 rules without a page are short expressions inside lines that ask the page.
+  Three ways to move it were built and measured. The rules alone: the 120th script file of 120, and 9 calls in a frame of a loop where `main` has 8. The whole file handed the page: it works, but puts page code into the ground and the bridge.
+  The rules joined to a script every file carries: refused by the bridge's check, since that script has to stand before `endless.js`. No older check changed; none holds less.
+  Not tried: a block of the walk or a pressed point (the built Studio is the same); the full walk.

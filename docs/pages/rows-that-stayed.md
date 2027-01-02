@@ -2,7 +2,7 @@
 
 - Kind: Guide
 
-96 rows of 25 steps stayed in the old folder. The list is made from the steps, never typed. A row leaves it when it has moved.
+97 rows of 26 steps stayed in the old folder. The list is made from the steps, never typed. A row leaves it when it has moved.
 
 ## The list
 
@@ -87,9 +87,9 @@
 | **53.** Keeping: move 4 of 4 | **Row 3**, one of rows 1, 3 and 4: whole for now | The third pull request. | Not written on the step yet. |
 | **53.** Keeping: move 4 of 4 | **Row 4**, one of rows 1, 3 and 4: whole for now | The third pull request. | Not written on the step yet. |
 | **54.** Links: move 1 of 2 | None of rows 1 and 5 | Both moved whole. Two lines stay in the old files and go with them; they are no rows: in `anywhere.js` the line that takes the eleven names back, with step 111; in `sources.js` the lines that make the set and take its 38 names back, with step 136. | Not written on the step yet. |
-| **54.** Links: move 1 of 2 | **Row 2**, one of rows 2, 3 and 4: whole for now | The second pull request of this step. | Not written on the step yet. |
-| **54.** Links: move 1 of 2 | **Row 3**, one of rows 2, 3 and 4: whole for now | The second pull request of this step. | Not written on the step yet. |
-| **54.** Links: move 1 of 2 | **Row 4**, one of rows 2, 3 and 4: whole for now | The second pull request of this step. | Not written on the step yet. |
+| **54.** Links: move 1 of 2 | **Row 2** (`formula.js`), whole. 47 lines stay in the old file and are no row | They make the engine, the links and the two readers of a file once, as the canvas loads, and hang `PORTAL.formula` name by name. | With step 77, which takes `canvas/tables.js`, the old script that asks it as it loads. |
+| **54.** Links: move 1 of 2 | **Row 3** (`shell/archive.js`), in part | The two stores read as the script loads and written, the address set, the fresh start, the listener, the name on `PORTAL.shell`, and the two values they fill. | With step 145, the rest of the file. |
+| **54.** Links: move 1 of 2 | **Row 4** (`shell/documents.js`), in part | What the shell holds and does (the count `farT`, which `archive.js` raises too, what was looked up, reading, drawing, saving, the queue, the line that hands the place to the engine), and what is no link (what another tab saved read first, the average of a table's column, the later functions' line). | With step 135, the rest of the file. |
 | **56.** Who may see and change is drawn out | **Row 1** (`functions/api/assist.js`) | Who is asking, whole. It runs at the web address, which takes the file as it lies; the bridge carries a part into the page alone. | With step 148, which takes the rest of `assist.js`. |
 | **56.** Who may see and change is drawn out | **Row 2** (`functions/api/assist.js`) | Who is an editor, whole. The same reason. | With step 148. |
 | **56.** Who may see and change is drawn out | **Row 3** (`functions/api/store.js`) | Roles, whole. The same reason. | With step 148, which takes the rest of `store.js`. |
@@ -104,3 +104,4 @@
 | **58.** The cleaners: move 1 of 4 | **Row 5** (`assist.js`), in part | `coarse`, one line that asks the page whether a finger points. | With step 115. |
 | **58.** The cleaners: move 1 of 4 | **Row 7** (`brand.js`), in part | `isObj`, because the only two that ask it, `siteFoot` and Admin Control's kept rule, stay and the cleaner asks it nowhere; and the three `keptRules` lines, which ask the page. | With the step that takes what is left of `brand.js` for the shell; none has that row yet. |
 | **63.** The door for actions: what exists: move 1 of 2 | **Row 2** (`shell/shared.js`), in part | `trails`, `TR_KEY`, `TR_MAX`, the small store, the way of two tabs, `trailDrop` and what waits to be sent: the whole shell reads them, or they run as the script loads. And `wrote`, whole, with its three rules inside it (160 letters, one line a minute, the new line's form): it is the page's own act from first line to last, and taken out now the same lines would be cut twice and each nudge would count one call more. | With step 145, which takes the rest of `shell/shared.js`. |
+| **64.** The door for actions: what exists: move 2 of 2 | **Row 1** (`templates/endless.js`), whole | It finds, measures and pauses what moves on the page, and changes the browser's own `attachShadow` as it loads, and a part of the ground names no page. Its few rules are short expressions inside those lines: cut out, they cost calls (one more in every frame of a loop) and the page is asked as before. | With step 97, which takes `rowfit.js`, the other script that changes `attachShadow`, and `away.js`; where its home is (decision 47: the ground's door) is the owner's question, asked before step 69, the first that moves a script which asks for it. |
