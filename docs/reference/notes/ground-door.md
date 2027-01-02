@@ -9,8 +9,8 @@ For step 64 (`endless.js`, the second move of this part), step 74 (the rest of `
 | **1**, `icons.js`, unpacking | Whole (`gunzip`, `unzip`): gzip to bytes and to text, and the five tables | Nothing of the row. One line takes the two functions as values | |
 | **2**, `shell/shared.js`, the trail of changes | In part (`trailLines`): what counts as a line, the mark of a line (`known`), what the opening app keeps (`kept`), the lines of two tabs (`clean`), what is left when one is cleared (`without`) | `trails`, `TR_KEY`, `TR_MAX`, the small store, the way of two tabs: the whole shell reads them, or they run as the script loads. `wrote` with its three rules: below | Step 145 |
 
-- **The three rules of `wrote` stay for what they would cost a person's machine**: each nudge of a slide asks `wrote` once, and so does its Undo. A nudge counts 29,773 calls and its Undo 28,388.
-  The 160 letters, the one line a minute and the new line's form would each be one call more, at every nudge. When `wrote` itself moves, they go along and cost nothing.
+- **`wrote` stays whole, with its three rules inside it**: it is the page's own act from its first line to its last (the address, the clock, who signed in, the small store, the sending), and goes whole with step 145.
+  Taken out now, the same seven lines would be cut twice, and a nudge and its Undo would each count one call more (29,774 and 28,389) where no move makes them heavier. No time can be measured for that call.
 - Row 1 has a made script of its own, `icons-unpacking.js`, in the tag `shell-icons` right before `icons.js`. Row 2 stands in `shell-keeping-rules.js`, beside the pieces of `ground-keeping` and `ground-access`.
 - No script file, no thin line, one name that begins with `cut` (`cutIconsUnpacking`). 1.7 KB more before the first screen and in a downloaded presentation, nearly all of it the bridge's own code in the new script. A downloaded dashboard is the same.
 
@@ -34,8 +34,8 @@ For step 64 (`endless.js`, the second move of this part), step 74 (the rest of `
 ## Two old faults, carried or seen, none mended
 
 - **`gunzip` reads on for ever where the bytes break off**: past the end it reads noughts, and noughts are an empty block that is not the last. Only a browser without `DecompressionStream` and with a broken block meets it; the page then stands still. A test ends such a reading from outside, in the old lines and the new.
-- **In a downloaded presentation the small copies in the list of slides sometimes lack their icons**, by chance, on `main` too: on a quiet machine in 6 of 12 openings of `main`'s file, and in 7 of 12 of this one's. The slide itself has them each time.
-  They are drawn while the block of icons is still on its way, and nobody draws them again. **So two builds are compared without them**, or chance says that they differ.
+- **In a downloaded presentation the small copies in the list of slides are empty as the file opens, by chance, on `main` too**: in 26 of 80 openings of `main`'s file and 20 of 80 of this one's.
+  Nobody sees it: the list is hidden while the show runs, and in 40 of 40 openings the copies were whole once the list showed (Escape). Most likely what step 332 describes. **So two builds are compared without them, or with the list showing.**
 
 ## How it was proved
 
@@ -47,11 +47,12 @@ For step 64 (`endless.js`, the second move of this part), step 74 (the rest of `
 
 ## Which old checks need what
 
-Ten places in nine files were named in the pull request; the reviewer decides each.
+Nine files have their lines since this pull request, in ten places. The reviewer decided each, with the fault laid in.
 
-- **Who loads `icons.js` needs `icons-unpacking.js` before it**: `check-canvas.mjs` line 17, from which 16 more programs take their loader, and `check-deckfile.mjs` line 273. All are red as they load, none in silence.
+- **Who loads `icons.js` needs `icons-unpacking.js` before it**: `check-canvas.mjs` line 17, from which 16 more programs take their loader, and `check-deckfile.mjs` line 273. All are red as they load.
+  `check-cells.mjs` starts the first of them for its tables, and is red after a minute and not at once: a try that was cut off at 25 seconds passed it over.
 - `test_icons.py` line 62 holds what stands in the tag `shell-icons`.
-- **Seven are right and hold less**: `test_icons` 67, `test_away` 62, `test_inplace` 34, `test_rails` 98, `test_core_engine` 104, `check-ownforms` 109 forbid or count something in `icons.js`; `check-offline` 47 forbids a writing in `shared.js`.
+- **Seven were right and would have held less**: `test_icons` 67, `test_away` 62, `test_inplace` 34, `test_rails` 98, `test_core_engine` 104, `check-ownforms` 109 forbid or count something in `icons.js`; `check-offline` 47 forbids a writing in `shared.js`.
   The first six read the made script, for there the types are off and the quotes are of one kind.
 - **For row 2 nothing else is needed**: what the shell must not hold is asked of `moved.left()`, which reads every file the made script names.
 - A fault laid into a copy in which a round of checks is running spoils the round. Lay it into a copy of its own.

@@ -59,12 +59,12 @@ class IconPicker(unittest.TestCase):
         shell = (TEMPLATES / "shell.html").read_text(encoding="utf-8")
         at = {k: shell.index('<script id="%s"' % k) for k in ("shell-canvas", "shell-icons", "view-home", "shell-app")}
         self.assertTrue(at["shell-canvas"] < at["shell-icons"] < at["view-home"] < at["shell-app"], at)
-        self.assertRegex(shell, r'<script id="shell-icons" data-part>\s*/\*@include icons\.js\*/\s*</script>')
+        self.assertRegex(shell, r'<script id="shell-icons" data-part>\s*/\*@include icons-unpacking\.js\*/\s*/\*@include icons\.js\*/\s*</script>')
         # the picker's window is the app's alone: a downloaded file leaves out what stands between the marks
         js = (TEMPLATES / "icons.js").read_text(encoding="utf-8")
         a, z = js.index("/*app<*/"), js.index("/*>app*/")
         self.assertIn("function open(", js[a:z])
-        self.assertNotIn("function open(", js[:a] + js[z:])
+        self.assertNotIn("function open(", js[:a] + js[z:] + (TEMPLATES / "icons-unpacking.js").read_text(encoding="utf-8"))
 
     def test_the_old_names_are_one_table_in_the_page_and_the_store(self):
         """Each of the 37 names of the former gallery is read as its Lucide twin: the page's table and the store's strict copy agree,
