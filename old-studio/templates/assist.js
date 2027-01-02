@@ -26,6 +26,8 @@
   var SYSTEM = Array.isArray(CFG.system) ? CFG.system.join("\n") : "", TOOLS = Array.isArray(CFG.tools) ? CFG.tools : [], ALONE = Array.isArray(CFG.alone) ? CFG.alone.join("\n") : "";
   // ---- a description, made safe, and said in words: packages/ground-values, assist-cleaner-description.ts
   var DESC = PORTAL.cutAssistCleanerDescription.descriptionCleaner(), one = DESC.one, many = DESC.many, isNum = DESC.isNum, plural = DESC.plural, loose = DESC.loose, clean = DESC.clean, keyed = DESC.keyed, words = DESC.words, tileWords = DESC.tileWords, shape = DESC.shape, csv = DESC.csv;
+  // ---- what a page that holds the app may say, and what it is told back: packages/ground-host. The listener stands further down
+  var HM = PORTAL.cutAssistCleanerDescription.hostMessages({ hosts: HOSTS, one: one });
   function coarse() { return !!(G.matchMedia && G.matchMedia("(pointer: coarse)").matches); }
 
   // ---- the conversation, kept per document in this browser (the owner chose "kept per document"): packages/ground-keeping, assist-talk-kept.ts. The browser's small store is asked for each time
@@ -428,23 +430,22 @@
   }
   function stopListening() { if (!listening) return; listening = false; micState(); try { if (dict) dict.stop(); } catch (e) {} try { if (rec) rec.stop(); } catch (e) {} }
 
-  // ---- the page that holds the app: messages from the origins listed, answered to that origin alone
+  // ---- the page that holds the app: messages from the origins listed, answered to that origin alone. Heard and sent here; which is believed and what each answer says: packages/ground-host, assist-messages-page-holds.ts
   var waits = {};
-  function hostOk(o) { return HOSTS.indexOf(o) >= 0; }
   G.addEventListener("message", function (e) {
-    if (!hostOk(e.origin) || !e.data || typeof e.data !== "object" || e.data.type !== "portal.assist") return;
-    var m = e.data, src = e.source, org = e.origin, id = one(m.id, 40);
-    function reply(o) { try { o.type = "portal.assist"; if (id) o.id = id; src.postMessage(o, org); } catch (x) {} }
-    if (!can()) { reply({ op: m.op, ok: false, why: "Nothing can be drawn or read in this copy of the portal." }); return; }
-    if (m.op === "hello") { host = { origin: org, name: one(m.name, 40) || "Madav.ai", answers: !!m.answers, post: function (o) { o.type = "portal.assist"; try { src.postMessage(o, org); } catch (x) {} } }; if (host.answers) { probed = null; who = null; } reply({ op: "hello", ok: true, v: 1, ops: ["read", "sources", "source", "draw", "open"] }); if (isOpen) probe(); return; }
-    if (m.op === "read") { Promise.resolve(K.read()).then(function (r) { reply({ op: "read", ok: true, result: r }); }); return; }
-    if (m.op === "sources") { Promise.resolve(K.sources()).then(function (r) { reply({ op: "sources", ok: true, result: r }); }); return; }
-    if (m.op === "source") { Promise.resolve(K.source(one(m.source, 12), Math.max(1, Math.min(200, Math.round(+m.rows) || 50)))).then(function (r) { reply({ op: "source", ok: !!r, result: r || null }); }); return; }
-    if (m.op === "draw") { offer(m.description, "host").then(function (r) { reply({ op: "draw", ok: !!r.made, result: r }); }); return; }
-    if (m.op === "open") { open(); reply({ op: "open", ok: true }); return; }
+    if (!HM.listed(e.origin) || !HM.spoken(e.data)) return;
+    var m = e.data, src = e.source, org = e.origin, id = HM.idOf(m);
+    function reply(o) { try { HM.mark(o, id); src.postMessage(o, org); } catch (x) {} }
+    if (!can()) { reply(HM.nothing(m)); return; }
+    if (m.op === "hello") { var n = HM.named(m); host = { origin: org, name: n.name, answers: n.answers, post: function (o) { HM.mark(o, ""); try { src.postMessage(o, org); } catch (x) {} } }; if (host.answers) { probed = null; who = null; } reply(HM.hello()); if (isOpen) probe(); return; }
+    if (m.op === "read") { Promise.resolve(K.read()).then(function (r) { reply(HM.read(r)); }); return; }
+    if (m.op === "sources") { Promise.resolve(K.sources()).then(function (r) { reply(HM.sources(r)); }); return; }
+    if (m.op === "source") { var w = HM.wanted(m); Promise.resolve(K.source(w.id, w.rows)).then(function (r) { reply(HM.source(r)); }); return; }
+    if (m.op === "draw") { offer(m.description, "host").then(function (r) { reply(HM.draw(r)); }); return; }
+    if (m.op === "open") { open(); reply(HM.open()); return; }
     if (m.op === "answer" && waits[id]) { waits[id](m); return; }
   });
-  function hello0() { if (!HOSTS.length || G.parent === G) return; HOSTS.forEach(function (o) { try { G.parent.postMessage({ type: "portal.assist", op: "ready", v: 1 }, o); } catch (e) {} }); }
+  function hello0() { if (!HOSTS.length || G.parent === G) return; HOSTS.forEach(function (o) { try { G.parent.postMessage(HM.ready(), o); } catch (e) {} }); }
 
   // ---- From a description (the third way in): paste or drop a description, see what it makes, draw it. Since round step R4 it stands
   // inside the Templates screen ("Bring a template" > "Paste a description"; the owner's observation 39.5: "move this option inside the
