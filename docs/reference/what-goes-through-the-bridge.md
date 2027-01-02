@@ -5,9 +5,9 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 
 ## The count
 
-- **608 names** hang on the shared name.
-- **608 are still asked for** by an old script: 599 by their own name, 9 because the name they hang under is. This is what shrinks as the parts move.
-- 505 are still offered by an old script, 97 have moved. Of those that moved, **97 go through the bridge today**.
+- **609 names** hang on the shared name.
+- **609 are still asked for** by an old script: 600 by their own name, 9 because the name they hang under is. This is what shrinks as the parts move.
+- 505 are still offered by an old script, 98 have moved. Of those that moved, **98 go through the bridge today**.
 - 6 are offered by no script: the old page builder or a check writes them.
 
 ## How to read it
@@ -120,6 +120,7 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 | `cutHandleSentenceIfPlan` | moved, was `handle-sentence-if-plan.js` | 2: `handle.js`, `workspace.js` |
 | `cutHomeplanNumberWrittenSame` | moved, was `homeplan-number-written-same.js` | 2: `homeplan.js`, `workspace.js` |
 | `cutHomeplanWrittenFigureRead` | moved, was `homeplan-written-figure-read.js` | 2: `homeplan.js`, `workspace.js` |
+| `cutIconsUnpacking` | moved, was `icons-unpacking.js` | 2: `icons.js`, `workspace.js` |
 | `cutIngestFilePlainValues` | moved, was `ingest-file-plain-values.js` | 2: `ingest.js`, `workspace.js` |
 | `cutJudgeRuleSentenceRead` | moved, was `judge-rule-sentence-read.js` | 2: `judge.js`, `workspace.js` |
 | `cutKeepingAppAlone` | moved, was `keeping-app-alone.js` | 7: `assist.js`, `collect.js`, `icons.js` and 4 more |
