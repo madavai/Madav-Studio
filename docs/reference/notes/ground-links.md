@@ -105,6 +105,7 @@ Only what is new beside the first one above.
   Ten small makers of questions, each with its two things made to fit, found them.
 - **Written by one build and read by the other**, in one browser, one address, one set of stores, in all four orders: a typed source that reads another by a cell, an area, a whole column and a column's name; a workbook of two tabs; a slide's table that reads the source. Then a figure and a heading changed there, the source removed, the app opened again by the first build.
   504 things compared in each (every screen's words, cells and the line on top, every kept record): 484 are the same, and the 20 others are four lists the app keeps its marks in, made from the time of day. Each build marks the sources with its own mark of the rules as it opens them, the figures stay, and nothing is said.
+- **One case where the figure does not stay, the mark's and not the move's** (the reviewer's find): a source that reads by address a source that is removed keeps its last figure for its dashboard. Worked out anew while that source is away, it says `#REF!` there, as its sheet said already, and the figure comes back with the source. `main` with another mark and nothing else does the same.
 - The clock of that page runs (`page.clock.install`), so kept times differ by parts of a second: mask them before the comparison.
 
 #### Which old checks need what
@@ -114,9 +115,9 @@ Found by a program that changes a unit file's own tree, so that every `in` and e
 | Check | It needs |
 |---|---|
 | `tests/test_srctabs.py` (red, and one place that holds less) | The part's file in the text where it counts `farAreas` and `FAR_AT`, and in the one where it counts `fmCome` |
-| `tools/check-cells.mjs` (red) | Its look for a second engine forbids the word `fmLex` in the sheet's made script outside the engine's and the readers' sections: the links' section is one more that may ask it and never define it |
+| `tools/check-cells.mjs` (red) | Its look for a second engine forbids the word `fmLex` in the sheet's made script outside the engine's and the readers' sections: the links' section is one more that may ask it and never define it. Its line names `formula-term-names-another` alone, never every file of this part |
 | `packages/ground-formulas/test/engine-stands-in.ts`, `packages/ground-reading/test/handed.ts` (red) | `sourceTerms` among the made rules they hand the old `formula.js` by name |
-| `tests/test_cells.py` (right, and holding less, four places) | The part's file beside `formula.js` in two texts, and in its list of scripts |
+| `tests/test_cells.py` (right, and holding less: three of its five places) | The part's file beside `formula.js` in two texts, and in its list of scripts |
 | `tests/test_daycases.py` (right, and holding less, two places) | The part's file in one text |
 
 - **`test_core_engine` and `test_onename` hold no less**: both read the made script as any other. The program that listens was too slow for them, so the faults were planted among the moved lines on both builds: the same tests turn red.
@@ -151,7 +152,8 @@ None turned red. Four files are right and hold less; each line was shown the fau
 | Check | It needs |
 |---|---|
 | `tests/test_away.py` (two loops over the windows and the places) | `shell-keeping-rules.js` beside `shell/documents.js` and `shell/archive.js` |
-| `tests/test_cells.py` (who reads how a sheet is held) | `documents-formulas-across-sources.ts` in its list |
-| `tools/check-sources.mjs` (three texts), `tools/check-bringin.mjs` (one count) | The same file beside `documents-backup.ts` |
+| `tests/test_cells.py` (the other two: who reads how a sheet is held, and no ceiling of a sheet) | `documents-formulas-across-sources.ts` in both lists |
+| `tools/check-sources.mjs` (three texts), `tools/check-bringin.mjs` (two counts) | The same file beside `documents-backup.ts` |
 
+- Two of these places were the reviewer's find (no ceiling of a sheet; a second `brOpen`): every word the older checks forbid or count was laid into the moved lines, one by one. Do that before you call the list whole.
 - Who asks `moved.left()` needs nothing. Ten unit files stop the program that listens at a skipped start; they were read by eye.

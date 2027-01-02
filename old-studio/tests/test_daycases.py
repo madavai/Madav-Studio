@@ -25,7 +25,7 @@ class ADayIsADay(unittest.TestCase):
         self.assertEqual((read("templates", "sources.js") + read("..", "packages", "ground-keeping", "src", "sources-parts.ts") + read("..", "packages", "ground-counting", "src", "sources-columns-changes-headings.ts") + read("..", "packages", "ground-formulas", "src", "sources-workbook-formulas.ts") + read("..", "packages", "ground-links", "src", "sources-who-reads-joins.ts")).count("function fileDays("), 1)
         for name in (("canvas", "tabletools.js"),):
             self.assertIn(".fileDays", read("templates", *name))
-        text = read("templates", "formula.js") + read("..", "packages", "ground-formulas", "src", "formula.ts") + read("..", "packages", "ground-reading", "src", "formula-file-taken.ts") + read("..", "packages", "ground-reading", "src", "formula-language-workbook-writes.ts")
+        text = read("templates", "formula.js") + read("..", "packages", "ground-formulas", "src", "formula.ts") + read("..", "packages", "ground-reading", "src", "formula-file-taken.ts") + read("..", "packages", "ground-reading", "src", "formula-language-workbook-writes.ts") + read("..", "packages", "ground-links", "src", "formula-term-names-another.ts")
         self.assertEqual(text.count("  var LOOKS"), 1)
         self.assertNotRegex(text, r"\bfunction fNames\b")      # a doubt is decided cell by cell, never by a share of the column
 
