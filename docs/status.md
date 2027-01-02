@@ -40,14 +40,17 @@ The chain of sessions: the seventh is at depth 6 of 8, its workers at 7. The eig
 
 ## Running
 
-`main` is at `b57e659` (pull request 188, the cleaners' first move done, the fourth merge of a move by the seventh coordinator) and the papers after it. Pull request 191 (step 54, second part) is open and under review. One worker and one reviewer run, each `claude-opus-5-6` at `xhigh`.
+`main` is at `b57e659` (pull request 188) and the papers after it. Pull request 191 (step 54, second part) is open and under review. Two workers and one reviewer run, and two more workers start once these papers are merged, each `claude-opus-5-6` at `xhigh`.
 
 - Step 53, the last move of Keeping, in THREE pull requests: brief `docs/briefs/053-keeping-move-4-of-4.md`. The first, 178 (row 2, the rules that join), merged on 2 January, 04:25 UTC as `19567ef`, signed for that part alone.
   The second, 184 (rows 5, 6 and 7, each in part), merged on 2 January, 07:16 UTC as `92a6fed`, signed for that part alone; the print of the code went from `90e512ae1f` to `81a52c7bfa`.
   The third, rows 1, 3 and 4, by a NEW worker on `-3`: it joins `shell-keeping-rules.js` and `keeping-app-alone.js`, so it starts only after the second part of step 54 is merged, which has the first in hand.
 - Step 64, the second and last move of the door for actions (`endless.js`, one row): brief `docs/briefs/064-the-door-for-actions-what-exists-move-2-of-2.md`, branch `claude/step-64-the-door-for-actions-what-exists-move-2-of-2`.
-  Nearly all of the file hears and patches the page, and its tag takes one file alone: a made script would be the 120th script file of 120. The worker sends its plan first; "it stays whole" is a likely and accepted outcome.
-  Its worker starts once these papers are merged.
+  Nearly all of it hears and patches the page, and a made script would be the 120th script file of 120: "it stays whole" is a likely and accepted outcome. Worker `session_01R7sWULLE8WwPjvSguxoYgj` since 10:43 UTC; it sends its plan first.
+- Step 59, the second move of the cleaners (ten rows into `packages/ground-values`), in THREE pull requests: brief `docs/briefs/059-the-cleaners-move-2-of-4.md`, branch `claude/step-59-the-cleaners-move-2-of-4`.
+  The first: rows 1, 2, 4, 6, 8, 9, 10, and row 5 (`grid.js`, it changes the print of the code) only if its plan shows it does not meet the second part of Links. The second, row 3 (`filelook.js`, the logo's cleaner, a safety door), by a NEW worker on `-2`.
+  The third, row 7 (`ingest.js`, it changes the mark of the rules), by a NEW worker on `-3`, only after the second part of Links is merged. Its first worker starts once these papers are merged.
+- Step 62, the place in a host (one row of `assist.js`, a new part `packages/ground-host`): brief `docs/briefs/062-the-place-in-a-host-is-drawn-out.md`. A safety door: which page's messages are believed stays as today. Its worker starts once these papers are merged.
 - Step 54, the first move of Links, in TWO pull requests: brief `docs/briefs/054-links-move-1-of-2.md`. The first, 175 (rows 1 and 5, the new `packages/ground-links`), merged on 2 January, 02:33 UTC as `c59d08e`, signed for that part alone.
   The second, rows 2, 3 and 4: NEW worker `session_01R7sWUNHtZ5AJEMwiz2nzmu` since 06:51 UTC on `claude/step-54-links-move-1-of-2-2`; its plan was accepted at 07:10 UTC:
   row 2 (`formula.js`) first; rows 3 and 4 since the door for actions' first move is merged (told 09:17 UTC), joining `shell-keeping-rules.js`.
@@ -58,7 +61,7 @@ The chain of sessions: the seventh is at depth 6 of 8, its workers at 7. The eig
 
 - **Every new coordinator reads `docs/reference/how-the-move-goes.md` first**: "The owner's rules for the move" and "What every coordinator of the move does". Then "Project rules" in `CLAUDE.md`, and decisions 82 to 100 in `docs/decisions.md`.
 - **How many workers at once** is the coordinator's to decide, up to five, whenever it is safe (decision 94): no move before the one it waits for is merged, no two workers in the same files. `CLAUDE.md` is not changed, for decision 89 neither: "Do not change anything in CLAUDE.md."
-- **What waits for what**: 55 for 54; 59 and 62 are free since 58 is Done, once each has its brief and its rows are put right; 60 and 61 after 59; the third part of 53 (rows 1, 3, 4; a NEW worker on `-3`) after the second part of 54 is merged; 64 is being built.
+- **What waits for what**: 55 for 54; 59 and 62 are being built; 60 and 61 after 59; the third part of 53 (rows 1, 3, 4; a NEW worker on `-3`) after the second part of 54 is merged; 64 is being built.
   `node tools/plan.mjs --next`.
   A step is set to Building in the papers, and those merged, BEFORE its worker starts: the start lock reads `main`.
 - **Told to the owner before it merges** (the coordinators' page): that the cleaners' first part changes the mark of the rules once, and row 6 of the last move of Keeping the print of the code once. Both were told to him on 2 January (02:28 and 04:33 UTC); say it again in the "Merged:" message.
