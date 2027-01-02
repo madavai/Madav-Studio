@@ -1,5 +1,6 @@
 {
  "clean": [
+  [["<svg><g//><rect/></svg>"],"<svg><g/><rect/></svg>"],
   [["svg id=\"a\">words"],""],
   [["svg>"],""],
   [["<svg>-->.<!-- x --><g/></svg>"],"<svg><g/></svg>"],

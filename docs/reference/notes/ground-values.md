@@ -98,8 +98,8 @@ Only what is new beside the first one above.
 ### How it was proved
 
 - Types off, by one printer: row 7, 20 of 20 statements the very same; row 5, 28 of 29: the other is `isNum`, whose three signs of money are written by number.
-- Old and new beside each other, the new ones as the page has them: none of the made-up questions differs, half of them frozen. A fault laid in first was seen.
-- 3,623 breaks against the tests as they are written; those that stay green were read one by one and change no answer.
+- Old and new beside each other, the new ones as the page has them: 2,000,000 made-up questions, half of them frozen, and none differs. A fault laid in first was seen.
+- 3,623 breaks against the tests as they are written: 3,461 are seen, 42 never end, and the 120 others were read one by one and change no answer. Each of the 30 functions emptied once turns the tests red.
 - **In a browser, one address and one set of stores**, in all four orders: twelve descriptions given (between fences, with curly quotes, with commas too many, too wide, too long), a presentation, a dashboard and a tile drawn, a record from outside cleaned.
 
 ### Which old checks need what
@@ -111,5 +111,5 @@ Only what is new beside the first one above.
 | `function loose(` in the text of `assist.js` (`test_canvas.py`) | The part's file beside it |
 | "dtc-draw", an old name (`oldnames_allowed.json`) | The two new homes |
 
-- **Right, and holding less**, each shown the fault three times: `test_assist.py` 114, `test_away.py` 62, `test_canvas.py` 41, `test_menu.py` 70, `test_slice.py` 48, `test_theme.py` 190. `test_brand` 101, `test_filefoot` 71 and `test_opendeck` 36 read the made script and are whole.
+- **Right, and holding less**, each shown the fault three times: `test_assist.py` 114, `test_away.py` 62, `test_canvas.py` 41, `test_doors.py` 52, `test_menu.py` 70, `test_slice.py` 48, `test_theme.py` 190. `test_brand` 101, `test_filefoot` 71 and `test_opendeck` 36 read the made script and are whole.
 - **How they were found**: every opening of the two old files noted (`sys.addaudithook`, each start of a program skipped), then each reader looked at by eye. A search for the file's name had found the same ones, and would not have said that there are no others.
