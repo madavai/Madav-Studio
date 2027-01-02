@@ -53,3 +53,7 @@ test('from when it is, in words: two figures each, another day with its day', as
   const words = (await tell([['since', '2026-03-03T10:10:00Z'], ['since', '2026-03-03T09:09:59Z'], ['since', '2026-03-02T12:00:00Z'], ['since', '2025-03-03T12:00:00Z'], ['since', '2026-04-03T12:00:00Z'], ['since', 'x']])).map((l) => l.replace(/^.*\] /, ''));
   assert.deepEqual(words, ['10:10', '09:09', 'the day 2026-03-02, 12:00', 'the day 2025-03-03, 12:00', 'the day 2026-04-03, 12:00', 'the day x, NaN:NaN']);
 });
+test('brought back, and the page goes away before the store has said whose the words are now: the last words go with whose they were, or the store takes them for another window\'s', async () => {
+  const w = puts(await tell([['kept', 'a', { head: { base: '1', by: 'x' }, parts: [['k'], ['l']] }], ['open', 'a', '1', all], ['slow', 0, 1], ['back', 0, true], ['mood', 'never'], ['wait', 0], ['word', 0, 'n'], ['left', true]], 7));
+  assert.equal(w.length, 2); assert.match(w[0]!, / 2 \[\] false x$/); assert.match(w[1]!, / 2 \["n"\] true x$/);
+});

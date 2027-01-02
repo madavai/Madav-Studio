@@ -36,3 +36,10 @@ test('a print of 80 letters at most, and letters that say nothing known are nobo
 test('a store with nothing in it, one that is full and one that is refused: the page opens as it does by itself, and nothing stops', () => {
   for (const mode of ['', 'full', 'refused', 'visit full', 'visit refused'] as const) { const { L, p } = made(); p.mode = mode; assert.equal(L.read('a'), null); L.keep('a', { v: VIEW, p: '', d: 'f' }, true); L.stands('a', null); L.drop('a', true); assert.equal(L.read('a'), null, mode); }
 });
+test('it opened so in this tab: read again it does the same, whatever another tab left since; the star and a dashboard removed for good', () => {
+  const { L, small, visit } = made(); L.stands('a', { v: VIEW, p: 'q', d: 'ft' }); assert.deepEqual(visit(), { a: { ...VIEW, p: 'q', d: 'ft' } }); assert.equal(small(), null); assert.deepEqual(L.read('a'), { v: { ...VIEW, p: 'q' }, d: 'ft' });
+  L.keep('b', { v: VIEW, p: '', d: 't' }, true); L.keep('a', { v: VIEW, p: '', d: 't' }, true); L.drop('a'); assert.deepEqual([Object.keys(small()), Object.keys(visit())], [['b'], ['b', 'a']], 'the star: this tab still shows it'); L.drop('a', true); assert.deepEqual([Object.keys(small()), Object.keys(visit())], [['b'], ['b']], 'removed: gone from both, and no other with it');
+});
+test('a list lies where the dashboards belong: it is passed over, and what is left now is kept', () => {
+  for (const lies of ['[]', '[1]', '5', '"x"', 'null', '{']) { const { L, p, small } = made(); p.stores.small.set(NAME, lies); L.keep('a', { v: VIEW, p: '', d: 't' }, true); assert.deepEqual(small(), { a: { t: 'Costs', p: '', d: 't' } }, lies); }
+});

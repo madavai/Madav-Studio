@@ -407,6 +407,7 @@ Only what is new beside the moves above. Typed words kept (`unsaved.js`), how a 
 
 - Old and new beside each other, the new ones as the page has them (the made script, then the lines that stay): 300,000 stories of typed words, 620,000 of dashboards left, 120 of a database. None differs.
 - 333 places broken, one at a time: the kept tests see 328. The other five change nothing (an empty text where any text that fits no name would do; a function that was empty). Each of the 50 functions emptied once turns them red, but for that one.
+- **Put nothing in place of each value that is handed on, too.** Signs, numbers and texts broken one at a time had passed over four gaps and the reviewer's own find: whose the words were (`was`), as a page goes away between "Go on" and the store's answer. Of 163 such values the tests see 156 now; the other seven change nothing.
 - **The walk's own blocks with two builds in turn**: `check-served.js` copied outside the project with the page's text exchanged at each opening (wrap `route` of the context and of each page, and look for the walk's own text in what `fulfill` is handed). `points.js` takes its page from `sheetview.js`: exchange it there.
   **Count how often each build was given out.** The first round passed and had exchanged nothing.
 - **What a page writes as it is closed is noted in the small store itself**, which outlives it. What the database still takes in after that differs from run to run, on one build too: compare up to the last words written beside the store, and what the next page shows.
