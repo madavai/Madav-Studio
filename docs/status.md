@@ -46,6 +46,8 @@ The second move of Keeping is Done in three pull requests (161, 166, 169); the s
 
 The third move of Keeping is Done: pull request 173, merged on 2 January, 01:17 UTC as `6f2edc4`, signed on the step; `after` stays in `views/sheet.js`.
 
+- Step 53, the last move of Keeping, in THREE pull requests: brief `docs/briefs/053-keeping-move-4-of-4.md`, branch `claude/step-53-keeping-move-4-of-4`. The first is row 2 (`join.js`) alone; the second rows 5, 6, 7 and the third rows 1, 3, 4, each by a NEW worker (`-2`, `-3`).
+  The third starts only after pull request 174 is merged. Not one call more on a nudge. Worker: starts when these papers are on `main`.
 - Step 54, the first move of Links, in TWO pull requests: brief `docs/briefs/054-links-move-1-of-2.md`, branch `claude/step-54-links-move-1-of-2`.
   The first makes the part and moves rows 1 and 5 (`anywhere.js`, `sources.js`); the second, rows 2, 3 and 4, by a NEW worker on `-2`. Worker `session_01R7sWUKqYxx1xqVzKf8vcpu`.
 - Step 56, who may see and change: brief `docs/briefs/056-who-may-see-and-change-is-drawn-out.md`, branch `claude/step-56-who-may-see-and-change`. Rows 1 to 4 run on the server and stay whole, with the move of the server, unless its plan shows otherwise; no rule looser.
@@ -79,6 +81,7 @@ The third move of Keeping is Done: pull request 173, merged on 2 January, 01:17 
   `test_scales` asks only that what was drawn is right, never how many, so a chart that never appears would pass.
 - Small things open: `tools/bridge.test.mjs` line 382 was red once on papers (pull request 153): it counts the names on the page, 316 where it had counted 318, while scripts still come in after the first screen; a count that hangs on timing, for the page of the red checks.
 - Small things open (from step 48): the signature of pull request 150 said no check held less, and two did (`test_versions` 32, `test_pictures` 55); pull request 152 closed both, and step 48 says so;
+  the guard of older checks does not see a changed check program in `old-studio/tools/` (step 329, a tool's fault; only the reviewer holds those);
   `tools/move.mjs`, lines 297 and 419, still say "eight files" where the mark of the rules has ten names; so do lines 134 and 151 of `docs/reference/how-the-move-goes.md`.
 - Small things open (from the reviewer of step 47): the table of 18 colour names stays in `canvas/tabletools.js` for the third move of the table, whose home is under the same guard against colours: that move decides where it stands;
   `bridge.mjs --check` does not see a reader carried into every downloaded file (a check of the part holds it now).
@@ -87,8 +90,7 @@ The third move of Keeping is Done: pull request 173, merged on 2 January, 01:17 
 - Small things open (from the reviewer of step 46): `docs/reference/notes/the-bridge.md`, line 71, says `test_grid` is kept from going blind; it was not, and step 46's lines closed it for every part;
   the last row of `ledger.js` (step 41) is written "moved whole" and that of `wired.js` (step 46) "in part", though both stand the same way: one form for both;
 - Small things open, older: `docs/reference/how-the-move-goes.md`, lines 141, 217 and 219, describe `shell/languages.js` and `speak.js` as they were; the rows of `shell/speak.js` and `shell-words.js` in `where-every-file-goes.md` name `apps/studio` as home on a reviewer's advice, in no decision,
-  and no step takes them yet;
-  on `docs/pages/rows-that-stayed.md` the third row of the first move of figures lacks its "Goes with".
+  and no step takes them yet; on `docs/pages/rows-that-stayed.md` the third row of the first move of figures lacks its "Goes with".
 
 ## The short list of the handover
 
