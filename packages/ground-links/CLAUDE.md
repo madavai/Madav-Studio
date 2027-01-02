@@ -16,7 +16,8 @@ What holds for it:
   Changed forms need a way for what is kept, and the owner's yes. `test/kept-forms.test.ts` holds them, written out:
   - a tile's address `?tile=<code>`, the letters of the code, 6,000 letters of a description at most, the three sizes in pixels, every letter of the pasted code;
   - with a source: `reads` (`at`, `to`, `key`, `name`, `head`), `keys`, `names`, `called` (20 at most), `links`, `source.shape` (five letters for the columns, five for the rows), `source.past` (`w`, `out`, the last 8);
-  - a link to a view: `<base>#page-<id>?view=<code>`; in the code, in this order, `f` (`months` always empty, `F`), `l`, `t`, `w`, `n`, `c`; 6,000 letters written, 24,000 read, so every link that is written is read; what counts as a column, a tab, a saved view and a controller (`test/view-link-forms.test.ts`);
+  - a link to a view: `<base>#page-<id>?view=<code>`; in the code, in this order, `f` (`months` always empty, `F`), `l`, `t`, `w`, `n`, `c`;
+    6,000 letters written, 24,000 read, so every link that is written is read; what counts as a column, a tab, a saved view and a controller (`test/view-link-forms.test.ts`);
   - a saved view: its address `#bm-<id>`, an older bookmark (`id`, `name`, `at`, `eng`; the first 60), the fields of a view handed to its page (`test/across-forms.test.ts`);
   - in a formula: `'#<id>'[<key>]`, `'#<id>'!B2`, `'#<id>~<mark>'!$A$2:$C$9`, `'#<id>'!A:B`, `HSTACK(…)` of such terms, the mark `off`; typed and shown a `'` in a name twice, a `]` in a heading twice, `#REF!` for what is gone (`test/terms-forms.test.ts`);
   - the order of the keys in what `adopt`, `rekey` and `renamed` give, for it is kept as it comes.
