@@ -1,6 +1,6 @@
 # 62. The place in a host is drawn out
 
-- State: Building
+- State: Done
 - When: Next
 - Agreed: 29 December 2026, "yes"
 - Stage: 3. The ground is drawn out
@@ -62,6 +62,11 @@ One small move: the rows of the list are taken from the copy and put at their ne
 
 None.
 
+### Rows that stay (2 January 2027: none for the work on checks; the reason read by the reviewer)
+
+- Row 1 (`templates/assist.js`), in part: the listener at its moment, the order of its questions, whether this copy can draw, every send, `hello0`, and `host`, `probed`, `who` and `waits`,
+  which `probe` and `askHost` in the same file read and write too. They are the page's own acts. With step 115, which takes the rest of `assist.js`.
+
 ### Turned down, and why
 
 None.
@@ -76,4 +81,12 @@ None.
 
 ## Tried
 
-None.
+- 2 January 2027, the reviewer of pull request 195 (`session_01R7sWUJr8QomeDqgjnCrmkM`), who did not build it: **step 62 signed**, its row in part, on `24381ba`; merged as `2c373fd`. The door believes, refuses and answers as `main` does.
+  Built fresh, its own stand and messages, real https pages in a browser, old build beside new: 7,504 made-up messages to each build from five senders (two listed pages, a stranger, two sandboxed frames), 1,401 answers, none differs.
+  32 steps differ in one letter of the browser's own error sentence for an old fault (`O[e]` and `P[e]`): no script listens for it, no person is shown it; no difference of the door.
+  122 cases by hand: 17 differ in one thing, the data of a LISTED page is asked for twice where it was four times, the same value each time. The order holds: origin, and only then data; for nine origins off the list a trap laid in the data was touched 0 times, on both.
+  A listed page whose window goes to a stranger before the answer comes: the stranger hears nothing. Through this door no unlisted page gets an answer, the talk or anything drawn, on `main` and here.
+  Seven faults laid into the door, all seen; 31 breaks, each of the 14 functions emptied among them, all turn the step's tests red. Screens: 18,225 elements and 10 pictures the same as `main`'s.
+  The mark of the rules, the print of the code, 119 script files, 90 `cut` names, both downloaded files byte for byte, a nudge and its Undo: `main`'s. Older checks: none red; four lines make `test_away.py`, `test_assist.py` and `test_menu.py` whole.
+  Three checks still hold less, for a word in a note of a part's own file alone (`test_sec.py`, `test_sources.py`, `test_theme.py`): on the list. The old faults shown are steps 339 to 343.
+  Not tried: another browser; the artifact inside Claude; the 120 seconds; `test_budgets.py` whole (GitHub's).
