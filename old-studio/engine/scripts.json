@@ -239,6 +239,7 @@
     { "script": "shell-filelook", "files": [
       { "file": "stamp.js", "viewer": 260, "why": "when its figures were last brought in (GF1)" },
       { "file": "stamp.for-object-chart.js", "viewer": 261, "why": "the line itself (cut out of stamp.js, step 31)" },
+      { "file": "filelook-logo-cleaner.js", "viewer": 269, "why": "the logo's rule (cut out of filelook.js, step 59)" },
       { "file": "filelook.js", "viewer": 270, "why": "the band, the forms, the count of lines, a strip as values (U11)" }
     ] },
     { "script": "shell-app", "files": [ { "file": "shell-speak-rules.js", "never": 229 }, { "file": "shell-keeping-rules.js", "never": 391, "why": "what the shell keeps on this device: a page's answers, a kept record told as a change" }, { "file": "shell.js", "never": 230, "parts": [

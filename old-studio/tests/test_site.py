@@ -52,7 +52,7 @@ class Site(unittest.TestCase):
         self.assertEqual(len(py["links"]), 6)
         if not shutil.which("node"):
             self.skipTest("node is not installed")
-        page = node("const P={};new Function('window',require('fs').readFileSync('templates/filelook.js','utf8'))({PORTAL:P});"
+        page = node("const P={};new Function('window',require('fs').readFileSync('templates/filelook-logo-cleaner.js','utf8')+require('fs').readFileSync('templates/filelook.js','utf8'))({PORTAL:P});"
                     "console.log(JSON.stringify(P.filelook.footKeep(JSON.parse(process.argv[1]))))", json.dumps(FOOT))
         self.assertEqual(page, want, "the page keeps the foot's values as the build cleans them")
         store = node("import(require('url').pathToFileURL(require('path').resolve('functions/api/store.js')).href).then(m=>{"

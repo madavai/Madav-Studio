@@ -7,7 +7,7 @@ import path from "path";
 import { fileURLToPath } from "url";
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 let bad = 0; const check = (ok, name, said) => { console.log((ok ? "  ok    " : "  FAIL  ") + name + (ok || !said ? "" : "  (" + said + ")")); if (!ok) bad++; };
-const SRC = fs.readFileSync(path.join(ROOT, "templates", "filelook.js"), "utf8");
+const SRC = fs.readFileSync(path.join(ROOT, "templates", "filelook-logo-cleaner.js"), "utf8") + fs.readFileSync(path.join(ROOT, "templates", "filelook.js"), "utf8");
 const P = {}; new Function("window", SRC)({ PORTAL: P });
 const F = P.filelook, J = JSON.stringify;
 check(!/\b(document|localStorage|querySelector|addEventListener|getComputedStyle)\b/.test(SRC.replace(/^\s*\/\/.*$/gm, "")), "the part names no page, no screen and no store: values only");
