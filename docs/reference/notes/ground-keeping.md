@@ -1,4 +1,4 @@
-# Notes from "Keeping and sharing" (steps 50 to 52)
+# Notes from "Keeping and sharing" (steps 50 to 53)
 
 For steps 51 to 53. The first pull request of step 50 moved the small rows, its second the store (row 9); step 51 begins below. Only what is new beside the notes of the moves before it; `ground-reading.md` and `the-bridge.md` are read first.
 
@@ -322,3 +322,48 @@ Only what is new beside the two moves above. One row, 23 lines of `views/sheet.j
 An hour and a half in one session, 1 and 2 January 2027, by its clock. The cut was made and measured in a copy outside the project while the plan was being written, so it stood in the project, pushed, nine minutes after the session began. The tests took six minutes more, the proof in a browser and the search of the older checks twenty.
 The rest was waiting: two rounds of 180 old programs, three of them alone, and `test_budgets` (11 minutes). What would have been quicker: both rounds with two programs at once from the start.
 **Times of two builds are compared on a quiet machine alone**: beside the rounds the large dashboard looked 200 ms later than `main`'s; with nothing beside it, 1,158 ms against 1,174, the middle of 12 openings each.
+
+## Move 4 of 4 (step 53), its first pull request: row 2, the rule of two tabs
+
+Only what is new beside the moves above. The step comes in three pull requests, each by a worker of its own.
+
+### What moved, and what stays
+
+| Moved, by hand, whole | Stays in the old folder, and why | Goes with |
+|---|---|---|
+| `join.js`, lines 52-323: every rule, as one closed maker, `joinRules()` (`src/join.ts`) | `join.js`, one line of code: it makes the rule once for the page and hangs it as `PORTAL.join`. Hung by the bridge, the rule would have to go into a downloaded presentation, which never had it | The last that asks for `PORTAL.join`: step 144 (`views/home.js`). Before it go 119 (`shell/themes.js`), 130 (`editor/head.js`), 139 (`widgets/twotabs.js`), 142 (`shell/decks.js`, `shell/slides.js`) and 143 (`workspace.js`) |
+
+- The piece joined `keeping-app-alone.js`, which stands right before `join.js` in the same tag and goes into no downloaded file. No script file, no name that begins with `cut`, no thin line. Before the first screen 6,347.74 KB, `main` 6,347.78.
+- One nudge and its Undo are `main`'s, 29,773 and 28,388: the page asks the very object it asked before, and no function was added, split or wrapped.
+
+### The refusal, and what answered it
+
+- **"join.js is not in every downloaded file that carries shell/decks.js, which asks it for "join": old-studio/templates/shell.html, `data-part` on its tag."** The program is right, and `--dry` does not know it ("0 refused, 1 to do"), as with `wired.js` in step 46. Giving the rule along would change what a file does; the old line stays instead.
+- **A value made by a call at the top of a part's file goes into every made script of the part.** With `var PART = String.fromCharCode(1)` at the top, the program named `join.ts` in ten made scripts: the builder keeps what it cannot prove to be without effect. Inside a maker it is made only where it is asked for. So is every name a file has at its top, which could give a name of another made script another form.
+
+### What the next one has to know
+
+- **For rows 5 to 7 and 1, 3, 4**: nothing of this file is asked by them but `PORTAL.join`, by its old name (`workspace.js` lines 27, 60 and 190). Leave it so: the rule remembers, and a second one made in another script would not have heard the others.
+- **`keeping-app-alone.js` is asked by five old files now.** A test of the bridge holds their list letter by letter (`ideas-handed-by-name.test.ts`): who adds a sixth names that line.
+- **Rows 6 and 7 (`leftas.js`, `dbopen.js`)**: their tags have `data-part`, and who asks for them stands in tags that have it too, so this refusal does not come.
+- **An older build in the other tab is the rule's own daily work**: what it writes is read by the mark of eight places, and both builds lay each change the same way. Any change of `three`, `put`, `change`, `wire` or `whole`, also a mend, lets two tabs of two builds come to two values. Whoever mends `three` (step 326) says so, and tries one tab of each build.
+- **The known fault of `three`** has its own test in `test/two-tabs-forms.test.ts`, which names step 326. It stops with two sentences, by the shape: of nothing that is gone through, and of `5` where a list belongs ("is not a function").
+- **The pool of 60 long texts cannot be seen by any test**: it saves room and changes no answer. Nor can whether `null` or nothing stands in a place that is only asked "is it there".
+
+### How it was proved
+
+- The part without its types is the old text: 10,163 signs of 10,163, in the same order, but for the two signs nobody types.
+- Old and new beside each other, each asking of the store written down: 1,800,000 questions to one function and 21,828 stories of two or three tabs, each told with the old rule, the new one, and one tab of each both ways. None differs.
+- 873 breaks of the moved lines, one at a time: 772 are seen by the kept tests, among them each of the 73 functions emptied once. The others change no answer, or one that no page comes to.
+- **Two builds in a browser**: the old programs for two tabs do it once they give each page of a browser the files of one build. `check-twotabs.mjs` and the walk's blocks "HF6" and "HF6c", copied outside the project with one line changed (`page.route` for each page, by turns), ran with one tab of each build, both ways, and with two of the new.
+- **A story that is compared letter by letter needs a clock that stands still** (`page.clock.setFixedTime`) and dice of its own in each tab, thrown anew before each act. And it opens the app once before: a browser's first visit loads twice.
+
+### Which old checks need what
+
+- **`check-join.mjs` line 11** loads `join.js` alone: it needs `keeping-app-alone.js` before it. Line 12 (no page, no store, no clock, no chance) needs the text of `src/join.ts` beside both, or it reads one line. `tests/test_join.py` runs it.
+- **`apps/bridge/test/ideas-handed-by-name.test.ts` line 21**: the list of who asks the made script.
+- No other check reads `join.js` by its name. Those that walk over `templates/` (`test_start`, `test_sec`, `test_onename`, `test_example_rows`, `check-bringin.mjs`) read the made script by themselves. Found by a note at each opening of the file (Python's `sys.addaudithook`, every start of a program skipped): all 214 unit files in 48 seconds.
+
+### The time it took
+
+Written at the end of the pull request.
