@@ -192,7 +192,7 @@
     { "script": "shell-workspace", "files": [ { "file": "workspace.js", "never": 340, "why": "the shared store, a drive, what is kept" } ] },
     { "script": "shell-ingest", "files": [ { "file": "ingest-file-plain-values.js", "never": 239, "why": "the readers and the joins" }, { "file": "ingest.js", "never": 240 } ] },
     { "script": "shell-gallery", "files": [ { "file": "gallery.js", "never": 60 } ] },
-    { "script": "shell-assist", "files": [ { "file": "assist.js", "never": 370, "why": "the assistant" } ] },
+    { "script": "shell-assist", "files": [ { "file": "assist-cleaner-description.js", "never": 369 }, { "file": "assist.js", "never": 370, "why": "the assistant" } ] },
     { "script": "shell-win", "files": [ { "file": "win.js", "viewer": 210, "why": "the one window (EN6): the eye list stands in it" } ] },
     { "script": "shell-stack", "files": [ { "file": "stack.js", "viewer": 179, "why": "a stacked chart's one rule (U15f)" } ] },
     { "script": "shell-fileplay", "files": [ { "file": "fileplay.js", "viewer": 320, "why": "the what-if's sliders in a file (FD3)" } ] },

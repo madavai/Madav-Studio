@@ -45,7 +45,7 @@ class Slice(unittest.TestCase):
         for part in list(playing.PARTS) + [p for _, p in playing.SCRIPTS] + [p for _, held, _ in playing.ASKED for p in held]:
             self.assertFalse(playing.refused(part), part + " may never go into a file")
         for never in ("editor.js", "editor/steps.js", "editor-tabletools-formula-typed-said.js", "panel.js", "help.js", "helpview.js", "help/manual.json", "register.json", "register.js", "register-descriptions.js", "register-json-sentence-patterns-names.js", "views/lib/kpihost-words.js", "shell-speak-rules.js", "present-words-french-spanish.js", "core.js", "core-switchboard.js", "ingest.js", "ingest-file-plain-values.js", "bringin.js",
-                      "workspace.js", "drive-saved-copy-parts.js", "drive.js", "keeping-app-alone.js", "assist.js", "present.js", "present/show.js", "deckfile.js", "shell.js", "shell/settings.js", "views/lib/kpihost.js", "views/lib/slide.js"):
+                      "workspace.js", "drive-saved-copy-parts.js", "drive.js", "keeping-app-alone.js", "assist-cleaner-description.js", "assist.js", "present.js", "present/show.js", "deckfile.js", "shell.js", "shell/settings.js", "views/lib/kpihost.js", "views/lib/slide.js"):
             self.assertTrue(playing.refused(never), never + " is refused")
         ids = playing.ids().split()
         self.assertEqual(len(ids), len(set(ids)))

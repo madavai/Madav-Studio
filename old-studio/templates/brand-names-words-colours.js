@@ -2313,6 +2313,217 @@
     return { unzip: unzip, one: one, special: special, order: order, anim: animOf, trans: transOf, said: said, NOT_DECK: NOT_DECK, PRES: PRES, core: core };
   }
 
+  // packages/ground-values/src/brand-cleaner-drawings.ts
+  function drawingsCleaner() {
+    var EM_MAX = 22e5, EM_DEEP = 40, EM_COUNT = 2e4, EM_VAL = 2e5, EM_EL = {}, EM_AT = {}, EM_CSS = {}, EM_TX = { text: 1, tspan: 1, title: 1, desc: 1 };
+    "svg g defs title desc path rect circle ellipse line polyline polygon text tspan linearGradient radialGradient stop clipPath mask use filter feGaussianBlur feOffset feMerge feMergeNode feColorMatrix feFlood feComposite feBlend feDropShadow".split(" ").forEach(function(n2) {
+      EM_EL[n2.toLowerCase()] = n2;
+    });
+    "fill fill-opacity fill-rule stroke stroke-width stroke-opacity stroke-linecap stroke-linejoin stroke-miterlimit stroke-dasharray stroke-dashoffset opacity stop-color stop-opacity font-family font-size font-weight font-style text-anchor dominant-baseline letter-spacing word-spacing display visibility clip-path clip-rule mask filter color paint-order vector-effect flood-color flood-opacity".split(" ").forEach(function(n2) {
+      EM_CSS[n2] = 1;
+      EM_AT[n2] = n2;
+    });
+    "id class style x y x1 y1 x2 y2 cx cy r rx ry d points width height viewBox preserveAspectRatio transform offset gradientUnits gradientTransform spreadMethod fx fy fr textLength lengthAdjust dx dy rotate href xlink:href xmlns xmlns:xlink version clipPathUnits maskUnits maskContentUnits filterUnits primitiveUnits stdDeviation in in2 result values type mode operator k1 k2 k3 k4 color-interpolation-filters aria-hidden role focusable".split(" ").forEach(function(n2) {
+      EM_AT[n2.toLowerCase()] = n2;
+    });
+    function emId(id) {
+      return id.indexOf("emb-") === 0 ? id : "emb-" + id;
+    }
+    function emFn(v) {
+      v = v.replace(/url\(\s*#([\w.-]+)\s*\)/g, function(m, id) {
+        return "url(#" + emId(id) + ")";
+      });
+      return v.replace(/url\(#[\w.-]+\)/g, "").replace(/(^|[^\w-])(rgb|rgba|hsl|hsla|var|translate|rotate|scale|matrix|skewX|skewY)\(/g, "$1").indexOf("(") >= 0 ? null : v;
+    }
+    function emVal(name, v) {
+      v = v.replace(/[\t\n\r ]+/g, " ").trim();
+      if (v.length > EM_VAL || /[&<>"\\\u0000-\u001f\u007f]/.test(v)) return null;
+      if (name === "href" || name === "xlink:href") return /^#[\w.-]+$/.test(v) ? "#" + emId(v.slice(1)) : null;
+      if (name === "id") return /^[\w.-]+$/.test(v) ? emId(v) : null;
+      if (name === "class") return /^[\w -]+$/.test(v) ? v : null;
+      if (name === "xmlns") return v === "http://www.w3.org/2000/svg" ? v : null;
+      if (name === "xmlns:xlink") return v === "http://www.w3.org/1999/xlink" ? v : null;
+      if (name === "style") {
+        var keep = [];
+        v.split(";").forEach(function(d) {
+          var c = d.indexOf(":"), p = c < 0 ? "" : d.slice(0, c).trim().toLowerCase(), x = c < 0 ? null : emFn(d.slice(c + 1).trim());
+          if (EM_CSS[p] === 1 && x) keep.push(p + ":" + x);
+        });
+        return keep.length ? keep.join(";") : null;
+      }
+      return emFn(v);
+    }
+    function emTag(s, i) {
+      var n2 = s.length, j = i + 1, close = s.charAt(j) === "/", a, c, q, e, nm, val, attrs = [];
+      if (close) j++;
+      a = j;
+      while (j < n2 && /[A-Za-z0-9:._-]/.test(s.charAt(j))) j++;
+      if (j === a || !/[A-Za-z]/.test(s.charAt(a))) return null;
+      var name = s.slice(a, j);
+      for (; ; ) {
+        while (j < n2 && /\s/.test(s.charAt(j))) j++;
+        if (j >= n2) return null;
+        c = s.charAt(j);
+        if (c === ">") return { end: j + 1, close: close, self: false, name: name, attrs: attrs };
+        if (c === "/") {
+          if (s.charAt(j + 1) === ">") return { end: j + 2, close: close, self: true, name: name, attrs: attrs };
+          j++;
+          continue;
+        }
+        a = j;
+        while (j < n2 && !/[\s=>\/]/.test(s.charAt(j))) j++;
+        if (j === a) {
+          j++;
+          continue;
+        }
+        nm = s.slice(a, j);
+        val = "";
+        while (j < n2 && /\s/.test(s.charAt(j))) j++;
+        if (s.charAt(j) === "=") {
+          j++;
+          while (j < n2 && /\s/.test(s.charAt(j))) j++;
+          q = s.charAt(j);
+          if (q === '"' || q === "'") {
+            e = s.indexOf(q, j + 1);
+            if (e < 0) return null;
+            val = s.slice(j + 1, e);
+            j = e + 1;
+          } else {
+            a = j;
+            while (j < n2 && !/[\s>]/.test(s.charAt(j))) j++;
+            val = s.slice(a, j);
+          }
+        }
+        if (attrs.length < 200) attrs.push([nm, val]);
+      }
+    }
+    function emSkip(s, i, lname) {
+      var re = new RegExp("<(/?)" + lname.replace(/[^a-z0-9]/g, "\\$&") + "(?=[\\s>/])", "gi"), deep = 1, m, t;
+      re.lastIndex = i;
+      while (m = re.exec(s)) {
+        t = emTag(s, m.index);
+        if (!t) return -1;
+        re.lastIndex = t.end;
+        if (t.close) {
+          if (--deep === 0) return t.end;
+        } else if (!t.self) deep++;
+      }
+      return -1;
+    }
+    function emClean(svg, rule) {
+      var EL = rule && rule.el || EM_EL, AT = rule && rule.at || EM_AT;
+      svg = String(svg == null ? "" : svg);
+      if (svg.length > (rule && rule.max || EM_MAX)) return "";
+      var out = [], stack = [], i = 0, n2 = svg.length, count2 = 0, lt, e, t, ln, at2, seen, k, an, v, top;
+      while (i < n2) {
+        lt = svg.indexOf("<", i);
+        top = stack.length ? stack[stack.length - 1] : "";
+        if (top && EM_TX[top]) {
+          t = svg.slice(i, lt < 0 ? n2 : lt).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, "");
+          if (t) out.push(t);
+        }
+        if (lt < 0) break;
+        i = lt;
+        if (svg.substr(i, 4) === "<!--") {
+          e = svg.indexOf("-->", i + 4);
+          if (e < 0) break;
+          i = e + 3;
+          continue;
+        }
+        if (svg.substr(i, 9) === "<![CDATA[") {
+          e = svg.indexOf("]]>", i + 9);
+          if (e < 0) break;
+          i = e + 3;
+          continue;
+        }
+        if (svg.charAt(i + 1) === "!" || svg.charAt(i + 1) === "?") {
+          e = svg.indexOf(">", i);
+          if (e < 0) break;
+          i = e + 1;
+          continue;
+        }
+        t = emTag(svg, i);
+        if (!t) break;
+        i = t.end;
+        ln = t.name.toLowerCase();
+        if (t.close) {
+          k = stack.lastIndexOf(ln);
+          if (k >= 0) {
+            while (stack.length > k) out.push("</" + EL[stack.pop()] + ">");
+            if (!stack.length) break;
+          }
+          continue;
+        }
+        if (!stack.length && ln !== "svg") continue;
+        if (!EL[ln] || stack.length >= EM_DEEP || count2 >= EM_COUNT) {
+          if (!t.self) {
+            i = emSkip(svg, i, ln);
+            if (i < 0) break;
+          }
+          continue;
+        }
+        count2++;
+        at2 = "";
+        seen = {};
+        for (k = 0; k < t.attrs.length; k++) {
+          an = AT[t.attrs[k][0].toLowerCase()];
+          if (!an || seen[an]) continue;
+          v = emVal(an.toLowerCase(), t.attrs[k][1]);
+          if (v == null || v === "") continue;
+          seen[an] = 1;
+          at2 += " " + an + '="' + v + '"';
+        }
+        out.push("<" + EL[ln] + at2 + (t.self ? "/>" : ">"));
+        if (!t.self) stack.push(ln);
+        else if (!stack.length) break;
+      }
+      while (stack.length) out.push("</" + EL[stack.pop()] + ">");
+      return out.join("");
+    }
+    function clean(svg) {
+      return emClean(svg);
+    }
+    var DR_EL = {}, DR_AT = {}, DR_MEMO = [], k0;
+    for (k0 in EM_EL) DR_EL[k0] = EM_EL[k0];
+    for (k0 in EM_AT) DR_AT[k0] = EM_AT[k0];
+    "image pattern textPath".split(" ").forEach(function(n2) {
+      DR_EL[n2.toLowerCase()] = n2;
+    });
+    "data-part data-fr patternUnits patternContentUnits patternTransform xml:space".split(" ").forEach(function(n2) {
+      DR_AT[n2.toLowerCase()] = n2;
+    });
+    var DR_RULE = { el: DR_EL, at: DR_AT, max: 8e6 };
+    function drawing(inner) {
+      inner = String(inner == null ? "" : inner);
+      for (var i = 0; i < DR_MEMO.length; i++) if (DR_MEMO[i][0] === inner) return DR_MEMO[i][1];
+      var out = emClean("<svg>" + inner + "</svg>", DR_RULE);
+      out = out.indexOf("<svg>") === 0 ? out.slice(5, out.length - 6) : "";
+      DR_MEMO.unshift([inner, out]);
+      if (DR_MEMO.length > 48) DR_MEMO.pop();
+      return out;
+    }
+    function filesRule(rec) {
+      (function walk(v, d) {
+        if (!v || typeof v !== "object" || d > 8) return;
+        if (Array.isArray(v)) {
+          if (v.length && typeof v[0] === "object") v.forEach(function(x) {
+            walk(x, d + 1);
+          });
+          return;
+        }
+        if (v.emblem && typeof v.emblem === "object" && typeof v.emblem.svg === "string") v.emblem.svg = clean(v.emblem.svg);
+        if (v.screen && typeof v.screen === "object" && Array.isArray(v.screen.items)) v.screen.items.forEach(function(it) {
+          if (it && typeof it === "object" && "svg" in it) it.svg = typeof it.svg === "string" ? drawing(it.svg) : "";
+        });
+        Object.keys(v).forEach(function(k) {
+          if (k !== "emblem" && k !== "screen") walk(v[k], d + 1);
+        });
+      })(rec, 0);
+      return rec;
+    }
+    return { clean: clean, drawing: drawing, filesRule: filesRule };
+  }
+
   // packages/ground-figures/src/model-rounding.ts
   function fixed(x, nd) {
     if (!isFinite(x)) return String(x);
@@ -2487,7 +2698,7 @@
 
   // apps/bridge/src/carried/brand-names-words-colours.ts
   var names = {
-    cutBrandNamesWordsColours: { rgbOf: rgbOf, contrast: contrast, darken: darken, colours: colours, coloursCss: coloursCss, rgbaOf: rgbaOf, emblem: emblem, basics: basics, companyWord: companyWord, plural: plural, terms: terms, opsBlocks: opsBlocks, OPS: OPS, slideReader: slideReader }
+    cutBrandNamesWordsColours: { rgbOf: rgbOf, contrast: contrast, darken: darken, colours: colours, coloursCss: coloursCss, rgbaOf: rgbaOf, emblem: emblem, basics: basics, companyWord: companyWord, plural: plural, terms: terms, opsBlocks: opsBlocks, OPS: OPS, slideReader: slideReader, drawingsCleaner: drawingsCleaner }
   };
 
   // apps/bridge/src/the-bridge.ts

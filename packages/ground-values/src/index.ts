@@ -3,3 +3,5 @@ export { cellsCleaners, type CleanersAsk, type Edge, type Filter, type Limits, t
 export { boardCards, type KeptColumn, type KeptRow } from './board-cleaning-moving-cards.ts';
 export { notesKept, type Note } from './callouts-kept-note-notes.ts';
 export { chartCleaner } from './tabletools-chart-cleaner.ts';
+export { descriptionCleaner, type Cell, type Cleaned } from './assist-cleaner-description.ts';
+export { drawingsCleaner } from './brand-cleaner-drawings.ts';
