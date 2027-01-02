@@ -14,3 +14,4 @@ export { acceptedNames, type Accepted, type AcceptedAsk, type Entry } from './ma
 export { keptComparison, type Comparison, type ComparisonAsk } from './newer-kept-comparison-cleaned.ts';
 export { typedCells, type Laid, type Places } from './grid-pasted-text-split.ts';
 export { logoCleaner } from './filelook-logo-cleaner.ts';
+export { recordNewerFile } from './ingest-record-newer-file.ts';

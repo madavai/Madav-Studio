@@ -560,35 +560,35 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 | `sortcard` | `sortcard.js` | 2: `views/data.js`, `workspace.js` |
 | `sorter` | `sorter.js` | 4: `editor/screen.js`, `shell/documents.js`, `views/home.js` and 1 more |
 | `sources` | `sources.js` | 37: `canvas/tabletools.js`, `cells.js`, `chartcards.js` and 34 more |
-| `sources.PILED` | `sources.js` | 2: `shell/documents.js`, `sourceout.js` |
-| `sources.PILED_ADD` | `sources.js` | 2: `shell/documents.js`, `sourceout.js` |
-| `sources.PILED_DOWN` | `sources.js` | 1: `sourceout.js` |
-| `sources.anewHolds` | `sources.js` | 2: `shell/documents.js`, `sourceout.js` |
-| `sources.apartRows` | `sources.js` | 2: `shell/documents.js`, `sourceout.js` |
-| `sources.calledBy` | `sources.js` | 2: `sourceout.js`, `views/sheet.js` |
-| `sources.calledNext` | `sources.js` | 3: `shell/documents.js`, `shell/versions.js`, `sourceout.js` |
-| `sources.fillsKept` | `sources.js` | 2: `shell/documents.js`, `sourceout.js` |
-| `sources.follows` | `sources.js` | 2: `shell/documents.js`, `sourceout.js` |
-| `sources.followsSaid` | `sources.js` | 2: `shell/documents.js`, `sourceout.js` |
-| `sources.formulas` | `sources.js` | 2: `shell/documents.js`, `sourceout.js` |
-| `sources.formulasAll` | `sources.js` | 2: `shell/documents.js`, `sourceout.js` |
-| `sources.formulasOther` | `sources.js` | 2: `shell/documents.js`, `sourceout.js` |
-| `sources.formulasSaid` | `sources.js` | 3: `shell/documents.js`, `sourceout.js`, `views/data.js` |
-| `sources.formulasWhy` | `sources.js` | 2: `sourceout.js`, `views/data.js` |
-| `sources.laidOver` | `sources.js` | 3: `shell/documents.js`, `sourceout.js`, `versdiff.js` |
-| `sources.macros` | `sources.js` | 2: `shell/documents.js`, `sourceout.js` |
-| `sources.namesNow` | `sources.js` | 2: `shell/documents.js`, `sourceout.js` |
-| `sources.pastFits` | `sources.js` | 2: `shell/documents.js`, `sourceout.js` |
-| `sources.pastNext` | `sources.js` | 2: `shell/documents.js`, `sourceout.js` |
-| `sources.piled` | `sources.js` | 3: `shell/documents.js`, `sourceout.js`, `views/data.js` |
-| `sources.piledSaid` | `sources.js` | 2: `sourceout.js`, `views/data.js` |
-| `sources.refilled` | `sources.js` | 2: `shell/documents.js`, `sourceout.js` |
-| `sources.sameFormula` | `sources.js` | 2: `shell/documents.js`, `sourceout.js` |
-| `sources.tabs` | `sources.js` | 4: `opendeck.js`, `shell/archive.js`, `shell/documents.js` and 1 more |
-| `sources.tickOnes` | `sources.js` | 2: `shell/documents.js`, `sourceout.js` |
-| `sources.ticked` | `sources.js` | 1: `sourceout.js` |
-| `sources.twins` | `sources.js` | 2: `sourceout.js`, `views/data.js` |
-| `sources.twinsSaid` | `sources.js` | 2: `sourceout.js`, `views/data.js` |
+| `sources.PILED` | `sources.js` | 3: `ingest.js`, `shell/documents.js`, `sourceout.js` |
+| `sources.PILED_ADD` | `sources.js` | 3: `ingest.js`, `shell/documents.js`, `sourceout.js` |
+| `sources.PILED_DOWN` | `sources.js` | 2: `ingest.js`, `sourceout.js` |
+| `sources.anewHolds` | `sources.js` | 3: `ingest.js`, `shell/documents.js`, `sourceout.js` |
+| `sources.apartRows` | `sources.js` | 3: `ingest.js`, `shell/documents.js`, `sourceout.js` |
+| `sources.calledBy` | `sources.js` | 3: `ingest.js`, `sourceout.js`, `views/sheet.js` |
+| `sources.calledNext` | `sources.js` | 4: `ingest.js`, `shell/documents.js`, `shell/versions.js` and 1 more |
+| `sources.fillsKept` | `sources.js` | 3: `ingest.js`, `shell/documents.js`, `sourceout.js` |
+| `sources.follows` | `sources.js` | 3: `ingest.js`, `shell/documents.js`, `sourceout.js` |
+| `sources.followsSaid` | `sources.js` | 3: `ingest.js`, `shell/documents.js`, `sourceout.js` |
+| `sources.formulas` | `sources.js` | 3: `ingest.js`, `shell/documents.js`, `sourceout.js` |
+| `sources.formulasAll` | `sources.js` | 3: `ingest.js`, `shell/documents.js`, `sourceout.js` |
+| `sources.formulasOther` | `sources.js` | 3: `ingest.js`, `shell/documents.js`, `sourceout.js` |
+| `sources.formulasSaid` | `sources.js` | 4: `ingest.js`, `shell/documents.js`, `sourceout.js` and 1 more |
+| `sources.formulasWhy` | `sources.js` | 3: `ingest.js`, `sourceout.js`, `views/data.js` |
+| `sources.laidOver` | `sources.js` | 4: `ingest.js`, `shell/documents.js`, `sourceout.js` and 1 more |
+| `sources.macros` | `sources.js` | 3: `ingest.js`, `shell/documents.js`, `sourceout.js` |
+| `sources.namesNow` | `sources.js` | 3: `ingest.js`, `shell/documents.js`, `sourceout.js` |
+| `sources.pastFits` | `sources.js` | 3: `ingest.js`, `shell/documents.js`, `sourceout.js` |
+| `sources.pastNext` | `sources.js` | 3: `ingest.js`, `shell/documents.js`, `sourceout.js` |
+| `sources.piled` | `sources.js` | 4: `ingest.js`, `shell/documents.js`, `sourceout.js` and 1 more |
+| `sources.piledSaid` | `sources.js` | 3: `ingest.js`, `sourceout.js`, `views/data.js` |
+| `sources.refilled` | `sources.js` | 3: `ingest.js`, `shell/documents.js`, `sourceout.js` |
+| `sources.sameFormula` | `sources.js` | 3: `ingest.js`, `shell/documents.js`, `sourceout.js` |
+| `sources.tabs` | `sources.js` | 5: `ingest.js`, `opendeck.js`, `shell/archive.js` and 2 more |
+| `sources.tickOnes` | `sources.js` | 3: `ingest.js`, `shell/documents.js`, `sourceout.js` |
+| `sources.ticked` | `sources.js` | 2: `ingest.js`, `sourceout.js` |
+| `sources.twins` | `sources.js` | 3: `ingest.js`, `sourceout.js`, `views/data.js` |
+| `sources.twinsSaid` | `sources.js` | 3: `ingest.js`, `sourceout.js`, `views/data.js` |
 | `spark` | `views/lib/widgets/coldraw.js` | 3: `viewer.js`, `views/lib/widgets/forms.js`, `workspace.js` |
 | `spotbox` | `spotbox.js` | 7: `canvas/guides.js`, `dive.js`, `present/paging.js` and 4 more |
 | `spotlight` | `spotlight.js` | 8: `canvas/guides.js`, `editor/spotstep.js`, `helpview.js` and 5 more |
