@@ -44,6 +44,6 @@ net = true;
 net = true; gone.length = 0;
 const lo = await ask("/cdn-cgi/access/logout"); await Promise.all(waits);
 check(lo.own && JSON.stringify(gone) === JSON.stringify(["portal-abc"]), "at sign-out the whole copy is cleared, the app's own caches alone, and the sign-out itself goes to the network");
-const sh = fs.readFileSync(new URL("../templates/shell/shared.js", import.meta.url), "utf8") + fs.readFileSync(new URL("../../packages/ground-keeping/src/shared-store.ts", import.meta.url), "utf8");
-check(/function signedAs\(h\)/.test(sh) && /who\.known = true; signedAs\(h\);/.test(sh) && !/\.setItem\("portal\.signed", e\)/.test(sh), "another person signed in on the same computer finds the copy cleared; only a hash of the address is kept");
+const sh = fs.readFileSync(new URL("../templates/shell/shared.js", import.meta.url), "utf8") + fs.readFileSync(new URL("../../packages/ground-keeping/src/shared-store.ts", import.meta.url), "utf8"), said = fs.readFileSync(new URL("../../packages/ground-access/src/shared-who-reads.ts", import.meta.url), "utf8");
+check(/function signedAs\(h\)/.test(sh) && /who\.known = true; signedAs\(h\);/.test(sh) && !/\.setItem\("portal\.signed", e\)/.test(sh + said) && !/setItem|portal\.signed/.test(said), "another person signed in on the same computer finds the copy cleared; only a hash of the address is kept");
 console.log(bad ? bad + " check(s) failed" : "all passed"); process.exit(bad ? 1 : 0);
