@@ -1,6 +1,6 @@
 # 53. Keeping: move 4 of 4
 
-- State: Building
+- State: Done
 - When: Next
 - Agreed: 29 December 2026, "yes"
 - Stage: 3. The ground is drawn out
@@ -83,7 +83,11 @@ None.
 - Row 5 (`unsaved.js`), in part: the two listeners of the page hidden and going away, and what runs as the script loads. They hear the browser. With step 144, whose `views/home.js` is the last that asks for it.
 - Row 6 (`leftas.js`), in part: a person's presses counted, and the line that makes it and hangs it. They hear the page and name its two stores. With step 139, whose `kpihost.js` and `heads.js` are the last that ask for it.
 - Row 7 (`dbopen.js`), in part: one line, which hands over the browser's database and hangs the opener. With step 144 (`shell/settings.js`, `shell/views.js`). `ingest.js` asks for it too, and no step takes the rest of that file.
-- Rows 1, 3 and 4, whole for now: the third pull request.
+- Row 1 (`workspace.js`), in part: the head and who sets it, the seam on the browser's store, and the reading, giving, writing and adding of the document in their order; they hear the browser, write its store and set what the page reads.
+  With step 145, whose `shell/archive.js` is the last that asks; before it step 143 takes the home's folders (lines 53-165 today) and step 134 the rule for unused sources (lines 171-219).
+- Row 3 (`versions.js`), in part: the lines that make the versions and hang them, and the seven that hand on to step 39's made script; they are handed the page, its clock and its store.
+  With step 136, whose `shell/versions.js` is the last that asks; before it step 102 takes what a save did, as values and in words (`made`, `said`, lines 29-47), which is another part's.
+- Row 4 (`shell/mine.js`), in part: every call of the store, the waiting and the running state, which are the sending. With step 145, beside the sending of `shell/shared.js`; before it step 137 takes the dashboards (lines 27-148).
 
 ### Turned down, and why
 
@@ -101,12 +105,16 @@ None.
 
 - 2 January 2027, the reviewer of pull request 178 (`session_01R7sWUJp9N4oWToucKqSXFk`), who did not build it: **step 53 signed for its first part, row 2 in part**, on `185be34`; merged as `19567ef`. The step is Done only when all three are merged.
   The moved rule compared with the old one on 685,000 questions and 9,755 stories, none differs; 14 faults laid in, each seen; two tabs of two builds both ways, with a database and without, as on `main`; both downloaded files byte for byte.
-  A nudge 29,773 and Undo 28,388 as before; 119 script files, 86 `cut` names, 0.04 KB less before the first screen. Two older checks behind; no check holds less. The old fault of step 326 is the same in both, and its test turns red when mended.
-  Not tried: most other old check programs (the worker ran 181), another browser, two devices, the full walk.
+  A nudge 29,773 and Undo 28,388 as before; 119 script files, 86 `cut` names, 0.04 KB less before the first screen. Two older checks behind; no check holds less. The old fault of step 326 is the same in both, and its test turns red when mended. Not tried: another browser, two devices, the full walk.
 - 2 January 2027, the reviewer of pull request 184 (`session_01R7sWULqpNCPfbpmrXPkzsh`), who did not build it: **step 53 signed for its second part, rows 5, 6 and 7, each in part**, on `0795923`; merged as `92a6fed`. The step is Done only with its third pull request.
   Old lines beside new: typed words 808,583 stories, a dashboard left 16,661, the database opened 5,553; none differs. A page closed in mid-typing, 80 runs in a browser, `main` and this build in all four pairings: every word came back.
   The print of the code changes once (`90e512ae1f` to `81a52c7bfa`): seven openings in turn, each build makes its 33 answers once and finds them again, the same values and words; neither takes the other's. The mark of the rules is `main`'s.
   The database there, missing, refused, stuck: the same element by element. The downloaded dashboard is `main`'s byte for byte; the presentation is 56 bytes more, and `PORTAL.leftAs` is asked 0 times there.
   A nudge 29,773 and Undo 28,388 as on `main`; 119 script files, 88 `cut` names, 1.85 KB more before the first screen; `npm test` 1,124 of 1,124. Four older checks behind; none holds less with their lines in.
-  The reviewer's own: a test for whose the words were as a page goes away, which no test held; the worker closed four more such gaps. The old fault of step 334 shown on both builds.
-  Not tried: another browser, a real private window, two devices, the full walk, 25 old check programs (the worker ran them).
+  Reviewer's own: a test for whose the words were as a page goes away, which no test held; the worker closed four more such gaps. The old fault of step 334 shown on both builds. Not tried: another browser, a private window, two devices, the walk, 25 old check programs (the worker ran them).
+- 2 January 2027, the reviewer of pull request 197 (`session_01R7sWUMuCYDDNbkKSqb22Zm`), who did not build it: **step 53 signed for its third and last part, rows 1, 3 and 4, each in part**, on `00cc17d`; merged as `8077d76`. With it the step is Done.
+  Whole old files beside new, every asking written down with its turn: a person's own work carried 180,000 stories, the workspace 36,000, earlier versions 45,000 in three time zones; none differs. Of 35 faults laid in, 32 were seen there.
+  In a browser, two builds on one address, all four orders: a backup and five other documents restored; 250,000 rows saved, a save stopped at each of five writings with nothing half kept; a version brought back;
+  the shelf with 7 and 30 days; folders in two open tabs; a person's work on two devices of two builds. None differs. `mineOne`, the one place with new lines, keeps the order and the waiting point of every call. `write` of `workspace.js` is unchanged to the letter.
+  Both marks are `main`'s; 119 script files, 92 `cut` names; a nudge 29,773 and its Undo 28,388; 6,366.30 KB. The downloaded dashboard is `main`'s byte for byte; the presentation is 710 bytes more.
+  Older checks: 13 files, all "check behind"; `test_workspace.py` 52 to 58 holds less (on the list since step 50). Five kept tests are the reviewer's own. Not tried: another browser, two real devices, a real drive, the full walk. In full: pull request 197.
