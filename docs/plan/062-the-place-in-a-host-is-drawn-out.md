@@ -12,7 +12,7 @@ One small move for "A place in a host product" (`packages/ground-host`): 1 piece
 
 The move list:
 
-1. Take `old-studio/templates/assist.js`, lines 525-541 (about 17 lines): messages from the page that holds the app. Steps 50 and 58 took stretches out of this file before: the lines are those of the file as it was read.
+1. Take `old-studio/templates/assist.js`, lines 431-447 (about 17 lines): messages from the page that holds the app. Steps 50 and 58 took stretches out of this file before: the lines are those of the file as it stands on 2 January 2027.
    Put into `packages/ground-host/src/assist-messages-page-holds.ts`.
 
 A piece is first cut out inside the old folder and the checks are run. Then it is moved, made TypeScript, and the checks are run again. The file it came from reaches it through the bridge. The line numbers are from the reading. The new names are proposals: a clearer name is

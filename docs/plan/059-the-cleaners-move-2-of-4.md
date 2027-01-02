@@ -12,27 +12,26 @@ One small move for "Values and their cleaners" (`packages/ground-values`): 10 pi
 
 The move list:
 
-1. Take `old-studio/templates/collect.js`, lines 16-62 (about 47 lines): what a piece is, cleaned. Step 50 took stretches out of this file before: the lines are those of the file as it was read.
+1. Take `old-studio/templates/collect.js`, lines 16-53 (about 38 lines): what a piece is, cleaned. Step 50 took stretches out of this file before: the lines are those of the file as it stands on 2 January 2027.
    Put into `packages/ground-values/src/collect-piece-cleaned.ts`.
 2. Take `old-studio/templates/editor/hero.js`, lines 23-41 (about 19 lines): band as kept.
    Put into `packages/ground-values/src/hero-band-kept.ts`.
 3. Take `old-studio/templates/filelook.js`, lines 389-542 (about 154 lines): the logo's cleaner.
    Put into `packages/ground-values/src/filelook-logo-cleaner.ts`.
-4. Take `old-studio/templates/filters.for-ground-values.js`: a filter cleaned. Step 41 cut it out of `filters.js` (lines 44-71 of that file as it was read).
+4. Take `old-studio/templates/filters.js`: what is left of it, a filter cleaned. Step 41 left it there and made no file of its own for it (lines 5-31 of that file as it stands on 2 January 2027).
    Put into `packages/ground-values/src/filters-filter-cleaned.ts`.
-   This file changed after it was read: find the stretch by what it does, not by the line numbers.
 5. Take `old-studio/templates/grid.js`, lines 262-307 (about 46 lines): pasted text split into cells, a table of cells grown and cut. Step 38 took stretches out of this file before: the lines are those of the file as it was read.
    Put into `packages/ground-values/src/grid-pasted-text-split.ts`.
-6. Take `old-studio/templates/handle.for-ground-values.js`: the marks a person moved, cleaned. Step 42 cut it out of `handle.js` (lines 25-36 of that file as it was read).
+6. Take `old-studio/templates/handle.js`: what is left of it, the marks a person moved, cleaned. Step 42 left it there and made no file of its own for it (lines 25-35 of that file as it stands on 2 January 2027).
    Put into `packages/ground-values/src/handle-marks-person-moved.ts`.
-7. Take `old-studio/templates/ingest.for-ground-values.js`: a record: newer file, added rows, changed kind. Step 48 cut it out of `ingest.js` (lines 939-950, 2107-2558 of that file as it was read).
+7. Take `old-studio/templates/ingest.js`: what is left of it for this part, a record: newer file, added rows, changed kind, another table of its sheet counted.
+   Step 48 left it there and made no file of its own for it (lines 52-63, 528-607, 698-1169 of that file as it stands on 2 January 2027).
    Put into `packages/ground-values/src/ingest-record-newer-file.ts`.
-   This file changed after it was read: find the stretch by what it does, not by the line numbers.
-8. Take `old-studio/templates/judge.for-ground-values.js`: rules cleaned. Step 41 cut it out of `judge.js` (lines 135-213 of that file as it was read).
+8. Take `old-studio/templates/judge.js`: what is left of it, rules cleaned. Step 41 left it there and made no file of its own for it (lines 15-102 of that file as it stands on 2 January 2027).
    Put into `packages/ground-values/src/judge-rules-cleaned.ts`.
-9. Take `old-studio/templates/masters.for-ground-values.js`: what was accepted, cleaned and changed. Step 41 cut it out of `masters.js` (lines 96-128 of that file as it was read).
+9. Take `old-studio/templates/masters.js`: what is left of it, what was accepted, cleaned and changed. Step 41 left it there and made no file of its own for it (lines 19-58 of that file as it stands on 2 January 2027).
    Put into `packages/ground-values/src/masters-was-accepted-cleaned.ts`.
-10. Take `old-studio/templates/newer.for-ground-values.js`: what is kept of a comparison, cleaned. Step 41 cut it out of `newer.js` (lines 272-304 of that file as it was read).
+10. Take `old-studio/templates/newer.js`: what is left of it, what is kept of a comparison, cleaned. Step 41 left it there and made no file of its own for it (lines 14-50 of that file as it stands on 2 January 2027).
    Put into `packages/ground-values/src/newer-kept-comparison-cleaned.ts`.
 
 A piece is first cut out inside the old folder and the checks are run. Then it is moved, made TypeScript, and the checks are run again. The file it came from reaches it through the bridge. The line numbers are from the reading. The new names are proposals: a clearer name is
