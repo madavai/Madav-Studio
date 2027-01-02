@@ -35,7 +35,7 @@ class Callouts(unittest.TestCase):
         self.assertIn("all passed", run.stdout)
 
     def test_carried_kept_and_laid(self):
-        self.assertIn('<script id="shell-callouts" data-part>\n/*@include callouts.js*/', read("templates", "shell.html"))
+        self.assertIn('<script id="shell-callouts" data-part>\n/*@include callouts-kept-note-notes.js*/\n/*@include callouts.js*/', read("templates", "shell.html"))
         self.assertIn("CO.clean(o.co)", read("templates", "canvas", "objects.js"))
         self.assertIn("CO.lay(n, q.co || null)", read("templates", "canvas", "renderer.js"))
         # a tile's notes are cleaned by their own rule in the one cleaner of what a tile wears (F682), and every cleaner of a tile asks it

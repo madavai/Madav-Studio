@@ -10,7 +10,7 @@ let bad = 0; const check = (ok, name, said) => { console.log((ok ? "  ok    " : 
 const read = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
 const parts = (dir) => read(path.join(dir, "parts.txt")).split("\n").map((l) => l.trim()).filter((l) => l && !l.startsWith("#")).map((n) => read(path.join(dir, n))).join("\n");
 const G = { PORTAL: {} }; G.window = G; G.self = G; G.globalThis = G;
-new Function("PORTAL", "window", "self", read("templates/cells-table-rules.js") + read("templates/cells-app-alone.js") + parts("templates/canvas"))(G.PORTAL, G, G);
+new Function("PORTAL", "window", "self", read("templates/canvas-model-rounding.js") + read("templates/cells-table-rules.js") + read("templates/cells-app-alone.js") + parts("templates/canvas"))(G.PORTAL, G, G);
 for (const f of ["homeplan-written-figure-read.js", "homeplan-number-written-same.js", "homeplan.js"]) new Function("window", read("templates/" + f))(G);
 for (const f of ["living-figures-read-worked.js", "living.js"]) new Function("window", "globalThis", read("templates/" + f))(G, G);
 const L = G.PORTAL.living, C = G.PORTAL.canvas, J = JSON.stringify;

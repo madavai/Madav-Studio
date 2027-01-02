@@ -10,7 +10,7 @@ let bad = 0;
 export function check(ok, what, got) { if (!ok) bad++; console.log((ok ? "  ok    " : "  FAILS ") + what + (ok || got === undefined ? "" : "  " + JSON.stringify(got))); }
 const read = (f) => fs.readFileSync(path.join(ROOT, "templates", f), "utf8"), parts = (d) => read(d + "/parts.txt").split("\n").filter((l) => l.trim() && l[0] !== "#").map((l) => read(path.join(d, l.trim()))).join("");
 const g = { setTimeout, clearTimeout, console, TextEncoder, TextDecoder }; g.window = g; g.globalThis = g; vm.createContext(g);
-["motion.js"].forEach((f) => vm.runInContext(read(f), g, { filename: f })); vm.runInContext(read("cells-table-rules.js") + read("cells-app-alone.js") + parts("canvas"), g, { filename: "canvas.js" }); vm.runInContext(read("deckfile.js"), g, { filename: "deckfile.js" });
+["motion.js"].forEach((f) => vm.runInContext(read(f), g, { filename: f })); vm.runInContext(read("canvas-model-rounding.js") + read("cells-table-rules.js") + read("cells-app-alone.js") + parts("canvas"), g, { filename: "canvas.js" }); vm.runInContext(read("deckfile.js"), g, { filename: "deckfile.js" });
 const C = g.PORTAL.canvas, A = C.appears, J = JSON.stringify, plain = (x) => JSON.parse(J(x));
 const text = (n) => ({ id: "otext001", k: "text", x: 1, y: 1, w: 4, h: 2, paras: Array.from({ length: n }, (x, i) => ({ t: "Point " + (i + 1), r: "b" })) }), box = (id) => ({ id, k: "shape", p: "rect", x: 5, y: 1, w: 1, h: 1 });
 const strip = (L) => A.strip(L), marks = (L) => { const s = strip(L); return s ? s.steps.map((x) => (x.au ? "a" : "p") + (x.ex ? "x" : "")).join("") : ""; };

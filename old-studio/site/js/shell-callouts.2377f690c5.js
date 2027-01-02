@@ -1,0 +1,32 @@
+
+(function(){"use strict";var a=function(a){return(typeof a==="object"||typeof a==="function")&&a!==null};function b(i,h,b){if(!a(i))throw new Error("The bridge (".concat(b.from,"): the old shared name is not there."));var f=Object.keys(h);for(var d=0;d<f.length;d+=1){var name=f[d];if(!b.carried.includes(name)&&!b.dropped.includes(name)){throw new Error("The bridge (".concat(b.from,'): "').concat(name,'" is not on the list of what existed. The bridge only carries what existed: nothing new is written against it.'));}}
+var g=b.carried.slice().sort(function(a,b){return a.split(".").length-b.split(".").length||(a<b?-1:a>b?1:0)});for(var e=0;e<g.length;e+=1)c(i,h,b,g[e]);}
+function c(i,g,f,name){if(!Object.prototype.hasOwnProperty.call(g,name)||g[name]===void 0){throw new Error("The bridge (".concat(f.from,'): "').concat(name,'" is still asked for by an old script, and the moved part does not offer it.'));}
+var c=name.split(".");var h=c.pop();var d=i;for(var b=0;b<c.length;b+=1){var e=d[c[b]];if(!a(e)&&f.where.includes(name))return;if(!a(e)){throw new Error("The bridge (".concat(f.from,'): "').concat(name,'" cannot be hung, because "').concat(c.slice(0,b+1).join("."),'" is not there yet. What offers it must stand earlier in the page.'));}
+d=e;}
+d[h]=g[name];}
+function e(c){var a={n:6,t:80,w:168,gap:8};function e(c){if(typeof c!=="string")return"";var b=c.replace(/\r\n?/g,"\n").split("\n").map(function(a){return a.replace(/[\u0000-\u001f<>]/g," ").replace(/\s+/g," ").trim();}).filter(Boolean).slice(0,2);return b.join("\n").slice(0,a.t);}
+function b(f){if(!Array.isArray(f))return null;var b=[],d={};f.forEach(function(g){if(b.length>=a.n||!g||typeof g!=="object")return;var f=c.name(g.p),h=e(g.t);if(!f||!h||d[f])return;d[f]=1;b.push({p:f,t:h});});return b.length?b:null;}
+function d(g,f){var a={};(Array.isArray(f)?f:[]).forEach(function(d){var b=c.name(d);if(b)a[b]=1;});var e=[],d=0;(b(g)||[]).forEach(function(b,c){if(a[b.p])e.push({p:b.p,t:b.t,i:c});else d++;});return{on:e,hid:d};}
+return{LIM:a,clean:b,ways:d};}
+var d={cutCalloutsKeptNoteNotes:{notesKept:e}};b(typeof window!=="undefined"?window.PORTAL=window.PORTAL||{}:globalThis.PORTAL=globalThis.PORTAL||{},d,{"from":"apps/bridge/src/carried/callouts-kept-note-notes.ts","carried":["cutCalloutsKeptNoteNotes"],"dropped":[],"where":[]});})();
+(function(){"use strict";var a=typeof window!=="undefined"?window:globalThis;a.PORTAL=a.PORTAL||{};function name(c){var b=a.PORTAL.canvas;return b&&b.partName?b.partName(c):"";}
+var e=a.PORTAL.cutCalloutsKeptNoteNotes.notesKept({name:name}),c=e.LIM,d=e.clean,h=e.ways;function b(a){return Math.round(a*10)/10;}
+function j(a,b){return a.x<b.x+b.w&&b.x<a.x+a.w&&a.y<b.y+b.h&&b.y<a.y+a.h;}
+function g(l){l=l||{};var k=l.box||{w:0,h:0},a=l.mark||{x:0,y:0,w:0,h:0},q=l.note||{w:c.w,h:24},m=c.gap,v=Array.isArray(l.taken)?l.taken:[];var h=Math.min(q.w,Math.max(40,k.w-2*4)),e=q.h,p=a.w>a.h*1.6&&a.h<k.h/4,g,f,d;function i(c,b,a){return Math.max(b,Math.min(a,c));}
+function n(b){if(b==="right"){f=a.x+a.w+m;d=a.y+a.h/2-e/2;}
+else if(b==="below"){f=a.x+a.w/2-h/2;d=a.y+a.h+m;}
+else{f=a.x+a.w/2-h/2;d=a.y-m-e;}
+f=i(f,4,Math.max(4,k.w-h-4));d=i(d,4,Math.max(4,k.h-e-4));}
+var w=p?["right","above","below"]:["above","below","right"];g=w[0];n(g);if(!p&&a.y-m-e<4){g="below";n(g);}
+if(p&&a.x+a.w+m+h>k.w-4){g="above";n(g);}
+for(var u=0;u<8&&v.some(function(a){return j({x:f,y:d,w:h,h:e},a);});u++){d=g==="below"?d+e+4:d-e-4;d=i(d,4,Math.max(4,k.h-e-4));}
+var o=i(f+h/2,a.x,a.x+a.w),t=i(d+e/2,a.y,a.y+a.h),r=i(o,f,f+h),s=d+e<=a.y?d+e:d>=a.y+a.h?d:d+e/2;if(g==="right"){r=f;s=i(t,d,d+e);o=a.x+a.w;}
+return{x:b(f),y:b(d),w:b(h),h:b(e),ax:b(r),ay:b(s),bx:b(o),by:b(t),side:g};}
+var f="http://www.w3.org/2000/svg";function i(b,k,i){i=i||{};if(!b||typeof b.querySelectorAll!=="function")return null;var e=b.ownerDocument||a.document;function l(){var j=b.querySelector(":scope > .co-lay"),q=d(b._co);if(!q){if(j)j.remove();return null;}
+var r=Array.prototype.filter.call(b.querySelectorAll("[data-mb]"),function(a){return!(j&&j.contains(a));}),t=r.map(function(a){return a.getAttribute("data-mb");}),k=h(q,t);if(!j){j=e.createElement("div");j.className="co-lay";j.setAttribute("aria-hidden","false");b.appendChild(j);}
+if(a.getComputedStyle&&a.getComputedStyle(b).position==="static")b.style.position="relative";j.textContent="";var n=b.getBoundingClientRect(),o=b.offsetWidth?n.width/b.offsetWidth:1,p={w:b.offsetWidth||n.width,h:b.offsetHeight||n.height},s=[];var l=e.createElementNS(f,"svg");l.setAttribute("class","co-arrows");l.setAttribute("width",String(Math.round(p.w)));l.setAttribute("height",String(Math.round(p.h)));l.setAttribute("aria-hidden","true");j.appendChild(l);k.on.forEach(function(k){var m=r.filter(function(a){return name(a.getAttribute("data-mb"))===k.p;})[0];if(!m)return;var i=m.getBoundingClientRect(),q={x:(i.left-n.left)/o,y:(i.top-n.top)/o,w:i.width/o,h:i.height/o};var a=e.createElement("div");a.className="co-note";a.setAttribute("translate","no");a.setAttribute("data-co",k.p);a.setAttribute("role","note");a.textContent=k.t;a.style.maxWidth=c.w+"px";j.appendChild(a);var b=g({box:p,mark:q,note:{w:Math.min(c.w,a.offsetWidth+1),h:a.offsetHeight},taken:s});s.push(b);a.style.left=b.x+"px";a.style.top=b.y+"px";a.style.width=b.w+"px";var d=e.createElementNS(f,"line");d.setAttribute("x1",b.ax);d.setAttribute("y1",b.ay);d.setAttribute("x2",b.bx);d.setAttribute("y2",b.by);l.appendChild(d);var h=e.createElementNS(f,"circle");h.setAttribute("cx",b.bx);h.setAttribute("cy",b.by);h.setAttribute("r","2.5");l.appendChild(h);});if(k.hid){var m=e.createElement("span");m.className="co-hid";m.setAttribute("data-hid",String(k.hid));m.textContent=typeof i.hidSaid==="function"?i.hidSaid(k.hid):k.hid+(k.hid===1?" note hidden":" notes hidden");m.title=typeof i.hidWhy==="function"?i.hidWhy():"Its point is filtered out; it comes back with it";j.appendChild(m);}
+return k;}
+b._co=k;var j=function(){var a=b._coObs;if(a)a.disconnect();var c=null;try{c=l();}finally{if(a&&b._co)a.observe(b,{childList:true,subtree:true});}return c;};if(d(k)&&!b._coObs&&a.MutationObserver)b._coObs=new a.MutationObserver(function(){if(b._coT)return;b._coT=a.requestAnimationFrame?a.requestAnimationFrame(function(){b._coT=0;j();}):setTimeout(function(){b._coT=0;j();},16);});if(!d(k)&&b._coObs){b._coObs.disconnect();b._coObs=null;}
+return j();}
+a.PORTAL.callouts={LIM:c,clean:d,ways:h,place:g,lay:i};})();

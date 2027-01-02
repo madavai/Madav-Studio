@@ -102,7 +102,7 @@ SCRIPTS = (
 # scripts of the page handed only to a file that holds what asks for them: (id on the page, the parts it holds, what asks)
 ASKED = (
     ("shell-pivot", ("pivot-said-sentences.js", "pivot.js", "pivotdraw.js"), "pv"),       # a pivot table: its rules and its one drawing, the app's and a file's (V22)
-    ("shell-callouts", ("callouts.js",), "co"),       # notes on a chart's marks, a chart then and now, one drawn as art or as a town: only where the page holds one (step VF2, F687)
+    ("shell-callouts", ("callouts-kept-note-notes.js", "callouts.js"), "co"),       # notes on a chart's marks, a chart then and now, one drawn as art or as a town: only where the page holds one (step VF2, F687)
     ("shell-thennow", ("thennow-years-months-may.js", "thennow.js"), "tn"),
     ("shell-figart", ("figart.js",), "mt"),
     ("shell-formulas", ("morefns.js", "morefns-handed.js", "fillfns.js", "fillfns-handed.js"), None),       # the later functions of a formula (step FN3), where a table of the file asks one (PORTAL.formula.later)

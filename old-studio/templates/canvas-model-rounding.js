@@ -74,8 +74,52 @@
     return k;
   }
 
+  // packages/ground-values/src/tabletools-chart-cleaner.ts
+  function chartCleaner(ask) {
+    function namedInks(c) {
+      var o = {};
+      Object.keys(c).slice(0, 60).forEach(function(k) {
+        if (k.length <= 200 && !/[\u0000-\u001f]/.test(k) && k !== "__proto__" && typeof c[k] === "string" && ask.HEX.test(c[k])) o[k] = c[k].toUpperCase();
+      });
+      return o;
+    }
+    function chartPlain(k) {
+      var o = plain(k, 0);
+      ["colors", "pc"].forEach(function(x) {
+        if (ask.isObj(k[x])) o[x] = namedInks(k[x]);
+      });
+      if (ask.isObj(k.hand) && Array.isArray(k.hand["*"])) {
+        o.hand = ask.isObj(o.hand) ? o.hand : {};
+        o.hand["*"] = plain(k.hand["*"], 1);
+      }
+      return o;
+    }
+    function plain(v, d) {
+      if (v === null || typeof v === "boolean") return v;
+      if (typeof v === "number") return isFinite(v) ? v : void 0;
+      if (typeof v === "string") return v.slice(0, 600);
+      if (d >= 6 || typeof v !== "object") return void 0;
+      if (Array.isArray(v)) {
+        var a = [];
+        v.slice(0, 60).forEach(function(x) {
+          x = plain(x, d + 1);
+          if (x !== void 0) a.push(x);
+        });
+        return a;
+      }
+      var o = {};
+      Object.keys(v).slice(0, 60).forEach(function(k) {
+        if (!/^[A-Za-z_$][\w$-]{0,39}$/.test(k) || k === "__proto__" || k === "constructor" || k === "prototype") return;
+        var x = plain(v[k], d + 1);
+        if (x !== void 0) o[k] = x;
+      });
+      return o;
+    }
+    return { chartPlain: chartPlain, plain: plain };
+  }
+
   // apps/bridge/src/carried/canvas-model-rounding.ts
-  var names = { cutCanvasModelRounding: { fixed: fixed, int: int, n: n } };
+  var names = { cutCanvasModelRounding: { chartCleaner: chartCleaner, fixed: fixed, int: int, n: n } };
 
   // apps/bridge/src/the-bridge.ts
   carry(typeof window !== "undefined" ? window.PORTAL = window.PORTAL || {} : globalThis.PORTAL = globalThis.PORTAL || {}, names, { "from": "apps/bridge/src/carried/canvas-model-rounding.ts", "carried": ["cutCanvasModelRounding"], "dropped": [], "where": [] });
