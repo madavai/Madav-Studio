@@ -48,7 +48,7 @@ The chain of sessions: the seventh is at depth 6 of 8, its workers at 7. The eig
   Its plan was accepted at 15:10 UTC: the row whole, one text with the store held as for the emblem's rule; stop at 6,368.5 KB.
   The third, row 7 (`ingest.js`, it changes the mark of the rules), by a NEW worker on `-3` with `claude-fable-5-2`, after the second is merged.
 - Step 55, the second and last move of Links (`chapters.js`, `viewlink.js`; both cut by hand): brief `docs/briefs/055-links-move-2-of-2.md`, branch `claude/step-55-links-move-2-of-2`. `viewlink.js` changes the print of the code once more.
-  The form of a link is a promise: one made by either build opens the same in the other. Worker `session_01R7sWUJgPnJuiGfmx3b92TQ` since 15:46 UTC; it sends its plan first.
+  The form of a link is a promise: one made by either build opens the same in the other. Worker `session_01R7sWUJgPnJuiGfmx3b92TQ` since 15:46 UTC; plan accepted 15:56: both rows in part, one made script in `shell-chapters`; the print goes to about `2c444a0a4c`; stop at 6,370.5 KB.
 
 ## What comes next
 
