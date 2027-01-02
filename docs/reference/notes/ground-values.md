@@ -245,3 +245,45 @@ Only what is new beside the three above. Row 7 has a worker of its own.
 | A made script for newer words (`apps/bridge/test/what-a-browser-needs.test.ts` 37) | The `#x` of the rule's pattern taken for what it is |
 
 - **Right, and holding less**: `test_filefoot.py` 71 (no word of the old foot in `filelook.js`): the made script and the part's file beside it. `check-filelook.mjs` 13 (no page, no screen, no store) is whole with its line 10.
+
+## Move 2 of 4 (step 59), its third pull request: row 7, a record as it goes on
+
+Only what is new beside the four above. The last row of the step.
+
+### What moved, and what stays
+
+| Row | Moved, by hand | Stays in the old folder, and why | Goes with |
+|---|---|---|---|
+| **7**, `ingest.js`, a record: a newer file, rows added, a kind changed, another table of its sheet counted | Whole (`recordNewerFile`): 46 names, the three stretches | One line that runs while the script loads (`JOBS.counted = …`: it sets the reader's own job), the line that makes the set, and `PORTAL.ingest`, which hangs the same names | What is left of `ingest.js` has no step yet: the shell's first move that takes `shell/documents.js`, its asker |
+
+- It joined `ingest-file-plain-values.js`, in the tag `shell-ingest`, before `ingest.js`: no script file, no name that begins with `cut`, no thin line. That carried file brings from three parts now. 1.57 KB more before the first screen.
+- **The mark of the rules changed once**, for both scripts are among its ten names. The print of the code did not.
+- The program reads the row as the whole old file: it was never run without `--dry`. The bridge carried the piece at the first `--write`, for the made script's name was on its list already.
+
+### The knot with the reader, untied from the reader's side
+
+- The record asks 53 rules of the reader, and the reader asks five of the record (`pgBare`, `pgFile`, `pgOthers`, `pgKept`, `figForm`). `ingest-tables.ts` asks its five as `ask.pgBare(…)`, when a rule runs.
+  So the old line makes the reader first, over one object (`var ASK = { … }, READS = …fileReader(ASK)`), makes the record with the reader's rules, and puts the five into `ASK` a line later. Nothing reads a file between.
+- **So the record takes every rule of the reader once, as it is made** (`var has = ask.has, …`), and its body is the old text: no `ask.` before 300 names, and no call more. `ground-reading` was not changed by a letter.
+- The page is four questions, asked where the old lines asked `PORTAL`: `sources()`, `names()`, `cells()`, `signs()`. Each gives the page's own object, not a copy by name: `S.figWords(…)` and `NM.one(…)` are called on them, and a copy would change what `this` is there.
+- `typeof PORTAL !== "undefined"` stood at eight of those lines and was always true: the script's own line 14 asks `PORTAL` before.
+
+### What the next one has to know
+
+- **A brief's count of a name counts its notes too**: `PORTAL` "at eleven lines" was nine in code, `window` "at two" none. Count with a reader of the script, not with a search.
+- **Two days**: `new Date((n - 25569) * 86400000)` became `new Date(Date.UTC(1970, 0, 1) + (n - 25569) * 86400000)`, the form `test/values-alone.test.ts` lets pass. A test holds the same millisecond from the year 1735 to far past what a date can say, and the old lines of `pgSwapped` stand in the test beside the new.
+- **Strict, where the old script was loose**: one rule writes into the record it is handed, `pgNoted`. Every other rule was asked with all it is handed frozen and answers the same.
+  Who asks `pgNoted` with a record of somebody else's: `perLaid` in `sources.js`, which is loose itself and writes into that record first; its two askers stand in the shell's strict script and write into the record before they ask.
+- **A test of this part may make the reader by its path** (`../../ground-reading/src/index.ts`, in `test/record-page.ts` alone): `src/` brings in nothing, and the guard of the tiers passes. The record cannot be asked without a reader.
+- **`packages/ground-reading/test/the-page.ts` makes the old script with the reader alone**: it needs the record's maker beside it since this move, or 16 of that part's tests stop as `ingest.js` loads. Its 59 tests then hold the record by the old answers of 1,200 lives too.
+- **In a browser, `PORTAL.shell.pages.make` loads the page anew**, and an example's own list is written a moment after the first start: wait until nothing has loaded for five seconds before and after each act, or the source made is not on the list.
+
+### Which old checks need what
+
+| It loads or reads | It needs |
+|---|---|
+| The reader made from the parts' own lines (`tools/sourcekit.mjs` 5, `reader(ROOT)`: `check-headfigs`, `-headrow`, `-kindpressed`, `-misread`, `-nextfile`, `-printed`, `-twotables`) | The record's file in its list, and `recordNewerFile` on the name it hangs |
+| A moved line in the text of `ingest.js` (`tests/test_kindstay.py` 28 and 31, `tests/test_kinds.py` 26 and 28) | The part's file beside it; `pgRekind`'s first line as it is written with its types |
+| The old script made with the reader alone (`packages/ground-reading/test/the-page.ts` 25 and 32) | `recordNewerFile` beside `fileReader` |
+
+- No check that loads both scripts of the page needed a line: 169 of the 176 old programs are right as they are.

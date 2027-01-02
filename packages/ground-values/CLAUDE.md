@@ -18,6 +18,9 @@ What this part does: what is kept is values, cleaned by one rule. Values in, val
   The rules that use each of the five stand in `ground-counting`, in the same made script. A filter's and a rule's cleaner asks them back: the old line hands over one object and puts `ends`, or the lists, the limits and `span`, into it as soon as they are there.
 - The home's band as the editing screen holds it (`src/hero-band-kept.ts`, `bandGround`): its ground made of what is kept. The way back, and another tab's band, stay with the editing screen.
 - A table of typed cells (`src/grid-pasted-text-split.ts`, `typedCells`): pasted text split into cells, the table grown and cut. Made once: it remembers the last paste into an empty table until the sheet says it is done (`pasted`).
+- A record of a file as it goes on (`src/ingest-record-newer-file.ts`, `recordNewerFile`): a newer file under the source's keys, rows added, a column's kind changed, another table of its sheet counted, a column averaged by an act on its form.
+  It asks 53 rules of the reader (`ground-reading`), each taken once as the set is made, and the reader asks five of it: the old line hands the reader one object and puts the five in when they are there. The page's sources, names, cells
+  and signs of money are four questions, asked when a rule runs. Made once: it remembers which newer file it met (`MET`). Its test makes the reader from `ground-reading` by its path; `src/` brings nothing in.
 - Other parts use it only through `src/index.ts`, its front door.
 - It is the ground (tier 3). It uses the types of `ground-figures` and no other part: the sheet, counting, words and keeping all ask the cleaners, and two parts may not use each other.
 - It names no page, store, database, network, clock or chance (`test/values-alone.test.ts`). What a cleaner needs of others is handed in (`ask`), by name, and asked when the rule runs.
@@ -25,6 +28,7 @@ What this part does: what is kept is values, cleaned by one rule. Values in, val
 - A thing cleaned once more stays as it is; a test holds it on the kept questions of every cleaner. One case is otherwise, as in the old lines: a board's name or a note cut right behind a blank loses that blank the next time; so does a text of a description.
 - No colour and no currency's sign stands in a file of this part: a test makes one from its number.
 - The made script `cells-table-rules.js` holds the table's cleaners and is one of the files of the mark of the rules: a change of `src/cells-cleaners.ts` works every kept source out anew, once, as it is opened. No other piece goes into that script.
+- The made script `ingest-file-plain-values.js` holds the record's rules and is a file of the mark of the rules too: a change of `src/ingest-record-newer-file.ts`, a note aside, works every kept source out anew, once.
 
 What never changes:
 
@@ -44,5 +48,7 @@ What never changes:
 - **A drawing**: 2,200,000 letters (8,000,000 for a kept one), 40 deep, 20,000 elements, 200 attributes an element, 200,000 letters a value; the elements and attributes of its lists and no other; an address names a part of the drawing alone; every id begins with `emb-`.
 - **A logo**: 8 times 1,048,576 letters, 200 attributes an element, a picture inside a picture read to `deep > 3`, a record eight deep and never under `raw`; the elements and attributes of its two lists and no other;
   an address names a part of the drawing or carries a picture or a font inside itself; its two sentences, letter by letter. The made script `filelook-logo-cleaner.js` stands in every downloaded file.
+- **A record**: the last six tables that are away are remembered (`KNEW`); what is carried to a newer file is the list `PG_CARRY`, what belongs to a reading `READING` with `CHOSEN`, and of a look `tot` and `per`;
+  a day's number counts from the end of 1899, and a day and a month the other way round are told only where every day of the source stands on one day of the month. A made script is strict: `pgNoted` stops on a record it may not write into.
 
 Its checks: `node --test "packages/ground-values/test/*.test.ts"`. `packages/ground-sheet/test/cells-cleaners.test.ts` asks the same cleaners through the sheet's rules.
