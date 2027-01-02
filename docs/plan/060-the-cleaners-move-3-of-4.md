@@ -12,9 +12,8 @@ One small move for "Values and their cleaners" (`packages/ground-values`): 3 pie
 
 The move list:
 
-1. Take `old-studio/templates/pivot.for-ground-values.js`: what is kept, cleaned, an older pivot read. Step 41 cut it out of `pivot.js` (lines 57-123, 420-447 of that file as it was read).
+1. Take `old-studio/templates/pivot.js`: what is left of it for this part, what is kept, cleaned, an older pivot read. Step 41 left it there and made no file of its own for it (lines 32-126 of that file as it stands on 2 January 2027).
    Put into `packages/ground-values/src/pivot-kept-cleaned-older.ts`.
-   This file changed after it was read: find the stretch by what it does, not by the line numbers.
 2. Take `old-studio/templates/views/lib/widgets/sviews.js`, lines 85-110 (about 26 lines): a tile as it shows and where tiles stood, cleaned.
    Put into `packages/ground-values/src/sviews-tile-shows-where.ts`.
 3. Take `old-studio/templates/views/lib/widgets/sviews.js`, lines 27-46 (about 20 lines): names of views and a filter cleaned.
