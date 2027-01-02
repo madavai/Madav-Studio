@@ -291,7 +291,7 @@ Only what is new beside the two moves above. One row, 23 lines of `views/sheet.j
 
 ### What the next one has to know
 
-- **Whoever lets the lines of a page read something new beside the rows adds it to `linesOf` in the same step.** Nothing else turns red: the figures are then simply old. The test "one thing changed is another name" has a line for each thing that is in the name today, 34 of them.
+- **Whoever lets the lines of a page read something new beside the rows adds it to `linesOf` in the same step.** Nothing else turns red: the figures are then simply old. The test "one thing changed is another name" has a line for each thing that is in the name today, 35 of them.
 - **`views/sheet.js` has 155 lines now**, 17 fewer. For step 109 (its rows as a spreadsheet, `linesFile`): lines 45-62. For step 139: `after` is lines 19-20, and `NAMED`, which makes this piece, lines 15-18. When the rest moves, `desc` and `drawn` can be handed the made set.
 - **The made script holds two parts' pieces under one name.** It goes when `sheet.js` asks for neither.
 - **For step 53**: nothing here waits for it. `mark` is this part's own store, and `part` its own `sourceParts`; both are still asked by their old names, for the page has one of each, already made.
@@ -314,3 +314,9 @@ Only what is new beside the two moves above. One row, 23 lines of `views/sheet.j
 - **Right, and holding less until the part's file is read beside step 40's**: `test_behind` 52, `test_dashreads` 209, `test_drive` 92, `test_pagetools` 16 and 25, `test_portal` 142, `check-figures` 41, and `check-judge` 375, which reads the folder `views/` and not `views/lib/`. Each was shown what it forbids, in the old lines, in the moved ones, and there with its line.
 - `check-namesdoors` 75 names the made script itself and needs nothing. `check-divided` 139 cuts `linked` out as before.
 - `test_pictures` counts who asks the one opener of the database. This piece asks none, it asks the kept answers, and `test_core_engine` looks in every script for one opened by itself. So it needs no line.
+
+### The time it took
+
+An hour and a half in one session, 1 and 2 January 2027, by its clock. The cut was made and measured in a copy outside the project while the plan was being written, so it stood in the project, pushed, nine minutes after the session began. The tests took six minutes more, the proof in a browser and the search of the older checks twenty.
+The rest was waiting: two rounds of 180 old programs, three of them alone, and `test_budgets` (11 minutes). What would have been quicker: both rounds with two programs at once from the start.
+**Times of two builds are compared on a quiet machine alone**: beside the rounds the large dashboard looked 200 ms later than `main`'s; with nothing beside it, 1,158 ms against 1,174, the middle of 12 openings each.
