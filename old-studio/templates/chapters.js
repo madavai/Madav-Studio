@@ -4,38 +4,19 @@
 // were. One code for a slide and a dashboard (observation 274): PORTAL.farNode asks the one rule PORTAL.chead.parts, which asks the row
 // `chap` of the core engine's table (Settings > Admin Control); off, the chart is as before.
 //
-// The pure rule:
-//   view(kpi, lens, alone) -> { months, F } | null   the view a chart shows, as a page's saved filters are kept: a chart that keeps to
-//                        its own filters (`alone`, the engine's own answer, `apart`: step OF1) gives those of its description (`f`: a
-//                        grouping -> its members' names, `month` -> month keys); one that does not, the view it stands in (`lens.get()`),
-//                        else nothing (the page as it stands)
-//   on(where)         -> whether "See the detail" stands on that surface ("slide" | "dash"): the row `chap` of the core engine's table
+// The pure rules, view(kpi, lens, alone) and on(where), stand in packages/ground-links/src/chapters-view-chart-shows.ts and come with
+// chapters-view-shown-linked.js, right before this in the same script: this file makes them and hands in what they ask of the page.
 // The going (the one impure part): go({ from, view, back, name }) opens the page (PORTAL.farGo), lays the view on it through its own
 // filter rule (PORTAL.saved.board[from].set; a page not drawn yet takes it as it first draws, `first`), and shows the Back pill;
 // back() lays the page's filters as they were and returns. Nothing is kept: a chapter lasts as long as the visit to its page.
-// tools/check-chapters.mjs runs the pure rule in Node.
 (function () {
   "use strict";
   var G = typeof window !== "undefined" ? window : globalThis;
   G.PORTAL = G.PORTAL || {};
-  var NAME = /^[A-Za-z0-9_.:-]{1,80}$/;
-  function list(a) { return Array.isArray(a) ? a.filter(function (x) { return x != null && x !== ""; }).map(String).slice(0, 200) : []; }
-  function fOf(f) { var SV = G.PORTAL.sviews; if (SV && SV.fOf) return SV.fOf(f); if (!f) return null; var F = {}, n = 0; Object.keys(f.F || {}).forEach(function (k) { var l = list(f.F[k]); if (l.length) { F[k] = l; n++; } }); var ms = list(f.months); return n || ms.length ? { months: ms, F: F } : null; }
-  function view(kpi, lens, alone) {
-    var f = kpi && typeof kpi === "object" && kpi.f && typeof kpi.f === "object" && !Array.isArray(kpi.f) ? kpi.f : null, out = { months: [], F: {} }, n = 0;
-    if (f) Object.keys(f).forEach(function (k) { var R9 = G.PORTAL.filters, l = R9 && R9.rule(f[k]) ? f[k] : list(f[k]); if ((Array.isArray(l) && !l.length) || !NAME.test(k)) return; n++; if (k === "month" && Array.isArray(l)) out.months = l; else out.F[k] = l; });
-    if (n && alone) return fOf(out);
-    var got = null; try { got = lens && typeof lens.get === "function" ? lens.get() : null; } catch (e) { got = null; }
-    if (n && got) {      // one that does not stand apart: the view it stands under, its own filters in its place where both name a column (step FL1b)
-      if (!out.months.length && !out.F.month) { out.months = got.months || []; if (got.F && got.F.month) out.F.month = got.F.month; }
-      Object.keys(got.F || {}).forEach(function (k) { if (k !== "month" && !out.F[k]) out.F[k] = got.F[k]; });
-    }
-    return fOf(n ? out : got);
-  }
-  // whether a chart far from its page says "See the detail" on that surface (`where`: "slide" or "dash"): the row `chap` of the core
-  // engine's table (Settings > Admin Control); where the core engine is not there, on
-  function on(where) { var C = G.PORTAL.core; return !C || !C.tab || !C.row("chap") ? true : C.allowed("chap", C.surface(where)); }
-  var R = { view: view, on: on };
+  var V = G.PORTAL.cutChaptersViewShownLinked.chartViews({
+    fOf: function () { var SV = G.PORTAL.sviews; return SV && SV.fOf; }, rule: function (v) { var R9 = G.PORTAL.filters; return R9 && R9.rule(v); },
+    core: function () { var C = G.PORTAL.core; return C && C.tab ? { row: C.row, allowed: C.allowed, surface: C.surface } : null; } });
+  var R = { view: V.view, on: V.on };
   if (typeof document === "undefined") { G.PORTAL.chapters = R; return; }
 
   // ---- the going
