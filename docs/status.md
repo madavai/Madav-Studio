@@ -14,8 +14,8 @@ It is for agents. The owner reads his own page, which takes "In one line" and "W
 ## In one line
 
 Stage 3, the ground is drawn out, is being built: 31 of its 35 moves are Done in the plan; one more is partly in.
-  The newest are the first part of step 59, the second move of the cleaners (pull request 196), and step 53, the last move of Keeping (pull request 197): backup and restore, earlier versions and a person's own work between devices are in the new project. Nothing a person sees has changed.
-The page weighs 6,366 KB before the first screen, under its limit of 6,430 KB. The full walk of 1 January did not pass, for two checks of its own that are behind and no fault of the app.
+  The newest is the logo's cleaner of step 59 (pull request 201): the rule for what an uploaded logo may bring into the page is in the new project, one text with the server's copy as before. Nothing a person sees has changed.
+The page weighs 6,368 KB before the first screen, under its limit of 6,430 KB. The full walk of 1 January did not pass, for two checks of its own that are behind and no fault of the app.
 
 ## Which build
 
@@ -36,18 +36,16 @@ The chain of sessions: the seventh is at depth 6 of 8, its workers at 7. The eig
   The parts: `packages/ground-figures`, `ground-words`, `ground-counting`, `ground-sheet`, `ground-switchboard`, `ground-formulas`, `ground-reading`, `ground-keeping`, `ground-access`, `ground-links`, `ground-values`, `ground-door`. Their notes: `docs/reference/notes/`.
 - Beside the moves: the program of a move (step 300), strict made scripts (302), the rows that stayed and the helpers' counts on the owner's page (305, 307), the list of checks that hold less (306), 40 of them made whole (309), the made scripts shortened again (310, pull request 136, `a58b2f0`).
 - What each pull request of 31 December was, word for word as this page held it: `docs/history/handover-the-move-2026-12-31-fifth.md`.
-- On `main` now: `beforeAppKB` 6,366.3 of 6,430; 92 `cut` names, 79 thin lines (the owner's page says 68 until step 320 mends its count); 119 script files of 120 (a way to take one back: the first move of Formulas, "Tried"); one nudge of a slide 29,773 of 30,000; a scroll through data 83,392.
+- On `main` now: `beforeAppKB` 6,367.9 of 6,430; 93 `cut` names, 79 thin lines (the owner's page says 68 until step 320 mends its count); 119 script files of 120 (a way to take one back: the first move of Formulas, "Tried"); one nudge of a slide 29,773 of 30,000; a scroll through data 83,392.
 
 ## Running
 
-`main` is at `8077d76` (pull request 197, Keeping's last move) and the papers after it. Pull requests 201 (row 3 of step 59) and 202 (step 55) are open and under review. Two workers and two reviewers run: row 3 of step 59 (`claude-fable-5-2` at `medium`) and step 55 (`claude-opus-5-6` at `xhigh`).
+`main` is at `de9852c` (pull request 201, the logo's cleaner) and the papers after it. Pull request 202 (step 55) is open and under review. Two workers and one reviewer run.
 
 - Step 59, the second move of the cleaners (ten rows into `packages/ground-values`), in THREE pull requests: brief `docs/briefs/059-the-cleaners-move-2-of-4.md`, branch `claude/step-59-the-cleaners-move-2-of-4`.
   The first, 196 (rows 1, 2 in part, 4, 5, 6, 8, 9 and 10), merged on 2 January, 15:00 UTC as `291c948`, signed for that part alone; the print of the code went from `81a52c7bfa` to `1a8281d1cc`.
-  The second, row 3 (`filelook.js`, the logo's cleaner, a safety door; its twin stands in the server's `store.js`): NEW worker `session_01R7sWUKp5vC4FaKxBbuRKU2` since 15:00 UTC on `-2`, `claude-fable-5-2` at `medium`.
-  Its plan was accepted at 15:10 UTC: the row whole, one text with the store held as for the emblem's rule.
-  Built 16:37 UTC as pull request 201, head `3f93203`: 6,367.87 KB, 93 `cut` names, neither mark changes; 8 lines in 6 older checks and one of the bridge's tests proposed. Reviewer `session_01R7sWUM2zpqciHYJ4sQJe8z` (`claude-fable-5-2`) since 16:38 UTC.
-  The third, row 7 (`ingest.js`, it changes the mark of the rules), by a NEW worker on `-3` with `claude-fable-5-2`, after the second is merged.
+  The second, 201 (row 3, the logo's cleaner, whole), merged on 2 January, 17:52 UTC as `de9852c`, signed for that row alone; the store's copy is untouched and the two stay one text.
+  The third, row 7 (`ingest.js`, about 564 lines; it changes the mark of the rules): NEW worker `session_01R7sWUKYVJBapufH3pg7512` since 17:51 UTC on `-3`, `claude-fable-5-2` at `medium`; it sends its plan first; stop at 6,373 KB.
 - Step 55, the second and last move of Links (`chapters.js`, `viewlink.js`; both cut by hand): brief `docs/briefs/055-links-move-2-of-2.md`, branch `claude/step-55-links-move-2-of-2`. `viewlink.js` changes the print of the code once more.
   The form of a link is a promise: one made by either build opens the same in the other. Worker `session_01R7sWUJgPnJuiGfmx3b92TQ` since 15:46 UTC; built 17:13 UTC as pull request 202, head `b010128`: both rows in part; the print goes from `1a8281d1cc` to `2c444a0a4c`; 6,368.46 KB, 93 `cut` names.
   Two older checks red, one of them this project's own `tools/bridge-held.test.mjs` 103. Reviewer `session_01R7sWUJLJ3x8YwErzwFzcxw` since 17:13 UTC.
@@ -62,14 +60,15 @@ The chain of sessions: the seventh is at depth 6 of 8, its workers at 7. The eig
   Also: the third part of 59 after its second (never two workers in one part); no two open moves that change the same mark or print (55 the print, row 7 of 59 the mark).
   `node tools/plan.mjs --next`. A step is set to Building in the papers, and those merged, BEFORE its worker starts: the start lock reads `main`.
 - **Told to the owner before it merges**: step 55 changes the print of the code once more; row 7 of step 59 the mark of the rules. Each in its "Merged:" line too.
-- **When the last move of stage 3 is merged** (left: 55, 59's rows 3 and 7, 60, 61): steps 312, 317 and 320 by one worker and one reviewer; step 327 and step 338 each by a worker and a reviewer of its own
+- **When the last move of stage 3 is merged** (left: 55, 59's row 7, 60, 61): steps 312, 317 and 320 by one worker and one reviewer; step 327 and step 338 each by a worker and a reviewer of its own
   (338 with `claude-fable-5-2`, and only with the two facts from Madav's side; its way in is NOT in the papers, the repository is public: it stands in the seventh coordinator's session, the reviewer's messages of 13:13 and 13:17 UTC; the same holds for step 346, the reviewer's message of 16:46 UTC).
   Then the stage's full walk; the forecast (step 308); the Studio's link renewed; stage 4 read back to the owner, with his question on the home of `endless.js`.
-- **The page's weight** grows by about 1.7 KB a move: 6,366.3 KB on `main`, of 6,430; five pieces are left in stage 3, so about 6,375 at its end. If the moves left would pass it, stop and tell the owner first: a shortening step as step 310 was.
+- **The page's weight** grows by about 1.7 KB a move: 6,367.9 KB on `main`, of 6,430; with step 55 about 6,370; row 7 of step 59 is large: its worker stops at 6,373. If the moves left would pass it, stop and tell the owner first: a shortening step as step 310 was.
 - **No full walk has run on**: steps 49 to 52, 56, 53, 54, 58, 62, 63, and what is merged of 59 (the walk of 1 January ran on `1c58899`, 21 moves in). The stage's own walk covers them.
 - **For the plan**: row 6 of step 79 still names `sketch.for-object-chart.js`, never made. No step has a row yet for: the rest of `pictures.js` (reads and draws a picture); what is left of `brand.js` for the shell (the company's names, words and colours, the object on the shared name;
   `isObj` and the three `keptRules` lines, left by step 58);
   the 19 lines of `deckread.js` that make the reader (step 105 takes two of its three askers). Row 3 of step 107 and row 7 of step 58 were put right on 1 January (`brand.js` itself, today's lines).
+- **For the emblem's rule** (step 58): its one-text test has the gap the logo's had (words that only look like a type note); hold its pattern to the language's reading too, with step 346 or 336. The store's note still names `templates/filelook.js`: with step 148.
 - **Rows that name a file never made**, with today's lines: row 6 of step 102 (`versions.js` 29-47), row 6 of 134 (`workspace.js` 171-219), row 5 of 137 (`shell/mine.js` 27-148), row 7 of 143 (`workspace.js` 53-165).
 - **When a brief is written**: where a step's row names a file for another part's stretch (`*.for-*.js`) that was never made, the row is put right first, in the form `Take \`<the old file>\`: what is left of it, ...` (`node --test tools/move.test.mjs` holds the form).
   Done for `ingest.js` on step 48 too, with today's lines. Open for it: row 9 of step 50 and the cleaners' row still name `ingest.for-ground-keeping.js` and `ingest.for-ground-values.js`, never made.
@@ -120,7 +119,7 @@ Handed over by `session_01R7sWUM1cUyQGuyP3sUPacT`. What this page held before: `
 
 ### Faults found since the last handover
 
-- In the product, none that the move caused. Old faults written as steps for after the move: steps 313 to 316, 318, 319, 321 to 326, 328, 330, 332 to 337, 339 to 346.
+- In the product, none that the move caused. Old faults written as steps for after the move: steps 313 to 316, 318, 319, 321 to 326, 328, 330, 332 to 337, 339 to 350.
   Placed by the owner: step 317, step 327 and step 338 (decision 101) at the end of stage 3, steps 323 and 331 (decision 102) after the whole move.
 - In the move's own tools: the count of thin lines (step 320, the owner's page says 68 where 79 is true); the guard of older checks does not see a changed check program in `old-studio/tools/` (step 329);
   on a busy machine `main` itself counts up to 29,909 calls for a nudge of a slide, of 30,000 (a timer falls into the step; quiet it is 29,773).

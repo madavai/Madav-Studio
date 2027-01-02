@@ -87,7 +87,8 @@ None.
 - What is left of `collect.js` goes with step 131; of `grid.js` with step 77. They are no rows.
 - What is left of `filters.js`, `handle.js`, `judge.js`, `masters.js` and `newer.js`, no rows either: only the lines that put the halves together, ask the page and hang the name. No step takes them yet:
   `filters.js` with the later move of the filter tool, `handle.js` with the chart's forms, `judge.js`, `masters.js` and `newer.js` each with the step that builds its screen.
-- Rows 3 and 7, whole for now: the second and the third pull request.
+- None of row 3: it moved whole. What is left of `filelook.js` goes with step 111 (Hand on).
+- Row 7, whole for now: the third pull request.
 
 ### Turned down, and why
 
@@ -110,3 +111,10 @@ None.
   A downloaded dashboard 147 bytes more, a presentation 2,102; both opened and worked. Six blocks of the walk green. 6,364.60 KB before the first screen; 119 script files, 92 `cut` names; a nudge 29,773, Undo 28,388, a scroll 83,392; the mark of the rules is `main`'s.
   Older checks: 29 files, all "check behind", six lines the reviewer's own; none holds less with them. A word in a NOTE of a part's file is also missed by `test_sendto`, `test_doors` and, for the band's lines, `test_frame`.
   The old faults shown are steps 344 and 345. Not tried: the full walk; the pressed points; marks on a slide by two builds in turn; a backup restored; `judge`, `masters` and `newer` outside Node, for no page reads them.
+- 2 January 2027, the reviewer of pull request 201 (`session_01R7sWUM2zpqciHYJ4sQJe8z`, `claude-fable-5-2`), who did not build it: **step 59 signed for row 3, the logo's cleaner**, on `fa8eb07`; merged as `de9852c`. Row 7 is not in it.
+  One text: `old-studio/functions/` is `main`'s byte for byte, and the part's file with its 40 type notes off is the store's text letter for letter. The promise is as firm as before: every fault that turned a check red on `main` turns it red here;
+  a gap in the first head (words that only look like a type note) is closed by the reviewer's own test, which holds the pattern to the language's own reading of a type.
+  Old beside new beside the store, a hostile corpus of its own: 1,000,000 questions put to both built scripts and the store's text, none differs. In a real browser 31,268 cleaned drawings, each shown three ways: nothing ran, nothing was asked.
+  One old class of drawing is asked of elsewhere when laid into a page or opened alone, never as a picture: step 346, the same on `main` and in the store; the emblem's rule does not have it.
+  By hand in Settings, the two builds in turn, both orders, twelve times: the same logo, record and words. Both downloaded files opened: a dashboard 1,592 bytes more, a presentation 1,608; the `.pptx` of the two builds is one file.
+  Both marks are `main`'s; 119 script files, 93 `cut` names; 6,367.87 KB. Older checks: nine places in six files, all "check behind"; none holds less. The old faults shown: steps 346 to 350. Not tried: the full walk; another browser; a real store.
