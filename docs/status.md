@@ -53,6 +53,7 @@ The chain of sessions: the seventh is at depth 6 of 8, its workers at 7. The eig
 ## What comes next
 
 - **Every new coordinator reads `docs/reference/how-the-move-goes.md` first**: "The owner's rules for the move" and "What every coordinator of the move does". Then "Project rules" in `CLAUDE.md`, and decisions 82 to 100 in `docs/decisions.md`.
+- **Which model** (decision 103, the owner on 2 January): `claude-fable-5-2` at `medium` for the complex pieces, worker and reviewer: row 3 and row 7 of step 59, step 338; `claude-opus-5-6` at `xhigh` for the others. The brief or the start says which and why.
 - **How many workers at once** is the coordinator's to decide, up to five, whenever it is safe (decision 94): no move before the one it waits for is merged, no two workers in the same files. `CLAUDE.md` is not changed, for decision 89 neither: "Do not change anything in CLAUDE.md."
 - **What waits for what**: 55 is free since 54 is Done, but it changes the print of the code as row 5 of 59 does: it waits for that pull request;
   its brief is written (`docs/briefs/055-links-move-2-of-2.md`), its rows stay as they are (both are cut by hand); 59 and 62 are being built; 60 and 61 after 59; the second and third parts of 59 after its first (never two workers in one part).
@@ -112,7 +113,7 @@ Handed over by `session_01R7sWUM1cUyQGuyP3sUPacT`. What this page held before: `
 ### Faults found since the last handover
 
 - In the product, none that the move caused. Old faults written as steps for after the move: steps 313 to 316, 318, 319, 321 to 326, 328, 330, 332 to 337, 339 to 343.
-  Placed by the owner: step 317, step 327 and step 338 (decision 101) at the end of stage 3, step 323 after the whole move. To be asked of him: step 331, where work is lost.
+  Placed by the owner: step 317, step 327 and step 338 (decision 101) at the end of stage 3, steps 323 and 331 (decision 102) after the whole move.
 - In the move's own tools: the count of thin lines (step 320, the owner's page says 68 where 79 is true); the guard of older checks does not see a changed check program in `old-studio/tools/` (step 329);
   on a busy machine `main` itself counts up to 29,909 calls for a nudge of a slide, of 30,000 (a timer falls into the step; quiet it is 29,773).
 - The sixth coordinator's own: it told a worker to build a second pull request on a second branch, which the lock refuses (about half an hour lost; the rule stands in `how-the-move-goes.md`);
@@ -122,14 +123,6 @@ Handed over by `session_01R7sWUM1cUyQGuyP3sUPacT`. What this page held before: `
 ## Waiting for the owner
 
 - Before step 338 is built (end of stage 3, decision 101), two facts from Madav's side: does Madav already forbid other pages to hold a product; and what is the address of the page that holds a product, and is it always the same?
-
-### When is the slide lost in a private window mended (step 331)?
-
-In a private window, where the browser gives no database, a slide deleted in one tab and changed in the other is said to be kept, but it is gone, also after opening again. Work is lost. Rare; old, on `main` too.
-  Asked on 2 January, 04:28 UTC, in words and with the two buttons under the message; no selectable prompt was answered. Ask it as one when he next writes.
-
-- **At the end of stage 3, with step 327** (recommended). For: work is lost, so it should not wait for weeks. Against: one more small mend before the stage's walk; the product changes during the move.
-- **After the whole move**. For: your rule for faults found on the way. Against: the loss stays possible for weeks.
 
 ## Questions waiting for their step
 
