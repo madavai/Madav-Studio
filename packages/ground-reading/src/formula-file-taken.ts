@@ -24,7 +24,7 @@
 //   o.run(a, b)   -> the names of the sheets from a to b in the workbook's order, null where they are not two of its sheets
 // A name is read as what it stands for; a table's column (tblPeople[Salary], [@Salary], tblPeople[[#Totals],[Salary]]) as the cells it names; a cell or an area of another sheet as that tab's
 // ('#id'!B2), a run of sheets (Jan:Jun!B6) as one term a sheet. A sheet that is no tab here, another file, and a tab that reads this one already keep the file's figure.
-// It has no reader of a formula of its own: the one engine's are handed in (`TakenAsk`), and so are the links' (a term that names another sheet), which stand in the old formula.js until they move.
+// It has no reader of a formula of its own: the one engine's are handed in (`TakenAsk`), and so are the links' (a term that names another sheet), which stand in `ground-links`.
 
 type Loose = any;
 type Tree = Record<string, any>;                                      // a formula, or a part of one, as the engine reads it

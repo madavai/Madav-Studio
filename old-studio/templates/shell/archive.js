@@ -333,20 +333,15 @@
   // page's arrangement (portal.widgets). The shell only lists them for a slide's Link component ("bm-<id>") and opens one: its
   // page afresh with that state, the same way a page opens with its starred view. Bookmarks kept before (portal.bookmarks) are
   // handed to their page's engine, which keeps each as a view under the same id. Not in a downloaded file.
-  var BM_KEY = "portal.bookmarks", BM_GO = "portal.bm-go", bms = [], bmPend = null, BM_ID = /^[a-z0-9]{4,12}$/;
-  try { bms = (JSON.parse(FILE ? "[]" : localStorage.getItem(BM_KEY) || "[]") || []).filter(function (b) { return b && BM_ID.test(String(b.id)) && typeof b.name === "string" && typeof b.at === "string" && b.at.charAt(0) === "#"; }).slice(0, 60); } catch (e) { bms = []; }
-  try { bmPend = JSON.parse(sessionStorage.getItem(BM_GO) || "null"); sessionStorage.removeItem(BM_GO); if (bmPend && (typeof bmPend !== "object" || bmPend.at !== location.hash)) bmPend = null; } catch (e) { bmPend = null; }
+  // Which count as one, the list, whose view waits and what its page opens with: packages/ground-links/src/archive-saved-view.ts. The stores and the address are asked here
+  var BM_KEY = "portal.bookmarks", BM_GO = "portal.bm-go", bms = [], bmPend = null, BMV = PORTAL.cutShellKeepingRules.savedViews();
+  try { bms = BMV.counted(JSON.parse(FILE ? "[]" : localStorage.getItem(BM_KEY) || "[]") || []); } catch (e) { bms = []; }
+  try { bmPend = JSON.parse(sessionStorage.getItem(BM_GO) || "null"); sessionStorage.removeItem(BM_GO); bmPend = BMV.waiting(bmPend, location.hash); } catch (e) { bmPend = null; }
   function bmPut() { try { localStorage.setItem(BM_KEY, JSON.stringify(bms)); } catch (e) {} }
   function bmList() {
     if (FILE) return [];
     var out = [];
-    try {
-      var all = JSON.parse(localStorage.getItem("portal.widgets") || "{}") || {};
-      Object.keys(all).forEach(function (k) {
-        var p = all[k]; if (!p || typeof p !== "object" || !Array.isArray(p.views) || typeof p.at !== "string" || p.at.charAt(0) !== "#") return;
-        p.views.forEach(function (v) { if (v && BM_ID.test(String(v.id))) out.push({ id: v.id, vid: v.id, name: String(v.name || ""), at: p.at, key: String(p.key || ""), page: String(p.page || ""), eng: k, now: v.st ? v.f || null : null, tab: v.st ? v.tab || "" : "" }); });
-      });
-    } catch (e) {}
+    try { BMV.listed(out, JSON.parse(localStorage.getItem("portal.widgets") || "{}") || {}); } catch (e) {}
     return out.concat(bms);
   }
   function bmGo(id) {
@@ -354,12 +349,12 @@
     try { sessionStorage.setItem(BM_GO, JSON.stringify(b)); } catch (e) {}
     location.hash = b.at; location.reload(); return true;
   }
-  window.addEventListener("hashchange", function () { var m = /^#bm-([a-z0-9]{4,12})$/.exec(location.hash || ""); if (m && !bmGo(m[1])) history.back(); });
+  window.addEventListener("hashchange", function () { var id = BMV.named(location.hash || ""); if (id && !bmGo(id)) history.back(); });
   PORTAL.shell.bookmarks = { can: !FILE, list: bmList, go: bmGo,
     legacy: function (eng) { var mine = bms.filter(function (b) { return b.eng === eng; }); if (mine.length) { bms = bms.filter(function (b) { return b.eng !== eng; }); bmPut(); } return mine; },
     // the state a page opens with after a view was chosen from elsewhere: its filters (as saved filters are given) and what its engine keeps
-    filters: function (key) { return bmPend && (bmPend.key === key || bmPend.eng === key) ? bmPend.now || { months: [], F: {} } : null; },
-    engine: function (eng) { return bmPend && bmPend.eng === eng ? { tab: bmPend.tab || "", vid: bmPend.vid || "" } : null; } };
+    filters: function (key) { return BMV.filters(bmPend, key); },
+    engine: function (eng) { return BMV.opens(bmPend, eng); } };
   // ---- keyboard shortcuts and help (the owner ticked "command palette and shortcuts"; the command list went with the search the
   // owner removed on 4 December; the first-visit tour was deleted from the codebase by step CS1, observation 397). "?" opens Help
   // (the shortcuts, and what each tool is for). Not in a downloaded file.

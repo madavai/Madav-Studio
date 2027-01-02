@@ -1,6 +1,6 @@
 # 54. Links: move 1 of 2
 
-- State: Building
+- State: Done
 - When: Next
 - Agreed: 29 December 2026, "yes"
 - Stage: 3. The ground is drawn out
@@ -76,7 +76,11 @@ None.
 ### Rows that stay (2 January 2027, the first of two pull requests: none for the work on checks; read by the reviewer)
 
 - None of rows 1 and 5: both moved whole. Two lines stay in the old files and go with them; they are no rows: in `anywhere.js` the line that takes the eleven names back, with step 111; in `sources.js` the lines that make the set and take its 38 names back, with step 136.
-- Rows 2, 3 and 4, whole for now: the second pull request of this step.
+- Row 2 (`formula.js`), whole. 47 lines stay in the old file and are no row: they make the engine, the links and the two readers of a file once, as the canvas loads, and hang `PORTAL.formula` name by name.
+  With step 77, which takes `canvas/tables.js`, the old script that asks it as it loads.
+- Row 3 (`shell/archive.js`), in part: the two stores read as the script loads and written, the address set, the fresh start, the listener, the name on `PORTAL.shell`, and the two values they fill. With step 145, the rest of the file.
+- Row 4 (`shell/documents.js`), in part: what the shell holds and does (the count `farT`, which `archive.js` raises too, what was looked up, reading, drawing, saving, the queue, the line that hands the place to the engine),
+  and what is no link (what another tab saved read first, the average of a table's column, the later functions' line). With step 135, the rest of the file.
 
 ### Turned down, and why
 
@@ -100,3 +104,11 @@ None.
   `test_budgets` 12 of 12 on both builds, a nudge 29,773 on both; 6,347.78 to 6,351.08 KB; the mark of the rules is the same; one `cut` name more (86), no script file, no thin line.
   Older checks: 12 files "check behind", two of them red; none holds less, and `check-anywhere` reads the rules for the first time (it was blind before). Carried as it is: an address whose code is longer than 12,000 letters opens nothing (step 330).
   Not done: the full walk, a real phone, another browser.
+- 2 January 2027, the reviewer of pull request 191 (`session_01R7sWULunVfEsZBoujzZuNF`), who did not build it: **step 54 signed for rows 2, 3 and 4**, row 2 whole, rows 3 and 4 in part, on `a653da3`; merged as `d080885`. With it the step is Done.
+  Row 2: types off, 38 of 38 statements are `main`'s word for word; the links hold no second engine. Row 4: 1,342,824 questions old beside new, none differs, nor the order of the calls. Row 3: 43,265 stories, none differs.
+  Written by one build and read by the other, all four orders: sources read by cell, area, column and heading; two of one name; a slide's and a dashboard's table; a row put in; two newer files; a source removed and brought back; saved views.
+  442 things compared: the same but for marks made from the time of day and one case. The mark of the rules changes once, `1715656891` to `1989094b2e` (two of its ten files); the print of the code is `main`'s.
+  The one case: a source that reads a REMOVED source by address keeps its last figure on its dashboard; opened under a new mark it shows `#REF!`, as its sheet says already, and the figure comes back with the source. Every change of the mark does so, on `main` too.
+  Eleven screens the same to the pixel; both downloaded files opened (presentation 1,627 bytes more, dashboard 437). A nudge 29,773 and Undo 28,388 on both; 6,358.52 to 6,360.14 KB; 119 script files, 90 `cut` names.
+  Older checks: 22 places in nine files, all "check behind", two of them the reviewer's own (`test_cells.py` 116, `check-bringin.mjs` 58); none holds less. The part's tests see 19 of 20 faults laid in.
+  The one they miss: nothing, old or new, sees it if a tab's name that stands in two workbooks took the first one; a test of one line, best with step 55. Not tried: the full walk; a real phone; another browser; all 180 check programs.
