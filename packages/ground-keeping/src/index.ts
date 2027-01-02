@@ -11,6 +11,7 @@ export { ideasLookedAt, type IdeaRules, type Looked, type LookedAsk } from './id
 export { browserStore, type ListedStore, type StoreAsk } from './ingest-browser-store-unsaved.ts';
 export { joinRules, type Change, type FilesJoined, type Held, type Mark, type Picture, type Said, type Tabs, type TabsStore } from './join.ts';
 export { leftAsKept, type LeftAsk, type LeftSo } from './leftas-how-dashboard-left.ts';
+export { ownWorkCarried, type Carried, type CarriedRecord, type OwnWorkAsk, type StoreAnswer } from './mine-own-work-carried.ts';
 export { oldBoardMoved, type Moved, type MovedAsk } from './sendto-old-moved.ts';
 export { sharedStore, type SharedAct, type SharedAsk, type TrailLine, type Unsent } from './shared-store.ts';
 export { pageAnswersNamed, type PageAnswers, type PageAnswersAsk, type PageHeads } from './sheet-name-page-answers.ts';
@@ -22,4 +23,7 @@ export { sourceParts, type Cut, type SourceRecord } from './sources-parts.ts';
 export { looksUsedLast, type LookUsed } from './tcards-looks-used-last.ts';
 export { sharedTheme, type FileMeta, type FilePart, type SharedThemeAsk } from './themes-company-theme-shared.ts';
 export { unsavedKept, type Keeper, type KeeperOf, type KeptTyped, type TypedPart, type TypedStore, type UnsavedAsk } from './unsaved-typed-kept.ts';
+export { earlierVersions, type Version, type VersionsAsk, type VersionsStore } from './versions-earlier-kept.ts';
 export { answersKept, printOf, type AnswersAsk } from './views-answers-kept-between.ts';
+export { documentsPutAway, type PutAway, type Shelf, type ShelfAsk } from './workspace-documents-put-away.ts';
+export { workspaceDocument, type Apart, type DocumentAsk, type DocumentPiece, type WorkspaceFolder, type WorkspaceHead, type WorkspaceSections } from './workspace-one-document.ts';
