@@ -231,8 +231,8 @@ Only what is new beside the three above. Row 7 has a worker of its own.
 
 - Types off: the text between the marks is the store's, which was the old script's (`test_doors.py` on `main`).
 - **The kept questions were chosen by breaking one place at a time**, and the breaks then run against the tests as they are written. Of 2,363 places 214 are no program any more; of the 2,149 others 2,086 are seen, none is endless, and 63 were read one by one and change no answer. Each of the 12 functions emptied once turns the tests red.
-- **Made-up drawings reach no limit and few letters of a pattern**: of the first pool (2,539 questions) 536 breaks went unseen. A second pool written for the places left (references, heads of an address, words of a style, tags, boxes, sizes) found 74 questions more, and 40 were written by hand.
-  A fault laid into a limit as the control was not seen by a million of them: take a pattern's letter for the control.
+- **Made-up drawings reach no limit and few letters of a pattern**: of the first pool (2,539 questions) 536 breaks went unseen. A second pool written for the places left (references, heads of an address, words of a style, tags, boxes, sizes) found 74 questions more, and 76 were written by hand, for the places read one by one. 204 are kept.
+  A fault laid into a limit as the control (200 attributes, four deep, eight deep) was not seen by 20,000 of them, a letter of a pattern by a third of them: take a pattern's letter for the control, and hold each limit by a test written by hand.
 - **A name of a list that another rule catches first changes nothing**: `style` in the list of elements, and `script` put on it. For a fault to show a comparison, take a name nothing else catches (`foreignObject`).
 - **What it remembers is told by what it reads**: the test counts the asks of `atob`, and 30 things that are no drawing are asked between, for a memory that takes those in too would lose a drawing and give the same answers.
 
