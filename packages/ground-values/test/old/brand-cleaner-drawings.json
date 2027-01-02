@@ -1,5 +1,7 @@
 {
  "clean": [
+  [["svg id=\"a\">words"],""],
+  [["svg>"],""],
   [["<svg>-->.<!-- x --><g/></svg>"],"<svg><g/></svg>"],
   [["<svg>]]><![CDATA[x]]><g/></svg>"],"<svg><g/></svg>"],
   [["<svg><g/>words"],"<svg><g/></svg>"],
