@@ -57,7 +57,7 @@ class SheetFace(unittest.TestCase):
     def test_the_sheets_drawing_is_read_after_the_shell(self):
         """the sheet is drawn in a file of its own, which the first screen does not wait for: read with the rule that makes it, asked by its page alone, and
         what it shares with the other drawings it asks of them (`PORTAL.grid.kit`)"""
-        shell, sheet, grid = text("templates", "shell.html"), text("templates", "gridsheet.js"), text("templates", "grid.js")
+        shell, sheet, grid = text("templates", "shell.html"), text("templates", "gridsheet.js"), text("..", "packages", "ground-values", "src", "grid-pasted-text-split.ts") + text("templates", "grid-pasted-text-split.js") + text("templates", "grid.js")
         self.assertIn('/*@include sheetface-column-formula-worked.js*/\n/*@include sheetface.js*/\n/*@include gridsheet-french-spanish.js*/\n/*@include gridsheet.js*/\n/*@include tcards-french-spanish-words.js*/\n/*@include tcards.js*/\n/*@include quickbar-sentences-three-languages.js*/\n/*@include quickbar.js*/\n/*@include tguide-sentences-search-words.js*/\n/*@include tguide.js*/\n/*@include unsaved-sheet-typed-changes.js*/\n/*@include unsaved.js*/\n</script>', shell[shell.index('<script id="shell-tcards"'):])
         self.assertEqual(shell.count("/*@include gridsheet.js*/"), 1)
         self.assertIn('<script id="shell-tcards">', shell, "`data-part` is what goes along in a downloaded file: nothing in one draws a sheet (it threw there as it was read)")

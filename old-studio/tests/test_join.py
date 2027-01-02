@@ -41,7 +41,7 @@ class Join(unittest.TestCase):
         self.assertIn("J.pictures(base, mine, theirs)", head, "a slide's screen joins the other tab's work as pictures, by the rule")
         self.assertIn("g.result === was[p[0]]", shell, "a slide is written only where the database holds what this tab takes it to hold")
         self.assertIn('id="shell-join"', text("templates", "shell.html"), "the rule comes with the shell")
-        editor = "".join(text("templates", "editor", n) for n in sorted(os.listdir(os.path.join(ROOT, "templates", "editor"))) if n.endswith(".js"))
+        editor = "".join(text("templates", "editor", n) for n in sorted(os.listdir(os.path.join(ROOT, "templates", "editor"))) if n.endswith(".js")) + text("templates", "editor-tabletools-formula-typed-said.js") + text("..", "packages", "ground-values", "src", "hero-band-kept.ts")
         for word in ("pagehide", "visibilitychange"):
             self.assertNotIn(word, editor, "when the page goes away is heard in one place, templates/unsaved.js")
         self.assertEqual(len(re.findall(r"P\.unsaved\.leaving\(", head)), 1, "the editing screen asks the one hearing, once")

@@ -1285,6 +1285,193 @@
     return { OPS: OPS2, DOS: DOS, LANGS: LANGS, KEY: KEY, MOST: MOST, span: span, heads: heads, blank: blank, more: more, less: less, why: why, keep: keep, draft: draft, drop: drop, move: move, turn: turn, rename: rename, run: run, tryOn: tryOn, line: line2, say: say2, choices: choices, choose: choose, read: read };
   }
 
+  // packages/ground-values/src/judge-rules-cleaned.ts
+  function rulesCleaner(ask) {
+    function has(o, k) {
+      return Object.prototype.hasOwnProperty.call(o, k);
+    }
+    function list(v) {
+      return Array.isArray(v) ? v : [];
+    }
+    function isObj(v) {
+      return !!v && typeof v === "object" && !Array.isArray(v);
+    }
+    function fin(v) {
+      return typeof v === "number" && v === v && v !== Infinity && v !== -Infinity;
+    }
+    function low(v) {
+      return String(v == null ? "" : v).toLowerCase().replace(/\s+/g, " ").trim();
+    }
+    function said2(v) {
+      return String(v == null ? "" : v).replace(/[\u0000-\u001f]/g, " ").replace(/\s+/g, " ").trim();
+    }
+    function val(v, whole2) {
+      return fin(v) ? v : whole2 ? said2(v) : said2(v).slice(0, ask.MOST.text);
+    }
+    function named(v) {
+      var t = said2(v);
+      return t.length > ask.MOST.label ? t : ask.tidy(v);
+    }
+    function texts(v, most, whole2) {
+      var seen = {}, out = [];
+      list(v).forEach(function(x) {
+        x = whole2 ? said2(x) : said2(x).slice(0, ask.MOST.text);
+        var k = "k" + low(x);
+        if (!x || seen[k] || out.length >= (most || ask.MOST.list)) return;
+        seen[k] = 1;
+        out.push(x);
+      });
+      return out;
+    }
+    function cond(c, loose2) {
+      if (!isObj(c) || !has(ask.BY, String(c.op)) || !ask.KEY.test(String(c.col == null ? "" : c.col))) return null;
+      var op = String(c.op), takes = ask.BY[op][2], out = { col: String(c.col), op: op }, a, b, sa, sb;
+      if (c.src != null && c.src !== "") {
+        if (!ask.KEY.test(String(c.src))) return null;
+        out.src = String(c.src);
+      }
+      var to = out.src && c.to != null && ask.KEY.test(String(c.to)) ? String(c.to) : "";
+      if (takes === "src") {
+        if (to) out.to = to;
+        return out.src || loose2 ? out : null;
+      }
+      if (out.src && c.by != null && ask.KEY.test(String(c.by))) out.by = String(c.by);
+      if (to) out.to = to;
+      if (takes === 1) {
+        a = val(c.v, loose2);
+        if (/^(over|under|least|most)$/.test(op) && !fin(a)) a = "";
+        if (/^(before|after)$/.test(op) && !ask.span(a)) a = "";
+        if (a === "" && !loose2) return null;
+        out.v = a;
+      } else if (takes === 2) {
+        a = val(c.v, loose2);
+        b = val(c.v2, loose2);
+        sa = ask.span(a);
+        sb = ask.span(b);
+        if (fin(a) && fin(b)) {
+          out.v = Math.min(a, b);
+          out.v2 = Math.max(a, b);
+        } else if (sa && sb) {
+          out.v = sa[0] <= sb[0] ? a : b;
+          out.v2 = sa[0] <= sb[0] ? b : a;
+        } else if (!loose2) return null;
+        else {
+          out.v = fin(a) || sa ? a : "";
+          out.v2 = fin(b) || sb ? b : "";
+        }
+      } else if (takes === "list") {
+        out.list = loose2 ? texts(c.list, 1e9, true) : texts(c.list);
+        if (!out.list.length && !loose2) return null;
+      }
+      return out;
+    }
+    function tree(w, loose2) {
+      var n2 = 0;
+      function grp(g, deep) {
+        var join = isObj(g) && g.join === "or" ? "or" : "and", of = [];
+        list(isObj(g) ? g.of : null).forEach(function(x) {
+          if (isObj(x) && Array.isArray(x.of)) {
+            var inner = grp(x, deep + 1);
+            if (!inner.of.length) return;
+            if (inner.join === join || inner.of.length === 1 && !loose2) inner.of.forEach(function(y) {
+              of.push(y);
+            });
+            else if (loose2 || deep < 1) of.push(inner);
+          } else if (loose2 || n2 < ask.MOST.conds) {
+            var c = cond(x, loose2);
+            if (c) {
+              of.push(c);
+              n2++;
+            }
+          }
+        });
+        return { join: join, of: of };
+      }
+      if (isObj(w) && !Array.isArray(w.of) && w.op) w = { join: "and", of: [w] };
+      var t = grp(w, 0);
+      if (t.of.length === 1 && t.of[0].of && !loose2) t = t.of[0];
+      return t;
+    }
+    function flat2(t, out) {
+      out = out || [];
+      list(t && t.of).forEach(function(x) {
+        if (x.of) flat2(x, out);
+        else out.push(x);
+      });
+      return out;
+    }
+    function levels(t) {
+      return t && t.of ? 1 + Math.max.apply(null, [0].concat(t.of.map(levels))) : 0;
+    }
+    function rule(r, by) {
+      if (!isObj(r) || !/^u\d{1,6}$/.test(String(r.id))) return null;
+      var when = tree(r.when), then = [], seen = {};
+      list(r.then).forEach(function(x) {
+        if (!isObj(x) || ask.DOS.indexOf(x.do) < 0 || then.length >= ask.MOST.then) return;
+        var to = String(x.to == null ? "" : x.to);
+        if (!has(by, to) || by[to].by !== x.do || seen[to]) return;
+        var out2 = { do: x.do, to: to };
+        if (x.do !== "mark") {
+          out2.v = x.do === "set" ? val(x.v) : said2(x.v).slice(0, ask.MOST.text);
+          if (out2.v === "") return;
+        }
+        seen[to] = 1;
+        then.push(out2);
+      });
+      if (!when.of.length || !then.length) return null;
+      var out = { id: String(r.id), name: said2(r.name).slice(0, ask.MOST.name), when: when, then: then };
+      if (r.off) out.off = 1;
+      return out;
+    }
+    function clean(set) {
+      var s = isObj(set) ? set : {}, cols = [], by = {}, heads = /* @__PURE__ */ Object.create(null), grp = false, seen = {}, out = [], used = {}, n2 = fin(s.n) && s.n > 0 ? Math.floor(s.n) : 0;
+      list(s.cols).forEach(function(c) {
+        if (!isObj(c) || !/^r\d{1,6}$/.test(String(c.key)) || ask.DOS.indexOf(c.by) < 0 || has(by, c.key)) return;
+        var label = ask.tidy(c.label), h = ask.header(label);
+        if (!h || heads[h] || c.by === "group" && grp) return;
+        if (c.by === "group") grp = true;
+        heads[h] = 1;
+        by[c.key] = { key: String(c.key), label: label, by: c.by };
+        cols.push(by[c.key]);
+      });
+      list(s.list).forEach(function(r) {
+        r = rule(r, by);
+        if (!r || seen[r.id] || out.length >= ask.MOST.rules) return;
+        seen[r.id] = 1;
+        out.push(r);
+        r.then.forEach(function(x) {
+          used[x.to] = 1;
+        });
+        n2 = Math.max(n2, +r.id.slice(1));
+      });
+      cols = cols.filter(function(c) {
+        return used[c.key];
+      });
+      cols.forEach(function(c) {
+        n2 = Math.max(n2, +c.key.slice(1));
+      });
+      return { n: n2, cols: cols, list: out };
+    }
+    function loose(d, set) {
+      d = isObj(d) ? d : {};
+      var by = {}, then = [];
+      list(isObj(set) ? set.cols : null).forEach(function(c) {
+        if (isObj(c)) by[c.key] = c;
+      });
+      list(d.then).forEach(function(x) {
+        if (!isObj(x) || ask.DOS.indexOf(x.do) < 0) return;
+        var c = x.to != null && has(by, String(x.to)) ? by[String(x.to)] : null;
+        if (x.do === "mark") then.push({ do: "mark", as: named(c ? c.label : x.as) });
+        else if (x.do === "set") then.push({ do: "set", col: named(c ? c.label : x.col), v: val(x.v, true) });
+        else then.push({ do: "group", v: said2(x.v) });
+      });
+      var out = { id: /^u\d{1,6}$/.test(String(d.id)) ? String(d.id) : "", name: said2(d.name), when: tree(d.when, true), then: then };
+      if (d.off) out.off = 1;
+      return out;
+    }
+    return { clean: clean, loose: loose, cond: cond, tree: tree, flat: flat2, levels: levels, val: val, named: named, texts: texts };
+  }
+
   // packages/ground-words/src/judge-rule-sentence-read.ts
   var JUDGE_WORDS = {
     en: {
@@ -1342,7 +1529,7 @@
 
   // apps/bridge/src/carried/judge-rule-sentence-read.ts
   var names = {
-    cutJudgeRuleSentenceRead: { judgeRules: judgeRules, JUDGE_WORDS: JUDGE_WORDS }
+    cutJudgeRuleSentenceRead: { judgeRules: judgeRules, JUDGE_WORDS: JUDGE_WORDS, rulesCleaner: rulesCleaner }
   };
 
   // apps/bridge/src/the-bridge.ts

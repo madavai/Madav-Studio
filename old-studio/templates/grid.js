@@ -259,52 +259,8 @@
     return col.label + ": " + s;
   }
 
-  // ---- a table of typed cells (edit mode): values in, values out
-  function table(cells, lim) {
-    var g = (list(cells).length ? cells : [["", "", ""], ["", "", ""], ["", "", ""]]).map(function (r) { return list(r).slice(0, lim.cols); }).slice(0, lim.rows), w = 1;
-    g.forEach(function (r) { w = Math.max(w, r.length); }); g.forEach(function (r) { while (r.length < w) r.push(""); });
-    return g;
-  }
-  // (step DA4a3: a handmade sheet asks the same split three times for one paste, what it can do, its words and the act; the last
-  // text split from nothing is kept until the sheet says the paste is done, `pasted`)
-  var PASTED = null;
-  // a cell's words as they are kept, whoever brings them (step XH2): a new line in a cell is one mark, \n; every line of it without its spare spaces
-  function line1(t) { return t.replace(/\s+/g, " ").trim(); }
-  function plain(v) {
-    var t = String(v == null ? "" : v);
-    return (/[\r\n]/.test(t) ? t.replace(/\r\n?/g, "\n").split("\n").map(line1).join("\n").trim() : line1(t)).slice(0, 32767);
-  }
-  // copied text split into its cells: a cell in quotes up to the next tab, line or end is one cell, whatever stands in it (a tab, a new line, a quote written twice)
-  function split(t) {
-    t = t.replace(/\r\n?/g, "\n").replace(/\n+$/, ""); if (t.indexOf('"') < 0) return t.split("\n").map(function (l) { return l.split("\t"); });
-    var rows = [], row = [], at = 0, q = /"((?:[^"]|"")*)"(?=[\t\n]|$)/y, p = /[^\t\n]*/y, m;
-    for (;;) {
-      q.lastIndex = p.lastIndex = at; m = q.exec(t); if (m) { row.push(m[1].replace(/""/g, '"')); at = q.lastIndex; } else { row.push(p.exec(t)[0]); at = p.lastIndex; }
-      if (at >= t.length) { rows.push(row); return rows; } if (t.charAt(at) === "\n") { rows.push(row); row = []; } at++;
-    }
-  }
-  function paste(cells, r, c, text, lim) {
-    var t = text == null ? "" : String(text); if (!t || !/\t|\n[\r\n]*[^\r\n]/.test(t)) return null;      // one cell's text: no tab, and no new line but at its end
-    var fresh = !cells.length && !r && !c; if (fresh && PASTED && PASTED.t === t && PASTED.rows === lim.rows && PASTED.cols === lim.cols) return PASTED.got;
-    var g = cells.map(function (x) { return x.slice(); }), lines = split(t), cut = false;
-    lines.forEach(function (ln, i) {
-      var rr = r + i; if (rr >= lim.rows) { cut = true; return; } while (g.length <= rr) g.push([]);
-      ln.forEach(function (v, j) { var cc = c + j; if (cc >= lim.cols) { cut = true; return; } while (g[rr].length <= cc) g[rr].push(""); g[rr][cc] = plain(v); });
-    });
-    var got = { cells: table(g, lim), at: [Math.min(g.length - 1, r + lines.length - 1), c], rows: lines.length, cut: cut };
-    if (fresh) PASTED = { t: t, rows: lim.rows, cols: lim.cols, got: got };
-    return got;
-  }
-  function more(cells, what, lim) {
-    var g = table(cells, lim);
-    if (what === "col") { if (g[0].length >= lim.cols) return null; g.forEach(function (r) { r.push(""); }); return g; }
-    if (g.length >= lim.rows) return null; g.push(g[0].map(function () { return ""; })); return g;
-  }
-  function less(cells, what, i) {
-    var g = cells.map(function (x) { return x.slice(); });
-    if (what === "col") { if (g[0].length <= 1) return null; g.forEach(function (r) { r.splice(i, 1); }); return g; }
-    if (g.length <= 1) return null; g.splice(i, 1); return g;
-  }
+  // ---- a table of typed cells (edit mode): pasted text split into cells, a table grown and cut (packages/ground-values, grid-pasted-text-split.ts), made once: it remembers the last paste until the sheet says it is done
+  var TYPED = P.cutGridPastedTextSplit.typedCells(), table = TYPED.table, line1 = TYPED.line1, paste = TYPED.paste, more = TYPED.more, less = TYPED.less;
 
   // ---- the drawing
   var FUNNEL = ["M4 5h16l-6 7.5V19l-4 1.5v-8z"];
@@ -631,10 +587,10 @@
   function hold(text, q, b) { var X = P.cells, s = X.sheet(q); HELD = { text: String(text).replace(/\r\n?/g, "\n").replace(/\n$/, ""), s: s, box: X.framed(s, { r0: b[0], c0: b[1], r1: b[2], c1: b[3] })[0], at: ++HOLDS }; }
   grid.hold = hold;
   grid.kit = { list: list, h: h, rowsOf: rowsOf, edgeDrag: edgeDrag, dropOff: dropOff, dropMark: dropMark, headCell: headCell, headSet: headSet, filterList: filterList, low: low, field: field, TALL: TALL, PLUS: PLUS,
-    held: function () { return HELD; }, next: function () { return ++HOLDS; }, pasted: function () { PASTED = null; } };
+    held: function () { return HELD; }, next: function () { return ++HOLDS; }, pasted: TYPED.pasted };
   /*>app*/
   grid.dated = dated; grid.monthOf = monthOf; grid.column = column; grid.clean = clean; grid.only = only; grid.order = order; grid.slice = slice; grid.offers = offers; grid.chip = chip; grid.askOf = askOf; grid.kept = kept; grid.places = places;
   grid.SORT = { none: UPDOWN, up: UP, down: DOWN };      // the one sort mark, for a list that is no table (Column kinds, step DK1)
-  grid.table = table; grid.paste = paste; grid.plain = plain; grid.more = more; grid.less = less;
+  grid.table = table; grid.paste = paste; grid.plain = TYPED.plain; grid.more = more; grid.less = less;
   P.grid = grid;
 })();
