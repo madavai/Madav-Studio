@@ -48,7 +48,8 @@ The chain of sessions: the seventh is at depth 6 of 8, its workers at 7. The eig
   The third, row 7 (`ingest.js`, about 564 lines; it changes the mark of the rules): NEW worker `session_01R7sWUKYVJBapufH3pg7512` since 17:51 UTC on `-3`, `claude-fable-5-2` at `medium`; it sends its plan first; stop at 6,373 KB.
 - Step 55, the second and last move of Links (`chapters.js`, `viewlink.js`; both cut by hand): brief `docs/briefs/055-links-move-2-of-2.md`, branch `claude/step-55-links-move-2-of-2`. `viewlink.js` changes the print of the code once more.
   The form of a link is a promise: one made by either build opens the same in the other. Worker `session_01R7sWUJgPnJuiGfmx3b92TQ` since 15:46 UTC; built 17:13 UTC as pull request 202, head `b010128`: both rows in part; the print goes from `1a8281d1cc` to `2c444a0a4c`; 6,368.46 KB, 93 `cut` names.
-  Two older checks red, one of them this project's own `tools/bridge-held.test.mjs` 103. Reviewer `session_01R7sWUJLJ3x8YwErzwFzcxw` since 17:13 UTC.
+  Two older checks red, one of them this project's own `tools/bridge-held.test.mjs` 103. Reviewer `session_01R7sWUJLJ3x8YwErzwFzcxw` since 17:13 UTC; its lines are decided.
+  The join with 201 is NOT pushed: it would be the bridge's 101st code file; the worker holds way A (`b708825`) and way B (into the database's made script).
 
 ## What comes next
 
@@ -88,21 +89,7 @@ The chain of sessions: the seventh is at depth 6 of 8, its workers at 7. The eig
 - **Kept on the owner's word** ("Keep them."): `docs/materials/2026-12-30-five-observations.md`, and the briefs of the second move of Counting and of the rows that stayed.
 - Small things open: `where-every-file-goes.md` says "Files that have moved: 110" where 115 rows say moved whole; no step names the 47 lines left of `formula.js` (for step 77), nor lines 76-92 of `assist.js`, the app in Madav's own window (for step 115; its sentence stands in pull request 195).
 - Small things open (pull request 190, papers): "unit checks / 8" hung for 35 minutes with a browser left open and was stopped and started once more at 10:25 UTC; the machine says nothing of which check until it ends.
-- Small things open (from pull request 178, seen by its worker and its reviewer): on a busy machine `main` itself counts 29,871 and once 29,909 calls for one nudge of a slide, of the ceiling of 30,000: the 98 calls of a timer of `portal.workspace` fall into the step. Quiet, it is 29,773.
-- Small things open (from the reviewer of pull request 161): if the helper `old-studio/tests/moved.py` also read `shell-speak-rules.js`, ten of the rows step 37 left on the list of checks that hold less would be whole (tried green, no fault laid in yet);
-  `test_scales` asks only that what was drawn is right, never how many, so a chart that never appears would pass.
-- Small things open: `tools/bridge.test.mjs` line 382 was red once on papers (pull request 153): it counts the names on the page, 316 where it had counted 318, while scripts still come in after the first screen; a count that hangs on timing, for the page of the red checks.
-- Small things open (from step 48): the signature of pull request 150 said no check held less, and two did (`test_versions` 32, `test_pictures` 55); pull request 152 closed both, and step 48 says so;
-  the guard of older checks does not see a changed check program in `old-studio/tools/` (step 329, a tool's fault; only the reviewer holds those);
-  `tools/move.mjs`, lines 297 and 419, still say "eight files" where the mark of the rules has ten names; so do lines 134 and 151 of `docs/reference/how-the-move-goes.md`.
-- Small things open (from the reviewer of step 47): the table of 18 colour names stays in `canvas/tabletools.js` for the third move of the table, whose home is under the same guard against colours: that move decides where it stands;
-  `bridge.mjs --check` does not see a reader carried into every downloaded file (a check of the part holds it now).
-- Small things open (from the reviewer of step 42): `mean` and `over` stop with an error when handed a frozen running state, where they passed over the write before; nobody hands one, and the part's page says it;
-  line 332 of `tools/bridge.test.mjs` needs another example when `motion.js` moves.
-- Small things open (from the reviewer of step 46): `docs/reference/notes/the-bridge.md`, line 71, says `test_grid` is kept from going blind; it was not, and step 46's lines closed it for every part;
-  the last row of `ledger.js` (step 41) is written "moved whole" and that of `wired.js` (step 46) "in part", though both stand the same way: one form for both;
-- Small things open, older: `docs/reference/how-the-move-goes.md`, lines 141, 217 and 219, describe `shell/languages.js` and `speak.js` as they were; the rows of `shell/speak.js` and `shell-words.js` in `where-every-file-goes.md` name `apps/studio` as home on a reviewer's advice, in no decision,
-  and no step takes them yet; on `docs/pages/rows-that-stayed.md` the third row of the first move of figures lacks its "Goes with".
+- Older small things open (from the reviewers of steps 42 to 53 and pull requests 161 and 178), word for word: `docs/history/the-move-small-things-open-2027-01-02.md`.
 
 ## The short list of the handover
 
@@ -130,6 +117,15 @@ Handed over by `session_01R7sWUM1cUyQGuyP3sUPacT`. What this page held before: `
 ## Waiting for the owner
 
 - Before step 338 is built (end of stage 3, decision 101), two facts from Madav's side: does Madav already forbid other pages to hold a product; and what is the address of the page that holds a product, and is it always the same?
+
+### The bridge has reached its limit of 100 code files: how do we go on?
+
+The bridge is the move's temporary helper part; each moved piece that runs in the page needs one small file there, and every part may hold 100 code files. Step 55 would add the 101st. Its worker has stopped; the other moves of stage 3 need no new file.
+  Asked on 2 January, 18:05 UTC, as a selectable prompt; it was closed by a notification before he answered. If he has not answered by 19:30 UTC, step 55 goes the first way, which needs no guard changed.
+
+- **Reuse a file now, split the bridge before stage 4** (recommended). For: no rule and no guard changes during stage 3. Against: step 55 is proved again, about an hour, and the rules of links sit in a file about the database until two later steps.
+- **Raise the bridge's limit**. For: fastest, step 55 merges as its reviewer has it, and later stages need the room. Against: it changes a guard that comes from the project template; the size rule is loosened for one part.
+- **Split the bridge now**. For: the rule stays as it is for every part. Against: step 55 and the later moves wait, and the move's own program is changed mid-stage.
 
 ## Questions waiting for their step
 
