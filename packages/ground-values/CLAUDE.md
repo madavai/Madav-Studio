@@ -3,6 +3,7 @@
 What this part does: what is kept is values, cleaned by one rule. Values in, values out: what a cleaner does not know is left out, and never guessed.
 
 - The cleaners of a table (`src/cells-cleaners.ts`, `cellsCleaners`): a cell, its form, its edges, a rule of colour by value, a filter, a list or a tick, and the table's own values.
+- A board of cards (`src/board-cleaning-moving-cards.ts`, `boardCards`): its columns, its rows and their table cleaned, and a card moved.
 - Other parts use it only through `src/index.ts`, its front door.
 - It is the ground (tier 3). It uses the types of `ground-figures` and no other part: the sheet, counting, words and keeping all ask the cleaners, and two parts may not use each other.
 - It names no page, store, database, network, clock or chance (`test/values-alone.test.ts`). What a cleaner needs of others is handed in (`ask`), by name, and asked when the rule runs.
@@ -14,5 +15,6 @@ What this part does: what is kept is values, cleaned by one rule. Values in, val
 What never changes:
 
 - **A table**: as many rows, columns and letters as it is handed (`LIMITS`); the forms, kinds and names of the lists at the top of `cellsCleaners`; a list of 30 values at most, 60 colours in a filter, figures up to 1e15 either way, merged cells never over one another.
+- **A board**: 2 to 5 columns, a name of 24 letters, a per cent from -100 to 200, 200 places a board, 200 boards, the key `<page>|<chart>`, a day as YYYY-MM-DD, and the three sentences `parse` gives, letter by letter.
 
 Its checks: `node --test "packages/ground-values/test/*.test.ts"`. `packages/ground-sheet/test/cells-cleaners.test.ts` asks the same cleaners through the sheet's rules.

@@ -25,52 +25,11 @@
   "use strict";
   var G = typeof window !== "undefined" ? window : globalThis;
   G.PORTAL = G.PORTAL || {};
-  var COLS = [["Keep", 0], ["Grow", 10], ["Cut", -100]], DAY = /^\d{4}-\d{2}-\d{2}$/;
-  function isObj(v) { return !!v && typeof v === "object" && !Array.isArray(v); }
-  function text(t, n) { return typeof t === "string" || typeof t === "number" ? String(t).replace(/[\u0000-\u001f\u007f<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, n) : ""; }
-  function pct(v) { v = Math.round(+v); return isFinite(v) ? Math.max(-100, Math.min(200, v)) : null; }
-  function copy(v) { return JSON.parse(JSON.stringify(v)); }
-  function clean(bd) {
-    if (bd === true || bd === 1 || (isObj(bd) && !Array.isArray(bd.c))) return { c: copy(COLS) };
-    if (!isObj(bd)) return null;
-    var c = [], seen = {};
-    bd.c.slice(0, 20).forEach(function (x) { if (!Array.isArray(x) || c.length >= 5) return; var n = text(x[0], 24), p = pct(x[1]); if (!n || p === null || seen[n.toLowerCase()]) return; seen[n.toLowerCase()] = 1; c.push([n, p]); });
-    return c.length >= 2 ? { c: c } : { c: copy(COLS) };
-  }
-  function cols(bd) { var b = clean(bd); return b ? b.c : copy(COLS); }
-  function names(bd) { return cols(bd).map(function (x) { return x[0]; }).join(", "); }
-  function rules(bd) { return cols(bd).map(function (x) { return String(x[1]); }).join(", "); }
-  function parse(nm, rl, bd) {
-    var was = cols(bd), N = nm == null ? was.map(function (x) { return x[0]; }) : String(nm).split(",").map(function (s) { return text(s, 24); }).filter(Boolean);
-    var P = rl == null ? was.map(function (x) { return x[1]; }) : String(rl).split(",").map(function (s) { return s.trim(); }).filter(function (s) { return s !== ""; });
-    if (N.length < 2 || N.length > 5) return { why: "A board has 2 to 5 columns, their names parted by commas." };
-    if (P.some(function (s) { return !/^[+-]?\d+(\.\d+)?%?$/.test(s); })) return { why: "Each column's rule is a per cent, such as 0, 10 or -100." };
-    P = P.map(function (s) { return pct(parseFloat(s)); });
-    var c = N.map(function (n, i) { return [n, P[i] != null ? P[i] : 0]; });
-    var low = c.map(function (x) { return x[0].toLowerCase(); }); if (low.some(function (x, i) { return low.indexOf(x) !== i; })) return { why: "Each column needs a name of its own." };
-    return { bd: { c: c } };
-  }
-  function row(r) {
-    var o = { p: {}, at: "" }; if (!isObj(r)) return o; var n = 0;
-    if (isObj(r.p)) Object.keys(r.p).forEach(function (k) { var nm = text(k, 120), v = Math.round(+r.p[k]); if (!nm || !(v >= 1 && v <= 4) || n >= 200) return; o.p[nm] = v; n++; });
-    if (typeof r.at === "string" && DAY.test(r.at)) o.at = r.at;
-    return o;
-  }
-  function table(t) {
-    var out = {}, n = 0; if (!isObj(t)) return out;
-    Object.keys(t).forEach(function (k) { if (n >= 200 || typeof k !== "string" || k.length > 120 || !/^[^|]{1,60}\|[\w-]{1,40}$/.test(k)) return; var r = row(t[k]); if (!Object.keys(r.p).length && !r.at) return; out[k] = r; n++; });
-    return out;
-  }
-  function col(r, card, n) { var v = row(r).p[text(card, 120)] || 0; return v < (n || COLS.length) ? v : 0; }
-  function move(r, card, c, n) {
-    var o = row(r), k = text(card, 120); if (!k) return o; n = n || COLS.length; c = Math.round(+c);
-    if (!(c >= 0 && c < n)) return o;
-    if (c) o.p[k] = c; else delete o.p[k]; o.at = ""; return o;
-  }
-  function next(r, card, n, by) { n = n || COLS.length; var c = col(r, card, n); return move(r, card, ((c + (by === -1 ? -1 : 1)) % n + n) % n, n); }
+  // a board's columns and rows cleaned, and its cards moved, stand in board-foot-words-three.js (packages/ground-values): made once, here
+  var KEPT = G.PORTAL.cutBoardFootWordsThree.boardCards();
   // the sum of each column's cards, and the decision with its day, stand in board-foot-words-three.js too: made once, here, and handed how a board is cleaned
-  var MADE = G.PORTAL.cutBoardFootWordsThree.boardRules({ cols: cols, row: row, col: col });
+  var MADE = G.PORTAL.cutBoardFootWordsThree.boardRules({ cols: KEPT.cols, row: KEPT.row, col: KEPT.col });
   // the foot's words stand in board-foot-words-three.js (step 32); what is asked of it here goes through the bridge
   function says(f, o) { return G.PORTAL.cutBoardFootWordsThree.boardSays.apply(this, arguments); }
-  G.PORTAL.board = { COLS: copy(COLS), clean: clean, parse: parse, names: names, rules: rules, row: row, table: table, move: move, next: next, col: col, figs: MADE.figs, decide: MADE.decide, undecide: MADE.undecide, decision: MADE.decision, says: says };
+  G.PORTAL.board = { COLS: KEPT.COLS, clean: KEPT.clean, parse: KEPT.parse, names: KEPT.names, rules: KEPT.rules, row: KEPT.row, table: KEPT.table, move: KEPT.move, next: KEPT.next, col: KEPT.col, figs: MADE.figs, decide: MADE.decide, undecide: MADE.undecide, decision: MADE.decision, says: says };
 })();
