@@ -24,9 +24,9 @@ class Inserts(unittest.TestCase):
 
     def test_the_screen_and_the_engine_ask_the_one_rule(self):
         self.assertEqual(parts.names("views/lib/widgets.js")[:2], ["tabs.js", "inserts.js"])
-        ed = parts.read("editor.js")
+        ed = parts.read("editor.js") + parts.read("editor-tabletools-formula-typed-said.js") + parts.read("../../packages/ground-values/src/hero-band-kept.ts")
         self.assertIn("P.inserts.bar(barKind())", ed)
-        self.assertNotIn('TOOLS.filter(function (t) { return !(E.dk', ed, "the bar's chips are the rule's, never filtered in the screen")
+        self.assertNotRegex(ed, r"TOOLS\.filter\(function ?\(t\) \{\s*return !\(E\.dk", "the bar's chips are the rule's, never filtered in the screen")
         eng = parts.read("views/lib/widgets.js")
         self.assertIn("PORTAL.inserts.column(", eng.split("function byCol(")[1].split("\n  }\n")[0])
         with open(os.path.join(ROOT, "templates", "views", "lib", "kpihost.js"), encoding="utf-8") as f:

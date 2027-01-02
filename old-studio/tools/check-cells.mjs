@@ -56,7 +56,7 @@ const SRC = read("templates", "cells.js"), RULES = read("templates", "cells-tabl
 new Function(script("canvas-model-rounding.js"))(); new Function(script("cells-table-rules.js") + script("cells-app-alone.js") + script("canvas.js"))(); new Function(read("templates", "morefns.js") + read("templates", "morefns-handed.js"))(); new Function(read("templates", "fillfns.js") + read("templates", "fillfns-handed.js"))(); new Function(read("templates", "fpicks-functions-do-examples.js") + read("templates", "fpicks.js"))();      // the later functions' rules (step FN3: held by tools/check-morefns.mjs), the picks and the words of a formula, a file of their own since step FS2
 new Function(read("templates", "exact.js"))(); new Function(read("templates", "exact.for-ground-counting.js"))(); new Function(read("templates", "names-value-named-ordered.js") + read("templates", "names.js"))();
 new Function(read("templates", "profile-findings-facts-said.js") + read("templates", "profile.js"))();
-new Function(read("templates", "grid.js"))();
+new Function(read("templates", "grid-pasted-text-split.js") + read("templates", "grid.js"))();
 new Function(read("templates", "views", "lib", "widgets-goal-borders-change-same.js") + read("templates", "views", "lib", "widgets", "goal.js"))();      // how near a goal is: asked by the colour By goal (step GF1b)
 const X = PORTAL.cells, FM = PORTAL.formula, CV = PORTAL.canvas;
 check(!/\b(document|localStorage|querySelector|addEventListener|performance|setTimeout|fetch)\b|\bDate\.now\b|\bnew Date\(\s*\)/.test(code), "the part names no page, no screen, no store and no clock (the table's rules count a day from the date they are handed, step TE1a: never today's)");

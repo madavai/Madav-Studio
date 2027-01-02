@@ -101,7 +101,7 @@ MENU_ART = (T + "helpview.js",)
 PANEL = T + "panel.js"
 CHOOSER = T + "chooser.js"
 SWITCH_NOT = (T + "shell/admin.js", T + "shell/drive.js", T + "editor/timeplay.js", T + "editor/thennow.js", T + "editor/figart.js")
-SELECT_IN = re.compile(r"^templates/(?:shell/|shell-keeping-rules\.js$|present/|editor/|(?:icons|icons-unpacking|bringin|anywhere|anywhere-description-cleaned-written|chooser)\.js$)")
+SELECT_IN = re.compile(r"^templates/(?:shell/|shell-keeping-rules\.js$|present/|editor/|(?:icons|icons-unpacking|bringin|anywhere|anywhere-description-cleaned-written|chooser|editor-tabletools-formula-typed-said)\.js$)")
 ROW_WORDS = ("pn-row", "up-name", "mt-row", "pz-o-row", "pz-sw", "pz-stepsr", "pz-form", "icp-row", "cz-srow", "ed-rrow", "aw-row", "br-name")
 START_WORDS = ("tp-tile", "tp-start", "cz-card")
 # the one small card (step EN3, observation 459, rows 2, 3 and 11 of the audit EN1): a card that opens from a button is PORTAL.menu.card's.
@@ -418,7 +418,7 @@ def b_file(f, s, cards):
     if f not in (CARDS, PANE):
         for m in re.finditer(r"\bcards\.of\(", c):
             out.append("(b) %s:%d reads the card table (`cards.of`): the one pane builder, `paneSecs` of %s, reads it alone" % (f, line(s, m.start()), PANE))
-    if f.startswith(T + "editor/"):
+    if f.startswith((T + "editor/", T + "editor-tabletools-formula-typed-said.js")):
         for m in re.finditer(r"\bpanel\.build\(\s*\w+\s*,\s*", c):
             rest = s[m.end():m.end() + 60]
             if not any(x in rest for x in SECTIONS):
@@ -782,7 +782,7 @@ def card_makers(src, al):
     """{ a card's id: [(file, the function that makes it)] } over the editing screen"""
     out = {}
     for f, s in scripts(src, al):
-        if f.startswith(T + "editor/"):
+        if f.startswith((T + "editor/", T + "editor-tabletools-formula-typed-said.js")):
             for cid, nm in cards_made(f, s):
                 out.setdefault(cid, set()).add((f, nm))
     return out

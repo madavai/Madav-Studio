@@ -94,7 +94,7 @@ const LIST = [["Region", "Product", "Sales"], ["North", "Pens", 100], [null, "In
 }
 // ---- the sheet of a data source (PORTAL.cells with the reader's words and merges, `namesIn` as PORTAL.sheetface says it: Bonus holds figures)
 {
-  const G = src("templates", "grid.js"); globalThis.document = globalThis.document || { createElement: () => ({ style: {}, setAttribute() {}, appendChild() {} }), createElementNS: () => ({ setAttribute() {}, appendChild() {} }) }; try { new Function(G)(); } catch (e) { console.log("  (grid.js: " + e.message + ")"); }
+  const G = src("templates", "grid-pasted-text-split.js") + src("templates", "grid.js"); globalThis.document = globalThis.document || { createElement: () => ({ style: {}, setAttribute() {}, appendChild() {} }), createElementNS: () => ({ setAttribute() {}, appendChild() {} }) }; try { new Function(G)(); } catch (e) { console.log("  (grid.js: " + e.message + ")"); }
   const T = [["Region", "Product", "Sales", "Bonus"], ["North", "Pens", "100", "500"], ["", "Ink", "200", ""], ["", "Pads", "300", ""], ["South", "Pens", "10", "20"], ["", "Ink", "20", ""], ["East", "Pens", "1", "5"]], MG = [[1, 0, 3, 1], [4, 0, 2, 1], [1, 3, 3, 1], [4, 3, 2, 1]];
   const mk = (rows, mg) => { const s = X.sheet({ v: 2, rows, plain: 1, n: rows.length, mg, own: "abcd1234" }); return X.namesIn ? X.namesIn(s, { 0: false, 1: false, 2: true, 3: true }) : s; }, s = mk(T, MG);
   const all = (z) => Array.from({ length: X.rows(z) }, (x, r) => Array.from({ length: X.cols(z) }, (y, c) => X.shows(z, r, c)).join("|")).join(" / "), rows = (st) => X.order(s, Object.assign({ head: 1 }, st), {});

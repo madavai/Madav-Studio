@@ -683,6 +683,100 @@
     return { ends: ends, filters: { TYPED: TYPED, called: called, AWAY: AWAY, away: away, months: months, span: span, period: ask.words.period, fits: fits, bare: bare, settle: settle, through: through, ranks: ranks, apiece: apiece, asks: asks, own: own, goneSaid: ask.words.filterGone, inside: inside, says: ask.words.filterSays, times: times, dayNo: dayNo, daysOf: daysOf, stretch: stretch, ready: ready, timed: timed, daily: daily, sieve: sieve, rank: rank, sig: sig, same: same, NONE: NONE } };
   }
 
+  // packages/ground-values/src/filters-filter-cleaned.ts
+  function filterCleaner(ask) {
+    var OF = { month: 1, quarter: 3, year: 12 }, DAYS2 = { day: 1, week: 7 }, MON2 = /^\d{4}-(0[1-9]|1[0-2])$/, KEY = /^[\w~-]{1,40}$/;
+    function obj(v) {
+      return !!v && typeof v === "object" && !Array.isArray(v);
+    }
+    function list(v) {
+      var seen = {};
+      return (Array.isArray(v) ? v : []).filter(function(x) {
+        return x != null && typeof x !== "object";
+      }).map(String).filter(function(x) {
+        if (seen["$" + x]) return false;
+        return seen["$" + x] = 1;
+      });
+    }
+    function whole2(v, lo, hi) {
+      v = typeof v === "number" ? Math.round(v) : NaN;
+      return v >= lo ? Math.min(v, hi) : 0;
+    }
+    function word(v) {
+      return typeof v === "string" ? v.replace(/[\u0000-\u001f<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, 80) : "";
+    }
+    function fig(v) {
+      return typeof v === "number" && isFinite(v);
+    }
+    function clean(v) {
+      if (Array.isArray(v)) {
+        v = list(v);
+        return v.length ? v : null;
+      }
+      if (!obj(v)) return null;
+      var out = {}, l = list(v.in);
+      if (OF[v.of] && whole2(v.last, 1, 60)) {
+        out = { last: whole2(v.last, 1, 60), of: v.of };
+        if (whole2(v.back, 1, 60)) out.back = whole2(v.back, 1, 60);
+        l = l.filter(function(m) {
+          return MON2.test(m);
+        });
+        if (l.length) out.in = l;
+        return out;
+      }
+      if (DAYS2[v.of] && whole2(v.last, 1, 400)) {
+        out = { last: whole2(v.last, 1, 400), of: v.of };
+        if (whole2(v.back, 1, 400)) out.back = whole2(v.back, 1, 400);
+        return monthsIn(out, l);
+      }
+      if (ask.ends(v.from) || ask.ends(v.to)) {
+        var a = ask.ends(v.from), z = ask.ends(v.to);
+        if (a && z && a[0] > z[0]) {
+          out.from = v.to;
+          out.to = v.from;
+        } else {
+          if (a) out.from = v.from;
+          if (z) out.to = v.to;
+        }
+        return monthsIn(out, l);
+      }
+      if (v.over) return { over: 1 };
+      if (whole2(v.most, 1, 1e3)) return { most: whole2(v.most, 1, 1e3) };
+      if (fig(v.min) || fig(v.max)) {
+        if (fig(v.min)) out.min = v.min;
+        if (fig(v.max)) out.max = v.max;
+        if (out.min > out.max) out = { min: v.max, max: v.min };
+        return out;
+      }
+      if (l.length) out.in = l;
+      if (l.length && v.not) out.not = 1;
+      ["begin", "end", "hold", "lack"].forEach(function(k) {
+        var w = word(v[k]);
+        if (w) out[k] = w;
+      });
+      if (whole2(v.top, 1, 100)) {
+        out.top = whole2(v.top, 1, 100);
+        if (typeof v.by === "string" && KEY.test(v.by)) out.by = v.by;
+      }
+      var ks = Object.keys(out);
+      return !ks.length ? null : ks.length === 1 && out.in ? out.in : out;
+    }
+    function monthsIn(o, l) {
+      l = l.filter(function(m) {
+        return MON2.test(m);
+      });
+      if (l.length) o.in = l;
+      return o;
+    }
+    function rule(v) {
+      return obj(v);
+    }
+    function figure2(v) {
+      return obj(v) && (v.min !== void 0 || v.max !== void 0 || !!v.most || !!v.over);
+    }
+    return { clean: clean, rule: rule, figure: figure2 };
+  }
+
   // packages/ground-words/src/filters-filter-said-words.ts
   var MON = /^\d{4}-(0[1-9]|1[0-2])$/;
   var figure = function(v) { return v.min !== void 0 || v.max !== void 0 || !!v.most || !!v.over };
@@ -734,7 +828,7 @@
 
   // apps/bridge/src/carried/filters-filter-said-words.ts
   var names = {
-    cutFiltersFilterSaidWords: { filterRules: filterRules, filterGone: filterGone, period: period, filterSays: filterSays, FILTER_TIMES: FILTER_TIMES, FILTER_READY: FILTER_READY, FILTER_OLD: FILTER_OLD }
+    cutFiltersFilterSaidWords: { filterCleaner: filterCleaner, filterRules: filterRules, filterGone: filterGone, period: period, filterSays: filterSays, FILTER_TIMES: FILTER_TIMES, FILTER_READY: FILTER_READY, FILTER_OLD: FILTER_OLD }
   };
 
   // apps/bridge/src/the-bridge.ts

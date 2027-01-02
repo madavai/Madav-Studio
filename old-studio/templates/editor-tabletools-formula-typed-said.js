@@ -64,8 +64,38 @@
     return { says: says, words: words, into: into, told: told };
   }
 
+  // packages/ground-values/src/hero-band-kept.ts
+  function bandGround(rec, copy) {
+    var f = {}, g = rec.g, s = g && Array.isArray(g.s) && g.s.length > 1 ? g.s : null;
+    if (s) {
+      f.fill = String(s[0].c).toUpperCase();
+      f.fill2 = String(s[s.length - 1].c).toUpperCase();
+      if (g.k === "rad") f.grad = "rad";
+      f.gs = s.map(function(x) {
+        var o1 = { p: +x.p || 0, c: String(x.c).toUpperCase() };
+        if (+x.a) o1.a = +x.a;
+        return o1;
+      });
+      var ga = ((+g.a || 0) - 90 + 360) % 360;
+      if (ga !== 90) f.ga = ga;
+    } else if (rec.colour) f.fill = String(rec.colour).toUpperCase();
+    var gd = { id: "ground", k: "text", x: 0, y: 0, w: 1, h: 1, paras: [] };
+    if (Object.keys(f).length) gd.f = f;
+    if (rec.pic && typeof rec.pic.src === "string") {
+      gd.pic = copy(rec.pic);
+      delete f.fill2;
+      delete f.gs;
+      delete f.ga;
+      delete f.grad;
+      if (rec.colour) f.fill = String(rec.colour).toUpperCase();
+      if (Object.keys(f).length) gd.f = f;
+      else delete gd.f;
+    }
+    return gd;
+  }
+
   // apps/bridge/src/carried/editor-tabletools-formula-typed-said.ts
-  var names = { cutEditorTabletoolsFormulaTypedSaid: { formulaTyped: formulaTyped } };
+  var names = { cutEditorTabletoolsFormulaTypedSaid: { bandGround: bandGround, formulaTyped: formulaTyped } };
 
   // apps/bridge/src/the-bridge.ts
   carry(typeof window !== "undefined" ? window.PORTAL = window.PORTAL || {} : globalThis.PORTAL = globalThis.PORTAL || {}, names, { "from": "apps/bridge/src/carried/editor-tabletools-formula-typed-said.ts", "carried": ["cutEditorTabletoolsFormulaTypedSaid"], "dropped": [], "where": [] });

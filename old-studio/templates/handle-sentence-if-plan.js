@@ -118,6 +118,42 @@
     return { NMOVE: NMOVE, what: what, moves: moves, pour: pour, poured: poured, table: table, under: under };
   }
 
+  // packages/ground-values/src/handle-marks-person-moved.ts
+  function movedMarks() {
+    var LIM = [-50, 50], NM = 24;
+    function isObj(v) {
+      return !!v && typeof v === "object" && !Array.isArray(v);
+    }
+    function one(t) {
+      return String(t == null ? "" : t).replace(/[\u0000-\u001f<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, 60);
+    }
+    function fin2(v) {
+      v = +v;
+      return isFinite(v) ? v : 0;
+    }
+    function pct(v) {
+      v = Math.round(+v);
+      return isFinite(v) ? Math.max(LIM[0], Math.min(LIM[1], v)) : 0;
+    }
+    function by(v0, v1) {
+      v0 = fin2(v0);
+      v1 = fin2(v1);
+      return v0 ? pct((v1 / v0 - 1) * 100) : 0;
+    }
+    function marks(m) {
+      var out = {}, n2 = 0;
+      if (!isObj(m)) return out;
+      Object.keys(m).forEach(function(k) {
+        var nm = one(k), p = pct(m[k]);
+        if (!nm || !p || n2 >= NM || out[nm] !== void 0) return;
+        out[nm] = p;
+        n2++;
+      });
+      return out;
+    }
+    return { LIM: LIM, NM: NM, one: one, fin: fin2, pct: pct, by: by, marks: marks };
+  }
+
   // packages/ground-words/src/handle-sentence-if-plan.ts
   var fin = function(v) {
     var x = +v;
@@ -131,7 +167,7 @@
   }
 
   // apps/bridge/src/carried/handle-sentence-if-plan.ts
-  var names = { cutHandleSentenceIfPlan: { handleRules: handleRules, handleSays: handleSays } };
+  var names = { cutHandleSentenceIfPlan: { handleRules: handleRules, handleSays: handleSays, movedMarks: movedMarks } };
 
   // apps/bridge/src/the-bridge.ts
   carry(typeof window !== "undefined" ? window.PORTAL = window.PORTAL || {} : globalThis.PORTAL = globalThis.PORTAL || {}, names, { "from": "apps/bridge/src/carried/handle-sentence-if-plan.ts", "carried": ["cutHandleSentenceIfPlan"], "dropped": [], "where": [] });
