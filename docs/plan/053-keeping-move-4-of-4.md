@@ -1,6 +1,6 @@
 # 53. Keeping: move 4 of 4
 
-- State: Ready
+- State: Building
 - When: Next
 - Agreed: 29 December 2026, "yes"
 - Stage: 3. The ground is drawn out
@@ -17,8 +17,8 @@ The move list:
    Put into `packages/ground-keeping/src/workspace.ts`.
 2. Take `old-studio/templates/join.js`, the whole file (about 326 lines): Joins what two open tabs of the browser changed in the same thing, so neither takes the other's work away, and keeps every tab's copy of what is saved the same.
    Put into `packages/ground-keeping/src/join.ts`.
-3. Take `old-studio/templates/versions.js`, the rest of the file (about 170 lines): Keeps earlier versions of a document in the browser's database, sharing the parts that did not change, decides which are kept and for how long, and tells what a save did. Step 39 took stretches
-out of this file before: the lines are those of the file as it was read. First cut out, each into a file of its own in the old folder, for a later step: lines 136-154 into `old-studio/templates/versions.for-tool-undo.js`.
+3. Take `old-studio/templates/versions.js`, the rest of the file (about 182 lines): Keeps earlier versions of a document in the browser's database, sharing the parts that did not change, decides which are kept and for how long, and tells what a save did. Step 39 took stretches
+out of this file before: the lines are those of the file as it stands on 2 January 2027. First cut out, each into a file of its own in the old folder, for a later step: lines 108-126 into `old-studio/templates/versions.for-tool-undo.js`.
    Put into `packages/ground-keeping/src/versions.ts`.
 4. Take `old-studio/templates/shell/mine.js`, the rest of the file (about 72 lines): Carries a person's own work to the shared store and takes it back on another device: plans, boards, typed figures, and dashboards with their figures. First cut out, each into a file of its own
 in the old folder, for a later step: lines 22-143 into `old-studio/templates/shell/mine.for-process-dashboard.js`.

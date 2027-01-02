@@ -2,7 +2,7 @@
 
 - Kind: Guide
 
-70 rows of 19 steps stayed in the old folder. The list is made from the steps, never typed. A row leaves it when it has moved.
+76 rows of 21 steps stayed in the old folder. The list is made from the steps, never typed. A row leaves it when it has moved.
 
 ## The list
 
@@ -78,3 +78,9 @@
 | **51.** Keeping: move 2 of 4 | **Row 7** (`shell/themes.js`), in part | The calls, the order of the writings, the fresh start and the mark that a theme is being taken. | With step 119, which takes the rest of `themes.js`. |
 | **51.** Keeping: move 2 of 4 | **Row 5** (`shell/slides.js`), in part | The seam on the browser's `Storage.prototype`, the start (`cvBoot`), `cvSave`, `cvSync`, `cvPut`, `cvDone`, `cvDbRead`, the cover, the listeners, and every name of a store, mark and journal: run at load or read by the whole shell. | With step 142. |
 | **51.** Keeping: move 2 of 4 | **Row 6** (`shell/slides.js`), in part | `TABS` and the lines that say each kept name to it, run as the script loads; `tabOpen`, `tabWhere`, `tabStands` and `tabMoved`, which ask the screen and the lists. | With step 142, which takes the rest of `slides.js`. |
+| **52.** Keeping: move 3 of 4 | **Row 1** (`views/sheet.js`), in part | `after`, which waits for the kept answers with the clock and a timer before the page is drawn, the drawing's own turn. | With step 139, which takes the rest of `sheet.js`. |
+| **56.** Who may see and change is drawn out | **Row 1** (`functions/api/assist.js`) | Who is asking, whole. It runs at the web address, which takes the file as it lies; the bridge carries a part into the page alone. | With step 148, which takes the rest of `assist.js`. |
+| **56.** Who may see and change is drawn out | **Row 2** (`functions/api/assist.js`) | Who is an editor, whole. The same reason. | With step 148. |
+| **56.** Who may see and change is drawn out | **Row 3** (`functions/api/store.js`) | Roles, whole. The same reason. | With step 148, which takes the rest of `store.js`. |
+| **56.** Who may see and change is drawn out | **Row 4** (`functions/api/store.js`) | Who asks, whole. The same reason; it is row 1's text once more. | With step 148. |
+| **56.** Who may see and change is drawn out | **Row 5** (`shell/shared.js`), in part | `RO`, `who`, `whoIn`, `viewer`, `whoSet`, `whoHash`, `signedAs`, the condition of who is asked, both calls, the 1,200 ms, the race, every writing of the role and the two hung names: run at load or read by the whole shell. | With step 145. |
