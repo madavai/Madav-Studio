@@ -143,3 +143,6 @@ A big one, hard to undo or long discussed, has a page with its reasons in `docs/
     Risk named to him first: none to the Studio; until then his page shows nine lines too few.
 100. 2 January 2027: step 327, the viewer whose sign-in answers late and who keeps an editor's buttons for the visit, is mended at the end of stage 3, before the stage's walk: "End of stage 3". The coordinator had advised after the whole move.
     Risk named to him first: it changes what the product does during the move, and costs one worker and one reviewer more before the stage's walk. It is built by a worker and a reviewer of its own, after the last move of stage 3 is merged.
+101. 2 January 2027: step 338, the app in Madav's own window that takes the page holding it for Madav without looking, is mended at the end of stage 3, before the stage's walk: "End of stage 3 (Recommended)".
+    Risk named to him first: it changes what the product does during the move; it needs a fact from Madav's side first, and a wrong check could lock Madav's own window out of the assistant. Waiting: the repository is public.
+    How it is shown stays out of the papers for that reason. It is built by a worker and a reviewer of its own, after the last move of stage 3 is merged.
