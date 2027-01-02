@@ -455,7 +455,7 @@
       return (pgReading[x] = (IN && IN.kept ? IN.kept("page:" + x) : Promise.resolve(null)).then(function (rec) {
         if (pagesData[x] !== was) return;
         if (!rec || !rec.data || !S.loaded(rec.data)) { pgLost[x] = 1; return; }
-        if (S.tickOnes(rec.data)) rec.tile = null; var p = pgList().filter(function (q) { return q.id === x; })[0]; rec.data.title = p ? String(p.title) : was.title; pagesData[x] = rec.data; farWas[x] = farWas[x] || farMark(x); fmToday(x); fmRules(x);
+        if (S.tickOnes(rec.data)) rec.tile = null; var p = pgList().filter(function (q) { return q.id === x; })[0]; rec.data.title = p ? String(p.title) : was.title; pagesData[x] = rec.data; farWas[x] = farWas[x] || farMark(pagesData[x]); fmToday(x); fmRules(x);
         var tl = S.briefOf ? S.briefOf(rec.tile) : null; if (tl) { pgBriefs[x] = tl; pgWhole[x] = rec.data; }
         // a source kept before its summary was as it is (the owner's DA3p2b-1; step FX29): its summary written beside its head now that it is read
         if (!tl && S.brief) { pgBriefs[x] = S.brief(rec.data); pgWhole[x] = rec.data; if (pgBriefs[x] && IN.tile) IN.tile("page:" + x, pgBriefs[x]); }
@@ -1518,13 +1518,13 @@ IN.head("page:" + id).then(function (h) { return h ? null : IN.keep({ data: d, n
   // (PORTAL.formula.away); the rules are PORTAL.sources' (`offered`, `keyNow`, `columnOf`, `loops`, `readBy`). A column is made once and is the
   // same object until the source's rows, words or own columns are others. A source whose rows are not in yet is read, then what shows is drawn again.
   var farT = 0, farTick = 0, farCols = {}, farList = null, farGone = null, farWas = {}, farOn = {}, farAsked = {}, farQ = Promise.resolve();
-  function farMark(id) { var d = pagesData[id]; return !d || !Array.isArray(d.rows) ? null : [d.rows, d.typed, JSON.stringify([d.calc || 0, d.keys || 0, (d.look && d.look.order) || 0])]; }
-  function farSame(a, b) { return !!a && !!b && a[0] === b[0] && a[1] === b[1] && a[2] === b[2]; }
+  // What of it names no page stands in packages/ground-links/src/documents-formulas-across-sources.ts
+  var LNK = PORTAL.cutShellKeepingRules.acrossSources(), farMark = LNK.mark, farSame = LNK.same;
   function farColumn(id, key, own) {
     var S = PORTAL.sources, d = pagesData[id], k, c, m; if (own && S.loops(own, id, pagesData)) return { why: "loop" };
     if (!d || d.of) return { why: "gone" }; k = S.keyNow(d, key); if (!k) return { why: "nocol" };
     if (!S.loaded(d)) { if (pgLost[id]) return { why: "lost" }; farRead(id); return { why: "reading" }; }
-    m = farMark(id); c = farCols[id]; if (!c || !farSame(c.m, m)) c = farCols[id] = { m: m, by: {} }; return c.by[k] || (c.by[k] = S.columnOf(d, k));
+    m = farMark(d); c = farCols[id]; if (!c || !farSame(c.m, m)) c = farCols[id] = { m: m, by: {} }; return c.by[k] || (c.by[k] = S.columnOf(d, k));
   }
   // an area of another source by its address (step WB1b, decisions 9945 to 9959): the cells [r0, r1, c0, c1] of its sheet as it is kept, each as that sheet's own
   // formulas read it (PORTAL.cells.area), so a formula there is worked out with what it reads. The sheet is laid once and an area made once, the same
@@ -1533,25 +1533,23 @@ IN.head("page:" + id).then(function (h) { return h ? null : IN.keep({ data: d, n
   // a look, kept by their keys, with the reader's own columns after the sheet's (PORTAL.sheetface `keys`; PORTAL.sources.look). -> { kept, shown }, null where they are the same; a source whose rows are not
   // in yet is read, and says until then that no letter of it is known (`late`)
   function farLetters(id) {
-    var S = PORTAL.sources, X = PORTAL.cells, d = pagesData[id], order = d && d.look && d.look.order, own = (d && d.calc) || [], m, c, i, n, s, by = {}, H = [], N, at = {}, K; if (!d || d.of || (!own.length && !(Array.isArray(order) && order.length))) return null;
+    var S = PORTAL.sources, X = PORTAL.cells, d = pagesData[id], order = d && d.look && d.look.order, own = (d && d.calc) || [], m, c, i, n, s, H = []; if (!d || d.of || (!own.length && !(Array.isArray(order) && order.length))) return null;
     if (!S.loaded(d)) { farRead(id); return { kept: [], shown: [], late: 1 }; }
-    m = farMark(id); c = farCols[id]; if (!c || !farSame(c.m, m)) c = farCols[id] = { m: m, by: {} }; if (c.let !== undefined) return c.let;
+    m = farMark(d); c = farCols[id]; if (!c || !farSame(c.m, m)) c = farCols[id] = { m: m, by: {} }; if (c.let !== undefined) return c.let;
     if (c.sh === undefined) c.sh = pgStood(id, d); s = c.sh; if (!s) return (c.let = null);
-    n = X.cols(s); for (i = 0; i < n; i++) H.push(X.shows(s, 0, i)); d.cols.forEach(function (k) { by[String((d.labels || {})[k] == null ? k : d.labels[k]).toLowerCase()] = k; });
-    N = S.labelled(H).map(function (t, i) { return by[t.toLowerCase()] || "#" + X.colId(s, i); }).concat(own.map(S.ownKey)); N.forEach(function (k, i) { at[k] = i; });
-    K = (S.look.clean(d.look, N).order || N).map(function (k) { return at[k] < n ? at[k] : -1; }); if (!own.length && K.every(function (x, i) { return x === i; })) return (c.let = null);
-    var W = N.map(function () { return -1; }); K.forEach(function (x, i) { if (x >= 0) W[x] = i; }); return (c.let = { kept: K, shown: W });
+    n = X.cols(s); for (i = 0; i < n; i++) H.push(X.shows(s, 0, i));
+    return (c.let = LNK.letters(d, H, { labelled: S.labelled, ownKey: S.ownKey, look: S.look }, function (i) { return X.colId(s, i); }));
   }
   function farRead(id) { if (!farAsked[id]) { farAsked[id] = 1; pgLoad(id).then(function () { delete farAsked[id]; farT++; farDraw(); }); } }
   function farArea(id, B, own, mark) {
     var S = PORTAL.sources, X = PORTAL.cells, d = pagesData[id], c, m, k = "!" + B.join(","); if (own && S.loops(own, id, pagesData)) return { why: "loop" };
     if (!d || d.of) return { why: "gone" }; if (mark === "off") return { why: "order" };
-    if (!PORTAL.formula.farFits(mark, S.shapeOf(d), B[0] === 0 && B[1] >= 1e9) && !S.pastFits((d.source || {}).past, mark, B)) { var tl = d.source && d.source.told; return { why: "moved", told: tl && tl.now === S.shapeOf(d) && (tl.was === (mark || "") || ((d.source || {}).past || []).some(function (x) { return x.w === (mark || ""); })) ? String(tl.why) : "" }; }      // (`mark`: what the term was written for)
+    if (!PORTAL.formula.farFits(mark, S.shapeOf(d), B[0] === 0 && B[1] >= 1e9) && !S.pastFits((d.source || {}).past, mark, B)) return LNK.moved(d.source, S.shapeOf(d), mark);      // (`mark`: what the term was written for)
          // its addresses were written for another shape of that sheet (an earlier version of one of the two brought back): #REF!, never the figure of another row
     if (!S.loaded(d)) { if (pgLost[id]) return { why: "lost" }; farRead(id); return { why: "reading" }; }
-    m = farMark(id); c = farCols[id]; if (!c || !farSame(c.m, m)) c = farCols[id] = { m: m, by: {} }; if (c.by[k]) return c.by[k];
+    m = farMark(d); c = farCols[id]; if (!c || !farSame(c.m, m)) c = farCols[id] = { m: m, by: {} }; if (c.by[k]) return c.by[k];
     if (c.sh === undefined) c.sh = pgStood(id, d);
-    if (!c.sh || B[2] >= 16384 || (Math.min(B[1], X.rows(c.sh)) - B[0] + 1) * (B[3] - B[2] + 1) > 4000000) return { why: "lost" };
+    if (!c.sh || LNK.over(B, X.rows(c.sh))) return { why: "lost" };
     return (c.by[k] = { g: X.area(c.sh, B[0], B[1], B[2], B[3]) });
   }
   // what shows drawn again in its place: a sheet being typed in only lays its results anew, so nothing typed is lost
@@ -1567,30 +1565,24 @@ IN.head("page:" + id).then(function (h) { return h ? null : IN.keep({ data: d, n
     pasts = pasts || [];
     var X = PORTAL.cells, S = PORTAL.sources, sp = S.shapeOf(pagesData[base]); if (!X.moved(sh)) return Promise.resolve();
     return S.readBy(base, pagesData, "!").reduce(function (q, x) { return q.then(function () { return pgNow([x.id], true); }).then(function () { return pgLoad(x.id); }).then(function () {
-      var d = pagesData[x.id], k = d && d.sheet, any = false, on = d; if (!d) return null;
+      var d = pagesData[x.id], k = d && d.sheet, on = d; if (!d) return null;
       // a term written for the shape the sheet had until this save (`was`) is said anew and marked for the one it has now (`sp`); one written for yet another says #REF! already and stays so
-      var fm = k && Array.isArray(k.fm) ? k.fm.map(function (f) { if (typeof f[2] !== "string" || f[2].indexOf("'#" + base) < 0) return f; var t = pasts.reduce(function (s, x) { return X.reread(sh, s, base, x.w, sp, x.out); }, X.reread(sh, f[2], base, was, sp)), g; if (t === f[2]) return f; any = true; g = f.slice(); g[2] = t; return g; }) : null;
-      return any ? pgSave(x.id, Object.assign({}, d, { sheet: Object.assign({}, k, { fm: fm }) }), "", false, { read: 1 }, on) : null;      // as it stood before joins its earlier versions, in the moment of the save that moved the rows (`pgRetype`): an earlier version brought back brings the formulas of then with it
+      var fm = k && Array.isArray(k.fm) ? LNK.anew(k.fm, base, was, pasts, function (t, w, out) { return X.reread(sh, t, base, w, sp, out); }) : null;
+      return fm ? pgSave(x.id, Object.assign({}, d, { sheet: Object.assign({}, k, { fm: fm }) }), "", false, { read: 1 }, on) : null;      // as it stood before joins its earlier versions, in the moment of the save that moved the rows (`pgRetype`): an earlier version brought back brings the formulas of then with it
     }); }, Promise.resolve()).then(null, function () { say("The formulas that read this data source could not be said anew."); });
   }
   // (step WB1b, decision 9951) what a save of this source is followed by, said before it (PORTAL.sources.follows): the tabs (or data sources) whose formulas read
   // it, by a tab's own name where it is one of the same source, their dashboards, and how many charts of them stand on slides and other pages
   function pgFollows(id0) {
     var id = pgBase(String(id0 || "").replace(/^page-/, "")), S = PORTAL.sources, f = S.follows(id, pagesData); if (!f.tabs.length) return "";
-    var by = {}, me; pgList().forEach(function (p) { by[p.id] = p; }); me = by[id];
-    var sib = function (k) { return !!(me && me.tab && by[k] && by[k].tab && by[k].tab.of === me.tab.of); }, name = function (k) { return sib(k) ? String(by[k].tab.name || "") : by[k] ? String(by[k].title) : ""; };
-    return S.followsSaid(f.tabs.map(name).filter(Boolean), f.pages.map(function (k) { return by[k] ? String(by[k].title) : ""; }).filter(Boolean), f.tabs.reduce(function (n, k) { return n + pgFar(k); }, 0), !f.tabs.every(sib));
+    var n = LNK.followed(id, f, pgList()); return S.followsSaid(n.tabs, n.pages, f.tabs.reduce(function (n, k) { return n + pgFar(k); }, 0), n.apart);
   }
   // after a save of a source: each one whose formulas read it is worked out again as its own save is, one after another and in slices, its charts
   // follow, and then those that read it in turn. A save that changed no figure (a check, a name) works nothing out
   // what reads a tab or a data source, named before it is taken out or removed: those that read its columns keep their last figures (step FS2); those that read
   // its cells (step WB1b) say #REF! from then on, each by its name (a tab of the same source by its own), with its columns that hold the formulas where they have names
   function farBy(by, id) {
-    var l = pgList(), of = {}, me; l.forEach(function (p) { of[p.id] = p; }); me = of[id];
-    var name = function (x) { var p = of[x.id]; return p && p.tab && me && me.tab && p.tab.of === me.tab.of ? String(p.tab.name || "") : x.name; }, line = function (x) { return el("p", { class: "far-by", translate: "no", text: name(x) + (x.cols.length ? ": " + x.cols.join(", ") : "") }); };
-    var cols = by.filter(function (x) { return !x.cells; }), cells = by.filter(function (x) { return x.cells; });
-    return (cols.length ? [el("p", { text: "These columns read it. They keep their last figures until they are changed:" })].concat(cols.map(line)) : [])
-      .concat(cells.length ? [el("p", { text: "These read its cells. Their formulas say #REF! until it is put back or they are changed:" })].concat(cells.map(line)) : []);
+    return LNK.readers(by, id, pgList()).reduce(function (l, g) { return l.concat([el("p", { text: g.said })], g.lines.map(function (t) { return el("p", { class: "far-by", translate: "no", text: t }); })); }, []);
   }
   // What another tab of the browser saved is read before anything here is made from it (step WB1b, after its second review, 25 December 2026: "What another tab saved is never written over by a
   // copy that is behind"): of `ids`, each one the store holds another tab's writing of takes the place of the copy this tab holds, and what was learnt of it here is forgotten (`pgFresh`); a tab
@@ -1619,9 +1611,9 @@ IN.head("page:" + id).then(function (h) { return h ? null : IN.keep({ data: d, n
     farQ = farQ.then(function () { delete farOn[k]; return go(true); }).then(null, function () { say("The figures that read this data source could not be worked out again."); });
   }
   function farFollow(base) {
-    var m = farMark(base), was = farWas[base]; farWas[base] = m; if (was && farSame(was, m)) return;
+    var m = farMark(pagesData[base]), was = farWas[base]; farWas[base] = m; if (was && farSame(was, m)) return;
     // a table of the slide that shows, whose formulas read it: drawn again, on its editing screen too
-    var sl = /^#slide-(.+)$/.exec(location.hash || ""), ed = PORTAL.editor && PORTAL.editor.current ? PORTAL.editor.current() : null; if (sl && /^[\[!]/.test(JSON.stringify(cvRead().slides[sl[1]] || 0).split("'#" + base).slice(1).map(function (t) { return (/^(?:~[a-z0-9]{1,12})?'([\[!])/.exec(t) || [])[1] || ""; }).join(""))) setTimeout(function () { if (ed && ed.redraw) ed.redraw(); else farDraw(); }, 0);
+    var sl = /^#slide-(.+)$/.exec(location.hash || ""), ed = PORTAL.editor && PORTAL.editor.current ? PORTAL.editor.current() : null; if (sl && LNK.within(JSON.stringify(cvRead().slides[sl[1]] || 0), base)) setTimeout(function () { if (ed && ed.redraw) ed.redraw(); else farDraw(); }, 0);
     PORTAL.sources.readBy(base, pagesData).forEach(function (x) { farAgain(x.id); });
   }
   // the things of a slide with its tables' figures as they are now, for what asks no source: a file, a small drawing kept by what it holds
@@ -1653,8 +1645,8 @@ IN.head("page:" + id).then(function (h) { return h ? null : IN.keep({ data: d, n
   if (PORTAL.formula && !document.documentElement.hasAttribute("data-file")) PORTAL.formula.away({
     turn: function () { if (!farTick) { farTick = 1; farT++; setTimeout(function () { farTick = 0; }, 0); } return farT; },
     list: function () {
-      var t = this.turn(), n = {}; if (farList && farList.t === t) return farList.l;
-      farList = { t: t, l: pgApart().filter(function (p) { var r = pagesData[p.id]; return r && !r.of && (!pgNone(p.id) || pgSheetOnly(p.id)); }).map(function (p) { var o = PORTAL.sources.offered(p.id, p.title, pagesData[p.id]), k = o.name.toLowerCase(); n[k] = (n[k] || 0) + 1; if (n[k] > 1) o.name += " (" + n[k] + ")"; if (p.tab && p.tab.of) { o.book = String(p.tab.of); o.tab = String(p.tab.name || ""); o.no = tbIds(p.id).indexOf(p.id); } return o; }) }; return farList.l;      // (a tab says its source, its own name and its place: a formula names a cell of it as its file does, step WB1b; one on which no table was found holds no column and is read by its cells all the same, step DW1, F552)      // two of one name are told apart
+      var t = this.turn(); if (farList && farList.t === t) return farList.l;
+      farList = { t: t, l: LNK.listed(pgApart().filter(function (p) { var r = pagesData[p.id]; return r && !r.of && (!pgNone(p.id) || pgSheetOnly(p.id)); }), pagesData, PORTAL.sources.offered, tbIds) }; return farList.l;      // (a tab says its source, its own name and its place: a formula names a cell of it as its file does, step WB1b; one on which no table was found holds no column and is read by its cells all the same, step DW1, F552)      // two of one name are told apart
     },
     past: function () { var t = this.turn(); if (!farGone || farGone.t !== t) farGone = { t: t, l: PORTAL.sources.gone(pagesData) }; return farGone.l; },
     column: farColumn, area: farArea, letters: farLetters, formula: function (id, r, c) { var q = farCols[id], s = q && q.sh, t = s && r < PORTAL.cells.rows(s) && c < PORTAL.cells.cols(s) ? String(PORTAL.cells.raw(s, r, c)) : ""; return /^=./.test(t) ? t : ""; },      // (the formula of a cell of another tab, read with its area: FORMULATEXT, ISFORMULA, step FN3)
