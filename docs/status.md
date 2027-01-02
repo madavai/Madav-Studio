@@ -13,7 +13,7 @@ It is for agents. The owner reads his own page, which takes "In one line" and "W
 
 ## In one line
 
-Stage 3, the ground is drawn out, is being built: 24 of its 35 moves are merged. The newest is step 51, the second move of Keeping: the rules of a kept source, the backup, the shared list, the company's theme, the drive and a person's slides are in the new project. Nothing a person sees has changed.
+Stage 3, the ground is drawn out, is being built: 26 of its 35 moves are merged. The newest are step 52, the third move of Keeping, and step 56: the pure rules of who may see and change are in the new project, and no rule is looser. Nothing a person sees has changed.
 The page weighs 6,347 KB before the first screen, under its limit of 6,430 KB. The full walk of 1 January did not pass, for two checks of its own that are behind and no fault of the app.
 
 ## Which build
@@ -30,26 +30,27 @@ The chain of sessions: the sixth is at depth 5 of 8, its workers at 6. A seventh
 ## Merged
 
 - Stages 1 and 2, and stage 3 up to the first cut of the sheet: `docs/history/handover-the-move-2026-12-30-fourth.md` and the steps themselves. Stage 2 closed on the full walk of 29 December (run 52587241642 on `03caa9d`).
-- Stage 3, 24 of 35 moves, each with its reviewer's signature under "Tried" and its "Rows that stay" on its step: figures 1; Words 1 to 6; Counting 1 to 5 (the last: pull request 143, `f9a5d12`);
-  the sheet's own rules (three cuts); the switchboard; Keeping 1 and 2 (pull requests 154 and 158; 161, 166 and 169, the last `abc79f5`); Reading a file 1 to 3 (pull requests 145; 150 and 152; 155 and 160, the last `7d331a8`); 
+- Stage 3, 26 of 35 moves, each with its reviewer's signature under "Tried" and its "Rows that stay" on its step: figures 1; Words 1 to 6; Counting 1 to 5 (the last: pull request 143, `f9a5d12`);
+  the sheet's own rules (three cuts); the switchboard; who may see and change (pull request 174, `4a4a289`); Keeping 1 to 3 (pull requests 154 and 158; 161, 166 and 169; 173, `6f2edc4`); Reading a file 1 to 3 (pull requests 145; 150 and 152; 155 and 160, the last `7d331a8`); 
   Formulas 1 to 3 (the engine: pull request 139, `88e369b`; the last: pull request 146, `2914be0`, the first merge of the sixth coordinator).
-  The parts: `packages/ground-figures`, `ground-words`, `ground-counting`, `ground-sheet`, `ground-switchboard`, `ground-formulas`, `ground-reading`, `ground-keeping`. Their notes: `docs/reference/notes/`.
+  The parts: `packages/ground-figures`, `ground-words`, `ground-counting`, `ground-sheet`, `ground-switchboard`, `ground-formulas`, `ground-reading`, `ground-keeping`, `ground-access`. Their notes: `docs/reference/notes/`.
 - Beside the moves: the program of a move (step 300), strict made scripts (302), the rows that stayed and the helpers' counts on the owner's page (305, 307), the list of checks that hold less (306), 40 of them made whole (309), the made scripts shortened again (310, pull request 136, `a58b2f0`).
 - What each pull request of 31 December was, word for word as this page held it: `docs/history/handover-the-move-2026-12-31-fifth.md`.
-- On `main` now: `beforeAppKB` 6,346.9 of 6,430; 85 `cut` names, 79 thin lines (the owner's page says 68 until step 320 mends its count); 119 script files of 120 (a way to take one back: the first move of Formulas, "Tried"); one nudge of a slide 29,773 of 30,000; a scroll through data 83,392.
+- On `main` now: `beforeAppKB` 6,347.8 of 6,430; 85 `cut` names, 79 thin lines (the owner's page says 68 until step 320 mends its count); 119 script files of 120 (a way to take one back: the first move of Formulas, "Tried"); one nudge of a slide 29,773 of 30,000; a scroll through data 83,392.
 
 ## Running
 
-`main` is at `42468a2` (papers, pull request 171) and these papers. No pull request is open, and no reviewer runs.
-Three workers run since 1 January, 22:52 UTC, each `claude-opus-5-6` at `xhigh`, each on ONE branch, each told to send its plan in ten lines and wait.
+`main` is at `4a4a289` (pull request 174, the fourteenth merge of the sixth coordinator) and these papers. Pull request 175 is open: its review passed on `436a232`, and it takes `main` in with the reviewer's 12 lines before it merges.
+One worker and one reviewer run, each `claude-opus-5-6` at `xhigh`.
 The second move of Keeping is Done in three pull requests (161, 166, 169); the signatures in full: `docs/history/the-move-step-051-signatures.md`.
 
-- Step 52, the third move of Keeping (`views/sheet.js`, one row): brief `docs/briefs/052-keeping-move-3-of-4.md`, branch `claude/step-52-keeping-move-3-of-4`. One pull request. Worker `session_01R7sWULoRFfjxkkaBHqAQQz`.
+The third move of Keeping is Done: pull request 173, merged on 2 January, 01:17 UTC as `6f2edc4`, signed on the step; `after` stays in `views/sheet.js`.
+
+- Step 53, the last move of Keeping, in THREE pull requests: brief `docs/briefs/053-keeping-move-4-of-4.md`, branch `claude/step-53-keeping-move-4-of-4`. The first is row 2 (`join.js`) alone; the second rows 5, 6, 7 and the third rows 1, 3, 4, each by a NEW worker (`-2`, `-3`).
+  The third starts only after pull request 174 is merged. Not one call more on a nudge. Worker: starts when these papers are on `main`.
 - Step 54, the first move of Links, in TWO pull requests: brief `docs/briefs/054-links-move-1-of-2.md`, branch `claude/step-54-links-move-1-of-2`.
   The first makes the part and moves rows 1 and 5 (`anywhere.js`, `sources.js`); the second, rows 2, 3 and 4, by a NEW worker on `-2`. Worker `session_01R7sWUKqYxx1xqVzKf8vcpu`.
-- Step 56, who may see and change: brief `docs/briefs/056-who-may-see-and-change-is-drawn-out.md`, branch `claude/step-56-who-may-see-and-change`. Rows 1 to 4 run on the server and stay whole, with the move of the server, unless its plan shows otherwise; no rule looser.
-  Worker `session_01R7sWUMQyQiRi3AZa8pcPKJ`.
-  The three share only the made lists (`names.json`): whichever merges later takes the earlier one's in. Rows 3 and 4 of step 54 are never cut while step 56 has `shell/shared.js` in hand.
+Who may see and change is Done: pull request 174, merged on 2 January, 01:36 UTC as `4a4a289`, signed on the step; a new part `packages/ground-access`; rows 1 to 4 stay whole on the server; no rule looser.
 
 ## What comes next
 
@@ -78,6 +79,7 @@ The second move of Keeping is Done in three pull requests (161, 166, 169); the s
   `test_scales` asks only that what was drawn is right, never how many, so a chart that never appears would pass.
 - Small things open: `tools/bridge.test.mjs` line 382 was red once on papers (pull request 153): it counts the names on the page, 316 where it had counted 318, while scripts still come in after the first screen; a count that hangs on timing, for the page of the red checks.
 - Small things open (from step 48): the signature of pull request 150 said no check held less, and two did (`test_versions` 32, `test_pictures` 55); pull request 152 closed both, and step 48 says so;
+  the guard of older checks does not see a changed check program in `old-studio/tools/` (step 329, a tool's fault; only the reviewer holds those);
   `tools/move.mjs`, lines 297 and 419, still say "eight files" where the mark of the rules has ten names; so do lines 134 and 151 of `docs/reference/how-the-move-goes.md`.
 - Small things open (from the reviewer of step 47): the table of 18 colour names stays in `canvas/tabletools.js` for the third move of the table, whose home is under the same guard against colours: that move decides where it stands;
   `bridge.mjs --check` does not see a reader carried into every downloaded file (a check of the part holds it now).
@@ -86,8 +88,7 @@ The second move of Keeping is Done in three pull requests (161, 166, 169); the s
 - Small things open (from the reviewer of step 46): `docs/reference/notes/the-bridge.md`, line 71, says `test_grid` is kept from going blind; it was not, and step 46's lines closed it for every part;
   the last row of `ledger.js` (step 41) is written "moved whole" and that of `wired.js` (step 46) "in part", though both stand the same way: one form for both;
 - Small things open, older: `docs/reference/how-the-move-goes.md`, lines 141, 217 and 219, describe `shell/languages.js` and `speak.js` as they were; the rows of `shell/speak.js` and `shell-words.js` in `where-every-file-goes.md` name `apps/studio` as home on a reviewer's advice, in no decision,
-  and no step takes them yet;
-  on `docs/pages/rows-that-stayed.md` the third row of the first move of figures lacks its "Goes with".
+  and no step takes them yet; on `docs/pages/rows-that-stayed.md` the third row of the first move of figures lacks its "Goes with".
 
 ## The short list of the handover
 
@@ -111,6 +112,7 @@ Handed over by `session_01R7sWUKkZaWXZGhYbZrJEDz`. What this page held before: `
   a chart point numbered very high that makes the page stand still for half a minute (step 322); a shared list that can lose a colleague's change for good (step 323, after the whole move on his word, decision 98); a theme's closing slide sent though "Nothing was changed" is said (step 324);
   a colleague who looks just before a change arrives does not see it until a reload (step 325); two windows that set the same new filter on one chart are not joined, with an error (step 326);
   a viewer whose sign-in answers late keeps an editor's buttons for the visit (step 327, asked of the owner); a list of roles without a word for everybody else reads as editor on the page and viewer in the store (step 328);
+  a tile's address that opens nothing when its description is very long in Chinese or Japanese (step 330);
   the note after a sort (step 293, now in `packages/ground-sheet/src/cells-app-alone.ts`); GitHub's check without its key (step 311);
   a controller worked out from others does not follow them on a dashboard (step 313) nor in a downloaded presentation (step 314), found by the worker of step 46, told to the owner on 31 December.
 - In the checks: two blocks of the full walk red since pull request 103 through the walk's own helper (step 312); one check that had gone blind (`test_frame`), mended with step 310.
