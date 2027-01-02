@@ -34,7 +34,7 @@ For step 64 (`endless.js`, the second move of this part), step 74 (the rest of `
 ## Two old faults, carried or seen, none mended
 
 - **`gunzip` reads on for ever where the bytes break off**: past the end it reads noughts, and noughts are an empty block that is not the last. Only a browser without `DecompressionStream` and with a broken block meets it; the page then stands still. A test ends such a reading from outside, in the old lines and the new.
-- **In a downloaded presentation the small copies in the list of slides sometimes lack their icons**, by chance, on `main` too: 5 of 6 openings of `main`'s own file, 0 of 6 of the same file with 1,745 letters of a note more. The slide itself has them each time.
+- **In a downloaded presentation the small copies in the list of slides sometimes lack their icons**, by chance, on `main` too: on a quiet machine in 6 of 12 openings of `main`'s file, and in 7 of 12 of this one's. The slide itself has them each time.
   They are drawn while the block of icons is still on its way, and nobody draws them again. **So two builds are compared without them**, or chance says that they differ.
 
 ## How it was proved
@@ -44,3 +44,19 @@ For step 64 (`endless.js`, the second move of this part), step 74 (the rest of `
 - 55 faults laid in, 55 seen: each of the 13 functions emptied once, 27 in the moved lines, 15 in the lines that stay. **A break that never ends holds the machine long after the test was stopped**, for `node --test` starts each file in a program of its own: start the file by itself, with a limit that kills.
 - **A story is handed to both, so neither may write into it**: the first 1,500 "differed" because the lines of a story had got their marks in the first telling.
 - To make the presentation with the block packed, the browser's reader has to be slow: on the home the icons are read within a second.
+
+## Which old checks need what
+
+Ten places in nine files were named in the pull request; the reviewer decides each.
+
+- **Who loads `icons.js` needs `icons-unpacking.js` before it**: `check-canvas.mjs` line 17, from which 16 more programs take their loader, and `check-deckfile.mjs` line 273. All are red as they load, none in silence.
+- `test_icons.py` line 62 holds what stands in the tag `shell-icons`.
+- **Seven are right and hold less**: `test_icons` 67, `test_away` 62, `test_inplace` 34, `test_rails` 98, `test_core_engine` 104, `check-ownforms` 109 forbid or count something in `icons.js`; `check-offline` 47 forbids a writing in `shared.js`.
+  The first six read the made script, for there the types are off and the quotes are of one kind.
+- **For row 2 nothing else is needed**: what the shell must not hold is asked of `moved.left()`, which reads every file the made script names.
+- A fault laid into a copy in which a round of checks is running spoils the round. Lay it into a copy of its own.
+
+## The time it took
+
+2 January 2027, by its clock. An hour and a half in one session. The cut stood in a copy, measured, before the plan was sent, and the part with its tests and both cuts was pushed a quarter of an hour after the start. The proof in a browser took a quarter of an hour.
+The rest was the rounds of the old programs, and `main` taken in twice. **What cost the most was too much at once**: a round on each build, a search of the checks and a loop that never ended stood side by side on four cores, and each took three times as long.
