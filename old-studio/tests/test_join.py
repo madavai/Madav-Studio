@@ -45,7 +45,7 @@ class Join(unittest.TestCase):
         for word in ("pagehide", "visibilitychange"):
             self.assertNotIn(word, editor, "when the page goes away is heard in one place, templates/unsaved.js")
         self.assertEqual(len(re.findall(r"P\.unsaved\.leaving\(", head)), 1, "the editing screen asks the one hearing, once")
-        self.assertEqual(len(re.findall(r'addEventListener\("pagehide"', text("templates", "unsaved.js"))), 1)
+        self.assertEqual(len(re.findall(r'addEventListener\("pagehide"', text("templates", "unsaved.js") + text("templates", "unsaved-sheet-typed-changes.js"))), 1)
         self.assertIn("pushUndo(own)", head, "this tab's own form of a thing the other tab changed later is a step of its line")
         self.assertIn("ed.changed()", shell, "a slide deleted in another tab is kept where it was changed here")
         self.assertIn("lineAside(E.lineKey, E.lineB", head, "a slide's line of steps is put aside as its screen shuts")

@@ -1104,8 +1104,85 @@
     return { three: three, wire: wire, whole: whole, order: order, pictures: pictures, files: files, sameFile: sameFile, sameFiles: sameFiles, same: same, change: change, tabs: tabs };
   }
 
+  // packages/ground-keeping/src/leftas-how-dashboard-left.ts
+  function leftAsKept(ask) {
+    var NAME = "portal.left", MOST = 200, ROOM = 4e5;
+    function all(s) {
+      try {
+        var v = JSON.parse(s().getItem(NAME) || "{}");
+        return v && typeof v === "object" && !Array.isArray(v) ? v : {};
+      } catch (e) {
+        return {};
+      }
+    }
+    var tab = ask.tab, own = ask.own;
+    function put(s, key, v) {
+      var a = all(s), ks, t;
+      delete a[key];
+      if (v) a[key] = v;
+      ks = Object.keys(a);
+      while (ks.length > MOST) delete a[ks.shift()];
+      t = JSON.stringify(a);
+      while (t.length > ROOM && ks.length > 1) {
+        delete a[ks.shift()];
+        t = JSON.stringify(a);
+      }
+      try {
+        if (ks.length) s().setItem(NAME, t);
+        else s().removeItem(NAME);
+      } catch (e) {
+      }
+    }
+    function flat(v, l) {
+      return Object.assign({}, v, { p: l.p || v.p || "", d: l.d });
+    }
+    function parts(v, d) {
+      var o = {};
+      [["f", "f"], ["f", "l"], ["t", "t"], ["w", "w"], ["w", "n"], ["c", "c"]].forEach(function(x) {
+        if (d.indexOf(x[0]) >= 0 && v[x[1]] !== void 0) o[x[1]] = v[x[1]];
+      });
+      return o;
+    }
+    function whole(x) {
+      var v = ask.link().clean(x), d = x && typeof x.d === "string" && /^[ftwc]{1,4}$/.test(x.d) ? x.d : "";
+      if (!v || !d) return null;
+      v.p = typeof x.p === "string" ? x.p.slice(0, 80) : "";
+      return { v: v, d: d };
+    }
+    var MINE = {};
+    function mine(key) {
+      return !!MINE[key] && JSON.stringify(all(own)[key]) === MINE[key];
+    }
+    return {
+      hand: ask.hand,
+      read: function(key) {
+        var has = Object.prototype.hasOwnProperty, a = all(tab);
+        if (has.call(a, key)) return whole(a[key]);
+        a = all(own);
+        return has.call(a, key) ? whole(a[key]) : null;
+      },
+      keep: function(key, l, hand) {
+        if (!l || !l.v) return;
+        put(tab, key, flat(l.v, l));
+        if (hand || mine(key)) {
+          put(own, key, flat(parts(l.v, l.d), l));
+          MINE[key] = JSON.stringify(all(own)[key]);
+        }
+        ask.link().behind();
+      },
+      // what the link said is behind it now
+      stands: function(key, l) {
+        put(tab, key, l ? flat(l.v, l) : {});
+      },
+      drop: function(key, gone) {
+        put(own, key, null);
+        if (gone) put(tab, key, null);
+      }
+    };
+  }
+
   // apps/bridge/src/carried/keeping-app-alone.ts
-  var names = { cutKeepingAppAlone: { talkKept: talkKept, basketKept: basketKept, ownIcons: ownIcons, ideasLookedAt: ideasLookedAt, joinRules: joinRules } };
+  var names = { cutKeepingAppAlone: { talkKept: talkKept, basketKept: basketKept, ownIcons: ownIcons, ideasLookedAt: ideasLookedAt, joinRules: joinRules, leftAsKept: leftAsKept } };
 
   // apps/bridge/src/the-bridge.ts
   carry(typeof window !== "undefined" ? window.PORTAL = window.PORTAL || {} : globalThis.PORTAL = globalThis.PORTAL || {}, names, { "from": "apps/bridge/src/carried/keeping-app-alone.ts", "carried": ["cutKeepingAppAlone"], "dropped": [], "where": [] });
