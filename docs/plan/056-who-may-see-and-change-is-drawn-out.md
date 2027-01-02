@@ -1,6 +1,6 @@
 # 56. Who may see and change is drawn out
 
-- State: Building
+- State: Done
 - When: Next
 - Agreed: 29 December 2026, "yes"
 - Stage: 3. The ground is drawn out
@@ -70,6 +70,14 @@ One small move: the rows of the list are taken from the copy and put at their ne
 
 None.
 
+### Rows that stay (2 January 2027: none for the work on checks; each reason read by the reviewer)
+
+- Row 1 (`functions/api/assist.js`): who is asking, whole. It runs at the web address, which takes the file as it lies; the bridge carries a part into the page alone. With step 148, which takes the rest of `assist.js`.
+- Row 2 (`functions/api/assist.js`): who is an editor, whole. The same reason. With step 148.
+- Row 3 (`functions/api/store.js`): roles, whole. The same reason. With step 148, which takes the rest of `store.js`.
+- Row 4 (`functions/api/store.js`): who asks, whole. The same reason; it is row 1's text once more. With step 148.
+- Row 5 (`shell/shared.js`), in part: `RO`, `who`, `whoIn`, `viewer`, `whoSet`, `whoHash`, `signedAs`, the condition of who is asked, both calls, the 1,200 ms, the race, every writing of the role and the two hung names: run at load or read by the whole shell. With step 145.
+
 ### Turned down, and why
 
 None.
@@ -84,4 +92,7 @@ None.
 
 ## Tried
 
-None.
+- 2 January 2027, the reviewer of pull request 174 (`session_01R7sWUJVPF2F414BwDjF4bQ`), who did not build it: **step 56 signed**: row 5 in part, rows 1 to 4 whole in the old folder, on `6d858b2`, its older check and the join with step 52 on `1bee53b`; merged as `4a4a289`.
+  Old beside new, 20,075 stories and 30,351 questions: no difference, no freer role. In a browser 45 cases of who reads, by lists and by groups, late, never, broken, another person, a store that refuses: the same.
+  Screens in light, dark and phone width the same byte for byte. Ten faults laid in were each seen. `test_budgets` 12 of 12, a nudge 29,773 on both; 6,347.25 to 6,347.78 KB.
+  Older checks: 1 file "check behind", none red; none holds less. Carried as they are: steps 230, 327, 328. Not done: a real sign-in, a real phone, another browser, the full walk.
