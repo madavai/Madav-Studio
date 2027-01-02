@@ -77,6 +77,11 @@ One small move: the rows of the list are taken from the copy and put at their ne
 
 None.
 
+### Rows that stay (2 January 2027, the first of three pull requests: none for the work on checks; the reason read by the reviewer)
+
+- Row 2 (`join.js`), in part: one line, which makes the rule once for the page and hangs it. Hung by the bridge, the rule would have to go into a downloaded presentation, which never had it. With step 144, whose `views/home.js` is the last that asks for it.
+- Rows 5, 6 and 7, whole for now: the second pull request. Rows 1, 3 and 4, whole for now: the third.
+
 ### Turned down, and why
 
 None.
@@ -91,4 +96,7 @@ None.
 
 ## Tried
 
-None.
+- 2 January 2027, the reviewer of pull request 178 (`session_01R7sWUJp9N4oWToucKqSXFk`), who did not build it: **step 53 signed for its first part, row 2 in part**, on `185be34`; merged as `19567ef`. The step is Done only when all three are merged.
+  The moved rule compared with the old one on 685,000 questions and 9,755 stories, none differs; 14 faults laid in, each seen; two tabs of two builds both ways, with a database and without, as on `main`; both downloaded files byte for byte.
+  A nudge 29,773 and Undo 28,388 as before; 119 script files, 86 `cut` names, 0.04 KB less before the first screen. Two older checks behind; no check holds less. The old fault of step 326 is the same in both, and its test turns red when mended.
+  Not tried: most other old check programs (the worker ran 181), another browser, two devices, the full walk.
