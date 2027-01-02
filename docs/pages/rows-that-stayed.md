@@ -2,7 +2,7 @@
 
 - Kind: Guide
 
-84 rows of 23 steps stayed in the old folder. The list is made from the steps, never typed. A row leaves it when it has moved.
+92 rows of 24 steps stayed in the old folder. The list is made from the steps, never typed. A row leaves it when it has moved.
 
 ## The list
 
@@ -92,3 +92,11 @@
 | **56.** Who may see and change is drawn out | **Row 3** (`functions/api/store.js`) | Roles, whole. The same reason. | With step 148, which takes the rest of `store.js`. |
 | **56.** Who may see and change is drawn out | **Row 4** (`functions/api/store.js`) | Who asks, whole. The same reason; it is row 1's text once more. | With step 148. |
 | **56.** Who may see and change is drawn out | **Row 5** (`shell/shared.js`), in part | `RO`, `who`, `whoIn`, `viewer`, `whoSet`, `whoHash`, `signedAs`, the condition of who is asked, both calls, the 1,200 ms, the race, every writing of the role and the two hung names: run at load or read by the whole shell. | With step 145. |
+| **58.** The cleaners: move 1 of 4 | **Row 1**, one of rows 1 to 4 (`functions/api/assist.js`, `functions/api/store.js`), whole | They run on a server, which takes the file as it lies. | With step 148. |
+| **58.** The cleaners: move 1 of 4 | **Row 2**, one of rows 1 to 4 (`functions/api/assist.js`, `functions/api/store.js`), whole | They run on a server, which takes the file as it lies. | With step 148. |
+| **58.** The cleaners: move 1 of 4 | **Row 3**, one of rows 1 to 4 (`functions/api/assist.js`, `functions/api/store.js`), whole | They run on a server, which takes the file as it lies. | With step 148. |
+| **58.** The cleaners: move 1 of 4 | **Row 4**, one of rows 1 to 4 (`functions/api/assist.js`, `functions/api/store.js`), whole | They run on a server, which takes the file as it lies. | With step 148. |
+| **58.** The cleaners: move 1 of 4 | **Row 8** (`callouts.js`), in part | How a point is named (it asks the page), where a note stands and its drawing. | With step 82. |
+| **58.** The cleaners: move 1 of 4 | **Row 10** | Holding stays with the sheet for good; the two ask each other. No step takes it. Row 6 leaves nothing; what is left of `board.js` goes with step 85. | Not written on the step yet. |
+| **58.** The cleaners: move 1 of 4 | **Row 5**, one of rows 5 and 7: whole for now | The second pull request. | Not written on the step yet. |
+| **58.** The cleaners: move 1 of 4 | **Row 7**, one of rows 5 and 7: whole for now | The second pull request. | Not written on the step yet. |

@@ -59,6 +59,7 @@ These old checks look at less too, and the fault is seen elsewhere. They are not
 | `test_chartforms.py`, line 32 | That the map's rules ask for no store, no page and no clock | 40 | `packages/ground-counting/test/values-alone.test.ts` |
 | `test_workspace.py`, line 57 | That nothing is kept under an old `dtc-` name: it looks for the word `localStorage`, and the store is handed in now | 50 | `test_oldnames.py`, red for such a name in the part's file and in the made script (planted), and the part's own tests |
 | `test_away.py`, line 52 | That a piece cut out of the shell keeps no press listener of its own | 51 | `packages/ground-keeping/test/values-alone.test.ts`, red for `addEventListener` in any file of the part (planted) |
+| `test_away.py`, line 52 | That the chart's cleaner has no press listener of its own | 58 | `packages/ground-values/test/values-alone.test.ts` |
 
 ## Seen whole again
 
