@@ -73,25 +73,28 @@ Nothing moved, and nothing was built. For whoever takes `endless.js` one day. Th
 - **As it loads it changes the browser's own `attachShadow`** (lines 112-113), so that it hears every root from its making. `rowfit.js` changes the same one later (lines 147-151), round this one: a new root is heard here first, then watched there. No other script changes it; `away.js` only listens to the page.
 - **Seven scripts ask it by name**: `canvas/moving.js`, `editor/blocks.js`, `editor/stepgal.js`, `figart.js`, `figs.js`, `present/mode.js`, `views/home.js`. The page of the bridge says 8, for it counts `workspace.js` too, which walks over every name. Both are right.
 
-### The 12 lines that hold a rule without a page, and why none leaves alone
+### The 15 rules without a page, and why none leaves alone
 
 | Line | The rule | What the same line asks |
 |---|---|---|
 | **30** | A frame that scrolls is no frame (`auto`, `scroll`) | The element's computed style |
-| **31** | What hides what leaves it is a frame | Three more fields of that style |
+| **31** | What hides what leaves it is a frame | Two more fields of that style, beside what line 30 read |
 | **37** | Which properties carry a thing | Nothing: a pattern, which line 40 alone uses |
 | **40** | Whether an animation carries its thing at all | Its timing, its frames and its clock |
-| **42** | A round is read at 17 moments | It sets the animation's clock to each |
+| **41-42** | A round is read at 17 moments | It sets the animation's clock to each |
 | **43** | The smallest and the largest of each edge | The element's box |
 | **45** | A quarter more than that | It puts the clock back |
 | **48** | Inside the window, with room round it | The box, whether it is drawn, the window's size |
 | **51** | What a watcher is known by | The watchers there are; the browser is handed the same text |
 | **61** | Room in steps of 50, 5,000 at most | The thing's frame, and what is remembered of it |
+| **63** | The room of a watcher only grows: the wider of the two | The browser watches the frame anew |
 | **69** | What is idle or finished is let go | The animation's state |
+| **79** | What is idle is let go, as in line 69 | Whether its thing is still on the page |
+| **85** | Only what never ends counts (`iterations === Infinity`) | The animation's timing and its thing |
 | **104** | The clock adds only while in view | The time of the frame, and of the one before |
 
-- Each is one expression. Taken out, its line stays, asks the page as before, and asks for its rule as well. Line 37 alone would leave the old file.
-- **Three functions name no word the part's test refuses** (`up`, `reachOf`, `put`), and they are the page all the same: `test/values-alone.test.ts` does not know `getBoundingClientRect`, `getComputedStyle`, `IntersectionObserver`, `getAnimations`, `pause`, `play` or `attachShadow`. Its yes is no proof here.
+- Each is a short expression or two. Taken out, its line stays, asks the page or the watcher's own memory as before, and asks for its rule as well. Line 37 alone would leave the old file.
+- **Fourteen of the file's 17 functions name no word the part's test refuses**, and most are the page all the same. It refuses `later`, `hear` and `loop` alone, and lines 23 and 110: it does not know `getBoundingClientRect`, `getComputedStyle`, `IntersectionObserver`, `getAnimations`, `pause`, `play` or `attachShadow`, and sees no page behind `G` and `D`, the file's short names for the window and the document. Its yes is no proof here.
 
 ### Two trials, built in copies outside the project
 
@@ -108,20 +111,22 @@ Nothing moved, and nothing was built. For whoever takes `endless.js` one day. Th
 | **`check-endless.mjs`** | all passed (37) | stops as it loads | all passed (37) |
 
 - **A needs a tag of its own**, for the tag `shell-endless` is handed to every downloaded file and may hold one file. It also leaves `test_endless.py` line 31 green and holding less. `check-endless.mjs` lines 19 and 60 would need the made script first.
-- **B works, and was turned down.** The ground's half passes its test only because the test does not know the words above, and the page's half (eleven questions and the lines that run at load) would stand in the bridge, which holds no function of the Studio. It would be the first script of the page and of every downloaded file.
+  A took the rules out of 12 lines: 63, 79 and 85, and the 17 moments of line 41, stayed where they are, so its figures are the least it would cost.
+- **B works, and was turned down.** The ground's half passes its test only because the test does not know the words above, and the page's half (eleven questions and the lines that run at load) would stand in the bridge, which holds no function of the Studio. It would be the first script of the page and of every downloaded file. Its calls are not the reason: handed the window and the document themselves, and not eleven questions, it costs none more (counted by the reviewer: 8; 5; 5).
 - **The program does not warn of B.** `--dry` says "0 refused, 1 to do", and `bridge.mjs --check` accepts a carried file that names the page.
   Only three tests of the bridge turn red, for they run each made script where there is no page ("window is not defined"): `apps/bridge/test/strict.test.ts` lines 26 and 37, `what-a-browser-needs.test.ts` line 30.
+- **A third way, tried by the reviewer, is refused**: the rules joined to a made script every file carries already (`figs-dates-clock.js`), so with no script file more. `bridge.mjs --check` says that it "stands after endless.js in a downloaded file" and "has to stand before", and no script file stands before `endless.js`.
 - Not tried on either: the other old programs, and the cases of movement beside `main`'s in a browser. Whoever builds one does both first.
 
 ### Why it stays, and with what it goes
 
-- **No row stays for the checks alone** (decision 82), and this one does not: the file's own old check passes B as it stands. It stays because what would leave is twelve expressions that cost a call each, or the page itself under other names.
+- **No row stays for the checks alone** (decision 82), and this one does not: the file's own old check passes B as it stands. It stays because what would leave is fifteen short rules that cost calls, or the page itself under other names, and a part of the ground names no page.
 - **It goes with step 97**, which takes `rowfit.js`, the other script that changes `attachShadow`, and `away.js`, which hears the whole page too. Then the order of the two can be held in one place, and the file moves once, as it is.
-- **Its home is the owner's question, asked before that step.** Decision 47 says `ground-door`.
+- **Its home is the owner's question, asked before step 69**, the first step that moves a script which asks for it (`views/home.js`, lines 28-105, with line 88). Decision 47 says `ground-door`.
 
 | Home | For | Against |
 |---|---|---|
-| **The screen's tools**, `packages/tool-screen` | A tool may name the page. `rowfit.js` and `away.js` go there | `figs.js`, `figart.js` and `editor/blocks.js` become things, and a thing may not use a tool: the watcher is handed to them |
+| **The screen's tools**, `packages/tool-screen` | A tool may name the page. `rowfit.js` and `away.js` go there | None of the seven that ask may use it there (`tools/check-tiers.mjs`): four become things (`figs.js`, `figart.js`, `editor/blocks.js`, lines 28-105 of `views/home.js`), three another tool, `tool-steps` (`canvas/moving.js`, `editor/stepgal.js`, lines 306-496 of `present/mode.js`). The watcher is handed to each |
 | **The ground's door**, `packages/ground-door` | All who ask may use the ground directly | A part of the ground names no page: it would be trial B |
 
 ### The time it took
