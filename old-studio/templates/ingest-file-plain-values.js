@@ -6972,8 +6972,1643 @@
     return Object.assign({}, Object.assign({}, cells, figures), tables, parts);
   }
 
+  // packages/ground-values/src/ingest-record-newer-file.ts
+  function recordNewerFile(ask) {
+    var has = ask.has, pgLow = ask.pgLow, tablesKnown = ask.tablesKnown, byFile = ask.byFile, faceWays = ask.faceWays, faceKept = ask.faceKept, pgBides = ask.pgBides, JOBS = ask.JOBS, inParts = ask.inParts, keptIn = ask.keptIn, forgetCells = ask.forgetCells, cellNames = ask.cellNames, isoOf = ask.isoOf, PLAIN = ask.PLAIN, namesAt = ask.namesAt, kindOfForm = ask.kindOfForm, pgStood = ask.pgStood, A_KINDS = ask.A_KINDS, plainIn = ask.plainIn, pgCalled = ask.pgCalled, bookOf = ask.bookOf, faceSet = ask.faceSet, coinSaid = ask.coinSaid, unitsOf = ask.unitsOf, number = ask.number, coinWord = ask.coinWord, coinsOf = ask.coinsOf, bare1 = ask.bare1, coinIn = ask.coinIn, figure = ask.figure, clean = ask.clean, unitIn = ask.unitIn, decs = ask.decs, isNum = ask.isNum, I_MON3 = ask.I_MON3, faces = ask.faces, kept0 = ask.kept0, european = ask.european, signIn = ask.signIn, unitAt = ask.unitAt, entire = ask.entire, named0 = ask.named0, text = ask.text, toldIn = ask.toldIn, ownFig = ask.ownFig, colKind = ask.colKind, dayFirst = ask.dayFirst, month = ask.month, ownSlot = ask.ownSlot, ownDays = ask.ownDays, mayDate = ask.mayDate, slot = ask.slot, Unreadable = ask.Unreadable;
+    function pgPer(d) {
+      var p = d && d.look && d.look.per;
+      return p && typeof p === "object" ? p : {};
+    }
+    function pgBare(d) {
+      var p = pgPer(d), av = d && d.avg || [], l = av.filter(function(k) {
+        return !(has(p, k) && p[k] & 1);
+      }), o;
+      if (l.length === av.length) return d;
+      o = Object.assign({}, d);
+      if (l.length) o.avg = l;
+      else delete o.avg;
+      return o;
+    }
+    function pgNoted(d) {
+      var p = pgPer(d), av = d.avg || [], is = function(k) {
+        return has(p, k) && p[k] & 1;
+      }, on = function(k) {
+        return is(k) && av.indexOf(k) < 0 && !(has(d.kinds || {}, d.labels[k]) && !(p[k] & 2));
+      }, P1;
+      if (d.sums.some(function(k) {
+        return is(k) && !on(k);
+      })) {
+        P1 = Object.assign({}, p);
+        d.sums.forEach(function(k) {
+          if (is(k) && !on(k)) {
+            if (p[k] & 2) P1[k] = 2;
+            else delete P1[k];
+          }
+        });
+        d.look = Object.assign({}, d.look, { per: P1 });
+        if (!Object.keys(P1).length) delete d.look.per;
+        if (!Object.keys(d.look).length) delete d.look;
+      }
+      if (d.sums.some(on)) d.avg = d.sums.filter(function(k) {
+        return on(k) || av.indexOf(k) >= 0;
+      });
+      return d;
+    }
+    var CHOSEN = ["avg", "was", "face", "lost", "kinds", "waits", "alias"], READING = ["cols", "sums", "labels", "month", "said", "told"].concat(CHOSEN);
+    var IN_LOOK = ["tot", "per"];
+    function pgPerWorn(look) {
+      var p = (look || {}).per || {}, w = (look || {}).wear || {}, o = {};
+      Object.keys(p).forEach(function(k) {
+        if (p[k] & 1 && has(w, k)) o[k] = w[k];
+      });
+      return o;
+    }
+    function pgLookOf(look, mine) {
+      var l = Object.assign({}, look), w = Object.assign({}, l.wear);
+      Object.keys(pgPerWorn(look)).forEach(function(k) {
+        delete w[k];
+      });
+      Object.assign(w, pgPerWorn(mine));
+      if (Object.keys(w).length) l.wear = w;
+      else delete l.wear;
+      IN_LOOK.forEach(function(f) {
+        if ((mine || {})[f]) l[f] = mine[f];
+        else delete l[f];
+      });
+      return Object.keys(l).length ? l : null;
+    }
+    function pgRaw(x, t) {
+      var l = pgLow(t), m;
+      return x.keys.indexOf(l) >= 0 ? l : (m = l.replace(/ \d+$/, "")) !== l && x.keys.indexOf(m) >= 0 ? m : null;
+    }
+    function pgFile(x, w) {
+      return x.file && has(x.file, w) ? x.file[w] : w;
+    }
+    function pgTurn(old, k, e0) {
+      old = pgBare(old);
+      var src = old.source || {}, T = src.tables || {}, L = T.list || [], at = L.length ? T.at : -1, gone = src.table && src.table.away === 1, S = old.sheet || {}, ap = (old.apart || []).slice(), o = Object.assign({}, old), e = e0 || null, E;
+      if (!e0 && L.length && k === at && !(at < 0 && gone)) return { d: old };
+      var KN = tablesKnown(old);
+      var on = function(x, i) {
+        return [i, x.names.map(function(n) {
+          var w = pgRaw(x, n);
+          return w === null || w.charAt(0) === "#" ? null : [pgFile(x, w), w, pgLow(n)];
+        }).filter(Boolean)];
+      };
+      var row = Array.isArray(S.at) ? S.at[T.h] : T.h, one = at < 0 && (gone || !L.length), H = (old.cols || []).map(function(c) {
+        return pgLow(old.labels[c]);
+      }), id = one ? KN.cur !== null ? KN.cur : L.length ? KN.own : null : at, N1 = L.length && src.table ? src.table.names : H;
+      if (one && id === null) {
+        id = -2 - (old.knew || []).length;
+        o.knew = (old.knew || []).concat([{ names: N1, file: N1.map(function(w) {
+          return byFile(old.alias, w);
+        }) }]);
+      }
+      E = { on: one ? [[id, N1.map(function(w) {
+        return [byFile(old.alias, w), w, w];
+      })]] : at >= 0 ? [on(L[at], at)] : L.map(function(x, i) {
+        return x.box && x.box[4] === row ? on(x, i) : null;
+      }).filter(Boolean), table: one ? { names: N1, beside: [] } : src.table, dims: {} };
+      if (at < 0 && !one) E.whole = 1;
+      if (src.line && !src.names) E.line = src.line;
+      READING.forEach(function(f) {
+        if (old[f] != null) E[f] = old[f];
+      });
+      E.face = faceWays(old);
+      Object.keys(old.dims || {}).forEach(function(c) {
+        E.dims[c] = [];
+        faceKept(E.face, c, old, null);
+      });
+      ap = ap.filter(function(q) {
+        var mine = e0 ? q === e0 : k < 0 ? !!q.whole : !q.whole && q.on[0][0] === k;
+        if (mine && !e) e = q;
+        return !mine;
+      });
+      ap.push(E);
+      o.given = keysGiven(old);
+      o.apart = ap;
+      var l9 = pgLookOf(null, old.look), l8 = pgLookOf(old.look, e && e.look);
+      if (l9) E.look = l9;
+      if (l8) o.look = l8;
+      else delete o.look;
+      CHOSEN.forEach(function(f) {
+        delete o[f];
+      });
+      o.source = Object.assign({}, old.source, L.length ? { tables: Object.assign({}, T, { at: e0 ? -1 : k }) } : null);
+      delete o.source.table;
+      if (!e || e.blank) {
+        o.face = {};
+        o.dims = {};
+        Object.keys(old.dims || {}).forEach(function(c) {
+          o.dims[c] = [];
+        });
+        return { d: o, first: true };
+      }
+      READING.concat(["dims"]).forEach(function(f) {
+        if (e[f] != null) o[f] = e[f];
+        else delete o[f];
+      });
+      if (e.table) o.source.table = e.table;
+      var to = [], N = {}, A = {}, B = o.alias || {};
+      e.on.forEach(function(q) {
+        var x = L[q[0]];
+        if (x) q[1].forEach(function(w) {
+          x.names.forEach(function(t) {
+            var r = pgRaw(x, t);
+            if (r === null || pgFile(x, r) !== w[0] || has(N, w[2])) return;
+            N[w[2]] = t;
+            if (pgLow(t) !== w[2]) to.push([w[2], t, t]);
+            if (r !== w[1] && w[1] === w[0]) A[w[2]] = t;
+          });
+        });
+      });
+      if (to.length) {
+        Object.keys(B).forEach(function(f) {
+          var l = pgLow(B[f]);
+          if (!has(A, f)) A[f] = has(N, l) ? N[l] : B[f];
+        });
+        o = calledSo(o, to);
+        if (o.source.table && o.source.table.names && L[k]) {
+          var as = {}, t9 = o.source.table = Object.assign({}, o.source.table, { names: L[k].keys, as: as });
+          L[k].names.forEach(function(n) {
+            var w = pgRaw(L[k], n);
+            if (w !== null && w !== pgLow(n)) as[w] = n;
+          });
+          if (!Object.keys(as).length) delete t9.as;
+        }
+        if (Object.keys(A).length) o.alias = A;
+        else delete o.alias;
+      }
+      return { d: o, first: false };
+    }
+    function pgOthers(d) {
+      var T = ((d || {}).source || {}).tables || {}, L = T.list || [], out = [], KN = d && tablesKnown(d), add = function(id, k, e) {
+        var o = pgTurn(d, k, e), x = o.d, b = pgBides(x, true), z = b[b.length - 1], w = k < 0 && !e;
+        if (o.first) z = b[b.length - 1] = { table: w ? { whole: 1 } : z.table, heads: w ? [] : KN.l.filter(function(k2) {
+          return k2.id === id;
+        })[0].names, stood: {}, sheet: z.sheet };
+        z.known = { l: KN.l, own: KN.own, held: KN.held, cur: w ? null : id };
+        out.push({ whole: w ? 1 : 0, id: w ? null : id, k: k, e: e ? (d.apart || []).indexOf(e) : -1, blank: e && e.blank ? e : null, kinds: x.kinds, line: k >= 0 ? L[k].line : e && e.line, bides: b });
+      };
+      if (d && !((d.source || {}).table || {}).whole) {
+        if (T.at >= 0) L.forEach(function(x, i) {
+          if (i !== T.at) add(i, i);
+        });
+        (d.apart || []).forEach(function(e) {
+          if (!e.whole && e.on[0][0] < 0) add(e.on[0][0], -1, e);
+        });
+        KN.l.forEach(function(k) {
+          if (k.id < 0 && k.id !== KN.cur && !out.some(function(x) {
+            return x.id === k.id;
+          })) add(k.id, -1, { blank: 1, on: [[k.id, []]], line: k.line });
+        });
+        if (out.length) add(null, -1);
+      }
+      return out;
+    }
+    function pgSleep(d) {
+      var out = {};
+      (d.apart || []).forEach(function(e) {
+        var l = e.lost || {}, g = Object.keys(e.dims || {});
+        e.cols.forEach(function(c) {
+          var s = (e.sums || []).indexOf(c) >= 0, q = s ? e.sums : g;
+          if (c !== "month") out[c] = out[c] || { n: String(e.labels[c]), k: s ? "sum" : "dim", a: q[q.indexOf(c) - 1] || "" };
+        });
+        Object.keys(l).forEach(function(c) {
+          out[c] = out[c] || { n: l[c].n, k: l[c].k, a: l[c].a };
+        });
+      });
+      return out;
+    }
+    function pgCounted(old, k, big, adds) {
+      var now = old, TN = pgTurn(old, k), src = old.source || {}, s = old.sheet || {}, T = src.tables, at = T.at, want = T.list[k], rows = old.typed, name = src.file || "Figures.csv";
+      old = TN.d;
+      var map = { table: k, kinds: old.kinds, count: old.counted === 1, bides: TN.first ? [] : pgBides(old), kept: { rows: rows, at: Array.isArray(s.at) && s.at.length === rows.length ? s.at : null, wr: s.wr, nf: s.nf, mg: s.mg, fm: (s.fm || []).map(function(q) {
+        return [q[0], q[1]];
+      }), tables: T } };
+      if (adds) map.adds = adds;
+      if (src.again) map.again = src.again;
+      if (want && want.line) map.line = want.line;
+      return (big ? inParts("counted", name, new Blob(["-"]), map) : Promise.resolve().then(function() {
+        var r = JOBS.counted(name, keptIn(map.kept), map);
+        forgetCells();
+        return r;
+      })).then(function(got) {
+        if (src.sheet) got.data.source.sheet = src.sheet;
+        cellNames(got);
+        var nt = got.notes, G = nt.grid, d = pgAlign(old, got.data, false, nt).data, N = got.data.source, was = src.names ? null : src.line, W = rows, days = [];
+        if (TN.first) delete d.lost;
+        d.title = old.title;
+        var hr = Array.isArray(s.at) ? s.at[nt.tables.h] : nt.tables.h;
+        nt.tables.list.forEach(function(x, i) {
+          if (x.file && (k < 0 ? x.box[4] === hr : i === k)) Object.keys(x.file).forEach(function(w) {
+            var n = x.names.filter(function(t) {
+              return pgRaw(x, t) === w;
+            })[0], l = pgLow(x.file[w]);
+            if (n && !has(d.alias || {}, l)) (d.alias = Object.assign({}, d.alias))[l] = n;
+          });
+        });
+        d.sheet = old.sheet;
+        d.source = Object.assign({}, src, { rows: N.rows, tables: N.tables || nt.tables });
+        ["table", "under", "head", "fresh", "missing", "names", "line", "wear"].forEach(function(x) {
+          delete d.source[x];
+        });
+        if (adds) d.source.adds = adds;
+        else delete d.source.adds;
+        if (N.table) d.source.table = N.table;
+        if (N.under) d.source.under = N.under;
+        if (N.again) d.source.again = N.again;
+        d.source.tables = Object.assign({}, d.source.tables, { list: d.source.tables.list.map(function(x, i) {
+          x = Object.assign({}, x);
+          if (i === at) {
+            if (was) x.line = was;
+            else delete x.line;
+            delete x.forms;
+            Object.keys(now.forms || {}).forEach(function(c) {
+              (x.forms = x.forms || {})[pgLow(now.labels[c])] = now.forms[c];
+            });
+          }
+          return x;
+        }) });
+        if (want && want.forms) d.sums.forEach(function(c) {
+          var f = want.forms[pgLow(d.labels[c])], n = (d.forms || {})[c];
+          if (f && !(d.mixed || {})[c] && (n ? n.k === f.k && n.cur === f.cur : f.k !== "pct")) (d.forms = d.forms || {})[c] = f;
+        });
+        T.list.forEach(function(x) {
+          x.keys.forEach(function(w, i) {
+            var c = x.box[2] + i;
+            if (days.indexOf(c) < 0 && (x.how["^"] || []).concat(x.how[w] || []).some(function(z) {
+              return /^(day|day time|month|year|pct .*)$/.test(z);
+            })) days.push(c);
+          });
+        });
+        var same = function(a, b) {
+          var day = function(t) {
+            return isoOf(t) || /^[0-9]{4}(-[0-9]{2})?$/.test(t);
+          }, p = /%$/;
+          return p.test(a) !== p.test(b) ? PLAIN.test(p.test(a) ? b : a) : !!day(a) && !!day(b);
+        }, gf = null, nf = null;
+        if (G && G.rows.length === rows.length) G.rows.forEach(function(g, i) {
+          days.forEach(function(c) {
+            var a = rows[i][c], b = g[c], n;
+            if (a === b || !a || !b || !same(a, b)) return;
+            if (W === rows) W = rows.slice();
+            if (W[i] === rows[i]) W[i] = rows[i].slice();
+            W[i][c] = b;
+            if (!/%$/.test(a + b) && !/%$/.test(a)) return;
+            if (!gf) {
+              gf = /* @__PURE__ */ new Map();
+              (G.nf || []).forEach(function(q) {
+                gf.set(q[0] * 16384 + q[1], q);
+              });
+              nf = /* @__PURE__ */ new Map();
+              (s.nf || []).forEach(function(q) {
+                nf.set(q[0] * 16384 + q[1], q);
+              });
+            }
+            n = G.at[i] * 16384 + c;
+            var of = function(l) {
+              var q = (l || []).filter(function(x) {
+                return x[0] === c;
+              })[0];
+              return q && q[1] && q[1].nf || 0;
+            }, wears = gf.has(n) ? gf.get(n)[2] || 0 : of(G.wr);
+            if (JSON.stringify(wears) === JSON.stringify(of(s.wr))) nf["delete"](n);
+            else nf.set(n, [G.at[i], c, wears]);
+          });
+        });
+        if (nf) {
+          d.sheet = Object.assign({}, s, { nf: Array.from(nf.values()), pc: 1 });
+          if (!nf.size) delete d.sheet.nf;
+        }
+        d.typed = W;
+        if (nt.tables.h !== namesAt(W.slice(0, 25))) d.source.head = nt.tables.h;
+        var wr = (s.wr || []).map(function(q) {
+          var f = q[1] && q[1].nf;
+          return f && T.list.some(function(x) {
+            var w = x.keys[q[0] - x.box[2]];
+            return w && (x.how[w] || []).indexOf(kindOfForm(f)) >= 0;
+          }) ? q : (G && G.wr || []).filter(function(g) {
+            return g[0] === q[0];
+          })[0];
+        }).filter(Boolean);
+        var we = src.whole && wr.length && ask.sources() ? ask.sources().worn(Object.assign({}, d, { sheet: { wr: wr } })) : null;
+        if (we) d.source.wear = we;
+        return { data: d, notes: nt };
+      });
+    }
+    function pgKind(d, k) {
+      return k === "month" ? "month" : d.sums.indexOf(k) >= 0 ? "sum" : "dim";
+    }
+    function pgWent(old, was, now, at) {
+      var out = { went: {} };
+      now.forEach(function(t, j) {
+        var c = at(j), k;
+        if (c >= was.length) return;
+        out.went[pgLow(was[c])] = t;
+        k = was[c] !== t ? old.cols.filter(function(x) {
+          return old.labels[x] === was[c];
+        })[0] : null;
+        if (k) (out.moved = out.moved || {})[k] = t;
+      });
+      return out;
+    }
+    function pgWhere(old) {
+      var W = old.went, M = old.moved || {}, L = {};
+      (old.cols || []).forEach(function(k) {
+        L[pgLow((old.labels || {})[k])] = M[k] || (old.labels || {})[k];
+      });
+      return function(t) {
+        var l = pgLow(t), O = W || L;
+        return has(O, l) ? O[l] : null;
+      };
+    }
+    function pgKept(map) {
+      var od = map && map.old, B = (map && map.bides || []).filter(function(t) {
+        return t && t.stood;
+      })[0], stood = od ? pgStood(od) : B && B.stood || {}, W = (od || map || {}).went, out = { force: {}, mine: {}, there: {}, waits: {}, other: {} };
+      var now = od || W ? pgWhere(od || map) : B ? function(t) {
+        return has(stood, pgLow(t)) ? t : null;
+      } : function(t) {
+        return t;
+      }, each = function(o, fn) {
+        if (o && typeof o === "object") Object.keys(o).forEach(function(t) {
+          if (A_KINDS[o[t]]) fn(t, pgLow(t), o[t]);
+        });
+      };
+      Object.keys(W ? {} : stood).forEach(function(t) {
+        out.there[t] = 1;
+      });
+      Object.keys(W || {}).forEach(function(t) {
+        out.there[pgLow(W[t])] = 1;
+      });
+      each(od ? od.kinds : map && map.kinds, function(t, l, k) {
+        var n = now(t);
+        if (n === null) out.waits[l] = k;
+        else {
+          out.force[pgLow(n)] = k;
+          out.mine[pgLow(n)] = 1;
+        }
+      });
+      each(od ? od.waits : B && B.waits, function(t, l, k) {
+        if (!out.waits[l]) out.waits[l] = k;
+      });
+      if (od) each(map.kinds, function(t, l, k) {
+        var w = out.force[l] || !out.there[l] && out.waits[l];
+        if (w && w !== k) out.other[l] = 1;
+        out.force[l] = k;
+      });
+      var AL = (od ? od.alias : B && B.alias) || {}, KN = {};
+      each(od ? od.kinds : map && map.kinds, function(t, l, k) {
+        KN[l] = k;
+      });
+      Object.keys(AL).forEach(function(f) {
+        var k = KN[pgLow(AL[f])];
+        if (k && !out.waits[f] && !((od || W || map && map.kept) && now(AL[f]) !== null)) out.waits[f] = k;
+      });
+      return out;
+    }
+    function pgChose(data, old, now) {
+      var by = {}, K = {}, W = {}, H = {}, mine = {}, was = {}, at = pgWhere(old), sheet = old.went || old.moved, A = old.alias || {}, late = [];
+      now = now || {};
+      data.cols.forEach(function(k) {
+        by[pgLow(data.labels[k])] = data.labels[k];
+      });
+      Object.keys(now).forEach(function(t) {
+        if (!has(by, pgLow(t))) by[pgLow(t)] = t;
+      });
+      Object.keys(old.went || {}).forEach(function(t) {
+        mine[pgLow(old.went[t])] = 1;
+      });
+      (old.cols || []).forEach(function(k) {
+        var t = old.labels[k], n = !sheet && data.cols.indexOf(k) >= 0 ? data.labels[k] : at(t);
+        was[pgLow(t)] = n;
+        if (n !== null) mine[pgLow(n)] = 1;
+      });
+      var led = function(t) {
+        var l = pgLow(t), n = has(was, l) ? was[l] : at(t), h = n === null ? t : n, to = n === null && mine[l] ? void 0 : by[pgLow(h)];
+        return { h: h, to: to, more: to !== void 0 && old.went ? [] : Object.keys(A).filter(function(f) {
+          return pgLow(A[f]) === l && has(by, f) && !mine[f];
+        }).map(function(f) {
+          return by[f];
+        }) };
+      }, put = function(h, k) {
+        if (!has(K, h)) K[h] = has(now, h) ? now[h] : k;
+      }, wait = function(h, k) {
+        if (!has(by, pgLow(h)) && !has(K, h)) K[h] = k;
+        else if (!has(W, h)) W[h] = k;
+      };
+      [old.kinds, old.waits].forEach(function(o, away) {
+        var last = {};
+        Object.keys(o || {}).forEach(function(t) {
+          last[pgLow(t)] = t;
+        });
+        Object.keys(o || {}).forEach(function(t) {
+          if (last[pgLow(t)] !== t) return;
+          var q = away ? { h: t, to: mine[pgLow(t)] ? void 0 : by[pgLow(t)], more: [] } : led(t);
+          if (q.to !== void 0) put(q.to, o[t]);
+          late.push([q, t, o[t], away]);
+        });
+      });
+      late.forEach(function(x) {
+        var q = x[0];
+        q.more.forEach(function(h) {
+          put(h, x[2]);
+        });
+        if (q.to !== void 0 || q.more.length) return;
+        wait(q.h, x[2]);
+        if (!x[3] && has(by, pgLow(q.h))) Object.keys(A).forEach(function(f) {
+          if (pgLow(A[f]) === pgLow(x[1]) && !has(by, f)) wait(f, x[2]);
+        });
+      });
+      var Q = {};
+      Object.keys(now).concat(Object.keys(K)).forEach(function(t) {
+        Q[t] = has(K, t) ? K[t] : now[t];
+      });
+      if (Object.keys(Q).length) data.kinds = Q;
+      else delete data.kinds;
+      if (Object.keys(W).length) data.waits = W;
+      else delete data.waits;
+      var two = {};
+      Object.keys(A).forEach(function(f) {
+        var q = led(A[f]), l = pgLow(A[f]), n = q.to !== void 0 ? q.to : q.more[0];
+        two[l] = 1;
+        if (n === void 0 && has(by, pgLow(q.h)) || l !== f && has(was, f) && (was[f] === null || !has(by, pgLow(was[f])))) return;
+        H[f] = n || q.h;
+        if (n && !old.went) H[l] = n;
+      });
+      Object.keys(old.went || {}).forEach(function(l) {
+        if (l && !two[l] && !has(A, l) && pgLow(old.went[l]) !== l) H[l] = old.went[l];
+      });
+      if (!old.went) Object.keys(H).forEach(function(f) {
+        if (has(by, f)) H[f] = by[f];
+      });
+      if (Object.keys(H).length) data.alias = H;
+      else delete data.alias;
+    }
+    function pgObjs(d) {
+      return d.rows.map(function(r) {
+        var o = {};
+        d.cols.forEach(function(k, i) {
+          o[k] = pgKind(d, k) === "dim" ? d.dims[k][r[i]] : r[i];
+        });
+        (d.said || []).forEach(function(k, i) {
+          o["~" + k] = r[d.cols.length + i];
+        });
+        return o;
+      });
+    }
+    function pgPack(like, cols, kinds, labels, objs) {
+      var W = like.was, old = W ? (W.sums || []).concat(Object.keys(W.dims || {})) : [], stood = old.filter(function(k) {
+        return cols.indexOf(k) >= 0;
+      }), list = stood.concat(cols.filter(function(k) {
+        return stood.indexOf(k) < 0;
+      }));
+      var days = (like.said || []).filter(function(k, i, l) {
+        return l.indexOf(k) === i && cols.indexOf(k) >= 0;
+      });
+      var out = { title: like.title, source: like.source, dims: {}, cols: cols, sums: list.filter(function(k) {
+        return kinds[k] === "sum";
+      }), labels: {}, month: cols.indexOf("month") >= 0 ? "month" : "", rows: [] }, at = {};
+      cols.forEach(function(k) {
+        out.labels[k] = labels[k];
+      });
+      list.forEach(function(k) {
+        if (kinds[k] === "dim") {
+          out.dims[k] = [];
+          at[k] = {};
+        }
+      });
+      if (days.length) {
+        out.said = days;
+        var told = days.filter(function(k) {
+          return kinds[k] === "dim" && !objs.some(function(o) {
+            return typeof o["~" + k] === "number";
+          });
+        });
+        if (told.length) out.told = told;
+      }
+      objs.forEach(function(o) {
+        out.rows.push(cols.map(function(k) {
+          if (kinds[k] === "sum") return typeof o[k] === "number" ? o[k] : null;
+          if (kinds[k] === "month") return o[k] || "";
+          var t = o[k] == null || o[k] === "" ? "Not given" : String(o[k]);
+          if (!has(at[k], t)) {
+            at[k][t] = out.dims[k].length;
+            out.dims[k].push(t);
+          }
+          return at[k][t];
+        }).concat(days.map(function(k) {
+          var v = o["~" + k];
+          return v == null ? null : v;
+        })));
+      });
+      return out;
+    }
+    function pgKeyed(o, to) {
+      var out = {};
+      Object.keys(o || {}).forEach(function(k) {
+        if (has(to, k)) out[to[k]] = o[k];
+      });
+      return out;
+    }
+    function went(old, data, place) {
+      var ks = Object.assign({}, old.keys || {}), now = {};
+      Object.keys(place).forEach(function(k) {
+        if (data.cols.indexOf(k) >= 0) return;
+        var to = data.cols.filter(function(n) {
+          return old.cols.indexOf(n) < 0 && pgLow(data.labels[n]) === pgLow(place[k]);
+        })[0];
+        if (to) {
+          ks[k] = to;
+          now[k] = to;
+        }
+      });
+      if (Object.keys(ks).length) data.keys = ks;
+      var L = ask.sources() && ask.sources().look;
+      if (data.look && L && L.follow && Object.keys(now).length) data.look = L.follow(data.look, now);
+    }
+    function placed(old, places) {
+      var to = {}, L = {}, N = null, K = null;
+      places.forEach(function(q) {
+        to[q[0]] = q[1];
+      });
+      Object.keys(old.labels || {}).forEach(function(k) {
+        var t = pgLow(old.labels[k]);
+        L[k] = has(to, t) ? to[t] : old.labels[k];
+      });
+      if (old.names) {
+        N = {};
+        Object.keys(old.names).forEach(function(k) {
+          var h = old.names[k], t = h && pgLow(h.from);
+          if (!h || !has(to, t)) N[k] = h;
+          else if (pgLow(to[t]) !== pgLow(h.to)) N[k] = { from: to[t], to: h.to };
+        });
+      }
+      if (old.kinds) {
+        K = {};
+        Object.keys(old.kinds).forEach(function(t) {
+          K[has(to, pgLow(t)) ? to[pgLow(t)] : t] = old.kinds[t];
+        });
+      }
+      return Object.assign({}, old, { labels: L }, N ? { names: N } : null, K ? { kinds: K } : null);
+    }
+    function calledSo(old, l) {
+      var to = {}, o = placed(old, l), W, A;
+      l.forEach(function(q) {
+        to[q[0]] = q[1];
+      });
+      if (old.went) {
+        W = {};
+        Object.keys(old.went).forEach(function(t) {
+          if (!has(to, t)) W[t] = old.went[t];
+        });
+        Object.keys(old.went).forEach(function(t) {
+          if (has(to, t)) W[pgLow(to[t])] = old.went[t];
+        });
+        o.went = W;
+      }
+      if (old.waits) {
+        o.waits = {};
+        Object.keys(old.waits).forEach(function(t) {
+          var h = pgLow(t);
+          o.waits[has(to, h) ? to[h] : t] = old.waits[t];
+        });
+      }
+      if (old.lost) {
+        o.lost = {};
+        Object.keys(old.lost).forEach(function(k) {
+          var h = pgLow(old.lost[k].n);
+          o.lost[k] = has(to, h) ? Object.assign({}, old.lost[k], { n: to[h] }) : old.lost[k];
+        });
+      }
+      if (old.alias) {
+        A = {};
+        Object.keys(old.alias).forEach(function(t) {
+          var h = pgLow(old.alias[t]);
+          A[has(to, t) ? pgLow(to[t]) : t] = has(to, h) ? to[h] : old.alias[t];
+        });
+        o.alias = A;
+      }
+      return o;
+    }
+    var KNEW = 6;
+    function tablesKept(data, KN, nt) {
+      var M = nt.met, to = {}, ap = data.apart || [], need = {}, knew = [], n = 0, any = ap.length > 0, put = function(id, v) {
+        if (id !== null && id !== void 0) {
+          need[id] = v;
+          any = true;
+        }
+      };
+      M.from.forEach(function(id, j) {
+        if (id !== null && id !== void 0) to[id] = j;
+      });
+      ap.forEach(function(e) {
+        if (!e.whole && ((e.table || {}).by || (e.line || {}).by || ["kinds", "waits", "alias"].some(function(f) {
+          return e[f] && Object.keys(e[f]).length;
+        }) || e.look && Object.keys(e.look).length)) put(e.on[0][0], 1);
+      });
+      put(M.own, 1);
+      put(M.here, 1);
+      KN.l.forEach(function(k) {
+        if (!need[k.id]) KN.l.some(function(x) {
+          return need[x.id] === 1 && [x.names, x.file].some(function(l) {
+            return String(l) === String(k.file) || String(l) === String(k.names);
+          }) && (need[k.id] = 2);
+        });
+      });
+      KN.l.forEach(function(k) {
+        if (has(to, k.id) || !any || !need[k.id] && ++n > KNEW) return;
+        to[k.id] = -2 - knew.length;
+        var x = { names: k.names, file: k.file };
+        if (k.id === M.here && M.names) {
+          x.names = M.names;
+          x.file = M.names.map(function(w) {
+            return byFile(data.alias, w);
+          });
+        }
+        if (k.spot) x.spot = k.spot;
+        if (k.line) x.line = k.line;
+        if (k.id === M.own) x.own = 1;
+        if (k.id === M.here) x.here = 1;
+        knew.push(x);
+      });
+      var gone = ap.filter(function(e) {
+        return !e.whole && !has(to, e.on[0][0]);
+      }), left = pgSleep({ apart: gone });
+      ap = ap.filter(function(e) {
+        return gone.indexOf(e) < 0;
+      });
+      Object.keys(left).forEach(function(c) {
+        if (data.cols.indexOf(c) < 0 && !has(data.lost || {}, c)) data.lost = Object.assign({}, data.lost, (function(o) {
+          o[c] = left[c];
+          return o;
+        })({}));
+      });
+      if (ap.length) data.apart = ap.map(function(e) {
+        return Object.assign({}, e, { on: e.on.map(function(q) {
+          return [has(to, q[0]) ? to[q[0]] : -1].concat(q.slice(1));
+        }) });
+      });
+      else delete data.apart;
+      if (knew.length) data.knew = knew;
+      else delete data.knew;
+    }
+    function tablesAlone(data, old) {
+      var KN = tablesKnown(old);
+      if (KN.l.length) tablesKept(data, KN, { met: { from: [], here: KN.cur, own: ((old.source || {}).table || {}).by || KN.held ? KN.own : null } });
+      return data;
+    }
+    function pgAlign(old, nw, stays, nt) {
+      var take = {}, taken = {}, gone = [], fresh = [], inUse = {}, kinds = {}, labels = {}, cols = [], G, nd, nm, TN = nt && nt.turned ? pgTurn(old, nt.turned.k, nt.turned.blank || (old.apart || [])[nt.turned.e]) : null;
+      if (TN) old = TN.d;
+      G = keysGiven(old);
+      nd = G.d;
+      nm = G.m;
+      var KN = nt && nt.met ? tablesKnown(old) : null;
+      old = pgBare(old);
+      if (nt && nt.places) old = placed(old, nt.places);
+      if (nt && nt.called) old = calledSo(old, nt.called);
+      var lost = Object.assign({}, old.lost), sleep = pgSleep(old);
+      Object.keys(sleep).forEach(function(k) {
+        if (has(lost, k) || old.cols.indexOf(k) >= 0) delete sleep[k];
+        else lost[k] = sleep[k];
+      });
+      var held = old.names || {}, called = {}, met = {}, other = {}, find = function(k, t) {
+        var kd = pgKind(old, k);
+        if (!met[k]) met[k] = nw.cols.filter(function(n) {
+          return !taken[n] && pgKind(nw, n) === kd && (kd === "month" || pgLow(nw.labels[n]) === pgLow(t));
+        })[0];
+        if (met[k]) taken[met[k]] = 1;
+      };
+      old.cols.forEach(function(k) {
+        var h = held[k], l = pgLow(old.labels[k]);
+        if (h && h.from && h.to && (l === pgLow(h.from) || l === pgLow(h.to))) called[k] = h;
+      });
+      old.cols.forEach(function(k) {
+        inUse[k] = 1;
+        if (called[k]) find(k, called[k].from);
+      });
+      old.cols.forEach(function(k) {
+        find(k, old.labels[k]);
+      });
+      old.cols.forEach(function(k) {
+        if (called[k]) find(k, called[k].to);
+      });
+      old.cols.forEach(function(k) {
+        var hit = met[k];
+        if (hit) {
+          take[hit] = k;
+          cols.push(k);
+          kinds[k] = pgKind(old, k);
+          labels[k] = nw.labels[hit];
+          if (called[k] && pgLow(labels[k]) !== pgLow(old.labels[k])) other[k] = 1;
+        } else gone.push(old.labels[k] || k);
+      });
+      nw.cols.forEach(function(n) {
+        if (taken[n]) return;
+        var kd = pgKind(nw, n), k;
+        var backBy = function(y) {
+          return Object.keys(held).filter(function(w) {
+            return !inUse[w] && held[w] && pgLow(held[w][y]) === pgLow(nw.labels[n]) && w.charAt(0) === (kd === "sum" ? "m" : "d") && w !== "month" && (y === "from" || !nw.cols.some(function(q) {
+              return !taken[q] && pgLow(nw.labels[q]) === pgLow(held[w].from);
+            }));
+          })[0];
+        }, back = backBy("from") || backBy("to");
+        if (!back && kd !== "month") back = Object.keys(lost).filter(function(w) {
+          return !inUse[w] && lost[w] && lost[w].k === kd && pgLow(lost[w].n) === pgLow(nw.labels[n]);
+        })[0];
+        if (kd !== "month" && back) k = back;
+        else if (kd === "month") k = "month";
+        else do {
+          k = kd === "sum" ? "m" + nm++ : "d" + nd++;
+        } while (inUse[k] || has(held, k) || has(lost, k) || has(old.keys || {}, k));
+        inUse[k] = 1;
+        take[n] = k;
+        cols.push(k);
+        kinds[k] = kd;
+        labels[k] = nw.labels[n];
+        fresh.push(nw.labels[n]);
+      });
+      cols = nw.cols.map(function(n) {
+        return take[n];
+      });
+      (nw.said || []).forEach(function(n) {
+        take["~" + n] = "~" + take[n];
+      });
+      var objs = pgObjs(nw).map(function(o) {
+        var x = {};
+        Object.keys(o).forEach(function(n) {
+          x[take[n]] = o[n];
+        });
+        return x;
+      });
+      var FW = faceWays(old), AR = nw.asRead, NF = nw.face || {}, plainly = {};
+      nw.cols.forEach(function(n, j) {
+        var k = take[n], l, one, of;
+        if (kinds[k] !== "dim") return;
+        if ((FW[k] === void 0 || FW[k] === 3) && NF[n] !== void 0) FW[k] = FW[k] === 3 || met[k] && plainIn((old.dims || {})[k]) ? 2 : NF[n];
+        if ((FW[k] === 0 || FW[k] === 2) && AR && AR.dims[n] !== nw.dims[n]) {
+          plainly[n] = 1;
+          objs.forEach(function(o, i) {
+            var t = AR.dims[n][AR.rows[i][j]];
+            if (t != null) o[k] = t;
+          });
+        }
+        if (stays && !old.dims) return;
+        l = plainly[n] ? AR.dims[n] : nw.dims[n];
+        one = pgCalled(FW, k, l, (old.dims || {})[k], stays ? "again" : bookOf(nw) ? "book" : "list");
+        if (!one) return;
+        of = /* @__PURE__ */ new Map();
+        l.forEach(function(t, i) {
+          of.set(t, one[i]);
+        });
+        objs.forEach(function(o) {
+          if (of.has(o[k])) o[k] = of.get(o[k]);
+        });
+        if (FW[k] === 1 && !FW["~" + k] && NF["~" + n]) FW["~" + k] = NF["~" + n];
+      });
+      old.cols.forEach(function(k) {
+        if (!met[k] && k !== "month") lost[k] = { n: String(old.labels[k] || k), k: pgKind(old, k), a: stood(k) };
+      });
+      var was = Object.assign({}, old, { sums: (old.sums || []).slice(), dims: Object.assign({}, old.dims) }), names2 = Object.keys(old.dims || {});
+      function stood(k) {
+        var l = pgKind(old, k) === "sum" ? old.sums || [] : Object.keys(old.dims || {});
+        return l[l.indexOf(k) - 1] || "";
+      }
+      function put(k) {
+        var l = lost[k].k === "sum" ? was.sums : names2, a = lost[k].a;
+        if (l.indexOf(k) >= 0) return;
+        l.push(k);
+        while (a && l.indexOf(a) < 0 && lost[a]) {
+          if (cols.indexOf(a) >= 0) put(a);
+          else a = lost[a].a;
+        }
+        l.splice(l.indexOf(k), 1);
+        l.splice(a ? l.indexOf(a) + 1 : 0, 0, k);
+      }
+      Object.keys(lost).forEach(function(k) {
+        if (cols.indexOf(k) >= 0) put(k);
+      });
+      names2.forEach(function(k, i) {
+        if (!i) was.dims = {};
+        was.dims[k] = 1;
+      });
+      Object.keys(lost).forEach(function(k) {
+        if (cols.indexOf(k) >= 0) delete lost[k];
+      });
+      var fm1 = pgKeyed(nw.forms, take);
+      var data = pgPack({ was: was, title: old.title, source: nw.source, said: (nw.said || []).map(function(n) {
+        return take[n];
+      }) }, cols, kinds, labels, objs);
+      PG_CARRY.forEach(function(k) {
+        if (old[k] != null) data[k] = old[k];
+      });
+      Object.keys(sleep).forEach(function(k) {
+        delete lost[k];
+      });
+      if (Object.keys(lost).length && !(TN && TN.first)) data.lost = lost;
+      else delete data.lost;
+      if (Object.keys(fm1).length) data.forms = fm1;
+      var W0 = old.was || {}, W1 = pgKeyed(AR ? Object.keys(nw.was || {}).reduce(function(o, n) {
+        var x = plainly[n] ? (AR.was || {})[n] : nw.was[n];
+        if (x) o[n] = x;
+        return o;
+      }, {}) : nw.was, take), WS = {};
+      Object.keys(W0).concat(Object.keys(W1)).forEach(function(k) {
+        var a = Object.assign({}, W0[k], W1[k]), dy = Object.assign({}, stays && W0[k] && W0[k].days, W1[k] && W1[k].days);
+        delete a.days;
+        if (Object.keys(dy).length) a.days = dy;
+        if (Object.keys(a).length) WS[k] = a;
+      });
+      if (Object.keys(WS).length) data.was = WS;
+      else delete data.was;
+      if (old.dims) Object.keys(Object.assign({}, old.dims, data.dims)).forEach(function(k) {
+        faceKept(FW, k, old, data.dims[k]);
+      });
+      faceSet(data, FW, !!old.face || !!nw.face);
+      pgChose(data, old, nw.kinds);
+      if (nw.counted) data.counted = 1;
+      var place = {};
+      old.cols.forEach(function(k) {
+        place[k] = old.moved && old.moved[k] || old.labels[k];
+      });
+      if (gone.length && fresh.length) went(old, data, place);
+      if (nw.words) data.words = pgKeyed(nw.words, take);
+      if (nw.mixed) data.mixed = pgKeyed(nw.mixed, take);
+      if (nw.unit) data.unit = pgKeyed(nw.unit, take);
+      if (fresh.length) data.source = Object.assign({}, nw.source, { fresh: cols.filter(function(k) {
+        return old.cols.indexOf(k) < 0;
+      }) });
+      var av = (nw.avg || []).map(function(n) {
+        return take[n];
+      }).filter(function(k) {
+        return k && data.sums.indexOf(k) >= 0 && !other[k];
+      });
+      (old.avg || []).forEach(function(k) {
+        if (other[k] && data.sums.indexOf(k) >= 0) av.push(k);
+      });
+      if (av.length) data.avg = av;
+      else delete data.avg;
+      if (KN && KN.l.length) tablesKept(data, KN, nt);
+      data = keepGiven(old, pgNoted(data));
+      if (nt && nt.places) Object.defineProperty(data, "placed", { value: nt.places, configurable: true });
+      else if (nt && nt.called) Object.defineProperty(data, "recalled", { value: nt.called, configurable: true });
+      return { data: data, gone: gone, fresh: fresh };
+    }
+    function pgUnits(old, nw, a, b, at, cols, kinds) {
+      var M = {}, one = {}, said = [];
+      cols.forEach(function(k) {
+        var CC = kinds[k] === "sum" ? pgCoins(old, nw, a, b, at, k) : null;
+        if (CC) {
+          M[k] = { u: coinSaid(CC.codes), w: CC.words };
+          a.concat(b).forEach(function(o, i) {
+            o[k] = null;
+            o["~" + k] = CC.words[i];
+          });
+          said.push(k);
+          return;
+        }
+        if (kinds[k] !== "sum" || ![old, nw].some(function(d) {
+          return (d.mixed || {})[k] || (d.unit || {})[k];
+        })) return;
+        var say = function(d, o, i) {
+          var m = (d.mixed || {})[k], u = (d.unit || {})[k];
+          return m ? m.w[i] : o[k] == null ? null : o[k] + (u ? " " + u : "");
+        }, L = a.map(function(o, i) {
+          return say(old, o, at[i]);
+        }).concat(b.map(function(o, i) {
+          return say(nw, o, i);
+        }));
+        var U = unitsOf(L.filter(function(v) {
+          return v != null;
+        })), all = a.concat(b), many = U.said.length > 1;
+        if (many) M[k] = { u: U.said.slice(0, 4), w: L };
+        else if (U.said.length) one[k] = U.said[0];
+        all.forEach(function(o, i) {
+          o[k] = many || L[i] == null ? null : number(L[i], false);
+        });
+      });
+      return { mixed: M, unit: one, said: said };
+    }
+    function pgCoins(old, nw, a, b, at, k) {
+      var T = [[old, a], [nw, b]], S = ask.sources(), words = [], F = T.map(function(t) {
+        return (t[0].forms || {})[k] || null;
+      }), plain = function(f) {
+        return !f || f.k !== "cur";
+      };
+      if (!T.some(function(t, i) {
+        return (t[0].mixed || {})[k] || (t[0].said || []).indexOf(k) >= 0 || !plain(F[i]);
+      })) return null;
+      if (!T.some(function(t) {
+        return (t[0].mixed || {})[k] || (t[0].said || []).indexOf(k) >= 0;
+      }) && (plain(F[0]) || plain(F[1]) || F[0].cur === F[1].cur)) return null;
+      T.forEach(function(t, i) {
+        var m = (t[0].mixed || {})[k], f = F[i];
+        t[1].forEach(function(o, n) {
+          var w = o["~" + k];
+          words.push(typeof w === "string" ? w : m ? m.w[i ? n : at[n]] : o[k] == null ? null : f && S && S.figWords ? S.figWords(o[k], f) : f && f.k === "cur" ? coinWord(o[k], "cur " + f.cur + " " + (f.d || 0)) : String(o[k]));
+        });
+      });
+      var C = coinsOf(words);
+      return C.codes.length > 1 ? { codes: C.codes, words: words } : null;
+    }
+    function coins2(d, keys, g) {
+      return keys.map(function(k, j) {
+        if (!k) return null;
+        var f = (d.forms || {})[k], names2 = (d.dims || {})[k], u = (d.mixed || {})[k], cur = f && f.k === "cur" ? f.cur : "", i, t, c, seen = -1, dig = function(n) {
+          return n >= 48 && n <= 57;
+        };
+        if (coinsOf(u ? u.u : Array.isArray(names2) ? names2 : []).codes.length > 1) return { cur: "", two: 1 };
+        if (!cur) return null;
+        for (i = 1; i < g.length; i++) {
+          t = g[i][j];
+          if (!t || bare1(t) || t.charCodeAt(0) === seen && dig(t.charCodeAt(1)) && dig(t.charCodeAt(t.length - 1)) && !/[A-Za-z]/.test(t)) continue;
+          if ((c = coinIn(t)) && c !== cur) return { cur: cur };
+          if (c && !/[A-Za-z0-9.,+\-\s(]/.test(t.charAt(0))) seen = t.charCodeAt(0);
+        }
+        return null;
+      });
+    }
+    function coined(t, nf, C) {
+      var S = ask.sources(), cur = nf && nf.k === "cur" ? C.two ? nf.cur : C.cur : "";
+      return cur && S && t !== "" && PLAIN.test(t) ? S.figWords(+t, { k: "cur", cur: cur, d: nf.d }) : t;
+    }
+    function pgSigns(old, nw, a, b, cols, kinds, own) {
+      var PP = { sources: ask.sources(), cells: ask.cells() }, S = PP.sources, R = PP.cells && PP.cells.rules, write = S && S.figWords ? S.figWords : function(v) {
+        return String(v);
+      }, draw = R && R.tword ? function(t, f) {
+        return f ? R.tword({ t: t, nf: f }).t : t;
+      } : function(t) {
+        return t;
+      }, F = {}, said = [];
+      cols.forEach(function(k) {
+        if (kinds[k] !== "sum") return;
+        var tail = "~" + k, raw = (old.forms || {})[k] || null, nums = function(l) {
+          return l.filter(function(o) {
+            return typeof o[k] === "number";
+          });
+        };
+        var T = [{ f: raw, rows: nums(a) }, { f: (nw.forms || {})[k] || null, rows: nums(b) }], fa = T[0].f, fb = T[1].f, J = null, says = function(o, f) {
+          return o[tail] != null ? String(o[tail]) : write(o[k], f);
+        };
+        if (!T[0].rows.length || !T[1].rows.length || JSON.stringify(fa) === JSON.stringify(fb)) J = (T[0].rows.length ? fa : fb) || null;
+        else J = [fa, fb, fa && fb && fa.k === "pct" && fb.k === "pct" ? { k: "pct" } : null].filter(function(f) {
+          return f && T.every(function(x) {
+            return x.rows.every(function(o) {
+              return draw(says(o, f), f) === draw(says(o, x.f), x.f) && (!own[k] || says(o, f) === says(o, x.f));
+            });
+          });
+        })[0] || null;
+        if (J) {
+          F[k] = J;
+          return;
+        }
+        if (!fa && !fb) return;
+        T.forEach(function(x, i) {
+          x.rows.forEach(function(o) {
+            var w = says(o, x.f), t = own[k] ? w : draw(w, x.f), v = t === w ? null : figure(t.replace(/%$/, ""), false, "");
+            if (t !== w && v !== o[k]) t = w;
+            if (t === String(o[k]) && !(i && fa && write(o[k], fa) !== t)) return;
+            if (o[tail] === t) return;
+            o[tail] = t;
+            if (said.indexOf(k) < 0) said.push(k);
+          });
+        });
+      });
+      return { forms: F, said: said };
+    }
+    function pgTyped(d, g, from) {
+      var S = ask.sources();
+      if (!S) return g;
+      (d.sums || []).forEach(function(k) {
+        var f = (d.forms || {})[k], c = d.cols.indexOf(k), j = S.saidAt(d, k), bare = null, r, fig = function(r2) {
+          var o = d.rows[r2 - 1];
+          return !!o && typeof o[c] === "number" && !(j >= 0 && o[j] != null) && !!g[r2] && String(g[r2][c]).trim() !== "";
+        };
+        if (!f || !/^(cur|dur)$/.test(f.k)) return;
+        for (r = 1; r < from && bare === null; r++) if (fig(r)) bare = PLAIN.test(String(g[r][c]).trim());
+        if (bare !== null) {
+          for (r = from; r < g.length; r++) if (fig(r) && PLAIN.test(String(g[r][c]).trim()) !== bare) g[r][c] = bare ? String(d.rows[r - 1][c]) : S.figWords(d.rows[r - 1][c], f);
+        }
+      });
+      return g;
+    }
+    function signedAs(names2, f) {
+      var N = ask.names(), S = ask.signs() || {}, w = !f ? null : f.cur ? [String(f.cur).toUpperCase(), String(S[f.cur] || f.cur).trim().toUpperCase()] : { pct: ["%"], dur: [":"] }[f.k] || null, any = false;
+      if (!N || !w || !Array.isArray(names2)) return false;
+      return names2.every(function(t) {
+        var q = N.sign(t);
+        if (q === null) return true;
+        any = true;
+        return w.indexOf(q) >= 0;
+      }) && any;
+    }
+    var MET = typeof WeakMap !== "undefined" ? /* @__PURE__ */ new WeakMap() : null;
+    function pgMeet(old, nw) {
+      var was = MET && MET.get(nw);
+      if (was && was.old === old) return was;
+      var kinds = {}, turned = [], names2 = old.names || {}, faced = faceWays(old), as = null, given = {};
+      old.cols.forEach(function(k) {
+        if (nw.cols.indexOf(k) >= 0) return;
+        var h = names2[k] || {}, heads = [h.from, old.labels[k], h.to].filter(Boolean).map(pgLow), kd = pgKind(old, k), n = null;
+        heads.some(function(t) {
+          n = nw.cols.filter(function(q) {
+            return old.cols.indexOf(q) < 0 && !kinds[q] && pgLow(nw.labels[q]) === t;
+          })[0] || null;
+          return !!n;
+        });
+        if (!n || kd === "month" && nw.cols.indexOf("month") >= 0) return;
+        kinds[n] = kd === "sum" && (old.avg || []).indexOf(k) >= 0 ? "avg" : kd;
+        turned.push(k);
+        if (kd === "dim" && faced[k] !== void 0 && faced[k] !== 1) given[n] = { older: faced[k] || 1 };
+        else if (kd === "sum" && signedAs((nw.dims || {})[n], (old.forms || {})[k])) given[n] = { form: old.forms[k] };
+      });
+      if (turned.length) {
+        as = Object.assign({}, nw, { was: Object.assign({}, nw.was) });
+        Object.keys(given).forEach(function(n) {
+          as.was[n] = Object.assign({}, as.was[n], given[n]);
+        });
+        as = pgRekind(as, kinds);
+        var NM = ask.names();
+        if (NM) turned.forEach(function(k, i) {
+          var n = Object.keys(kinds)[i], q = (as.keys || {})[n] || n, l = (as.dims || {})[q], st = (old.dims || {})[k];
+          if (!Array.isArray(l) || !Array.isArray(st) || (given[n] || {}).older) return;
+          as.dims[q] = NM.one(l.map(function(t) {
+            return NM.sign(t) && !/[%:]/.test(NM.sign(t)) && t.indexOf(",") < 0 ? t.replace(/\d+/, function(w) {
+              return w.replace(/\B(?=(\d{3})+$)/g, ",");
+            }) : t;
+          }), st, bookOf(nw) ? "book" : "list");
+        });
+        as = pgAlign(old, as).data;
+      }
+      was = { old: old, data: as || nw, turned: turned };
+      if (MET) MET.set(nw, was);
+      return was;
+    }
+    function pgUnread(old, nw) {
+      var m = pgMeet(old, nw), d = m.data, out = [];
+      d.cols.forEach(function(k) {
+        var kd = pgKind(d, k), at = d.cols.indexOf(k), j = (d.said || []).indexOf(k), n = 0, l = [], add = function(r) {
+          n++;
+          var t = j < 0 ? null : r[d.cols.length + j];
+          if (typeof t === "string" && l.length < 3 && l.indexOf(t) < 0) l.push(t);
+        };
+        if (kd === "dim" || old.cols.indexOf(k) < 0) return;
+        if (kd === "sum") ((d.words || {})[k] || []).forEach(function(i) {
+          if (d.rows[i]) add(d.rows[i]);
+        });
+        else if (j >= 0) d.rows.forEach(function(r) {
+          if (!r[at] && typeof r[d.cols.length + j] === "string") add(r);
+        });
+        if (n) out.push(Object.assign({ key: k, label: d.labels[k], kind: kd, n: n, words: l }, m.turned.indexOf(k) >= 0 ? { turned: 1 } : null));
+      });
+      return out;
+    }
+    function pgSwapped(old, nw) {
+      var out = [], daysOf = function(d, k) {
+        var c = d.cols.indexOf(k), j = (d.said || []).indexOf(k), s = /* @__PURE__ */ new Set(), last = null, names2 = (d.dims || {})[k];
+        if (c < 0) return s;
+        d.rows.forEach(function(r) {
+          var t = j < 0 ? null : r[d.cols.length + j], m;
+          if (typeof t === "number") {
+            t = Math.floor(t);
+            if (t !== last) s.add(last = t);
+            return;
+          }
+          if (t != null) return;
+          m = /^([0-9]{4})-([0-9]{2})$/.exec(String(names2 ? names2[r[c]] : r[c]));
+          if (m) s.add(Date.UTC(+m[1], m[2] - 1, 1) / 864e5 + 25569);
+        });
+        return s;
+      }, over = function(n) {
+        var x = new Date(Date.UTC(1970, 0, 1) + (n - 25569) * 864e5), d = x.getUTCDate(), m = x.getUTCMonth() + 1;
+        return d > 12 || d === m ? null : Date.UTC(x.getUTCFullYear(), d - 1, m) / 864e5 + 25569;
+      };
+      nw.cols.forEach(function(k) {
+        if ((nw.said || []).indexOf(k) < 0 || old.cols.indexOf(k) < 0 || k !== "month" && !(nw.dims || {})[k]) return;
+        var was = daysOf(old, k), now = daysOf(nw, k), n = 0, hit = 0, one = null, same = false, on = {};
+        was.forEach(function(d) {
+          on[new Date(Date.UTC(1970, 0, 1) + (d - 25569) * 864e5).getUTCDate()] = 1;
+          if (over(d) !== null) n++;
+        });
+        if (Object.keys(on).length !== 1 || was.size < 2) return;
+        now.forEach(function(d) {
+          var o = over(d);
+          if (o === null) return;
+          if (was.has(d)) same = true;
+          if (was.has(o)) {
+            hit++;
+            if (one === null) one = [o, d];
+          }
+        });
+        if (hit && !same && hit * 2 >= n) out.push({ key: k, label: nw.labels[k], was: one[0], now: one[1] });
+      });
+      return out;
+    }
+    function pgAdd(old, nw) {
+      old = pgBare(old);
+      if (nw.placed) old = placed(old, nw.placed);
+      else if (nw.recalled) old = calledSo(old, nw.recalled);
+      var met = pgMeet(old, pgBare(nw));
+      nw = met.data;
+      var kinds = {}, labels = {}, cols = old.cols.slice(), a = pgObjs(old), b = pgObjs(nw), seen = {}, stay = {}, n = 0, at = [];
+      old.cols.forEach(function(k) {
+        kinds[k] = pgKind(old, k);
+        labels[k] = old.labels[k];
+      });
+      nw.cols.forEach(function(k) {
+        if (!(k in kinds)) {
+          cols.push(k);
+          kinds[k] = pgKind(nw, k);
+        }
+        labels[k] = nw.labels[k];
+      });
+      if (kinds.month) {
+        b.forEach(function(o) {
+          if (o.month) seen[o.month] = 1;
+        });
+        a = a.filter(function(o, i) {
+          var on = !o.month || !seen[o.month];
+          if (on) {
+            stay[i] = n++;
+            at.push(i);
+          }
+          return on;
+        });
+      } else {
+        n = a.length;
+        at = a.map(function(o, i) {
+          return i;
+        });
+      }
+      var WA = Object.assign({}, nw.was, old.was), OW = {};
+      Object.keys(WA).forEach(function(k) {
+        if (WA[k] && WA[k].words) OW[k] = 1;
+      });
+      var FO = pgSigns(old, nw, a, b, cols, kinds, OW), UN = pgUnits(old, nw, a, b, at, cols, kinds);
+      var data = pgPack({ was: old, title: old.title, source: { file: nw.source.file, rows: a.length + b.length, sheet: nw.source.sheet }, said: (old.said || []).concat(nw.said || [], FO.said, UN.said) }, cols, kinds, labels, a.concat(b));
+      PG_CARRY.forEach(function(k) {
+        if (old[k] != null) data[k] = old[k];
+      });
+      var FA = faceWays(old), NF = nw.face || {};
+      Object.keys(NF).forEach(function(k) {
+        if ((NF[k] === 1 || NF[k] === 2) && (FA[k] === void 0 || FA[k] === 3)) {
+          FA[k] = NF[k];
+          if (NF["~" + k]) FA["~" + k] = NF["~" + k];
+        }
+      });
+      Object.keys(data.dims).forEach(function(k) {
+        faceKept(FA, k, old, data.dims[k]);
+      });
+      faceSet(data, FA, !!old.face || !!nw.face);
+      UN.said.forEach(function(k) {
+        delete FO.forms[k];
+      });
+      if (Object.keys(FO.forms).length) data.forms = FO.forms;
+      pgChose(data, old);
+      met.turned.forEach(function(k) {
+        if (!has(data.kinds || {}, data.labels[k])) data.look = Object.assign({}, data.look, { per: Object.assign({}, pgPer(data), (function(o) {
+          o[k] = pgPer(data)[k] | 2;
+          return o;
+        })({})) });
+        (data.kinds = Object.assign({}, data.kinds))[data.labels[k]] = pgKind(data, k) === "sum" && (old.avg || []).indexOf(k) >= 0 ? "avg" : pgKind(data, k);
+      });
+      var mA = ((old.was || {}).month || {}).days, mB = ((nw.was || {}).month || {}).days, dA = {};
+      if (mA) a.forEach(function(o) {
+        var id = String(o["~month"]);
+        if (has(mA, id)) dA[id] = mA[id];
+      });
+      if (WA.month && (mA || mB)) {
+        dA = Object.assign(dA, mB);
+        WA.month = Object.assign({}, WA.month);
+        delete WA.month.days;
+        if (Object.keys(dA).length) WA.month.days = dA;
+      }
+      if (Object.keys(WA).length) data.was = WA;
+      Object.defineProperty(data, "stood", { value: old.rows.map(function(r, i) {
+        return !kinds.month ? i : stay[i] == null ? -1 : stay[i];
+      }) });
+      ["mixed", "unit"].forEach(function(w) {
+        if (Object.keys(UN[w]).length) data[w] = UN[w];
+        else delete data[w];
+      });
+      var fresh = nw.cols.filter(function(k) {
+        return old.cols.indexOf(k) < 0;
+      }), missing = old.cols.filter(function(k) {
+        return nw.cols.indexOf(k) < 0;
+      });
+      if (fresh.length) data.source.fresh = fresh;
+      if (missing.length) data.source.missing = missing;
+      data.sums.forEach(function(k) {
+        var x = fresh.indexOf(k) >= 0 ? [] : (old.words || {})[k], y = missing.indexOf(k) >= 0 ? [] : (nw.words || {})[k];
+        if (!x || !y) return;
+        (data.words = data.words || {})[k] = x.map(function(i) {
+          return kinds.month ? stay[i] : i;
+        }).filter(function(i) {
+          return i != null;
+        }).concat(y.map(function(i) {
+          return i + n;
+        }));
+      });
+      var av = (old.avg || []).concat(nw.avg || []).filter(function(k, i, l) {
+        return l.indexOf(k) === i && data.sums.indexOf(k) >= 0;
+      });
+      if (av.length) data.avg = av;
+      else delete data.avg;
+      if (old.counted) data.counted = 1;
+      return keepGiven(old, tablesAlone(pgNoted(data), old));
+    }
+    var PG_CARRY = ["calc", "calcN", "links", "kinds", "filters", "built", "tpl", "names", "checks", "look", "keys", "given", "was", "lost", "waits", "alias", "apart", "knew"];
+    function keysGiven(d) {
+      var g = d.given || {}, o = { d: +g.d || 0, m: +g.m || 0 };
+      (d.cols || []).concat(Object.keys(d.keys || {}), Object.keys(d.names || {})).forEach(function(k) {
+        var x = /^([dm])(\d+)$/.exec(k);
+        if (x) o[x[1]] = Math.max(o[x[1]], +x[2] + 1);
+      });
+      return o;
+    }
+    function keepGiven(old, data) {
+      var a = keysGiven(old), n = Object.assign({}, data, { given: null }), b = keysGiven(n), m = { d: Math.max(a.d, b.d), m: Math.max(a.m, b.m) };
+      if (m.d > b.d || m.m > b.m) data.given = m;
+      else delete data.given;
+      return data;
+    }
+    function figForm(eu) {
+      var kinds = {}, most = 0, least = 9, words = false, apart = false;
+      return { cell: function(v, k, pd) {
+        var p, dd;
+        if (typeof v === "string" && !k && !words && clean(v) && (number(v, eu) === null || unitIn(v))) words = true;
+        if (!k) return;
+        p = k.split(" ");
+        if (p[0] === "pct") {
+          dd = pd === null ? decs(v, eu) : pd;
+          most = Math.max(most, dd);
+          least = Math.min(least, dd);
+          kinds.pct = 1;
+        } else if (p[0] === "num") {
+          most = Math.max(most, +p[1]);
+          apart = apart || p[2] === "1";
+          kinds.num = 1;
+        } else {
+          most = Math.max(most, isNum(v) ? +p[2] : decs(v, eu));
+          kinds[p[1]] = 1;
+        }
+      }, end: function(half) {
+        var l = Object.keys(kinds);
+        if (l.length > 1 && kinds.num) {
+          delete kinds.num;
+          l = Object.keys(kinds);
+        }
+        if (half) l = ["pct", ""];
+        return { form: l.length !== 1 ? null : l[0] === "num" ? apart ? { k: "num", d: most } : { k: "num", d: most, th: 0 } : l[0] === "pct" ? least === most ? { k: "pct", d: most } : { k: "pct" } : { k: "cur", cur: l[0], d: most }, fig: l.length > 1 ? 2 : 1, words: words };
+      } };
+    }
+    function pgRekind(d, kinds) {
+      var objs = pgObjs(d), cols = [], kd = {}, labels = {}, inUse = {}, rename = {}, G = keysGiven(d), nd = G.d, nm = G.m, avg = [], chosen = {}, words = {}, forms = {}, units = {}, blends = {}, was = {}, worn = {}, theirs = [], face = Object.assign({}, faceWays(d)), days = (d.said || []).slice(), k0;
+      var P = { sources: ask.sources(), cells: ask.cells(), names: ask.names() }, S = P && P.sources, says = S && S.says, figW = S && S.figWords ? S.figWords : function(v) {
+        return v == null ? "" : String(v);
+      }, dayW = S && S.dayWords ? S.dayWords : String;
+      var monW = function(m) {
+        return I_MON3[parseInt(m.slice(5), 10) - 1] + " " + m.slice(0, 4);
+      }, asForm = function(w, nf) {
+        var x = null;
+        try {
+          x = P && P.cells && P.cells.rules && nf && /^(dur|frac|sci)$/.test(nf.k) ? P.cells.rules.tfig({ t: w, nf: nf }) : null;
+        } catch (e) {
+        }
+        return x ? x.v : null;
+      };
+      for (k0 in d.kinds || {}) if (has(d.kinds, k0)) chosen[k0] = d.kinds[k0];
+      var AT = null, TN = null, book = !!d.source && (!!d.source.whole || !!d.source.sheet || /\.xls[xm]$/i.test(d.source.file || "")), per0 = function(t, eu) {
+        t = t.slice(0, -1);
+        return PLAIN.test(t) ? +t : number(t, eu);
+      }, pct1 = function(t) {
+        return String(+(per0(t, false) / 100).toPrecision(15));
+      }, typedOf = function(k, H) {
+        if (!AT) AT = faces(d, kept0(d));
+        var F = AT(k), nf = book && !F && S && S.formOf ? S.formOf(d, k) : null, W = F ? d.rows.map(function(r, i) {
+          return F.word(i);
+        }) : null, eu = F && !book ? european(W.filter(function(t) {
+          return !PLAIN.test(t);
+        })) : false, FG = [], KW = [], unit = (d.unit || {})[k], N = P && P.names, sheet = !!N && !H.older;
+        return {
+          form: F ? F.wr : null,
+          face: 0,
+          read: function(oi, v, w, kept) {
+            if (sheet && v != null) {
+              var n = null, t0 = F ? W[oi] : "";
+              if (!F && book && N.sign(w)) n = /%$/.test(w) ? w : N.show(String(v), /:/.test(w) ? { k: "dur" } : nf && nf.k === "cur" ? nf : null) || w;
+              else if (/%$/.test(t0)) n = book && per0(t0, eu) === v ? t0 : null;
+              else if (PLAIN.test(t0)) n = Math.abs(F.figure(oi) - v) <= 1e-9 * Math.max(1, Math.abs(v)) ? F.called(oi) : null;
+              if (n !== null && N.sign(n)) {
+                this.face = 1;
+                return n;
+              }
+            }
+            if (!F) {
+              if (!book || v == null || kept && !signIn(w)) return w;
+              if (kept) KW[oi] = w;
+              return /%$/.test(w) ? pct1(w) : kept || nf ? String(v) : w;
+            }
+            var t = W[oi];
+            if (!t || v == null) return w;
+            if (/%$/.test(t)) return per0(t, eu) !== v ? w : book ? pct1(t) : t;
+            var x = figure(t, eu, unit ? unitAt(t) : "");
+            return x !== null && entire(x) === v ? t : w;
+          },
+          shows: function(oi, w) {
+            if (sheet && !F && H.form && H.form.k === "cur" && /,/.test(w) && N.sign(w)) return figW(N.fig(w), H.form);
+            if (!F) return !H.bare || !PLAIN.test(w) ? w : H.form.k === "pct" ? String(+(number(w, false) * 100).toPrecision(15)) + "%" : /^(cur|dur)$/.test(H.form.k) ? figW(number(w, false), H.form) : w;
+            var t = W[oi], n;
+            if (!t) return w;
+            n = F.name(oi);
+            if (n === null || w !== t && !(sheet && (w === n || w === F.called(oi))) && !(/%$/.test(t) && w === pct1(t))) return w;
+            FG[oi] = F.figure(oi);
+            return n;
+          },
+          word: function(oi) {
+            return KW[oi] || null;
+          },
+          // what a cell with no sheet beside it says otherwise than its name ("25%", named 0.25): told beside the name, so called a figure again it is 25
+          fig: function(oi) {
+            var x = FG[oi];
+            return x === void 0 ? null : x;
+          },
+          under: F && F.under,
+          put: function(oi, w) {
+            var i = F ? F.line(oi) : -1;
+            if (i < 0 || F.under && F.under.has(oi) || d.typed[i][F.c] === w) return;
+            if (!TN) TN = d.typed.slice();
+            if (TN[i] === d.typed[i]) TN[i] = TN[i].slice();
+            TN[i][F.c] = w;
+          }
+        };
+      };
+      var toMonth = Object.keys(kinds).filter(function(k) {
+        return kinds[k] === "month" && k !== "month";
+      })[0];
+      d.cols.forEach(function(k) {
+        inUse[k] = 1;
+      });
+      d.cols.forEach(function(k) {
+        var kind0 = pgKind(d, k), now = kinds[k] || (d.avg && d.avg.indexOf(k) >= 0 ? "avg" : kind0);
+        if (k === "month" && toMonth && now === "month") now = "dim";
+        var to = now === "avg" ? "sum" : now;
+        if (now !== (d.avg && d.avg.indexOf(k) >= 0 ? "avg" : kind0) || kinds[k] && has(pgPer(d), k)) {
+          chosen[d.labels[k]] = now;
+          theirs.push(k);
+        }
+        if (to === "off") return;
+        var key = k;
+        if (to !== kind0) {
+          if (to === "month") key = "month";
+          else do {
+            key = to === "sum" ? "m" + nm++ : "d" + nd++;
+          } while (inUse[key] || has(d.keys || {}, key));
+          inUse[key] = 1;
+        }
+        rename[k] = key;
+        cols.push(key);
+        kd[key] = to;
+        labels[key] = d.labels[k];
+        if (now === "avg") avg.push(key);
+        var H = (d.was || {})[k] || {}, keep = {};
+        if (to !== "dim" && (H.older || kind0 === "dim" && (face[k] === 0 || face[k] === 2 || face[k] === 3))) keep.older = H.older || face[k] || 1;
+        if (to === "dim" && H.older) face[key] = H.older > 1 ? H.older : 0;
+        if (to === kind0) {
+          if (has(d.was || {}, k) && (to !== "sum" || d.was[k].words || d.was[k].older)) was[key] = d.was[k];
+          return;
+        }
+        if (to !== "dim" && H.words) keep.words = 1;
+        if (to !== "sum") ["form", "unit", "worn"].forEach(function(x) {
+          if (H[x]) keep[x] = H[x];
+        });
+        var at = d.cols.indexOf(k), tail = "~" + k, any = false, beside = false, held = objs.some(function(o) {
+          return typeof o[tail] === "number";
+        }), TY = typedOf(k, H), wrote = function(t) {
+          return typeof t !== "number" ? null : H.days && has(H.days, String(t)) ? H.days[String(t)] : H.words ? dayW(t) : null;
+        };
+        if (kind0 === "sum") {
+          var f0 = (d.forms || {})[k], u0 = (d.unit || {})[k], c0 = (((d.look || {}).wear || {})[k] || {}).nf;
+          if (f0) keep.form = f0;
+          if (u0) keep.unit = u0;
+          if (c0) keep.worn = c0;
+        }
+        if (to !== "sum" && keep.form && (H.bare || kind0 === "sum" && book)) keep.bare = 1;
+        if (Object.keys(keep).length) was[key] = keep;
+        if (to === "dim" && kind0 === "month") {
+          objs.forEach(function(o, oi) {
+            var w = wrote(o[tail]);
+            if (w === null) return;
+            o[tail] = w;
+            TY.put(oi, w);
+          });
+          var dayed = objs.some(function(o) {
+            return typeof o[tail] === "number";
+          });
+          objs.forEach(function(o) {
+            var v = o[k], t = o[tail];
+            o[k] = typeof t === "string" ? (named0(text(t)) || "Not given").slice(0, 120) : v ? monW(v) : "Not given";
+            if (!dayed && typeof t === "string") o[tail] = toldIn(t);
+            any = any || o[tail] != null;
+          });
+          if (!any && days.indexOf(k) >= 0) days.splice(days.indexOf(k), 1);
+          return;
+        }
+        var say = says ? says(d.look ? Object.assign({}, d, { look: null }) : d, k) : function(v, r) {
+          var t = r[d.cols.length + (d.said || []).indexOf(k)];
+          return (d.said || []).indexOf(k) >= 0 && t != null ? String(t) : v == null ? "" : kind0 === "dim" ? d.dims[k][v] === "Not given" ? "" : String(d.dims[k][v]) : String(v);
+        };
+        var W = objs.map(function(o, oi) {
+          var w = wrote(o[tail]), r = d.rows[oi];
+          if (w !== null) {
+            o[tail] = w;
+            TY.put(oi, w);
+            return w;
+          }
+          w = say(r[at], r);
+          return kind0 === "sum" ? to === "dim" ? TY.read(oi, r[at], w, o[tail] != null) : w : to === "sum" ? TY.shows(oi, w) : w;
+        }), full;
+        if (TY.under && kind0 === "sum" ? to !== "sum" : TY.under && to === "sum") TY.under.forEach(function(o, oi) {
+          W[oi] = to === "sum" ? "" : W[o];
+        });
+        full = W.filter(function(w) {
+          return w !== "";
+        });
+        if (to === "sum") {
+          var eu = european(full), U = unitsOf(full), FF = figForm(eu);
+          full.forEach(function(w) {
+            FF.cell(w, signIn(w), null);
+          });
+          var form = H.form || FF.end(false).form, unit = U.unit, write = function(v, f) {
+            return figW(v, f, form || null);
+          };
+          if (H.worn) worn[key] = H.worn;
+          var CC = coinsOf(full).codes;
+          if (CC.length > 1) {
+            blends[key] = { u: coinSaid(CC), w: W.map(function(w) {
+              return w === "" ? null : w;
+            }) };
+            words[key] = [];
+            objs.forEach(function(o, oi) {
+              o[k] = null;
+              o[tail] = W[oi] === "" ? null : W[oi];
+              any = any || o[tail] != null;
+            });
+            (was[key] = was[key] || {}).words = 1;
+            if (any && days.indexOf(k) < 0) days.push(k);
+            return;
+          }
+          words[key] = [];
+          if (form) forms[key] = form;
+          if (unit) units[key] = U.said[0];
+          objs.forEach(function(o, oi) {
+            var w = W[oi], x = w === "" ? null : TY.fig(oi);
+            if (x === null && w !== "") x = figure(w, eu, unit);
+            if (x === null && /%\s*$/.test(w)) x = number(w.replace(/%\s*$/, ""), eu);
+            if (x === null && w !== "") x = asForm(w, form && /^(dur|frac|sci)$/.test(form.k) ? form : TY.form);
+            if (x === null && w !== "" && text(w) !== null) words[key].push(oi);
+            o[k] = x === null ? null : entire(x);
+            o[tail] = ownFig(w, o[k], TY.form || form, write);
+            any = any || o[tail] != null;
+            beside = beside || x !== null && o[tail] != null;
+          });
+          if (!H.form && (beside || !/^(sum|avg)$/.test(colKind(d.labels[k], full, full, false).kind))) (was[key] = was[key] || {}).words = 1;
+        } else if (to === "month") {
+          var dfk = dayFirst(full), list = [], DO;
+          objs.forEach(function(o, oi) {
+            var w = W[oi], t;
+            if (typeof o[tail] === "number") {
+              o[k] = (kind0 === "dim" ? month(o[k], null, dfk) : null) || month(w, null, dfk) || "";
+              any = true;
+              return;
+            }
+            t = w === "" ? null : ownSlot(w, dfk);
+            if (typeof t === "number") list.push([oi, t, w]);
+            o[k] = (w === "" ? null : month(w, null, dfk)) || "";
+            o[tail] = t;
+            any = any || t != null;
+          });
+          DO = ownDays(list);
+          Object.keys(DO.rows).forEach(function(oi) {
+            objs[oi][tail] = W[oi];
+          });
+          if (DO.days) (was[key] = was[key] || {}).days = DO.days;
+          if (DO.days || kind0 === "dim" && !held && !colKind(d.labels[k], full, full, true).dated) (was[key] = was[key] || {}).words = 1;
+        } else {
+          var KD = mayDate(d.labels[k], full) ? colKind(d.labels[k], full, full, false) : { dated: false, df: null };
+          objs.forEach(function(o, oi) {
+            var w = W[oi], m = KD.dated && w !== "" ? month(w, null, KD.df) : null, t = w === "" ? null : m ? slot(w, KD.df) : TY.word(TY.under && TY.under.has(oi) ? TY.under.get(oi) : oi) || toldIn(w);
+            if (m && (t == null ? "" : typeof t === "number" ? dayW(t) : t) !== w) {
+              m = null;
+              t = toldIn(w);
+            }
+            o[k] = (m || named0(text(w)) || "Not given").slice(0, 120);
+            o[tail] = t;
+            any = any || t != null;
+          });
+          if (TY.face) {
+            var l1 = Array.from(new Set(objs.map(function(o) {
+              return o[k];
+            }))), t1 = P.names.one(l1, []), of1 = new Map(l1.map(function(t, i) {
+              return [t, t1[i]];
+            }));
+            face[key] = 1;
+            if (l1 = P.names.look(t1)) face["~" + key] = l1;
+            objs.forEach(function(o) {
+              o[k] = of1.get(o[k]);
+            });
+          }
+        }
+        if (any && days.indexOf(k) < 0) days.push(k);
+        if (!any && days.indexOf(k) >= 0) days.splice(days.indexOf(k), 1);
+      });
+      if (!cols.some(function(k) {
+        return kd[k] === "dim" || kd[k] === "month";
+      })) throw Unreadable("A page needs something to group its rows by: keep one grouping or the month.");
+      var moved = objs.map(function(o) {
+        var x = {};
+        Object.keys(rename).forEach(function(k) {
+          x[rename[k]] = o[k];
+        });
+        days.forEach(function(k) {
+          x["~" + rename[k]] = o["~" + k];
+        });
+        return x;
+      });
+      var data = pgPack({ was: d, title: d.title, source: d.source, said: days.map(function(k) {
+        return rename[k];
+      }) }, cols, kd, labels, moved);
+      PG_CARRY.forEach(function(k) {
+        if (d[k] != null) data[k] = d[k];
+      });
+      if (Object.keys(was).length) data.was = was;
+      else delete data.was;
+      faceSet(data, face, !!d.face);
+      if (Object.keys(worn).length) {
+        var LW = Object.assign({}, (d.look || {}).wear);
+        Object.keys(worn).forEach(function(k) {
+          LW[k] = Object.assign({}, LW[k], { nf: worn[k] });
+        });
+        data.look = Object.assign({}, d.look, { wear: LW });
+      }
+      if (d.names) {
+        data.names = {};
+        Object.keys(d.names).forEach(function(k) {
+          data.names[rename[k] || k] = d.names[k];
+        });
+      }
+      var ws = Object.assign(pgKeyed(d.words, rename), words);
+      Object.keys(ws).forEach(function(k) {
+        if (data.sums.indexOf(k) < 0) delete ws[k];
+      });
+      if (Object.keys(ws).length) data.words = ws;
+      [["mixed", blends], ["unit", units], ["forms", forms]].forEach(function(q) {
+        var w = q[0], mx = Object.assign(pgKeyed(d[w], rename), q[1]);
+        Object.keys(mx).forEach(function(k) {
+          if (data.sums.indexOf(k) < 0) delete mx[k];
+        });
+        if (Object.keys(mx).length) data[w] = mx;
+      });
+      if (d.source && (d.source.fresh || d.source.missing || d.source.edits && d.source.edits.by)) {
+        var sr = data.source = Object.assign({}, d.source);
+        ["fresh", "missing"].forEach(function(w) {
+          if (sr[w]) sr[w] = sr[w].map(function(k) {
+            return rename[k];
+          }).filter(function(k) {
+            return k;
+          });
+        });
+        if (sr.edits && sr.edits.by) sr.edits = Object.assign({}, sr.edits, { by: pgKeyed(sr.edits.by, rename) });
+      }
+      if (d.typed) data.typed = TN || d.typed;
+      if (d.reads) data.reads = d.reads;
+      Object.keys(rename).forEach(function(k) {
+        if (rename[k] !== k) (data.keys = Object.assign({}, data.keys))[k] = rename[k];
+      });
+      if (d.sheet) data.sheet = d.sheet;
+      if (avg.length) data.avg = avg;
+      if (theirs.some(function(k) {
+        return has(pgPer(d), k);
+      })) {
+        var PR = Object.assign({}, pgPer(d));
+        theirs.forEach(function(k) {
+          delete PR[k];
+        });
+        data.look = Object.assign({}, data.look, { per: PR });
+        if (!Object.keys(PR).length) delete data.look.per;
+        if (!Object.keys(data.look).length) delete data.look;
+      }
+      if (Object.keys(chosen).length) data.kinds = chosen;
+      else delete data.kinds;
+      return keepGiven(d, data);
+    }
+    return { pgBare: pgBare, pgFile: pgFile, pgOthers: pgOthers, pgKept: pgKept, figForm: figForm, pgCounted: pgCounted, pgAlign: pgAlign, tablesAlone: tablesAlone, keysGiven: keysGiven, pgWent: pgWent, pgAdd: pgAdd, pgMeet: pgMeet, pgUnread: pgUnread, pgSwapped: pgSwapped, pgTyped: pgTyped, coins2: coins2, coined: coined, pgRekind: pgRekind, pgNoted: pgNoted, pgLookOf: pgLookOf };
+  }
+
   // apps/bridge/src/carried/ingest-file-plain-values.ts
-  var names = { cutIngestFilePlainValues: { fileReader: fileReader, browserStore: browserStore } };
+  var names = { cutIngestFilePlainValues: { fileReader: fileReader, browserStore: browserStore, recordNewerFile: recordNewerFile } };
 
   // apps/bridge/src/the-bridge.ts
   carry(typeof window !== "undefined" ? window.PORTAL = window.PORTAL || {} : globalThis.PORTAL = globalThis.PORTAL || {}, names, { "from": "apps/bridge/src/carried/ingest-file-plain-values.ts", "carried": ["cutIngestFilePlainValues"], "dropped": [], "where": [] });
