@@ -207,7 +207,10 @@ Named without them, the rows read "0 refused, 2 to do" and mean the whole files.
 |---|---|
 | `viewlink.js` by itself (`tools/check-viewlink.mjs` line 9, which `tests/test_filters.py` runs) | `chapters-view-shown-linked.js` |
 
-- It is red as it loads. No check loads `chapters.js` by itself, and none names either file but this one: whoever reads them goes through the whole folder or the built page, and reads the made script at the same line.
+| The first file that asks a made script, and no other (`tools/bridge-held.test.mjs`, "the real page with `data-part` taken off one made script") | To look at every file that asks. Its rule was right as long as a made script was asked from one tag; this one is asked from its own (`chapters.js`) and from a later one (`viewlink.js`) |
+
+- **One made script asked from two tags is new to the tests of the bridge.** Run `node --test "tools/*.test.mjs"` on the cut in the copy, before the plan is sent: I ran it last, and it was red.
+- The first is red as it loads. No check loads `chapters.js` by itself, and none names either file but this one: whoever reads them goes through the whole folder or the built page, and reads the made script at the same line.
   Found by a note at each opening of the files, every start of a program skipped.
 
 ### The time it took
