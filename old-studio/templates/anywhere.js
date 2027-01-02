@@ -25,58 +25,8 @@
   "use strict";
   var G = typeof window !== "undefined" ? window : globalThis;
   G.PORTAL = G.PORTAL || {};
-  var SIZES = [["s", "Small", 360, 240], ["m", "Medium", 560, 360], ["l", "Large", 800, 480]];
-  var FROM = /^[a-z0-9][a-z0-9_-]{0,60}$/i, STD = /^[A-Za-z0-9][\w.-]{0,80}$/, MAXK = 6000, B64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
-  function isObj(v) { return !!v && typeof v === "object" && !Array.isArray(v); }
-  function text(v, n) { return typeof v === "string" || typeof v === "number" ? String(v).replace(/[\u0000-\u001f<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, n) : ""; }
-  // a value of the description: plain values only (no function, no markup: the engine cleans the description again where it draws it)
-  function plain(v, d) {
-    if (d > 8) return undefined;
-    if (v == null || typeof v === "boolean") return v;
-    if (typeof v === "number") return isFinite(v) ? v : undefined;
-    if (typeof v === "string") return text(v, 400);
-    if (Array.isArray(v)) return v.slice(0, 200).map(function (x) { return plain(x, d + 1); }).filter(function (x) { return x !== undefined; });
-    if (isObj(v)) { var o = {}; Object.keys(v).slice(0, 80).forEach(function (k) { if (!/^[A-Za-z_$][\w$-]{0,40}$/.test(k)) return; var x = plain(v[k], d + 1); if (x !== undefined) o[k] = x; }); return o; }
-    return undefined;
-  }
-  function clean(spec) {
-    if (!isObj(spec) || typeof spec.from !== "string" || !FROM.test(spec.from)) return null;
-    var out = { from: spec.from };
-    if (isObj(spec.kpi)) { var k = plain(spec.kpi, 0); if (!k || JSON.stringify(k).length > MAXK) return null; out.kpi = k; }
-    else if (typeof spec.std === "string" && STD.test(spec.std)) out.std = spec.std;
-    else return null;
-    var n = text(spec.name, 120); if (n) out.name = n;
-    return out;
-  }
-  // UTF-8 and base64url by hand: the same in Node and in every browser, no library
-  function utf8(s) { var b = []; for (var i = 0; i < s.length; i++) { var c = s.charCodeAt(i); if (c >= 0xd800 && c < 0xdc00 && i + 1 < s.length) { var d = s.charCodeAt(i + 1); if (d >= 0xdc00 && d < 0xe000) { c = 0x10000 + ((c - 0xd800) << 10) + (d - 0xdc00); i++; } }
-      if (c < 0x80) b.push(c); else if (c < 0x800) b.push(0xc0 | c >> 6, 0x80 | c & 63); else if (c < 0x10000) b.push(0xe0 | c >> 12, 0x80 | c >> 6 & 63, 0x80 | c & 63); else b.push(0xf0 | c >> 18, 0x80 | c >> 12 & 63, 0x80 | c >> 6 & 63, 0x80 | c & 63); } return b; }
-  function unutf8(b) { var s = "", i = 0; while (i < b.length) { var c = b[i++]; if (c >= 0xf0) { c = (c & 7) << 18 | (b[i++] & 63) << 12 | (b[i++] & 63) << 6 | b[i++] & 63; c -= 0x10000; s += String.fromCharCode(0xd800 + (c >> 10), 0xdc00 + (c & 1023)); continue; }
-      if (c >= 0xe0) c = (c & 15) << 12 | (b[i++] & 63) << 6 | b[i++] & 63; else if (c >= 0xc0) c = (c & 31) << 6 | b[i++] & 63; s += String.fromCharCode(c); } return s; }
-  function enc(b) { var s = ""; for (var i = 0; i < b.length; i += 3) { var n = b[i] << 16 | (b[i + 1] || 0) << 8 | (b[i + 2] || 0); s += B64[n >> 18 & 63] + B64[n >> 12 & 63] + (i + 1 < b.length ? B64[n >> 6 & 63] : "") + (i + 2 < b.length ? B64[n & 63] : ""); } return s; }
-  function dec(s) { var b = [], n = 0, k = 0; for (var i = 0; i < s.length; i++) { var v = B64.indexOf(s.charAt(i)); if (v < 0) return null; n = n << 6 | v; k += 6; if (k >= 8) { k -= 8; b.push(n >> k & 255); } } return b; }
-  function pack(v) { return enc(utf8(JSON.stringify(v))); }
-  function unpack(s) { var b = dec(String(s)); if (!b) return null; try { return JSON.parse(unutf8(b)); } catch (e) { return null; } }
-  function code(spec) { var c = clean(spec); return c ? pack(c) : ""; }
-  function read(s) {
-    if (typeof s !== "string" || !s || s.length > MAXK * 2) return null;
-    return clean(unpack(s));
-  }
-  function here(search) { var m = /[?&]tile=([A-Za-z0-9_-]+)/.exec(String(search || "")); return m ? m[1] : ""; }
-  function address(base, spec) { var c = code(spec); return c ? String(base || "").replace(/[?#].*$/, "") + "?tile=" + c : ""; }
-  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
-  function snippet(base, spec, size) {
-    var a = address(base, spec), z = SIZES.filter(function (x) { return x[0] === size; })[0] || SIZES[1], c = clean(spec); if (!a) return "";
-    return '<iframe src="' + esc(a) + '" title="' + esc((c && c.name) || "A live chart") + '" width="' + z[2] + '" height="' + z[3] + '" style="border:0;max-width:100%" loading="lazy"></iframe>';
-  }
-  function atWeb(o) { o = o || {}; return o.protocol === "https:" && !o.file && !o.inClaude; }
-  // the address a tile's code is built on (step DM2): the app's own web address set in the company's settings first (https, a host
-  // and a path, no question, no fragment), so it is offered wherever the app is opened; else the page's own at the web address; else none
-  function baseOf(o) {
-    o = o || {}; var own = typeof o.own === "string" ? o.own.trim() : "";
-    if (/^https:\/\/[A-Za-z0-9.-]+(?::\d+)?(\/[^\s#?<>"'`\\]*)?$/.test(own)) return own;
-    return atWeb(o) && typeof o.origin === "string" ? o.origin + (o.path || "/") : "";
-  }
+  // the description cleaned, written into an address and read back: packages/ground-links/src/anywhere-description-cleaned-written.ts (step 54), reached through the bridge
+  var TILE = G.PORTAL.cutAnywhereDescriptionCleanedWritten, SIZES = TILE.SIZES, clean = TILE.clean, pack = TILE.pack, unpack = TILE.unpack, code = TILE.code, read = TILE.read, here = TILE.here, address = TILE.address, snippet = TILE.snippet, atWeb = TILE.atWeb, baseOf = TILE.baseOf;
 
   // ---- the page
   var EVERY = 30 * 60 * 1000;

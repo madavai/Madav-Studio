@@ -1387,8 +1387,946 @@
     return { PART: PART, SHEET_LISTS: SHEET_LISTS, MAPS: MAPS, isCut: isCut, bulk: bulk, cut: cut, pieces: pieces, whole: whole2 };
   }
 
+  // packages/ground-links/src/sources-who-reads-joins.ts
+  var FIGURE = String.fromCharCode(1);
+  var END = String.fromCharCode(2);
+  function sourceLinks(ask) {
+    var MON = ask.MON, holds = ask.holds, text = ask.text, ownKey = ask.ownKey, fmKeys = ask.fmKeys, perKept = ask.perKept, filed = ask.filed, saidAt = ask.saidAt, figWords = ask.figWords, dayWords = ask.dayWords;
+    var USE_WORDS = { id: 1, tab: 1, title: 1, name: 1, memo: 1, uname: 1, unit: 1, lead: 1, alt: 1, src: 1, t: 1, lt: 1, words: 1, text: 1 }, USE_MONTHS = { spark: 1, fcast: 1, bridge: 1 };
+    function useIn(x, keys, as, got, n) {
+      if (typeof x === "string") {
+        if (holds(keys, x)) got[as] = 1;
+        return;
+      }
+      if (!x || typeof x !== "object" || n > 16) return;
+      if (Array.isArray(x)) {
+        x.forEach(function(v) {
+          useIn(v, keys, as, got, n + 1);
+        });
+        return;
+      }
+      if (n && typeof x.from === "string") return;
+      if (keys.month && (holds(USE_MONTHS, x.form) || x.chg)) got[as] = 1;
+      Object.keys(x).forEach(function(k) {
+        if (holds(USE_WORDS, k)) return;
+        var v = x[k];
+        if ((k === "f" || k === "F" || k === "only") && v && typeof v === "object" && !Array.isArray(v)) {
+          Object.keys(v).forEach(function(j) {
+            if (holds(keys, j) && v[j]) got.filter = 1;
+          });
+          if (k === "f" && v.F) useIn({ F: v.F }, keys, as, got, n + 1);
+          if (keys.month && Array.isArray(v.months) && v.months.length) got.filter = 1;
+          return;
+        }
+        if (holds(keys, k) && v) got[as] = 1;
+        useIn(v, keys, as, got, n + 1);
+      });
+    }
+    function useAs(got) {
+      return ["measure", "grouping", "filter"].filter(function(k) {
+        return got[k];
+      });
+    }
+    function shown(v, fn, n) {
+      var F;
+      if (!v || typeof v !== "object" || n > 16) return;
+      if (Array.isArray(v)) {
+        v.forEach(function(x) {
+          shown(x, fn, n + 1);
+        });
+        return;
+      }
+      if (Array.isArray(v.rows) && (F = ask.formula())) {
+        var fr = {};
+        v.rows.forEach(function(r) {
+          (Array.isArray(r) ? r : []).forEach(function(c) {
+            if (c && c.fm) F.fars(c.fm).forEach(function(f) {
+              (fr[f[0]] = fr[f[0]] || {})[f[1]] = 1;
+            });
+          });
+        });
+        Object.keys(fr).forEach(function(id) {
+          fn({ is: "table", page: "page-" + id, x: v, keys: fr[id] });
+        });
+      }
+      if (typeof v.from === "string") fn({ is: "chart", page: v.from, x: v });
+      if (v.ln && typeof v.ln === "object") fn({ is: "table", page: "page-" + v.ln.s, x: v });
+      Object.keys(v).forEach(function(k) {
+        shown(v[k], fn, n + 1);
+      });
+    }
+    function elsewhere(vals, cells) {
+      var out = {};
+      shown(vals, function(h) {
+        if (cells && !(h.keys && h.keys["!"])) return;
+        var m = /^page-([a-z0-9]{4,12})$/.exec(h.page);
+        if (m) out[m[1]] = (out[m[1]] || 0) + 1;
+      }, 0);
+      return out;
+    }
+    function uses(rec, key, o) {
+      key = String(key);
+      o = o || {};
+      var col = (rec && Array.isArray(rec.cols) ? rec.cols : []).filter(function(c) {
+        return c && c.key === key;
+      })[0];
+      if (!col) return null;
+      var recs = o.recs || {}, me = needs(rec.id, recs)[0], out = { dashboards: [], places: [], joins: [], columns: [], formulas: [], none: true }, as = col.kind === "sum" || col.kind === "avg" ? "measure" : "grouping", named;
+      if (me == null) return out;
+      var base = function(id) {
+        var r = recs[id];
+        return r && r.of && recs[r.of] ? String(r.of) : String(id);
+      }, src = recs[me], nameOf = {}, KEYS = {};
+      var pages = (Array.isArray(o.pages) ? o.pages : []).filter(function(p) {
+        return p && recs[p.id];
+      });
+      pages.forEach(function(p) {
+        nameOf[p.id] = text(p.name, 120);
+      });
+      readers(me, recs).forEach(function(id) {
+        var ks = {}, b = base(id);
+        if (b === me) ks[key] = 1;
+        (recs[b] && Array.isArray(recs[b].links) ? recs[b].links : []).forEach(function(l) {
+          if (l && base(l.to) === me) ks["j" + l.id + "_" + key] = 1;
+        });
+        KEYS["page-" + id] = ks;
+      });
+      var opened = function(id) {
+        return o.open && Array.isArray(o.open[id]) ? o.open[id] : [];
+      };
+      var chart = function(page, x, got) {
+        if (x && x.std) x = opened(page.replace(/^page-/, "")).filter(function(t) {
+          return t && t.id === x.std;
+        })[0];
+        if (x && x.kpi && KEYS[page]) useIn(x.kpi, KEYS[page], as, got, 0);
+      };
+      var far = function(v, fn) {
+        shown(v, function(h) {
+          var ks = KEYS[h.page];
+          if (ks && (h.keys ? h.keys[key] : h.is === "chart" || ks[key])) fn(h);
+        }, 0);
+      };
+      pages.forEach(function(p) {
+        if (p.alone) return;
+        var pk = "page-" + p.id, ks = KEYS[pk] || {}, k = o.kept && o.kept[pk] || {}, tabs = [], byTab = {}, charts = [], views = Array.isArray(k.views) ? k.views : Array.isArray(k.items) ? [{ items: k.items }] : [];
+        var first = views.filter(function(v) {
+          return v && (k.v >= 3 ? !!v.id && v.id === k.star : v.name === k.cur);
+        })[0] || (Array.isArray(k.views) ? null : views[0]) || null;
+        var tile = function(it) {
+          var got = {};
+          if (!it || typeof it !== "object") return got;
+          if (it.type !== "far") {
+            var s = it.type ? null : opened(p.id).filter(function(t) {
+              return t.id === it.id;
+            })[0];
+            useIn(s ? s.kpi : it, ks, as, got, 0);
+          }
+          far(it, function(h) {
+            if (h.is === "table") got[as] = 1;
+            else chart(h.page, h.x, got);
+          });
+          return got;
+        };
+        (first ? first.items || [] : opened(p.id).map(function(t) {
+          return Object.assign({ type: "kpi", name: t.name }, t.kpi, { id: t.id });
+        })).concat(Array.isArray(k.inbox) ? k.inbox : []).forEach(function(it) {
+          var got = tile(it), tb = text(it && it.tab, 60);
+          if (!useAs(got).length) return;
+          if (it.type !== "kpi" && !it.kpi) it = Object.assign({}, opened(p.id).filter(function(t) {
+            return t.id === it.id;
+          })[0], it);
+          charts.push(text(it.title || it.name || it.kpi && it.kpi.title, 120));
+          if (!holds(byTab, tb)) {
+            byTab[tb] = {};
+            tabs.push(tb);
+          }
+          Object.keys(got).forEach(function(g) {
+            byTab[tb][g] = 1;
+          });
+        });
+        var own = ks[key] && as === "grouping", list = null, r = recs[p.id].of ? recs[p.id] : src, on = false;
+        if (own) {
+          list = first && Array.isArray(first.shown) ? first.shown : Array.isArray(r.filters) ? r.filters.concat(holds(col, "own") ? [key] : []) : null;
+          on = !list || list.indexOf(key) >= 0 || key === "month" && !(first && Array.isArray(first.shown));
+        }
+        if (first && first.f) {
+          var fg = {};
+          useIn({ f: first.f }, ks, as, fg, 0);
+          if (fg.filter) on = true;
+        }
+        var rest = views.filter(function(v) {
+          if (!v || v === first) return false;
+          if ((v.items || []).some(function(it) {
+            return useAs(tile(it)).length;
+          })) return true;
+          var g = {};
+          useIn({ f: v.f || null, shown: v.shown || null }, ks, as, g, 0);
+          return useAs(g).length > 0;
+        }).map(function(v) {
+          return text(v.name, 80);
+        });
+        if (tabs.length || on || rest.length) out.dashboards.push({ key: pk, name: nameOf[p.id], tabs: tabs.map(function(t) {
+          return { tab: t, as: useAs(byTab[t]) };
+        }), filter: on, views: rest, charts: charts });
+      });
+      (Array.isArray(o.places) ? o.places : []).forEach(function(pl) {
+        var what = [], seen = {};
+        if (!pl) return;
+        far(pl.v, function(h) {
+          var got = {};
+          if (h.is === "table") got[as] = 1;
+          else chart(h.page, h.x, got);
+          if (!useAs(got).length) return;
+          var w = { is: h.is, name: text(h.x.name || h.x.kpi && ((named = ask.farTitle()) ? named(h.x) : h.x.kpi.title), 120) }, s = w.is + w.name;
+          if (!seen[s]) {
+            seen[s] = 1;
+            what.push(w);
+          }
+        });
+        if (what.length) out.places.push({ href: String(pl.href), name: text(pl.name, 120), doc: text(pl.doc, 120), what: what });
+      });
+      var joined = {}, join = function(id) {
+        id = base(id);
+        if (recs[id] && id !== me && !joined[id]) {
+          joined[id] = 1;
+          out.joins.push({ id: id, name: nameOf[id] || text(recs[id].title, 120) });
+        }
+      };
+      (Array.isArray(src.links) ? src.links : []).forEach(function(l) {
+        if (l && l.a === key) join(l.to);
+      });
+      Object.keys(recs).forEach(function(id) {
+        if (recs[id] && !recs[id].of) (Array.isArray(recs[id].links) ? recs[id].links : []).forEach(function(l) {
+          if (l && l.b === key && base(l.to) === me) join(id);
+        });
+      });
+      (Array.isArray(src.calc) ? src.calc : []).forEach(function(c) {
+        if (c && c.id && c.name && (c.of === key || c.a === key || c.b === key || c.kind === "fm" && fmKeys(c.fm).some(function(k) {
+          return k === key || keyNow(src, k) === key;
+        })) && rec.cols.some(function(x) {
+          return x.key === ownKey(c);
+        })) out.columns.push({ key: ownKey(c), name: text(c.name, 120) });
+      });
+      readBy(me, recs, key).forEach(function(x) {
+        out.formulas.push({ id: x.id, name: nameOf[x.id] || x.name, cols: x.cols });
+      });
+      if (o.unread) out.unread = 1;
+      out.none = !(out.formulas.length || out.dashboards.length || out.places.length || out.joins.length || out.columns.length);
+      return out;
+    }
+    function needed(u) {
+      var ds = u ? u.dashboards : [], d = ds.filter(function(x) {
+        return x.charts.length;
+      })[0] || ds[0], p = u && u.places[0], t = "";
+      if (d && d.charts.length) t = (d.charts[0] ? "The chart \u201C" + d.charts[0] + "\u201D on " : "A chart on ") + d.name;
+      else if (p) t = (p.what[0].name ? "The chart \u201C" + p.what[0].name + "\u201D on " : "A chart or a table on ") + p.name;
+      else if (d) t = d.filter ? "A filter of " + d.name : "The saved view \u201C" + d.views[0] + "\u201D of " + d.name;
+      return t ? t + " would lose this column." : u && u.unread ? ask.unread() : "";
+    }
+    function lost(a, b) {
+      var head = function(d) {
+        return ask.derive(Object.assign({}, d, { rows: { n: 0, parts: 0 } })).cols;
+      }, now = head(b);
+      return head(a).filter(function(k) {
+        return now.indexOf(k) < 0;
+      });
+    }
+    function changes(rec, key) {
+      var c = (rec && Array.isArray(rec.cols) ? rec.cols : []).filter(function(x) {
+        return x && x.key === String(key);
+      })[0], out = [];
+      if (!c) return out;
+      if (c.edits) out.push({ k: "cells", n: c.edits });
+      if (c.was) out.push({ k: "was", name: c.was });
+      if (c.fresh) out.push({ k: "fresh" });
+      if (c.missing) out.push({ k: "missing" });
+      return out;
+    }
+    function rekey(v, keys) {
+      var pre = Object.keys(keys || {}).filter(function(k) {
+        return /_$/.test(k);
+      });
+      function one(t) {
+        if (Object.prototype.hasOwnProperty.call(keys, t)) return keys[t];
+        for (var i = 0; i < pre.length; i++) if (t.indexOf(pre[i]) === 0) return keys[pre[i]] + t.slice(pre[i].length);
+        return t;
+      }
+      function walk(x) {
+        if (typeof x === "string") return one(x);
+        if (Array.isArray(x)) return x.map(walk);
+        if (!x || typeof x !== "object") return x;
+        var o = {};
+        Object.keys(x).forEach(function(k) {
+          o[one(k)] = walk(x[k]);
+        });
+        return o;
+      }
+      return pre.length || Object.keys(keys || {}).length ? walk(v) : v;
+    }
+    function adopt(base, own) {
+      base = base || {};
+      own = own || {};
+      var mine = (Array.isArray(own.calc) ? own.calc : []).filter(function(c) {
+        return c && c.id && c.name;
+      }), theirs = (Array.isArray(own.links) ? own.links : []).filter(function(l) {
+        return l && l.id;
+      });
+      if (!mine.length && !theirs.length && own.calc == null && own.calcN == null && own.links == null) return { base: base, own: own, keys: {}, moved: false };
+      var copy = function(x) {
+        return JSON.parse(JSON.stringify(x));
+      }, has = function(l, id) {
+        return l.some(function(x) {
+          return x && x.id === id;
+        });
+      };
+      var def = function(c) {
+        var o = {};
+        Object.keys(c).sort().forEach(function(k2) {
+          if (k2 !== "id" && k2 !== "name") o[k2] = c[k2];
+        });
+        return JSON.stringify(o);
+      }, key = ownKey;
+      var calc = copy(Array.isArray(base.calc) ? base.calc : []), links = copy(Array.isArray(base.links) ? base.links : []), keys = {}, title = text(own.title, 60);
+      var n = Math.max(0, Math.floor(+base.calcN || 0), Math.floor(+own.calcN || 0));
+      calc.concat(mine).forEach(function(c) {
+        var m = /^c(\d+)$/.exec(String(c && c.id));
+        if (m) n = Math.max(n, +m[1]);
+      });
+      var named = function(c) {
+        return text(c.name + (title ? " (" + title + ")" : " (2)"), 100);
+      };
+      mine.forEach(function(c) {
+        var twin = calc.filter(function(b) {
+          return b && def(b) === def(c) && (b.name === c.name || b.name === named(c));
+        })[0], was = key(c);
+        c = copy(c);
+        if (twin) c = twin;
+        else {
+          if (calc.some(function(b) {
+            return b && String(b.name).toLowerCase() === String(c.name).toLowerCase();
+          })) c.name = named(c);
+          if (has(calc, c.id)) c.id = "c" + ++n;
+          calc.push(c);
+        }
+        if (key(c) !== was) keys[was] = key(c);
+      });
+      theirs.forEach(function(l) {
+        var twin = links.filter(function(b) {
+          return b && b.to === l.to && b.a === l.a && b.b === l.b;
+        })[0], was = l.id;
+        l = copy(l);
+        if (twin) l = twin;
+        else {
+          while (has(links, l.id)) l.id += "b";
+          links.push(l);
+        }
+        if (l.id !== was) keys["j" + was + "_"] = "j" + l.id + "_";
+      });
+      var b2 = {}, o2 = {}, k;
+      for (k in base) if (Object.prototype.hasOwnProperty.call(base, k)) b2[k] = base[k];
+      for (k in own) if (Object.prototype.hasOwnProperty.call(own, k) && k !== "calc" && k !== "calcN" && k !== "links") o2[k] = own[k];
+      if (calc.length || base.calc) b2.calc = calc;
+      if (n || base.calcN != null) b2.calcN = n;
+      if (links.length || base.links) b2.links = links;
+      ["filters", "charts", "tpl"].forEach(function(x) {
+        if (o2[x] != null) o2[x] = rekey(o2[x], keys);
+      });
+      return { base: b2, own: o2, keys: keys, moved: true };
+    }
+    function tidy(v) {
+      return String(v == null ? "" : v).replace(/[\u00ad\u200b-\u200f\u2060-\u2064\ufeff]/g, "").replace(/[\u0000-\u001f<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, 60);
+    }
+    function header(v) {
+      return String(v == null ? "" : v).normalize("NFC").toLowerCase().replace(/[^\p{L}\p{M}\p{N}]/gu, "");
+    }
+    function names2(d) {
+      var out = {}, v = d && d.names, k, n = 0;
+      if (!v || typeof v !== "object") return out;
+      for (k in v) if (Object.prototype.hasOwnProperty.call(v, k) && /^(month|[dm]\d{1,4})$/.test(k) && v[k] && n < 200) {
+        var f = tidy(v[k].from), t = tidy(v[k].to);
+        if (f && t) {
+          out[k] = { from: f, to: t };
+          n++;
+        }
+      }
+      return out;
+    }
+    function naming(cols, key, raw) {
+      var t = tidy(raw), h = header(t), hit = t && cols.filter(function(c) {
+        return c.key !== key && header(c.label) === h;
+      })[0];
+      return { t: t, why: !t || /^=/.test(t) ? "Give the column a name." : hit ? "This data source already has a column " + hit.label + "." : "" };
+    }
+    function nameHolds(d, n, k) {
+      return Object.prototype.hasOwnProperty.call(d.labels || {}, k) && (!Array.isArray(d.cols) || d.cols.indexOf(k) >= 0) && header(tidy(d.labels[k])) === header(n[k].from);
+    }
+    function renamed(d) {
+      if (!d || !d.labels) return d;
+      var n = names2(d), ks = Object.keys(n).filter(function(k2) {
+        return nameHolds(d, n, k2);
+      }), out = {}, k;
+      if (!ks.length) return d;
+      for (k in d) if (Object.prototype.hasOwnProperty.call(d, k)) out[k] = d[k];
+      out.labels = {};
+      for (k in d.labels) out.labels[k] = d.labels[k];
+      out.filed = {};
+      ks.forEach(function(x) {
+        out.filed[x] = String(d.labels[x]);
+        out.labels[x] = n[x].to;
+      });
+      return out;
+    }
+    function heads(id, title, d) {
+      d = renamed(d) || {};
+      var sums = Array.isArray(d.sums) ? d.sums : [], dims = d.dims || {}, labels = d.labels || {};
+      return { id: String(id), title: text(title, 120), cols: (Array.isArray(d.cols) ? d.cols : []).map(function(k) {
+        return { key: String(k), label: labels[k] == null ? String(k) : String(labels[k]), kind: d.month && k === d.month ? "month" : sums.indexOf(k) >= 0 ? "sum" : dims[k] ? "dim" : "off" };
+      }) };
+    }
+    function linkable(mine, others) {
+      var prep = function(x) {
+        return (x && Array.isArray(x.cols) ? x.cols : []).map(function(c) {
+          c = c || {};
+          return { key: String(c.key), label: tidy(c.label), kind: c.kind, h: header(c.label) };
+        }).filter(function(c) {
+          return c.h;
+        });
+      };
+      var me = prep(mine), offers = [];
+      (Array.isArray(others) ? others : []).forEach(function(o) {
+        if (!o || mine && o.id === mine.id) return;
+        var by = /* @__PURE__ */ Object.create(null), on = [];
+        prep(o).forEach(function(c) {
+          if (!by[c.h]) by[c.h] = c;
+        });
+        me.forEach(function(a) {
+          var b = by[a.h];
+          if (b && a.kind === "dim" && b.kind === "dim") on.push({ a: a.key, b: b.key, label: a.label, as: [a.label, b.label] });
+        });
+        if (on.length) offers.push({ id: String(o.id), title: text(o.title, 120), on: on });
+      });
+      return { offers: offers };
+    }
+    function needs(id, recs, own) {
+      recs = recs || {};
+      var has = function(k) {
+        return Object.prototype.hasOwnProperty.call(recs, k) && !!recs[k] && typeof recs[k] === "object";
+      };
+      id = String(id == null ? "" : id);
+      if (!has(id)) return [];
+      var base = function(k) {
+        var r = recs[k];
+        return r.of && has(String(r.of)) ? String(r.of) : k;
+      }, out = [], seen = {};
+      var put = function(k) {
+        if (has(k) && !seen[k]) {
+          seen[k] = 1;
+          out.push(k);
+        }
+      };
+      var me = base(id);
+      put(me);
+      [recs[me], recs[id]].forEach(function(r) {
+        (Array.isArray(r.links) ? r.links : []).concat(!own && Array.isArray(r.reads) ? r.reads : []).forEach(function(l) {
+          if (l && l.to != null && has(String(l.to))) put(base(String(l.to)));
+        });
+      });
+      return out;
+    }
+    function readers(id, recs) {
+      var me = needs(id, recs)[0];
+      if (me == null) return [];
+      return [me].concat(Object.keys(recs).filter(function(k) {
+        return k !== me && needs(k, recs).indexOf(me) >= 0;
+      }));
+    }
+    function light(d) {
+      var o = {}, k;
+      for (k in d) if (Object.prototype.hasOwnProperty.call(d, k)) o[k] = k === "rows" ? { n: ask.rowsOf(d), parts: 0 } : d[k];
+      return o;
+    }
+    function offered(id, title, d) {
+      var h = d && Array.isArray(d.cols) && Array.isArray(d.sums) && d.dims && d.labels ? heads(id, title, ask.derive(light(d))) : { id: String(id), cols: [] };
+      return { id: h.id, name: text(title, 120), cols: h.cols };
+    }
+    function keyNow(d, key) {
+      var n = 0, k = String(key), on = function(k2) {
+        return (d.cols || []).indexOf(k2) >= 0 || (d.calc || []).some(function(c) {
+          return c && c.id && c.name && ownKey(c) === k2;
+        });
+      };
+      while (!on(k) && d.keys && holds(d.keys, k) && n++ < 20) k = String(d.keys[k]);
+      return on(k) ? k : "";
+    }
+    var CALLED = 20;
+    function namesNow(d) {
+      var o = {};
+      if (d && Array.isArray(d.cols) && Array.isArray(d.sums) && d.dims && d.labels) heads("", "", ask.derive(light(d))).cols.forEach(function(c) {
+        o[c.key] = c.label;
+      });
+      return o;
+    }
+    function calledOf(d) {
+      return (d && Array.isArray(d.called) ? d.called : []).filter(function(x) {
+        return x && typeof x === "object" && !Array.isArray(x);
+      });
+    }
+    function calledNext(was, now, a) {
+      if (!was || !now || was === now && !a || was.of || now.of) return now;
+      a = a || namesNow(was);
+      var b = namesNow(now), o = {}, l = calledOf(was);
+      Object.keys(b).forEach(function(k) {
+        if (holds(a, k) && a[k] !== b[k]) o[k] = a[k];
+      });
+      if (Object.keys(o).length) l = [o].concat(l).slice(0, CALLED);
+      if (l.length) now.called = l;
+      else delete now.called;
+      return now;
+    }
+    function calledBy(d) {
+      var at = namesNow(d);
+      return calledOf(d).map(function(x) {
+        at = Object.assign({}, at);
+        Object.keys(x).forEach(function(k) {
+          if (holds(at, k)) at[k] = text(x[k], 120);
+        });
+        return at;
+      });
+    }
+    function columnOf(d, key) {
+      var t = d.typed, i, names3, vals, own = d.cols.indexOf(key) < 0, x = own ? ask.derive(Object.assign({}, d, { calc: d.calc.filter(function(c) {
+        return c && (c.kind === "fm" || ownKey(c) === key);
+      }) })) : d;
+      i = !own && Array.isArray(t) && t.length === d.rows.length + 1 ? ask.labelled(t[0]).indexOf(d.labels[key]) : -1;
+      var fig = i >= 0 && (d.sums || []).indexOf(key) >= 0 && ask.powered();
+      if (i >= 0) return { vals: t.slice(1).map(function(r) {
+        return r[i] === "" || r[i] == null ? null : fig ? fig(r[i]) : r[i];
+      }) };
+      i = x.cols.indexOf(key);
+      if (i < 0) return { vals: [] };
+      names3 = x.dims[key];
+      var bare = ask.names(), look = bare && (x.face || {})[key] === 1;
+      var nf = (x.sums || []).indexOf(key) >= 0 && perKept(d, key) ? filed(d, key) : null;
+      var day = saidAt(x, key), far = x.month === key ? function(r) {
+        return /^\d{4}-\d{2}$/.test(String(r[i])) ? MON[+String(r[i]).slice(5, 7) - 1] + " " + String(r[i]).slice(0, 4) : null;
+      } : names3 ? function(r) {
+        var w = names3[r[i]];
+        return w == null || w === "Not given" ? null : look ? bare.bare(w) : String(w);
+      } : function(r) {
+        return r[i] == null ? null : nf ? figWords(r[i], nf) : r[i];
+      };
+      vals = x.rows.map(day < 0 ? far : function(r) {
+        return r[day] == null ? far(r) : dayWords(r[day]);
+      });
+      var un = !own ? ask.under(d, key) : null;
+      if (un) un.forEach(function(o, i2) {
+        vals[i2] = null;
+      });
+      return { vals: vals };
+    }
+    function loops(own, id, recs) {
+      var todo = [String(id)], seen = {}, x;
+      own = String(own);
+      while (todo.length) {
+        x = todo.pop();
+        if (x === own) return true;
+        if (seen[x]) continue;
+        seen[x] = 1;
+        ((recs[x] || {}).reads || []).forEach(function(r) {
+          if (r) todo.push(String(r.to));
+        });
+      }
+      return false;
+    }
+    function readBy(id, recs, key) {
+      var me = recs[id] || {};
+      return Object.keys(recs).map(function(k) {
+        var r = recs[k], l = r && !r.of && Array.isArray(r.reads) ? r.reads.filter(function(x) {
+          return x && x.to === id && (key == null || x.key === key || keyNow(me, x.key) === key);
+        }) : [], L = l.length ? (renamed(r) || {}).labels || {} : {};
+        return l.length ? { id: k, name: text(r.title, 120), cols: l.map(function(x) {
+          return text(L[x.at], 120);
+        }).filter(function(t, i, a) {
+          return t && a.indexOf(t) === i;
+        }), cells: l.some(function(x) {
+          return x.key === "!";
+        }) } : null;
+      }).filter(Boolean);
+    }
+    function follows(id, recs) {
+      recs = recs || {};
+      var seen = {}, tabs = [], todo = [String(id)], x;
+      seen[String(id)] = 1;
+      var take = function(k) {
+        var r = recs[k];
+        if (seen[k] || !r || r.of || !Array.isArray(r.reads) || !r.reads.some(function(q) {
+          return q && String(q.to) === x;
+        })) return;
+        seen[k] = 1;
+        tabs.push(k);
+        todo.push(k);
+      };
+      while (todo.length) {
+        x = todo.shift();
+        Object.keys(recs).forEach(take);
+      }
+      return { tabs: tabs, pages: Object.keys(recs).filter(function(k) {
+        return !!recs[k] && !!recs[k].of && tabs.indexOf(String(recs[k].of)) >= 0;
+      }) };
+    }
+    function listed3(l) {
+      return l.length < 2 ? l.join("") : l.length <= 3 ? l.slice(0, -1).join(", ") + " and " + l[l.length - 1] : l.slice(0, 2).join(", ") + " and " + (l.length - 2) + " more";
+    }
+    function followsSaid(tabs, pages, far, other) {
+      var out = [], one = other ? "data source" : "tab";
+      if (!tabs || !tabs.length) return "";
+      out.push("When you save, the " + (tabs.length === 1 ? one + " " + tabs[0] + " follows." : one + "s " + listed3(tabs) + " follow."));
+      if (pages && pages.length) out.push(pages.length === 1 ? "So does the dashboard " + pages[0] + "." : "So do the dashboards " + listed3(pages) + ".");
+      if (far > 0) out.push(far === 1 ? "So does 1 chart on a slide or another page." : "So do " + far + " charts on slides or other pages.");
+      return out.join(" ");
+    }
+    function known(reads, recs, tabOf) {
+      return (reads || []).map(function(x) {
+        var d = recs[x.to], k = d && !d.of ? keyNow(d, x.key) : "", t;
+        if (x && x.key === "!") {
+          if (!d || d.of) return x;
+          t = tabOf ? tabOf(String(x.to)) || {} : x;
+          return Object.assign({}, x, { name: text(d.title, 120), head: "!" }, t.tab && t.book ? { tab: text(t.tab, 120), book: text(t.book, 12) } : null);
+        }
+        var h = k ? offered(x.to, d.title, d).cols.filter(function(c) {
+          return c.key === k;
+        })[0] : null;
+        return h ? Object.assign({}, x, { name: text(d.title, 120), head: text(h.label, 120) }) : x;
+      });
+    }
+    function shapeOf(d) {
+      var s = d && d.source ? d.source.shape : "";
+      return typeof s === "string" ? s.slice(0, 12) : "";
+    }
+    function shapeNext(was, went, r) {
+      was = String(was || "");
+      if (!went) return was;
+      var a = (was || "0000000000").slice(0, 5), x = (String(r || "") + "0000000000").replace(/[^a-z0-9]/g, "0");
+      return (went & 2 ? x.slice(5, 10) : a) + x.slice(0, 5);
+    }
+    function placed(d) {
+      var t = d && d.typed;
+      if (Array.isArray(t) && t.length && (t.length > 1 || d.source && d.source.whole)) {
+        var a = ask.rowsAt(d), fig = /^[-+(]?[^\p{L}\d]{0,3}\d[\d\s.,'\u2019]*[^\p{L}\d]{0,3}\)?$/u;
+        return { n: t.length, h: d.cols && d.cols.length ? ask.headAt(d) : -1, m: t.reduce(function(m, r) {
+          return Math.max(m, r.length);
+        }, 0), at: function(i) {
+          return a ? a[i] : i;
+        }, cell: function(i, j) {
+          var x = t[i][j];
+          x = x == null ? "" : String(x).trim();
+          return fig.test(x) ? FIGURE + x : x;
+        } };
+      }
+      if (!d || !Array.isArray(d.cols) || !Array.isArray(d.rows)) return null;
+      var L = d.labels || {}, S = {};
+      (d.sums || []).forEach(function(c) {
+        S[c] = 1;
+      });
+      return { n: d.rows.length + 1, h: 0, m: d.cols.length, at: function(i) {
+        return i;
+      }, cell: function(i, j) {
+        var c = d.cols[j], v;
+        if (!i) return String(L[c] == null ? c : L[c]).trim();
+        v = d.rows[i - 1][j];
+        if (v == null) return "";
+        if (S[c] || c !== "month" && !(d.dims || {})[c]) return FIGURE + v;
+        return c === "month" ? String(v) : String(d.dims[c][v] == null ? "" : d.dims[c][v]);
+      } };
+    }
+    var yearly = (function() {
+      var Y4 = "(?:19|2[01])\\d\\d", FY = "(?:(?:FY|CY|AY|GJ|EF|AF)[ '\u2019.-]?(?:" + Y4 + "|\\d\\d)|['\u2019]\\d\\d)", TWO = new RegExp("^(?:(?:FY|CY|AY|GJ|EF|AF)[ .-]?)?(" + Y4 + "|\\d\\d) ?[/\u2013-] ?(" + Y4 + "|\\d\\d)$", "i"), WITH = "(?:Q|H|T|S|W|KW|CW|P|M)\\d{1,2}", MON2 = "(?:jan|feb|mar|apr|may|jun|jul|aug|sept?|oct|nov|dec|janv|f\xE9vr?|mars|avr|mai|juin|juil|ao\xFBt|d\xE9c|ene|abr|ago|dic|m\xE4rz?|okt|dez)\\.?";
+      var YEAR = new RegExp("^(?:" + Y4 + "|" + FY + "|" + WITH + "[ /-]?(?:" + Y4 + "|" + FY + ")|(?:" + Y4 + "|" + FY + ")[ /-]?" + WITH + "|(?:" + Y4 + "|" + FY + ") ?[AEBFP]|" + WITH + "[ /'\u2019-]{1,2}\\d\\d ?[AEBFP]?|" + MON2 + "[ /'\u2019-]{1,2}\\d\\d)$", "i"), SAYS = new RegExp("^(?=.*(?:^|[ (])(?:" + Y4 + "|" + FY + ")(?:$|[ ),:]))(?:[\\p{L}.&(),:'\u2019-]+|\\(?(?:" + Y4 + "|" + FY + ")[),:]*)(?: (?:[\\p{L}.&(),:'\u2019-]+|\\(?(?:" + Y4 + "|" + FY + ")[),:]*))+$", "iu");
+      var YHEAD = /^(?:(?:fiscal|financial|calendar|business|school|budget) )?(?:year|yr|fy|cy)$|^(?:ann\u00e9e|exercice)(?: (?:fiscale?|comptable|civile|budg\u00e9taire))?$|^(?:a\u00f1o|ejercicio)(?: (?:fiscal|natural|contable))?$/i;
+      var DAY = /^(?:\d{1,4}([.\/-])\d{1,2}\1\d{1,4}|(?:19|2[01])\d\d[-\/]\d{1,2}|\d{1,2}[-\/](?:19|2[01])\d\d|(?:\d{1,2}\.?\s+)?\p{L}{3,}\.?,?\s+(?:\d{1,2},?\s+)?(?:19|2[01])\d\d)(?:[T\s]+\d{1,2}:\d\d(?::\d\d)?)?$/u;
+      return function(x, head) {
+        var bare = x.replace(FIGURE, "").replace(/\s+/g, " "), q;
+        if (YEAR.test(bare) || DAY.test(bare) || /^\d\d$/.test(bare) && YHEAD.test(head)) return true;
+        if (x.charAt(0) === FIGURE) return false;
+        q = TWO.exec(bare);
+        return q ? +q[2] % 100 === (+q[1] + 1) % 100 : SAYS.test(bare);
+      };
+    })();
+    var PERIOD = /^(?:(?:Q|H|T|S|W|KW|CW|P|M)[ .-]?\d{1,2}|\d{1,2}|\d{1,2}(?:st|nd|rd|th|er|e|\.|\u00ba|\u00aa)? ?(?:quarter|quartal|trimestre|trim\.?|half|halbjahr|semestre|semester)|(?:jan(?:uary|uar|vier|v)?|ene(?:ro)?|feb(?:ruary|ruar|rero)?|f\u00e9v(?:rier|r)?|mar(?:ch|s|zo)?|m\u00e4rz?|apr(?:il)?|avr(?:il)?|abr(?:il)?|may(?:o)?|mai|june?|juni?|juin|junio|july?|juli|juillet|juil|julio|aug(?:ust)?|ao\u00fbt|ago(?:sto)?|sept?(?:ember|embre|tembre|tiembre)?|oct(?:ober|obre|ubre)?|okt(?:ober)?|nov(?:ember|embre|iembre)?|dec(?:ember)?|d\u00e9c(?:embre)?|dic(?:iembre)?|dez(?:ember)?)\.?)$/i;
+    function filled(X) {
+      var l = [], i, j;
+      for (i = X.h + 1; i < X.n; i++) for (j = 0; j < X.m; j++) if (X.cell(i, j)) {
+        l.push(i);
+        break;
+      }
+      return l;
+    }
+    function rowNames(A, B, a, b) {
+      var m = A.m, at = function(X, i, j2) {
+        return j2 < X.m ? X.cell(i, j2) : "";
+      }, fig = function(x) {
+        return x.charAt(0) === FIGURE || /^[-+]?\d/.test(x);
+      }, no = function(x) {
+        var q = /^[^\p{L}\d]*0*(\d+)[^\p{L}\d]*$/u.exec(x.replace(FIGURE, ""));
+        return q ? +q[1] : NaN;
+      };
+      var counts = function(j2) {
+        var n = null, k, x;
+        for (k = 0; k < a.length; k++) {
+          x = at(A, a[k], j2);
+          if (!x || !fig(x)) continue;
+          if (n === null ? no(x) !== 1 : no(x) !== n + 1) return false;
+          n = no(x);
+        }
+        return n !== null;
+      };
+      var was = [], dated = function(j2) {
+        if (was[j2] === void 0) was[j2] = dated0(j2);
+        return was[j2];
+      }, dated0 = function(j2) {
+        var hit = false, k, x, h = A.h >= 0 ? A.cell(A.h, j2).replace(FIGURE, "") : "";
+        for (k = 0; k < a.length; k++) {
+          x = at(A, a[k], j2);
+          if (!x) continue;
+          if (yearly(x, h)) hit = true;
+          else if (fig(x) || k < a.length - 1) return false;
+        }
+        return hit;
+      };
+      var words = function() {
+        var j2, k, x, had;
+        for (j2 = 0; j2 < m; j2++) {
+          for (k = 0; k < a.length; k++) {
+            x = at(A, a[k], j2);
+            if (x && !fig(x)) break;
+          }
+          if (k === a.length || dated(j2)) continue;
+          had = /* @__PURE__ */ new Set();
+          for (k = 0; k < a.length; k++) {
+            x = at(A, a[k], j2);
+            if (!x || fig(x) || had.has(x)) return -1;
+            had.add(x);
+          }
+          return j2;
+        }
+        return -1;
+      };
+      var skip = [], cols = [], more = [], j, w = words(), key = function(X, i) {
+        for (var s = "", c = 0, x; c < cols.length; c++) {
+          x = at(X, i, cols[c]);
+          s += (skip[cols[c]] && fig(x) ? "" : x) + END;
+        }
+        return s;
+      };
+      var twice = function(X, l) {
+        var had = /* @__PURE__ */ new Set(), k, t;
+        for (k = 0; k < l.length; k++) {
+          t = key(X, l[k]);
+          if (had.has(t)) return l[k];
+          had.add(t);
+        }
+        return -1;
+      }, first = "", ia, ib;
+      for (j = 0; j < m; j++) if (dated(j) || j === w) more.push(j);
+      if (a.length === 1) {
+        for (j = 0, ia = -1; j < m; j++) if (at(A, a[0], j)) {
+          if (ia >= 0 && more.indexOf(ia) < 0) more.push(ia);
+          ia = j;
+        }
+      }
+      for (j = 0; j < m; j++) {
+        skip[j] = more.indexOf(j) < 0 && !(j && dated(j - 1)) && counts(j);
+        cols.push(j);
+        ia = twice(A, a);
+        ib = ia < 0 ? twice(B, b) : -1;
+        if (ia < 0 && ib < 0 && cols.some(function(c) {
+          return !skip[c];
+        })) {
+          more.forEach(function(c) {
+            if (cols.indexOf(c) < 0) cols.push(c);
+          });
+          return { cols: cols.filter(function(c) {
+            return !skip[c];
+          }), key: key, twice: first };
+        }
+        if (!first && !skip[j] && (ia >= 0 || ib >= 0)) first = String(ia >= 0 ? at(A, ia, j) : at(B, ib, j)).replace(FIGURE, "");
+      }
+      return { cols: null, key: null, twice: first };
+    }
+    function stoodBy(old, nw) {
+      var A = placed(old), B = placed(nw), i, j, k;
+      if (!A || !B) return { went: A || B ? 3 : 0 };
+      if (A.h < 0 !== B.h < 0) return { went: 3 };
+      if (A.h >= 0) {
+        for (j = 0; j < A.m; j++) if (j >= B.m ? A.cell(A.h, j) : A.cell(A.h, j) !== B.cell(B.h, j)) return { went: 3 };
+        if (A.at(A.h) !== B.at(B.h)) return { went: 1 };
+      }
+      var a = filled(A), b = filled(B), N = a.length ? rowNames(A, B, a, b) : null, by = /* @__PURE__ */ new Map(), at = /* @__PURE__ */ new Set(), out = N ? { went: 0, by: N.cols ? N.cols.map(function(c) {
+        return A.h >= 0 ? A.cell(A.h, c).replace(FIGURE, "") : "";
+      }) : null, twice: N.twice } : { went: 0 };
+      b.forEach(function(i2) {
+        by.set(B.at(i2), i2);
+      });
+      var same = function(i2, x) {
+        if (N.key) return N.key(A, i2) === N.key(B, x);
+        for (var c = 0; c < A.m; c++) if (A.cell(i2, c) !== (c < B.m ? B.cell(x, c) : "")) return false;
+        return true;
+      };
+      var alike = function() {
+        var c = N.cols[0];
+        return a.every(function(i2) {
+          var x = by.get(A.at(i2));
+          return x !== void 0 && A.cell(i2, c) === (c < B.m ? B.cell(x, c) : "");
+        });
+      };
+      var onward = function(c) {
+        var step = null, nums = function(x) {
+          return x.charAt(0) === FIGURE ? null : x.match(/\d+/g);
+        }, l, p, q, d;
+        for (l = 0; l < a.length; l++) {
+          p = nums(A.cell(a[l], c));
+          q = nums(B.cell(by.get(A.at(a[l])), c));
+          if (!p && !q) continue;
+          if (!p || !q || p.length !== q.length) return false;
+          d = p.map(function(x, n) {
+            return +q[n] - +x;
+          }).join();
+          if (step === null) step = d;
+          if (d !== step || !/[1-9]/.test(d)) return false;
+        }
+        return step !== null;
+      };
+      for (k = 0; k < a.length; k++) {
+        i = by.get(A.at(a[k]));
+        if (i === void 0 || !same(a[k], i)) {
+          out.went = 1;
+          if (N.cols && !alike()) out.twice = "";
+          return out;
+        }
+        at.add(A.at(a[k]));
+      }
+      if (N && N.cols && a.every(function(r) {
+        return N.cols.every(function(c) {
+          return PERIOD.test(A.cell(r, c).replace(FIGURE, ""));
+        });
+      })) {
+        for (j = 0; j < Math.min(A.m, B.m); j++) if (N.cols.indexOf(j) < 0 && onward(j)) {
+          out.went = 1;
+          out.by.push(A.h >= 0 ? A.cell(A.h, j).replace(FIGURE, "") : "");
+          return out;
+        }
+      }
+      if (a.length) {
+        j = A.at(a[a.length - 1]);
+        for (k = 0; k < b.length; k++) if (B.at(b[k]) < j && !at.has(B.at(b[k]))) {
+          out.went = 1;
+          break;
+        }
+      }
+      return out;
+    }
+    function stood(old, nw) {
+      return stoodBy(old, nw).went;
+    }
+    function apartRows(old, nw) {
+      var A = placed(old), B = placed(nw), out = [], a, b, by = /* @__PURE__ */ new Map(), na = /* @__PURE__ */ new Map(), nb = /* @__PURE__ */ new Map(), last, on = /* @__PURE__ */ new Map(), i, any = false, fig = function(x2) {
+        return x2.charAt(0) === FIGURE || /^[-+]?\d/.test(x2);
+      };
+      if (!A || !B || A.h < 0 || B.h < 0) return null;
+      a = filled(A);
+      b = filled(B);
+      var name = function(X, r) {
+        var s = "", w = false;
+        for (var c = 0; c < A.m; c++) {
+          var x2 = c < X.m ? X.cell(r, c) : "", y = !!x2 && yearly(x2, A.cell(A.h, c).replace(FIGURE, ""));
+          if (x2 && !fig(x2) && !y) w = true;
+          s += (x2 && (!fig(x2) || y) ? x2 : "") + END;
+        }
+        return w ? s : "";
+      }, count = function(m, k2) {
+        m.set(k2, (m.get(k2) || 0) + 1);
+      };
+      a.forEach(function(r) {
+        count(na, name(A, r));
+      });
+      b.forEach(function(r) {
+        count(nb, name(B, r));
+        by.set(B.at(r), r);
+      });
+      if (!a.length || na.has("") || nb.has("")) return null;
+      for (i = 0; i < a.length; i++) {
+        var k = name(A, a[i]), x = by.get(A.at(a[i]));
+        on.set(A.at(a[i]), 1);
+        if (na.get(k) > 1 || nb.get(k) > 1) {
+          out.push(A.at(a[i]));
+          continue;
+        }
+        if (x === void 0 || name(B, x) !== k) return null;
+        any = true;
+        if (PERIOD.test(k.split(END).filter(Boolean)[0] || "")) return null;
+      }
+      last = A.at(a[a.length - 1]);
+      return any && out.length && !b.some(function(r) {
+        return B.at(r) < last && !on.has(B.at(r));
+      }) ? out : null;
+    }
+    function pastNext(past, was, out) {
+      return (Array.isArray(past) ? past : []).concat([{ w: String(was || ""), out: [] }]).slice(-8).map(function(x) {
+        return { w: x.w, out: x.out.concat(out).filter(function(r, i, l) {
+          return l.indexOf(r) === i;
+        }).sort(function(p, q) {
+          return p - q;
+        }) };
+      });
+    }
+    function pastFits(past, w, B) {
+      return (Array.isArray(past) ? past : []).some(function(x) {
+        return x && x.w === String(w || "") && Array.isArray(x.out) && !x.out.some(function(r) {
+          return r >= B[0] && r <= B[1];
+        });
+      });
+    }
+    function stoodSaid(q) {
+      var say = function(t) {
+        return text(t, 40).replace(/[\u201c\u201d]/g, "'");
+      }, by = q.by && q.by.length && q.by.every(function(t) {
+        return t;
+      }) ? q.by.slice(0, 4).map(say).join(", ") : "", two = q.twice ? ", because \u201C" + say(q.twice) + "\u201D stands more than once. Give each row a name of its own, and a newer file is followed" : "";
+      if (q.went !== 1 || !by && !(two && q.by === null)) return "";
+      return "In the newer file not every row stands where it stood. " + (by ? "Its rows are named by \u201C" + by + "\u201D" : "Nothing names its rows") + two + ". Write the formula again.";
+    }
+    function gone(recs) {
+      var out = [], had = {};
+      Object.keys(recs).forEach(function(k) {
+        ((recs[k] || {}).reads || []).forEach(function(x) {
+          var d = x && recs[x.to], id = x && x.to + "|" + x.key;
+          if (!x || !x.name || !x.head || had[id] || d && !d.of && (x.key === "!" || keyNow(d, x.key))) return;
+          had[id] = 1;
+          out.push(Object.assign({ id: String(x.to), key: String(x.key), name: d && !d.of ? text(d.title, 120) : x.name, head: x.head }, x.key === "!" && x.tab && x.book ? { tab: String(x.tab), book: String(x.book) } : null));
+        });
+      });
+      return out;
+    }
+    function readsOf(got, head, d, own, recs, was) {
+      var H = ask.labelled(head || []), out = [];
+      got.forEach(function(x) {
+        if (loops(own, x.to, recs)) return;
+        var at = d.cols.filter(function(k) {
+          return d.labels[k] === H[x.c];
+        })[0] || "";
+        if (!out.some(function(y) {
+          return y.at === at && y.to === x.to && y.key === x.key;
+        })) out.push(Object.assign({}, (was || []).filter(function(y) {
+          return y.to === x.to && y.key === x.key;
+        })[0], { at: at, to: x.to, key: x.key }));
+      });
+      return known(out, recs);
+    }
+    return { rekey: rekey, adopt: adopt, tidy: tidy, header: header, names: names2, naming: naming, nameHolds: nameHolds, renamed: renamed, heads: heads, linkable: linkable, uses: uses, elsewhere: elsewhere, needed: needed, lost: lost, changes: changes, needs: needs, readers: readers, offered: offered, keyNow: keyNow, namesNow: namesNow, calledNext: calledNext, calledBy: calledBy, columnOf: columnOf, loops: loops, readBy: readBy, follows: follows, followsSaid: followsSaid, known: known, shapeOf: shapeOf, shapeNext: shapeNext, stoodBy: stoodBy, stood: stood, apartRows: apartRows, pastNext: pastNext, pastFits: pastFits, stoodSaid: stoodSaid, gone: gone, readsOf: readsOf };
+  }
+
   // apps/bridge/src/carried/sources-columns-changes-headings.ts
-  var names = { cutSourcesColumnsChangesHeadings: { sourcesRules: sourcesRules, workbookFormulas: workbookFormulas, sourceParts: sourceParts } };
+  var names = { cutSourcesColumnsChangesHeadings: { sourcesRules: sourcesRules, workbookFormulas: workbookFormulas, sourceParts: sourceParts, sourceLinks: sourceLinks } };
 
   // apps/bridge/src/the-bridge.ts
   carry(typeof window !== "undefined" ? window.PORTAL = window.PORTAL || {} : globalThis.PORTAL = globalThis.PORTAL || {}, names, { "from": "apps/bridge/src/carried/sources-columns-changes-headings.ts", "carried": ["cutSourcesColumnsChangesHeadings"], "dropped": [], "where": [] });

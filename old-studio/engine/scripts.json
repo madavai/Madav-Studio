@@ -61,7 +61,7 @@
     { "script": "shell-cutdivegroupingcomesnext", "files": [ { "file": "dive-grouping-comes-next.js" } ] },
     { "script": "shell-dive", "files": [ { "file": "dive.js" } ] },
     { "script": "shell-figart", "asked": 40, "by": "mt", "files": [ { "file": "figart.js" } ] },
-    { "script": "shell-anywhere", "files": [ { "file": "anywhere.js" } ] },
+    { "script": "shell-anywhere", "files": [ { "file": "anywhere-description-cleaned-written.js" }, { "file": "anywhere.js" } ] },
     { "script": "shell-cutcellsappalone", "files": [ { "file": "cells-app-alone.js" } ] },
     { "script": "shell-chipf", "handed": 80, "why": "a chip's filter rule, asked by the motion engine", "files": [ { "file": "chipf.js" } ] },
     { "script": "shell-handle", "files": [ { "file": "handle-sentence-if-plan.js" }, { "file": "handle.js" } ] },
