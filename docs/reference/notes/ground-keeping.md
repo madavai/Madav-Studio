@@ -475,5 +475,5 @@ Only what is new beside the moves above. Everything a person keeps as one docume
 
 ### The time it took
 
-2 January 2027, by the clock. The plan was sent with the cut measured in a copy ten minutes after the session began, and the cut stood in the branch twenty minutes later. The stories and the kept tests took half an hour, the browser another.
+2 January 2027, by the clock. The plan was sent with the cut measured in a copy a quarter of an hour after the session began, and the cut stood in the branch ten minutes later. The stories and the kept tests took half an hour, the browser another.
 The rest was the round of the old programs on both builds. What would have been quicker: fewer things at once. At a load of fifteen on four processors every one of them took three times as long.
