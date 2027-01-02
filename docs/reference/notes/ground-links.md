@@ -136,3 +136,22 @@ Found by a program that changes a unit file's own tree, so that every `in` and e
 - The rules ask `labelled`, `ownKey`, `look`, `offered`, the tabs of a source and `reread` by name; nothing of the page goes in.
 - No door changed, neither of the two files nor of another: what the old files offer is what it was.
 - **For step 55**: `chapters.js` and `viewlink.js` ask none of these. A link to a view (`viewlink.js`) and a saved view (`#bm-<id>`) are two things: the first carries its filters in the address, the second is looked up in what the pages keep.
+
+#### How it was proved
+
+- Old stretches beside new, whole, as they stand in the two files: 2,644,286 questions to row 4, 19,938 stories of stores and addresses to row 3; then each rule alone beside the old lines cut out of `main`'s text by a program, 2,596,875. None differs; a fault laid in was seen each time.
+- 195 kept questions, chosen by 515 breaks; the tests see 499, the others change no answer. Each of the 16 functions emptied once turns them red.
+- In one browser, in all four orders of the two builds: a view opened by its link, an older bookmark taken over by its page, a view that is gone, a row put in above what others read, the card that names the readers, the source removed, restored, and the app opened again by the first build. 84 things compared: 80 are the same, and the 4 others are the lists made from the time of day.
+- **A story that stops in all four orders is a story that is wrong**, not a build: mine pressed a remove that asks nobody, and later found no Undo and went on as if it had. Read what each act left behind before counting what is the same.
+
+#### Which old checks need what
+
+None turned red. Four files are right and hold less; each line was shown the fault on `main`, here, and here with the line.
+
+| Check | It needs |
+|---|---|
+| `tests/test_away.py` (two loops over the windows and the places) | `shell-keeping-rules.js` beside `shell/documents.js` and `shell/archive.js` |
+| `tests/test_cells.py` (who reads how a sheet is held) | `documents-formulas-across-sources.ts` in its list |
+| `tools/check-sources.mjs` (three texts), `tools/check-bringin.mjs` (one count) | The same file beside `documents-backup.ts` |
+
+- Who asks `moved.left()` needs nothing. Ten unit files stop the program that listens at a skipped start; they were read by eye.
