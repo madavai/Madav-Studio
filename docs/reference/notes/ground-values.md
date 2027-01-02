@@ -287,3 +287,20 @@ Only what is new beside the four above. The last row of the step.
 | The old script made with the reader alone (`packages/ground-reading/test/the-page.ts` 25 and 32) | `recordNewerFile` beside `fileReader` |
 
 - No check that loads both scripts of the page needed a line: 169 of the 176 old programs are right as they are.
+
+### How it was proved, and what it leaves open
+
+- Types off, by one printer: of 47 old statements 36 are the very same, 10 differ by the page's questions and the two days, one stays.
+- **Every call a check makes of the record's rules from outside was noted, on `main` and here** (a hook on `PORTAL.ingest` as it is hung; what each rule is handed, what it gives, and what it leaves in what it was handed): 415,293 calls by 19 old programs, the same on both.
+  And once more with all that is handed frozen: only `pgNoted` and `pgTyped` stop. It costs twenty lines and no scenario of one's own.
+- Made-up lives of a source, the old lines and the piece beside each other with the real reader: 3,563 acts, none differs; a fault laid in first was seen.
+- **The kept lives see 1,487 of 2,521 breaks, and 1,027 were NOT read one by one**; 7 never end. 38 of the 40 functions emptied turn the tests red: `placed` and `calledSo` (a heading typed anew on a table that is counted again) are reached by no kept life.
+  Made-up files reach few of the rare lines: two tables whose names changed, two currencies, a unit, days the other way round (those are written by hand). Whoever has the time writes lives for `pgCounted`, `pgTurn`, `pgAlign` and `pgRekind`, where most of the unseen stand.
+  The old programs `check-kindpressed`, `-tablepressed`, `-nextfile`, `-rowsadded`, `-kinds` and the kept lives of `ground-reading` hold those lines meanwhile, through the made script.
+- **A break takes seconds where each one starts a program of its own**: 2,521 breaks took about an hour and a half on three processors beside a round of old checks. Keep them in one program where no break can loop, and start them before the round.
+- **In a browser, one address and one set of stores**, in all four orders: a source made, its first figure averaged and added up again, its cells typed, a newer file in its place, rows added, then opened by the other build and loaded once more: the same record letter for letter after every act, no error, nothing said.
+  Not shown there: another table counted (the source had none for the page's button), and a source that reads a removed source by address.
+
+### The time it took
+
+2 January 2027, by its clock: about four hours and a half in one session. The cut stood in a copy, carried and measured, before the plan was sent, and in the branch a few minutes after the word to cut. The rest was the proof, most of it waiting: a round of 176 old programs, the calls noted on two builds, the breaks, and the browser, where an hour went into learning that a source made loads the page anew.
