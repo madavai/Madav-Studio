@@ -22,6 +22,9 @@ The others that stood here were made whole by step 309 (decision 87) and by the 
 
 | The check | What it no longer holds | The move that caused it | What makes it whole | The step that does it |
 |---|---|---|---|---|
+| `old-studio/tests/test_sec.py` | A forbidden word (the word for running a text as code) in a NOTE of a moved part's own file: it walks over `templates/` alone; in code it sees the word, through the made script. | Step 62 | When it walks over `packages/*/src` too, as `test_grid.py` does. | No step yet |
+| `old-studio/tests/test_sources.py` | A forbidden word (the deleted window) in a NOTE of a moved part's own file: it walks over `templates/` alone; in code it sees the word, through the made script. | Step 62 | When it walks over `packages/*/src` too, as `test_grid.py` does. | No step yet |
+| `old-studio/tests/test_theme.py` | A forbidden word (the theme's name) in a NOTE of a moved part's own file: it walks over `templates/` alone; in code it sees the word, through the made script. | Step 62 | When it walks over `packages/*/src` too, as `test_grid.py` does. | No step yet |
 | `old-studio/tests/test_assist.py` | That the name of the assistant's secret key stands nowhere in the app's frame: the moved speaker is not looked through. | Step 37 | When the rest of the shell has moved and the check reads `packages/ground-words/src/speak.ts` too. | Step 145 |
 | `old-studio/tests/test_canvas.py` | That deleted names of the shell and the show stay deleted: the moved speaker and the show's words are not looked through. | Step 37 | When the rest of the shell and the show has moved and the check reads `speak.ts` and `present-words.ts` of `packages/ground-words/src/` too. | Step 145 |
 | `old-studio/tests/test_dashreads.py` | That a dashboard is made in one place: the moved speaker is not looked through. | Step 37 | When the rest of the shell has moved and the check reads `packages/ground-words/src/speak.ts` too. | Step 145 |

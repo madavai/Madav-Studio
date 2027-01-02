@@ -33,6 +33,55 @@
     holder[last] = offered[name];
   }
 
+  // packages/ground-host/src/assist-messages-page-holds.ts
+  function hostMessages(ask) {
+    var hosts = ask.hosts, one = ask.one, KIND = "portal.assist";
+    function listed(origin) {
+      return hosts.indexOf(origin) >= 0;
+    }
+    function spoken(data) {
+      return !(!data || typeof data !== "object" || data.type !== KIND);
+    }
+    function idOf(m) {
+      return one(m.id, 40);
+    }
+    function named(m) {
+      return { name: one(m.name, 40) || "Madav.ai", answers: !!m.answers };
+    }
+    function wanted(m) {
+      return { id: one(m.source, 12), rows: Math.max(1, Math.min(200, Math.round(+m.rows) || 50)) };
+    }
+    function nothing(m) {
+      return { op: m.op, ok: false, why: "Nothing can be drawn or read in this copy of the portal." };
+    }
+    function hello() {
+      return { op: "hello", ok: true, v: 1, ops: ["read", "sources", "source", "draw", "open"] };
+    }
+    function read(r) {
+      return { op: "read", ok: true, result: r };
+    }
+    function sources(r) {
+      return { op: "sources", ok: true, result: r };
+    }
+    function source(r) {
+      return { op: "source", ok: !!r, result: r || null };
+    }
+    function draw(r) {
+      return { op: "draw", ok: !!r.made, result: r };
+    }
+    function open() {
+      return { op: "open", ok: true };
+    }
+    function ready() {
+      return { type: KIND, op: "ready", v: 1 };
+    }
+    function mark(o, id) {
+      o.type = KIND;
+      if (id) o.id = id;
+    }
+    return { listed: listed, spoken: spoken, idOf: idOf, named: named, wanted: wanted, nothing: nothing, hello: hello, read: read, sources: sources, source: source, draw: draw, open: open, ready: ready, mark: mark };
+  }
+
   // packages/ground-values/src/assist-cleaner-description.ts
   function descriptionCleaner() {
     var KINDS = ["head", "para", "list", "steps", "quote", "fig", "table", "link", "chart"];
@@ -393,7 +442,7 @@
   }
 
   // apps/bridge/src/carried/assist-cleaner-description.ts
-  var names = { cutAssistCleanerDescription: { descriptionCleaner: descriptionCleaner } };
+  var names = { cutAssistCleanerDescription: { descriptionCleaner: descriptionCleaner, hostMessages: hostMessages } };
 
   // apps/bridge/src/the-bridge.ts
   carry(typeof window !== "undefined" ? window.PORTAL = window.PORTAL || {} : globalThis.PORTAL = globalThis.PORTAL || {}, names, { "from": "apps/bridge/src/carried/assist-cleaner-description.ts", "carried": ["cutAssistCleanerDescription"], "dropped": [], "where": [] });
