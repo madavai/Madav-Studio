@@ -2,7 +2,7 @@
 
 - Kind: Guide
 
-97 rows of 26 steps stayed in the old folder. The list is made from the steps, never typed. A row leaves it when it has moved.
+98 rows of 27 steps stayed in the old folder. The list is made from the steps, never typed. A row leaves it when it has moved.
 
 ## The list
 
@@ -103,5 +103,6 @@
 | **58.** The cleaners: move 1 of 4 | **Row 10** | Holding stays with the sheet for good; the two ask each other. No step takes it. Row 6 leaves nothing; what is left of `board.js` goes with step 85. | Not written on the step yet. |
 | **58.** The cleaners: move 1 of 4 | **Row 5** (`assist.js`), in part | `coarse`, one line that asks the page whether a finger points. | With step 115. |
 | **58.** The cleaners: move 1 of 4 | **Row 7** (`brand.js`), in part | `isObj`, because the only two that ask it, `siteFoot` and Admin Control's kept rule, stay and the cleaner asks it nowhere; and the three `keptRules` lines, which ask the page. | With the step that takes what is left of `brand.js` for the shell; none has that row yet. |
+| **62.** The place in a host is drawn out | **Row 1** (`templates/assist.js`), in part | The listener at its moment, the order of its questions, whether this copy can draw, every send, `hello0`, and `host`, `probed`, `who` and `waits`, which `probe` and `askHost` in the same file read and write too. They are the page's own acts. | With step 115, which takes the rest of `assist.js`. |
 | **63.** The door for actions: what exists: move 1 of 2 | **Row 2** (`shell/shared.js`), in part | `trails`, `TR_KEY`, `TR_MAX`, the small store, the way of two tabs, `trailDrop` and what waits to be sent: the whole shell reads them, or they run as the script loads. And `wrote`, whole, with its three rules inside it (160 letters, one line a minute, the new line's form): it is the page's own act from first line to last, and taken out now the same lines would be cut twice and each nudge would count one call more. | With step 145, which takes the rest of `shell/shared.js`. |
 | **64.** The door for actions: what exists: move 2 of 2 | **Row 1** (`templates/endless.js`), whole | It finds, measures and pauses what moves on the page, and changes the browser's own `attachShadow` as it loads, and a part of the ground names no page. Its few rules are short expressions inside those lines: cut out, they cost calls (one more in every frame of a loop) and the page is asked as before. | With step 97, which takes `rowfit.js`, the other script that changes `attachShadow`, and `away.js`; where its home is (decision 47: the ground's door) is the owner's question, asked before step 69, the first that moves a script which asks for it. |
