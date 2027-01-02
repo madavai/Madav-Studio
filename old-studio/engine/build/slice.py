@@ -147,6 +147,7 @@ REFUSED = (
     "bringin.js",
     "pictures-brought-in.js",
     "pictures.js",
+    "dbopen-browser-database-opened.js",
     "dbopen.js",
     "sources-columns-changes-headings.js",
     "sources.js",
