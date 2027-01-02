@@ -48,14 +48,14 @@ The chain of sessions: the seventh is at depth 6 of 8, its workers at 7. The eig
 - Step 64, the second and last move of the door for actions (`endless.js`, one row): brief `docs/briefs/064-the-door-for-actions-what-exists-move-2-of-2.md`, branch `claude/step-64-the-door-for-actions-what-exists-move-2-of-2`.
   Nearly all of it hears and patches the page, and a made script would be the 120th of 120. Worker `session_01R7sWULLE8WwPjvSguxoYgj` since 10:43 UTC: the row stays whole (answered 10:51 UTC); pull request 193 holds its notes alone; reviewer `session_01R7sWULuztyWwWCWQAiJroi` since 10:58 UTC.
 - Step 59, the second move of the cleaners (ten rows into `packages/ground-values`), in THREE pull requests: brief `docs/briefs/059-the-cleaners-move-2-of-4.md`, branch `claude/step-59-the-cleaners-move-2-of-4`.
-  The first: rows 1, 2, 4, 6, 8, 9, 10, and row 5 (`grid.js`, it changes the print of the code) only if its plan shows it does not meet the second part of Links. The second, row 3 (`filelook.js`, the logo's cleaner, a safety door), by a NEW worker on `-2`.
-  The third, row 7 (`ingest.js`, it changes the mark of the rules), by a NEW worker on `-3`, only after the second part of Links is merged. Its first worker: `session_01R7sWUJv7HDSva1kTiVicB8` since 11:05 UTC; it sends its plan first.
-- Step 62, the place in a host (one row of `assist.js`, a new part `packages/ground-host`): brief `docs/briefs/062-the-place-in-a-host-is-drawn-out.md`. A safety door: which page's messages are believed stays as today. Worker `session_01R7sWUMB7VFAvuEYrqNae9f` since 11:05 UTC; plan first.
+  The first: rows 1, 2, 4, 6, 8, 9, 10 and 5: worker `session_01R7sWUJv7HDSva1kTiVicB8` (11:05 UTC); plan accepted 11:17: row 2 in part; row 5 (`grid.js`) its last commit, it changes the print of the code (to about `1a8281d1cc`); stop at 6,366 KB.
+  The second, row 3 (`filelook.js`, the logo's cleaner, a safety door), by a NEW worker on `-2`. The third, row 7 (`ingest.js`, it changes the mark of the rules), by a NEW worker on `-3`, only after the second part of Links is merged.
+- Step 62, the place in a host (one row of `assist.js`, a new part `packages/ground-host`): brief `docs/briefs/062-the-place-in-a-host-is-drawn-out.md`. A safety door. Worker `session_01R7sWUMB7VFAvuEYrqNae9f` (11:05 UTC); plan accepted 11:15: the door's rules leave, its acts stay.
 - Step 54, the first move of Links, in TWO pull requests: brief `docs/briefs/054-links-move-1-of-2.md`. The first, 175 (rows 1 and 5, the new `packages/ground-links`), merged on 2 January, 02:33 UTC as `c59d08e`, signed for that part alone.
   The second, rows 2, 3 and 4: NEW worker `session_01R7sWUNHtZ5AJEMwiz2nzmu` since 06:51 UTC on `claude/step-54-links-move-1-of-2-2`; its plan was accepted at 07:10 UTC:
   row 2 (`formula.js`) first; rows 3 and 4 since the door for actions' first move is merged (told 09:17 UTC), joining `shell-keeping-rules.js`.
-  Built 10:31 UTC as pull request 191, head `0b82922`: the mark of the rules goes from `1715656891` to `1989094b2e` (told to the owner before it merges); 6,360.14 KB; four older checks red, six hold less.
-  Reviewer `session_01R7sWULunVfEsZBoujzZuNF` since 10:31 UTC.
+  Built 10:31 UTC as pull request 191, head `0b82922`: the mark of the rules goes from `1715656891` to `1989094b2e` (told to the owner before it merges); 6,360.14 KB; reviewer `session_01R7sWULunVfEsZBoujzZuNF` since 10:31 UTC; its 22 places are in, head `a653da3` (11:10 UTC).
+  Told to the owner 11:12 UTC: a source that reads a REMOVED source by address shows `#REF!` once worked out anew, as its sheet says already.
 
 ## What comes next
 
