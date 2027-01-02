@@ -78,7 +78,7 @@ class SourceTabs(unittest.TestCase):
         reader = code("".join(read("..", "packages", "ground-reading", "src", f) for f in ("ingest-cells.ts", "ingest-figures.ts", "ingest-tables.ts", "ingest.ts")) + read("..", "packages", "ground-keeping", "src", "ingest-browser-store-unsaved.ts") + read("templates", "ingest.js"))
         self.assertEqual(len(re.findall(r"function beside\(", reader)), 1)
         self.assertEqual(len(re.findall(r"\bbeside\(names[^,)]*, ", reader)), 3)      # its definition, the reader, the twin
-        self.assertEqual(len(re.findall(r"function tabBeside\(", rules + code(read("..", "packages", "ground-keeping", "src", "sources-parts.ts") + read("..", "packages", "ground-counting", "src", "sources-columns-changes-headings.ts") + read("..", "packages", "ground-formulas", "src", "sources-workbook-formulas.ts")))), 1)
+        self.assertEqual(len(re.findall(r"function tabBeside\(", rules + code(read("..", "packages", "ground-keeping", "src", "sources-parts.ts") + read("..", "packages", "ground-counting", "src", "sources-columns-changes-headings.ts") + read("..", "packages", "ground-formulas", "src", "sources-workbook-formulas.ts") + read("..", "packages", "ground-links", "src", "sources-who-reads-joins.ts")))), 1)
         self.assertNotIn("is not brought in", shell)
         self.assertNotIn("A summary made from", shell)
         # the rows not counted are one sentence in a sheet's row, from the parts of the one rule; a tab in use offers the copy
@@ -103,7 +103,7 @@ class FileFormulas(unittest.TestCase):
         self.assertGreaterEqual(len(lines), 22)
         for why in ("fn:", "name:", "sheet", "cell", "column", "read"):
             self.assertTrue(any(str(l[3]).startswith(why) for l in lines), why)
-        src = code(read("templates", "sources.js") + read("..", "packages", "ground-keeping", "src", "sources-parts.ts") + read("..", "packages", "ground-counting", "src", "sources-columns-changes-headings.ts") + read("..", "packages", "ground-formulas", "src", "sources-workbook-formulas.ts"))
+        src = code(read("templates", "sources.js") + read("..", "packages", "ground-keeping", "src", "sources-parts.ts") + read("..", "packages", "ground-counting", "src", "sources-columns-changes-headings.ts") + read("..", "packages", "ground-formulas", "src", "sources-workbook-formulas.ts") + read("..", "packages", "ground-links", "src", "sources-who-reads-joins.ts"))
         self.assertEqual(len(re.findall(r"\bF\.come\(", src)), 1)      # the one place a file's formula is said anew
         shell = code(read("templates", "shell", "documents.js") + moved.left())
         # (step WB1b) every sheet of a workbook at once: `pgFormulasAll` alone asks the rules, once for the sheets kept as they are (with the workbook round them), once for a table made of one
@@ -140,7 +140,7 @@ class BetweenSheets(unittest.TestCase):
         self.assertGreaterEqual(len(between["lines"]), 44)
         for why in ("sheet:", "sheet", "circle", "name:", "cell", "read", "part:", "fn:"):
             self.assertTrue(any(str(l[3]) == why or (why.endswith(":") and str(l[3]).startswith(why)) for l in between["lines"]), why)
-        src = code(read("templates", "sources.js") + read("..", "packages", "ground-keeping", "src", "sources-parts.ts") + read("..", "packages", "ground-counting", "src", "sources-columns-changes-headings.ts") + read("..", "packages", "ground-formulas", "src", "sources-workbook-formulas.ts"))
+        src = code(read("templates", "sources.js") + read("..", "packages", "ground-keeping", "src", "sources-parts.ts") + read("..", "packages", "ground-counting", "src", "sources-columns-changes-headings.ts") + read("..", "packages", "ground-formulas", "src", "sources-workbook-formulas.ts") + read("..", "packages", "ground-links", "src", "sources-who-reads-joins.ts"))
         self.assertEqual(len(re.findall(r"function formulasAll\(", src)), 1)
         self.assertIn("tabs: o.tabs", src)      # a tab its own source's tabs read stays a draft: the one rule of what draws on a source is told the tabs
         cells = code(read("templates", "cells.js") + read("..", "packages", "ground-sheet", "src", "cells.ts"))

@@ -5,9 +5,9 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 
 ## The count
 
-- **605 names** hang on the shared name.
-- **605 are still asked for** by an old script: 596 by their own name, 9 because the name they hang under is. This is what shrinks as the parts move.
-- 505 are still offered by an old script, 94 have moved. Of those that moved, **94 go through the bridge today**.
+- **606 names** hang on the shared name.
+- **606 are still asked for** by an old script: 597 by their own name, 9 because the name they hang under is. This is what shrinks as the parts move.
+- 505 are still offered by an old script, 95 have moved. Of those that moved, **95 go through the bridge today**.
 - 6 are offered by no script: the old page builder or a check writes them.
 
 ## How to read it
@@ -87,6 +87,7 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 | `core` | `core.js` | 37: `brand.js`, `bringin.js`, `chapters.js` and 34 more |
 | `core.tab` | `core.js` | 8: `chapters.js`, `register.js`, `shell/basket.js` and 5 more |
 | `currency` | `shell.html` | 5: `canvas/renderer.js`, `editor/drawing.js`, `ingest.js` and 2 more |
+| `cutAnywhereDescriptionCleanedWritten` | moved, was `anywhere-description-cleaned-written.js` | 2: `anywhere.js`, `workspace.js` |
 | `cutBlocksBudgetBurnDown` | moved, was `blocks-budget-burn-down.js` | 2: `blocks.js`, `workspace.js` |
 | `cutBlocksForecastOutlier` | moved, was `blocks-forecast-outlier.js` | 2: `blocks.js`, `workspace.js` |
 | `cutBlocksRecordsPaceStock` | moved, was `blocks-records-pace-stock.js` | 2: `blocks.js`, `workspace.js` |

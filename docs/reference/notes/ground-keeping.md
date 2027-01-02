@@ -366,4 +366,5 @@ Only what is new beside the moves above. The step comes in three pull requests, 
 
 ### The time it took
 
-Written at the end of the pull request.
+2 January 2027, by the clock of its commits. The cut was made and measured in a copy outside the project while the plan was being written. The tests stood a quarter of an hour after the session began, the pull request was open after thirty-five minutes.
+The rest was the two rounds of the old check programs, one on each build, and the lists of two tabs (80 cases, twelve minutes a pair of builds). What was quick: to let the old programs for two tabs do the proof, with the files of two builds, and not to write new ones.

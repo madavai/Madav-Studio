@@ -68,7 +68,7 @@ class Site(unittest.TestCase):
         self.assertIn("own: PORTAL.company && PORTAL.company.address", live, "the live code asks the company's address first")
         lc = read("templates", "livecode.js")
         self.assertLess(lc.index("at.own"), lc.index("if (at.framed || at.file"), "the set address comes before a frame or a file says none")
-        aw = read("templates", "anywhere.js")
+        aw = read("templates", "anywhere.js") + read("..", "packages", "ground-links", "src", "anywhere-description-cleaned-written.ts")
         self.assertIn("baseOf({ own: G.PORTAL.company && G.PORTAL.company.address", aw, "a tile on a website is built on the set address")
         self.assertNotIn("webNow", aw)
         self.assertIn('"address": address(raw.get("address"))', read("engine", "company.py"))
