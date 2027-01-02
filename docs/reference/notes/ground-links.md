@@ -71,11 +71,13 @@ About two hours in one session, 1 January 2027, by its clock. The pieces were ty
 The tests took half an hour, the browser a quarter. The rest was the rounds of the old checks.
 What would have been quicker: not to start the check programs, the breaks and the search of the older checks at the same time. At a load of sixty the machine ran out of memory, and three of them had to run again.
 
-## The second pull request: row 2, a term that names another source or tab
+## The second pull request: rows 2, 3 and 4
+
+### Row 2, a term that names another source or tab
 
 Only what is new beside the first one above.
 
-### What moved, and what stays
+#### What moved, and what stays
 
 | Row | Moved | Stays in the old folder, and why | Goes with |
 |---|---|---|---|
@@ -84,18 +86,18 @@ Only what is new beside the first one above.
 - It joined `cells-table-rules.js`, a name of the mark of the rules, as the engine did: no script file, no name that begins with `cut`, no thin line. The mark goes from `1715656891` to `1989094b2e`; the print of the code stays.
 - 7.5 KB leave the canvas and 7.9 come into the made script. A downloaded presentation grows by 441 bytes and a downloaded dashboard by 437, all of it the lines that hand over; both open with the same words.
 
-### How the knot was opened
+#### How the knot was opened
 
 - The engine needs eight names of the links as it is made; the links need six of the engine's readers, which are there only after it. **The links first, then the engine with them, then `terms.reads(engine.inner)`, once.** A question in place of that line would be a call more for each cell, and a term is read once for each.
 - Nothing asks a rule of the links between the two lines: `test/terms-forms.test.ts` makes the set with an `ask` that stops at any other question, and the bridge's own test asks the real scripts.
 - What is given another value while the page runs (`AT.host`, by `away`) stays on the one object both sides look at.
 
-### What the next one has to know
+#### What the next one has to know
 
 - **An old limit, found and left**: what stands between `'` and `'` with one colon in it is read as a run of tabs. A source whose own name holds a colon (`Budget: new`) is therefore shown as `'Budget: new'!B2` and not read back from it. A column by its heading is. It is so on `main`; a test holds it as it is.
 - **The older browsers' check takes `#` before a letter for a private name**, also inside a pattern: `/^#bm-/` turns `what-a-browser-needs` red. Written `/^[#]bm-/` it means the same. Row 3 needs it.
 
-### How it was proved
+#### How it was proved
 
 - Types off, by a program: 38 of 38 statements are the very same words.
 - Old lines beside new, both with the real engine: 7,428,260 made-up questions, none differs; a fault laid in was seen.
@@ -105,7 +107,7 @@ Only what is new beside the first one above.
   504 things compared in each (every screen's words, cells and the line on top, every kept record): 484 are the same, and the 20 others are four lists the app keeps its marks in, made from the time of day. Each build marks the sources with its own mark of the rules as it opens them, the figures stay, and nothing is said.
 - The clock of that page runs (`page.clock.install`), so kept times differ by parts of a second: mask them before the comparison.
 
-### Which old checks need what
+#### Which old checks need what
 
 Found by a program that changes a unit file's own tree, so that every `in` and every call is noted where its text holds the moved lines, on both builds; each line was then shown the fault on `main`, here, and here with the line.
 
@@ -119,3 +121,18 @@ Found by a program that changes a unit file's own tree, so that every `in` and e
 
 - **`test_core_engine` and `test_onename` hold no less**: both read the made script as any other. The program that listens was too slow for them, so the faults were planted among the moved lines on both builds: the same tests turn red.
 - On `main` the door check of the canvas also refused a name there that nobody declares. In the part the compiler does (`npm run types`), and `test/values-alone.test.ts` refuses what is the page's.
+
+### Rows 3 and 4, a saved view and formulas across sources
+
+| Row | Moved, by hand, in part | Stays in the old folder, and why | Goes with |
+|---|---|---|---|
+| **3**, `shell/archive.js`, saved view | `savedViews`: which older bookmarks count as one (60), whose view waits, the list of views, `#bm-<id>` read, what a page opens with | The two stores read as the script loads and written, the address set, the fresh start, the listener, the name on `PORTAL.shell`, and the two values they fill (`bms`, `bmPend`) | Step 145 |
+| **4**, `shell/documents.js`, formulas across sources | `acrossSources`: the mark of a source and whether two are the same, the letters of its page, why an address of another shape is refused, the limits of one term, two sources of one name told apart, a reader's formulas said anew, the names in what follows a save and in the card before a removal, whether a slide's words read a source | What the shell holds and does: the count `farT` (which `archive.js` raises too), what was looked up, reading, drawing, saving, the queue, the line that hands the place to the engine (`away`). And what is no link: what another tab saved read first (`pgNow`, `pgRound`), the average of a table's column (`tbAverages`, `farAverages`), the later functions' line | Step 135 |
+
+- **Both joined `shell-keeping-rules.js`**, as the pieces of the shell before them: no name, no script file, 1.6 KB, and the helper `old-studio/tests/moved.py` reads them by itself.
+- **Nothing is asked for a cell.** `mark` and `same` are taken back as values, and are handed the record and no longer its id, so no call is more. The letters and the limits are asked once for a source as it stands; the refusal only where an address is refused.
+- **`loop`, `gone`, `order`, `lost` and `reading` stay in the old lines**: each asks what the shell holds, in an order that counts, and one of them starts a reading. A rule that is handed all of it beforehand would read more than the old line did.
+- **The list of views fills what it is handed**: a view that cannot be read stops the walk, and those before it stand, as they did.
+- The rules ask `labelled`, `ownKey`, `look`, `offered`, the tabs of a source and `reread` by name; nothing of the page goes in.
+- No door changed, neither of the two files nor of another: what the old files offer is what it was.
+- **For step 55**: `chapters.js` and `viewlink.js` ask none of these. A link to a view (`viewlink.js`) and a saved view (`#bm-<id>`) are two things: the first carries its filters in the address, the second is looked up in what the pages keep.
