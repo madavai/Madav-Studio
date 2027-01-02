@@ -231,7 +231,7 @@
     { "script": "shell-sources", "files": [ { "file": "sources-columns-changes-headings.js", "never": 279 }, { "file": "sources.js", "never": 280 } ] },
     { "script": "shell-tilecopy", "files": [ { "file": "tilecopy.js" } ] },
     { "script": "shell-sendto", "files": [ { "file": "sendto-old-moved.js" }, { "file": "sendto.js" } ] },
-    { "script": "shell-collect", "files": [ { "file": "collect.js" } ] },
+    { "script": "shell-collect", "files": [ { "file": "collect-piece-cleaned.js" }, { "file": "collect.js" } ] },
     { "script": "shell-decksecs", "files": [ { "file": "decksecs.js", "never": 150 } ] },
     { "script": "shell-filecut", "files": [ { "file": "filecut.js" } ] },
     { "script": "shell-drive", "files": [ { "file": "drive-saved-copy-parts.js", "never": 349 }, { "file": "drive.js", "never": 350 } ] },

@@ -453,6 +453,99 @@
     return { KINDS: KINDS2, ACTS: ACTS, MOVED: MOVED, compare: compare, acts: acts };
   }
 
+  // packages/ground-values/src/newer-kept-comparison-cleaned.ts
+  function keptComparison(ask) {
+    var EX = 3, MOST = 80, SAYS = 4;
+    function list(v) {
+      return Array.isArray(v) ? v : [];
+    }
+    function tidy(t) {
+      return t == null ? "" : String(t).replace(/\s+/g, " ").trim();
+    }
+    function text(v, n2) {
+      return typeof v === "string" || typeof v === "number" ? tidy(v).slice(0, n2).trim() : "";
+    }
+    function int2(v) {
+      return typeof v === "number" && isFinite(v) && v > 0 ? Math.floor(v) : 0;
+    }
+    function num(v) {
+      return typeof v === "number" && isFinite(v) ? v : null;
+    }
+    function example(kind, f, e) {
+      if (!e || typeof e !== "object") return null;
+      var o = {}, s;
+      if (kind === "cols-in" || kind === "cols-out") {
+        o.key = text(e.key, 40);
+        o.label = text(e.label, 60);
+        return o.key ? o : null;
+      }
+      if (kind === "cols-renamed") {
+        o.key = text(e.key, 40);
+        o.was = text(e.was, 60);
+        o.now = text(e.now, 60);
+        return o.key ? o : null;
+      }
+      if (kind === "values" || kind === "alike" || kind === "twice" && f.key) {
+        o.name = text(e.name, 120);
+        if (kind === "alike") o.like = text(e.like, 120);
+        o.n = int2(e.n);
+        return o.name && o.n ? o : null;
+      }
+      o.row = int2(e.row);
+      if (kind === "far") {
+        o.v = num(e.v);
+        if (o.v === null) return null;
+      }
+      s = list(e.says).map(function(t) {
+        return text(t, 60);
+      }).filter(Boolean).slice(0, SAYS);
+      o.says = s;
+      return o;
+    }
+    function clean(v) {
+      if (!v || typeof v !== "object" || Array.isArray(v) || v.v !== 1 || !Array.isArray(v.finds)) return null;
+      var r = v.rows && typeof v.rows === "object" ? v.rows : {}, out = { v: 1, rows: { was: int2(r.was), now: int2(r.now), in: int2(r.in), out: int2(r.out), changed: int2(r.changed) }, by: text(v.by, 40), finds: [] };
+      if (v.first === true) out.first = true;
+      v.finds.forEach(function(f) {
+        if (!f || typeof f !== "object" || ask.KINDS.indexOf(f.kind) < 0 || !int2(f.n) || out.finds.length >= MOST) return;
+        var o = { kind: f.kind, n: int2(f.n) }, col = f.kind === "values" || f.kind === "far" || f.kind === "alike" || f.kind === "total" || f.kind === "twice" && text(f.key, 40);
+        if (col) {
+          o.key = text(f.key, 40);
+          o.label = text(f.label, 60);
+          if (!o.key) return;
+        }
+        if (f.kind === "values" || f.kind === "alike" || f.kind === "twice" && col) o.of = int2(f.of);
+        if (f.kind === "values" && f.month === 1) o.month = 1;
+        if (f.kind === "twice" && !col) o.was = int2(f.was);
+        if (f.kind === "far") {
+          o.low = num(f.low);
+          o.high = num(f.high);
+          if (o.low === null || o.high === null) return;
+        }
+        if (f.kind === "total") {
+          o.was = num(f.was);
+          o.now = num(f.now);
+          o.had = int2(f.had);
+          o.has = int2(f.has);
+          if (o.was === null || o.now === null) return;
+        }
+        if (typeof f.check === "string" && /^(list|between|unique):/.test(f.check) && f.check.slice(f.check.indexOf(":") + 1) === o.key) o.check = f.check;
+        o.examples = list(f.examples).slice(0, EX).map(function(e) {
+          return example(f.kind, o, e);
+        }).filter(Boolean);
+        out.finds.push(o);
+      });
+      out.finds.sort(function(a, b) {
+        return ask.KINDS.indexOf(a.kind) - ask.KINDS.indexOf(b.kind);
+      });
+      return out;
+    }
+    function keep(d) {
+      return clean(d);
+    }
+    return { clean: clean, keep: keep };
+  }
+
   // packages/ground-words/src/newer-sentences-three-languages.ts
   var KINDS = ["rows-in", "rows-out", "rows-changed", "cols-in", "cols-out", "cols-renamed", "values", "far", "twice", "alike", "total"];
   var NEWER_WORDS = [
@@ -549,7 +642,7 @@
 
   // apps/bridge/src/carried/newer-sentences-three-languages.ts
   var names = {
-    cutNewerSentencesThreeLanguages: { newerRules: newerRules, NEWER_WORDS: NEWER_WORDS, newerLine: newerLine, newerSay: newerSay }
+    cutNewerSentencesThreeLanguages: { keptComparison: keptComparison, newerRules: newerRules, NEWER_WORDS: NEWER_WORDS, newerLine: newerLine, newerSay: newerSay }
   };
 
   // apps/bridge/src/the-bridge.ts

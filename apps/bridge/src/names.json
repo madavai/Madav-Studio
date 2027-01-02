@@ -1,6 +1,6 @@
 {
   "what": "The names the old Studio's scripts hang on the shared name PORTAL. Made by node tools/bridge.mjs --write, never by hand.",
-  "count": {"names":610,"asked":610,"byName":601},
+  "count": {"names":611,"asked":611,"byName":602},
   "walks": ["workspace.js"],
   "unread": [],
   "names": {
@@ -78,6 +78,7 @@
     "cutCanvasModelRounding": {"offers":[],"moved":["canvas/model-rounding.js"],"asks":["canvas/model.js","canvas/tabletools.js"]},
     "cutCellsAppAlone": {"offers":[],"moved":["cells-app-alone.js"],"asks":["canvas/forms.js","cells.js"]},
     "cutCellsTableRules": {"offers":[],"moved":["cells-table-rules.js"],"asks":["canvas/sheetbook.js","canvas/tabletools.js","canvas/wordsin.js","cells.js","formula.js"]},
+    "cutCollectPieceCleaned": {"offers":[],"moved":["collect-piece-cleaned.js"],"asks":["collect.js"]},
     "cutCoreSwitchboard": {"offers":[],"moved":["core-switchboard.js"],"asks":["core.js"]},
     "cutDatarulesCheckResultSaid": {"offers":[],"moved":["datarules-check-result-said.js"],"asks":["datarules.js"]},
     "cutDbopenBrowserDatabaseOpened": {"offers":[],"moved":["dbopen-browser-database-opened.js"],"asks":["dbopen.js"]},
@@ -87,7 +88,7 @@
     "cutDriveSavedCopyParts": {"offers":[],"moved":["drive-saved-copy-parts.js"],"asks":["drive.js"]},
     "cutDyesColourNameShade": {"offers":[],"moved":["dyes-colour-name-shade.js"],"asks":["dyes.js"]},
     "cutDyesSentencesThreeLanguages": {"offers":[],"moved":["dyes-sentences-three-languages.js"],"asks":["dyes.js"]},
-    "cutEditorTabletoolsFormulaTypedSaid": {"offers":[],"moved":["editor-tabletools-formula-typed-said.js"],"asks":["editor/tabletools.js"]},
+    "cutEditorTabletoolsFormulaTypedSaid": {"offers":[],"moved":["editor-tabletools-formula-typed-said.js"],"asks":["editor/hero.js","editor/tabletools.js"]},
     "cutFcardFirstRowsTried": {"offers":[],"moved":["fcard-first-rows-tried.js"],"asks":["fcard.js"]},
     "cutFcardHeadingsValuesPart": {"offers":[],"moved":["fcard-headings-values-part.js"],"asks":["fcard.js"]},
     "cutFhowSentencesPartsRemedies": {"offers":[],"moved":["fhow-sentences-parts-remedies.js"],"asks":["fhow.js"]},

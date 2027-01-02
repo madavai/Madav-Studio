@@ -5,9 +5,9 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 
 ## The count
 
-- **610 names** hang on the shared name.
-- **610 are still asked for** by an old script: 601 by their own name, 9 because the name they hang under is. This is what shrinks as the parts move.
-- 505 are still offered by an old script, 99 have moved. Of those that moved, **99 go through the bridge today**.
+- **611 names** hang on the shared name.
+- **611 are still asked for** by an old script: 602 by their own name, 9 because the name they hang under is. This is what shrinks as the parts move.
+- 505 are still offered by an old script, 100 have moved. Of those that moved, **100 go through the bridge today**.
 - 6 are offered by no script: the old page builder or a check writes them.
 
 ## How to read it
@@ -98,6 +98,7 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 | `cutCanvasModelRounding` | moved, was `canvas/model-rounding.js` | 3: `canvas/model.js`, `canvas/tabletools.js`, `workspace.js` |
 | `cutCellsAppAlone` | moved, was `cells-app-alone.js` | 3: `canvas/forms.js`, `cells.js`, `workspace.js` |
 | `cutCellsTableRules` | moved, was `cells-table-rules.js` | 6: `canvas/sheetbook.js`, `canvas/tabletools.js`, `canvas/wordsin.js` and 3 more |
+| `cutCollectPieceCleaned` | moved, was `collect-piece-cleaned.js` | 2: `collect.js`, `workspace.js` |
 | `cutCoreSwitchboard` | moved, was `core-switchboard.js` | 2: `core.js`, `workspace.js` |
 | `cutDatarulesCheckResultSaid` | moved, was `datarules-check-result-said.js` | 2: `datarules.js`, `workspace.js` |
 | `cutDbopenBrowserDatabaseOpened` | moved, was `dbopen-browser-database-opened.js` | 2: `dbopen.js`, `workspace.js` |
@@ -107,7 +108,7 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 | `cutDriveSavedCopyParts` | moved, was `drive-saved-copy-parts.js` | 2: `drive.js`, `workspace.js` |
 | `cutDyesColourNameShade` | moved, was `dyes-colour-name-shade.js` | 2: `dyes.js`, `workspace.js` |
 | `cutDyesSentencesThreeLanguages` | moved, was `dyes-sentences-three-languages.js` | 2: `dyes.js`, `workspace.js` |
-| `cutEditorTabletoolsFormulaTypedSaid` | moved, was `editor-tabletools-formula-typed-said.js` | 2: `editor/tabletools.js`, `workspace.js` |
+| `cutEditorTabletoolsFormulaTypedSaid` | moved, was `editor-tabletools-formula-typed-said.js` | 3: `editor/hero.js`, `editor/tabletools.js`, `workspace.js` |
 | `cutFcardFirstRowsTried` | moved, was `fcard-first-rows-tried.js` | 2: `fcard.js`, `workspace.js` |
 | `cutFcardHeadingsValuesPart` | moved, was `fcard-headings-values-part.js` | 2: `fcard.js`, `workspace.js` |
 | `cutFhowSentencesPartsRemedies` | moved, was `fhow-sentences-parts-remedies.js` | 2: `fhow.js`, `workspace.js` |

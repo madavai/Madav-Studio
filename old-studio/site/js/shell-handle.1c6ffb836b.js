@@ -15,13 +15,14 @@ return{m:g,got:k};}
 function l(c){var a={},b=0;if(!f(c))return a;Object.keys(c).forEach(function(e){if(b>=j||!i.test(e))return;var f=d(c[e]);if(!f.length)return;a[e]=f;b++;});return a;}
 function m(b,d,c){b=Math.round(a(b));c=a(c);if(b<1||!(c>0))return-1;return Math.max(0,Math.min(b-1,Math.floor(a(d)/c*b)));}
 return{NMOVE:e,what:n,moves:d,pour:k,poured:h,table:l,under:m};}
+function g(){var a=[-50,50],d=24;function g(a){return!!a&&typeof a==="object"&&!Array.isArray(a);}
+function e(a){return String(a==null?"":a).replace(/[\u0000-\u001f<>]/g," ").replace(/\s+/g," ").trim().slice(0,60);}
+function b(a){a=+a;return isFinite(a)?a:0;}
+function c(b){b=Math.round(+b);return isFinite(b)?Math.max(a[0],Math.min(a[1],b)):0;}
+function f(a,d){a=b(a);d=b(d);return a?c((d/a-1)*100):0;}
+function h(b){var a={},f=0;if(!g(b))return a;Object.keys(b).forEach(function(i){var g=e(i),h=c(b[i]);if(!g||!h||f>=d||a[g]!==void 0)return;a[g]=h;f++;});return a;}
+return{LIM:a,NM:d,one:e,fin:b,pct:c,by:f,marks:h};}
 var a=function(b){var a=+b;return isFinite(a)?a:0;};function e(b){b=b||{};var c=typeof b.fmt==="function"?b.fmt:function(a){return String(Math.round(a))},d=a(b.total)-a(b.real);if(b.kind==="plan")return"Plan, not data: "+(b.n===1?"1 move":a(b.n)+" moves")+" \xB7 the total stays "+c(a(b.total));return"What if "+c(a(b.total))+" \xB7 really "+c(a(b.real))+", "+(d>=0?"+":"\u2212")+c(Math.abs(d));}
-var g={cutHandleSentenceIfPlan:{handleRules:d,handleSays:e}};c(typeof window!=="undefined"?window.PORTAL=window.PORTAL||{}:globalThis.PORTAL=globalThis.PORTAL||{},g,{"from":"apps/bridge/src/carried/handle-sentence-if-plan.ts","carried":["cutHandleSentenceIfPlan"],"dropped":[],"where":[]});})();
-(function(){"use strict";var b=typeof window!=="undefined"?window:globalThis;b.PORTAL=b.PORTAL||{};var c=[-50,50],f=24;function j(a){return!!a&&typeof a==="object"&&!Array.isArray(a);}
-function h(a){return String(a==null?"":a).replace(/[\u0000-\u001f<>]/g," ").replace(/\s+/g," ").trim().slice(0,60);}
-function d(a){a=+a;return isFinite(a)?a:0;}
-function e(a){a=Math.round(+a);return isFinite(a)?Math.max(c[0],Math.min(c[1],a)):0;}
-function i(a,b){a=d(a);b=d(b);return a?e((b/a-1)*100):0;}
-function g(b){var a={},c=0;if(!j(b))return a;Object.keys(b).forEach(function(i){var d=h(i),g=e(b[i]);if(!d||!g||c>=f||a[d]!==undefined)return;a[d]=g;c++;});return a;}
-var a=b.PORTAL.cutHandleSentenceIfPlan.handleRules({one:h,fin:d,marks:g});function k(a){return b.PORTAL.cutHandleSentenceIfPlan.handleSays.apply(this,arguments);}
-b.PORTAL.handle={LIM:c.slice(),NM:f,NMOVE:a.NMOVE,pct:e,by:i,marks:g,what:a.what,moves:a.moves,pour:a.pour,poured:a.poured,table:a.table,under:a.under,says:k};})();
+var h={cutHandleSentenceIfPlan:{handleRules:d,handleSays:e,movedMarks:g}};c(typeof window!=="undefined"?window.PORTAL=window.PORTAL||{}:globalThis.PORTAL=globalThis.PORTAL||{},h,{"from":"apps/bridge/src/carried/handle-sentence-if-plan.ts","carried":["cutHandleSentenceIfPlan"],"dropped":[],"where":[]});})();
+(function(){"use strict";var c=typeof window!=="undefined"?window:globalThis;c.PORTAL=c.PORTAL||{};var a=c.PORTAL.cutHandleSentenceIfPlan.movedMarks();var b=c.PORTAL.cutHandleSentenceIfPlan.handleRules({one:a.one,fin:a.fin,marks:a.marks});function d(a){return c.PORTAL.cutHandleSentenceIfPlan.handleSays.apply(this,arguments);}
+c.PORTAL.handle={LIM:a.LIM.slice(),NM:a.NM,NMOVE:b.NMOVE,pct:a.pct,by:a.by,marks:a.marks,what:b.what,moves:b.moves,pour:b.pour,poured:b.poured,table:b.table,under:b.under,says:d};})();

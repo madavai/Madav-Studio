@@ -22,20 +22,11 @@
   "use strict";
   var G = typeof window !== "undefined" ? window : globalThis;
   G.PORTAL = G.PORTAL || {};
-  var LIM = [-50, 50], NM = 24;
-  function isObj(v) { return !!v && typeof v === "object" && !Array.isArray(v); }
-  function one(t) { return String(t == null ? "" : t).replace(/[\u0000-\u001f<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, 60); }
-  function fin(v) { v = +v; return isFinite(v) ? v : 0; }
-  function pct(v) { v = Math.round(+v); return isFinite(v) ? Math.max(LIM[0], Math.min(LIM[1], v)) : 0; }
-  function by(v0, v1) { v0 = fin(v0); v1 = fin(v1); return v0 ? pct((v1 / v0 - 1) * 100) : 0; }
-  function marks(m) {
-    var out = {}, n = 0; if (!isObj(m)) return out;
-    Object.keys(m).forEach(function (k) { var nm = one(k), p = pct(m[k]); if (!nm || !p || n >= NM || out[nm] !== undefined) return; out[nm] = p; n++; });
-    return out;
-  }
+  // how a person's marks are cleaned stands in handle-sentence-if-plan.js (step 59: packages/ground-values, handle-marks-person-moved.ts), made once, here
+  var M = G.PORTAL.cutHandleSentenceIfPlan.movedMarks();
   // the sums of a what-if and of a plan stand in handle-sentence-if-plan.js too (step 42): made once, here, and handed how a person's marks are cleaned
-  var MADE = G.PORTAL.cutHandleSentenceIfPlan.handleRules({ one: one, fin: fin, marks: marks });
+  var MADE = G.PORTAL.cutHandleSentenceIfPlan.handleRules({ one: M.one, fin: M.fin, marks: M.marks });
   // the sentence stands in handle-sentence-if-plan.js (step 33); what is asked of it here goes through the bridge
   function says(o) { return G.PORTAL.cutHandleSentenceIfPlan.handleSays.apply(this, arguments); }
-  G.PORTAL.handle = { LIM: LIM.slice(), NM: NM, NMOVE: MADE.NMOVE, pct: pct, by: by, marks: marks, what: MADE.what, moves: MADE.moves, pour: MADE.pour, poured: MADE.poured, table: MADE.table, under: MADE.under, says: says };
+  G.PORTAL.handle = { LIM: M.LIM.slice(), NM: M.NM, NMOVE: MADE.NMOVE, pct: M.pct, by: M.by, marks: M.marks, what: MADE.what, moves: MADE.moves, pour: MADE.pour, poured: MADE.poured, table: MADE.table, under: MADE.under, says: says };
 })();

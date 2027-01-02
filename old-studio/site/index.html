@@ -6443,7 +6443,7 @@ textarea.ds-fx-in{resize:none;overflow:hidden}.ds-fx-nl{display:none}@media (poi
 <script id="shell-away" data-part src="js/shell-away.5cb5eee9b6.js"></script>
 <script id="shell-menu" data-part src="js/shell-menu.349258df2f.js"></script>
 <script id="shell-exact" data-part src="js/shell-exact.e5c16dc62f.js"></script>
-<script id="shell-filters" data-part src="js/shell-filters.e5637a494e.js"></script>
+<script id="shell-filters" data-part src="js/shell-filters.90b981dff3.js"></script>
 <script id="shell-dbopen" data-part src="js/shell-dbopen.aa4ed4bb74.js"></script>
 <script id="shell-history" data-part src="js/shell-history.fb4f14d9d0.js"></script>
 <script id="shell-join" src="js/shell-join.6171664d1e.js"></script>
@@ -6472,7 +6472,7 @@ textarea.ds-fx-in{resize:none;overflow:hidden}.ds-fx-nl{display:none}@media (poi
 <script id="shell-anywhere" src="js/shell-anywhere.894ea4ee45.js"></script>
 <script id="shell-cutcellsappalone" src="js/shell-cutcellsappalone.20dc4d1a74.js"></script>
 <script id="shell-chipf" data-part src="js/shell-chipf.59c0f44671.js"></script>
-<script id="shell-handle" data-part src="js/shell-handle.9375df8a75.js"></script>
+<script id="shell-handle" data-part src="js/shell-handle.1c6ffb836b.js"></script>
 <script id="shell-stickers" data-part src="js/shell-stickers.07ca2e25cb.js"></script>
 <script id="shell-board" data-part src="js/shell-board.10f556a1c8.js"></script>
 <script id="shell-pasteany" data-part src="js/shell-pasteany.86052c8764.js"></script>
@@ -6528,7 +6528,7 @@ textarea.ds-fx-in{resize:none;overflow:hidden}.ds-fx-nl{display:none}@media (poi
 <script id="shell-sources" data-part src="js/shell-sources.0690355f33.js"></script>
 <script id="shell-tilecopy" data-part src="js/shell-tilecopy.c83677c80d.js"></script>
 <script id="shell-sendto" data-part src="js/shell-sendto.4686dce0a6.js"></script>
-<script id="shell-collect" src="js/shell-collect.fdba41e197.js"></script>
+<script id="shell-collect" src="js/shell-collect.250a06855d.js"></script>
 <script id="shell-decksecs" data-part src="js/shell-decksecs.d79f1e18da.js"></script>
 <script id="shell-filecut" data-part src="js/shell-filecut.c7c8055d09.js"></script>
 <script id="shell-drive" data-part src="js/shell-drive.2879286ef4.js"></script>
@@ -6748,12 +6748,12 @@ var e={amp:"&",quot:"\"",lt:"<",gt:">",nbsp:"\u00a0"};function f(a){return(Strin
 function h(c,d){var a={};Object.keys(c).forEach(function(e){a[e]=c[e].map(function(a,c){return d(a)?a:b+c;});});return a;}
 c.handed=d;c.mined=g;c.parts=h;c.telling=i;c.marked=f;return c;})();
 (function(){"use strict";var c=function(a){return(typeof a==="object"||typeof a==="function")&&a!==null};function j(h,g,a){if(!c(h))throw new Error("The bridge (".concat(a.from,"): the old shared name is not there."));var e=Object.keys(g);for(var b=0;b<e.length;b+=1){var name=e[b];if(!a.carried.includes(name)&&!a.dropped.includes(name)){throw new Error("The bridge (".concat(a.from,'): "').concat(name,'" is not on the list of what existed. The bridge only carries what existed: nothing new is written against it.'));}}
-var f=a.carried.slice().sort(function(a,b){return a.split(".").length-b.split(".").length||(a<b?-1:a>b?1:0)});for(var d=0;d<f.length;d+=1)o(h,g,a,f[d]);}
-function o(i,g,f,name){if(!Object.prototype.hasOwnProperty.call(g,name)||g[name]===void 0){throw new Error("The bridge (".concat(f.from,'): "').concat(name,'" is still asked for by an old script, and the moved part does not offer it.'));}
+var f=a.carried.slice().sort(function(a,b){return a.split(".").length-b.split(".").length||(a<b?-1:a>b?1:0)});for(var d=0;d<f.length;d+=1)p(h,g,a,f[d]);}
+function p(i,g,f,name){if(!Object.prototype.hasOwnProperty.call(g,name)||g[name]===void 0){throw new Error("The bridge (".concat(f.from,'): "').concat(name,'" is still asked for by an old script, and the moved part does not offer it.'));}
 var b=name.split(".");var h=b.pop();var d=i;for(var a=0;a<b.length;a+=1){var e=d[b[a]];if(!c(e)&&f.where.includes(name))return;if(!c(e)){throw new Error("The bridge (".concat(f.from,'): "').concat(name,'" cannot be hung, because "').concat(b.slice(0,a+1).join("."),'" is not there yet. What offers it must stand earlier in the page.'));}
 d=e;}
 d[h]=g[name];}
-var f=function(a){return!!a&&typeof a==="object"&&!Array.isArray(a)};function m(a){var H=a.words.FILTER_OLD,I=a.words.FILTER_READY,J=a.words.FILTER_TIMES;var o={month:1,quarter:3,year:12},F={day:1,week:7},E=/^(\d{4})-(\d\d)-(\d\d)$/,y="~",x=/^\d{4}-(0[1-9]|1[0-2])$/;function P(a){return+a.slice(0,4)*12+ +a.slice(5)-1;}
+var f=function(a){return!!a&&typeof a==="object"&&!Array.isArray(a)};function n(a){var H=a.words.FILTER_OLD,I=a.words.FILTER_READY,J=a.words.FILTER_TIMES;var o={month:1,quarter:3,year:12},F={day:1,week:7},E=/^(\d{4})-(\d\d)-(\d\d)$/,y="~",x=/^\d{4}-(0[1-9]|1[0-2])$/;function P(a){return+a.slice(0,4)*12+ +a.slice(5)-1;}
 function C(b){var a=b%12+1;return Math.floor(b/12)+"-"+(a<10?"0":"")+a;}
 function t(c,f,e){var d=(f||[]).filter(function(a){return x.test(a);}),a=o[c.of],b;if(!d.length||!a)return null;var top=d.reduce(function(a,b){return b>a?b:a;});if(e&&e<top)top=e;b=Math.floor(P(top)/a)-(c.back||0);return[C((b-c.last+1)*a),c.back?C((b+1)*a-1):top];}
 function s(b,c,d){var a=t(b,c,d);return!a?[]:c.filter(function(c){return c>=a[0]&&c<=a[1]&&(!b.in||b.in.indexOf(c)>=0);});}
@@ -6826,28 +6826,30 @@ function S(top,b){var c=!b||b<=top;return I.map(function(d){return[d[0],!c&&H[d[
 function k(b){b=a.clean(b);if(!b)return"";if(Array.isArray(b))return JSON.stringify(b.slice().sort());return JSON.stringify(Object.keys(b).sort().map(function(a){return[a,a==="in"?b[a].slice().sort():b[a]];}));}
 function U(a,b){return k(a)===k(b);}
 return{ends:b,filters:{TYPED:p,called:O,AWAY:w,away:M,months:s,span:t,period:a.words.period,fits:q,bare:e,settle:j,through:u,ranks:i,apiece:K,asks:L,own:Q,goneSaid:a.words.filterGone,inside:g,says:a.words.filterSays,times:W,dayNo:A,daysOf:B,stretch:m,ready:S,timed:v,daily:z,sieve:V,rank:R,sig:k,same:U,NONE:y}};}
-var i=/^\d{4}-(0[1-9]|1[0-2])$/;var k=function(a){return a.min!==void 0||a.max!==void 0||!!a.most||!!a.over};var l=function(a){return a+(a===1?" value it leaves out is":" values it leaves out are")+" not in this data"};var b=[["m0","This month",{last:1,of:"month"}],["m1","Last month",{last:1,of:"month",back:1}],["m3","Last 3 months",{last:3,of:"month"}],["q0","This quarter",{last:1,of:"quarter"}],["y0","This year so far",{last:1,of:"year"}],["y1","Last year",{last:1,of:"year",back:1}]];var h=[["d0","Today",{last:1,of:"day"}],["d1","Yesterday",{last:1,of:"day",back:1}],["w0","This week",{last:1,of:"week"}],["w1","Last week",{last:1,of:"week",back:1}],["d7","Last 7 days",{last:7,of:"day"}]];var s=function(){return h.concat(b.slice(0,4),[["q1","Last quarter",{last:1,of:"quarter",back:1}]],b.slice(4))};var e=s();var d={d0:"Newest day",d1:"The day before"};function q(b,f,e){var a=b.filter(function(a){return f&&f[a]});if(!a.length)a=b;if(!a.length)return"";var c=b.indexOf(a[0]),d=b.indexOf(a[a.length-1]);if(a.length===d-c+1)return e(a[0])+(d>c?" to "+e(a[a.length-1]):"");return a.length<=4?a.map(e).join(", "):a.length+" months";}
-function a(c,b){var a=c.map(function(a){return a===""?"Not given":b.name?b.name(a):a});return a.length>2?a.length+" chosen":a.join(", ");}
-function r(a,c){var b=e.filter(function(b){return b[2].last===a.last&&b[2].of===a.of&&(b[2].back||0)===(a.back||0)})[0];return b?c&&d[b[0]]||b[1]:"Last "+a.last+" "+a.of+"s";}
-var g=function(b,a){return a.kept>b?", "+a.kept+" with ties":""};function n(b,c){var f=c.num||String,e=[];if(Array.isArray(b))return a(b,c);if(b.last)return r(b,c.old)+(b.in?", "+a(b.in,{name:c.month}):"");if(b.from||b.to){var j=function(a){return i.test(a)?(c.month||String)(a):(c.day||String)(a)};var d=b.from&&j(b.from);var h=b.to&&j(b.to);d=!h?"from "+d:!d?"up to "+h:d===h?d:d+" to "+h;return d+(b.in?", "+a(b.in,{name:c.month}):"");}
-if(b.over)return"above average";if(b.most)return"the "+b.most+" largest"+g(b.most,c);if(k(b))return b.max===void 0?"at least "+f(b.min):b.min===void 0?"at most "+f(b.max):f(b.min)+" to "+f(b.max);if(b.top)e.push("the "+b.top+" largest"+(b.by&&c.by&&c.by(b.by)?" by "+c.by(b.by):"")+g(b.top,c));if(b.begin)e.push("begins with \u201C"+b.begin+"\u201D");if(b.end)e.push("ends with \u201C"+b.end+"\u201D");if(b.hold)e.push("contains \u201C"+b.hold+"\u201D");if(b.lack)e.push("does not contain \u201C"+b.lack+"\u201D");if(b.in)e.push((b.not?"all but ":"")+a(b.in,c));return e.join(", ");}
-var p={cutFiltersFilterSaidWords:{filterRules:m,filterGone:l,period:q,filterSays:n,FILTER_TIMES:b,FILTER_READY:e,FILTER_OLD:d}};j(typeof window!=="undefined"?window.PORTAL=window.PORTAL||{}:globalThis.PORTAL=globalThis.PORTAL||{},p,{"from":"apps/bridge/src/carried/filters-filter-said-words.ts","carried":["cutFiltersFilterSaidWords"],"dropped":[],"where":[]});})();
-PORTAL.filters=(function(){var p={month:1,quarter:3,year:12},n={day:1,week:7},g=/^\d{4}-(0[1-9]|1[0-2])$/,o=/^[\w~-]{1,40}$/;function e(a){return!!a&&typeof a==="object"&&!Array.isArray(a);}
-function k(b){var a={};return(Array.isArray(b)?b:[]).filter(function(a){return a!=null&&typeof a!=="object";}).map(String).filter(function(b){if(a["$"+b])return false;return(a["$"+b]=1);});}
+function l(c){var j={month:1,quarter:3,year:12},h={day:1,week:7},e=/^\d{4}-(0[1-9]|1[0-2])$/,i=/^[\w~-]{1,40}$/;function d(a){return!!a&&typeof a==="object"&&!Array.isArray(a);}
+function f(b){var a={};return(Array.isArray(b)?b:[]).filter(function(a){return a!=null&&typeof a!=="object";}).map(String).filter(function(b){if(a["$"+b])return false;return a["$"+b]=1;});}
 function a(a,c,b){a=typeof a==="number"?Math.round(a):NaN;return a>=c?Math.min(a,b):0;}
-function q(a){return typeof a==="string"?a.replace(/[\u0000-\u001f<>]/g," ").replace(/\s+/g," ").trim().slice(0,80):"";}
-function d(a){return typeof a==="number"&&isFinite(a);}
-function i(b){if(Array.isArray(b)){b=k(b);return b.length?b:null;}
-if(!e(b))return null;var f={},h=k(b.in);if(p[b.of]&&a(b.last,1,60)){f={last:a(b.last,1,60),of:b.of};if(a(b.back,1,60))f.back=a(b.back,1,60);h=h.filter(function(a){return g.test(a);});if(h.length)f.in=h;return f;}
-if(n[b.of]&&a(b.last,1,400)){f={last:a(b.last,1,400),of:b.of};if(a(b.back,1,400))f.back=a(b.back,1,400);return l(f,h);}
-if(c(b.from)||c(b.to)){var i=c(b.from),j=c(b.to);if(i&&j&&i[0]>j[0]){f.from=b.to;f.to=b.from;}else{if(i)f.from=b.from;if(j)f.to=b.to;}return l(f,h);}
-if(b.over)return{over:1};if(a(b.most,1,1000))return{most:a(b.most,1,1000)};if(d(b.min)||d(b.max)){if(d(b.min))f.min=b.min;if(d(b.max))f.max=b.max;if(f.min>f.max)f={min:b.max,max:b.min};return f;}
-if(h.length)f.in=h;if(h.length&&b.not)f.not=1;["begin","end","hold","lack"].forEach(function(c){var a=q(b[c]);if(a)f[c]=a;});if(a(b.top,1,100)){f.top=a(b.top,1,100);if(typeof b.by==="string"&&o.test(b.by))f.by=b.by;}
-var m=Object.keys(f);return!m.length?null:m.length===1&&f.in?f.in:f;}
-function l(b,a){a=a.filter(function(a){return g.test(a);});if(a.length)b.in=a;return b;}
-function m(a){return e(a);}
-function j(a){return e(a)&&(a.min!==undefined||a.max!==undefined||!!a.most||!!a.over);}
-var h=PORTAL.cutFiltersFilterSaidWords,f=h.filterRules({words:h,exact:function(){var a=PORTAL.exact;return a?{S:a.S,add:a.add}:null;},clean:i,rule:m,figure:j}),c=f.ends,b=f.filters;b.clean=i;b.rule=m;b.figure=j;return b;})();
+function n(a){return typeof a==="string"?a.replace(/[\u0000-\u001f<>]/g," ").replace(/\s+/g," ").trim().slice(0,80):"";}
+function b(a){return typeof a==="number"&&isFinite(a);}
+function k(k){if(Array.isArray(k)){k=f(k);return k.length?k:null;}
+if(!d(k))return null;var l={},m=f(k.in);if(j[k.of]&&a(k.last,1,60)){l={last:a(k.last,1,60),of:k.of};if(a(k.back,1,60))l.back=a(k.back,1,60);m=m.filter(function(a){return e.test(a);});if(m.length)l.in=m;return l;}
+if(h[k.of]&&a(k.last,1,400)){l={last:a(k.last,1,400),of:k.of};if(a(k.back,1,400))l.back=a(k.back,1,400);return g(l,m);}
+if(c.ends(k.from)||c.ends(k.to)){var o=c.ends(k.from),p=c.ends(k.to);if(o&&p&&o[0]>p[0]){l.from=k.to;l.to=k.from;}else{if(o)l.from=k.from;if(p)l.to=k.to;}
+return g(l,m);}
+if(k.over)return{over:1};if(a(k.most,1,1e3))return{most:a(k.most,1,1e3)};if(b(k.min)||b(k.max)){if(b(k.min))l.min=k.min;if(b(k.max))l.max=k.max;if(l.min>l.max)l={min:k.max,max:k.min};return l;}
+if(m.length)l.in=m;if(m.length&&k.not)l.not=1;["begin","end","hold","lack"].forEach(function(b){var a=n(k[b]);if(a)l[b]=a;});if(a(k.top,1,100)){l.top=a(k.top,1,100);if(typeof k.by==="string"&&i.test(k.by))l.by=k.by;}
+var q=Object.keys(l);return!q.length?null:q.length===1&&l.in?l.in:l;}
+function g(b,a){a=a.filter(function(a){return e.test(a);});if(a.length)b.in=a;return b;}
+function m(a){return d(a);}
+function l(a){return d(a)&&(a.min!==void 0||a.max!==void 0||!!a.most||!!a.over);}
+return{clean:k,rule:m,figure:l};}
+var i=/^\d{4}-(0[1-9]|1[0-2])$/;var k=function(a){return a.min!==void 0||a.max!==void 0||!!a.most||!!a.over};var m=function(a){return a+(a===1?" value it leaves out is":" values it leaves out are")+" not in this data"};var b=[["m0","This month",{last:1,of:"month"}],["m1","Last month",{last:1,of:"month",back:1}],["m3","Last 3 months",{last:3,of:"month"}],["q0","This quarter",{last:1,of:"quarter"}],["y0","This year so far",{last:1,of:"year"}],["y1","Last year",{last:1,of:"year",back:1}]];var h=[["d0","Today",{last:1,of:"day"}],["d1","Yesterday",{last:1,of:"day",back:1}],["w0","This week",{last:1,of:"week"}],["w1","Last week",{last:1,of:"week",back:1}],["d7","Last 7 days",{last:7,of:"day"}]];var t=function(){return h.concat(b.slice(0,4),[["q1","Last quarter",{last:1,of:"quarter",back:1}]],b.slice(4))};var e=t();var d={d0:"Newest day",d1:"The day before"};function r(b,f,e){var a=b.filter(function(a){return f&&f[a]});if(!a.length)a=b;if(!a.length)return"";var c=b.indexOf(a[0]),d=b.indexOf(a[a.length-1]);if(a.length===d-c+1)return e(a[0])+(d>c?" to "+e(a[a.length-1]):"");return a.length<=4?a.map(e).join(", "):a.length+" months";}
+function a(c,b){var a=c.map(function(a){return a===""?"Not given":b.name?b.name(a):a});return a.length>2?a.length+" chosen":a.join(", ");}
+function s(a,c){var b=e.filter(function(b){return b[2].last===a.last&&b[2].of===a.of&&(b[2].back||0)===(a.back||0)})[0];return b?c&&d[b[0]]||b[1]:"Last "+a.last+" "+a.of+"s";}
+var g=function(b,a){return a.kept>b?", "+a.kept+" with ties":""};function o(b,c){var f=c.num||String,e=[];if(Array.isArray(b))return a(b,c);if(b.last)return s(b,c.old)+(b.in?", "+a(b.in,{name:c.month}):"");if(b.from||b.to){var j=function(a){return i.test(a)?(c.month||String)(a):(c.day||String)(a)};var d=b.from&&j(b.from);var h=b.to&&j(b.to);d=!h?"from "+d:!d?"up to "+h:d===h?d:d+" to "+h;return d+(b.in?", "+a(b.in,{name:c.month}):"");}
+if(b.over)return"above average";if(b.most)return"the "+b.most+" largest"+g(b.most,c);if(k(b))return b.max===void 0?"at least "+f(b.min):b.min===void 0?"at most "+f(b.max):f(b.min)+" to "+f(b.max);if(b.top)e.push("the "+b.top+" largest"+(b.by&&c.by&&c.by(b.by)?" by "+c.by(b.by):"")+g(b.top,c));if(b.begin)e.push("begins with \u201C"+b.begin+"\u201D");if(b.end)e.push("ends with \u201C"+b.end+"\u201D");if(b.hold)e.push("contains \u201C"+b.hold+"\u201D");if(b.lack)e.push("does not contain \u201C"+b.lack+"\u201D");if(b.in)e.push((b.not?"all but ":"")+a(b.in,c));return e.join(", ");}
+var q={cutFiltersFilterSaidWords:{filterCleaner:l,filterRules:n,filterGone:m,period:r,filterSays:o,FILTER_TIMES:b,FILTER_READY:e,FILTER_OLD:d}};j(typeof window!=="undefined"?window.PORTAL=window.PORTAL||{}:globalThis.PORTAL=globalThis.PORTAL||{},q,{"from":"apps/bridge/src/carried/filters-filter-said-words.ts","carried":["cutFiltersFilterSaidWords"],"dropped":[],"where":[]});})();
+PORTAL.filters=(function(){var c=PORTAL.cutFiltersFilterSaidWords,d={},a=c.filterCleaner(d);var e=c.filterRules({words:c,exact:function(){var a=PORTAL.exact;return a?{S:a.S,add:a.add}:null;},clean:a.clean,rule:a.rule,figure:a.figure}),b=e.filters;d.ends=e.ends;b.clean=a.clean;b.rule=a.rule;b.figure=a.figure;return b;})();
 (function(){"use strict";var k=function(a){return(typeof a==="object"||typeof a==="function")&&a!==null};function v(g,f,a){if(!k(g))throw new Error("The bridge (".concat(a.from,"): the old shared name is not there."));var d=Object.keys(f);for(var b=0;b<d.length;b+=1){var name=d[b];if(!a.carried.includes(name)&&!a.dropped.includes(name)){throw new Error("The bridge (".concat(a.from,'): "').concat(name,'" is not on the list of what existed. The bridge only carries what existed: nothing new is written against it.'));}}
 var e=a.carried.slice().sort(function(a,b){return a.split(".").length-b.split(".").length||(a<b?-1:a>b?1:0)});for(var c=0;c<e.length;c+=1)x(g,f,a,e[c]);}
 function x(h,f,e,name){if(!Object.prototype.hasOwnProperty.call(f,name)||f[name]===void 0){throw new Error("The bridge (".concat(e.from,'): "').concat(name,'" is still asked for by an old script, and the moved part does not offer it.'));}
@@ -8452,7 +8454,7 @@ a.state.said=Object.keys(W).filter(aK).map(function(a){return[a,W[a].label,W[a].
 <script id="shell-linkcard" src="js/shell-linkcard.aa2f5c506e.js" defer></script>
 <script id="shell-layouts" src="js/shell-layouts.96a180f2f1.js" defer></script>
 <script id="shell-findbar" src="js/shell-findbar.fd4023e78d.js" defer></script>
-<script id="shell-editor" src="js/shell-editor.b6fd998b36.js" defer></script>
+<script id="shell-editor" src="js/shell-editor.7120207c77.js" defer></script>
 <!--/page-->
 <script>if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost") && !(window.claude && window.claude.use)) navigator.serviceWorker.register("sw.js").catch(function () {});</script>
 </body>
