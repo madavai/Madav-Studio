@@ -1,6 +1,6 @@
 {
   "what": "The names the old Studio's scripts hang on the shared name PORTAL. Made by node tools/bridge.mjs --write, never by hand.",
-  "count": {"names":606,"asked":606,"byName":597},
+  "count": {"names":607,"asked":607,"byName":598},
   "walks": ["workspace.js"],
   "unread": [],
   "names": {
@@ -98,6 +98,7 @@
     "cutHandleSentenceIfPlan": {"offers":[],"moved":["handle-sentence-if-plan.js"],"asks":["handle.js"]},
     "cutHomeplanNumberWrittenSame": {"offers":[],"moved":["homeplan-number-written-same.js"],"asks":["homeplan.js"]},
     "cutHomeplanWrittenFigureRead": {"offers":[],"moved":["homeplan-written-figure-read.js"],"asks":["homeplan.js"]},
+    "cutIconsUnpacking": {"offers":[],"moved":["icons-unpacking.js"],"asks":["icons.js"]},
     "cutIngestFilePlainValues": {"offers":[],"moved":["ingest-file-plain-values.js"],"asks":["ingest.js"]},
     "cutJudgeRuleSentenceRead": {"offers":[],"moved":["judge-rule-sentence-read.js"],"asks":["judge.js"]},
     "cutKeepingAppAlone": {"offers":[],"moved":["keeping-app-alone.js"],"asks":["assist.js","collect.js","icons.js","ideabox.js","join.js"]},

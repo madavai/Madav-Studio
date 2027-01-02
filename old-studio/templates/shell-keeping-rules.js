@@ -66,6 +66,36 @@
   }
   var whoReads = Object.freeze({ byGroups: byGroups, until: until, storeSaid: storeSaid, signInSaid: signInSaid, letters: letters, byLists: byLists, another: another, offline: offline, told: told });
 
+  // packages/ground-door/src/shared-trail-changes.ts
+  function trailLines(most) {
+    function counts(t) {
+      return t && typeof t.what === "string" && typeof t.at === "string";
+    }
+    function known(t) {
+      var s = t.at + "|" + t.what + "|" + (t.page || ""), h = 5381, i;
+      for (i = 0; i < s.length; i++) h = (h * 33 ^ s.charCodeAt(i)) >>> 0;
+      t.id = "t" + h.toString(36) + s.length.toString(36);
+      return t;
+    }
+    function kept(list) {
+      return list.filter(counts).slice(0, most).map(known);
+    }
+    function clean(v) {
+      var seen = {};
+      return (Array.isArray(v) ? v : []).filter(counts).map(known).filter(function(t) {
+        return !seen[t.id] && (seen[t.id] = 1);
+      }).sort(function(a, b) {
+        return a.at < b.at ? 1 : a.at > b.at ? -1 : 0;
+      }).slice(0, most);
+    }
+    function without(trails, t) {
+      return trails.filter(function(x) {
+        return x.id !== t.id;
+      });
+    }
+    return { known: known, kept: kept, clean: clean, without: without };
+  }
+
   // packages/ground-keeping/src/documents-backup.ts
   function workBackup(ask) {
     var OURS = /^(portal\.|portal-)/;
@@ -870,7 +900,7 @@
   }
 
   // apps/bridge/src/carried/shell-keeping-rules.ts
-  var names = { cutShellKeepingRules: { answersKept: answersKept, countsAsChange: countsAsChange, driveWork: driveWork, sharedStore: sharedStore, sharedTheme: sharedTheme, slidesKept: slidesKept, tabsJoined: tabsJoined, whoReads: whoReads, workBackup: workBackup } };
+  var names = { cutShellKeepingRules: { answersKept: answersKept, countsAsChange: countsAsChange, driveWork: driveWork, sharedStore: sharedStore, sharedTheme: sharedTheme, slidesKept: slidesKept, tabsJoined: tabsJoined, trailLines: trailLines, whoReads: whoReads, workBackup: workBackup } };
 
   // apps/bridge/src/the-bridge.ts
   carry(typeof window !== "undefined" ? window.PORTAL = window.PORTAL || {} : globalThis.PORTAL = globalThis.PORTAL || {}, names, { "from": "apps/bridge/src/carried/shell-keeping-rules.ts", "carried": ["cutShellKeepingRules"], "dropped": [], "where": [] });
