@@ -47,7 +47,8 @@ The second move of Keeping is Done in three pull requests (161, 166, 169); the s
 The third move of Keeping is Done: pull request 173, merged on 2 January, 01:17 UTC as `6f2edc4`, signed on the step; `after` stays in `views/sheet.js`.
 
 - Step 53, the last move of Keeping, in THREE pull requests: brief `docs/briefs/053-keeping-move-4-of-4.md`, branch `claude/step-53-keeping-move-4-of-4`. The first is row 2 (`join.js`) alone; the second rows 5, 6, 7 and the third rows 1, 3, 4, each by a NEW worker (`-2`, `-3`).
-  The third starts only after pull request 174 is merged. Not one call more on a nudge. Worker of the first `session_01R7sWUJH5aArZgvQvKUT4AY` since 2 January, 01:56 UTC; its plan was accepted at 02:03 UTC: the rule joins `keeping-app-alone.js`, `join.js` stays as one line, no weight and no call more.
+  The third starts only after pull request 174 is merged. Not one call more on a nudge.
+  Worker of the first `session_01R7sWUJH5aArZgvQvKUT4AY` since 2 January, 01:56 UTC; its plan was accepted at 02:03 UTC: the rule joins `keeping-app-alone.js`, `join.js` stays as one line, no weight and no call more.
 - Step 58, the first move of the cleaners, in TWO pull requests: brief `docs/briefs/058-the-cleaners-move-1-of-4.md`, branch `claude/step-58-the-cleaners-move-1-of-4`. The first makes `packages/ground-values` and moves rows 10, 6, 8 and 9; the second, rows 5 and 7, by a NEW worker.
   Rows 1 to 4 run on the server and stay whole. Row 10 changes the mark of the rules once, and so does the second part of Links: never both open at once; the cleaners go first. Worker of the first `session_01R7sWUKviXQUtJqVZ95gJcZ` since 2 January, 02:21 UTC.
 - Step 54, the first move of Links, in TWO pull requests: brief `docs/briefs/054-links-move-1-of-2.md`, branch `claude/step-54-links-move-1-of-2`.
