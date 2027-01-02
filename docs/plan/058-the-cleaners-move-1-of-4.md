@@ -1,6 +1,6 @@
 # 58. The cleaners: move 1 of 4
 
-- State: Building
+- State: Done
 - When: Next
 - Agreed: 29 December 2026, "yes"
 - Stage: 3. The ground is drawn out
@@ -85,7 +85,9 @@ None.
 - Rows 1 to 4 (`functions/api/assist.js`, `functions/api/store.js`), whole: they run on a server, which takes the file as it lies. With step 148.
 - Row 8 (`callouts.js`), in part: how a point is named (it asks the page), where a note stands and its drawing. With step 82.
 - Row 10: holding stays with the sheet for good; the two ask each other. No step takes it. Row 6 leaves nothing; what is left of `board.js` goes with step 85.
-- Rows 5 and 7, whole for now: the second pull request.
+- Row 5 (`assist.js`), in part: `coarse`, one line that asks the page whether a finger points. With step 115.
+- Row 7 (`brand.js`), in part: `isObj`, because the only two that ask it, `siteFoot` and Admin Control's kept rule, stay and the cleaner asks it nowhere; and the three `keptRules` lines, which ask the page.
+  With the step that takes what is left of `brand.js` for the shell; none has that row yet.
 
 ### Turned down, and why
 
@@ -106,3 +108,11 @@ None.
   Old beside new, 1,248,677 questions: no difference. 23 faults laid in, each seen by the part's tests. Kept by one build and opened by the other, both orders: the same; the mark changes once, `848ead6167` to `1715656891`.
   Screens in light, dark and phone width the same but for a few edge pixels, as `main` beside itself. `test_budgets` 12 of 12; 6,351.04 to 6,353.08 KB; 119 script files; 87 `cut` names.
   Older checks: 39 files "check behind"; none holds less. Not done: a real phone, another browser, the full walk.
+- 2 January 2027, the reviewer of pull request 188 (`session_01R7sWUKTBKR6tqn1hukRUvW`), who did not build it: **step 58 signed for rows 5 and 7**, each in part, on `17ec575`; merged as `b57e659`. With it the step is Done.
+  Old lines beside new, types off: row 7 the same; row 5 the same but for the three signs of money, written by number. Row 7: 2,342,000 made-up drawings put to `main`'s page text, both stores, the TypeScript and the made script, none differs;
+  406 hostile questions in the two built pages, none differs. Row 5: 8,756,257 questions, none differs. Kept by one build and opened by the other, all four orders: the same words and records.
+  The emblem's promise is as firm as before, and firmer in one place: of 20 faults (either side changed alone, a note, one blank, seven types the pattern does not know, the made script alone) each turns a check red.
+  Nothing acts through `constructor`, `__proto__` or any other inherited name, on `main` or here, in the page or the store: about 30,000 cleaned drawings in each of three sets put into a real page, nothing ran, nothing was fetched.
+  Both downloaded files are `main`'s byte for byte. The mark of the rules, the print of the code and 119 script files are `main`'s; 90 `cut` names; 6,356.63 to 6,358.52 KB; a nudge 29,773 and Undo 28,388 on both.
+  Older checks: 18 lines in 11 files, all "check behind", two of them the reviewer's own (`test_doors` 55, `test_brand` 101); none holds less with them. The part's tests missed 7 names lost from the lists: two tests more now hold every name.
+  Not tried: the full walk; a real host's assistant, drive and store; the description's words in French and Spanish.
