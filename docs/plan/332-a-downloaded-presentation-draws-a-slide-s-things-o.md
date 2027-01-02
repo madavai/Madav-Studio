@@ -7,6 +7,8 @@
 
 A downloaded presentation is opened. Sometimes a slide's things are drawn twice as the file opens, sometimes once: of 8 openings of `main`'s file, 7 went one way and 1 the other. Whether a person can see a difference was not looked into.
 This step makes it once, every time.
+Most likely the same fault, shown on 2 January 2027 by the reviewer of the door for actions: as the file opens, the small copies in the list of slides are empty by chance (`main` 26 of 80 openings).
+Nobody sees it: the list is hidden while the show runs, and once it shows they were whole in 40 of 40. Not proved that it is the same cause.
 Found on 2 January 2027 by the worker and shown by the reviewer of the first part of the first move of the cleaners, on `main` too. The move did not cause it and did not change it. A step for after the move. Not read back to the owner yet.
 
 ## Why you want it
