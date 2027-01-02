@@ -1,4 +1,4 @@
-# Notes from "Keeping and sharing" (steps 50 and 51)
+# Notes from "Keeping and sharing" (steps 50 to 52)
 
 For steps 51 to 53. The first pull request of step 50 moved the small rows, its second the store (row 9); step 51 begins below. Only what is new beside the notes of the moves before it; `ground-reading.md` and `the-bridge.md` are read first.
 
@@ -258,3 +258,67 @@ Three files have their lines since this pull request. None was red: each was rig
 
 The cut stood, pushed, a quarter of an hour after the session began, 1 January 2027, by its clock, for it was made in a copy outside the project while the plan was being written. The box, the browser and the search of the older checks took twenty minutes more, and the long checks the rest.
 **A file of checks that runs ten minutes needs more than ten minutes' limit**, and who waits for its end must know how the end is written: forty minutes were lost to a wait for a line that never came.
+
+## Move 3 of 4 (step 52): the name a page's answers are kept under
+
+Only what is new beside the two moves above. One row, 23 lines of `views/sheet.js`.
+
+### What moved, and what stays
+
+| Moved, by hand | Stays in the old folder, and why | Goes with |
+|---|---|---|
+| `markOf`, `linesOf`, `ahead`, made by one function, `pageAnswersNamed` (`src/sheet-name-page-answers.ts`) | `after`: it waits for the kept answers, a quarter of a second at most, before the page is drawn. It keeps and names nothing: when a page is drawn is the drawing's own turn. In the ground a clock, a timer and the drawing would be handed in round one comparison | Step 139 |
+
+- **It joined `views/lib/sheet-joined-source.js`** (step 40), which `sheet.js` asks already, in the same tag. Its carried file brings from two parts. So no script file, no name that begins with `cut`, no thin line, and **`names.json` did not change by a letter**: a move beside this one meets it in the built page alone.
+- 0.35 KB more before the first screen, and as much in a downloaded presentation. A downloaded dashboard is the same byte for byte. One nudge and its Undo are `main`'s.
+
+### The refusal, and what answered it
+
+- "the file changed after these lines were read": with `--lines 1:15-37` the program's dry run takes the row, but it would hang the three names beside the view by thin lines and put its cut file into `views/`, where every file has to be a view. So it was cut by hand, and only `node tools/bridge.mjs --write` was used. The two rows of `where-every-file-goes.md` are by hand too.
+
+### How each thing of the page is handed in
+
+| Question | What the old line asks | Where it is missing |
+|---|---|---|
+| `mark(rows)` | `PORTAL.ingest.mark`, for a list of rows alone | `""`: nothing is kept |
+| `ledger()` | `PORTAL.ledger`, as `print` and `once` by name | no name |
+| `part()` | `PORTAL.sources.PART` | 100,000, said in the part |
+| `derive(source)` | `PORTAL.sources.derive`, asked inside the `try` | caught, as before |
+| `kept()` | `PORTAL.keptAnswers`; its `lines` is asked outside the `try` | nothing is worked out |
+
+- **The script is read long before the shell**: when the view is made, four of the five may not be there. `apps/bridge/test/a-page-s-name.test.ts` makes the view from the two real scripts on an empty page, hangs each later, and takes each away once. The part's own tests cannot see what the old line hands in.
+- **The ledger by its two functions, never whole**: `sheet.js` would be counted as asking for what hangs under it.
+
+### What the next one has to know
+
+- **Whoever lets the lines of a page read something new beside the rows adds it to `linesOf` in the same step.** Nothing else turns red: the figures are then simply old. The test "one thing changed is another name" has a line for each thing that is in the name today, 35 of them.
+- **`views/sheet.js` has 155 lines now**, 17 fewer. For step 109 (its rows as a spreadsheet, `linesFile`): lines 45-62. For step 139: `after` is lines 19-20, and `NAMED`, which makes this piece, lines 15-18. When the rest moves, `desc` and `drawn` can be handed the made set.
+- **The made script holds two parts' pieces under one name.** It goes when `sheet.js` asks for neither.
+- **For step 53**: nothing here waits for it. `mark` is this part's own store, and `part` its own `sourceParts`; both are still asked by their old names, for the page has one of each, already made.
+- A store that answered nothing at all (`undefined`) for a list would have its word taken for a mark, for the pattern reads it as the text "undefined". For the page's own rows that is no name all the same; of a joined source it stands in the list as `null`, not `""`. The store always gives a text. It was carried as it was, and a test says it.
+- `sheet.js` is not strict, and strict changes nothing here: the piece writes into nothing it is handed (every kept story is told twice, once with all of it frozen).
+
+### How it was proved
+
+- Old and new beside each other, the new ones as the page has them, every asking written down: 844,396 made-up stories, three in ten of them frozen, none differs. Ten faults laid in were each seen.
+- **Look how many stories get as far as a name**: in the first pool 4,751 of 169,152 questions gave one, for a made-up mark is nearly always none. Put good marks into the pool several times over.
+- 40 kept stories, chosen so that each break of the piece is seen by three of them: 180 breaks, 167 seen by the tests as they are written. The 13 others put `undefined` or `0` where only "is it there" is asked, or another text that is no mark either. Each of the seven functions emptied once turns the tests red.
+- **In a browser, one address and one set of stores, each window tied to the files of one build** (`page.route` for each page, service workers blocked): so two windows of two builds can stand open at once.
+  `PORTAL.keptAnswers` was wrapped the moment it was hung (a setter on `Object.prototype`), so what was found, missed and kept was counted: 22 found, none missed, where the other build had kept 22.
+- **`book().counts.kept` says 0 even where every answer was found**: it is no measure of it.
+- A newer file is drawn at once by the window that took it, so the other build finds its answers ready. That is no stale name: look at the name, not only at the count.
+
+### Which old checks need what
+
+- **None turned red.** A check that walks over `templates/` reads the made script, and so sees the moved lines.
+- **Seven files have their lines since this pull request, in eight places. None was red: each was right and would have held less.** `test_behind` 52, `test_dashreads` 209, `test_drive` 92, `test_pagetools` 16 and 25, `test_portal` after 142, `check-figures` 41, and `check-judge` 375, which reads the folder `views/` and not `views/lib/`. The reviewer decided each, with the fault laid in.
+- **They read the made script, `views/lib/sheet-joined-source.js`, and not the part's file.** In TypeScript a call may carry a `!` (`P.data!(id)`, `L!.print!([v])`), and a text may stand in single quotes, so a check that looks for `drawn()`, `P.drop(` or `href: "` passes over it. In the made script the types are off and the quotes are one kind, as in the old lines.
+  The lines I proposed read the part's file and were blind to all four such forms; I had laid in the faults as the old script writes them. **Lay each fault in as this part's TypeScript would write it.** A later piece that joins the script is read there by itself.
+- `check-namesdoors` 75 names the made script itself and needs nothing. `check-divided` 139 cuts `linked` out as before.
+- `test_pictures` counts who asks the one opener of the database. This piece asks none, it asks the kept answers, and `test_core_engine` looks in every script for one opened by itself. So it needs no line.
+
+### The time it took
+
+An hour and a half in one session, 1 and 2 January 2027, by its clock. The cut was made and measured in a copy outside the project while the plan was being written, so it stood in the project, pushed, nine minutes after the session began. The tests took six minutes more, the proof in a browser and the search of the older checks twenty.
+The rest was waiting: two rounds of 180 old programs, three of them alone, and `test_budgets` (11 minutes). What would have been quicker: both rounds with two programs at once from the start.
+**Times of two builds are compared on a quiet machine alone**: beside the rounds the large dashboard looked 200 ms later than `main`'s; with nothing beside it, 1,158 ms against 1,174, the middle of 12 openings each.

@@ -96,8 +96,42 @@
     });
   }
 
+  // packages/ground-keeping/src/sheet-name-page-answers.ts
+  function pageAnswersNamed(ask) {
+    function markOf(b) {
+      var r = b && b.rows, m = Array.isArray(r) ? ask.mark(r) : r && typeof r.v === "string" ? r.v : "";
+      return /^[a-z0-9]{6,30}$/.test(m) ? m : "";
+    }
+    function linesOf(id, base, d, P) {
+      var L = ask.ledger(), mark = markOf(base);
+      if (!mark || !L || !L.print || !d || !Array.isArray(d.cols)) return null;
+      var most = ask.part() || 1e5, dims = d.dims && typeof d.dims === "object" ? d.dims : {};
+      var names2 = Object.keys(dims).sort().map(function(k) {
+        var v = dims[k];
+        return k + ":" + (Array.isArray(v) && v.length <= most ? L.once(v, "names", function() {
+          return L.print([v]);
+        }) : "");
+      });
+      var joins = (Array.isArray(base.links) ? base.links : []).map(function(l) {
+        return [l, l && P && P.data ? markOf(P.data(l.to)) : ""];
+      });
+      return { id: "page-" + (base.of && base.of.id ? base.of.id : id), made: mark + "." + L.print(JSON.stringify([d.cols, d.sums || [], d.avg || [], d.month || "", base.kinds || null, base.calc || [], base.names || null, joins, names2].concat(base.look && base.look.mine ? [base.look.mine] : [], d.over ? [d.over] : []))) };
+    }
+    function ahead(id, P) {
+      var K = ask.kept(), b = id && P ? P.data(id) : null, n = null;
+      try {
+        n = b && K && K.lines ? linesOf(id, b, ask.derive(b), P) : null;
+      } catch (e) {
+        n = null;
+      }
+      if (n) K.lines(n.id, n.made);
+      return n ? n.id : "";
+    }
+    return { linesOf: linesOf, ahead: ahead };
+  }
+
   // apps/bridge/src/carried/views/lib/sheet-joined-source.ts
-  var names = { cutSheetJoinedSource: { sheetJoined: sheetJoined } };
+  var names = { cutSheetJoinedSource: { sheetJoined: sheetJoined, pageAnswersNamed: pageAnswersNamed } };
 
   // apps/bridge/src/the-bridge.ts
   carry(typeof window !== "undefined" ? window.PORTAL = window.PORTAL || {} : globalThis.PORTAL = globalThis.PORTAL || {}, names, { "from": "apps/bridge/src/carried/views/lib/sheet-joined-source.ts", "carried": ["cutSheetJoinedSource"], "dropped": [], "where": [] });

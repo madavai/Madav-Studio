@@ -10,6 +10,7 @@ export { ideasLookedAt, type IdeaRules, type Looked, type LookedAsk } from './id
 export { browserStore, type ListedStore, type StoreAsk } from './ingest-browser-store-unsaved.ts';
 export { oldBoardMoved, type Moved, type MovedAsk } from './sendto-old-moved.ts';
 export { sharedStore, type SharedAct, type SharedAsk, type TrailLine, type Unsent } from './shared-store.ts';
+export { pageAnswersNamed, type PageAnswers, type PageAnswersAsk, type PageHeads } from './sheet-name-page-answers.ts';
 export { type SmallStore } from './small-store.ts';
 export { countsAsChange, type CountsAsk, type Keeps } from './settings-kept-record-counts.ts';
 export { slidesKept, type SlidesAsk, type SlidesDoc, type SlidesHeld, type SlidesKnown } from './slides-database-read-written.ts';
