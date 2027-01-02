@@ -40,7 +40,7 @@ The chain of sessions: the seventh is at depth 6 of 8, its workers at 7. The eig
 
 ## Running
 
-`main` is at `92a6fed` (pull request 184, the second merge of a move by the seventh coordinator) and the papers after it. Pull request 189 (step 63) is open and under review. Three workers and one reviewer run, each `claude-opus-5-6` at `xhigh`.
+`main` is at `92a6fed` (pull request 184, the second merge of a move by the seventh coordinator) and the papers after it. Pull requests 189 (step 63) and 188 (step 58, second part) are open and under review. Three workers and two reviewers run, each `claude-opus-5-6` at `xhigh`.
 
 - Step 53, the last move of Keeping, in THREE pull requests: brief `docs/briefs/053-keeping-move-4-of-4.md`. The first, 178 (row 2, the rules that join), merged on 2 January, 04:25 UTC as `19567ef`, signed for that part alone.
   The second, 184 (rows 5, 6 and 7, each in part), merged on 2 January, 07:16 UTC as `92a6fed`, signed for that part alone; the print of the code went from `90e512ae1f` to `81a52c7bfa`.
@@ -49,9 +49,10 @@ The chain of sessions: the seventh is at depth 6 of 8, its workers at 7. The eig
   signed for that part alone; the mark of the rules went from `848ead6167` to `1715656891`. Rows 1 to 4 run on the server and stay whole.
   The second, rows 5 and 7 (`assist.js`, `brand.js`): NEW worker `session_01R7sWULqm9n6Dp7XM7Fj1KR` since 06:51 UTC on `claude/step-58-the-cleaners-move-1-of-4-2`; its plan was accepted at 07:03 UTC:
   both rows by hand, row 7 in part; the emblem's rule stays one text with the store's, compared letter for letter; neither the mark nor the print changes.
+  Built 08:45 UTC as pull request 188, head `1651473`: 6,356.82 KB, 89 `cut` names; 17 lines in 10 older checks proposed. Reviewer `session_01R7sWUKTBKR6tqn1hukRUvW` since 08:45 UTC; it decides the emblem's promise and tries the name `constructor`.
 - Step 54, the first move of Links, in TWO pull requests: brief `docs/briefs/054-links-move-1-of-2.md`. The first, 175 (rows 1 and 5, the new `packages/ground-links`), merged on 2 January, 02:33 UTC as `c59d08e`, signed for that part alone.
   The second, rows 2, 3 and 4: NEW worker `session_01R7sWUNHtZ5AJEMwiz2nzmu` since 06:51 UTC on `claude/step-54-links-move-1-of-2-2`; its plan was accepted at 07:10 UTC: row 2 (`formula.js`) now; rows 3 and 4 only after step 63 is merged, which has `shell/shared.js` in hand.
-  Row 2 changes the mark of the rules once more (`1715656891` to about `1989094b2e`): told to the owner before it merges.
+  Row 2 is pushed (`ddb24f8`, 07:52 UTC), no pull request yet: it changes the mark of the rules once more (`1715656891` to `1989094b2e`): told to the owner before it merges.
 - Step 63, the first move of the door for actions, in ONE pull request: brief `docs/briefs/063-the-door-for-actions-what-exists-move-1-of-2.md`, branch `claude/step-63-the-door-for-actions-what-exists-move-1-of-2`.
   A new part `packages/ground-door`. Its rows were put right on 2 January (`icons.js` lines 62-124, `shell/shared.js` lines 92-116). Its files meet no open pull request, but for the made lists.
   Worker `session_01R7sWUJZq8un9JAqjj5XrZv` since 2 January, 06:06 UTC; its plan was accepted at 06:17 UTC: row 1 whole, its made script of its own in `shell-icons` before `icons.js`;
