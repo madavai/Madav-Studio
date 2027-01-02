@@ -13,7 +13,8 @@ It is for agents. The owner reads his own page, which takes "In one line" and "W
 
 ## In one line
 
-Stage 3, the ground is drawn out, is being built: 26 of its 35 moves are merged. The newest are step 52, the third move of Keeping, and step 56: the pure rules of who may see and change are in the new project, and no rule is looser. Links is half in. Nothing a person sees has changed.
+Stage 3, the ground is drawn out, is being built: 25 of its 35 moves are Done in the plan (the sixth coordinator counted one too many since 1 January and told the owner 24, then 26: corrected to him on 2 January); three more are partly in.
+  The newest are step 52, the third move of Keeping, and step 56: the pure rules of who may see and change are in the new project, and no rule is looser. Links is half in. Nothing a person sees has changed.
 The page weighs 6,351 KB before the first screen, under its limit of 6,430 KB. The full walk of 1 January did not pass, for two checks of its own that are behind and no fault of the app.
 
 ## Which build
@@ -22,15 +23,14 @@ The move: the Studio that exists is moved into this project, into three tiers, i
 
 ## Who coordinates
 
-`session_01R7sWUM1cUyQGuyP3sUPacT`, the sixth coordinator of the move, since 31 December 2026, 18:29 UTC, when the fifth (`session_01R7sWUKkZaWXZGhYbZrJEDz`) answered that it has stopped. It was told "The locks are on" at its start.
-Every coordinator's session has the Madav-Studio repository alone and never adds a second (decision 59). Model: `claude-fable-5-2`.
-It hands the build over on 2 January 2027, at 68% of its round after one compaction, to a seventh coordinator it starts itself; until that one has written its own session here, the sixth coordinates. Read first: `docs/reference/how-the-move-goes.md`.
-The chain of sessions: the sixth is at depth 5 of 8, its workers at 6. A seventh can still start workers; the eighth could not, so the owner starts that one (the skill `handoff`, "When you cannot start it yourself").
+`session_01R7sWUKw66hDGnuRizbE6cY`, the seventh coordinator of the move, since 2 January 2027, 05:22 UTC, when the sixth (`session_01R7sWUM1cUyQGuyP3sUPacT`) answered that it has stopped. It was told "The locks are on" at its start.
+Every coordinator's session has the Madav-Studio repository alone and never adds a second (decision 59). Model: `claude-fable-5-2`. Read first: `docs/reference/how-the-move-goes.md`.
+The chain of sessions: the seventh is at depth 6 of 8, its workers at 7. The eighth could start no workers, so the owner starts that one (the skill `handoff`, "When you cannot start it yourself").
 
 ## Merged
 
 - Stages 1 and 2, and stage 3 up to the first cut of the sheet: `docs/history/handover-the-move-2026-12-30-fourth.md` and the steps themselves. Stage 2 closed on the full walk of 29 December (run 52587241642 on `03caa9d`).
-- Stage 3, 26 of 35 moves, each with its reviewer's signature under "Tried" and its "Rows that stay" on its step: figures 1; Words 1 to 6; Counting 1 to 5 (the last: pull request 143, `f9a5d12`);
+- Stage 3, 25 of 35 moves Done (steps 30 to 52, 56 and 57), each with its reviewer's signature under "Tried" and its "Rows that stay" on its step: figures 1; Words 1 to 6; Counting 1 to 5 (the last: pull request 143, `f9a5d12`);
   the sheet's own rules (three cuts); the switchboard; who may see and change (pull request 174, `4a4a289`); Keeping 1 to 3 (pull requests 154 and 158; 161, 166 and 169; 173, `6f2edc4`); Reading a file 1 to 3 (pull requests 145; 150 and 152; 155 and 160, the last `7d331a8`); 
   Formulas 1 to 3 (the engine: pull request 139, `88e369b`; the last: pull request 146, `2914be0`, the first merge of the sixth coordinator).
   The parts: `packages/ground-figures`, `ground-words`, `ground-counting`, `ground-sheet`, `ground-switchboard`, `ground-formulas`, `ground-reading`, `ground-keeping`, `ground-access`, `ground-links`. Their notes: `docs/reference/notes/`.
@@ -40,15 +40,16 @@ The chain of sessions: the sixth is at depth 5 of 8, its workers at 6. A seventh
 
 ## Running
 
-`main` is at `19567ef` (pull request 178, the sixteenth merge of the sixth coordinator) and the papers after it. Pull request 180 is open and under review. Two workers and one reviewer run, each `claude-opus-5-6` at `xhigh`.
-Two workers run, each `claude-opus-5-6` at `xhigh`, each on ONE branch; both were told to take `main` at `c59d08e` in before they report.
+`main` is at `19567ef` (pull request 178, the last merged move) and the papers after it. Pull request 180 is open and under review; pull request 184, the second of step 53, is a draft. One worker builds, one waits for its reviewer's lines, and one reviewer runs, each `claude-opus-5-6` at `xhigh`.
+  The sixth coordinator's reminders are cancelled and no papers of its wait on a branch.
 The second move of Keeping is Done in three pull requests (161, 166, 169); the signatures in full: `docs/history/the-move-step-051-signatures.md`.
 
 The third move of Keeping is Done: pull request 173, merged on 2 January, 01:17 UTC as `6f2edc4`, signed on the step; `after` stays in `views/sheet.js`.
 
 - Step 53, the last move of Keeping, in THREE pull requests: brief `docs/briefs/053-keeping-move-4-of-4.md`. The first, 178 (row 2, the rules that join), merged on 2 January, 04:25 UTC as `19567ef`, signed for that part alone.
   The second, rows 5, 6 and 7 (`unsaved.js`, `leftas.js`, `dbopen.js`):
-  NEW worker `session_01R7sWUJAb9ZqwTjHGfpJzg3` since 04:25 UTC on `claude/step-53-keeping-move-4-of-4-2`; its plan was accepted at 04:32 UTC: row 6 moves now and changes the print of the code once (`90e512ae1f` to `81a52c7bfa`), so every dashboard works its kept answers out once more;
+  NEW worker `session_01R7sWUJAb9ZqwTjHGfpJzg3` since 04:25 UTC on `claude/step-53-keeping-move-4-of-4-2`, draft pull request 184;
+  its plan was accepted at 04:32 UTC: row 6 moves now and changes the print of the code once (`90e512ae1f` to `81a52c7bfa`), so every dashboard works its kept answers out once more;
   `leftas.js` is left out of a downloaded presentation if nothing there asks for it; row 7 moves with one new `cut` name. It stops before 6,358 KB. The third, rows 1, 3 and 4, by another NEW worker on `-3`.
 - Step 58, the first move of the cleaners, in TWO pull requests: brief `docs/briefs/058-the-cleaners-move-1-of-4.md`, branch `claude/step-58-the-cleaners-move-1-of-4`. The first makes `packages/ground-values` and moves rows 10, 6, 8 and 9; the second, rows 5 and 7, by a NEW worker.
   Rows 1 to 4 run on the server and stay whole. Row 10 changes the mark of the rules once, and so does the second part of Links: never both open at once; the cleaners go first.
@@ -60,9 +61,13 @@ Who may see and change is Done: pull request 174, merged on 2 January, 01:36 UTC
 
 ## What comes next
 
-- **Every new coordinator reads `docs/reference/how-the-move-goes.md` first**: "The owner's rules for the move" and "What every coordinator of the move does". Then "Project rules" in `CLAUDE.md`, and decisions 82 to 94 in `docs/decisions.md`.
+- **Every new coordinator reads `docs/reference/how-the-move-goes.md` first**: "The owner's rules for the move" and "What every coordinator of the move does". Then "Project rules" in `CLAUDE.md`, and decisions 82 to 100 in `docs/decisions.md`.
 - **How many workers at once** is the coordinator's to decide, up to five, whenever it is safe (decision 94): no move before the one it waits for is merged, no two workers in the same files. `CLAUDE.md` is not changed, for decision 89 neither: "Do not change anything in CLAUDE.md."
-- **After these three**: 53 waits for 52, 55 for 54, 58 (the cleaners) for 49 and 56. `node tools/plan.mjs --next`. A step is set to Building in the papers, and those merged, BEFORE its worker starts: the start lock reads `main`.
+- **What waits for what**: 55 for 54; 59 and 62 for 58; 60 and 61 after 59; the third part of 53 (rows 1, 3, 4; a NEW worker on `-3`) after its second is merged; 63 waits for 56 alone, which is Done: it may start once its brief is written and its rows are put right, and 64 after it.
+  `node tools/plan.mjs --next`.
+  A step is set to Building in the papers, and those merged, BEFORE its worker starts: the start lock reads `main`.
+- **Told to the owner before it merges** (the coordinators' page): that the cleaners' first part changes the mark of the rules once, and row 6 of the last move of Keeping the print of the code once. Both were told to him on 2 January (02:28 and 04:33 UTC); say it again in the "Merged:" message.
+- **No full walk has run on**: steps 49 to 52, 56, and the first parts of 53 and 54 (the walk of 1 January ran on `1c58899`, 21 moves in). The stage's own walk covers them.
 - **For the plan**: row 6 of step 79 still names `sketch.for-object-chart.js`, never made. No step has a row yet for: the rest of `pictures.js` (reads and draws a picture); what is left of `brand.js` for the shell (the company's names, words and colours, the object on the shared name);
   the 19 lines of `deckread.js` that make the reader (step 105 takes two of its three askers). Row 3 of step 107 and row 7 of step 58 were put right on 1 January (`brand.js` itself, today's lines).
 - **When a brief is written**: where a step's row names a file for another part's stretch (`*.for-*.js`) that was never made, the row is put right first, in the form `Take \`<the old file>\`: what is left of it, ...` (`node --test tools/move.test.mjs` holds the form).
@@ -124,7 +129,8 @@ Handed over by `session_01R7sWUM1cUyQGuyP3sUPacT`. What this page held before: `
 
 ### When is the slide lost in a private window mended (step 331)?
 
-In a private window, where the browser gives no database, a slide deleted in one tab and changed in the other is said to be kept, but it is gone, also after opening again. Work is lost. Rare; old, on `main` too. Asked on 2 January, 04:28 UTC, in words.
+In a private window, where the browser gives no database, a slide deleted in one tab and changed in the other is said to be kept, but it is gone, also after opening again. Work is lost. Rare; old, on `main` too.
+  Asked on 2 January, 04:28 UTC, in words and with the two buttons under the message; no selectable prompt was answered. Ask it as one when he next writes.
 
 - **At the end of stage 3, with step 327** (recommended). For: work is lost, so it should not wait for weeks. Against: one more small mend before the stage's walk; the product changes during the move.
 - **After the whole move**. For: your rule for faults found on the way. Against: the loss stays possible for weeks.
