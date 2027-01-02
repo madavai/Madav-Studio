@@ -1,6 +1,6 @@
 # 63. The door for actions: what exists: move 1 of 2
 
-- State: Building
+- State: Done
 - When: Next
 - Agreed: 29 December 2026, "yes"
 - Stage: 3. The ground is drawn out
@@ -64,6 +64,12 @@ One small move: the rows of the list are taken from the copy and put at their ne
 
 None.
 
+### Rows that stay (2 January 2027: none for the work on checks; the reason read by the reviewer)
+
+- Row 2 (`shell/shared.js`), in part: `trails`, `TR_KEY`, `TR_MAX`, the small store, the way of two tabs, `trailDrop` and what waits to be sent: the whole shell reads them, or they run as the script loads.
+  And `wrote`, whole, with its three rules inside it (160 letters, one line a minute, the new line's form): it is the page's own act from first line to last,
+  and taken out now the same lines would be cut twice and each nudge would count one call more. With step 145, which takes the rest of `shell/shared.js`.
+
 ### Turned down, and why
 
 None.
@@ -78,4 +84,10 @@ None.
 
 ## Tried
 
-None.
+- 2 January 2027, the reviewer of pull request 189 (`session_01R7sWUNnJqaRX2okLpzoR4R`), who did not build it: **step 63 signed**, row 1 whole, row 2 in part, on `78a328a`; merged as `a8d5aef`.
+  Built fresh beside `main`: four built files differ (the page, `sw.js`, `shell-app`, `shell-icons`), every other one the same byte for byte; the mark of the rules and the print of the code are `main`'s; 119 script files; a nudge 29,773 and its Undo 28,388 on both.
+  Row 1, from the two built scripts: 20,000 packed texts, whole and broken, none differs; all 2,181 icons drawn alike, with the browser's reader and without. A downloaded presentation with the icons read and not yet read,
+  each opened with and without `DecompressionStream`: the same icons; 1,745 bytes more. The downloaded dashboard is the same byte for byte.
+  Row 2: 18,000 stories and 180,000 marks, also outside ASCII, none differs; in the browser 19 cases, four pairs of tabs of two builds and the artifact's file: the same `portal.trail` letter by letter and the same rows in Settings.
+  46 faults laid in, each seen by the part's tests. Ten lines in nine older checks, all "check behind"; none holds less with them. `test_budgets` 12 of 12; 146 old check programs on both builds, 5,906 right answers each.
+  Not tried: a real sign-in, store or host; another browser; a real phone; the trail's Excel file; the full walk.

@@ -2,7 +2,7 @@
 
 - Kind: Guide
 
-95 rows of 24 steps stayed in the old folder. The list is made from the steps, never typed. A row leaves it when it has moved.
+96 rows of 25 steps stayed in the old folder. The list is made from the steps, never typed. A row leaves it when it has moved.
 
 ## The list
 
@@ -103,3 +103,4 @@
 | **58.** The cleaners: move 1 of 4 | **Row 10** | Holding stays with the sheet for good; the two ask each other. No step takes it. Row 6 leaves nothing; what is left of `board.js` goes with step 85. | Not written on the step yet. |
 | **58.** The cleaners: move 1 of 4 | **Row 5**, one of rows 5 and 7: whole for now | The second pull request. | Not written on the step yet. |
 | **58.** The cleaners: move 1 of 4 | **Row 7**, one of rows 5 and 7: whole for now | The second pull request. | Not written on the step yet. |
+| **63.** The door for actions: what exists: move 1 of 2 | **Row 2** (`shell/shared.js`), in part | `trails`, `TR_KEY`, `TR_MAX`, the small store, the way of two tabs, `trailDrop` and what waits to be sent: the whole shell reads them, or they run as the script loads. And `wrote`, whole, with its three rules inside it (160 letters, one line a minute, the new line's form): it is the page's own act from first line to last, and taken out now the same lines would be cut twice and each nudge would count one call more. | With step 145, which takes the rest of `shell/shared.js`. |
