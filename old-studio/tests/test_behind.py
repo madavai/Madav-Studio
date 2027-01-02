@@ -49,7 +49,7 @@ class Behind(unittest.TestCase):
     def test_a_dashboard_being_edited_is_drawn_by_its_screen(self):
         sheet, head, hand = read("views", "sheet.js"), read("editor", "head.js"), read("views", "lib", "widgets", "hand.js")
         self.assertIn("if (!ed || !ed.draws || !ed.draws(drawn)) drawn();", sheet, "every drawing of a dashboard asks its editing screen first")
-        self.assertIsNone(re.search(r"(?<!function )\bdrawn\(\)", sheet.replace("ed.draws(drawn)) drawn();", "") + read("..", "..", "packages", "ground-counting", "src", "sheet-joined-source.ts")), "and there is no way round it")
+        self.assertIsNone(re.search(r"(?<!function )\bdrawn\(\)", sheet.replace("ed.draws(drawn)) drawn();", "") + read("..", "..", "packages", "ground-counting", "src", "sheet-joined-source.ts") + read("views", "lib", "sheet-joined-source.js")), "and there is no way round it")
         self.assertIn("if (DASH) api.draws = dashDraws;", head)
         self.assertNotIn("A = D.api", head, "the screen asks the engine that stands now, never the one it opened with")
         for name in ("holds:", "stays:", "over:", "took:"):

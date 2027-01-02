@@ -311,7 +311,9 @@ Only what is new beside the two moves above. One row, 23 lines of `views/sheet.j
 ### Which old checks need what
 
 - **None turned red.** A check that walks over `templates/` reads the made script, and so sees the moved lines.
-- **Right, and holding less until the part's file is read beside step 40's**: `test_behind` 52, `test_dashreads` 209, `test_drive` 92, `test_pagetools` 16 and 25, `test_portal` 142, `check-figures` 41, and `check-judge` 375, which reads the folder `views/` and not `views/lib/`. Each was shown what it forbids, in the old lines, in the moved ones, and there with its line.
+- **Seven files have their lines since this pull request, in eight places. None was red: each was right and would have held less.** `test_behind` 52, `test_dashreads` 209, `test_drive` 92, `test_pagetools` 16 and 25, `test_portal` after 142, `check-figures` 41, and `check-judge` 375, which reads the folder `views/` and not `views/lib/`. The reviewer decided each, with the fault laid in.
+- **They read the made script, `views/lib/sheet-joined-source.js`, and not the part's file.** In TypeScript a call may carry a `!` (`P.data!(id)`, `L!.print!([v])`), and a text may stand in single quotes, so a check that looks for `drawn()`, `P.drop(` or `href: "` passes over it. In the made script the types are off and the quotes are one kind, as in the old lines.
+  The lines I proposed read the part's file and were blind to all four such forms; I had laid in the faults as the old script writes them. **Lay each fault in as this part's TypeScript would write it.** A later piece that joins the script is read there by itself.
 - `check-namesdoors` 75 names the made script itself and needs nothing. `check-divided` 139 cuts `linked` out as before.
 - `test_pictures` counts who asks the one opener of the database. This piece asks none, it asks the kept answers, and `test_core_engine` looks in every script for one opened by itself. So it needs no line.
 
