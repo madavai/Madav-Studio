@@ -54,7 +54,8 @@ The chain of sessions: the seventh is at depth 6 of 8, its workers at 7. The eig
 
 - **Every new coordinator reads `docs/reference/how-the-move-goes.md` first**: "The owner's rules for the move" and "What every coordinator of the move does". Then "Project rules" in `CLAUDE.md`, and decisions 82 to 100 in `docs/decisions.md`.
 - **How many workers at once** is the coordinator's to decide, up to five, whenever it is safe (decision 94): no move before the one it waits for is merged, no two workers in the same files. `CLAUDE.md` is not changed, for decision 89 neither: "Do not change anything in CLAUDE.md."
-- **What waits for what**: 55 is free since 54 is Done, but it changes the print of the code as row 5 of 59 does: it waits for that pull request, and needs its brief; 59 and 62 are being built; 60 and 61 after 59; the second and third parts of 59 after its first (never two workers in one part).
+- **What waits for what**: 55 is free since 54 is Done, but it changes the print of the code as row 5 of 59 does: it waits for that pull request;
+  its brief is written (`docs/briefs/055-links-move-2-of-2.md`), its rows stay as they are (both are cut by hand); 59 and 62 are being built; 60 and 61 after 59; the second and third parts of 59 after its first (never two workers in one part).
   `node tools/plan.mjs --next`. A step is set to Building in the papers, and those merged, BEFORE its worker starts: the start lock reads `main`.
 - **Told to the owner before it merges** (the coordinators' page): that the cleaners' first part changes the mark of the rules once, and row 6 of the last move of Keeping the print of the code once. Both were told to him on 2 January (02:28 and 04:33 UTC); say it again in the "Merged:" message.
 - **No full walk has run on**: steps 49 to 52, 56, 54, 58, 63, and what is merged of 53 (the walk of 1 January ran on `1c58899`, 21 moves in). The stage's own walk covers them.
