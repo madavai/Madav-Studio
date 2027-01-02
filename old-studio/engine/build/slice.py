@@ -164,6 +164,7 @@ REFUSED = (
     "drive.js",
     "history.js",
     "keeping-app-alone.js",            # what the app alone keeps on this device: the talk, the basket, icons of one's own, ideas looked at
+    "assist-cleaner-description.js",
     "assist.js",                       # the assistant
     "assistant.json",
     "ideabox.js",

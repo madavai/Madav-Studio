@@ -1,6 +1,6 @@
 # Notes from "The cleaners" (step 58)
 
-For whoever moves the next cleaner: rows 5 and 7 of this step (its second pull request), and steps 59 to 61. Only what is new beside the notes of the moves before it; `ground-sheet.md` is read first.
+For whoever moves the next cleaner: steps 59 to 61. Its second pull request (rows 5 and 7) stands at the end. Only what is new beside the notes of the moves before it; `ground-sheet.md` is read first.
 
 ## Move 1 of 4 (step 58), its first pull request: rows 10, 6, 8 and 9
 
@@ -60,3 +60,63 @@ For whoever moves the next cleaner: rows 5 and 7 of this step (its second pull r
 
 About two hours and a quarter in one session, 2 January 2027, by its clock. The cut was made and measured in a copy while the plan was written, so the four rows stood, pushed, a few minutes after the word to cut, and the tests a quarter of an hour later. The rest was waiting: two rounds of 173 old programs, three at once, and three that want the machine alone.
 What would have been quicker: one search at a time beside a round. Five things at once on four processors made each of them slow.
+
+## Move 1 of 4 (step 58), its second pull request: rows 5 and 7, the two doors from outside
+
+Only what is new beside the first one above.
+
+### What moved, and what stays
+
+| Row | Moved | Stays in the old folder, and why | Goes with |
+|---|---|---|---|
+| **5**, `assist.js`, a description cleaned | By hand, whole (`descriptionCleaner`), with the words that say what a description makes: they speak of what the cleaner lets through, by its own lists | `coarse`, one line of the page | Steps 62 and 115, the rest of `assist.js` |
+| **7**, `brand.js`, a drawing cleaned | By hand (`drawingsCleaner`): the emblem's rule, the rule of a kept drawing, the rule of a design theme's files | `isObj`: the only two that ask it, `siteFoot` and the kept rule of Admin Control, stay, and the cleaner of drawings asks it nowhere; and the three `keptRules` lines, which ask the page | No step yet: the company's names, words and colours that need the page |
+
+- Row 7 joined `brand-names-words-colours.js`. Row 5 has a made script of its own in the tag `shell-assist`: one name that begins with `cut`, no script file, no thin line. 1.9 KB more before the first screen. Neither mark changes, and no downloaded file.
+- `keeping-app-alone.js` could carry row 5 and save 1.6 KB; another move had it in hand.
+
+### One text in two places, once one of them has types
+
+- **The two marks stay round the rule, and the types are written so that one pattern takes them off**: eight type names, no `!`, no `as`, nothing after a `=`. The rest is the store's text letter for letter, notes and order too. So an old promise of "one text" holds as it stood, and needs no reader of TypeScript.
+- **A type the pattern does not know stays in the text**, and the texts are then not the same: it is never passed over.
+- Three checks hold it, and each was shown a fault on either side: `test_doors.py`, `check-store.mjs` (whose corpus now runs on the made script, which is what the page runs) and the part's own test.
+- The line of the first mark is left out of the comparison: here it says where the other text is.
+- Step 148 can bring the store's rule in from this part. Then there is one text, and the three go.
+
+### What the next one has to know
+
+- **Look at the name you take the set into**: `assist.js` has a `READS` of its own further down, a sentence. A second `var` of one name would have replaced it without a word. `grep -c "\bNAME\b"` first.
+- **A count two moves raised by one each is joined by git without a word, one too few** (`where-every-file-goes.md`, "Files that go to a part"). The rows were told as a conflict, that count was not.
+- **A break that never ends is no question kept**: the program that chose the questions passed over each break that loops, so nothing kept reached those lines. They were found by running every break against the tests as written. Write the question by hand (here: a quote that is never closed).
+- **What a cleaner remembers is tested by what it reads**: count the asks of `String.prototype.indexOf` the second time. And let the cleaned text differ from the given one, or a memory kept under the wrong one of the two looks right.
+
+### Two old faults, carried, and one in the lists
+
+- **Every list of the emblem's rule is a plain object, so it knows `constructor` and `__proto__`**: an attribute of either name stops the reading with an error, here and in the store; an element `constructor` comes out as the words `function Object() { [native code] }`, with its attributes cleaned.
+  Nothing that acts was seen to come through: 49,534 cleaned drawings, 22,453 of them with that element, were read by a real browser. A test holds both, and mends with both texts.
+- **A column named "constructor" is called "constructor 2"** in a described dashboard, for the same reason.
+
+### How it was proved
+
+- Types off, by one printer: row 7, 20 of 20 statements the very same; row 5, 28 of 29: the other is `isNum`, whose three signs of money are written by number.
+- Old and new beside each other, the new ones as the page has them: 2,000,000 made-up questions, half of them frozen, and none differs. A fault laid in first was seen.
+- 3,623 breaks against the tests as they are written: 3,461 are seen, 42 never end, and the 120 others were read one by one and change no answer. Each of the 30 functions emptied once turns the tests red.
+- **A list of names is broken name by name, whatever its length.** My program took a text apart only when it was longer than 90 letters, so two short lists, 13 names, counted as one text each.
+  The reviewer found seven of those names that no kept question missed; four of them the comparison with the store would still see, three stand outside its marks.
+  Nor did any question see a handler let in on both sides, for every handler in the corpus had a value with brackets, and that is refused for its value, not for its name.
+  Now the lists stand written out in the test. Each of the 131 names taken off, and each of 97 names that act or belong elsewhere put on, turns it red. Give a name that may not pass a value that may.
+- **In a browser, one address and one set of stores**, in all four orders: twelve descriptions given (between fences, with curly quotes, with commas too many, too wide, too long), a presentation, a dashboard and a tile drawn, a record from outside cleaned.
+
+### Which old checks need what
+
+| It loads or reads | It needs |
+|---|---|
+| `assist.js` by itself (`check-assist.mjs`, twice) | `assist-cleaner-description.js` before it |
+| The emblem's rule in the text of `brand.js` (`test_doors.py`, `check-store.mjs`) | The part's file with its types taken off; the corpus runs on the made script |
+| `function loose(` in the text of `assist.js` (`test_canvas.py`) | The part's file beside it |
+| "dtc-draw", an old name (`oldnames_allowed.json`) | The two new homes |
+
+- **Right, and holding less**, each shown the fault three times: `test_assist.py` 114, `test_away.py` 62, `test_brand.py` 101, `test_canvas.py` 41, `test_doors.py` 52, `test_menu.py` 70, `test_slice.py` 48, `test_theme.py` 190. `test_filefoot` 71 and `test_opendeck` 36 read the made script and are whole.
+- **A check that looks for two words on one line is not whole because the made script is in its text** (`test_brand` 101): the builder writes two statements of one line on two. My own fault had both words in one statement, and so proved nothing. The reviewer laid in the other form.
+- **Whether the old file takes the rule at all is held by the whole statement** that takes it (`test_doors` 55): a part of it, ` clean = DRAWS.clean,`, would also be there over a set of one's own.
+- **How they were found**: every opening of the two old files noted (`sys.addaudithook`, each start of a program skipped), then each reader looked at by eye. A search for the file's name had found the same ones, and would not have said that there are no others.

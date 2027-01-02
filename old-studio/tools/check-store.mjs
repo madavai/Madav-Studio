@@ -310,9 +310,9 @@ check(JSON.stringify(company({ names: "x", colours: [], logo: { src: "https://el
   // S2: the emblem's rule. The store's and the page's are one text, and give one answer on every drawing
   const cut = (file, pad) => { const t = fs.readFileSync(new URL(file, import.meta.url), "utf8"), a = t.indexOf("// ---- the emblem's rule: begin"), b = t.indexOf("// ---- the emblem's rule: end ----");
     return a < 0 || b < 0 ? "" : t.slice(a, b).split("\n").map((l) => (l.indexOf(pad) === 0 ? l.slice(pad.length) : l)).join("\n"); };
-  const inStore = cut("../functions/api/store.js", ""), inPage = cut("../templates/brand.js", "  ");
-  check(inStore.length > 2000 && inStore === inPage, "the emblem's rule is one text in the store and in the page");
-  const box = {}; vm.runInNewContext(inPage + "\nthis.emClean = emClean;", box); const page = box.emClean;
+  const inStore = cut("../functions/api/store.js", ""), inPage = cut("../../packages/ground-values/src/brand-cleaner-drawings.ts", "  ").replace(/\??: (?:string|number|Raw|Names|Marks|Tag|Rule|Attr)(?:\[\])?(?: \| null)?(?= = |[,;)]| \{)/g, "");
+  check(inStore.length > 2000 && inStore.slice(inStore.indexOf("\n")) === inPage.slice(inPage.indexOf("\n")), "the emblem's rule is one text in the store and in the page");
+  const box = {}; vm.runInNewContext(fs.readFileSync(new URL("../templates/brand-names-words-colours.js", import.meta.url), "utf8"), box); const page = box.PORTAL.cutBrandNamesWordsColours.drawingsCleaner().clean;
   const ON = "on" + "load", JS = "java" + "script:", hostile = [
     '<svg ' + ON + '="x()"><circle r="1"/></svg>',                                            // a handler on the drawing
     '<svg><g\n' + ON + '=x()><circle r="1"/></g></svg>', '<svg><g/' + ON + '=x()><circle r="1"/></g></svg>',      // a handler with no space before it
