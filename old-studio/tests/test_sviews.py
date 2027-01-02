@@ -35,7 +35,7 @@ class SlideViews(unittest.TestCase):
         for k in ("SV.save(", "SV.apply("):
             self.assertIn(k, slide)
         self.assertNotIn("attn", slide)      # Needs attention left the code with step CL7 (observation 477)
-        self.assertIn('"portal.slide-views"', read("templates", "workspace.js"))
+        self.assertIn('"portal.slide-views"', read("templates", "keeping-app-alone.js"))
 
 
 if __name__ == "__main__":

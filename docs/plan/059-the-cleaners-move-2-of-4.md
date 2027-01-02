@@ -81,6 +81,14 @@ One small move: the rows of the list are taken from the copy and put at their ne
 
 None.
 
+### Rows that stay (2 January 2027, the first of three pull requests: none for the work on checks; the reason read by the reviewer)
+
+- Row 2 (`editor/hero.js`), in part: 11 of its 19 lines set or read the live state of the editing screen; the way back, `heroVals`, is in no row and stays with them, so the two halves meet again. With step 119, which takes the rest of `hero.js`.
+- What is left of `collect.js` goes with step 131; of `grid.js` with step 77. They are no rows.
+- What is left of `filters.js`, `handle.js`, `judge.js`, `masters.js` and `newer.js`, no rows either: only the lines that put the halves together, ask the page and hang the name. No step takes them yet:
+  `filters.js` with the later move of the filter tool, `handle.js` with the chart's forms, `judge.js`, `masters.js` and `newer.js` each with the step that builds its screen.
+- Rows 3 and 7, whole for now: the second and the third pull request.
+
 ### Turned down, and why
 
 None.
@@ -95,4 +103,10 @@ None.
 
 ## Tried
 
-None.
+- 2 January 2027, the reviewer of pull request 196 (`session_01R7sWUKY2mfYS981VoTjKoN`), who did not build it: **step 59 signed for rows 1, 2 (in part), 4, 5, 6, 8, 9 and 10**, on `5214256`; merged as `291c948`. Rows 3 and 7 are not in it: the step is Done only with them.
+  Old lines beside new, as the page has them: 841,374 made-up questions, hostile and broken, none differs; 11 faults laid in were all seen. Cleaned twice, a thing stays as it is. 850 breaks: the part's tests see 794, of the 56 others 55 change no answer.
+  Two builds in turn at one address, both orders: filters on a data source's table and on a dashboard, marks dragged, plans kept by one and opened by the other, the band's ground, pastes into a sheet, the basket: the same words and records, no script error.
+  Row 5 changes the print of the code once, `81a52c7bfa` to `1a8281d1cc`: the largest dashboard opened six times in turn, each build works out 365 answers once and then finds them; neither takes the other's; the same 2,653 words; nothing is said to the person.
+  A downloaded dashboard 147 bytes more, a presentation 2,102; both opened and worked. Six blocks of the walk green. 6,364.60 KB before the first screen; 119 script files, 92 `cut` names; a nudge 29,773, Undo 28,388, a scroll 83,392; the mark of the rules is `main`'s.
+  Older checks: 29 files, all "check behind", six lines the reviewer's own; none holds less with them. A word in a NOTE of a part's file is also missed by `test_sendto`, `test_doors` and, for the band's lines, `test_frame`.
+  The old faults shown are steps 344 and 345. Not tried: the full walk; the pressed points; marks on a slide by two builds in turn; a backup restored; `judge`, `masters` and `newer` outside Node, for no page reads them.

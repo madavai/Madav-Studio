@@ -4,7 +4,7 @@
 //   node tools/check-workspace.mjs
 import fs from "node:fs"; import path from "node:path"; import vm from "node:vm"; import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
-const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), ".."), SRC = fs.readFileSync(path.join(ROOT, "templates", "workspace.js"), "utf8");
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), ".."), SRC = ["keeping-app-alone.js", "workspace.js"].map((f) => fs.readFileSync(path.join(ROOT, "templates", f), "utf8")).join("\n;\n");
 const script = (name) => execFileSync(process.env.PYTHON || "python3", ["-m", "engine.parts", name], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 27 });   // a template by the one rule (engine/parts.py): the large scripts are folders of parts
 let bad = 0; const check = (ok, name, extra) => { if (!ok) bad++; console.log((ok ? "  ok    " : "  FAIL  ") + name + (extra ? "  (" + extra + ")" : "")); };
 function world(local, sx, records, file) {

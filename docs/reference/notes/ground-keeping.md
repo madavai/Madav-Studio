@@ -426,3 +426,54 @@ Four files have their lines since this pull request. Two were red, two were righ
 An hour and a half in one session, 2 January 2027, by the clock of its commits. The cut was made and measured in a copy outside the project while the plan was being written, so it stood in the branch, pushed, with its tests, about twenty-five minutes after the plan was sent. The browser took half an hour.
 The rest was the round of the 180 old check programs, both builds side by side (half an hour), and `test_budgets` (10 minutes a build).
 **The three programs that need the machine alone need it alone across both builds too**: `check-totalacts.mjs` ran on both at once, the machine ran out of memory, and the one it stopped looked like a fault of the move.
+
+## Move 4 of 4 (step 53), its third pull request: rows 1, 3 and 4
+
+Only what is new beside the moves above. Everything a person keeps as one document (`workspace.js`), earlier versions (`versions.js`), a person's own work carried to their other device (`shell/mine.js`).
+
+### What moved, and what stays
+
+| Row | Moved, by hand | Stays in the old folder, and why | Goes with |
+|---|---|---|---|
+| **1**, `workspace.js` | `workspaceDocument` (`src/workspace-one-document.ts`): the names of the document and of this device, the head's cleaner, the document written and read, a document from someone else cleaned, pieces and their mark, what `add` joins. `documentsPutAway` (`src/workspace-documents-put-away.ts`): the shelf, whole | The head and who sets it, the seam on the browser's `Storage.prototype`, `local`, `records`, `rules`, and `read`, `give`, `write`, `add` in their order: they hear the browser, write its store and set what the page reads | Step 145, whose `shell/archive.js` is the last that asks. The folders (lines 53-165 today): 143. Unused sources (lines 171-219): 134 |
+| **3**, `versions.js` | `earlierVersions` (`src/versions-earlier-kept.ts`): every rule and the whole keeping | The lines that make the versions and hang them, and the seven that hand on to step 39's made script: they are handed the page, its clock and its store. And what a save did, as values and in words (`made`, `said`, lines 29-47): another part's | Step 136, whose `shell/versions.js` is the last that asks; before it step 102 takes what a save did |
+| **4**, `shell/mine.js` | `ownWorkCarried` (`src/mine-own-work-carried.ts`): what is remembered, which typed sources go along, whether a kind is sent, taken or left, two sentences | Every call of the store, the waiting, the running state, `MINE` | Step 145, with the sending of `shell/shared.js`. The dashboards with `mdSteady` (lines 27-148): 137 |
+
+- No new script file, name that begins with `cut` or thin line. Row 1 joined `keeping-app-alone.js`, row 3 `versions-rows-columns-two.js`, row 4 `shell-keeping-rules.js`. 1.7 KB more before the first screen. Row 3 is read after it and costs nothing there.
+- The program refused all three ("is cut out of it first"): cut by hand, then `node tools/bridge.mjs --write` once, and `python3 -m engine.doors --write shell/mine.js`.
+
+### What the next one has to know
+
+- **`LOCAL` is asked at every writing of the small store, so at every nudge of a slide.** The seam has the part's very function (`LOCAL = KD.LOCAL`). A wrap there is a call more at each nudge.
+- **`write` was not touched by a letter**, and a test of the bridge holds its order: cleaned, the records, the small store emptied and written, the other tabs told, the head.
+- **Who adds a name to the document adds it in the part** (`PARTS`), and a line of `tabWay` in `shell/slides.js`. What is this device's alone: `ONLY`, there too.
+- **`mineOne` is the one place with new wording.** It asks the part what to do (`turn`), makes the same calls at the same waiting points, and asks what to remember (`holds`). When the sending moves, the two can be one function again.
+- **A time of nothing is two things**: `Date.parse(null)` is no number, `+new Date(null)` is 1970. So the versions are handed both (`read`, `time`).
+- **`before` and `dayOf` are one question with a number of days back** (`day`): the page's calendar counts them, over a month's end and a change of the clocks too.
+- `walkdash.js`, the helper that lays the walk's own dashboard, loads `workspace.js` by itself. 26 files use it, `test_budgets` and the count of a nudge too. Without its one line they all stop.
+- Strict changes nothing: `workspace.js` and `versions.js` were strict. `shell/mine.js` was not, and its piece writes only into what it made.
+- On `main` too: a bare word in a backup (no JSON, no `<`) is kept without its reader's rule being asked. Nothing comes of it: the readers clean again as they read.
+
+### How it was proved
+
+- Types off, by a program: 21 functions of row 1 and 18 of row 3 are the very same words. The others differ by what is handed in.
+- The three whole files beside `main`'s, every asking written down: 96,505 stories of the workspace, 37,783 of versions over the part's own store (a save whose act fails among them), 118,213 of the carrying, each call with the turn it came at. 74,534 questions to the functions by themselves. None differs, and the faults laid in were seen.
+- **Count what the stories reach.** Three levels deep, 65 levels deep and a thing inside the shelf were reached only when acts were written for them.
+- 142 kept questions chosen by 1,918 breaks. Four were found by reading what nothing saw and by trying my own claims: a save that adds exactly one part, one that takes one away, a source kept before marks, a save where only the summary is new.
+- **A test runner that is stopped leaves its endless file running, and that one takes all the memory.** Start it in a group of its own and stop the group (`detached`, `process.kill(-pid)`).
+- In one browser, both builds behind one address, all four orders: a backup, two older kinds, a document from someone else, added beside and given piece by piece; 120,000 rows saved four times, two saves that fail half-way; the marks of 13 pieces on two devices.
+- **Wait for the first visit's second load** (`portal.example` is there, and then two seconds): a story that does not wait differs from itself, and it looks like the move.
+- The old program `check-objects.mjs`, copied with the files of two builds by turns, carries a person's work between devices by the store's own rules.
+
+### Which old checks need what
+
+- **Who runs `workspace.js` by itself needs `keeping-app-alone.js` before it**: the helper `walkdash.js`, `check-workspace.mjs`.
+- **Who looks for a name of the document or of this device reads `keeping-app-alone.js`**: `check-core.mjs`, `test_canvas`, `test_drive`, `test_objects`, `test_site`, `test_sviews`, `test_watch`, `test_workspace`. The rule for older names is read in the part's file, and `oldnames_allowed.json` names both.
+- **One was green and held nothing**: `test_twotabs.py` line 29 reads the names of the document out of a file, found none, and so found no fault. A list read out of a text is asked first whether it is empty.
+- The three programs of the versions load `versions-rows-columns-two.js` already and needed nothing.
+- The listener must not give its own names two underscores: inside a class Python rewrites them, every test stops, and the list looks clean.
+
+### The time it took
+
+2 January 2027, by the clock. The plan was sent with the cut measured in a copy a quarter of an hour after the session began, and the cut stood in the branch ten minutes later. The stories and the kept tests took half an hour, the browser another.
+The rest was the round of the old programs on both builds. What would have been quicker: fewer things at once. At a load of fifteen on four processors every one of them took three times as long.

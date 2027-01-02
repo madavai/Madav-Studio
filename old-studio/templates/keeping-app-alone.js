@@ -1181,8 +1181,607 @@
     };
   }
 
+  // packages/ground-keeping/src/workspace-documents-put-away.ts
+  function documentsPutAway(ask) {
+    var FILE = ask.file, text = ask.text, PLACED = ask.placed;
+    var SHELF = "portal.shelf", DAYS = 7, DAYS_OF = { source: 30 }, DAY = 864e5;
+    function shelfClean(v) {
+      v = v && typeof v === "object" && !Array.isArray(v) ? v : {};
+      var seen = {};
+      function list(a) {
+        return (Array.isArray(a) ? a : []).filter(function(x) {
+          return x && typeof x === "object" && PLACED.test(String(x.key)) && !seen[x.key] && x.doc && typeof x.doc === "object" && !Array.isArray(x.doc) && (seen[x.key] = 1);
+        }).map(function(x) {
+          var t = ask.read(x.when), n = Math.floor(+x.days);
+          return Object.assign({ key: String(x.key), kind: text(x.kind, 24), name: text(x.name, 120), note: text(x.note, 120), when: ask.written(isNaN(t) ? ask.now() : t), doc: x.doc }, n > 0 && n <= 365 ? { days: n } : null);
+        });
+      }
+      return { v: 1, archived: list(v.archived), deleted: list(v.deleted) };
+    }
+    function shelfDays(e) {
+      e = e || {};
+      return e.days || DAYS_OF[e.kind] || DAYS;
+    }
+    function kept() {
+      var t;
+      try {
+        t = ask.small().getItem(SHELF);
+      } catch (e) {
+        t = null;
+      }
+      try {
+        return JSON.parse(t);
+      } catch (e) {
+        return null;
+      }
+    }
+    var shelf = {
+      days: DAYS,
+      daysOf: function(kind) {
+        return shelfDays({ kind: kind });
+      },
+      term: shelfDays,
+      read: function() {
+        return shelfClean(FILE ? null : kept());
+      },
+      // kept whole, or not at all: false when the browser refuses it (no room); an empty shelf leaves nothing behind
+      keep: function(s) {
+        if (FILE) return false;
+        s = shelfClean(s);
+        try {
+          if (s.archived.length || s.deleted.length) ask.small().setItem(SHELF, JSON.stringify(s));
+          else ask.small().removeItem(SHELF);
+          return true;
+        } catch (e) {
+          return false;
+        }
+      },
+      // how many days a deleted document still has (a day begun counts), by the clock handed in
+      left: function(e, now) {
+        var t = ask.read((e || {}).when);
+        return isNaN(t) ? 0 : Math.max(0, Math.ceil((t + shelfDays(e) * DAY - (now == null ? ask.now() : +now)) / DAY));
+      },
+      // what is past its seven days is removed: -> the entries that went (their kind then drops what a file kept for them)
+      sweep: function(now) {
+        var s = shelf.read(), t = now == null ? ask.now() : +now, gone = s.deleted.filter(function(e) {
+          return ask.read(e.when) + shelfDays(e) * DAY <= t;
+        });
+        if (!gone.length) return [];
+        s.deleted = s.deleted.filter(function(e) {
+          return gone.indexOf(e) < 0;
+        });
+        return shelf.keep(s) ? gone : [];
+      }
+    };
+    return shelf;
+  }
+
+  // packages/ground-keeping/src/workspace-one-document.ts
+  function workspaceDocument(ask) {
+    var V = 1, KEY = "portal.workspace", KIND = "portal.workspace", OWN = /^(portal\.|portal-)/;
+    var PARTS = [
+      ["company", "portal.company"],
+      ["admin", "portal.admin"],
+      ["site", "portal.site"],
+      ["themes", "portal.themes"],
+      ["pages", "portal.pages"],
+      ["slides", "portal.slides"],
+      ["canvas", "portal.canvas"],
+      ["layouts", "portal.slide-layouts"],
+      ["decks", "portal.decks"],
+      ["shelf", "portal.shelf"],
+      ["templates", "portal.templates"],
+      ["conversations", "portal.assist"],
+      ["arrangements", "portal.widgets"],
+      ["measures", "portal.measures"],
+      ["filters", "portal.saved-filters"],
+      ["bookmarks", "portal.bookmarks"],
+      ["labels", "portal-labels"],
+      ["show", "portal.show"],
+      ["notes", "portal.notes"],
+      ["story", "portal.story"],
+      ["actions", "portal.actions"],
+      ["activity", "portal.trail"],
+      ["slideviews", "portal.slide-views"],
+      ["settings.text", "portal-prefs"],
+      ["settings.face", "portal-theme"],
+      ["settings.language", "portal.lang"]
+    ];
+    var LOCAL = function(k) {
+      return !!ONLY[k] || /-by$/.test(k);
+    }, ONLY = {
+      // (`<name>-by`: what the tabs of this browser say to each other of a name, `join.ts`)
+      "portal-normal": 1,
+      "portal.file-notes": 1,
+      "portal-whole": 1,
+      "portal.apart": 1,
+      "portal.workspace": 1,
+      "portal.bm-go": 1,
+      "portal.wall": 1,
+      "portal.presenter": 1,
+      "portal.recent": 1,
+      "portal.tpl-company": 1,
+      "portal.editor": 1,
+      "portal.icon-last": 1,
+      "portal.panel": 1,
+      "portal.quick": 1,
+      "portal.sums": 1,
+      "portal.offers": 1,
+      "portal.colour-last": 1,
+      "portal.dividers": 1,
+      "portal.watch": 1,
+      "portal.drive-keep": 1,
+      "portal.mine": 1,
+      "portal.canvas-db": 1,
+      "portal.canvas-new": 1,
+      "portal.saveas-said": 1,
+      "portal.unsaved": 1,
+      "portal.bringing": 1,
+      "portal.left": 1
+    };
+    var PLACED = /^(slide-[a-z0-9]{1,40}|deck-[a-z0-9]{1,40}|page-[a-z0-9]{1,40}|data-[a-z0-9]{1,40})$/, MADE = /^(data|dashboard|presentation)$/, OWN_MAX = 48;
+    function parse(t, d) {
+      try {
+        var v = JSON.parse(t);
+        return v == null ? d : v;
+      } catch (e) {
+        return d;
+      }
+    }
+    function id6() {
+      var s = "";
+      while (s.length < 8) s += ask.chance().toString(36).slice(2);
+      return s.slice(0, 8).replace(/[^a-z0-9]/g, "a");
+    }
+    function text(v, n) {
+      return String(v == null ? "" : v).replace(/[\u0000-\u001f<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, n);
+    }
+    function ids(a, n) {
+      var seen = {};
+      return (Array.isArray(a) ? a : []).map(String).filter(function(x) {
+        return /^[a-z0-9][a-z0-9-]{0,39}$/.test(x) && !seen[x] && (seen[x] = 1);
+      }).slice(0, n);
+    }
+    function sound(h) {
+      h = h && typeof h === "object" && !Array.isArray(h) ? h : {};
+      var s = h.sections && typeof h.sections === "object" ? h.sections : {}, seen = {}, place = {};
+      var own = (Array.isArray(s.own) ? s.own : []).filter(function(o) {
+        return o && /^sec-[a-z0-9]{4,12}$/.test(String(o.id)) && !seen[o.id] && (seen[o.id] = 1);
+      }).slice(0, OWN_MAX).map(function(o) {
+        var r = { id: String(o.id), name: text(o.name, 60) || "New section", ask: text(o.ask, 160) }, c = String(o.c || "");
+        if (/^#[0-9a-fA-F]{6}$/.test(c)) r.c = c.toUpperCase();
+        if (/^sec-[a-z0-9]{4,12}$/.test(String(o["in"] || ""))) r["in"] = String(o["in"]);
+        if (MADE.test(String(o.k || ""))) r.k = String(o.k);
+        return r;
+      });
+      var have = {};
+      own.forEach(function(o) {
+        have[o.id] = o;
+      });
+      own.forEach(function(o) {
+        if (!o["in"]) return;
+        var at = o["in"], n = 0, seen2 = {};
+        seen2[o.id] = 1;
+        while (at) {
+          if (!have[at] || seen2[at] || ++n > 6) {
+            delete o["in"];
+            return;
+          }
+          seen2[at] = 1;
+          at = have[at]["in"];
+        }
+      });
+      Object.keys(s.place && typeof s.place === "object" ? s.place : {}).slice(0, 400).forEach(function(k) {
+        var to = String(s.place[k]);
+        if (PLACED.test(k) && /^[a-z0-9][a-z0-9-]{0,39}$/.test(to)) place[k] = to;
+      });
+      var file = {};
+      Object.keys(s.file && typeof s.file === "object" && !Array.isArray(s.file) ? s.file : {}).slice(0, 400).forEach(function(k) {
+        var to = String(s.file[k]);
+        if (PLACED.test(k) && (to === "none" || /^sec-[a-z0-9]{4,12}$/.test(to))) file[k] = to;
+      });
+      var out = { order: ids(s.order, 60), own: own, hidden: [], place: place };
+      if (Object.keys(file).length) out.file = file;
+      if (s.fv === 1) out.fv = 1;
+      return {
+        v: V,
+        id: typeof h.id === "string" && h.id !== "undefined" && /^[a-z0-9]{6,16}$/.test(h.id) ? h.id : id6(),
+        name: text(h.name, 80),
+        made: typeof h.made === "string" ? h.made.slice(0, 30) : ask.written(),
+        changed: typeof h.changed === "string" ? h.changed.slice(0, 30) : "",
+        sections: out
+      };
+    }
+    function val(t) {
+      var v = parse(t, void 0);
+      return v === void 0 || typeof v === "number" || typeof v === "boolean" ? t : v;
+    }
+    function raw(v) {
+      return typeof v === "string" ? v : JSON.stringify(v);
+    }
+    function isFile(k) {
+      return k === "company" || k.indexOf("company|") === 0 || /^theme:[a-z0-9]{1,40}$/.test(k) || /^tpl:[a-z0-9-]{1,60}$/.test(k) || /^deckend:(cover|closing)-[a-z0-9]{4,12}$/.test(k);
+    }
+    function doc(loc, kept, head) {
+      var d = {
+        kind: KIND,
+        v: V,
+        id: head.id,
+        name: head.name,
+        made: head.made,
+        changed: head.changed,
+        when: ask.written(),
+        app: ask.product(),
+        sections: JSON.parse(JSON.stringify(head.sections)),
+        settings: {},
+        datasets: {},
+        files: {},
+        more: {}
+      }, used = {};
+      PARTS.forEach(function(p) {
+        if (loc[p[1]] == null) return;
+        used[p[1]] = 1;
+        var at = p[0].split(".");
+        if (at.length === 2) d[at[0]][at[1]] = val(loc[p[1]]);
+        else d[p[0]] = val(loc[p[1]]);
+      });
+      Object.keys(loc).sort().forEach(function(k) {
+        if (!used[k]) d.more[k] = loc[k];
+      });
+      Object.keys(kept || {}).sort().forEach(function(k) {
+        (isFile(k) ? d.files : d.datasets)[k] = kept[k];
+      });
+      return d;
+    }
+    var nm = ask.renamed || function(k) {
+      return typeof k !== "string" || k.indexOf("dtc-") !== 0 ? k : k === "dtc-portal:flow" ? "portal.flow" : k.indexOf("dtc-portal:") === 0 ? "portal.edit:" + k.slice(11) : "portal." + k.slice(4);
+    };
+    function apart(d) {
+      if (!d || typeof d !== "object" || Array.isArray(d)) return null;
+      var loc = {}, kept = {};
+      if (d.kind === "portal.backup" || d.kind === "dtc-backup") {
+        if (!d.local || typeof d.local !== "object" || Array.isArray(d.local) || !d.kept || typeof d.kept !== "object" || Array.isArray(d.kept)) return null;
+        Object.keys(d.local).forEach(function(k) {
+          var n = nm(k);
+          if (OWN.test(n) && !LOCAL(n) && typeof d.local[k] === "string" && (loc[n] == null || k === n)) loc[n] = d.local[k];
+        });
+        return { local: loc, kept: d.kept, head: sound(parse(d.local[KEY] || d.local["dtc-workspace"], null)), when: d.when };
+      }
+      if (d.kind !== KIND && d.kind !== "dtc-workspace" || typeof d.v !== "number" || d.v > V) return null;
+      PARTS.forEach(function(p) {
+        var at = p[0].split("."), v = at.length === 2 ? (d[at[0]] || {})[at[1]] : d[p[0]];
+        if (v != null) loc[p[1]] = raw(v);
+      });
+      Object.keys(d.more && typeof d.more === "object" ? d.more : {}).forEach(function(k) {
+        var n = nm(k);
+        if (OWN.test(n) && !LOCAL(n) && typeof d.more[k] === "string" && loc[n] == null) loc[n] = d.more[k];
+      });
+      [d.datasets, d.files].forEach(function(g) {
+        Object.keys(g && typeof g === "object" && !Array.isArray(g) ? g : {}).forEach(function(k) {
+          kept[k] = g[k];
+        });
+      });
+      return { local: loc, kept: kept, head: sound({ id: d.id, name: d.name, made: d.made, changed: d.changed, sections: d.sections }), when: d.when };
+    }
+    var DEEP = 64, BAD_KEY = { "__proto__": 1, "constructor": 1, "prototype": 1 };
+    function bytes(v) {
+      return typeof ArrayBuffer !== "undefined" && (v instanceof ArrayBuffer || ArrayBuffer.isView(v)) || typeof Blob !== "undefined" && v instanceof Blob;
+    }
+    function plain(v, d, n) {
+      if (v === null || typeof v === "string" || typeof v === "boolean") return v;
+      if (typeof v === "number") {
+        if (isFinite(v)) return v;
+        n.out++;
+        return void 0;
+      }
+      if (typeof v !== "object") {
+        n.out++;
+        return void 0;
+      }
+      if (bytes(v)) return v;
+      if (d > DEEP) {
+        n.out++;
+        return void 0;
+      }
+      if (Array.isArray(v)) {
+        for (var i = 0; i < v.length; i++) {
+          var x = plain(v[i], d + 1, n);
+          v[i] = x === void 0 ? null : x;
+        }
+        return v;
+      }
+      Object.keys(v).forEach(function(k) {
+        if (BAD_KEY[k]) {
+          delete v[k];
+          n.out++;
+          return;
+        }
+        var y = plain(v[k], d + 1, n);
+        if (y === void 0) delete v[k];
+        else v[k] = y;
+      });
+      if (Object.prototype.hasOwnProperty.call(v, "__proto__")) {
+        delete v.__proto__;
+        n.out++;
+      }
+      return v;
+    }
+    function byRules(fns, v, n, name) {
+      for (var i = 0; fns && i < fns.length; i++) {
+        var w;
+        try {
+          w = fns[i](v, name);
+        } catch (e) {
+          w = void 0;
+        }
+        if (w === void 0) {
+          n.out++;
+          return void 0;
+        }
+        v = w;
+      }
+      return v;
+    }
+    function clean(a) {
+      if (!a || typeof a !== "object") return null;
+      var R = ask.rules(), n = { out: 0 }, loc = {}, kept = {}, L = a.local && typeof a.local === "object" ? a.local : {}, K = a.kept && typeof a.kept === "object" ? a.kept : {};
+      Object.keys(L).forEach(function(k) {
+        var t = L[k];
+        if (typeof t !== "string" || !OWN.test(k) || LOCAL(k)) {
+          n.out++;
+          return;
+        }
+        var v;
+        try {
+          v = JSON.parse(t);
+        } catch (e) {
+          if (t.indexOf("<") < 0) loc[k] = t;
+          else n.out++;
+          return;
+        }
+        if (typeof v === "string" && v.indexOf("<") >= 0) {
+          n.out++;
+          return;
+        }
+        if (v === null || typeof v !== "object") {
+          if (!R[k]) {
+            loc[k] = t;
+            return;
+          }
+        } else v = plain(v, 0, n);
+        if (v === void 0) return;
+        if (R[k]) {
+          v = byRules(R[k], v, n, k);
+          if (v === void 0) return;
+        }
+        loc[k] = JSON.stringify(v);
+      });
+      Object.keys(K).forEach(function(k) {
+        if (BAD_KEY[k]) {
+          n.out++;
+          return;
+        }
+        var r = plain(K[k], 0, n);
+        if (r === void 0) return;
+        r = byRules(R[isFile(k) ? "@files" : "@data"], r, n, k);
+        if (r !== void 0) kept[k] = r;
+      });
+      return { local: loc, kept: kept, head: sound(a.head), when: a.when, out: n.out };
+    }
+    function ofIds(k, ids2) {
+      k = String(k);
+      return ids2.some(function(i) {
+        return k === i || k.slice(-i.length - 1) === "-" + i || k.slice(-i.length - 1) === ":" + i;
+      });
+    }
+    function cut(v, ids2, depth, out) {
+      if (Array.isArray(v)) return v.filter(function(x) {
+        var i = x && typeof x === "object" && typeof x.id === "string" ? x.id : null;
+        if (i != null && ids2.indexOf(i) >= 0) {
+          out.push(x);
+          return false;
+        }
+        return true;
+      }).map(function(x) {
+        return depth < 1 && x && typeof x === "object" ? cut(x, ids2, depth + 1, out) : x;
+      });
+      if (!v || typeof v !== "object") return v;
+      var r = {};
+      Object.keys(v).forEach(function(k) {
+        if (ofIds(k, ids2)) {
+          var o = {};
+          o[k] = v[k];
+          out.push(o);
+        } else r[k] = depth < 1 && v[k] && typeof v[k] === "object" ? cut(v[k], ids2, depth + 1, out) : v[k];
+      });
+      return r;
+    }
+    function steady(v) {
+      return Array.isArray(v) ? "[" + v.map(steady).join(",") + "]" : v && typeof v === "object" ? "{" + Object.keys(v).sort().filter(function(k) {
+        return k !== "seen";
+      }).map(function(k) {
+        return JSON.stringify(k) + ":" + steady(v[k]);
+      }).join(",") + "}" : JSON.stringify(v === void 0 ? null : v);
+    }
+    function hash(t) {
+      var a = 3735928559, b = 1103547991;
+      for (var i = 0; i < t.length; i++) {
+        var c = t.charCodeAt(i);
+        a = Math.imul(a ^ c, 2654435761);
+        b = Math.imul(b ^ c, 1597334677);
+      }
+      a = Math.imul(a ^ a >>> 16, 2246822507) ^ Math.imul(b ^ b >>> 13, 3266489909);
+      b = Math.imul(b ^ b >>> 16, 2246822507) ^ Math.imul(a ^ a >>> 13, 3266489909);
+      return (b >>> 0).toString(36) + (a >>> 0).toString(36);
+    }
+    var NO_MARK = { "portal.example": 1, "portal.shelf": 1 };
+    function pieces(d) {
+      var a = d && d.local && d.kept ? d : apart(d);
+      if (!a) return [];
+      var L = function(k) {
+        var v = parse(a.local[k], null);
+        return Array.isArray(v) ? v : [];
+      }, inDeck = {}, out = [];
+      L("portal.decks").forEach(function(k) {
+        if (k && /^[a-z0-9]{1,40}$/.test(String(k.id))) {
+          var s = (Array.isArray(k.slides) ? k.slides : []).map(String);
+          s.forEach(function(x) {
+            inDeck[x] = 1;
+          });
+          out.push({ key: "deck-" + k.id, ids: [String(k.id)].concat(s) });
+        }
+      });
+      L("portal.pages").forEach(function(p) {
+        if (p && /^[a-z0-9]{1,40}$/.test(String(p.id))) out.push({ key: "page-" + p.id, ids: [String(p.id)] });
+      });
+      L("portal.slides").forEach(function(s) {
+        if (s && /^[a-z0-9]{1,40}$/.test(String(s.id)) && !inDeck[s.id]) out.push({ key: "slide-" + s.id, ids: [String(s.id)] });
+      });
+      out.forEach(function(p) {
+        p.names = Object.keys(a.local).filter(function(k) {
+          var o = [];
+          if (!NO_MARK[k]) cut(parse(a.local[k], null), p.ids, 0, o);
+          return o.length > 0;
+        }).sort();
+        p.recs = Object.keys(a.kept).filter(function(k) {
+          return ofIds(k, p.ids);
+        }).sort();
+      });
+      return out;
+    }
+    function parts(p, a, loc) {
+      var found = {};
+      (a ? p.names || [] : Object.keys(loc).filter(function(k) {
+        return !NO_MARK[k];
+      }).sort()).forEach(function(k) {
+        var o = [];
+        cut(parse(loc[k], null), p.ids, 0, o);
+        if (o.length) found[k] = o.map(steady).sort();
+      });
+      return found;
+    }
+    function said(r) {
+      return r ? String(r.name || "") + "|" + String(r.when || "") : "";
+    }
+    function markOf(parts2, rs) {
+      return Object.keys(parts2).length || rs.some(Boolean) ? hash(steady({ parts: parts2, recs: rs })) : "";
+    }
+    function only(v, ids2, depth) {
+      if (Array.isArray(v)) {
+        var l = v.filter(function(x) {
+          return x && typeof x === "object" && typeof x.id === "string" && ids2.indexOf(x.id) >= 0;
+        });
+        return l.length ? l : void 0;
+      }
+      if (!v || typeof v !== "object") return void 0;
+      var r = {}, any = false;
+      Object.keys(v).forEach(function(k) {
+        var x = ofIds(k, ids2) ? v[k] : depth < 1 && v[k] && typeof v[k] === "object" ? only(v[k], ids2, depth + 1) : void 0;
+        if (x !== void 0) {
+          r[k] = x;
+          any = true;
+        }
+      });
+      return any ? r : void 0;
+    }
+    function pieceOf(ids2, loc) {
+      var out = {}, parts2 = {};
+      Object.keys(loc).sort().forEach(function(k) {
+        if (NO_MARK[k] || k === "portal.mine") return;
+        var o = only(parse(loc[k], null), ids2, 0);
+        if (o !== void 0) {
+          out[k] = JSON.stringify(o);
+          parts2[k] = steady(o);
+        }
+      });
+      return { local: out, mark: Object.keys(out).length ? hash(steady(parts2)) : "" };
+    }
+    function idOf(x) {
+      return x && typeof x === "object" && !Array.isArray(x) && typeof x.id === "string" ? x.id : null;
+    }
+    function join(was, add, depth) {
+      if (Array.isArray(was) && Array.isArray(add)) {
+        var have = {};
+        was.forEach(function(x) {
+          var i = idOf(x);
+          have[i != null ? "#" + i : JSON.stringify(x)] = 1;
+        });
+        add.forEach(function(x) {
+          var i = idOf(x), k = i != null ? "#" + i : JSON.stringify(x);
+          if (!have[k]) {
+            have[k] = 1;
+            was.push(x);
+          }
+        });
+        return was;
+      }
+      if (was && add && typeof was === "object" && typeof add === "object" && !Array.isArray(was) && !Array.isArray(add)) {
+        Object.keys(add).forEach(function(k) {
+          if (BAD_KEY[k]) return;
+          if (!(k in was)) was[k] = add[k];
+          else if (depth < 2) was[k] = join(was[k], add[k], depth + 1);
+        });
+        return was;
+      }
+      return was;
+    }
+    function beside(a) {
+      var TH = "portal.themes", CO = "portal.company", th = parse(a.local[TH], null), co = parse(a.local[CO], null), rename = {};
+      if (th && typeof th === "object" && Array.isArray(th.list)) {
+        th.list = th.list.map(function(e) {
+          if (!e || e.id !== th.def) return e;
+          var r = Object.assign({}, e);
+          if (co && typeof co === "object") r.co = co;
+          rename.company = "theme:" + e.id;
+          return r;
+        });
+        delete th.def;
+        a.local[TH] = JSON.stringify(th);
+      }
+      delete a.local[CO];
+      var kept = {};
+      Object.keys(a.kept).forEach(function(k) {
+        kept[rename[k] || k] = a.kept[k];
+      });
+      if (rename.company && kept.hero && typeof kept.hero === "object") {
+        var tr = kept[rename.company] && typeof kept[rename.company] === "object" ? kept[rename.company] : {};
+        tr.hero = kept.hero;
+        kept[rename.company] = tr;
+        delete kept.hero;
+      }
+      return kept;
+    }
+    return {
+      V: V,
+      KEY: KEY,
+      KIND: KIND,
+      OWN: OWN,
+      PARTS: PARTS,
+      LOCAL: LOCAL,
+      PLACED: PLACED,
+      OWN_MAX: OWN_MAX,
+      NO_MARK: NO_MARK,
+      parse: parse,
+      id6: id6,
+      text: text,
+      sound: sound,
+      doc: doc,
+      apart: apart,
+      clean: clean,
+      ofIds: ofIds,
+      cut: cut,
+      pieces: pieces,
+      parts: parts,
+      said: said,
+      markOf: markOf,
+      pieceOf: pieceOf,
+      join: join,
+      beside: beside
+    };
+  }
+
   // apps/bridge/src/carried/keeping-app-alone.ts
-  var names = { cutKeepingAppAlone: { talkKept: talkKept, basketKept: basketKept, ownIcons: ownIcons, ideasLookedAt: ideasLookedAt, joinRules: joinRules, leftAsKept: leftAsKept } };
+  var names = { cutKeepingAppAlone: { talkKept: talkKept, basketKept: basketKept, ownIcons: ownIcons, ideasLookedAt: ideasLookedAt, joinRules: joinRules, leftAsKept: leftAsKept, workspaceDocument: workspaceDocument, documentsPutAway: documentsPutAway } };
 
   // apps/bridge/src/the-bridge.ts
   carry(typeof window !== "undefined" ? window.PORTAL = window.PORTAL || {} : globalThis.PORTAL = globalThis.PORTAL || {}, names, { "from": "apps/bridge/src/carried/keeping-app-alone.ts", "carried": ["cutKeepingAppAlone"], "dropped": [], "where": [] });
