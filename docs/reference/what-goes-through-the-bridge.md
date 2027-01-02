@@ -5,9 +5,9 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 
 ## The count
 
-- **612 names** hang on the shared name.
-- **612 are still asked for** by an old script: 603 by their own name, 9 because the name they hang under is. This is what shrinks as the parts move.
-- 505 are still offered by an old script, 101 have moved. Of those that moved, **101 go through the bridge today**.
+- **613 names** hang on the shared name.
+- **613 are still asked for** by an old script: 604 by their own name, 9 because the name they hang under is. This is what shrinks as the parts move.
+- 505 are still offered by an old script, 102 have moved. Of those that moved, **102 go through the bridge today**.
 - 6 are offered by no script: the old page builder or a check writes them.
 
 ## How to read it
@@ -98,6 +98,7 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 | `cutCanvasModelRounding` | moved, was `canvas/model-rounding.js` | 3: `canvas/model.js`, `canvas/tabletools.js`, `workspace.js` |
 | `cutCellsAppAlone` | moved, was `cells-app-alone.js` | 3: `canvas/forms.js`, `cells.js`, `workspace.js` |
 | `cutCellsTableRules` | moved, was `cells-table-rules.js` | 6: `canvas/sheetbook.js`, `canvas/tabletools.js`, `canvas/wordsin.js` and 3 more |
+| `cutChaptersViewShownLinked` | moved, was `chapters-view-shown-linked.js` | 3: `chapters.js`, `viewlink.js`, `workspace.js` |
 | `cutCollectPieceCleaned` | moved, was `collect-piece-cleaned.js` | 2: `collect.js`, `workspace.js` |
 | `cutCoreSwitchboard` | moved, was `core-switchboard.js` | 2: `core.js`, `workspace.js` |
 | `cutDatarulesCheckResultSaid` | moved, was `datarules-check-result-said.js` | 2: `datarules.js`, `workspace.js` |
