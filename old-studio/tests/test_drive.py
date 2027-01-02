@@ -82,7 +82,7 @@ class Drive(unittest.TestCase):
         self.assertIn("setItem(KEY,", put)
         self.assertIn('KEY = "portal.drive-keep"', rules)
         self.assertNotIn("drTok", rules + part.split("KW = ")[1].split("function kdOffer")[0])
-        self.assertIn('"portal.drive-keep": 1', read("templates", "workspace.js"))
+        self.assertIn('"portal.drive-keep": 1', read("templates", "keeping-app-alone.js"))
         # a record kept is a change of the workspace, so an upload is saved too
         self.assertIn("moved(); return v;", read("..", "packages", "ground-keeping", "src", "ingest-browser-store-unsaved.ts"))
         # Settings asks for the row; Choose from my drive beside Watch a folder on a computer

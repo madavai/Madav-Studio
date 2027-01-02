@@ -23,7 +23,7 @@ class Workspace(unittest.TestCase):
         self.assertIn("All checks passed", run.stdout)
 
     def test_the_contract_names_every_part(self):
-        script, contract = read("templates", "workspace.js"), read("docs", "workspace-contract.md")
+        script, contract = read("templates", "keeping-app-alone.js"), read("docs", "workspace-contract.md")
         parts = re.findall(r'\["([a-z.]+)", "(portal[.-][a-z-]+)"\]', script)
         self.assertGreater(len(parts), 15)
         for part, key in parts:
@@ -44,10 +44,10 @@ class Workspace(unittest.TestCase):
         rule = r'typeof k !== "string" || k.indexOf("dtc-") !== 0 ? k : k === "dtc-portal:flow" ? "portal.flow" : k.indexOf("dtc-portal:") === 0 ? "portal.edit:" + k.slice(11) : "portal." + k.slice(4);'
         with open(os.path.join(ROOT, "templates", "shell.html"), encoding="utf-8") as f:
             boot = f.read()
-        with open(os.path.join(ROOT, "templates", "workspace.js"), encoding="utf-8") as f:
+        with open(os.path.join(ROOT, "..", "packages", "ground-keeping", "src", "workspace-one-document.ts"), encoding="utf-8") as f:
             ws = f.read()
         self.assertIn("PORTAL.renamed = function (k) { return " + rule, boot)
-        self.assertIn("function (k) { return " + rule, ws)
+        self.assertIn("function (k: string): string { return " + rule, ws)
         # nothing in the page's code keeps something under an old name any more
         for name in os.listdir(os.path.join(ROOT, "templates")):
             if name.endswith(".js"):
@@ -57,7 +57,7 @@ class Workspace(unittest.TestCase):
                                     r'(localStorage|sessionStorage)\.(get|set|remove)Item\("dtc-', name)
 
     def test_it_names_no_section_and_no_company(self):
-        script = read("templates", "workspace.js")
+        script = read("templates", "workspace.js") + read("..", "packages", "ground-keeping", "src", "workspace-one-document.ts") + read("..", "packages", "ground-keeping", "src", "workspace-documents-put-away.ts")
         for word in ("organization", "chargeback") + tuple(WORDS):
             self.assertNotIn(word, script)
 

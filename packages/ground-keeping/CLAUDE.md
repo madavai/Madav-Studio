@@ -1,6 +1,6 @@
 # ground-keeping
 
-What this part does: keeps a person's work, on this device and in a drive of their own, and gives it back as it was. It holds the browser's store and twenty-two smaller pieces today:
+What this part does: keeps a person's work, on this device and in a drive of their own, and gives it back as it was. It holds the browser's store and twenty-six smaller pieces today:
 
 - this browser's database of a person's files and data sources, with what was typed and not saved yet (`src/ingest-browser-store-unsaved.ts`);
 - the talk with the assistant, kept per document (`src/assist-talk-kept.ts`);
@@ -13,8 +13,7 @@ What this part does: keeps a person's work, on this device and in a drive of the
 - how a large data source is cut in parts to be kept, and put together again (`src/sources-parts.ts`);
 - a page's answers between two visits, and the last reading of each (`src/views-answers-kept-between.ts`);
 - the name those answers are kept under, for a page made from a file (`src/sheet-name-page-answers.ts`);
-- the looks used last on a table (`src/tcards-looks-used-last.ts`);
-- a kept record told as a change of the work (`src/settings-kept-record-counts.ts`);
+- the looks used last on a table (`src/tcards-looks-used-last.ts`); a kept record told as a change of the work (`src/settings-kept-record-counts.ts`);
 - a backup: which names go along, its form, what it counts, what is one, older names read (`src/documents-backup.ts`);
 - the actions and the trail everyone shares: what is sent, how the store's answer is joined, what a refusal says (`src/shared-store.ts`);
 - the company's theme shared through the store: what is sent and what is taken (`src/themes-company-theme-shared.ts`);
@@ -24,6 +23,9 @@ What this part does: keeps a person's work, on this device and in a drive of the
 - what is typed and not saved yet: when it is written, brought back and let go, and who is told as the page goes away (`src/unsaved-typed-kept.ts`);
 - how each dashboard was left, for its next opening (`src/leftas-how-dashboard-left.ts`);
 - the browser's database opened, the one place that opens one (`src/dbopen-browser-database-opened.ts`);
+- everything a person keeps as one document, its way back, one from somebody else cleaned, its pieces and their mark (`src/workspace-one-document.ts`);
+- documents put away, Archive and Recently deleted, with their days (`src/workspace-documents-put-away.ts`);
+- earlier versions: how many, how they share their parts, and their keeping in the store's own act (`src/versions-earlier-kept.ts`); a person's own work carried to their other device (`src/mine-own-work-carried.ts`);
 - the work in a drive, beside the saved copy: its kept record, a request's form, a refusal read, what the drive holds (`src/drive-work-saved-continued.ts`).
 
 What holds for it:
@@ -34,8 +36,9 @@ What holds for it:
 - Other parts use it only through `src/index.ts`, its front door.
 - It is the ground (tier 3): it uses no part of a higher tier, and names no page, store, database, network, clock or chance (`test/values-alone.test.ts`, `test/handed-in.test.ts`). A store is handed in as a question, `small()` or `visit()`, and asked each time.
 - **A store may be full or refused.** Then asking for it, reading or writing stops with an error, so it is asked inside the very `try` that catches it, never before. Each piece says what it said before and loses nothing it holds (`test/stores.test.ts`, `test/store-windows.test.ts`).
-- Eight pieces remember something between two calls: the basket what it read last, the ideas what they read once and which tiles stood at a place, the store what it read and wrote and whose typing it goes on with,
-  the answers what they read and what waits to be written, the slides which key a picture has, the rule of two tabs all it heard, how a dashboard was left what this tab left, the typed words every keeper and who listens. So a page makes one set of each and keeps it.
+- Nine pieces remember something between two calls: the basket what it read last, the ideas what they read once and which tiles stood at a place, the store what it read and wrote and whose typing it goes on with,
+  the answers what they read and what waits to be written, the slides which key a picture has, the rule of two tabs all it heard, how a dashboard was left what this tab left, the typed words every keeper and who listens,
+  the versions how many parts they named. So a page makes one set of each and keeps it.
 - **As the page goes away the last words are sent and nothing is waited for** (`unsavedKept`): what is asked of the store, its order and every waiting point are the keeping. Not one is added, taken away or changed round (`test/typed-kept.test.ts` counts the turns).
 - The answers read their database as they are made, before the first page is drawn: the old line makes them where it always did.
 - **The name of a page's answers says all its lines are made of** (`pageAnswersNamed`). Whatever its lines come to read beside the rows goes into it in the same step: the same name for other lines shows old figures as today's.

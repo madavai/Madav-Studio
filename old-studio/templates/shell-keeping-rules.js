@@ -243,6 +243,90 @@
     return { MAIN: MAIN, FOLDER: FOLDER, kept: kept, keep: keep, body: body, refused: refused, why: why, lost: lost, folderName: folderName, folderAsk: folderAsk, listAsk: listAsk, holds: holds, needed: needed, signs: signs };
   }
 
+  // packages/ground-keeping/src/mine-own-work-carried.ts
+  function ownWorkCarried(ask) {
+    var REC = "portal.mine";
+    function kept(k) {
+      return {
+        read: function() {
+          try {
+            var v = JSON.parse(ask.small().getItem(k) || "null");
+            return v && typeof v === "object" ? v : null;
+          } catch (e) {
+            return null;
+          }
+        },
+        write: function(v) {
+          try {
+            ask.small().setItem(k, JSON.stringify(v));
+          } catch (e) {
+            ask.say("This browser has no room left: your work is kept in your store only.");
+          }
+        }
+      };
+    }
+    function sources() {
+      var get = ask.kept(), KP = ask.keeps(), out = {}, l = [];
+      try {
+        l = ask.pages().filter(function(p) {
+          return KP ? KP.typed(p) : !p.file || /^(Typed|Pasted) figures/.test(p.file);
+        });
+      } catch (e) {
+        l = [];
+      }
+      if (!get || !l.length) return Promise.resolve(null);
+      return Promise.all(l.map(function(p) {
+        return get("page:" + p.id).then(function(r) {
+          if (r && r.data) {
+            out[p.id] = { at: String(p.when || ""), title: p.title, file: p.file || "", data: r.data };
+            if (KP && KP.older(p)) out[p.id].aside = String(p.aside);
+          }
+        }, function() {
+        });
+      })).then(function() {
+        return Object.keys(out).length ? out : null;
+      });
+    }
+    function stampOk(t) {
+      return /^\d{4}-\d{2}-\d{2}T[\d:.]+Z$/.test(String(t || ""));
+    }
+    function sign(s) {
+      var h = 5381;
+      s = String(s || "");
+      for (var i = 0; i < s.length; i++) h = (h * 33 ^ s.charCodeAt(i)) >>> 0;
+      return s.length + "." + h.toString(36);
+    }
+    function rec() {
+      try {
+        var r = JSON.parse(ask.small().getItem(REC) || "null");
+        return r && typeof r === "object" && r.you === ask.you() && r.k && typeof r.k === "object" ? r : { you: ask.you(), k: {} };
+      } catch (e) {
+        return { you: ask.you(), k: {} };
+      }
+    }
+    function keep(r) {
+      try {
+        ask.small().setItem(REC, JSON.stringify(r));
+      } catch (e) {
+      }
+    }
+    function turn(was, text, at, takes) {
+      var sig = sign(text), here2 = !was ? !!text : sig !== was.sig;
+      if (here2) return { act: "send", sig: sig };
+      return { act: !at || was && was.at === at || !takes ? "" : "take", sig: sig };
+    }
+    function sent(v, was) {
+      return { v: v, base: was ? was.at : "" };
+    }
+    function refused(j) {
+      return j && j.status === 413 ? "Some of your own work is too large for your store: it stays in this browser." : "";
+    }
+    function holds(j, txt, sig) {
+      return { at: j.at, sig: sig == null ? sign(txt(j.v)) : sig };
+    }
+    return { REC: REC, kept: kept, sources: sources, stampOk: stampOk, sign: sign, rec: rec, keep: keep, turn: turn, sent: sent, refused: refused, holds: holds };
+  }
+
   // packages/ground-keeping/src/shared-store.ts
   function sharedStore(ask) {
     var GONE = "portal.actions-gone", AT = "/api/store";
@@ -1050,7 +1134,7 @@
   var END = String.fromCharCode(2);
 
   // apps/bridge/src/carried/shell-keeping-rules.ts
-  var names = { cutShellKeepingRules: { acrossSources: acrossSources, answersKept: answersKept, countsAsChange: countsAsChange, driveWork: driveWork, savedViews: savedViews, sharedStore: sharedStore, sharedTheme: sharedTheme, slidesKept: slidesKept, tabsJoined: tabsJoined, trailLines: trailLines, whoReads: whoReads, workBackup: workBackup } };
+  var names = { cutShellKeepingRules: { acrossSources: acrossSources, answersKept: answersKept, countsAsChange: countsAsChange, driveWork: driveWork, ownWorkCarried: ownWorkCarried, savedViews: savedViews, sharedStore: sharedStore, sharedTheme: sharedTheme, slidesKept: slidesKept, tabsJoined: tabsJoined, trailLines: trailLines, whoReads: whoReads, workBackup: workBackup } };
 
   // apps/bridge/src/the-bridge.ts
   carry(typeof window !== "undefined" ? window.PORTAL = window.PORTAL || {} : globalThis.PORTAL = globalThis.PORTAL || {}, names, { "from": "apps/bridge/src/carried/shell-keeping-rules.ts", "carried": ["cutShellKeepingRules"], "dropped": [], "where": [] });
