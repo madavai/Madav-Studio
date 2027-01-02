@@ -62,7 +62,7 @@ The chain of sessions: the seventh is at depth 6 of 8, its workers at 7. The eig
   `node tools/plan.mjs --next`. A step is set to Building in the papers, and those merged, BEFORE its worker starts: the start lock reads `main`.
 - **Told to the owner before it merges**: step 55 changes the print of the code once more; row 7 of step 59 the mark of the rules. Each in its "Merged:" line too.
 - **When the last move of stage 3 is merged** (left: 55, 59's rows 3 and 7, 60, 61): steps 312, 317 and 320 by one worker and one reviewer; step 327 and step 338 each by a worker and a reviewer of its own
-  (338 with `claude-fable-5-2`, and only with the two facts from Madav's side; its way in is NOT in the papers, the repository is public: it stands in the seventh coordinator's session, the reviewer's messages of 13:13 and 13:17 UTC).
+  (338 with `claude-fable-5-2`, and only with the two facts from Madav's side; its way in is NOT in the papers, the repository is public: it stands in the seventh coordinator's session, the reviewer's messages of 13:13 and 13:17 UTC; the same holds for step 346, the reviewer's message of 16:46 UTC).
   Then the stage's full walk; the forecast (step 308); the Studio's link renewed; stage 4 read back to the owner, with his question on the home of `endless.js`.
 - **The page's weight** grows by about 1.7 KB a move: 6,366.3 KB on `main`, of 6,430; five pieces are left in stage 3, so about 6,375 at its end. If the moves left would pass it, stop and tell the owner first: a shortening step as step 310 was.
 - **No full walk has run on**: steps 49 to 52, 56, 53, 54, 58, 62, 63, and what is merged of 59 (the walk of 1 January ran on `1c58899`, 21 moves in). The stage's own walk covers them.
@@ -119,7 +119,7 @@ Handed over by `session_01R7sWUM1cUyQGuyP3sUPacT`. What this page held before: `
 
 ### Faults found since the last handover
 
-- In the product, none that the move caused. Old faults written as steps for after the move: steps 313 to 316, 318, 319, 321 to 326, 328, 330, 332 to 337, 339 to 345.
+- In the product, none that the move caused. Old faults written as steps for after the move: steps 313 to 316, 318, 319, 321 to 326, 328, 330, 332 to 337, 339 to 346.
   Placed by the owner: step 317, step 327 and step 338 (decision 101) at the end of stage 3, steps 323 and 331 (decision 102) after the whole move.
 - In the move's own tools: the count of thin lines (step 320, the owner's page says 68 where 79 is true); the guard of older checks does not see a changed check program in `old-studio/tools/` (step 329);
   on a busy machine `main` itself counts up to 29,909 calls for a nudge of a slide, of 30,000 (a timer falls into the step; quiet it is 29,773).
