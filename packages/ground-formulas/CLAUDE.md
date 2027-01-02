@@ -14,7 +14,8 @@ What holds for it:
 - It is the ground (tier 3): it uses no part of a higher tier, and names no page, store, network, clock or chance. What it needs of those is handed in, and asked each time.
 - There is one engine, `formulaEngine(ask)`, made once by the old line (`old-studio/templates/formula.js`) as that loads, and handed what it asks of the outside: the links, what stands on the page, the clock.
   What others set later (who answers for other sources, what the canvas hands in) stands in one object both sides look at (`Shared`), so no rule pays a call for it: a call more is counted for every cell.
-- One thing still stands in the old file and asks the engine for its readers (`inner`): a term of another source (step 54). A file's formula taken in, and the language it writes its months in, stand in `packages/ground-reading`, which is handed the same readers.
+- A term of another source stands in `packages/ground-links`: made before the engine, which is handed eight names of it, and then handed the engine's readers (`inner`) once.
+  A file's formula taken in, and the language it writes its months in, stand in `packages/ground-reading`, which is handed the same readers.
 - The controllers (`wired`) bring no engine in: who asks hands it over with each question. A dragged controller asks at every move of the pointer, so no call is added: one for a moved input, 62 at most for a moved result.
   A downloaded file carries those who ask for `wired` and not `wired` itself, so there no controller follows another, as in the old Studio.
 - The other pieces are handed what they ask of the engine, never the engine whole. What the engine and its rules say to each other is `src/engine.ts`, types alone.
