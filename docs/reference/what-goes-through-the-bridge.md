@@ -93,7 +93,7 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 | `cutBoardFootWordsThree` | moved, was `board-foot-words-three.js` | 2: `board.js`, `workspace.js` |
 | `cutBrandNamesWordsColours` | moved, was `brand-names-words-colours.js` | 2: `brand.js`, `workspace.js` |
 | `cutCalloutsKeptNoteNotes` | moved, was `callouts-kept-note-notes.js` | 2: `callouts.js`, `workspace.js` |
-| `cutCanvasModelRounding` | moved, was `canvas/model-rounding.js` | 2: `canvas/model.js`, `workspace.js` |
+| `cutCanvasModelRounding` | moved, was `canvas/model-rounding.js` | 3: `canvas/model.js`, `canvas/tabletools.js`, `workspace.js` |
 | `cutCellsAppAlone` | moved, was `cells-app-alone.js` | 3: `canvas/forms.js`, `cells.js`, `workspace.js` |
 | `cutCellsTableRules` | moved, was `cells-table-rules.js` | 6: `canvas/sheetbook.js`, `canvas/tabletools.js`, `canvas/wordsin.js` and 3 more |
 | `cutCoreSwitchboard` | moved, was `core-switchboard.js` | 2: `core.js`, `workspace.js` |
