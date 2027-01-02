@@ -40,7 +40,7 @@ The chain of sessions: the seventh is at depth 6 of 8, its workers at 7. The eig
 
 ## Running
 
-`main` is at `8077d76` (pull request 197, Keeping's last move) and the papers after it. Pull request 201 (row 3 of step 59) is open and under review. Two workers and one reviewer run: row 3 of step 59 (`claude-fable-5-2` at `medium`) and step 55 (`claude-opus-5-6` at `xhigh`).
+`main` is at `8077d76` (pull request 197, Keeping's last move) and the papers after it. Pull requests 201 (row 3 of step 59) and 202 (step 55) are open and under review. Two workers and two reviewers run: row 3 of step 59 (`claude-fable-5-2` at `medium`) and step 55 (`claude-opus-5-6` at `xhigh`).
 
 - Step 59, the second move of the cleaners (ten rows into `packages/ground-values`), in THREE pull requests: brief `docs/briefs/059-the-cleaners-move-2-of-4.md`, branch `claude/step-59-the-cleaners-move-2-of-4`.
   The first, 196 (rows 1, 2 in part, 4, 5, 6, 8, 9 and 10), merged on 2 January, 15:00 UTC as `291c948`, signed for that part alone; the print of the code went from `81a52c7bfa` to `1a8281d1cc`.
@@ -49,7 +49,8 @@ The chain of sessions: the seventh is at depth 6 of 8, its workers at 7. The eig
   Built 16:37 UTC as pull request 201, head `3f93203`: 6,367.87 KB, 93 `cut` names, neither mark changes; 8 lines in 6 older checks and one of the bridge's tests proposed. Reviewer `session_01R7sWUM2zpqciHYJ4sQJe8z` (`claude-fable-5-2`) since 16:38 UTC.
   The third, row 7 (`ingest.js`, it changes the mark of the rules), by a NEW worker on `-3` with `claude-fable-5-2`, after the second is merged.
 - Step 55, the second and last move of Links (`chapters.js`, `viewlink.js`; both cut by hand): brief `docs/briefs/055-links-move-2-of-2.md`, branch `claude/step-55-links-move-2-of-2`. `viewlink.js` changes the print of the code once more.
-  The form of a link is a promise: one made by either build opens the same in the other. Worker `session_01R7sWUJgPnJuiGfmx3b92TQ` since 15:46 UTC; plan accepted 15:56: both rows in part, one made script in `shell-chapters`; the print goes to about `2c444a0a4c`; stop at 6,370.5 KB.
+  The form of a link is a promise: one made by either build opens the same in the other. Worker `session_01R7sWUJgPnJuiGfmx3b92TQ` since 15:46 UTC; built 17:13 UTC as pull request 202, head `b010128`: both rows in part; the print of the code goes from `1a8281d1cc` to `2c444a0a4c`; 6,368.46 KB, 93 `cut` names.
+  Two older checks red, one of them this project's own `tools/bridge-held.test.mjs` 103. Reviewer `session_01R7sWUJLJ3x8YwErzwFzcxw` since 17:13 UTC.
 
 ## What comes next
 
