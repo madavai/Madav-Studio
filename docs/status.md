@@ -40,12 +40,13 @@ The chain of sessions: the seventh is at depth 6 of 8, its workers at 7. The eig
 
 ## Running
 
-`main` is at `de9852c` (pull request 201, the logo's cleaner) and the papers after it. Pull request 202 (step 55) is open and under review. Two workers and one reviewer run.
+`main` is at `de9852c` (pull request 201, the logo's cleaner) and the papers after it. Pull requests 202 (step 55) and 204 (row 7 of step 59) are open and under review. Two workers and two reviewers run.
 
 - Step 59, the second move of the cleaners (ten rows into `packages/ground-values`), in THREE pull requests: brief `docs/briefs/059-the-cleaners-move-2-of-4.md`, branch `claude/step-59-the-cleaners-move-2-of-4`.
   The first, 196 (rows 1, 2 in part, 4, 5, 6, 8, 9 and 10), merged on 2 January, 15:00 UTC as `291c948`, signed for that part alone; the print of the code went from `81a52c7bfa` to `1a8281d1cc`.
   The second, 201 (row 3, the logo's cleaner, whole), merged on 2 January, 17:52 UTC as `de9852c`, signed for that row alone; the store's copy is untouched and the two stay one text.
-  The third, row 7 (`ingest.js`, about 564 lines; it changes the mark of the rules): NEW worker `session_01R7sWUKYVJBapufH3pg7512` since 17:51 UTC on `-3`, `claude-fable-5-2` at `medium`; it sends its plan first; stop at 6,373 KB.
+  The third, row 7 (`ingest.js`, whole, by hand): worker `session_01R7sWUKYVJBapufH3pg7512` on `-3`, `claude-fable-5-2` at `medium`; built 19:20 UTC as pull request 204, head `7aec132`: the mark of the rules goes from `1989094b2e` to `b6edd3a197`; 6,369.44 KB.
+  Older checks red, named, none changed; its own kept tests are a thin net (the reviewer judges: this pull request's or a step's). Reviewer `session_01R7sWUMDb4g7XkiXKpfQEkY` since 19:20 UTC, the same model.
 - Step 55, the second and last move of Links (`chapters.js`, `viewlink.js`; both cut by hand): brief `docs/briefs/055-links-move-2-of-2.md`, branch `claude/step-55-links-move-2-of-2`. `viewlink.js` changes the print of the code once more.
   The form of a link is a promise: one made by either build opens the same in the other. Worker `session_01R7sWUJgPnJuiGfmx3b92TQ` since 15:46 UTC; built 17:13 UTC as pull request 202, head `b010128`: both rows in part; the print goes from `1a8281d1cc` to `2c444a0a4c`; 6,368.46 KB, 93 `cut` names.
   Two older checks red, one of them this project's own `tools/bridge-held.test.mjs` 103. Reviewer `session_01R7sWUJLJ3x8YwErzwFzcxw` since 17:13 UTC; its lines are decided.
