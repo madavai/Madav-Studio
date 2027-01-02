@@ -146,3 +146,7 @@ A big one, hard to undo or long discussed, has a page with its reasons in `docs/
 101. 2 January 2027: step 338, the app in Madav's own window that takes the page holding it for Madav without looking, is mended at the end of stage 3, before the stage's walk: "End of stage 3 (Recommended)".
     Risk named to him first: it changes what the product does during the move; it needs a fact from Madav's side first, and a wrong check could lock Madav's own window out of the assistant. Waiting: the repository is public.
     How it is shown stays out of the papers for that reason. It is built by a worker and a reviewer of its own, after the last move of stage 3 is merged.
+102. 2 January 2027: step 331, the slide deleted in one tab and changed in another that is lost where the browser gives no database, is mended after the whole move: "After the whole move". The coordinator had advised the end of stage 3.
+    Risk named to him first: the loss stays possible for weeks; it is rare and old, and the move neither caused nor changed it.
+103. 2 January 2027: the coordinator may use `claude-fable-5-2` for workers and reviewers wherever a task is complex: "Feel free to use Fable wherever necessary for complex tasks, I have enough Fable credits available."
+    `CLAUDE.md` allows it already ("or `claude-fable-5-2` at `medium`: the coordinator chooses, and the brief says which and why") and is not changed. Every pull request is still tested and reviewed by a session that did not build it.

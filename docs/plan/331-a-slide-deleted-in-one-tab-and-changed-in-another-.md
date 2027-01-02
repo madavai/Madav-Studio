@@ -7,7 +7,7 @@
 
 In a private window, where the browser gives no database, a slide is deleted in one tab and changed in the other. The page says the slide was kept. What stood on it is gone, also after the page is opened again: work is lost.
 With a database the changed slide is kept, as the page says. This step keeps it without one too, or says truthfully that it could not be kept.
-Found on 2 January 2027 by the reviewer of the first part of the last move of Keeping, on `main` too. The move did not cause it and did not change it. Whether it is mended before the end of the move is the owner's word (decision 90). Not read back to the owner yet.
+Found on 2 January 2027 by the reviewer of the first part of the last move of Keeping, on `main` too. The move did not cause it and did not change it. Placed by the owner on 2 January 2027: mended after the whole move (decision 102).
 
 ## Why you want it
 
