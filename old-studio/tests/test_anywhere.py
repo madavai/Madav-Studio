@@ -26,7 +26,7 @@ class Anywhere(unittest.TestCase):
 
     def test_carried_and_asked(self):
         self.assertIn("/*@include anywhere.js*/", read("templates", "shell.html"))
-        rule = read("templates", "anywhere.js")
+        rule = read("templates", "anywhere.js") + read("..", "packages", "ground-links", "src", "anywhere-description-cleaned-written.ts")
         self.assertIn("P.farNode(", rule)                     # the engine's one drawer, never a second one
         self.assertNotIn("innerHTML", rule)                   # values in, never markup
         self.assertIn('html[data-anywhere] body > *:not(#aw-host)', read("templates", "shell.css"))
