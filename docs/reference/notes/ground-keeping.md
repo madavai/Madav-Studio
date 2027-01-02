@@ -459,8 +459,21 @@ Only what is new beside the moves above. Everything a person keeps as one docume
 - Types off, by a program: 21 functions of row 1 and 18 of row 3 are the very same words. The others differ by what is handed in.
 - The three whole files beside `main`'s, every asking written down: 96,505 stories of the workspace, 37,783 of versions over the part's own store (a save whose act fails among them), 118,213 of the carrying, each call with the turn it came at. 74,534 questions to the functions by themselves. None differs, and the faults laid in were seen.
 - **Count what the stories reach.** Three levels deep, 65 levels deep and a thing inside the shelf were reached only when acts were written for them.
-- 140 kept questions chosen by 1,918 breaks, two of them found by reading what nothing saw: a save that adds exactly one part, and one that takes one away.
+- 142 kept questions chosen by 1,918 breaks. Four were found by reading what nothing saw and by trying my own claims: a save that adds exactly one part, one that takes one away, a source kept before marks, a save where only the summary is new.
 - **A test runner that is stopped leaves its endless file running, and that one takes all the memory.** Start it in a group of its own and stop the group (`detached`, `process.kill(-pid)`).
 - In one browser, both builds behind one address, all four orders: a backup, two older kinds, a document from someone else, added beside and given piece by piece; 120,000 rows saved four times, two saves that fail half-way; the marks of 13 pieces on two devices.
 - **Wait for the first visit's second load** (`portal.example` is there, and then two seconds): a story that does not wait differs from itself, and it looks like the move.
 - The old program `check-objects.mjs`, copied with the files of two builds by turns, carries a person's work between devices by the store's own rules.
+
+### Which old checks need what
+
+- **Who runs `workspace.js` by itself needs `keeping-app-alone.js` before it**: the helper `walkdash.js`, `check-workspace.mjs`.
+- **Who looks for a name of the document or of this device reads `keeping-app-alone.js`**: `check-core.mjs`, `test_canvas`, `test_drive`, `test_objects`, `test_site`, `test_sviews`, `test_watch`, `test_workspace`. The rule for older names is read in the part's file, and `oldnames_allowed.json` names both.
+- **One was green and held nothing**: `test_twotabs.py` line 29 reads the names of the document out of a file, found none, and so found no fault. A list read out of a text is asked first whether it is empty.
+- The three programs of the versions load `versions-rows-columns-two.js` already and needed nothing.
+- The listener must not give its own names two underscores: inside a class Python rewrites them, every test stops, and the list looks clean.
+
+### The time it took
+
+2 January 2027, by the clock. The plan was sent with the cut measured in a copy ten minutes after the session began, and the cut stood in the branch twenty minutes later. The stories and the kept tests took half an hour, the browser another.
+The rest was the round of the old programs on both builds. What would have been quicker: fewer things at once. At a load of fifteen on four processors every one of them took three times as long.
