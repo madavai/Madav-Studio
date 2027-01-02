@@ -2,6 +2,7 @@
 // once the types are off, and the same answer on every logo. So nothing comes in by one door that the other keeps out.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { stripTypeScriptTypes } from 'node:module';
 import { test } from 'node:test';
 import { logoCleaner } from '../src/index.ts';
 import { kept } from './old-answers.ts';
@@ -30,6 +31,16 @@ test('the rule is one text in the store and here, letter for letter, but for the
   assert.equal(rule(STORE, '').replace(TYPES, ''), rule(STORE, ''), 'nothing of the rule itself looks like a type');
   assert.equal(rule(HERE, '  ').match(TYPES)!.length, 40, 'the type notes, counted');
   assert.equal(STORE.split(BEGIN).length, 2); assert.equal(HERE.split(BEGIN).length, 2); assert.equal(STORE.split(END).length, 2); assert.equal(HERE.split(END).length, 2);
+});
+// The pattern is held to the language's own reading: what Node takes off as a type it writes as blanks, place for place. So the pattern takes off every type note of the rule
+// and nothing that is no type: words in a pattern or a text of the rule that only look like a note (`nonce: string)`) stay, and the two texts are then not the same.
+test('the pattern takes off what the language itself reads as a type, and nothing else', () => {
+  const a = HERE.indexOf(BEGIN), b = HERE.indexOf(END), blank = (text: string): string => text.slice(a, b).replace(TYPES, (m) => ' '.repeat(m.length));
+  assert.equal(blank(HERE), stripTypeScriptTypes(HERE, { mode: 'strip' }).slice(a, b));
+  for (const [was, now] of [['|download|xmlns|nonce)$/', '|download|xmlns|nonce: string)$/'], ['expression|cross-fade)', 'expression|cross-fade: string)'], ['"url(" + v + ")";', '"url(" + v + ": string)";']] as const) {
+    const odd = HERE.replace(was, () => now); assert.notEqual(odd, HERE, was);
+    assert.notEqual(blank(odd), stripTypeScriptTypes(odd, { mode: 'strip' }).slice(a, b), now);
+  }
 });
 test('the comparison sees a letter more or less on either side, and a type it does not know', () => {
   assert.ok(one(STORE, HERE));

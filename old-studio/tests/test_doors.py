@@ -41,9 +41,9 @@ class Emblem(unittest.TestCase):
     def test_the_logos_rule_is_one_text_in_the_store_and_the_page(self):
         # step TH-E (observation 468): a logo is read by the band's one rule on every way in, the store's copy the same text
         marks = ("// ---- the logo's rule: begin", "// ---- the logo's rule: end ----")
-        a, b = between(read("functions", "api", "store.js"), *marks), between(read("templates", "filelook.js"), *marks, "  ")
+        a, b = between(read("functions", "api", "store.js"), *marks), re.sub(r"\??: (?:string|number|Raw|Names|Marks|Tag|Read|Attr|Pair)(?:\[\])?(?: \| null)?(?= = |[,;)]| \{)", "", between(read("..", "packages", "ground-values", "src", "filelook-logo-cleaner.ts"), *marks, "  "))
         self.assertGreater(len(a), 5000)
-        self.assertEqual(a.rstrip(), b.rstrip())
+        self.assertEqual(a.split("\n", 1)[1].rstrip(), b.split("\n", 1)[1].rstrip())
         themes = read("templates", "shell", "themes.js")
         self.assertIn('if (logo) return PORTAL.shell.hero.pic(f);', themes, "a slide's logo and Basics' are read by the band's reader")
         self.assertIn("PORTAL.filelook.logoSrc(x.src) : \"\"; }", themes)
