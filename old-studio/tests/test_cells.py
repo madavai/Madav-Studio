@@ -37,7 +37,7 @@ class Cells(unittest.TestCase):
     def test_the_formula_rules_are_one_file_read_first(self):
         self.assertEqual(parts.names("canvas.js")[0], "../formula.js", "the formula rules are the canvas's first part")
         self.assertTrue(parts.read("canvas.js").startswith(read("templates", "formula.js")))
-        f = code(read("templates", "formula.js") + read("..", "packages", "ground-formulas", "src", "formula.ts") + read("..", "packages", "ground-reading", "src", "formula-file-taken.ts") + read("..", "packages", "ground-reading", "src", "formula-language-workbook-writes.ts"))
+        f = code(read("templates", "formula.js") + read("..", "packages", "ground-formulas", "src", "formula.ts") + read("..", "packages", "ground-reading", "src", "formula-file-taken.ts") + read("..", "packages", "ground-reading", "src", "formula-language-workbook-writes.ts") + read("..", "packages", "ground-links", "src", "formula-term-names-another.ts"))
         self.assertIn("G.PORTAL.formula = {", f)
         self.assertFalse(re.search(r"\b(document|localStorage|querySelector|addEventListener|setTimeout|fetch)\b", f), "the formula rules name no page and no store")
 
@@ -64,7 +64,7 @@ class Cells(unittest.TestCase):
         edit = code(read("templates", "gridsheet.js")) + code(read("templates", "gridsheet-french-spanish.js")) + code(read("..", "packages", "ground-keeping", "src", "gridsheet-small-choices-kept.ts"))
         self.assertFalse(re.search(r"\bs\.(rows|bands|cw|rh|co|at)\b", edit), "the grid reads a sheet through PORTAL.cells, never how it is held")
         self.assertFalse(re.search(r"\btcalc\(", edit), "the grid works no sheet out whole: a cell's result is asked when it is drawn (PORTAL.cells.shows)")
-        for f in ("templates/views/data.js", "templates/shell/documents.js", "../packages/ground-keeping/src/documents-backup.ts", "templates/sources.js", "../packages/ground-keeping/src/sources-parts.ts", "../packages/ground-links/src/sources-who-reads-joins.ts", "../packages/ground-counting/src/sources-columns-changes-headings.ts", "../packages/ground-formulas/src/sources-workbook-formulas.ts", "templates/grid.js", "templates/gridsheet.js", "../packages/ground-words/src/gridsheet-french-spanish.ts", "templates/gridsheet-french-spanish.js"):
+        for f in ("templates/views/data.js", "templates/shell/documents.js", "../packages/ground-keeping/src/documents-backup.ts", "../packages/ground-links/src/documents-formulas-across-sources.ts", "templates/sources.js", "../packages/ground-keeping/src/sources-parts.ts", "../packages/ground-links/src/sources-who-reads-joins.ts", "../packages/ground-counting/src/sources-columns-changes-headings.ts", "../packages/ground-formulas/src/sources-workbook-formulas.ts", "templates/grid.js", "templates/gridsheet.js", "../packages/ground-words/src/gridsheet-french-spanish.ts", "templates/gridsheet-french-spanish.js"):
             t = code(read(*f.split("/")))
             self.assertFalse(re.search(r"\.bands\b|sheet\(\)\.rows\b|cellsOf\([^)]*\)\.rows\b", t), "%s reads how a sheet is held" % f)
 
@@ -113,7 +113,7 @@ class Cells(unittest.TestCase):
         """Step DA4a3 (the owner, 22 December 2026: "No ceiling, 250,000 fast"): the limit of 5,000 rows by 200 columns and its sentences are
         gone from the code, the three languages and the Help."""
         self.assertFalse(re.search(r"\bLIMIT\b", code(read("templates", "cells.js")) + RULES + SHEET + ALONE), "PORTAL.cells holds no limit of a sheet's own")
-        for f in ("templates/grid.js", "templates/gridsheet.js", "../packages/ground-words/src/gridsheet-french-spanish.ts", "templates/gridsheet-french-spanish.js", "templates/views/data.js", "templates/shell/documents.js", "../packages/ground-keeping/src/documents-backup.ts", "templates/sources.js", "../packages/ground-keeping/src/sources-parts.ts", "../packages/ground-links/src/sources-who-reads-joins.ts", "../packages/ground-counting/src/sources-columns-changes-headings.ts", "../packages/ground-formulas/src/sources-workbook-formulas.ts", "templates/shell/languages.js", "templates/help/manual.json"):
+        for f in ("templates/grid.js", "templates/gridsheet.js", "../packages/ground-words/src/gridsheet-french-spanish.ts", "templates/gridsheet-french-spanish.js", "templates/views/data.js", "templates/shell/documents.js", "../packages/ground-keeping/src/documents-backup.ts", "../packages/ground-links/src/documents-formulas-across-sources.ts", "templates/sources.js", "../packages/ground-keeping/src/sources-parts.ts", "../packages/ground-links/src/sources-who-reads-joins.ts", "../packages/ground-counting/src/sources-columns-changes-headings.ts", "../packages/ground-formulas/src/sources-workbook-formulas.ts", "templates/shell/languages.js", "templates/help/manual.json"):
             t = read(*f.split("/"))
             self.assertFalse(re.search(r"cells\.LIMIT|X\.LIMIT|COPY_LIMIT|A sheet holds up to|larger than a sheet holds|ds-fig-limit|cp-why", t), "%s still carries the sheet's limit or its sentence" % f)
 
@@ -138,7 +138,7 @@ class Cells(unittest.TestCase):
     def test_the_picks_and_words_of_a_formula_work_nothing_out(self):
         """step FS2: templates/fpicks.js, read with the card after the first screen, asks the one engine for what it needs (`inner`)
         and holds no rule that works a formula out; the engine holds none of its picks."""
-        p, f, shell = code(read("templates", "fpicks.js") + read("..", "packages", "ground-formulas", "src", "fpicks.ts") + read("..", "packages", "ground-words", "src", "fpicks-functions-do-examples.ts") + read("templates", "fpicks-functions-do-examples.js")), code(read("templates", "formula.js") + read("..", "packages", "ground-formulas", "src", "formula.ts") + read("..", "packages", "ground-reading", "src", "formula-file-taken.ts") + read("..", "packages", "ground-reading", "src", "formula-language-workbook-writes.ts")), read("templates", "shell.html")
+        p, f, shell = code(read("templates", "fpicks.js") + read("..", "packages", "ground-formulas", "src", "fpicks.ts") + read("..", "packages", "ground-words", "src", "fpicks-functions-do-examples.ts") + read("templates", "fpicks-functions-do-examples.js")), code(read("templates", "formula.js") + read("..", "packages", "ground-formulas", "src", "formula.ts") + read("..", "packages", "ground-reading", "src", "formula-file-taken.ts") + read("..", "packages", "ground-reading", "src", "formula-language-workbook-writes.ts") + read("..", "packages", "ground-links", "src", "formula-term-names-another.ts")), read("templates", "shell.html")
         self.assertFalse(re.search(r"\bFNS(?:: [^=\n]+)? = \{|function (fmLex|fmTree|fmLive|tcalc)\b", p), "a second formula engine")
         self.assertFalse(re.search(r"\b(document|localStorage|querySelector|addEventListener|setTimeout|fetch)\b", p), "it names no page and no store")
         self.assertFalse(re.search(r"\bCARDS(?:: [^=\n]+)? = |function pk[A-Z]", f), "the engine holds a pick again")
@@ -247,6 +247,7 @@ class Cells(unittest.TestCase):
                 if n.endswith(".js"):
                     p = os.path.join(d, n)
                     out[os.path.relpath(p, ROOT).replace(os.sep, "/")] = code(read(p))
+        out["../packages/ground-links/src/formula-term-names-another.ts"] = code(read("..", "packages", "ground-links", "src", "formula-term-names-another.ts"))
         return out
 
     def second(self, src):

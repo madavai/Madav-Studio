@@ -97,7 +97,7 @@ class FileFormulas(unittest.TestCase):
     """Step MS1b: a workbook's formulas come in alive, by one rule and one way of keeping them."""
 
     def test_one_rule_and_one_way_of_keeping(self):
-        rules = code(read("templates", "formula.js") + read("..", "packages", "ground-formulas", "src", "formula.ts") + read("..", "packages", "ground-reading", "src", "formula-file-taken.ts") + read("..", "packages", "ground-reading", "src", "formula-language-workbook-writes.ts"))
+        rules = code(read("templates", "formula.js") + read("..", "packages", "ground-formulas", "src", "formula.ts") + read("..", "packages", "ground-reading", "src", "formula-file-taken.ts") + read("..", "packages", "ground-reading", "src", "formula-language-workbook-writes.ts") + read("..", "packages", "ground-links", "src", "formula-term-names-another.ts"))
         self.assertEqual(len(re.findall(r"function fmCome[(<]", rules)), 1)
         lines = json.loads(read("tests", "sheets_cases.json"))["formulas"]["lines"]
         self.assertGreaterEqual(len(lines), 22)
@@ -132,7 +132,7 @@ class BetweenSheets(unittest.TestCase):
     """Step WB1b (points D97, D98, D99): formulas from one sheet of a workbook to another, by one rule and one term of the engine."""
 
     def test_one_term_one_rule_and_its_cases(self):
-        rules = code(read("templates", "formula.js") + read("..", "packages", "ground-formulas", "src", "formula.ts") + read("..", "packages", "ground-reading", "src", "formula-file-taken.ts") + read("..", "packages", "ground-reading", "src", "formula-language-workbook-writes.ts"))
+        rules = code(read("templates", "formula.js") + read("..", "packages", "ground-formulas", "src", "formula.ts") + read("..", "packages", "ground-reading", "src", "formula-file-taken.ts") + read("..", "packages", "ground-reading", "src", "formula-language-workbook-writes.ts") + read("..", "packages", "ground-links", "src", "formula-term-names-another.ts"))
         for one in ("function fmBeyond[(<]", "function fmTables[(<]", "function farHere[(<]", "function farAreas[(<]", r"var FAR_AT(?:: [^=\n]+)? ="):
             self.assertEqual(len(re.findall(one, rules)), 1, one)
         self.assertIn("AT.host.area(x.s, x.B, own, x.w || \"\")", rules)      # another sheet's cells are asked of the place that knows the sources, as a column is

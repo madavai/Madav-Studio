@@ -107,7 +107,7 @@
       }
       return s;
     }
-    var END = 1e9;
+    var END2 = 1e9;
     function refSay(r) {
       if (r.all) return r.all === "col" ? (r.ac ? "$" : "") + colAZ(r.c) : (r.ar ? "$" : "") + (r.r + 1);
       return (r.ac ? "$" : "") + colAZ(r.c) + (r.ar ? "$" : "") + (r.r + 1);
@@ -163,7 +163,7 @@
           var cols = /[A-Za-z]/.test(m[2]), mid = i + m[1].length + m[2].length, whole = function(d, w, far, a, b) {
             return cols ? { k: "ref", all: "col", ac: !!d, c: colNo(w), ar: true, r: far, a: a, b: b } : { k: "ref", all: "row", ar: !!d, r: +w - 1, ac: true, c: far, a: a, b: b };
           };
-          out.push(whole(m[1], m[2], 0, i, mid), { k: "op", v: ":", a: mid, b: mid + m[3].length }, whole(m[4], m[5], END, mid + m[3].length, i + m[0].length));
+          out.push(whole(m[1], m[2], 0, i, mid), { k: "op", v: ":", a: mid, b: mid + m[3].length }, whole(m[4], m[5], END2, mid + m[3].length, i + m[0].length));
           i += m[0].length;
           continue;
         }
@@ -1126,8 +1126,8 @@
     };
     TONGUE.zz = { M: NONE(12), m: NONE(13), D: NONE(7), d: NONE(8) };
     var MAYBE = /TEXT\s*\(/i;
-    function fForm(code) {
-      var key = "~" + code, had = FORMS[key], S, i, c, m, run, bad = "", names2 = false;
+    function fForm(code2) {
+      var key = "~" + code2, had = FORMS[key], S, i, c, m, run, bad = "", names2 = false;
       if (had) return had;
       if (++FORM_N > 500) {
         FORMS = {};
@@ -1139,21 +1139,21 @@
       var out = [S = sec()], put = function(k, v) {
         S.t.push({ k: k, v: v });
       };
-      for (i = 0; i < code.length && !bad; ) {
-        c = code.charAt(i);
-        run = code.slice(i);
+      for (i = 0; i < code2.length && !bad; ) {
+        c = code2.charAt(i);
+        run = code2.slice(i);
         if (c === ";") {
           out.push(S = sec());
           i++;
         } else if (c === '"') {
-          m = code.indexOf('"', i + 1);
+          m = code2.indexOf('"', i + 1);
           if (m < 0) bad = run;
           else {
-            put("l", code.slice(i + 1, m));
+            put("l", code2.slice(i + 1, m));
             i = m + 1;
           }
         } else if (c === "\\") {
-          put("l", code.charAt(i + 1));
+          put("l", code2.charAt(i + 1));
           i += 2;
         } else if (c === "_") {
           put("l", " ");
@@ -1215,7 +1215,7 @@
             if (x.k === "e" || x.k === "ap" || x.k === "w" && /^([dmyhs])\1+$/i.test(x.v)) bad = x.v;
             if (x.k === "w") x.k = "l";
           });
-          m = /[0#?]\/[0#?]/.exec(code) || /# #+0/.exec(whole) || /\.[0#?]*,[0#?]/.exec(whole) || /\.0*#+0/.exec(whole) || whole.indexOf(".") < 0 && /,0{1,2}(?![0#?,])/.exec(whole);
+          m = /[0#?]\/[0#?]/.exec(code2) || /# #+0/.exec(whole) || /\.[0#?]*,[0#?]/.exec(whole) || /\.0*#+0/.exec(whole) || whole.indexOf(".") < 0 && /,0{1,2}(?![0#?,])/.exec(whole);
           if (m && !bad) bad = m[0];
           S2.date = false;
           return;
@@ -2554,7 +2554,7 @@
     function fLifts(n2, i, F) {
       return fSingle(n2, F) || (LIFTS[n2] ? !!LIFTS[n2][i] : F[3] !== "lazy" && n2 !== "TEXTJOIN" && FILLED[n2] !== 1 && (F[5] ? F[5] !== 1 : !!TAKES[n2] || /IFS$/.test(n2)) && !fTakes(n2, i));
     }
-    var FILLED = {}, ONE1 = [1, 1], ALL1 = [END, END];
+    var FILLED = {}, ONE1 = [1, 1], ALL1 = [END2, END2];
     FILLS.split(" ").forEach(function(n2) {
       FILLED[n2] = 1;
     });
@@ -2564,17 +2564,17 @@
       }, ONE1);
     }
     function fLit(x, none) {
-      return !x || x.k === "nil" ? none : x.k === "n" ? Math.max(1, Math.abs(Math.trunc(x.v))) : END;
+      return !x || x.k === "nil" ? none : x.k === "n" ? Math.max(1, Math.abs(Math.trunc(x.v))) : END2;
     }
     function fTimes(a) {
-      return a[0] * a[1] >= END ? END : a[0] * a[1];
+      return a[0] * a[1] >= END2 ? END2 : a[0] * a[1];
     }
     function fSize(x, B, env) {
       var k = x.k, A = x.args, of = function(y) {
         return fSize(y, B, env);
       }, F, a, b;
       if (k === "rng") return B(x);
-      if (k === "far") return !x.p ? [END, 1] : x.p.b ? B({ k: "rng", a: x.p.a, b: x.p.b }) : ONE1;
+      if (k === "far") return !x.p ? [END2, 1] : x.p.b ? B({ k: "rng", a: x.p.a, b: x.p.b }) : ONE1;
       if (k === "nm") {
         for (a = env; a; a = a.up) if (a.n === x.n) return a.s;
         return ONE1;
@@ -2873,7 +2873,7 @@
       }
       function farHere(x) {
         if (!x.p || x.B !== void 0) return x;
-        var a = x.p.a, b = x.p.b || a, r0 = a.all ? 0 : rowOf(a), r1 = a.all ? END : rowOf(b), c0 = colOf(a), c1 = colOf(b);
+        var a = x.p.a, b = x.p.b || a, r0 = a.all ? 0 : rowOf(a), r1 = a.all ? END2 : rowOf(b), c0 = colOf(a), c1 = colOf(b);
         if (r0 < 0 || r1 < 0 || c0 < 0 || c1 < 0) return { k: "far", s: x.s, c: "!", p: x.p, w: x.w, B: null, dyn: x.dyn };
         var B = [Math.min(r0, r1), Math.max(r0, r1), Math.min(c0, c1), Math.max(c0, c1)];
         return { k: "far", s: x.s, c: "!" + B.join(","), p: x.p, w: x.w, B: B, dyn: x.dyn };
@@ -2918,7 +2918,7 @@
             q.rg = { g: q.g.length ? q.g : [[null]] };
             LOOKED += q.g.length;
           }
-          if (x.dyn && x.B[1] < END && q.rg.g.length < x.B[1] - x.B[0] + 1) return q.rw || (q.rw = fWider(q.rg, x.B[1] - x.B[0] + 1, x.B[3] - x.B[2] + 1));
+          if (x.dyn && x.B[1] < END2 && q.rg.g.length < x.B[1] - x.B[0] + 1) return q.rw || (q.rw = fWider(q.rg, x.B[1] - x.B[0] + 1, x.B[3] - x.B[2] + 1));
           return q.rg;
         }
         if (!q.rg) {
@@ -2985,7 +2985,7 @@
           try {
             B = fSize(fmTree(q.fm), function(x) {
               var b = x.a.all ? null : box2(x);
-              return b ? [b[1] - b[0] + 1, b[3] - b[2] + 1] : x.a.all === "col" ? [END, Math.abs(x.a.c - x.b.c) + 1] : x.a.all ? [Math.abs(x.a.r - x.b.r) + 1, END] : ONE1;
+              return b ? [b[1] - b[0] + 1, b[3] - b[2] + 1] : x.a.all === "col" ? [END2, Math.abs(x.a.c - x.b.c) + 1] : x.a.all ? [Math.abs(x.a.r - x.b.r) + 1, END2] : ONE1;
             });
           } finally {
             dr = wr;
@@ -3537,7 +3537,7 @@
         if (x.a.all) {
           var D = bodyOf(), col = x.a.all === "col", a = col ? colOf(x.a) : rowOf(x.a), b = col ? colOf(x.b) : rowOf(x.b);
           if (a < 0 || b < 0) return null;
-          return col ? [x.top ? 0 : D[0], (x.top === 2 ? n2 : D[1]) - 1, Math.min(a, b), Math.max(a, b), END] : [Math.min(a, b), Math.max(a, b), 0, m - 1];
+          return col ? [x.top ? 0 : D[0], (x.top === 2 ? n2 : D[1]) - 1, Math.min(a, b), Math.max(a, b), END2] : [Math.min(a, b), Math.max(a, b), 0, m - 1];
         }
         return box2(x);
       }
@@ -4696,7 +4696,7 @@
         } };
       }
       open(src);
-      function read(r0, r1, c0, c1) {
+      function read2(r0, r1, c0, c1) {
         farNow();
         cur = -1;
         deep = 0;
@@ -4736,7 +4736,7 @@
           farNow();
           return marks;
         },
-        read: read,
+        read: read2,
         named: named,
         found: found,
         trial: trial,
@@ -4754,7 +4754,7 @@
           open(s);
           if (!same) wipe();
           else if (e[0] !== ends[0] || e[1] !== ends[1]) {
-            touch([{ r0: 0, r1: 0, c0: 0, c1: m - 1 }, { r0: n2 - 1, r1: END, c0: 0, c1: m - 1 }]);
+            touch([{ r0: 0, r1: 0, c0: 0, c1: m - 1 }, { r0: n2 - 1, r1: END2, c0: 0, c1: m - 1 }]);
             looked();
           } else if (eyes.length && !(s.alike && s.alike(was))) looked();
           return same;
@@ -5629,9 +5629,306 @@
         return LIMITS;
       }, tnum: function(t) {
         return tnum(t);
-      }, END: END, FNS: FNS, LATER: LATER, LISTS: LISTS, MAYBE: MAYBE, REFS: REFS, TONGUES: TONGUES, colAZ: colAZ, colNo: colNo, fForm: fForm, fStr: fStr, fmJoined: fmJoined, fmKnown: fmKnown, fmLex: fmLex, fmLive: fmLive, fmSay: fmSay, fmShift: fmShift, fmSingle: fmSingle, fmTree: fmTree, isE: isE, numSay: numSay, refSay: refSay, tongue: tongue, words: words }
+      }, END: END2, FNS: FNS, LATER: LATER, LISTS: LISTS, MAYBE: MAYBE, REFS: REFS, TONGUES: TONGUES, colAZ: colAZ, colNo: colNo, fForm: fForm, fStr: fStr, fmJoined: fmJoined, fmKnown: fmKnown, fmLex: fmLex, fmLive: fmLive, fmSay: fmSay, fmShift: fmShift, fmSingle: fmSingle, fmTree: fmTree, isE: isE, numSay: numSay, refSay: refSay, tongue: tongue, words: words }
     };
   }
+
+  // packages/ground-links/src/formula-term-names-another.ts
+  function sourceTerms(ask) {
+    var AT = ask.at, fmLex, refSay, colNo, END2, LISTS, fmJoined;
+    function reads(engine) {
+      fmLex = engine.fmLex;
+      refSay = engine.refSay;
+      colNo = engine.colNo;
+      END2 = engine.END;
+      LISTS = engine.LISTS;
+      fmJoined = engine.fmJoined;
+    }
+    var FAR_ID = /^#([a-z0-9]{4,12})(?:~([a-z0-9]{1,12}))?$/, FAR_KEY = /^[a-z0-9_]{1,40}$/;
+    function farOf(a, b) {
+      var m = FAR_ID.exec(a);
+      return m && !m[2] && FAR_KEY.test(b) ? { s: m[1], c: b } : { n: a.replace(/''/g, "'"), h: b.replace(/\]\]/g, "]") };
+    }
+    function farSay(t) {
+      return t.p ? "'#" + t.s + (t.w ? "~" + t.w : "") + "'!" + areaSay(t.p) : "'#" + t.s + "'[" + t.c + "]";
+    }
+    var FAR_AT = /^'#([a-z0-9]{4,12})(?:~([a-z0-9]{1,12}))?'!(\$?[A-Za-z]{1,3}\$?[0-9]{1,7}(?::\$?[A-Za-z]{1,3}\$?[0-9]{1,7})?|\$?[A-Za-z]{1,3}:\$?[A-Za-z]{1,3})(?![A-Za-z0-9_.(!$:])/;
+    var NAME1 = "[A-Za-z_\\u00C0-\\uFFFF][A-Za-z0-9_.\\u00C0-\\uFFFF]*", AREA_RE = "(?:\\$?[A-Za-z]{1,3}\\$?[0-9]{1,7}(?::\\$?[A-Za-z]{1,3}\\$?[0-9]{1,7})?|\\$?[A-Za-z]{1,3}:\\$?[A-Za-z]{1,3})";
+    var SHEET_AT = new RegExp("(?:'((?:[^']|'')+)'|(" + NAME1 + ")(?::(" + NAME1 + "))?)!(" + AREA_RE + ")(?![A-Za-z0-9_.(!$:])", "g");
+    function areaOf(t) {
+      var e = function(d, w, d2, n2) {
+        return { ac: !!d, c: colNo(w), ar: !!d2, r: +n2 - 1 };
+      }, m = /^(\$?)([A-Za-z]{1,3})(\$?)([0-9]{1,7})(?::(\$?)([A-Za-z]{1,3})(\$?)([0-9]{1,7}))?$/.exec(t);
+      if (m) return !+m[4] || m[6] && !+m[8] ? null : { a: e(m[1], m[2], m[3], m[4]), b: m[6] ? e(m[5], m[6], m[7], m[8]) : null };
+      m = /^(\$?)([A-Za-z]{1,3}):(\$?)([A-Za-z]{1,3})$/.exec(t);
+      return m ? { a: { all: "col", ac: !!m[1], c: colNo(m[2]), ar: true, r: 0 }, b: { all: "col", ac: !!m[3], c: colNo(m[4]), ar: true, r: END2 } } : null;
+    }
+    function areaSay(p) {
+      return refSay(p.a) + (p.b ? ":" + refSay(p.b) : "");
+    }
+    function fmMask(f) {
+      return f.replace(/"(?:[^"]|"")*"/g, function(m) {
+        return '"' + new Array(m.length - 1).join(" ") + '"';
+      });
+    }
+    function sheetSay(n2) {
+      n2 = String(n2);
+      return new RegExp("^" + NAME1 + "$").test(n2) && !/^(?:[A-Za-z]{1,3}[0-9]{1,7}|TRUE|FALSE)$/i.test(n2) ? n2 : "'" + n2.replace(/'/g, "''") + "'";
+    }
+    function sheetEach(f, fn) {
+      var mask = fmMask(f), out = "", last = 0, m, w;
+      SHEET_AT.lastIndex = 0;
+      while (m = SHEET_AT.exec(mask)) {
+        if (/[A-Za-z0-9_.$'\]!:\u00C0-\uFFFF]/.test(mask.charAt(m.index - 1))) continue;
+        var q = m[1] != null ? f.substr(m.index + 1, m[1].length).replace(/''/g, "'") : null, two = q != null && !/^\[/.test(q) ? /^([^:]+):([^:]+)$/.exec(q) : null;
+        w = fn(q != null ? two ? two[1] : q : m[2], q != null ? two ? two[2] : "" : m[3] || "", m[4], m.index, m.index + m[0].length);
+        if (typeof w === "string") {
+          out += f.slice(last, m.index) + w;
+          last = m.index + m[0].length;
+        }
+      }
+      return out + f.slice(last);
+    }
+    function farFind(name, own) {
+      var L = AT.host.list(), lo = farLow(name), me = own ? L.filter(function(x) {
+        return x.id === own;
+      })[0] : null, is = function(k) {
+        return function(x) {
+          return !!x[k] && farLow(x[k]) === lo;
+        };
+      }, hit;
+      hit = me && me.book ? L.filter(function(x) {
+        return x.book === me.book && is("tab")(x);
+      })[0] : null;
+      if (hit) return hit.id;
+      hit = L.filter(is("name"))[0];
+      if (hit) return hit.id;
+      hit = L.filter(is("tab"));
+      return hit.length === 1 ? hit[0].id : "";
+    }
+    function farRun(a, b, own) {
+      var L = AT.host.list(), by = function(id) {
+        return L.filter(function(x) {
+          return x.id === id;
+        })[0];
+      }, A = by(farFind(a, own)), B = A && by(farFind(b, A.id)), T, i, j;
+      if (!A || !B || !A.book || A.book !== B.book) return [];
+      T = L.filter(function(x) {
+        return x.book === A.book;
+      }).sort(function(x, y) {
+        return x.no - y.no;
+      });
+      i = T.indexOf(A);
+      j = T.indexOf(B);
+      return T.slice(Math.min(i, j), Math.max(i, j) + 1).map(function(x) {
+        return x.id;
+      });
+    }
+    function runArea(area, b) {
+      return b && area.indexOf(":") < 0 ? area + ":" + area : area;
+    }
+    function farShape(id) {
+      return AT.host && AT.host.shape && AT.host.shape(id) || "";
+    }
+    var OFF = "off";
+    function farLetters(id) {
+      return AT.host && AT.host.letters && AT.host.letters(id) || null;
+    }
+    function farRuns(l, a, b) {
+      var at2 = function(c2) {
+        return c2 < l.length ? l[c2] : c2;
+      }, x = at2(a), c;
+      if (x < 0) return -1;
+      for (c = a + 1; c <= b && c <= l.length; c++) if (at2(c) !== x + c - a) return -1;
+      return x;
+    }
+    function farCols(p, l) {
+      var a = p.b ? Math.min(p.a.c, p.b.c) : p.a.c, b = p.b ? Math.max(p.a.c, p.b.c) : a, x = farRuns(l, a, b), to = function(e) {
+        return Object.assign({}, e, { c: e.c - a + x });
+      };
+      return x < 0 ? null : { a: to(p.a), b: p.b ? to(p.b) : null };
+    }
+    function farSides(p, l, alone) {
+      if (!p.b) return null;
+      var a = Math.min(p.a.c, p.b.c), b = Math.max(p.a.c, p.b.c), R = [], c, x, lo, hi;
+      for (c = a; c <= b; c++) {
+        if (c >= l.length && R.length) {
+          if (R[R.length - 1][1] === c - 1) R[R.length - 1][1] = b;
+          else R.push([c, b]);
+          break;
+        }
+        x = c < l.length ? l[c] : c;
+        if (x < 0) return null;
+        if (R.length && R[R.length - 1][1] === x - 1) R[R.length - 1][1] = x;
+        else R.push([x, x]);
+      }
+      lo = Math.min.apply(null, R.map(function(q) {
+        return q[0];
+      }));
+      hi = Math.max.apply(null, R.map(function(q) {
+        return q[1];
+      }));
+      if (alone && hi - lo === b - a) R = [[lo, hi]];
+      return R.map(function(q) {
+        return { a: Object.assign({}, p.a, { c: q[0] }), b: Object.assign({}, p.b, { c: q[1] }) };
+      });
+    }
+    function farBeside(P, say2) {
+      return P.length > 1 ? "HSTACK(" + P.map(say2).join(",") + ")" : say2(P[0]);
+    }
+    function farAlone(text, a, b) {
+      var m = /([A-Za-z.]+)\($/.exec(text.slice(0, a));
+      return !!m && LISTS.test(m[1].toUpperCase()) && text.charAt(b) === ")";
+    }
+    function farPage(t, alone) {
+      var l = t.w === OFF ? null : farLetters(t.s), p = l ? farCols(t.p, l.shown) : t.p;
+      return p ? [p] : l && farSides(t.p, l.shown, alone) || [t.p];
+    }
+    function farAtHome(text, own) {
+      var any = false, to = sheetEach(text, function(a, b, area, from, to2) {
+        if (FAR_ID.test(a)) return null;
+        var ids = b ? farRun(a, b, own) : [farFind(a, own)], L, me, e;
+        if (!b && !ids[0]) {
+          L = AT.host.list();
+          me = own ? L.filter(function(x) {
+            return x.id === own;
+          })[0] : null;
+          e = farWas(function(x) {
+            return x.key === "!" && (farLow(x.name) === farLow(a) || !!x.tab && !!me && me.book === x.book && farLow(x.tab) === farLow(a));
+          });
+          if (e) ids = [e.id];
+        }
+        return ids.length && ids[0] ? ids.map(function(id) {
+          var w = farShape(id), l = farLetters(id), p = l && areaOf(area), q;
+          any = any || !!l;
+          q = p && !l.late ? farCols(p, l.kept) : null;
+          q = q ? [q] : p && !l.late ? farSides(p, l.kept, farAlone(text, from, to2)) : null;
+          if (p && !q) w = OFF;
+          return farBeside(q || [null], function(x) {
+            return "'#" + id + (w ? "~" + w : "") + "'!" + runArea(x ? areaSay(x) : area, b);
+          });
+        }).join(",") : null;
+      });
+      return any ? fmJoined(to) : to;
+    }
+    function farAreas(text, id, fn, was, now) {
+      if (typeof text !== "string" || !new RegExp("'#" + id + "(?:~[a-z0-9]{1,12})?'!").test(text)) return text;
+      return farEach(text, function(t) {
+        if (!t.p || t.s !== id || !farFits(t.w, was, !!t.p.a.all)) return null;
+        var w = fn(areaSay(t.p));
+        if (w === false) return null;
+        var l = typeof w === "string" && /^HSTACK\((.+)\)$/.exec(w);
+        if (l && l[1].split(",").every(areaOf)) return "HSTACK(" + l[1].split(",").map(function(x) {
+          return farSay({ s: id, w: now || "", p: areaOf(x) });
+        }).join(",") + ")";
+        return typeof w === "string" && areaOf(w) ? farSay({ s: id, w: now || "", p: areaOf(w) }) : "#REF!";
+      });
+    }
+    function farFits(w, now, all) {
+      w = w || "";
+      now = now || "";
+      return w === now || all && (w || "00000").slice(0, 5) === (now || "00000").slice(0, 5);
+    }
+    function farAtSay(t, own, alone) {
+      var L = AT.host.list(), q = L.filter(function(x) {
+        return x.id === t.s;
+      })[0], me = own && q && q.book ? L.filter(function(x) {
+        return x.id === own;
+      })[0] : null, e;
+      if (q) return farBeside(farPage(t, alone), function(p) {
+        return sheetSay(me && me.book === q.book && q.tab ? q.tab : q.name) + "!" + areaSay(p);
+      });
+      e = farWas(function(x) {
+        return x.id === t.s;
+      });
+      me = e && e.book && own ? L.filter(function(x) {
+        return x.id === own;
+      })[0] : null;
+      return e ? sheetSay(me && me.book === e.book && e.tab ? e.tab : e.name) + "!" + areaSay(t.p) : null;
+    }
+    function farWas(is) {
+      var l = (AT.host.past ? AT.host.past() : []).filter(is);
+      return l.filter(function(x) {
+        return x.key === "!";
+      })[0] || l[0] || null;
+    }
+    function farName(n2, h) {
+      return "'" + String(n2).replace(/'/g, "''") + "'[" + String(h).replace(/\]/g, "]]") + "]";
+    }
+    function farLow(t) {
+      return String(t == null ? "" : t).toLowerCase().replace(/\s+/g, " ").trim();
+    }
+    function farEach(text, fn) {
+      var T = fmLex(text), out = "", last = 0;
+      if (!T) return text;
+      T.forEach(function(t) {
+        var w = t.k === "far" ? fn(t) : null;
+        if (typeof w === "string") {
+          out += text.slice(last, t.a) + w;
+          last = t.b;
+        }
+      });
+      return out + text.slice(last);
+    }
+    function farHome(text, own) {
+      if (!AT.host || typeof text !== "string" || !/^=/.test(text)) return text;
+      if (text.indexOf("!") >= 0) text = farAtHome(text, own);
+      if (!/(^|[^'])'(?!#[a-z0-9]{4,12}(?:~[a-z0-9]{1,12})?'[\[!])/.test(text)) return text;
+      return farEach(text, function(t) {
+        return t.s ? null : farPut(t.n, t.h);
+      });
+    }
+    function farPut(n2, h) {
+      var q = AT.host.list().filter(function(x) {
+        return farLow(x.name) === farLow(n2);
+      })[0], c = q && q.cols.filter(function(x) {
+        return farLow(x.label) === farLow(h);
+      })[0];
+      if (c) return farSay({ s: q.id, c: c.key });
+      c = (AT.host.past ? AT.host.past() : []).filter(function(x) {
+        return x.key !== "!" && farLow(x.name) === farLow(n2) && farLow(x.head) === farLow(h);
+      })[0];
+      return c ? farSay({ s: c.id, c: c.key }) : null;
+    }
+    function farPast(t) {
+      var e = (AT.host && AT.host.past ? AT.host.past() : []).filter(function(x) {
+        return x.id === t.s && x.key === t.c;
+      })[0];
+      return e && farPut(e.name, e.head) === farSay(t) ? e : null;
+    }
+    function farSpoken(text, own) {
+      if (!AT.host || typeof text !== "string" || text.indexOf("'#") < 0) return text;
+      var L = AT.host.list();
+      var any = false, to = farEach(text, function(t) {
+        if (t.p) any = any || !!farLetters(t.s);
+        if (t.p) return farAtSay(t, own, farAlone(text, t.a, t.b)) || "#REF!";
+        var q = t.s && L.filter(function(x) {
+          return x.id === t.s;
+        })[0], c = q && q.cols.filter(function(x) {
+          return x.key === (AT.host.key ? AT.host.key(t.s, t.c) : t.c);
+        })[0];
+        if (c) return farName(q.name, c.label);
+        c = t.s && farPast(t);
+        return c ? farName(c.name, c.head) : null;
+      });
+      return any ? fmJoined(to) : to;
+    }
+    function fars(text) {
+      var out = [];
+      if (typeof text !== "string" || text.indexOf("'#") < 0) return out;
+      (fmLex(text) || []).forEach(function(t) {
+        if (t.k === "far" && t.s && !out.some(function(x) {
+          return x[0] === t.s && x[1] === t.c;
+        })) out.push([t.s, t.c]);
+      });
+      return out;
+    }
+    return { reads: reads, AREA_RE: AREA_RE, FAR_AT: FAR_AT, NAME1: NAME1, areaOf: areaOf, farAreas: farAreas, farFind: farFind, farFits: farFits, farHome: farHome, farLow: farLow, farName: farName, farOf: farOf, farPast: farPast, farRuns: farRuns, farSay: farSay, farSpoken: farSpoken, fars: fars, fmMask: fmMask, runArea: runArea, sheetEach: sheetEach, sheetSay: sheetSay };
+  }
+
+  // packages/ground-links/src/sources-who-reads-joins.ts
+  var FIGURE = String.fromCharCode(1);
+  var END = String.fromCharCode(2);
 
   // packages/ground-reading/src/formula-file-taken.ts
   function fileFormula(ask) {
@@ -6481,12 +6778,12 @@
       return numSay(v);
     }
     var BOOK_LINE = { hair: [0.25], thin: [1], medium: [1.5], thick: [2.25], "double": [2.25], dashed: [1, "dash"], mediumDashed: [1.5, "dash"], dashDot: [1, "dash"], mediumDashDot: [1.5, "dash"], dashDotDot: [1, "dash"], mediumDashDotDot: [1.5, "dash"], slantDashDot: [1.5, "dash"], dotted: [1, "dot"] };
-    function book(read, names2) {
+    function book(read2, names2) {
       names2 = Array.isArray(names2) ? names2 : [];
       var get = function(n2) {
         var t;
         try {
-          t = read(n2);
+          t = read2(n2);
         } catch (e) {
           t = "";
         }
@@ -7311,9 +7608,9 @@
             if (e) bd[s[0]] = e;
           });
           if (Object.keys(bd).length) q.bd = bd;
-          var code = String(st["mso-number-format"] || "").replace(/^["']|["']$/g, "").replace(/\\([0-9a-f]{4})/gi, function(all2, x) {
+          var code2 = String(st["mso-number-format"] || "").replace(/^["']|["']$/g, "").replace(/\\([0-9a-f]{4})/gi, function(all2, x) {
             return String.fromCharCode(parseInt(x, 16));
-          }).replace(/\\(.)/g, "$1"), nf = code ? nfCode(code) : null, xm = /(?:^|\s)x:num\s*=\s*["']?(-?[0-9.]+(?:[eE][-+]?[0-9]+)?)/i.exec(at2);
+          }).replace(/\\(.)/g, "$1"), nf = code2 ? nfCode(code2) : null, xm = /(?:^|\s)x:num\s*=\s*["']?(-?[0-9.]+(?:[eE][-+]?[0-9]+)?)/i.exec(at2);
           if (xm && isFinite(+xm[1])) {
             q.t = figWords(+xm[1], nf);
             if (nf && nf.k) q.nf = nf;
@@ -14605,7 +14902,7 @@
   };
 
   // apps/bridge/src/carried/cells-table-rules.ts
-  var names = { cutCellsTableRules: { cellsSheet: cellsSheet, cellsTableRules: cellsTableRules, copiedWords: copiedWords, fileFormula: fileFormula, formulaEngine: formulaEngine, pastedCells: pastedCells, SHEET_WHY: SHEET_WHY, workbookLanguage: workbookLanguage, workbookRead: workbookRead } };
+  var names = { cutCellsTableRules: { cellsSheet: cellsSheet, cellsTableRules: cellsTableRules, copiedWords: copiedWords, fileFormula: fileFormula, formulaEngine: formulaEngine, pastedCells: pastedCells, SHEET_WHY: SHEET_WHY, sourceTerms: sourceTerms, workbookLanguage: workbookLanguage, workbookRead: workbookRead } };
 
   // apps/bridge/src/the-bridge.ts
   carry(typeof window !== "undefined" ? window.PORTAL = window.PORTAL || {} : globalThis.PORTAL = globalThis.PORTAL || {}, names, { "from": "apps/bridge/src/carried/cells-table-rules.ts", "carried": ["cutCellsTableRules"], "dropped": [], "where": [] });
