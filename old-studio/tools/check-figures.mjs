@@ -38,7 +38,7 @@ check(J(F.labels([5, null, 3], "own")) === J([{ i: 0, v: 5 }, { i: 2, v: 3 }]), 
 check(J(F.labels(oct, "stack")) === J([{ i: -1, total: true }]) && J(F.labels([9], "one")) === J([{ i: -1, total: true }]), "stacked or not split: the group's own figure is its total, at the top of its stack");
 
 // asked where it counts
-const forms = read("templates", "views", "lib", "widgets", "coldraw.js"), kh = read("templates", "views", "lib", "kpihost.js"), ing = read("templates", "ingest-file-plain-values.js") + "\n" + read("templates", "ingest.js"), sh = read("templates", "views", "sheet.js") + read("..", "packages", "ground-counting", "src", "sheet-joined-source.ts");
+const forms = read("templates", "views", "lib", "widgets", "coldraw.js"), kh = read("templates", "views", "lib", "kpihost.js"), ing = read("templates", "ingest-file-plain-values.js") + "\n" + read("templates", "ingest.js"), sh = read("templates", "views", "sheet.js") + read("..", "packages", "ground-counting", "src", "sheet-joined-source.ts") + read("templates", "views", "lib", "sheet-joined-source.js");
 check(/PORTAL\.figures\.labels\(/.test(forms) && /split && !stacked \? "own"/.test(forms), "the engine's columns, lines and areas ask the label rule");
 check(/PORTAL\.figures\.mean\(a, now\(\)\.of\(r\[REC\]\)\)/.test(kh) && /val: PORTAL\.figures\.meanOf/.test(kh) && !/a\[1\]\+\+/.test(kh + read("..", "packages", "ground-words", "src", "kpihost-words.ts") + read("templates", "views", "lib", "kpihost-words.js")), "an averaged measure asks the averaging rule");
 check(/row\.push\(x === null \? null : entire\(x\)\)/.test(ing) && /typeof o\[k\] === "number" \? o\[k\] : null/.test(ing), "a file's reader keeps a blank as null, also for a newer file");

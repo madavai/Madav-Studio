@@ -89,7 +89,7 @@ class Drive(unittest.TestCase):
         self.assertIn("PORTAL.shell.drive.keep.row(setRow, grp)", read("templates", "shell", "settings.js"))
         self.assertNotIn("function wtSide", read("templates", "shell", "watched.js"))      # the pair beside a page's Upload is deleted (step DA3c4b): Drive stands on the source's page
         self.assertIn("wy.drive.show", read("templates", "views", "data.js"))      # Drive beside Folder, each acting at once (step CS1, observation 398), on the data source's page since step DA3c2
-        self.assertNotIn("sheet-drive", read("templates", "views", "sheet.js") + read("..", "packages", "ground-counting", "src", "sheet-joined-source.ts"))
+        self.assertNotIn("sheet-drive", read("templates", "views", "sheet.js") + read("..", "packages", "ground-counting", "src", "sheet-joined-source.ts") + read("templates", "views", "lib", "sheet-joined-source.js"))
         self.assertNotIn("WF.side(", read("templates", "shell", "documents.js") + moved.left())
 
 

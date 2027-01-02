@@ -1,6 +1,6 @@
 # ground-keeping
 
-What this part does: keeps a person's work, on this device and in a drive of their own, and gives it back as it was. It holds the browser's store and seventeen smaller pieces today:
+What this part does: keeps a person's work, on this device and in a drive of their own, and gives it back as it was. It holds the browser's store and eighteen smaller pieces today:
 
 - this browser's database of a person's files and data sources, with what was typed and not saved yet (`src/ingest-browser-store-unsaved.ts`);
 - the talk with the assistant, kept per document (`src/assist-talk-kept.ts`);
@@ -12,6 +12,7 @@ What this part does: keeps a person's work, on this device and in a drive of the
 - the one-time move of an old personal dashboard (`src/sendto-old-moved.ts`);
 - how a large data source is cut in parts to be kept, and put together again (`src/sources-parts.ts`);
 - a page's answers between two visits, and the last reading of each (`src/views-answers-kept-between.ts`);
+- the name those answers are kept under, for a page made from a file (`src/sheet-name-page-answers.ts`);
 - the looks used last on a table (`src/tcards-looks-used-last.ts`);
 - a kept record told as a change of the work (`src/settings-kept-record-counts.ts`);
 - a backup: which names go along, its form, what it counts, what is one, older names read (`src/documents-backup.ts`);
@@ -32,6 +33,8 @@ What holds for it:
 - Five pieces remember something between two calls: the basket what it read last, the ideas what they read once and which tiles stood at a place, the store what it read and wrote and whose typing it goes on with,
   the answers what they read and what waits to be written, the slides which key a picture has. So a page makes one set of each and keeps it.
 - The answers read their database as they are made, before the first page is drawn: the old line makes them where it always did.
+- **The name of a page's answers says all its lines are made of** (`pageAnswersNamed`). Whatever its lines come to read beside the rows goes into it in the same step: the same name for other lines shows old figures as today's.
+  It is a kept form, letter by letter (`test/kept-page-name.test.ts`). The page's things are questions, asked at each call: they come after the script that makes it.
 - The order of a source's parts is what is kept: a new list goes after those there are (`sourceParts`).
 - **Two windows never take each other's work.** What another window wrote since is not written over (`keep` with `on`), and what an open one typed is given to no other. Two builds may be open side by side: what one tells the other, by a key, a lock or a slot, is a kept form too.
 - The store knows no screen and no source: how a source is cut (`sources`) and its earlier versions (`versions`) are handed in by name. It stands in the made script of the file reader, which the reader in the background has too.
