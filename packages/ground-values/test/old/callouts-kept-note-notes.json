@@ -1,0 +1,23 @@
+{
+ "clean": [
+  [[[{"p":"a,b","t":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}]],[{"p":"a,b","t":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}]],
+  [[[{"p":{}}]],null],
+  [[[{"p":"\u6771\u4eac","t":"a\rb"}]],[{"p":"\u6771\u4eac","t":"a\nb"}]],
+  [[[{"p":"\u0639\u0631\u0628","t":"a\u0000b"}]],[{"p":"\u0639\u0631\u0628","t":"a b"}]],
+  [[[{"p":0,"t":"a,b"}]],[{"p":"0","t":"a,b"}]],
+  [[[{"p":false,"t":"unit\u001f"}]],[{"p":"false","t":"unit"}]],
+  [[[{"p":-1,"t":"<i>m</i>"}]],[{"p":"-1","t":"i m /i"}]],
+  [[[{"p":1.5,"t":" two  words "},true]],[{"p":"1.5","t":"two words"}]],
+  [[[{"p":0,"t":"one\ntwo\nthree"}]],[{"p":"0","t":"one\ntwo"}]],
+  [[0],null],
+  [[[null]],null],
+  [[[{"p":"toString","t":"0"}]],null],
+  [[[{"t":"0"}]],null],
+  [[[{"p":"a\rb","t":"Keep"},{"p":"a\rb","t":"Cut"}]],[{"p":"a b","t":"Keep"}]]
+ ],
+ "ways": [
+  [[[{"p":1.5,"t":"\ud83d\ude00 face"},{"p":"new\nline","t":"tab\tbed"},{"p":"\u0e44\u0e17\u0e22","t":"tab\tbed"},{},{"p":"Cut","t":"__proto__"},{"p":"12","t":"KEEP"},{"p":"<i>m</i>","t":"0"},{"p":"\u0639\u0631\u0628","t":"North bay"}],[[1]]],{"on":[],"hid":6}],
+  [[[{"p":1,"t":"\u0e44\u0e17\u0e22"},"1e3"],[[1],"2026-03"]],{"on":[{"p":"1","t":"\u0e44\u0e17\u0e22","i":0}],"hid":0}],
+  [[[],2],{"on":[],"hid":0}]
+ ]
+}
