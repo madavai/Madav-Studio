@@ -8,7 +8,9 @@ What this part does: what is kept is values, cleaned by one rule. Values in, val
 - A chart's description as a slide keeps it (`src/tabletools-chart-cleaner.ts`, `chartCleaner`). The canvas cleans a slide at every nudge: its two rules are taken once, as the canvas is read, and nothing may be put round them.
 - A description of something to draw (`src/assist-cleaner-description.ts`, `descriptionCleaner`): an assistant or a person hands it in; what is not understood is left out and said in words.
 - A drawing somebody gives (`src/brand-cleaner-drawings.ts`, `drawingsCleaner`): an emblem, a cover's kept drawing, and a design theme's files from somebody else. Made once: it remembers the 48 drawings read last.
-- The description and the drawing stand at a door from outside. **The emblem's rule stands twice**, here and in `old-studio/functions/api/store.js`, between the same two marks: one text but for the types.
+- A logo somebody gives (`src/filelook-logo-cleaner.ts`, `logoCleaner`): a page or a drawing read tag by tag and written again as one drawing, a logo's picture as it may be kept, and a design theme's logos from somebody else. Made once: it remembers the 24 drawings read last.
+  **The logo's rule stands twice too**, here and in the store, between its own two marks: one text but for the types, held by `test/logo-one-rule.test.ts`. It asks the browser's own readers of a text (`atob`, `btoa` and five more) as they lie, as the store does.
+- The description, the drawing and the logo stand at a door from outside. **The emblem's rule stands twice**, here and in `old-studio/functions/api/store.js`, between the same two marks: one text but for the types.
   Whoever changes one changes the other, in the same step; `test/emblem-one-rule.test.ts` is red otherwise, also for a type note it does not know.
 - The basket of charts collected while reading (`src/collect-piece-cleaned.ts`, `basketPieces`): what a piece is, the basket cleaned, a piece put in and taken out, and a piece as a tile. Where it is kept is `ground-keeping`'s.
 - A filter (`src/filters-filter-cleaned.ts`, `filterCleaner`); the marks a person moved on a chart (`src/handle-marks-person-moved.ts`, `movedMarks`); business rules and a rule as a draft (`src/judge-rules-cleaned.ts`, `rulesCleaner`);
@@ -40,5 +42,7 @@ What never changes:
   The made script `grid-pasted-text-split.js` stands in the tag the print of the code is made of: a change of this piece works every dashboard's kept answers out anew, once.
 - **The band's ground**: the angle a quarter round from a stylesheet's, 90 left out; a picture takes the gradient's place, never the colour's.
 - **A drawing**: 2,200,000 letters (8,000,000 for a kept one), 40 deep, 20,000 elements, 200 attributes an element, 200,000 letters a value; the elements and attributes of its lists and no other; an address names a part of the drawing alone; every id begins with `emb-`.
+- **A logo**: 8 times 1,048,576 letters, 200 attributes an element, a picture inside a picture read to `deep > 3`, a record eight deep and never under `raw`; the elements and attributes of its two lists and no other;
+  an address names a part of the drawing or carries a picture or a font inside itself; its two sentences, letter by letter. The made script `filelook-logo-cleaner.js` stands in every downloaded file.
 
 Its checks: `node --test "packages/ground-values/test/*.test.ts"`. `packages/ground-sheet/test/cells-cleaners.test.ts` asks the same cleaners through the sheet's rules.

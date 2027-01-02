@@ -35,8 +35,8 @@ class FileFoot(unittest.TestCase):
         self.assertEqual(len(company.foot({"links": [{"name": "L%d" % i, "url": "https://x.test/%d" % i} for i in range(9)]})["links"]), 6)
         if not shutil.which("node"):
             self.skipTest("node is not installed")
-        js = "const P={};new Function('window',require('fs').readFileSync(%s,'utf8'))({PORTAL:P});const g=JSON.parse(process.argv[1]);" \
-             "console.log(JSON.stringify(P.filelook.footKeep(g)))" % json.dumps(os.path.join(ROOT, "templates", "filelook.js"))
+        js = "const P={};new Function('window',require('fs').readFileSync(%s,'utf8')+require('fs').readFileSync(%s,'utf8'))({PORTAL:P});const g=JSON.parse(process.argv[1]);" \
+             "console.log(JSON.stringify(P.filelook.footKeep(g)))" % (json.dumps(os.path.join(ROOT, "templates", "filelook-logo-cleaner.js")), json.dumps(os.path.join(ROOT, "templates", "filelook.js")))
         out = json.loads(subprocess.run(["node", "-e", js, json.dumps(GIVEN)], capture_output=True, text=True, check=True).stdout)
         self.assertEqual(out, py, "the page cleans the foot's values as the build does")
         shapes = re.search(r"var FOOT_SHAPES = \{(.*?)\};", read("templates", "filelook.js"), re.S).group(1)
@@ -68,7 +68,7 @@ class FileFoot(unittest.TestCase):
         self.assertIn('!document.documentElement.hasAttribute("data-file") && typeof PORTAL.mark', v, "nor in the bar of a file of slides")
         css = read("templates", "shell.css")
         for word in ("File made", "Created by", "ff-mk", "ff-by", "Made with ", "BUILT_FOOT", "PORTAL.foot.mark"):
-            for name, text in (("the shell", v + moved.left()), ("filelook.js", read("templates", "filelook.js")), ("brand.js", read("templates", "brand.js") + read("..", "packages", "ground-words", "src", "brand-names-words-colours.ts") + read("templates", "brand-names-words-colours.js")), ("shell.css", css), ("the register", read("templates", "register.json")), ("the table of capabilities", read("..", "packages", "ground-switchboard", "src", "register-table.json")), ("the register's words", read("..", "packages", "ground-words", "src", "register-json-sentence-patterns-names.ts"))):
+            for name, text in (("the shell", v + moved.left()), ("filelook.js", read("templates", "filelook.js") + read("templates", "filelook-logo-cleaner.js") + read("..", "packages", "ground-values", "src", "filelook-logo-cleaner.ts")), ("brand.js", read("templates", "brand.js") + read("..", "packages", "ground-words", "src", "brand-names-words-colours.ts") + read("templates", "brand-names-words-colours.js")), ("shell.css", css), ("the register", read("templates", "register.json")), ("the table of capabilities", read("..", "packages", "ground-switchboard", "src", "register-table.json")), ("the register's words", read("..", "packages", "ground-words", "src", "register-json-sentence-patterns-names.ts"))):
                 self.assertNotIn(word, text, "%s in %s" % (word, name))
         self.assertFalse(os.path.exists(os.path.join(ROOT, "assets", "app", "mark-full.png")), "the foot's own picture went with it")
 

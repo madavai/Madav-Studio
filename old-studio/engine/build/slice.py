@@ -53,6 +53,7 @@ PARTS = (
     "views/lib/widgets/tablook.js",    # a table's Total row and its colours by value (GF1b)
     "stamp.js",                        # when its figures were last brought in (GF1)
     "stamp.for-object-chart.js",       # the line itself (cut out of stamp.js, step 31)
+    "filelook-logo-cleaner.js",        # the logo's rule (cut out of filelook.js, step 59)
     "filelook.js",                     # the band, the forms, the count of lines, a strip as values (U11)
     "views/lib/widgets/stock.js",      # a stock chart: its marks and its drawing, one rule for the app and a file (CP2a)
     "views/lib/widgets/pie2.js",       # a pie whose small slices stand in a second one (CP2a)

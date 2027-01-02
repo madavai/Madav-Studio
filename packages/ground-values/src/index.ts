@@ -13,3 +13,4 @@ export { rulesCleaner, type KeptCol, type KeptRule, type RulesAsk, type Tree } f
 export { acceptedNames, type Accepted, type AcceptedAsk, type Entry } from './masters-was-accepted-cleaned.ts';
 export { keptComparison, type Comparison, type ComparisonAsk } from './newer-kept-comparison-cleaned.ts';
 export { typedCells, type Laid, type Places } from './grid-pasted-text-split.ts';
+export { logoCleaner } from './filelook-logo-cleaner.ts';

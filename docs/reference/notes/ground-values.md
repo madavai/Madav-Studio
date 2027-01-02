@@ -189,3 +189,59 @@ What would have been quicker: to keep the breaks inside one program. Each starte
   Four name it without its ending (`"grid"` and `".js"`: `check-daycases`, `check-fillfns`, `check-hourcases`, `check-keptorder`).
 - **Right, and holding less**, each shown the fault three times: `test_cells` 53, 67, 116 and 214, `test_sheetface` 60, and five places of `check-grid`, whose line 17 reads both files as one text and is whole with that alone, but for line 162, which cuts the table's rules out of the text: it reads the part's file.
 - **A downloaded dashboard is where a filter's own rules run** (`.pz-kinds [data-k="html"]` in the Download window); the page's `reportHtml` gives another file, without them. The first comparison of mine pressed a file that held nothing of this move.
+
+## Move 2 of 4 (step 59), its second pull request: row 3, the logo's cleaner, a door from outside
+
+Only what is new beside the three above. Row 7 has a worker of its own.
+
+### What moved, and what stays
+
+| Row | Moved, by hand | Stays in the old folder, and why | Goes with |
+|---|---|---|---|
+| **3**, `filelook.js`, the logo's cleaner | Whole (`logoCleaner`): the rule between its two marks, `htmlLogo`, and the rule of a theme's files | The line that takes the set, and the one that hangs its three names on `PORTAL.filelook` | Step 111, the rest of `filelook.js` |
+
+- A made script of its own, `filelook-logo-cleaner.js`, in the tag `shell-filelook` right before `filelook.js`, by the same way (`viewer` 269): one name that begins with `cut`, no script file, no thin line. Neither mark changes.
+- **A script with `viewer` stands on the page twice**: in its tag, and in the text a downloaded dashboard takes (`viewer-src`). The second stands after the first screen, so the weight before it grows by the made script once (1.57 KB), and `index.html` by the same again.
+- The program's refusal, "something in it is done while the script loads", is the two lists being filled: they are filled inside the maker, at the same moment. Nothing is handed in.
+- **The browser's own readers are asked as they lie** (`atob`, `btoa`, `escape`, `unescape`, `decodeURIComponent`, `encodeURIComponent`, `String.fromCodePoint`): the store's text asks them so, and a name handed in would end the one text.
+
+### How a hand-cut piece gets on the bridge's list
+
+- `bridge.mjs --write` refuses a carried name the list does not know as moved, the second time as the first. What answers it is the real first cut of "How one part moves":
+  the old lines as a file of their own that hangs the new name (`// Cut out of filelook.js (step 59, tools/move.mjs)`), its row in the one list, `--write`; then that file is taken away, the carried file written, and `--write` again.
+
+### One text in two places: what is new beside step 58
+
+- The same way: the two marks, 40 type notes of nine names, one pattern, three holders (`test_doors.py`, `check-store.mjs`, `test/logo-one-rule.test.ts`). Where the rule keeps a name that is a list and then a text (`css`), or nothing and then a list (`out`, `root`, `best`), its note is `Raw`: no `!` and no `as` is needed.
+- **`check-store` holds what its corpus reaches, and no more**: of eight faults laid in on either side it saw four (a handler's pattern, an element its corpus tries), and not a limit by one, nor a refused attribute less. The two comparisons of the text saw all eight. It is the only one that sees the made script changed by itself.
+- **The bridge's own check of older words reads `&(?:#x(` as a name of a class's own** (`what-a-browser-needs.test.ts`, the fifth of `NEWER`): the pattern of a reference (`&#x41;`) is the store's letter for letter and cannot be written otherwise. It needs a line.
+
+### Strict, where the old script was not
+
+- `filelook.js` was loose. One thing differs: the rule of a theme's files writes `src` into the record it is handed, so a frozen record stops with an error where it was passed over (and its logo stayed unread).
+  Its only asker is `byRules` in `workspace.js`, a strict script, which hands it what `plain` has just written into, key by key: a frozen record would have stopped there before. And `byRules` takes an error as "left out", and counts it.
+
+### Old faults, carried, each held by a test
+
+- **The lists are plain objects**: an attribute `constructor` is written under the words `function Object() { [native code] }`, `__proto__` under `[object Object]`; an attribute named as any other thing every object has (`toString`, `valueOf`) is left out as seen before; an element `constructor` is taken as words to its end, as a script is.
+  Such a drawing is no drawing to a browser any more: the logo is not shown. The same in the store.
+- **"The answer read again gives itself" has one exception**: several style sheets are joined by a new line, which the next reading writes as a blank. The reading after that changes nothing.
+
+### How it was proved
+
+- Types off: the text between the marks is the store's, which was the old script's (`test_doors.py` on `main`).
+- **The kept questions were chosen by breaking one place at a time**, and the breaks then run against the tests as they are written. Of 2,363 places 214 are no program any more; of the 2,149 others 2,086 are seen, none is endless, and 63 were read one by one and change no answer. Each of the 12 functions emptied once turns the tests red.
+- **Made-up drawings reach no limit and few letters of a pattern**: of the first pool (2,539 questions) 536 breaks went unseen. A second pool written for the places left (references, heads of an address, words of a style, tags, boxes, sizes) found 74 questions more, and 76 were written by hand, for the places read one by one. 204 are kept.
+  A fault laid into a limit as the control (200 attributes, four deep, eight deep) was not seen by 20,000 of them, a letter of a pattern by a third of them: take a pattern's letter for the control, and hold each limit by a test written by hand.
+- **A name of a list that another rule catches first changes nothing**: `style` in the list of elements, and `script` put on it. For a fault to show a comparison, take a name nothing else catches (`foreignObject`).
+- **What it remembers is told by what it reads**: the test counts the asks of `atob`, and 30 things that are no drawing are asked between, for a memory that takes those in too would lose a drawing and give the same answers.
+
+### Which old checks need what
+
+| It loads or reads | It needs |
+|---|---|
+| `filelook.js` by itself (`check-filelook.mjs` 10, `check-store.mjs` 91 and 234, `test_site.py` 55, `test_filefoot.py` 38-39) | `filelook-logo-cleaner.js` before it |
+| The logo's rule in the text of `filelook.js` (`test_doors.py` 44 and 46) | The part's file with its types taken off, from the second line on |
+| A made script for newer words (`apps/bridge/test/what-a-browser-needs.test.ts` 37) | The `#x` of the rule's pattern taken for what it is |
+
+- **Right, and holding less**: `test_filefoot.py` 71 (no word of the old foot in `filelook.js`): the made script and the part's file beside it. `check-filelook.mjs` 13 (no page, no screen, no store) is whole with its line 10.

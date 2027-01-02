@@ -88,7 +88,7 @@ check(c.j.company.cleared === true && g.j.company.cleared === true && !g.j.compa
   // the logo's one rule in the store (step TH-E, observation 468): the page's own text (tests/test_doors.py), run on the page's corpus; what is
   // saved, and what was kept before the rule and is served, holds nothing that runs or reaches out; an animated picture is kept
   const { LOGOS, badIn } = await import("./logo-corpus.mjs"), url = (t) => "data:image/svg+xml;base64," + Buffer.from(t).toString("base64");
-  const FLW = { PORTAL: {} }; new Function("window", "globalThis", "var PORTAL = window.PORTAL;" + fs.readFileSync(new URL("../templates/filelook.js", import.meta.url), "utf8"))(FLW, FLW);
+  const FLW = { PORTAL: {} }; new Function("window", "globalThis", "var PORTAL = window.PORTAL;" + fs.readFileSync(new URL("../templates/filelook-logo-cleaner.js", import.meta.url), "utf8") + fs.readFileSync(new URL("../templates/filelook.js", import.meta.url), "utf8"))(FLW, FLW);
   const mix = LOGOS.map(url), off = mix.filter((u) => logo(u) !== FLW.PORTAL.filelook.logoSrc(u) || badIn(logo(u)));
   check(mix.length > 30 && !off.length, "the store reads a logo exactly as the page does, on every logo of the corpus (" + mix.length + "): no script, no event attribute, no outside address", off.slice(0, 1).map((u) => logo(u) + " | " + FLW.PORTAL.filelook.logoSrc(u)).join("").slice(0, 600));
   const envE = { DTC_STORE: kvOf() }, GIF = "data:image/gif;base64,R0lGODlhAQABAAAAACw="; await co(envE, "POST", "settings", { logos: [{ name: "a", src: mix[0] }, { name: "g", src: GIF }], logo: { name: "a", src: mix[1] }, main: 0 }, "ed@example.com");
@@ -231,7 +231,7 @@ check(JSON.stringify(company({ names: "x", colours: [], logo: { src: "https://el
 
 // ---- a theme's section Downloaded file (observation 430, step DT4): the store's strict copy against `fileKeep` of PORTAL.filelook (templates/filelook.js)
 {
-  const W = { PORTAL: {} }; new Function("window", fs.readFileSync(new URL("../templates/filelook.js", import.meta.url), "utf8")).call(W, W);
+  const W = { PORTAL: {} }; new Function("window", fs.readFileSync(new URL("../templates/filelook-logo-cleaner.js", import.meta.url), "utf8") + fs.readFileSync(new URL("../templates/filelook.js", import.meta.url), "utf8")).call(W, W);
   const J = JSON.stringify, keep = W.PORTAL.filelook.fileKeep, docs = [{ band: 1, name: 0, foot: 0, more: "x" }, null, "x", [], {}, { band: 0 }, { band: "0", name: false, foot: null }, { band: 2, name: 1, foot: -1 },
     { band: 1, about: " A <i>line</i>\n ", web: "https://w.test/", rights: "R".repeat(99), links: [{ name: " N ", url: " mailto:a@b.test ", shape: "mail" }, { name: "Bad", url: "javascript:1" }, { name: 7, url: "https://x.test" }, null].concat(Array.from({ length: 9 }, (_, i) => ({ name: "L" + i, url: "https://x.test/" + i, shape: "zz" }))), mark: "data:image/png;base64,AAAA" }, { about: "", web: "http://no.test", rights: 5, links: [] }, { links: { a: 1 }, about: null }];
   const c = company({ file: docs[0] }, "a@x", "now"), n = company({ colours: { brand: "#112233" }, file: "x" }, "a@x", "now");
