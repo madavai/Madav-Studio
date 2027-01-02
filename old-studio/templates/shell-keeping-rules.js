@@ -80,7 +80,7 @@
     function kept(list) {
       return list.filter(counts).slice(0, most).map(known);
     }
-    function clean(v) {
+    function clean2(v) {
       var seen = {};
       return (Array.isArray(v) ? v : []).filter(counts).map(known).filter(function(t) {
         return !seen[t.id] && (seen[t.id] = 1);
@@ -93,7 +93,7 @@
         return x.id !== t.id;
       });
     }
-    return { known: known, kept: kept, clean: clean, without: without };
+    return { known: known, kept: kept, clean: clean2, without: without };
   }
 
   // packages/ground-keeping/src/documents-backup.ts
@@ -150,7 +150,7 @@
         return k.indexOf("page:") === 0;
       }).length], ["Sections of your own", doc.head ? doc.head.sections.own.length : 0], ["Slides of your own", arr("portal.slides")], ["Pages with KPIs arranged", keysOf("portal.widgets")], ["Saved filters", keysOf("portal.saved-filters")], ["Actions and decisions", arr("portal.actions")]];
     }
-    function read(text) {
+    function read2(text) {
       var doc = null;
       try {
         doc = JSON.parse(text);
@@ -171,7 +171,7 @@
       }
       return { doc: doc, ok: !!ok };
     }
-    return { keys: keys, held: held, form: form, fileName: fileName, count: count, read: read };
+    return { keys: keys, held: held, form: form, fileName: fileName, count: count, read: read2 };
   }
 
   // packages/ground-keeping/src/drive-work-saved-continued.ts
@@ -899,8 +899,158 @@
     return K;
   }
 
+  // packages/ground-links/src/archive-saved-view.ts
+  function savedViews() {
+    var BM_ID = /^[a-z0-9]{4,12}$/;
+    function counted(kept) {
+      return kept.filter(function(b) {
+        return b && BM_ID.test(String(b.id)) && typeof b.name === "string" && typeof b.at === "string" && b.at.charAt(0) === "#";
+      }).slice(0, 60);
+    }
+    function waiting(view, address2) {
+      if (view && (typeof view !== "object" || view.at !== address2)) view = null;
+      return view;
+    }
+    function listed(out, pages) {
+      Object.keys(pages).forEach(function(k) {
+        var p = pages[k];
+        if (!p || typeof p !== "object" || !Array.isArray(p.views) || typeof p.at !== "string" || p.at.charAt(0) !== "#") return;
+        p.views.forEach(function(v) {
+          if (v && BM_ID.test(String(v.id))) out.push({ id: v.id, vid: v.id, name: String(v.name || ""), at: p.at, key: String(p.key || ""), page: String(p.page || ""), eng: k, now: v.st ? v.f || null : null, tab: v.st ? v.tab || "" : "" });
+        });
+      });
+    }
+    function named(address2) {
+      var m = /^[#]bm-([a-z0-9]{4,12})$/.exec(address2);
+      return m ? m[1] : "";
+    }
+    function filters(view, key) {
+      return view && (view.key === key || view.eng === key) ? view.now || { months: [], F: {} } : null;
+    }
+    function opens(view, eng) {
+      return view && view.eng === eng ? { tab: view.tab || "", vid: view.vid || "" } : null;
+    }
+    return { counted: counted, filters: filters, listed: listed, named: named, opens: opens, waiting: waiting };
+  }
+
+  // packages/ground-links/src/documents-formulas-across-sources.ts
+  function acrossSources() {
+    function mark(d) {
+      return !d || !Array.isArray(d.rows) ? null : [d.rows, d.typed, JSON.stringify([d.calc || 0, d.keys || 0, d.look && d.look.order || 0])];
+    }
+    function same(a, b) {
+      return !!a && !!b && a[0] === b[0] && a[1] === b[1] && a[2] === b[2];
+    }
+    function letters2(d, heads, S, col) {
+      var own = d.calc || [], n = heads.length, by = {}, at = {};
+      d.cols.forEach(function(k) {
+        by[String((d.labels || {})[k] == null ? k : d.labels[k]).toLowerCase()] = k;
+      });
+      var N = S.labelled(heads).map(function(t, i) {
+        return by[t.toLowerCase()] || "#" + col(i);
+      }).concat(own.map(S.ownKey));
+      N.forEach(function(k, i) {
+        at[k] = i;
+      });
+      var K = (S.look.clean(d.look, N).order || N).map(function(k) {
+        return at[k] < n ? at[k] : -1;
+      });
+      if (!own.length && K.every(function(x, i) {
+        return x === i;
+      })) return null;
+      var W = N.map(function() {
+        return -1;
+      });
+      K.forEach(function(x, i) {
+        if (x >= 0) W[x] = i;
+      });
+      return { kept: K, shown: W };
+    }
+    function moved(source, now, w) {
+      var tl = source && source.told;
+      return { why: "moved", told: tl && tl.now === now && (tl.was === (w || "") || ((source || {}).past || []).some(function(x) {
+        return x.w === (w || "");
+      })) ? String(tl.why) : "" };
+    }
+    function over(B, rows) {
+      return B[2] >= 16384 || (Math.min(B[1], rows) - B[0] + 1) * (B[3] - B[2] + 1) > 4e6;
+    }
+    function listed(pages, records, offered, tabs) {
+      var n = {};
+      return pages.map(function(p) {
+        var o = offered(p.id, p.title, records[p.id]), k = o.name.toLowerCase();
+        n[k] = (n[k] || 0) + 1;
+        if (n[k] > 1) o.name += " (" + n[k] + ")";
+        if (p.tab && p.tab.of) {
+          o.book = String(p.tab.of);
+          o.tab = String(p.tab.name || "");
+          o.no = tabs(p.id).indexOf(p.id);
+        }
+        return o;
+      });
+    }
+    function anew(fm, base, was, pasts, reread) {
+      var any = false, all = fm.map(function(f) {
+        if (typeof f[2] !== "string" || f[2].indexOf("'#" + base) < 0) return f;
+        var t = pasts.reduce(function(s, x) {
+          return reread(s, x.w, x.out);
+        }, reread(f[2], was)), g;
+        if (t === f[2]) return f;
+        any = true;
+        g = f.slice();
+        g[2] = t;
+        return g;
+      });
+      return any ? all : null;
+    }
+    function followed(id, f, pages) {
+      var by = {}, me;
+      pages.forEach(function(p) {
+        by[p.id] = p;
+      });
+      me = by[id];
+      var sib = function(k) {
+        return !!(me && me.tab && by[k] && by[k].tab && by[k].tab.of === me.tab.of);
+      }, name = function(k) {
+        return sib(k) ? String(by[k].tab.name || "") : by[k] ? String(by[k].title) : "";
+      };
+      return { tabs: f.tabs.map(name).filter(Boolean), pages: f.pages.map(function(k) {
+        return by[k] ? String(by[k].title) : "";
+      }).filter(Boolean), apart: !f.tabs.every(sib) };
+    }
+    function readers(by, id, pages) {
+      var of = {}, me;
+      pages.forEach(function(p) {
+        of[p.id] = p;
+      });
+      me = of[id];
+      var line = function(x) {
+        var p = of[x.id];
+        return (p && p.tab && me && me.tab && p.tab.of === me.tab.of ? String(p.tab.name || "") : x.name) + (x.cols.length ? ": " + x.cols.join(", ") : "");
+      };
+      var cols = by.filter(function(x) {
+        return !x.cells;
+      }), cells = by.filter(function(x) {
+        return x.cells;
+      }), out = [];
+      if (cols.length) out.push({ said: "These columns read it. They keep their last figures until they are changed:", lines: cols.map(line) });
+      if (cells.length) out.push({ said: "These read its cells. Their formulas say #REF! until it is put back or they are changed:", lines: cells.map(line) });
+      return out;
+    }
+    function within(words, base) {
+      return /^[\[!]/.test(words.split("'#" + base).slice(1).map(function(t) {
+        return (/^(?:~[a-z0-9]{1,12})?'([\[!])/.exec(t) || [])[1] || "";
+      }).join(""));
+    }
+    return { anew: anew, followed: followed, letters: letters2, listed: listed, mark: mark, moved: moved, over: over, readers: readers, same: same, within: within };
+  }
+
+  // packages/ground-links/src/sources-who-reads-joins.ts
+  var FIGURE = String.fromCharCode(1);
+  var END = String.fromCharCode(2);
+
   // apps/bridge/src/carried/shell-keeping-rules.ts
-  var names = { cutShellKeepingRules: { answersKept: answersKept, countsAsChange: countsAsChange, driveWork: driveWork, sharedStore: sharedStore, sharedTheme: sharedTheme, slidesKept: slidesKept, tabsJoined: tabsJoined, trailLines: trailLines, whoReads: whoReads, workBackup: workBackup } };
+  var names = { cutShellKeepingRules: { acrossSources: acrossSources, answersKept: answersKept, countsAsChange: countsAsChange, driveWork: driveWork, savedViews: savedViews, sharedStore: sharedStore, sharedTheme: sharedTheme, slidesKept: slidesKept, tabsJoined: tabsJoined, trailLines: trailLines, whoReads: whoReads, workBackup: workBackup } };
 
   // apps/bridge/src/the-bridge.ts
   carry(typeof window !== "undefined" ? window.PORTAL = window.PORTAL || {} : globalThis.PORTAL = globalThis.PORTAL || {}, names, { "from": "apps/bridge/src/carried/shell-keeping-rules.ts", "carried": ["cutShellKeepingRules"], "dropped": [], "where": [] });

@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 import { figuresDates } from '@madav-studio/ground-figures';
 import { formulaEngine } from '@madav-studio/ground-formulas';
+import { sourceTerms } from '@madav-studio/ground-links';
 import * as own from '../src/index.ts';
 
 type Any = any;
@@ -74,7 +75,7 @@ function book({ row, col, skip = [], days, round: wide, text, asks, ...more }: A
 const OLD = fs.readFileSync(new URL('../../../old-studio/templates/formula.js', import.meta.url), 'utf8');
 const plain = (v: Any): Any => { if (Array.isArray(v)) return v.map(plain); if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).filter((x) => x[1] !== undefined).map(([k, x]) => [k, plain(x)])); return Object.is(v, -0) ? 0 : v; };
 export function formulas(pieces: Partial<Pieces>, text = OLD): Any {
-  const box: Any = vm.createContext({ console, PORTAL: { cutCellsTableRules: { formulaEngine, ...pieces } } }); vm.runInContext(text, box);
+  const box: Any = vm.createContext({ console, PORTAL: { cutCellsTableRules: { formulaEngine, sourceTerms, ...pieces } } }); vm.runInContext(text, box);
   const F = box.PORTAL.formula; F.reads(() => ({ LIMITS, MON: figures.MON, DAY0: figures.DAY0, RUNS_ON, tnum: figures.tnum, tfig: figures.tfig, tdate: figures.tdate, tdOf: figures.tdOf, dayNo: figures.dayNo, roundUp: figures.roundUp, apartBy3: figures.apartBy3 })); return F;
 }
 export function questions(pieces: Pieces = own, F: Any = formulas(pieces)): Record<string, (...given: never[]) => unknown> {

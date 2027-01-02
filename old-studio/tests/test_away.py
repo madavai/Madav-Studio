@@ -48,7 +48,7 @@ class Away(unittest.TestCase):
             self.assertIn("PORTAL.away.open(", read("templates", *p.split("/")), p)
         # no place keeps a press listener of its own to shut what it opened
         for p in places + menus:
-            s = read("templates", *p.split("/"))
+            s = read("templates", *p.split("/")) + (read("templates", "shell-keeping-rules.js") if p in ("shell/documents.js", "shell/archive.js") else "")
             self.assertIsNone(re.search(r'addEventListener\("(pointerdown|mousedown)", (away|softOut|menuAway|bpOut|popOut)\b', s), p)
 
     def test_every_window_asks_it(self):
@@ -59,7 +59,7 @@ class Away(unittest.TestCase):
         wins = ["chooser.js", "bringin.js", "anywhere.js", "eyelist.js", "assist.js", "icons.js", "dive.js", "present/deck.js", "shell/documents.js", "shell/templates.js",
                 "shell/archive.js", "views/lib/widgets/window.js", "views/lib/widgets/options.js", "views/lib/widgets/reading.js", "views/lib/widgets/model.js", "editor/drawing.js"]
         for p in wins:
-            s = read("templates", *p.split("/")) + (read("..", "packages", "ground-counting", "src", "dive-grouping-comes-next.ts") + read("templates", "dive-grouping-comes-next.js") if p == "dive.js" else "") + (read("templates", "keeping-app-alone.js") + read("..", "packages", "ground-keeping", "src", "icons.ts") + read("..", "packages", "ground-keeping", "src", "assist-talk-kept.ts") if p in ("assist.js", "icons.js") else "") + (read("templates", "icons-unpacking.js") if p == "icons.js" else "") + (read("templates", "assist-cleaner-description.js") + read("..", "packages", "ground-values", "src", "assist-cleaner-description.ts") if p == "assist.js" else "") + (read("..", "packages", "ground-links", "src", "anywhere-description-cleaned-written.ts") + read("templates", "anywhere-description-cleaned-written.js") if p == "anywhere.js" else "")
+            s = read("templates", *p.split("/")) + (read("..", "packages", "ground-counting", "src", "dive-grouping-comes-next.ts") + read("templates", "dive-grouping-comes-next.js") if p == "dive.js" else "") + (read("templates", "keeping-app-alone.js") + read("..", "packages", "ground-keeping", "src", "icons.ts") + read("..", "packages", "ground-keeping", "src", "assist-talk-kept.ts") if p in ("assist.js", "icons.js") else "") + (read("templates", "icons-unpacking.js") if p == "icons.js" else "") + (read("templates", "assist-cleaner-description.js") + read("..", "packages", "ground-values", "src", "assist-cleaner-description.ts") if p == "assist.js" else "") + (read("..", "packages", "ground-links", "src", "anywhere-description-cleaned-written.ts") + read("templates", "anywhere-description-cleaned-written.js") if p == "anywhere.js" else "") + (read("templates", "shell-keeping-rules.js") if p in ("shell/documents.js", "shell/archive.js") else "")
             self.assertRegex(s, r"\b(PORTAL|P)\.(win\.open|figuresWin|chooser\.open)\(", p)      # the chooser is one of them (step AC1: the window that adds a chart opens by it)
             self.assertIsNone(re.search(r"\.target === (back|panel|helpBox|win|aboutBox|lnBox|dlg)\b", s), p)
         # the band's panel on a tablet: since observation 458 the slide's editing screen's own pane, a pop-up in the middle (editor/hero.js)
