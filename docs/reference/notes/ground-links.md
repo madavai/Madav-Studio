@@ -111,7 +111,7 @@ Found by a program that changes a unit file's own tree, so that every `in` and e
 
 | Check | It needs |
 |---|---|
-| `tests/test_srctabs.py` (red) | The part's file in the text where it counts `farAreas` and `FAR_AT` |
+| `tests/test_srctabs.py` (red, and one place that holds less) | The part's file in the text where it counts `farAreas` and `FAR_AT`, and in the one where it counts `fmCome` |
 | `tools/check-cells.mjs` (red) | Its look for a second engine forbids the word `fmLex` in the sheet's made script outside the engine's and the readers' sections: the links' section is one more that may ask it and never define it |
 | `packages/ground-formulas/test/engine-stands-in.ts`, `packages/ground-reading/test/handed.ts` (red) | `sourceTerms` among the made rules they hand the old `formula.js` by name |
 | `tests/test_cells.py` (right, and holding less, four places) | The part's file beside `formula.js` in two texts, and in its list of scripts |
