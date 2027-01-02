@@ -1,6 +1,6 @@
 {
   "what": "The names the old Studio's scripts hang on the shared name PORTAL. Made by node tools/bridge.mjs --write, never by hand.",
-  "count": {"names":608,"asked":608,"byName":599},
+  "count": {"names":609,"asked":609,"byName":600},
   "walks": ["workspace.js"],
   "unread": [],
   "names": {
@@ -80,6 +80,7 @@
     "cutCellsTableRules": {"offers":[],"moved":["cells-table-rules.js"],"asks":["canvas/sheetbook.js","canvas/tabletools.js","canvas/wordsin.js","cells.js","formula.js"]},
     "cutCoreSwitchboard": {"offers":[],"moved":["core-switchboard.js"],"asks":["core.js"]},
     "cutDatarulesCheckResultSaid": {"offers":[],"moved":["datarules-check-result-said.js"],"asks":["datarules.js"]},
+    "cutDbopenBrowserDatabaseOpened": {"offers":[],"moved":["dbopen-browser-database-opened.js"],"asks":["dbopen.js"]},
     "cutDeckinTextWebPage": {"offers":[],"moved":["deckin-text-web-page.js"],"asks":["deckin.js"]},
     "cutDeckreadSentencesLeftOut": {"offers":[],"moved":["deckread-sentences-left-out.js"],"asks":["deckread.js"]},
     "cutDiveGroupingComesNext": {"offers":[],"moved":["dive-grouping-comes-next.js"],"asks":["dive.js"]},
@@ -102,7 +103,7 @@
     "cutHomeplanWrittenFigureRead": {"offers":[],"moved":["homeplan-written-figure-read.js"],"asks":["homeplan.js"]},
     "cutIngestFilePlainValues": {"offers":[],"moved":["ingest-file-plain-values.js"],"asks":["ingest.js"]},
     "cutJudgeRuleSentenceRead": {"offers":[],"moved":["judge-rule-sentence-read.js"],"asks":["judge.js"]},
-    "cutKeepingAppAlone": {"offers":[],"moved":["keeping-app-alone.js"],"asks":["assist.js","collect.js","icons.js","ideabox.js","join.js"]},
+    "cutKeepingAppAlone": {"offers":[],"moved":["keeping-app-alone.js"],"asks":["assist.js","collect.js","icons.js","ideabox.js","join.js","leftas.js"]},
     "cutKpihostWords": {"offers":[],"moved":["views/lib/kpihost-words.js"],"asks":["views/lib/kpihost.js"]},
     "cutLanguages": {"offers":[],"moved":["shell/languages.js"],"asks":["shell-words.js"]},
     "cutLivingFiguresReadWorked": {"offers":[],"moved":["living-figures-read-worked.js"],"asks":["living.js"]},

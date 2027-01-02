@@ -1,0 +1,11 @@
+
+(function(){"use strict";var a=function(a){return(typeof a==="object"||typeof a==="function")&&a!==null};function b(i,h,b){if(!a(i))throw new Error("The bridge (".concat(b.from,"): the old shared name is not there."));var f=Object.keys(h);for(var c=0;c<f.length;c+=1){var name=f[c];if(!b.carried.includes(name)&&!b.dropped.includes(name)){throw new Error("The bridge (".concat(b.from,'): "').concat(name,'" is not on the list of what existed. The bridge only carries what existed: nothing new is written against it.'));}}
+var g=b.carried.slice().sort(function(a,b){return a.split(".").length-b.split(".").length||(a<b?-1:a>b?1:0)});for(var e=0;e<g.length;e+=1)d(i,h,b,g[e]);}
+function d(i,g,f,name){if(!Object.prototype.hasOwnProperty.call(g,name)||g[name]===void 0){throw new Error("The bridge (".concat(f.from,'): "').concat(name,'" is still asked for by an old script, and the moved part does not offer it.'));}
+var c=name.split(".");var h=c.pop();var d=i;for(var b=0;b<c.length;b+=1){var e=d[c[b]];if(!a(e)&&f.where.includes(name))return;if(!a(e)){throw new Error("The bridge (".concat(f.from,'): "').concat(name,'" cannot be hung, because "').concat(c.slice(0,b+1).join("."),'" is not there yet. What offers it must stand earlier in the page.'));}
+d=e;}
+d[h]=g[name];}
+function c(a){return function(name,b){return new Promise(function(f,e){try{if(!a.there()){e(new Error("no store"));return;}
+var d=false,c=a.open(name,1);c.onupgradeneeded=function(){d=true;b.forEach(function(a){c.result.createObjectStore(a);});};c.onsuccess=function(){f({d:c.result,made:d});};c.onerror=function(a){if(a&&a.preventDefault)a.preventDefault();e(c.error);};}catch(a){e(a);}});};}
+var e={cutDbopenBrowserDatabaseOpened:{databaseOpener:c}};b(typeof window!=="undefined"?window.PORTAL=window.PORTAL||{}:globalThis.PORTAL=globalThis.PORTAL||{},e,{"from":"apps/bridge/src/carried/dbopen-browser-database-opened.ts","carried":["cutDbopenBrowserDatabaseOpened"],"dropped":[],"where":[]});})();
+(function(){"use strict";var a=(window.PORTAL=window.PORTAL||{});a.dbOpen=a.cutDbopenBrowserDatabaseOpened.databaseOpener({there:function(){return window.indexedDB;},open:function(name,a){return indexedDB.open(name,a);}});})();
