@@ -1,6 +1,6 @@
 # 63. The door for actions: what exists: move 1 of 2
 
-- State: Ready
+- State: Building
 - When: Next
 - Agreed: 29 December 2026, "yes"
 - Stage: 3. The ground is drawn out
@@ -12,9 +12,9 @@ One small move for "One door for every action" (`packages/ground-door`): 2 piece
 
 The move list:
 
-1. Take `old-studio/templates/icons.js`, lines 62-124 (about 63 lines): unpacking. Step 50 took stretches out of this file before: the lines are those of the file as it was read.
+1. Take `old-studio/templates/icons.js`, lines 62-124 (about 63 lines): unpacking. Step 50 took stretches out of this file before: the lines are those of the file as it stands on 2 January 2027.
    Put into `packages/ground-door/src/icons-unpacking.ts`.
-2. Take `old-studio/templates/shell/shared.js`, lines 91-115 (about 25 lines): the trail of changes. Steps 51 and 56 took stretches out of this file before: the lines are those of the file as it was read.
+2. Take `old-studio/templates/shell/shared.js`, lines 92-116 (about 25 lines): the trail of changes. Steps 51 and 56 took stretches out of this file before: the lines are those of the file as it stands on 2 January 2027.
    Put into `packages/ground-door/src/shared-trail-changes.ts`.
 
 A piece is first cut out inside the old folder and the checks are run. Then it is moved, made TypeScript, and the checks are run again. The file it came from reaches it through the bridge. The line numbers are from the reading. The new names are proposals: a clearer name is
