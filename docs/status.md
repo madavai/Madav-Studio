@@ -40,7 +40,7 @@ The chain of sessions: the seventh is at depth 6 of 8, its workers at 7. The eig
 
 ## Running
 
-`main` is at `b57e659` (pull request 188) and the papers after it. Pull request 191 (step 54, second part) is open and under review. Pull request 193 (step 64) too. Two workers and two reviewers run, two more workers start once these papers are merged, each `claude-opus-5-6` at `xhigh`.
+`main` is at `b57e659` (pull request 188) and the papers after it. Pull request 191 (step 54, second part) is open and under review. Pull request 193 (step 64) too. Four workers and two reviewers run, each `claude-opus-5-6` at `xhigh`.
 
 - Step 53, the last move of Keeping, in THREE pull requests: brief `docs/briefs/053-keeping-move-4-of-4.md`. The first, 178 (row 2, the rules that join), merged on 2 January, 04:25 UTC as `19567ef`, signed for that part alone.
   The second, 184 (rows 5, 6 and 7, each in part), merged on 2 January, 07:16 UTC as `92a6fed`, signed for that part alone; the print of the code went from `90e512ae1f` to `81a52c7bfa`.
@@ -49,8 +49,8 @@ The chain of sessions: the seventh is at depth 6 of 8, its workers at 7. The eig
   Nearly all of it hears and patches the page, and a made script would be the 120th of 120. Worker `session_01R7sWULLE8WwPjvSguxoYgj` since 10:43 UTC: the row stays whole (answered 10:51 UTC); pull request 193 holds its notes alone; reviewer `session_01R7sWULuztyWwWCWQAiJroi` since 10:58 UTC.
 - Step 59, the second move of the cleaners (ten rows into `packages/ground-values`), in THREE pull requests: brief `docs/briefs/059-the-cleaners-move-2-of-4.md`, branch `claude/step-59-the-cleaners-move-2-of-4`.
   The first: rows 1, 2, 4, 6, 8, 9, 10, and row 5 (`grid.js`, it changes the print of the code) only if its plan shows it does not meet the second part of Links. The second, row 3 (`filelook.js`, the logo's cleaner, a safety door), by a NEW worker on `-2`.
-  The third, row 7 (`ingest.js`, it changes the mark of the rules), by a NEW worker on `-3`, only after the second part of Links is merged. Its first worker starts once these papers are merged.
-- Step 62, the place in a host (one row of `assist.js`, a new part `packages/ground-host`): brief `docs/briefs/062-the-place-in-a-host-is-drawn-out.md`. A safety door: which page's messages are believed stays as today. Its worker starts once these papers are merged.
+  The third, row 7 (`ingest.js`, it changes the mark of the rules), by a NEW worker on `-3`, only after the second part of Links is merged. Its first worker: `session_01R7sWUJv7HDSva1kTiVicB8` since 11:05 UTC; it sends its plan first.
+- Step 62, the place in a host (one row of `assist.js`, a new part `packages/ground-host`): brief `docs/briefs/062-the-place-in-a-host-is-drawn-out.md`. A safety door: which page's messages are believed stays as today. Worker `session_01R7sWUMB7VFAvuEYrqNae9f` since 11:05 UTC; plan first.
 - Step 54, the first move of Links, in TWO pull requests: brief `docs/briefs/054-links-move-1-of-2.md`. The first, 175 (rows 1 and 5, the new `packages/ground-links`), merged on 2 January, 02:33 UTC as `c59d08e`, signed for that part alone.
   The second, rows 2, 3 and 4: NEW worker `session_01R7sWUNHtZ5AJEMwiz2nzmu` since 06:51 UTC on `claude/step-54-links-move-1-of-2-2`; its plan was accepted at 07:10 UTC:
   row 2 (`formula.js`) first; rows 3 and 4 since the door for actions' first move is merged (told 09:17 UTC), joining `shell-keeping-rules.js`.
