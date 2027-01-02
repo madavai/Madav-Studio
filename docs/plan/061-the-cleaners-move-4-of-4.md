@@ -15,8 +15,8 @@ The move list:
 1. Take `old-studio/templates/canvas/objects.js`, the rest of the file (about 447 lines): Cleans each thing kept on a slide or a theme’s page; holds the gallery of shapes and the rules that draw them. First cut out, each into a file of its own in the old folder, for a later
 step: lines 387-489 into `old-studio/templates/canvas/objects.for-object-media.js`; lines 549-1011 into `old-studio/templates/canvas/objects.for-object-shape.js`; lines 1013-1036 into `old-studio/templates/canvas/objects.for-object-typography.js`.
    Put into `packages/ground-values/src/objects.ts`.
-2. Take `old-studio/templates/canvas/model.js`, the rest of the file (about 299 lines): Names everything a slide may hold and cleans whatever is read back: things, colours, looks, words. Step 30 took stretches out of this file before: the lines are those of the file as it was
-read. First cut out, each into a file of its own in the old folder, for a later step: lines 219-347, 444-488 into `old-studio/templates/canvas/model.for-object-appearance.js`; lines 490-582 into `old-studio/templates/canvas/model.for-object-text.js`.
+2. Take `old-studio/templates/canvas/model.js`, the rest of the file (about 299 lines): Names everything a slide may hold and cleans whatever is read back: things, colours, looks, words. Step 30 took the rounding out of this file: the lines are those of the file as it stands on
+2 January 2027. First cut out, each into a file of its own in the old folder, for a later step: lines 201-329, 426-470 into `old-studio/templates/canvas/model.for-object-appearance.js`; lines 472-564 into `old-studio/templates/canvas/model.for-object-text.js`.
    Put into `packages/ground-values/src/model.ts`.
 
 "The rest of the file" is what is left once the stretches of other parts are cut out. Those stretches stay in the old folder, each as a file of its own, until their own steps. The line numbers are from the reading. The new names are proposals: a clearer name is written on this

@@ -40,21 +40,24 @@ The chain of sessions: the seventh is at depth 6 of 8, its workers at 7. The eig
 
 ## Running
 
-`main` is at `8077d76` (pull request 197, Keeping's last move) and the papers after it. No pull request of a move is open. One worker runs (`claude-fable-5-2` at `medium`); one more starts once these papers are merged.
+`main` is at `8077d76` (pull request 197, Keeping's last move) and the papers after it. No pull request of a move is open. Two workers run: row 3 of step 59 (`claude-fable-5-2` at `medium`) and step 55 (`claude-opus-5-6` at `xhigh`).
 
 - Step 59, the second move of the cleaners (ten rows into `packages/ground-values`), in THREE pull requests: brief `docs/briefs/059-the-cleaners-move-2-of-4.md`, branch `claude/step-59-the-cleaners-move-2-of-4`.
   The first, 196 (rows 1, 2 in part, 4, 5, 6, 8, 9 and 10), merged on 2 January, 15:00 UTC as `291c948`, signed for that part alone; the print of the code went from `81a52c7bfa` to `1a8281d1cc`.
-  The second, row 3 (`filelook.js`, the logo's cleaner, a safety door; its twin stands in the server's `store.js`): NEW worker `session_01R7sWUKp5vC4FaKxBbuRKU2` since 15:00 UTC on `-2`, `claude-fable-5-2` at `medium`; it sends its plan first.
+  The second, row 3 (`filelook.js`, the logo's cleaner, a safety door; its twin stands in the server's `store.js`): NEW worker `session_01R7sWUKp5vC4FaKxBbuRKU2` since 15:00 UTC on `-2`, `claude-fable-5-2` at `medium`.
+  Its plan was accepted at 15:10 UTC: the row whole, one text with the store held as for the emblem's rule; stop at 6,368.5 KB.
   The third, row 7 (`ingest.js`, it changes the mark of the rules), by a NEW worker on `-3` with `claude-fable-5-2`, after the second is merged.
 - Step 55, the second and last move of Links (`chapters.js`, `viewlink.js`; both cut by hand): brief `docs/briefs/055-links-move-2-of-2.md`, branch `claude/step-55-links-move-2-of-2`. `viewlink.js` changes the print of the code once more.
-  The form of a link is a promise: one made by either build opens the same in the other. Its worker starts once these papers are merged.
+  The form of a link is a promise: one made by either build opens the same in the other. Worker `session_01R7sWUJgPnJuiGfmx3b92TQ` since 15:46 UTC; it sends its plan first.
 
 ## What comes next
 
 - **Every new coordinator reads `docs/reference/how-the-move-goes.md` first**: "The owner's rules for the move" and "What every coordinator of the move does". Then "Project rules" in `CLAUDE.md`, and decisions 82 to 103 in `docs/decisions.md`.
 - **Which model** (decision 103, the owner on 2 January): `claude-fable-5-2` at `medium` for the complex pieces, worker and reviewer: row 3 and row 7 of step 59, step 338; `claude-opus-5-6` at `xhigh` for the others. The brief or the start says which and why.
 - **How many workers at once** is the coordinator's to decide, up to five, whenever it is safe (decision 94): no move before the one it waits for is merged, no two workers in the same files. `CLAUDE.md` is not changed, for decision 89 neither: "Do not change anything in CLAUDE.md."
-- **What waits for what**: 60 and 61 after 59 (no brief yet); the third part of 59 after its second (never two workers in one part); no two open moves that change the same mark or print (55 the print, row 7 of 59 the mark).
+- **What waits for what**: 60 after 59, 61 after 60; their briefs are written and their rows put right (2 January), neither is Building yet. Step 60: ONE pull request, `claude-opus-5-6`; its rows 2 and 3 change the print of the code, so not beside step 55.
+  Step 61 (two parts of `canvas.js`, both safety doors, carried by every downloaded file): TWO pull requests in turn, row 2 first, `claude-fable-5-2`; all by hand, never the program without `--dry`.
+  Also: the third part of 59 after its second (never two workers in one part); no two open moves that change the same mark or print (55 the print, row 7 of 59 the mark).
   `node tools/plan.mjs --next`. A step is set to Building in the papers, and those merged, BEFORE its worker starts: the start lock reads `main`.
 - **Told to the owner before it merges**: step 55 changes the print of the code once more; row 7 of step 59 the mark of the rules. Each in its "Merged:" line too.
 - **When the last move of stage 3 is merged** (left: 55, 59's rows 3 and 7, 60, 61): steps 312, 317 and 320 by one worker and one reviewer; step 327 and step 338 each by a worker and a reviewer of its own
