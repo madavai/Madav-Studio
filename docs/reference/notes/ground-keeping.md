@@ -360,8 +360,10 @@ Only what is new beside the moves above. The step comes in three pull requests, 
 
 ### Which old checks need what
 
-- **`check-join.mjs` line 11** loads `join.js` alone: it needs `keeping-app-alone.js` before it. Line 12 (no page, no store, no clock, no chance) needs the text of `src/join.ts` beside both, or it reads one line. `tests/test_join.py` runs it.
-- **`apps/bridge/test/ideas-handed-by-name.test.ts` line 21**: the list of who asks the made script.
+Two files have their lines since this pull request. Both were red; the reviewer decided each, with the fault laid in. None was found that holds less.
+
+- **`check-join.mjs` line 11** loaded `join.js` alone: it reads `keeping-app-alone.js` before it. Line 12 (no page, no store, no clock, no chance) reads the text of `src/join.ts` beside both, or it would look at one line. `tests/test_join.py` runs it.
+- **`apps/bridge/test/ideas-handed-by-name.test.ts` line 21**: the list of who asks the made script has `join.js` as its fifth.
 - No other check reads `join.js` by its name. Those that walk over `templates/` (`test_start`, `test_sec`, `test_onename`, `test_example_rows`, `check-bringin.mjs`) read the made script by themselves. Found by a note at each opening of the file (Python's `sys.addaudithook`, every start of a program skipped): all 214 unit files in 48 seconds.
 
 ### The time it took
