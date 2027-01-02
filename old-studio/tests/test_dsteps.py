@@ -32,7 +32,7 @@ class DashSteps(unittest.TestCase):
         own = eng.split("PORTAL.dsteps = (function () {")[1].split("})();")[0]
         self.assertIn("C().step(", own, "what a step does to a tile is the canvas's one rule")
         self.assertNotIn('"Soon"', eng.split("var KINDS")[1].split("function low")[0].replace('"Ask Madav", soon: true', ""), "Steps on a dashboard's bar is live")
-        ed = parts.read("editor.js")
+        ed = parts.read("editor.js") + parts.read("editor-tabletools-formula-typed-said.js") + parts.read("../../packages/ground-values/src/hero-band-kept.ts")
         self.assertIn("O_DASH.api.stepsStart()", ed)
         self.assertIn('P.cards.of("strip", { mode: "dash", where: "dash" }), thingCards([S.strip], S.strip, "strip")', ed)      # the one builder (plan step OL1), the slide's strip's own maker (plan step AF-B)
         self.assertNotIn("PORTAL.dsteps.", ed, "the screen decides nothing about steps: it asks the engine")

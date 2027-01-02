@@ -172,7 +172,10 @@ What would have been quicker: to keep the breaks inside one program. Each starte
 ### Which old checks need what
 
 - **None turned red**, and no check that loads one of these files alone needs a line: each loads the made script already, or nobody loads it (`collect.js`).
-- **Right, and holding less**, each shown the fault three times (on `main`, as it is, with its line): `check-filters.mjs` 9 and `check-handle.mjs` 13 (no page, no clock in the text of the old file); for the eight lines of the band `test_dsteps` 38, `test_inserts` 29, `test_join` 46 and 52, `test_core_engine` 104 and 421.
+- **Right, and holding less**, each shown the fault three times (on `main`, as it is, with its line): `check-filters.mjs` 9 and `check-handle.mjs` 13 (no page, no clock in the text of the old file); for the eight lines of the band `test_dsteps` 38, `test_inserts` 29, `test_join` 46 and 52, `test_core_engine` 104, 421 and 785 (the last is the reviewer's find: a card of the right panel made by two makers).
+- **A check that reads the old file with its notes needs the part's own file beside the made script**, for the builder drops every note: a forbidden word in a note is red on `main` and passes with the made script alone.
+  So `test_cells` 116, `test_sheetface` 60, `test_dsteps` 35, `test_inserts` 27 and `test_join` 44 read both. My lines read the made script alone; I had laid in code and never a note.
+- 29 files have their lines since this pull request, with those of row 5 below. The reviewer decided each, with the fault laid in.
 - **How they were found**: every opening of an old file by a unit check was noted with its line, and the made script's beside it: what opens the one and not the other is the list. 65 places open `collect.js`, and every one opens its made script too, for all of them walk over the folder. Only the editing screen has places that do not (26).
 
 ### Row 5: pasted text split into cells, its own commit

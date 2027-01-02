@@ -14,7 +14,7 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 let bad = 0; const check = (ok, name, said) => { console.log((ok ? "  ok    " : "  FAIL  ") + name + (ok || !said ? "" : "  (" + said + ")")); if (!ok) bad++; };
 const read = (...p) => fs.readFileSync(path.join(ROOT, ...p), "utf8"), J = JSON.stringify, now = () => Number(process.hrtime.bigint()) / 1e6;
 globalThis.window = globalThis; globalThis.PORTAL = {};
-const SHEET = read("templates", "gridsheet.js"), SRC = read("templates", "grid.js"), pure = SRC.split("// ---- the drawing")[0].replace(/^\s*\/\/.*$/gm, "");
+const SHEET = read("templates", "gridsheet.js"), SRC = read("templates", "grid-pasted-text-split.js") + read("templates", "grid.js"), pure = SRC.split("// ---- the drawing")[0].replace(/^\s*\/\/.*$/gm, "");
 new Function(read("templates", "exact.js"))(); new Function(read("templates", "exact.for-ground-counting.js"))(); new Function(read("templates", "names-value-named-ordered.js") + read("templates", "names.js"))();
 new Function(read("templates", "ingest-file-plain-values.js") + "\n" + read("templates", "ingest.js"))();
 new Function(read("templates", "profile-findings-facts-said.js") + read("templates", "profile.js"))();
@@ -159,7 +159,7 @@ check(/PORTAL\.kpiHost\.pop\(/.test(SRC.replace(/P\.kpiHost/g, "PORTAL.kpiHost")
 {
   const MD = read("templates", "views", "lib", "widgets", "model.js"), gw = MD.slice(MD.indexOf("PORTAL.gridWith = "), MD.indexOf("// The one window to type figures")), css = read("templates", "styles", "gridedit.css");
   check(/PORTAL\.grid\(/.test(gw) && /mode: "edit"/.test(gw) && /max: \{ rows: 60, cols: 12 \}/.test(gw) && !/addEventListener|querySelector|h\("|clipboardData/.test(gw) && gw.split("\n").length < 8, "PORTAL.gridWith is the grid in edit mode by its old name: the limits and the words are its own, no cell code");
-  check(!/\b(60|12)\b/.test(pure.slice(pure.indexOf("function table("))) && /lim\.rows/.test(pure) && /lim\.cols/.test(pure), "the limits are handed in by the place, never fixed in the grid");
+  const TYPED = read("..", "packages", "ground-values", "src", "grid-pasted-text-split.ts"); check(!/\b(60|12)\b/.test(TYPED) && /lim\.rows/.test(TYPED) && /lim\.cols/.test(TYPED), "the limits are handed in by the place, never fixed in the grid");
   check(SH.split("/*@include styles/gridedit.css*/").length === 3 && SH.indexOf("/*@include shell.css*/\n/*@include styles/gridedit.css*/") > 0 && SH.indexOf("/*@include styles/portal.css*/\n/*@include styles/gridedit.css*/") > 0, "the edit grid's look is one block, put into the shell's stylesheet and into the engine's");
   const others = [read("templates", "shell.css"), read("templates", "styles", "portal.css")].join("\n");
   check(!/wg-ged|wg-grid-ed/.test(others + SRC + MD) && !/(^|[}\n,])\.gd-(ed|esc|et|ek|ekc|eh|efoot|note|x|add)[ {.:]/.test(others) && /\.gd-et tr\.gd-eh td\{/.test(css), "no rule of the old grid is left, and neither stylesheet writes the edit grid's block a second time (a place says only where it differs, under its own window's name)");
