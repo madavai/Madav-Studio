@@ -38,7 +38,7 @@ class Canvas(unittest.TestCase):
         there; the icons are the one icon picker's (templates/icons.js, step S11c), never a gallery of the canvas or the ribbon. a presentation program's forms (`preset`), a shape's outline (`geom`) and numbers as Python writes them are the
         canvas's; the page's reader of a slide reads them there. Nothing is written twice."""
         canvas = parts.read("canvas.js"); self.assertNotRegex(parts.read("../../packages/ground-figures/src/guides-units.ts") + parts.read("../../packages/ground-figures/src/model-rounding.ts") + parts.read("canvas-guides-units.js") + parts.read("canvas-model-rounding.js"), r"\b(?:var|let|const) (?:ICONS|ICON_NAMES) = ")
-        brand = (TEMPLATES / "brand.js").read_text(encoding="utf-8") + (ROOT.parent / "packages" / "ground-words" / "src" / "brand-names-words-colours.ts").read_text(encoding="utf-8") + "".join(p.read_text(encoding="utf-8") for p in sorted((ROOT.parent / "packages" / "ground-reading" / "src").glob("brand-*.ts")))
+        brand = (TEMPLATES / "brand.js").read_text(encoding="utf-8") + (ROOT.parent / "packages" / "ground-values" / "src" / "brand-cleaner-drawings.ts").read_text(encoding="utf-8") + (ROOT.parent / "packages" / "ground-words" / "src" / "brand-names-words-colours.ts").read_text(encoding="utf-8") + "".join(p.read_text(encoding="utf-8") for p in sorted((ROOT.parent / "packages" / "ground-reading" / "src").glob("brand-*.ts")))
         shell = moved.shell()
         for name in ("ICONS", "ICON_NAMES"):
             self.assertNotRegex(canvas + (TEMPLATES / "cells-table-rules.js").read_text(encoding="utf-8") + (TEMPLATES / "cells-app-alone.js").read_text(encoding="utf-8"), r"\b(?:var|let|const) %s = " % name, name)
@@ -127,7 +127,7 @@ class Canvas(unittest.TestCase):
         app = moved.shell()
         canvas = parts.read("canvas.js") + parts.read("../../packages/ground-figures/src/guides-units.ts") + parts.read("../../packages/ground-figures/src/model-rounding.ts") + parts.read("canvas-guides-units.js") + parts.read("canvas-model-rounding.js")
         home = (TEMPLATES / "views" / "home.js").read_text(encoding="utf-8")
-        assist = (TEMPLATES / "assist.js").read_text(encoding="utf-8")
+        assist = (TEMPLATES / "assist.js").read_text(encoding="utf-8") + (ROOT.parent / "packages" / "ground-values" / "src" / "assist-cleaner-description.ts").read_text(encoding="utf-8")
         for gone in ('id: "ns-win"', '"ns-layouts"', '"slide-make"', "C.LAYOUTS", "C.sampled(", "C.layout("):
             self.assertNotIn(gone, app)
         for gone in ("var LAYOUTS", "function layout(", "function sampled("):

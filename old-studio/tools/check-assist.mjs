@@ -70,7 +70,7 @@ check(await editor(null, "") === true, "with no roles everyone is an editor, as 
 const box = { console, JSON, Math, Object, Array, String, Number, Promise, setTimeout, clearTimeout, isFinite };
 box.window = box; box.PORTAL = {}; box.addEventListener = () => {}; box.parent = box;
 box.document = { getElementById: (id) => id === "as-data" ? { textContent: JSON.stringify({ system: built.system, tools: built.tools, hosts: ["https://madav.example", "http://evil.example", "https://x.example/path", "javascript:alert(1)", "http://localhost:8080"] }) } : null, addEventListener: () => {} };
-vm.runInNewContext(readFileSync(new URL("../templates/keeping-app-alone.js", import.meta.url), "utf8") + readFileSync(new URL("../templates/assist.js", import.meta.url), "utf8"), box);
+vm.runInNewContext(readFileSync(new URL("../templates/keeping-app-alone.js", import.meta.url), "utf8") + readFileSync(new URL("../templates/assist-cleaner-description.js", import.meta.url), "utf8") + readFileSync(new URL("../templates/assist.js", import.meta.url), "utf8"), box);
 const AS = box.PORTAL.assist;
 check(AS && typeof AS.clean === "function" && typeof AS.draw === "function" && typeof AS.read === "function", "the page's entry point is there: PORTAL.assist with draw, read and clean");
 check(JSON.stringify(AS.hosts) === JSON.stringify(["https://madav.example", "http://localhost:8080"]), "only an https origin, or this computer's own, may hold the app and talk to it");
@@ -157,7 +157,7 @@ check(AS.csv([["a,b", "c\"d"], [1, 2]]) === '"a,b","c""d"\n1,2\n', "figures hand
     b.fetch = async () => { b.fetched++; return { ok: false }; }; if (o.madav) b.madav = o.madav;
     b.document = { getElementById: (id) => id === "as-data" ? { textContent: JSON.stringify({ system: built.system, alone: built.alone, tools: built.tools, hosts: [] }) } : null, addEventListener: () => {}, documentElement: { hasAttribute: () => false },
       createElement: () => ({ remove() {} }), head: { appendChild: (el) => { b.loads.push(el.src); setTimeout(() => { if (o.gives) { b.madav = o.gives; el.onload(); } else el.onerror(); }, 0); } } };
-    vm.runInNewContext(readFileSync(new URL("../templates/keeping-app-alone.js", import.meta.url), "utf8") + readFileSync(new URL("../templates/assist.js", import.meta.url), "utf8"), b); return b;
+    vm.runInNewContext(readFileSync(new URL("../templates/keeping-app-alone.js", import.meta.url), "utf8") + readFileSync(new URL("../templates/assist-cleaner-description.js", import.meta.url), "utf8") + readFileSync(new URL("../templates/assist.js", import.meta.url), "utf8"), b); return b;
   };
   const here = { hello: async () => ({ who: null, look: {} }), model: { ask: async () => ({ text: "" }) } }, shut = Object.assign({}, here, { hello: async () => { throw new Error("Madav did not answer."); } });
   const out = page({ at: "app.example", protocol: "https:" }), framed = page({ at: "app.example", protocol: "https:", framed: true }), top = page({ at: "madav-studio.localhost" }), inside = page({ at: "madav-studio.localhost", framed: true, gives: here }), given = page({ at: "madav-studio.localhost", framed: true, madav: here }), none = page({ at: "madav-studio.localhost", framed: true, gives: shut });

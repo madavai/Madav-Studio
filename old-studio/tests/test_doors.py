@@ -34,9 +34,9 @@ def between(text, a, b, pad=""):
 class Emblem(unittest.TestCase):
     def test_the_rule_is_one_text_in_the_store_and_the_page(self):
         a = between(read("functions", "api", "store.js"), "// ---- the emblem's rule: begin", "// ---- the emblem's rule: end ----")
-        b = between(read("templates", "brand.js"), "// ---- the emblem's rule: begin", "// ---- the emblem's rule: end ----", "  ")
+        b = re.sub(r"\??: (?:string|number|Raw|Names|Marks|Tag|Rule|Attr)(?:\[\])?(?: \| null)?(?= = |[,;)]| \{)", "", between(read("..", "packages", "ground-values", "src", "brand-cleaner-drawings.ts"), "// ---- the emblem's rule: begin", "// ---- the emblem's rule: end ----", "  "))
         self.assertGreater(len(a), 2000)
-        self.assertEqual(a, b)
+        self.assertEqual(a.split("\n", 1)[1], b.split("\n", 1)[1])
 
     def test_the_logos_rule_is_one_text_in_the_store_and_the_page(self):
         # step TH-E (observation 468): a logo is read by the band's one rule on every way in, the store's copy the same text
@@ -49,10 +49,10 @@ class Emblem(unittest.TestCase):
         self.assertIn("PORTAL.filelook.logoSrc(x.src) : \"\"; }", themes)
 
     def test_no_search_for_bad_words_stands_in_for_the_rule(self):
-        for name in (("functions", "api", "store.js"), ("templates", "brand.js"), ("..", "packages", "ground-words", "src", "brand-names-words-colours.ts"), *(("..", "packages", "ground-reading", "src", n) for n in sorted(os.listdir(os.path.join(ROOT, "..", "packages", "ground-reading", "src"))) if n.startswith("brand-"))):
+        for name in (("functions", "api", "store.js"), ("templates", "brand.js"), ("..", "packages", "ground-values", "src", "brand-cleaner-drawings.ts"), ("..", "packages", "ground-words", "src", "brand-names-words-colours.ts"), *(("..", "packages", "ground-reading", "src", n) for n in sorted(os.listdir(os.path.join(ROOT, "..", "packages", "ground-reading", "src"))) if n.startswith("brand-"))):
             text = read(*name)
             self.assertNotIn("<script[\\s\\S]*?<\\/script", text, "%s: the emblem is read and rewritten, never searched" % name[-1])
-        self.assertRegex(read("templates", "brand.js"), r"function clean\(svg\) \{ return emClean\(svg\); \}")
+        self.assertRegex(read("..", "packages", "ground-values", "src", "brand-cleaner-drawings.ts"), r"function clean\(svg: unknown\): string \{ return emClean\(svg\); \}"); self.assertIn("  var DRAWS = G.PORTAL.cutBrandNamesWordsColours.drawingsCleaner(), clean = DRAWS.clean, drawing = DRAWS.drawing, filesRule = DRAWS.filesRule;\n", read("templates", "brand.js"))
         store = read("functions", "api", "store.js")
         self.assertEqual(len(re.findall(r"emblem\.svg", store)), 5, "the store names an emblem's drawing where it is saved and where it is served, each time through the rule")
         self.assertEqual(len(re.findall(r"emClean\((?:c\.)?emblem\.svg\)", store)), 2)
