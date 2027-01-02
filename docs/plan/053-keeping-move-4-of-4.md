@@ -80,7 +80,10 @@ None.
 ### Rows that stay (2 January 2027, the first of three pull requests: none for the work on checks; the reason read by the reviewer)
 
 - Row 2 (`join.js`), in part: one line, which makes the rule once for the page and hangs it. Hung by the bridge, the rule would have to go into a downloaded presentation, which never had it. With step 144, whose `views/home.js` is the last that asks for it.
-- Rows 5, 6 and 7, whole for now: the second pull request. Rows 1, 3 and 4, whole for now: the third.
+- Row 5 (`unsaved.js`), in part: the two listeners of the page hidden and going away, and what runs as the script loads. They hear the browser. With step 144, whose `views/home.js` is the last that asks for it.
+- Row 6 (`leftas.js`), in part: a person's presses counted, and the line that makes it and hangs it. They hear the page and name its two stores. With step 139, whose `kpihost.js` and `heads.js` are the last that ask for it.
+- Row 7 (`dbopen.js`), in part: one line, which hands over the browser's database and hangs the opener. With step 144 (`shell/settings.js`, `shell/views.js`). `ingest.js` asks for it too, and no step takes the rest of that file.
+- Rows 1, 3 and 4, whole for now: the third pull request.
 
 ### Turned down, and why
 
@@ -100,3 +103,10 @@ None.
   The moved rule compared with the old one on 685,000 questions and 9,755 stories, none differs; 14 faults laid in, each seen; two tabs of two builds both ways, with a database and without, as on `main`; both downloaded files byte for byte.
   A nudge 29,773 and Undo 28,388 as before; 119 script files, 86 `cut` names, 0.04 KB less before the first screen. Two older checks behind; no check holds less. The old fault of step 326 is the same in both, and its test turns red when mended.
   Not tried: most other old check programs (the worker ran 181), another browser, two devices, the full walk.
+- 2 January 2027, the reviewer of pull request 184 (`session_01R7sWULqpNCPfbpmrXPkzsh`), who did not build it: **step 53 signed for its second part, rows 5, 6 and 7, each in part**, on `0795923`; merged as `92a6fed`. The step is Done only with its third pull request.
+  Old lines beside new: typed words 808,583 stories, a dashboard left 16,661, the database opened 5,553; none differs. A page closed in mid-typing, 80 runs in a browser, `main` and this build in all four pairings: every word came back.
+  The print of the code changes once (`90e512ae1f` to `81a52c7bfa`): seven openings in turn, each build makes its 33 answers once and finds them again, the same values and words; neither takes the other's. The mark of the rules is `main`'s.
+  The database there, missing, refused, stuck: the same element by element. The downloaded dashboard is `main`'s byte for byte; the presentation is 56 bytes more, and `PORTAL.leftAs` is asked 0 times there.
+  A nudge 29,773 and Undo 28,388 as on `main`; 119 script files, 88 `cut` names, 1.85 KB more before the first screen; `npm test` 1,124 of 1,124. Four older checks behind; none holds less with their lines in.
+  The reviewer's own: a test for whose the words were as a page goes away, which no test held; the worker closed four more such gaps. The old fault of step 334 shown on both builds.
+  Not tried: another browser, a real private window, two devices, the full walk, 25 old check programs (the worker ran them).
