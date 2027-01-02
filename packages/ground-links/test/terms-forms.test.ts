@@ -44,6 +44,11 @@ test('a column moved in the page: the term stays with its column, what cannot be
   assert.equal(T.farHome("='Price list'!D2"), "='#ab12cd34~off'!D2"); assert.equal(T.farSpoken("='#ab12cd34~off'!D2"), "='Price list'!D2");
   for (const f of ['SUM', 'sum', 'Count']) assert.equal(T.farHome(`=${f}('Price list'!A2:B9)`), `=${f}('#ab12cd34~k3x9'!A2:B9)`, f);      // all that a sum is given: one range, whatever the order of its columns
 });
+test('columns named apart and standing side by side there are one range again, also with a term of another source behind it', () => {
+  on({ ...world, letters: { ab12cd34: { kept: [1, 0, 2], shown: [1, 0, 2] } } }); const typed = "=MAX(1,HSTACK('Price list'!B2:B9,'Price list'!A2:A9))", is = "=MAX(1,'#ab12cd34~k3x9'!A2:B9)";
+  assert.equal(T.farHome(typed), is); assert.equal(T.farHome(`${typed}+'Plan Jan'!B2`), `${is}+'#tab1'!B2`); assert.equal(T.farHome(`='Plan Jan'!B2+${typed.slice(1)}`), `='#tab1'!B2+${is.slice(1)}`);
+  const kept = "=MAX(1,HSTACK('#ab12cd34~k3x9'!B2:B9,'#ab12cd34~k3x9'!A2:A9))", said = "=MAX(1,'Price list'!A2:B9)"; assert.equal(T.farSpoken(kept), said); assert.equal(T.farSpoken(`${kept}+'#tab1'!B2`), `${said}+'Plan Jan'!B2`); assert.equal(T.farSpoken(`='#tab1'!B2+${kept.slice(1)}`), `='Plan Jan'!B2+${said.slice(1)}`);
+});
 test('what is gone: by the names it had last, never by its id', () => {
   both('=Rates!B2', "='#gone1'!B2", 'tab1'); both("='Old rates'!B2", "='#gone1'!B2"); both("='Old list'[Cost]", "='#gone2'[m5]");
   on(world); assert.equal(T.farSpoken("='#nobody9'!B2"), '=#REF!'); assert.equal(T.farSpoken("='#nobody9'[m0]"), "='#nobody9'[m0]");

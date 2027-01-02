@@ -70,3 +70,35 @@ One rule writes into what it is handed (`calledNext`, the field `called` of a re
 About two hours in one session, 1 January 2027, by its clock. The pieces were typed by a program of replacements and cut in a copy outside the project while the plan was being answered; they stood in the branch a quarter of an hour after the word to cut.
 The tests took half an hour, the browser a quarter. The rest was the rounds of the old checks.
 What would have been quicker: not to start the check programs, the breaks and the search of the older checks at the same time. At a load of sixty the machine ran out of memory, and three of them had to run again.
+
+## The second pull request: row 2, a term that names another source or tab
+
+Only what is new beside the first one above.
+
+### What moved, and what stays
+
+| Row | Moved | Stays in the old folder, and why | Goes with |
+|---|---|---|---|
+| **2**, `formula.js`, a term that names another source or tab | By hand, whole (`sourceTerms`, 38 names) | Nothing of the row. About 45 lines that make the engine, the links and the two readers of a file once, and hang `PORTAL.formula` name by name | Step 77, with `canvas/tables.js` |
+
+- It joined `cells-table-rules.js`, a name of the mark of the rules, as the engine did: no script file, no name that begins with `cut`, no thin line. The mark goes from `1715656891` to `1989094b2e`; the print of the code stays.
+- 7.5 KB leave the canvas and 7.9 come into the made script. A downloaded file of either kind grows by 469 bytes, all of it the lines that hand over.
+
+### How the knot was opened
+
+- The engine needs eight names of the links as it is made; the links need six of the engine's readers, which are there only after it. **The links first, then the engine with them, then `terms.reads(engine.inner)`, once.** A question in place of that line would be a call more for each cell, and a term is read once for each.
+- Nothing asks a rule of the links between the two lines: `test/terms-forms.test.ts` makes the set with an `ask` that stops at any other question, and the bridge's own test asks the real scripts.
+- What is given another value while the page runs (`AT.host`, by `away`) stays on the one object both sides look at.
+
+### What the next one has to know
+
+- **An old limit, found and left**: what stands between `'` and `'` with one colon in it is read as a run of tabs. A source whose own name holds a colon (`Budget: new`) is therefore shown as `'Budget: new'!B2` and not read back from it. A column by its heading is. It is so on `main`; a test holds it as it is.
+- **The older browsers' check takes `#` before a letter for a private name**, also inside a pattern: `/^#bm-/` turns `what-a-browser-needs` red. Written `/^[#]bm-/` it means the same. Row 3 needs it.
+- Two test helpers of other parts hand the old `formula.js` its made rules by name, and each needs the new one: `packages/ground-formulas/test/engine-stands-in.ts` and `packages/ground-reading/test/handed.ts`.
+
+### How it was proved
+
+- Types off, by a program: 38 of 38 statements are the very same words.
+- Old lines beside new, both with the real engine: 7,428,260 made-up questions, none differs; a fault laid in was seen.
+- **Made-up questions pass over the rules that need two things to fit at once**: the mark a term was written for and the mark that is asked; a tab taken out and its sibling; an order of columns and an area across it. The first pool left 274 breaks of 1,475 unseen, and among them was the whole rule for columns that stand apart after a move.
+  Ten small makers of questions, each with its two things made to fit, found them.
