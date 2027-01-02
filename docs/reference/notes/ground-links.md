@@ -116,3 +116,6 @@ Found by a program that changes a unit file's own tree, so that every `in` and e
 | `packages/ground-formulas/test/engine-stands-in.ts`, `packages/ground-reading/test/handed.ts` (red) | `sourceTerms` among the made rules they hand the old `formula.js` by name |
 | `tests/test_cells.py` (right, and holding less, four places) | The part's file beside `formula.js` in two texts, and in its list of scripts |
 | `tests/test_daycases.py` (right, and holding less, two places) | The part's file in one text |
+
+- **`test_core_engine` and `test_onename` hold no less**: both read the made script as any other. The program that listens was too slow for them, so the faults were planted among the moved lines on both builds: the same tests turn red.
+- On `main` the door check of the canvas also refused a name there that nobody declares. In the part the compiler does (`npm run types`), and `test/values-alone.test.ts` refuses what is the page's.
