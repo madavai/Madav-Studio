@@ -2,7 +2,7 @@
 
 - Kind: Guide
 
-98 rows of 27 steps stayed in the old folder. The list is made from the steps, never typed. A row leaves it when it has moved.
+103 rows of 28 steps stayed in the old folder. The list is made from the steps, never typed. A row leaves it when it has moved.
 
 ## The list
 
@@ -103,6 +103,11 @@
 | **58.** The cleaners: move 1 of 4 | **Row 10** | Holding stays with the sheet for good; the two ask each other. No step takes it. Row 6 leaves nothing; what is left of `board.js` goes with step 85. | Not written on the step yet. |
 | **58.** The cleaners: move 1 of 4 | **Row 5** (`assist.js`), in part | `coarse`, one line that asks the page whether a finger points. | With step 115. |
 | **58.** The cleaners: move 1 of 4 | **Row 7** (`brand.js`), in part | `isObj`, because the only two that ask it, `siteFoot` and Admin Control's kept rule, stay and the cleaner asks it nowhere; and the three `keptRules` lines, which ask the page. | With the step that takes what is left of `brand.js` for the shell; none has that row yet. |
+| **59.** The cleaners: move 2 of 4 | **Row 2** (`editor/hero.js`), in part | 11 of its 19 lines set or read the live state of the editing screen; the way back, `heroVals`, is in no row and stays with them, so the two halves meet again. | With step 119, which takes the rest of `hero.js`. |
+| **59.** The cleaners: move 2 of 4 | What is left of `collect.js` goes with step 131; of `grid.js` with step 77. They are no rows. | Not written on the step yet. | Not written on the step yet. |
+| **59.** The cleaners: move 2 of 4 | What is left of `filters.js`, `handle.js`, `judge.js`, `masters.js` and `newer.js`, no rows either | Only the lines that put the halves together, ask the page and hang the name. No step takes them yet: `filters.js` with the later move of the filter tool, `handle.js` with the chart's forms, `judge.js`, `masters.js` and `newer.js` each with the step that builds its screen. | Not written on the step yet. |
+| **59.** The cleaners: move 2 of 4 | **Row 3**, one of rows 3 and 7: whole for now | The second and the third pull request. | Not written on the step yet. |
+| **59.** The cleaners: move 2 of 4 | **Row 7**, one of rows 3 and 7: whole for now | The second and the third pull request. | Not written on the step yet. |
 | **62.** The place in a host is drawn out | **Row 1** (`templates/assist.js`), in part | The listener at its moment, the order of its questions, whether this copy can draw, every send, `hello0`, and `host`, `probed`, `who` and `waits`, which `probe` and `askHost` in the same file read and write too. They are the page's own acts. | With step 115, which takes the rest of `assist.js`. |
 | **63.** The door for actions: what exists: move 1 of 2 | **Row 2** (`shell/shared.js`), in part | `trails`, `TR_KEY`, `TR_MAX`, the small store, the way of two tabs, `trailDrop` and what waits to be sent: the whole shell reads them, or they run as the script loads. And `wrote`, whole, with its three rules inside it (160 letters, one line a minute, the new line's form): it is the page's own act from first line to last, and taken out now the same lines would be cut twice and each nudge would count one call more. | With step 145, which takes the rest of `shell/shared.js`. |
 | **64.** The door for actions: what exists: move 2 of 2 | **Row 1** (`templates/endless.js`), whole | It finds, measures and pauses what moves on the page, and changes the browser's own `attachShadow` as it loads, and a part of the ground names no page. Its few rules are short expressions inside those lines: cut out, they cost calls (one more in every frame of a loop) and the page is asked as before. | With step 97, which takes `rowfit.js`, the other script that changes `attachShadow`, and `away.js`; where its home is (decision 47: the ground's door) is the owner's question, asked before step 69, the first that moves a script which asks for it. |
