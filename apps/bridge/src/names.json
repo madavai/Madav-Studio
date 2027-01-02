@@ -101,7 +101,7 @@
     "cutHomeplanWrittenFigureRead": {"offers":[],"moved":["homeplan-written-figure-read.js"],"asks":["homeplan.js"]},
     "cutIngestFilePlainValues": {"offers":[],"moved":["ingest-file-plain-values.js"],"asks":["ingest.js"]},
     "cutJudgeRuleSentenceRead": {"offers":[],"moved":["judge-rule-sentence-read.js"],"asks":["judge.js"]},
-    "cutKeepingAppAlone": {"offers":[],"moved":["keeping-app-alone.js"],"asks":["assist.js","collect.js","icons.js","ideabox.js"]},
+    "cutKeepingAppAlone": {"offers":[],"moved":["keeping-app-alone.js"],"asks":["assist.js","collect.js","icons.js","ideabox.js","join.js"]},
     "cutKpihostWords": {"offers":[],"moved":["views/lib/kpihost-words.js"],"asks":["views/lib/kpihost.js"]},
     "cutLanguages": {"offers":[],"moved":["shell/languages.js"],"asks":["shell-words.js"]},
     "cutLivingFiguresReadWorked": {"offers":[],"moved":["living-figures-read-worked.js"],"asks":["living.js"]},

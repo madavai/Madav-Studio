@@ -1,6 +1,6 @@
 // What two tabs of the browser made of the same thing, joined (step HF6, point F418; decisions 6066 to 6069):
 // node tools/check-join.mjs
-// templates/join.js (PORTAL.join) is pure: no page, no store, no clock. Read here alone it must take what one side alone changed from that side, join what
+// packages/ground-keeping/src/join.ts (PORTAL.join, made by the one line of templates/join.js) is pure: no page, no store, no clock. Read here alone it must take what one side alone changed from that side, join what
 // both changed part by part (records key by key, lists of records by their ids, lists of names), never lose a thing either side made, keep a thing one
 // side changed and the other took away, and come to the same answer on both sides wherever nothing had to give way. Each answer below was worked out by hand.
 import fs from "fs";
@@ -8,7 +8,7 @@ import path from "path";
 import { fileURLToPath } from "url";
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 let bad = 0, n = 0; const check = (ok, name, said) => { n++; console.log((ok ? "  ok    " : "  FAIL  ") + name + (ok || !said ? "" : "  (" + said + ")")); if (!ok) bad++; };
-const J = JSON.stringify, SRC = fs.readFileSync(path.join(ROOT, "templates", "join.js"), "utf8"), CODE = SRC.replace(/^\s*\/\/.*$/gm, "");
+const J = JSON.stringify, SRC = ["keeping-app-alone.js", "join.js"].map((f) => fs.readFileSync(path.join(ROOT, "templates", f), "utf8")).join("\n"), CODE = (SRC + "\n" + fs.readFileSync(path.join(ROOT, "..", "packages", "ground-keeping", "src", "join.ts"), "utf8")).replace(/^\s*\/\/.*$/gm, "");
 const W = {}; new Function("window", "globalThis", SRC)(W, W); const X = W.PORTAL.join, is = (got, want, name) => check(J(got) === J(want), name, J(got));
 
 // 1. values only

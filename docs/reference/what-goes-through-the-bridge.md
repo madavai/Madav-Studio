@@ -121,7 +121,7 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 | `cutHomeplanWrittenFigureRead` | moved, was `homeplan-written-figure-read.js` | 2: `homeplan.js`, `workspace.js` |
 | `cutIngestFilePlainValues` | moved, was `ingest-file-plain-values.js` | 2: `ingest.js`, `workspace.js` |
 | `cutJudgeRuleSentenceRead` | moved, was `judge-rule-sentence-read.js` | 2: `judge.js`, `workspace.js` |
-| `cutKeepingAppAlone` | moved, was `keeping-app-alone.js` | 5: `assist.js`, `collect.js`, `icons.js` and 2 more |
+| `cutKeepingAppAlone` | moved, was `keeping-app-alone.js` | 6: `assist.js`, `collect.js`, `icons.js` and 3 more |
 | `cutKpihostWords` | moved, was `views/lib/kpihost-words.js` | 2: `views/lib/kpihost.js`, `workspace.js` |
 | `cutLanguages` | moved, was `shell/languages.js` | 2: `shell-words.js`, `workspace.js` |
 | `cutLivingFiguresReadWorked` | moved, was `living-figures-read-worked.js` | 2: `living.js`, `workspace.js` |
