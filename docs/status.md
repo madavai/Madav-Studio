@@ -40,7 +40,7 @@ The chain of sessions: the seventh is at depth 6 of 8, its workers at 7. The eig
 
 ## Running
 
-`main` is at `d080885` (pull request 191, the last move that changed the Studio; pull request 193, the door's second move, notes alone, after it) and the papers after it. No pull request of a move is open. Three workers run, each `claude-opus-5-6` at `xhigh`.
+`main` is at `d080885` (pull request 191, the last move that changed the Studio; pull request 193, the door's second move, notes alone, after it) and the papers after it. Pull request 195 (step 62) is open and under review. Three workers and one reviewer run, each `claude-opus-5-6` at `xhigh`.
 
 - Step 53, the last move of Keeping, in THREE pull requests: brief `docs/briefs/053-keeping-move-4-of-4.md`. The first, 178 (row 2, the rules that join), merged on 2 January, 04:25 UTC as `19567ef`, signed for that part alone.
   The second, 184 (rows 5, 6 and 7, each in part), merged on 2 January, 07:16 UTC as `92a6fed`, signed for that part alone; the print of the code went from `90e512ae1f` to `81a52c7bfa`.
@@ -49,6 +49,7 @@ The chain of sessions: the seventh is at depth 6 of 8, its workers at 7. The eig
   The first: rows 1, 2, 4, 6, 8, 9, 10 and 5: worker `session_01R7sWUJv7HDSva1kTiVicB8` (11:05 UTC); plan accepted 11:17: row 2 in part; row 5 (`grid.js`) its last commit, it changes the print of the code (to about `1a8281d1cc`); stop at 6,366 KB.
   The second, row 3 (`filelook.js`, the logo's cleaner, a safety door), by a NEW worker on `-2`. The third, row 7 (`ingest.js`, it changes the mark of the rules), by a NEW worker on `-3`, only after the second part of Links is merged.
 - Step 62, the place in a host (one row of `assist.js`, a new part `packages/ground-host`): brief `docs/briefs/062-the-place-in-a-host-is-drawn-out.md`. A safety door. Worker `session_01R7sWUMB7VFAvuEYrqNae9f` (11:05 UTC); plan accepted 11:15: the door's rules leave, its acts stay.
+  Built 12:44 UTC as pull request 195, head `055d15e`: 289 cases of the door old beside new, 287 the same, 2 differ in one letter of a browser's own error sentence. Reviewer `session_01R7sWUJr8QomeDqgjnCrmkM` since 12:44 UTC.
 
 ## What comes next
 
