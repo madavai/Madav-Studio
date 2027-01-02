@@ -1,6 +1,6 @@
 # 52. Keeping: move 3 of 4
 
-- State: Building
+- State: Done
 - When: Next
 - Agreed: 29 December 2026, "yes"
 - Stage: 3. The ground is drawn out
@@ -62,6 +62,10 @@ One small move: the rows of the list are taken from the copy and put at their ne
 
 None.
 
+### Rows that stay (2 January 2027: none for the work on checks; the reason read by the reviewer)
+
+- Row 1 (`views/sheet.js`), in part: `after`, which waits for the kept answers with the clock and a timer before the page is drawn, the drawing's own turn. With step 139, which takes the rest of `sheet.js`.
+
 ### Turned down, and why
 
 None.
@@ -76,4 +80,8 @@ None.
 
 ## Tried
 
-None.
+- 2 January 2027, the reviewer of pull request 173 (`session_01R7sWUKW9umnF1nooZ237VZ`), who did not build it: **step 52 signed**, row 1 in part, on `e59802d`, its older checks on `5afbb01`; merged as `6f2edc4`.
+  The kept name compared with the old lines over 1,064,390 made-up pages, none differs; 28 kinds of change each give another name; 27 faults laid in, each seen.
+  Answers kept by one build found by the other, both ways, for 7 kinds of dashboard; after a real change both builds give the same new name. The screens in light, dark and phone width and both downloaded files as before, no error.
+  6,346.90 to 6,347.25 KB; 119 script files; 85 `cut` names; a nudge 29,773 and Undo 28,388 as before. Older checks: none red; eight places in seven files "check behind", worded by the reviewer, who read the made script because the worker's lines missed four faults. No check holds less.
+  GitHub on `5afbb01`: every check green. Not tried: two windows at once, another browser, the full walk, most other old check programs (the worker ran 181).

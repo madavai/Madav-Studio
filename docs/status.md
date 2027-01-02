@@ -13,7 +13,7 @@ It is for agents. The owner reads his own page, which takes "In one line" and "W
 
 ## In one line
 
-Stage 3, the ground is drawn out, is being built: 24 of its 35 moves are merged. The newest is step 51, the second move of Keeping: the rules of a kept source, the backup, the shared list, the company's theme, the drive and a person's slides are in the new project. Nothing a person sees has changed.
+Stage 3, the ground is drawn out, is being built: 25 of its 35 moves are merged. The newest is step 52, the third move of Keeping: the name a page's answers are kept under is in the new project. Nothing a person sees has changed.
 The page weighs 6,347 KB before the first screen, under its limit of 6,430 KB. The full walk of 1 January did not pass, for two checks of its own that are behind and no fault of the app.
 
 ## Which build
@@ -30,22 +30,22 @@ The chain of sessions: the sixth is at depth 5 of 8, its workers at 6. A seventh
 ## Merged
 
 - Stages 1 and 2, and stage 3 up to the first cut of the sheet: `docs/history/handover-the-move-2026-12-30-fourth.md` and the steps themselves. Stage 2 closed on the full walk of 29 December (run 52587241642 on `03caa9d`).
-- Stage 3, 24 of 35 moves, each with its reviewer's signature under "Tried" and its "Rows that stay" on its step: figures 1; Words 1 to 6; Counting 1 to 5 (the last: pull request 143, `f9a5d12`);
-  the sheet's own rules (three cuts); the switchboard; Keeping 1 and 2 (pull requests 154 and 158; 161, 166 and 169, the last `abc79f5`); Reading a file 1 to 3 (pull requests 145; 150 and 152; 155 and 160, the last `7d331a8`); 
+- Stage 3, 25 of 35 moves, each with its reviewer's signature under "Tried" and its "Rows that stay" on its step: figures 1; Words 1 to 6; Counting 1 to 5 (the last: pull request 143, `f9a5d12`);
+  the sheet's own rules (three cuts); the switchboard; Keeping 1 to 3 (pull requests 154 and 158; 161, 166 and 169; 173, `6f2edc4`); Reading a file 1 to 3 (pull requests 145; 150 and 152; 155 and 160, the last `7d331a8`); 
   Formulas 1 to 3 (the engine: pull request 139, `88e369b`; the last: pull request 146, `2914be0`, the first merge of the sixth coordinator).
   The parts: `packages/ground-figures`, `ground-words`, `ground-counting`, `ground-sheet`, `ground-switchboard`, `ground-formulas`, `ground-reading`, `ground-keeping`. Their notes: `docs/reference/notes/`.
 - Beside the moves: the program of a move (step 300), strict made scripts (302), the rows that stayed and the helpers' counts on the owner's page (305, 307), the list of checks that hold less (306), 40 of them made whole (309), the made scripts shortened again (310, pull request 136, `a58b2f0`).
 - What each pull request of 31 December was, word for word as this page held it: `docs/history/handover-the-move-2026-12-31-fifth.md`.
-- On `main` now: `beforeAppKB` 6,346.9 of 6,430; 85 `cut` names, 79 thin lines (the owner's page says 68 until step 320 mends its count); 119 script files of 120 (a way to take one back: the first move of Formulas, "Tried"); one nudge of a slide 29,773 of 30,000; a scroll through data 83,392.
+- On `main` now: `beforeAppKB` 6,347.3 of 6,430; 85 `cut` names, 79 thin lines (the owner's page says 68 until step 320 mends its count); 119 script files of 120 (a way to take one back: the first move of Formulas, "Tried"); one nudge of a slide 29,773 of 30,000; a scroll through data 83,392.
 
 ## Running
 
-`main` is at `5d78e29` (papers, pull request 172) and these papers. Pull requests 173 and 174 are open and under review; two reviewers run.
-Three workers run since 1 January, 22:52 UTC, each `claude-opus-5-6` at `xhigh`, each on ONE branch; all three plans were accepted about 23:00 UTC.
+`main` is at `6f2edc4` (pull request 173, the thirteenth merge of the sixth coordinator) and these papers. Pull requests 174 and 175 are open and under review; two reviewers run. Each takes `main` in before it merges.
+Two workers run since 1 January, 22:52 UTC, each `claude-opus-5-6` at `xhigh`, each on ONE branch; their plans were accepted about 23:00 UTC.
 The second move of Keeping is Done in three pull requests (161, 166, 169); the signatures in full: `docs/history/the-move-step-051-signatures.md`.
 
-- Step 52, the third move of Keeping (`views/sheet.js`, one row): brief `docs/briefs/052-keeping-move-3-of-4.md`, branch `claude/step-52-keeping-move-3-of-4`. One pull request. Worker `session_01R7sWULoRFfjxkkaBHqAQQz`.
-  Built 2 January, 00:21 UTC as pull request 173: `after` stays in `sheet.js`; 6,347.25 KB; eight places in older checks would hold less. Reviewer `session_01R7sWUKW9umnF1nooZ237VZ`.
+The third move of Keeping is Done: pull request 173, merged on 2 January, 01:17 UTC as `6f2edc4`, signed on the step; `after` stays in `views/sheet.js`.
+
 - Step 54, the first move of Links, in TWO pull requests: brief `docs/briefs/054-links-move-1-of-2.md`, branch `claude/step-54-links-move-1-of-2`.
   The first makes the part and moves rows 1 and 5 (`anywhere.js`, `sources.js`); the second, rows 2, 3 and 4, by a NEW worker on `-2`. Worker `session_01R7sWUKqYxx1xqVzKf8vcpu`.
 - Step 56, who may see and change: brief `docs/briefs/056-who-may-see-and-change-is-drawn-out.md`, branch `claude/step-56-who-may-see-and-change`. Rows 1 to 4 run on the server and stay whole, with the move of the server, unless its plan shows otherwise; no rule looser.
