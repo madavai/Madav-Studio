@@ -82,7 +82,7 @@ Only what is new beside the first one above.
 | **2**, `formula.js`, a term that names another source or tab | By hand, whole (`sourceTerms`, 38 names) | Nothing of the row. About 45 lines that make the engine, the links and the two readers of a file once, and hang `PORTAL.formula` name by name | Step 77, with `canvas/tables.js` |
 
 - It joined `cells-table-rules.js`, a name of the mark of the rules, as the engine did: no script file, no name that begins with `cut`, no thin line. The mark goes from `1715656891` to `1989094b2e`; the print of the code stays.
-- 7.5 KB leave the canvas and 7.9 come into the made script. A downloaded file of either kind grows by 469 bytes, all of it the lines that hand over.
+- 7.5 KB leave the canvas and 7.9 come into the made script. A downloaded presentation grows by 441 bytes and a downloaded dashboard by 437, all of it the lines that hand over; both open with the same words.
 
 ### How the knot was opened
 
@@ -94,7 +94,6 @@ Only what is new beside the first one above.
 
 - **An old limit, found and left**: what stands between `'` and `'` with one colon in it is read as a run of tabs. A source whose own name holds a colon (`Budget: new`) is therefore shown as `'Budget: new'!B2` and not read back from it. A column by its heading is. It is so on `main`; a test holds it as it is.
 - **The older browsers' check takes `#` before a letter for a private name**, also inside a pattern: `/^#bm-/` turns `what-a-browser-needs` red. Written `/^[#]bm-/` it means the same. Row 3 needs it.
-- Two test helpers of other parts hand the old `formula.js` its made rules by name, and each needs the new one: `packages/ground-formulas/test/engine-stands-in.ts` and `packages/ground-reading/test/handed.ts`.
 
 ### How it was proved
 
@@ -102,3 +101,18 @@ Only what is new beside the first one above.
 - Old lines beside new, both with the real engine: 7,428,260 made-up questions, none differs; a fault laid in was seen.
 - **Made-up questions pass over the rules that need two things to fit at once**: the mark a term was written for and the mark that is asked; a tab taken out and its sibling; an order of columns and an area across it. The first pool left 274 breaks of 1,475 unseen, and among them was the whole rule for columns that stand apart after a move.
   Ten small makers of questions, each with its two things made to fit, found them.
+- **Written by one build and read by the other**, in one browser, one address, one set of stores, in all four orders: a typed source that reads another by a cell, an area, a whole column and a column's name; a workbook of two tabs; a slide's table that reads the source. Then a figure and a heading changed there, the source removed, the app opened again by the first build.
+  504 things compared in each (every screen's words, cells and the line on top, every kept record): 484 are the same, and the 20 others are four lists the app keeps its marks in, made from the time of day. Each build marks the sources with its own mark of the rules as it opens them, the figures stay, and nothing is said.
+- The clock of that page runs (`page.clock.install`), so kept times differ by parts of a second: mask them before the comparison.
+
+### Which old checks need what
+
+Found by a program that changes a unit file's own tree, so that every `in` and every call is noted where its text holds the moved lines, on both builds; each line was then shown the fault on `main`, here, and here with the line.
+
+| Check | It needs |
+|---|---|
+| `tests/test_srctabs.py` (red) | The part's file in the text where it counts `farAreas` and `FAR_AT` |
+| `tools/check-cells.mjs` (red) | Its look for a second engine forbids the word `fmLex` in the sheet's made script outside the engine's and the readers' sections: the links' section is one more that may ask it and never define it |
+| `packages/ground-formulas/test/engine-stands-in.ts`, `packages/ground-reading/test/handed.ts` (red) | `sourceTerms` among the made rules they hand the old `formula.js` by name |
+| `tests/test_cells.py` (right, and holding less, four places) | The part's file beside `formula.js` in two texts, and in its list of scripts |
+| `tests/test_daycases.py` (right, and holding less, two places) | The part's file in one text |
