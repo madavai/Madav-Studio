@@ -163,6 +163,12 @@ Only what is new beside the two above. Row 5 stands below it. Rows 3 and 7 have 
 - **In a browser, a filter kept is not where one looks for it**: `portal.saved-filters` becomes a view in `portal.widgets` at the first opening, and how a dashboard was left (`portal.left`) goes before both and is written as the page goes away.
   Four of ten cases showed the filter of the case before, and both builds agreed. Set a case on a page of the same address that is not the app, take both records away, and read on the page which filter it has.
 
+### The time it took
+
+2 January 2027, by its clock. The cut stood in a copy, carried, built and measured, before the plan was sent, a quarter of an hour after the start, and in the branch a few minutes after the word to cut. The tests took half an hour, the browser another, beside the search of the older checks.
+The rest was waiting: a round of 173 old programs on each build, `test_budgets` alone (twelve minutes), and three programs that want the machine alone.
+What would have been quicker: to keep the breaks inside one program. Each started the test files anew, and 3,720 of them took eight minutes on four processors. And to take `main` in before the first round, for the round then holds.
+
 ### Which old checks need what
 
 - **None turned red**, and no check that loads one of these files alone needs a line: each loads the made script already, or nobody loads it (`collect.js`).
