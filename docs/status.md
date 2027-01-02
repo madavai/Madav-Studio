@@ -46,7 +46,7 @@ The chain of sessions: the seventh is at depth 6 of 8, its workers at 7. The eig
   The second, 184 (rows 5, 6 and 7, each in part), merged on 2 January, 07:16 UTC as `92a6fed`, signed for that part alone; the print of the code went from `90e512ae1f` to `81a52c7bfa`.
   The third, rows 1, 3 and 4, by a NEW worker on `-3`: it joins `shell-keeping-rules.js` and `keeping-app-alone.js`, so it starts only after the second part of step 54 is merged, which has the first in hand.
 - Step 64, the second and last move of the door for actions (`endless.js`, one row): brief `docs/briefs/064-the-door-for-actions-what-exists-move-2-of-2.md`, branch `claude/step-64-the-door-for-actions-what-exists-move-2-of-2`.
-  Nearly all of it hears and patches the page, and a made script would be the 120th script file of 120: "it stays whole" is a likely and accepted outcome. Worker `session_01R7sWULLE8WwPjvSguxoYgj` since 10:43 UTC; it sends its plan first.
+  Nearly all of it hears and patches the page, and a made script would be the 120th script file of 120: "it stays whole" is a likely and accepted outcome. Worker `session_01R7sWULLE8WwPjvSguxoYgj` since 10:43 UTC; answered 10:51 UTC: the row stays whole, the pull request holds its notes alone.
 - Step 59, the second move of the cleaners (ten rows into `packages/ground-values`), in THREE pull requests: brief `docs/briefs/059-the-cleaners-move-2-of-4.md`, branch `claude/step-59-the-cleaners-move-2-of-4`.
   The first: rows 1, 2, 4, 6, 8, 9, 10, and row 5 (`grid.js`, it changes the print of the code) only if its plan shows it does not meet the second part of Links. The second, row 3 (`filelook.js`, the logo's cleaner, a safety door), by a NEW worker on `-2`.
   The third, row 7 (`ingest.js`, it changes the mark of the rules), by a NEW worker on `-3`, only after the second part of Links is merged. Its first worker starts once these papers are merged.
@@ -62,8 +62,7 @@ The chain of sessions: the seventh is at depth 6 of 8, its workers at 7. The eig
 - **Every new coordinator reads `docs/reference/how-the-move-goes.md` first**: "The owner's rules for the move" and "What every coordinator of the move does". Then "Project rules" in `CLAUDE.md`, and decisions 82 to 100 in `docs/decisions.md`.
 - **How many workers at once** is the coordinator's to decide, up to five, whenever it is safe (decision 94): no move before the one it waits for is merged, no two workers in the same files. `CLAUDE.md` is not changed, for decision 89 neither: "Do not change anything in CLAUDE.md."
 - **What waits for what**: 55 for 54; 59 and 62 are being built; 60 and 61 after 59; the third part of 53 (rows 1, 3, 4; a NEW worker on `-3`) after the second part of 54 is merged; 64 is being built.
-  `node tools/plan.mjs --next`.
-  A step is set to Building in the papers, and those merged, BEFORE its worker starts: the start lock reads `main`.
+  `node tools/plan.mjs --next`. A step is set to Building in the papers, and those merged, BEFORE its worker starts: the start lock reads `main`.
 - **Told to the owner before it merges** (the coordinators' page): that the cleaners' first part changes the mark of the rules once, and row 6 of the last move of Keeping the print of the code once. Both were told to him on 2 January (02:28 and 04:33 UTC); say it again in the "Merged:" message.
 - **No full walk has run on**: steps 49 to 52, 56, 58, 63, and what is merged of 53 and 54 (the walk of 1 January ran on `1c58899`, 21 moves in). The stage's own walk covers them.
 - **For the plan**: row 6 of step 79 still names `sketch.for-object-chart.js`, never made. No step has a row yet for: the rest of `pictures.js` (reads and draws a picture); what is left of `brand.js` for the shell (the company's names, words and colours, the object on the shared name;
@@ -138,6 +137,7 @@ In a private window, where the browser gives no database, a slide deleted in one
 ## Questions waiting for their step
 
 - For the second part of the cleaners' first move: the emblem's rule (row 7) is held today as ONE TEXT with `store.js` by `test_doors.py` 36, 37, 55 and `check-store.mjs` 310-313; once it is TypeScript that promise needs another way to be held: the reviewer's decision, possibly the owner's.
+- For the owner, before the move that takes `rowfit.js` and `away.js` (step 97): is the home of `endless.js` the ground's door (decision 47) or the screen's tools? It hears and patches the page, and a part of the ground names no page; three things ask it, and a thing may not use a tool.
 - Freed by the table's rules and not yet moved: rows 4, 5 and 6 of the first move of Counting, and row 3 of the first move of figures; what each still needs stands in `docs/reference/notes/ground-sheet.md`.
 - For the program (`tools/move.mjs`), limits found and not mended: it cuts few stretches by itself (most are cut by hand and carried by it); a hand-cut piece is refused at its first carrying and carried at the second run, and its sentence misleads;
   `--dry` said 0 refused for step 46 where the real run refuses;
