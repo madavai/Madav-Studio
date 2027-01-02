@@ -41,10 +41,7 @@ The chain of sessions: the seventh is at depth 6 of 8, its workers at 7. The eig
 ## Running
 
 `main` is at `19567ef` (pull request 178, the last merged move) and the papers after it. Pull request 180 is open and under review; pull request 184, the second of step 53, is a draft. One worker builds, one waits for its reviewer's lines, and one reviewer runs, each `claude-opus-5-6` at `xhigh`.
-  The sixth coordinator's reminders are cancelled and no papers of its wait on a branch.
 The second move of Keeping is Done in three pull requests (161, 166, 169); the signatures in full: `docs/history/the-move-step-051-signatures.md`.
-
-The third move of Keeping is Done: pull request 173, merged on 2 January, 01:17 UTC as `6f2edc4`, signed on the step; `after` stays in `views/sheet.js`.
 
 - Step 53, the last move of Keeping, in THREE pull requests: brief `docs/briefs/053-keeping-move-4-of-4.md`. The first, 178 (row 2, the rules that join), merged on 2 January, 04:25 UTC as `19567ef`, signed for that part alone.
   The second, rows 5, 6 and 7 (`unsaved.js`, `leftas.js`, `dbopen.js`):
@@ -57,6 +54,9 @@ The third move of Keeping is Done: pull request 173, merged on 2 January, 01:17 
   GitHub is red on it for 31 unit files and 34 old check programs that load the canvas alone: 43 lines proposed in 39 files, none changed by the worker. Reviewer `session_01R7sWUKqcSNnBBhL1VLebh3` since 04:37 UTC decides each.
 - Step 54, the first move of Links, in TWO pull requests: brief `docs/briefs/054-links-move-1-of-2.md`. The first, 175 (rows 1 and 5, the new `packages/ground-links`), merged on 2 January, 02:33 UTC as `c59d08e`, signed for that part alone.
   The second, rows 2, 3 and 4, by a NEW worker on `claude/step-54-links-move-1-of-2-2`: it starts only after the cleaners' first pull request is merged, for both change the mark of the rules.
+- Step 63, the first move of the door for actions, in ONE pull request: brief `docs/briefs/063-the-door-for-actions-what-exists-move-1-of-2.md`, branch `claude/step-63-the-door-for-actions-what-exists-move-1-of-2`.
+  A new part `packages/ground-door`. Its rows were put right on 2 January (`icons.js` lines 62-124, `shell/shared.js` lines 92-116). Its files meet no open pull request, but for the made lists.
+  Its worker starts once these papers are merged. Open for its plan: where the made script of row 1 stands (a downloaded presentation must keep its icons), and how much of row 2 leaves by hand.
 Who may see and change is Done: pull request 174, merged on 2 January, 01:36 UTC as `4a4a289`, signed on the step; a new part `packages/ground-access`; rows 1 to 4 stay whole on the server; no rule looser.
 
 ## What comes next
