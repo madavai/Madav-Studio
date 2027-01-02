@@ -40,7 +40,7 @@ The chain of sessions: the seventh is at depth 6 of 8, its workers at 7. The eig
 
 ## Running
 
-`main` is at `b57e659` (pull request 188, the cleaners' first move done, the fourth merge of a move by the seventh coordinator) and the papers after it. No pull request of a move is open. One worker runs, `claude-opus-5-6` at `xhigh`.
+`main` is at `b57e659` (pull request 188, the cleaners' first move done, the fourth merge of a move by the seventh coordinator) and the papers after it. Pull request 191 (step 54, second part) is open and under review. One worker and one reviewer run, each `claude-opus-5-6` at `xhigh`.
 
 - Step 53, the last move of Keeping, in THREE pull requests: brief `docs/briefs/053-keeping-move-4-of-4.md`. The first, 178 (row 2, the rules that join), merged on 2 January, 04:25 UTC as `19567ef`, signed for that part alone.
   The second, 184 (rows 5, 6 and 7, each in part), merged on 2 January, 07:16 UTC as `92a6fed`, signed for that part alone; the print of the code went from `90e512ae1f` to `81a52c7bfa`.
@@ -51,7 +51,8 @@ The chain of sessions: the seventh is at depth 6 of 8, its workers at 7. The eig
 - Step 54, the first move of Links, in TWO pull requests: brief `docs/briefs/054-links-move-1-of-2.md`. The first, 175 (rows 1 and 5, the new `packages/ground-links`), merged on 2 January, 02:33 UTC as `c59d08e`, signed for that part alone.
   The second, rows 2, 3 and 4: NEW worker `session_01R7sWUNHtZ5AJEMwiz2nzmu` since 06:51 UTC on `claude/step-54-links-move-1-of-2-2`; its plan was accepted at 07:10 UTC:
   row 2 (`formula.js`) first; rows 3 and 4 since the door for actions' first move is merged (told 09:17 UTC), joining `shell-keeping-rules.js`.
-  Row 2 is pushed (`ddb24f8`, 07:52 UTC), no pull request yet: it changes the mark of the rules once more (`1715656891` to `1989094b2e`): told to the owner before it merges.
+  Built 10:31 UTC as pull request 191, head `0b82922`: the mark of the rules goes from `1715656891` to `1989094b2e` (told to the owner before it merges); 6,360.14 KB; four older checks red, six hold less.
+  Reviewer `session_01R7sWULunVfEsZBoujzZuNF` since 10:31 UTC.
 
 ## What comes next
 
@@ -81,6 +82,7 @@ The chain of sessions: the seventh is at depth 6 of 8, its workers at 7. The eig
   The stage's own walk is still due when stage 3 closes; steps 312, 317 and 320 are mended together just before it, by one worker and one reviewer (decisions 92, 97 and 99); step 327 too, by a worker and a reviewer of its own, since it changes what the product does (decision 100).
 - **Step 308** (the forecast, `docs/pages/the-forecast.md`: stage 3 closes about 5 to 7 January 2027): renewed at each close of a stage; Done at its first renewal.
 - **Kept on the owner's word** ("Keep them."): `docs/materials/2026-12-30-five-observations.md`, and the briefs of the second move of Counting and of the rows that stayed.
+- Small things open (pull request 190, papers): "unit checks / 8" hung for 35 minutes with a browser left open and was stopped and started once more at 10:25 UTC; the machine says nothing of which check until it ends.
 - Small things open (from pull request 178, seen by its worker and its reviewer): on a busy machine `main` itself counts 29,871 and once 29,909 calls for one nudge of a slide, of the ceiling of 30,000: the 98 calls of a timer of `portal.workspace` fall into the step. Quiet, it is 29,773.
 - Small things open (from the reviewer of pull request 161): if the helper `old-studio/tests/moved.py` also read `shell-speak-rules.js`, ten of the rows step 37 left on the list of checks that hold less would be whole (tried green, no fault laid in yet);
   `test_scales` asks only that what was drawn is right, never how many, so a chart that never appears would pass.
