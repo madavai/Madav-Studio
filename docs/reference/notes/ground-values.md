@@ -28,8 +28,8 @@ For whoever moves the next cleaner: rows 5 and 7 of this step (its second pull r
 
 - **A cleaner in a closed function of its own** (`boardCards()`), also where nothing is handed in: a bare `clean`, `text` or `row` at the top of a file gives names in other made scripts another spelling.
 - **`ask.DAY0`**: `test/values-alone.test.ts` here lets `new Date(ask.DAY0 + days * 864e5)` pass beside `new Date(DAY0 + …)`, and nothing wider; a test holds 21 near misses. The copies in the other parts do not.
-- **Only what a check loads can be asked while the canvas is read.** `canvas-model-rounding.js` was asked by thin lines alone until now, so a check that loaded the canvas without it was right as long as nothing was rounded.
-  Row 9 takes its two rules while the canvas is read, so every such check is red at once, and none is silent. Since this step every check that loads the canvas has both made scripts before it, so a later piece of the canvas that joins one of the two needs no line.
+- **What was asked only now and then may be missing in many checks.** `canvas-model-rounding.js` was asked by thin lines alone until now, so a check that loaded the canvas without it was right as long as nothing was rounded.
+  Row 9 takes its two rules while the canvas is read, so 30 check programs were red at once, and 4 more through `sourcekit.mjs`; none was silent. Count them by running before the plan is sent: a search for the file's name gave 38.
 - **A cleaner is not always done after one turn where it cuts after it trims**: a name cut at 24 letters can end in a blank, which the next turn takes off. It is so in the old lines and was left.
 - **For steps 59 to 61**: twelve rows name a file `*.for-ground-values.js` that was never made. What is left of each old file is that file; take the row's lines as they stand today.
 
@@ -39,3 +39,24 @@ For whoever moves the next cleaner: rows 5 and 7 of this step (its second pull r
 - 2,160,000 made-up questions, half of them with all that is handed in frozen: none differs. A fault laid into each piece first was found.
 - **426 kept questions, each there because one break is seen by it**: 2,450 breaks, one place at a time, run against the tests as they are written. 2,390 are seen; the 60 others were read one by one and change no answer. The one loop that would never end was left out. Each of the 31 functions emptied once turns the tests red.
 - The same tests pass on the old lines, laid into a copy of the part: so what the tests say is what the old Studio said, also where a hand wrote it.
+- **In a browser, one address and one set of stores**, only the files behind the address exchanged: a slide, a board, a chart's notes and a workbook with formulas kept by one build and opened by the other, in all four orders. A source is marked anew once as the other build opens it, and found the next time.
+- **A slide that lost its chart measured nothing.** My first nudge "with a chart" had the wrong kind written for it; the canvas's cleaner left it out, and both builds agreed. Read what is kept after the act, not only the count.
+- **A reading that finds no cell says "the same"** too: print how many it found.
+
+### Which old checks need what
+
+| It loads or reads | It needs |
+|---|---|
+| The canvas by itself (30 programs, and `sourcekit.mjs`) | `canvas-model-rounding.js` before it |
+| `callouts.js` by itself (`check-callouts.mjs`) | `callouts-kept-note-notes.js` before it, and its text where the rules are read |
+| `cells-cleaners.ts` by its path (`test_cells`, `test_merged`, `test_keptorder`, `test_twice`) | The path in `ground-values` |
+| The order of the scripts in `shell-callouts` (`test_callouts`) | The new script's line |
+
+- **Right, and holding less**: `check-board.mjs` line 12 and `check-callouts.mjs` line 14 (no page, no clock), `test_cells.py` lines 214 and 256 (a cell read past its form; a second value of a table's rules), `test_canvas.py` line 460 (the units). Each was shown the fault in the moved lines three times: on `main`, as it is, and with its line.
+- **How they were found**: every unit file was run with its syntax tree changed, so that each `in` and each call is noted where its text holds a moved line, no assertion stopping it and every program's start skipped. This also hears a text put together with `"".join`, which a text of a class of its own does not.
+- 31 unit files are red for 34 programs: count both before the pull request is opened, for GitHub names the unit files.
+
+### The time it took
+
+About two hours and a quarter in one session, 2 January 2027, by its clock. The cut was made and measured in a copy while the plan was written, so the four rows stood, pushed, a few minutes after the word to cut, and the tests a quarter of an hour later. The rest was waiting: two rounds of 173 old programs, three at once, and three that want the machine alone.
+What would have been quicker: one search at a time beside a round. Five things at once on four processors made each of them slow.
