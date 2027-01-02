@@ -14,6 +14,9 @@ test("a tile's address and its code", () => {
   assert.equal(code({ from: 'page-ab12', std: 'cost' }), 'eyJmcm9tIjoicGFnZS1hYjEyIiwic3RkIjoiY29zdCJ9');
   assert.equal(JSON.stringify(clean({ name: 'N', kpi: { b: 1, a: 2 }, from: 'x1', more: 1 })), '{"from":"x1","kpi":{"b":1,"a":2},"name":"N"}');
 });
+test('nothing but plain values goes into an address', () => {
+  assert.deepEqual(clean({ from: 'x1', kpi: { a: 1, f: () => 1, s: Symbol('s'), n: 1e400, l: [() => 1, 2], 'b c': 3, '<b>': 4 } }), { from: 'x1', kpi: { a: 1, l: [2] } }); assert.equal(clean(() => 1), null);
+});
 test('the letters of a code are these 64, in this order', () => {
   const all = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
   assert.equal(pack(Array.from({ length: 12 }, (_, i) => i * 7)), 'WzAsNywxNCwyMSwyOCwzNSw0Miw0OSw1Niw2Myw3MCw3N10'); for (const c of all) assert.notEqual(unpack(`In${c}hIg`), undefined);
