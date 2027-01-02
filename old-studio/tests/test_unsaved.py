@@ -25,9 +25,10 @@ class Unsaved(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stdout[-3000:] + r.stderr[-2000:])
 
     def test_kept_at_a_quiet_moment_and_as_the_page_is_left(self):
-        page, rule = text("templates", "views", "data.js"), text("templates", "unsaved.js")
+        page, rule, kept = text("templates", "views", "data.js"), text("templates", "unsaved.js"), text("templates", "unsaved-sheet-typed-changes.js")
         self.assertEqual(len(re.findall(r"PORTAL\.unsaved\.keeper\(", page)), 1, "one keeper a sheet, begun in one place")
-        self.assertIn("t = setTimeout(K.now, REST)", rule)
+        self.assertIn("t = ask.later(K.now, REST)", kept)
+        self.assertIn("later: function (run, ms) { return setTimeout(run, ms); }", rule)
         self.assertIn('addEventListener("pagehide"', rule)
         for word in ("pagehide", "visibilitychange", "portal.unsaved"):
             self.assertNotIn(word, page, "when it is written is the keeper's, where it is written the store's")

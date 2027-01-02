@@ -152,8 +152,176 @@
     return { mark: mark, part: part, replay: replay };
   }
 
+  // packages/ground-keeping/src/unsaved-typed-kept.ts
+  function unsavedKept(ask) {
+    var REST = 500, LIVE = [], EARS = [], store = ask.store;
+    function keeper(o) {
+      var K = { id: o.id }, parts = [], t = 0, off = false, busy = false, last = "", full = false, was = "", by = ask.chance().toString(36).slice(2, 10), more = function() {
+        return o.more ? o.more() : {};
+      }, headOf = function(m) {
+        return Object.assign({ when: ask.written(), base: o.base, by: by }, m);
+      };
+      function tell(no) {
+        if (off || no === full) return;
+        full = no;
+        if (o.full) o.full(no);
+      }
+      K.soon = function() {
+        if (off) return;
+        ask.forget(t);
+        t = ask.later(K.now, REST);
+      };
+      K.now = function(going) {
+        ask.forget(t);
+        var I = store(), q, m, n = 0, l;
+        if (off || !I || o.held && o.held()) return;
+        if (busy) {
+          q = going === true && o.take([]);
+          m = more();
+          if (q && q.acts.length || going === true && m.bar) I.put(K.id, headOf(m), -1, q ? q.acts : [], true);
+          return;
+        }
+        if (going === true) {
+          q = o.take(parts);
+          if (q) {
+            parts = parts.slice(0, q.keep);
+            if (q.acts.length) parts.push(q);
+          }
+          while (n < parts.length && !parts[n].acts.length) n++;
+          m = more();
+          l = parts.slice(n).reduce(function(a, p) {
+            return a.concat(p.acts);
+          }, []);
+          if (!parts.length && !m.bar) {
+            if (q) I.drop(K.id);
+            return;
+          }
+          if (q || l.length || JSON.stringify(m) !== last) {
+            last = JSON.stringify(m);
+            I.put(K.id, headOf(m), n, l, true, was || void 0).then(null, function() {
+            });
+          }
+          return;
+        }
+        m = more();
+        q = o.take(parts) || ((parts.length || m.bar) && JSON.stringify(m) !== last ? { keep: parts.length, acts: [] } : null);
+        if (!q) return;
+        parts = parts.slice(0, q.keep);
+        if (q.acts.length) parts.push(q);
+        last = JSON.stringify(m);
+        if (!parts.length && !m.bar) {
+          I.drop(K.id);
+          return;
+        }
+        I.put(K.id, headOf(m), q.keep, q.acts, false).then(function(on) {
+          if (on !== false) q.acts = [];
+          if (on === false && !off) {
+            parts = [];
+            K.now();
+          } else tell(!!I.room && !I.room());
+        }, function() {
+          parts = [];
+          last = "";
+          tell(true);
+        });
+      };
+      K.over = function(drop) {
+        ask.forget(t);
+        off = true;
+        LIVE = LIVE.filter(function(x) {
+          return x !== K;
+        });
+        if (drop && store()) store().drop(K.id);
+      };
+      K.back = function(going) {
+        var I = store();
+        if (!I) return Promise.resolve("");
+        busy = true;
+        return I.get(K.id, o.base).then(function(k) {
+          if (off || !k || !(k.parts.length || k.head.bar)) {
+            busy = false;
+            K.soon();
+            return "";
+          }
+          if (k.head.base !== o.base) return I.aside(K.id).then(function() {
+            busy = false;
+            K.soon();
+            return "other";
+          });
+          if (going) going(true, k.head);
+          return new Promise(function(ok) {
+            var R = o.redo(k.parts);
+            (function on() {
+              if (off) {
+                ok("");
+                return;
+              }
+              if (!R.more(24)) {
+                ask.later(on, 0);
+                return;
+              }
+              parts = R.parts.map(function(x) {
+                return Object.assign({}, x, { acts: [] });
+              });
+              last = JSON.stringify(more());
+              was = k.head.by || "-";
+              I.put(K.id, Object.assign({}, k.head, { by: by, lost: void 0 }), k.parts.length, [], false, was).then(function(on2) {
+                was = "";
+                if (on2 === false && !off) {
+                  parts = [];
+                  K.now();
+                }
+              }, function() {
+                parts = [];
+                was = "";
+              });
+              busy = false;
+              if (going) going(false);
+              ok("back");
+              K.soon();
+            })();
+          });
+        });
+      };
+      K.busy = function() {
+        return busy;
+      };
+      LIVE.push(K);
+      if (store() && store().room && !store().room()) ask.later(function() {
+        tell(true);
+      }, 0);
+      return K;
+    }
+    function since(head) {
+      var d = ask.at(head.when), now = ask.today(), two = function(n) {
+        return (n < 10 ? "0" : "") + n;
+      };
+      return (d.year === now.year && d.month === now.month && d.date === now.date ? "" : ask.day(head.when) + ", ") + two(d.hour) + ":" + two(d.minute);
+    }
+    function leaving(fn) {
+      EARS.push(fn);
+      return function() {
+        EARS = EARS.filter(function(x) {
+          return x !== fn;
+        });
+      };
+    }
+    function left(going) {
+      LIVE.forEach(function(K) {
+        K.now(going || void 0);
+      });
+      EARS.slice().forEach(function(fn) {
+        try {
+          fn(going);
+        } catch (e) {
+        }
+      });
+    }
+    return { keeper: keeper, leaving: leaving, left: left, since: since };
+  }
+
   // apps/bridge/src/carried/unsaved-sheet-typed-changes.ts
-  var names = { cutUnsavedSheetTypedChanges: { typed: typed, typedChanges: typedChanges } };
+  var names = { cutUnsavedSheetTypedChanges: { typed: typed, typedChanges: typedChanges, unsavedKept: unsavedKept } };
 
   // apps/bridge/src/the-bridge.ts
   carry(typeof window !== "undefined" ? window.PORTAL = window.PORTAL || {} : globalThis.PORTAL = globalThis.PORTAL || {}, names, { "from": "apps/bridge/src/carried/unsaved-sheet-typed-changes.ts", "carried": ["cutUnsavedSheetTypedChanges"], "dropped": [], "where": [] });

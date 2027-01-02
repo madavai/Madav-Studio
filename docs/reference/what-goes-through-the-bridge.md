@@ -5,9 +5,9 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 
 ## The count
 
-- **607 names** hang on the shared name.
-- **607 are still asked for** by an old script: 598 by their own name, 9 because the name they hang under is. This is what shrinks as the parts move.
-- 505 are still offered by an old script, 96 have moved. Of those that moved, **96 go through the bridge today**.
+- **608 names** hang on the shared name.
+- **608 are still asked for** by an old script: 599 by their own name, 9 because the name they hang under is. This is what shrinks as the parts move.
+- 505 are still offered by an old script, 97 have moved. Of those that moved, **97 go through the bridge today**.
 - 6 are offered by no script: the old page builder or a check writes them.
 
 ## How to read it
@@ -99,6 +99,7 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 | `cutCellsTableRules` | moved, was `cells-table-rules.js` | 6: `canvas/sheetbook.js`, `canvas/tabletools.js`, `canvas/wordsin.js` and 3 more |
 | `cutCoreSwitchboard` | moved, was `core-switchboard.js` | 2: `core.js`, `workspace.js` |
 | `cutDatarulesCheckResultSaid` | moved, was `datarules-check-result-said.js` | 2: `datarules.js`, `workspace.js` |
+| `cutDbopenBrowserDatabaseOpened` | moved, was `dbopen-browser-database-opened.js` | 2: `dbopen.js`, `workspace.js` |
 | `cutDeckinTextWebPage` | moved, was `deckin-text-web-page.js` | 2: `deckin.js`, `workspace.js` |
 | `cutDeckreadSentencesLeftOut` | moved, was `deckread-sentences-left-out.js` | 2: `deckread.js`, `workspace.js` |
 | `cutDiveGroupingComesNext` | moved, was `dive-grouping-comes-next.js` | 2: `dive.js`, `workspace.js` |
@@ -121,7 +122,7 @@ Made by `node tools/bridge.mjs --write` from `old-studio/templates/`, never by h
 | `cutHomeplanWrittenFigureRead` | moved, was `homeplan-written-figure-read.js` | 2: `homeplan.js`, `workspace.js` |
 | `cutIngestFilePlainValues` | moved, was `ingest-file-plain-values.js` | 2: `ingest.js`, `workspace.js` |
 | `cutJudgeRuleSentenceRead` | moved, was `judge-rule-sentence-read.js` | 2: `judge.js`, `workspace.js` |
-| `cutKeepingAppAlone` | moved, was `keeping-app-alone.js` | 6: `assist.js`, `collect.js`, `icons.js` and 3 more |
+| `cutKeepingAppAlone` | moved, was `keeping-app-alone.js` | 7: `assist.js`, `collect.js`, `icons.js` and 4 more |
 | `cutKpihostWords` | moved, was `views/lib/kpihost-words.js` | 2: `views/lib/kpihost.js`, `workspace.js` |
 | `cutLanguages` | moved, was `shell/languages.js` | 2: `shell-words.js`, `workspace.js` |
 | `cutLivingFiguresReadWorked` | moved, was `living-figures-read-worked.js` | 2: `living.js`, `workspace.js` |

@@ -370,3 +370,59 @@ Two files have their lines since this pull request. Both were red; the reviewer 
 
 2 January 2027, by the clock of its commits. The cut was made and measured in a copy outside the project while the plan was being written. The tests stood a quarter of an hour after the session began, the pull request was open after thirty-five minutes.
 The rest was the two rounds of the old check programs, one on each build, and the lists of two tabs (80 cases, twelve minutes a pair of builds). What was quick: to let the old programs for two tabs do the proof, with the files of two builds, and not to write new ones.
+
+## Move 4 of 4 (step 53), its second pull request: rows 5, 6 and 7
+
+Only what is new beside the moves above. Typed words kept (`unsaved.js`), how a dashboard was left (`leftas.js`), the database opened (`dbopen.js`).
+
+### What moved, and what stays
+
+| Row | Moved, by hand | Stays in the old folder, and why | Goes with |
+|---|---|---|---|
+| **5**, `unsaved.js` | `unsavedKept` (`src/unsaved-typed-kept.ts`): `keeper`, `since`, `leaving`, `left`, with the list of keepers and of who listens | The two listeners and the lines run at load (`settle`, a sheet's typed changes made): they hear the browser. The lines that hand the page in and hang it | Step 144, whose `views/home.js` is the last that asks it (`since`); before it go 136 (`views/data.js`) and 139 (`views/lib/kpihost.js`) |
+| **6**, `leftas.js` | `leftAsKept` (`src/leftas-how-dashboard-left.ts`): what is kept, cleaned, cut to its limits and given back | The three listeners that count a person's presses, the end in a downloaded file, the line that makes and hangs it | Step 139, `views/lib/kpihost.js` |
+| **7**, `dbopen.js` | `databaseOpener` (`src/dbopen-browser-database-opened.ts`), whole | One line: it hands over the browser's database and hangs `PORTAL.dbOpen` | Step 144, `shell/settings.js`; before it go 142 (`slides.js`) and 136 (`watched.js`) |
+
+- Row 5 joined `unsaved-sheet-typed-changes.js`, row 6 `keeping-app-alone.js`, each asked by its old file already or standing before it. Row 7 has a made script of its own, the one new name that begins with `cut`: no made script that stands earlier goes into a downloaded presentation and into no dashboard.
+- **The whole of `leftas.js` stands between the marks a downloaded file leaves out** (`/*app<*/`), as the picker in `icons.js` does. In a file it ended at its first line and did nothing; so the piece may stand in a script no file carries, and no second name was needed.
+
+### The print of the code changed, once
+
+- **Any letter changed in the tag `view-lib-kpi` or `shell-exact` gives every dashboard's kept answers another root**: they are worked out once more at its next opening. `leftas.js` stands in the first. There is no way round it but to leave the file.
+- On "How to", the largest dashboard of the example: 363 answers missed and worked out, then 35 asked and all found. The same words each time.
+- **Two builds open on one dashboard replace each other's block** at each opening. Neither ever takes the other's: the name does not fit. It costs the time of a first opening, and no figure is old.
+- Step 55 changes the same tag (`viewlink.js`), and so will each later move of a dashboard's files.
+
+### What the next one has to know
+
+- **`unsaved.js` hands `store` over as the very function it asks itself**, so the store is still looked for at each asking: it comes later than the script, and the checks exchange it.
+- **The keeper never waits as the page goes away.** `test/handed-typing.ts` writes each asking with the turn of the chain of answers at which it came: one `then` more is seen.
+- **A store that says "no" for good is asked for ever** (`put` gives `false`, all is written anew, at once). It was so and is so; the store says "no" once only. In a made-up story the store has to fall silent at its end, or the loop runs on beside the next story.
+- **An old race, found and left**: a word typed and written, taken back by Undo, and the tab shut within half a second. The record is then let go by the database alone, and a closing page does not always finish that: the word is offered again at the next opening.
+  On `main` alone in 2 of 4 tries. Nothing is lost, and "Let them go" takes it away. A mend would write it beside the store, as the last words are.
+- **The opener of the database says nothing of a tab that holds it back**: the page waits with six words on it, on `main` too.
+- Strict changes nothing: the three files were strict.
+
+### How it was proved
+
+- Old and new beside each other, the new ones as the page has them (the made script, then the lines that stay): 300,000 stories of typed words, 620,000 of dashboards left, 120 of a database. None differs.
+- 333 places broken, one at a time: the kept tests see 328. The other five change nothing (an empty text where any text that fits no name would do; a function that was empty). Each of the 50 functions emptied once turns them red, but for that one.
+- **Put nothing in place of each value that is handed on, too.** Signs, numbers and texts broken one at a time had passed over four gaps and the reviewer's own find: whose the words were (`was`), as a page goes away between "Go on" and the store's answer. Of 163 such values the tests see 156 now; the other seven change nothing.
+- **The walk's own blocks with two builds in turn**: `check-served.js` copied outside the project with the page's text exchanged at each opening (wrap `route` of the context and of each page, and look for the walk's own text in what `fulfill` is handed). `points.js` takes its page from `sheetview.js`: exchange it there.
+  **Count how often each build was given out.** The first round passed and had exchanged nothing.
+- **What a page writes as it is closed is noted in the small store itself**, which outlives it. What the database still takes in after that differs from run to run, on one build too: compare up to the last words written beside the store, and what the next page shows.
+- **Look at the picture**: an address that leads nowhere in a downloaded presentation shows the slide before it, and both builds agree on it. The arrow key goes through the pages.
+
+### Which old checks need what
+
+Four files have their lines since this pull request. Two were red, two were right and held less; the reviewer decided each, with the fault laid in.
+
+- **Red**: `tests/test_unsaved.py` lines 28 and 30 look for the half second in the made script, and for the browser's own timer where it is handed in. `apps/bridge/test/ideas-handed-by-name.test.ts` line 21 has `leftas.js` as the sixth that asks `keeping-app-alone.js`: who adds a seventh names that line.
+- **Held less**: `tests/test_join.py` line 48 counts who hears the page go away in the made script too, and `tools/check-unsaved.mjs` line 15 reads the keeper's own file (no page and no store is named there).
+- No check reads `leftas.js`, and the one that reads `dbopen.js` by its name (`test_core_engine.py`) walks over the made scripts too.
+
+### The time it took
+
+An hour and a half in one session, 2 January 2027, by the clock of its commits. The cut was made and measured in a copy outside the project while the plan was being written, so it stood in the branch, pushed, with its tests, about twenty-five minutes after the plan was sent. The browser took half an hour.
+The rest was the round of the 180 old check programs, both builds side by side (half an hour), and `test_budgets` (10 minutes a build).
+**The three programs that need the machine alone need it alone across both builds too**: `check-totalacts.mjs` ran on both at once, the machine ran out of memory, and the one it stopped looked like a fault of the move.
