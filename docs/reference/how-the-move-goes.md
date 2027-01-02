@@ -274,6 +274,9 @@ Moved here from the status file on 31 December 2026, on the owner's word, each w
 - **Moves side by side**: up to five, never two in one part (decision 72), and only where it puts nothing at risk. The owner, 29 December: "Add additional sessions only if there is no risk. Don't put stability at risk."; he also asked for at least three where there is room.
   Their old files must not meet. All change the same made lists: whichever is merged later keeps the other side's `names.json`, merges `main`, runs `node tools/bridge.mjs --write --with <that file>`, pushes once, and its reviewer looks at that difference.
   Never merge a move whose head does not hold every move merged before it: GitHub does not test the two together by itself.
+- **Before a worker starts**: its step says `- State: Building` on `main`, in papers that are merged. The start lock reads `main`, and refuses a step that waits for one not Done there. A start may name no step that is a Wish by its number: say it in words.
+- **What makes kept work be worked out once more**: a change to any file under the mark of the rules, also to a note in a made script, and a change to a script the print of the code is made of. Two moves that change the same mark are never open at once; each is told to the owner before it merges.
+- **Rows that run on the server** (`old-studio/functions/`) stay whole until the step that moves the server: the bridge carries a part into the page alone.
 - **A stage closes only on a full walk that passes** (decision 80). A walk that ends "did not pass" is brought to the owner, never explained away.
   The walk: `gh api -X POST repos/madavai/madav-studio/actions/workflows/full-walk.yml/dispatches -f ref=main`, about 25 minutes; read the table of its job "the one list".
   A walk is due when a stage closes, and may be run earlier. Which moves no walk has run on yet stands in the status file.
