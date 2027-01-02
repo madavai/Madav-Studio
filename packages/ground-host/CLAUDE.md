@@ -27,6 +27,10 @@ What is the page's, and stands in `old-studio/templates/assist.js`, "the page th
 - `test/the-page-half.test.ts` runs those very lines in a box beside the lines as they stood (`test/old/`).
 - `PORTAL.assist.hello` and `PORTAL.assist.hosts` are held by `apps/bridge/test/a-page-that-holds-the-app.test.ts`, with the page's real scripts.
 
-Old faults, carried, each held by a test that turns red when it is mended: an answer whose id is a name every object knows; a file (a Blob) of that type counts as a message; rows that are no figure at all stop the message with an error; a second listed page that does not answer is asked all the same.
+Old faults, carried. Each is held by a test that turns red when it is mended:
+
+- an answer whose id is a name every object knows (`constructor`, `__proto__`) finds something and calls it;
+- a file (a Blob) of that type counts as a message; rows that are no figure at all stop the message with an error;
+- a second listed page that greets and does not say that it answers is asked the person's question all the same.
 
 Its checks: `node --test "packages/ground-host/test/*.test.ts"`. What the door does in a browser: the walk's block "piece 9, a place for Madav.ai" (`old-studio/tools/check-served.js`). How it was proved: `docs/reference/notes/ground-host.md`.
