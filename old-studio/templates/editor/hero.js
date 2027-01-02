@@ -34,14 +34,8 @@
     // the band's ground as it is kept ({ colour } or { g: { k, a, s } }, the angle as a stylesheet says it) -> the fill of the thing that
     // stands in for it (a gradient's angle as the canvas says it: 0 from left to right, 90 downwards)
     function heroDoc() {
-      var rec = O_HERO.rec || {}, f = {}, g = rec.g, s = g && Array.isArray(g.s) && g.s.length > 1 ? g.s : null, c = cv();
-      if (s) {
-        f.fill = String(s[0].c).toUpperCase(); f.fill2 = String(s[s.length - 1].c).toUpperCase(); if (g.k === "rad") f.grad = "rad";
-        f.gs = s.map(function (x) { var o1 = { p: +x.p || 0, c: String(x.c).toUpperCase() }; if (+x.a) o1.a = +x.a; return o1; });
-        var ga = ((+g.a || 0) - 90 + 360) % 360; if (ga !== 90) f.ga = ga;
-      } else if (rec.colour) f.fill = String(rec.colour).toUpperCase();
-      c.gd = { id: "ground", k: "text", x: 0, y: 0, w: 1, h: 1, paras: [] }; if (Object.keys(f).length) c.gd.f = f;
-      if (rec.pic && typeof rec.pic.src === "string") { c.gd.pic = copy(rec.pic); delete f.fill2; delete f.gs; delete f.ga; delete f.grad; if (rec.colour) f.fill = String(rec.colour).toUpperCase(); if (Object.keys(f).length) c.gd.f = f; else delete c.gd.f; }      // its picture, in the gradient's place (observation 471)
+      var rec = O_HERO.rec || {}, c = cv();
+      c.gd = P.cutEditorTabletoolsFormulaTypedSaid.bandGround(rec, copy);      // its colour, its gradient or its picture (observation 471): packages/ground-values, hero-band-kept.ts
       if (rec.roles) c.roles = copy(rec.roles);
       if (rec.own) c.own = 1;                                         // "Set its own": kept with the document too, so Undo carries it (step DT2)
       if (rec.fonts) c.fonts = copy(rec.fonts);                       // its own two fonts: kept with the document too (observation 464)

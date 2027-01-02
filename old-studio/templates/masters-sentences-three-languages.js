@@ -552,6 +552,124 @@
     };
   }
 
+  // packages/ground-values/src/masters-was-accepted-cleaned.ts
+  function acceptedNames(ask) {
+    var LONG = 200;
+    function arr2(v) {
+      return Array.isArray(v) ? v : [];
+    }
+    function name2(v) {
+      return typeof v === "string" ? v : typeof v === "number" && isFinite(v) ? String(v) : v && typeof v === "object" && !Array.isArray(v) ? name2(v.name) : "";
+    }
+    function text2(v, n2) {
+      return name2(v).replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim().slice(0, n2 || LONG);
+    }
+    function said2(v) {
+      var s = name2(v);
+      return s && !ask.nothing(s) ? s : "";
+    }
+    function clean(k) {
+      k = k && typeof k === "object" && !Array.isArray(k) ? k : {};
+      var out = { of: text2(k.of, 80), list: text2(k.list, 80), col: text2(k.col, 80), took: [], left: [], add: [] }, at2 = /* @__PURE__ */ new Map(), seen = /* @__PURE__ */ new Set();
+      arr2(k.took).forEach(function(p) {
+        var a = Array.isArray(p) ? said2(p[0]) : "", b = Array.isArray(p) ? said2(p[1]) : "";
+        if (!a || !b || a === b) return;
+        if (at2.has(a)) out.took[at2.get(a)] = [a, b];
+        else {
+          at2.set(a, out.took.length);
+          out.took.push([a, b]);
+        }
+      });
+      arr2(k.left).forEach(function(v) {
+        v = said2(v);
+        if (v && !at2.has(v) && !seen.has(v)) {
+          seen.add(v);
+          out.left.push(v);
+        }
+      });
+      seen = /* @__PURE__ */ new Set();
+      arr2(k.add).forEach(function(v) {
+        v = said2(v);
+        if (v && !seen.has(v)) {
+          seen.add(v);
+          out.add.push(v);
+        }
+      });
+      return out;
+    }
+    function take(k, a, b) {
+      k = clean(k);
+      a = said2(a);
+      b = said2(b);
+      if (!a) return k;
+      k.took = k.took.filter(function(p) {
+        return p[0] !== a;
+      });
+      if (b) k.took.push([a, b]);
+      return clean(k);
+    }
+    function accept(k, rows) {
+      k = clean(k);
+      arr2(rows).forEach(function(r) {
+        if (r && typeof r === "object" && !Array.isArray(r)) k.took.push([r.name, r.to]);
+      });
+      return clean(k);
+    }
+    function leave(k, a, on) {
+      k = clean(k);
+      a = said2(a);
+      if (!a) return k;
+      k.left = k.left.filter(function(v) {
+        return v !== a;
+      });
+      if (on !== false) {
+        k.took = k.took.filter(function(p) {
+          return p[0] !== a;
+        });
+        k.left.push(a);
+      }
+      return clean(k);
+    }
+    function add(k, a) {
+      k = clean(k);
+      a = text2(a);
+      if (a && !ask.nothing(a)) {
+        k.add.push(a);
+        k.left = k.left.filter(function(v) {
+          return v !== a;
+        });
+        k.took = k.took.filter(function(p) {
+          return p[0] !== a;
+        });
+      }
+      return clean(k);
+    }
+    function entries(v) {
+      var out = [], seen = /* @__PURE__ */ new Set();
+      arr2(v).forEach(function(t, i) {
+        var nm = name2(t);
+        if (!nm || ask.nothing(nm) || seen.has(nm)) return;
+        seen.add(nm);
+        out.push({ name: nm, n: t && typeof t.n === "number" ? t.n : 1, ix: t && typeof t.ix === "number" ? t.ix : i });
+      });
+      return out;
+    }
+    function listed(list, k) {
+      k = clean(k);
+      var out = entries(list).map(function(t) {
+        return t.name;
+      }), seen = new Set(out);
+      k.add.forEach(function(v) {
+        if (!seen.has(v)) {
+          seen.add(v);
+          out.push(v);
+        }
+      });
+      return out;
+    }
+    return { clean: clean, take: take, accept: accept, leave: leave, add: add, entries: entries, listed: listed };
+  }
+
   // packages/ground-words/src/masters-sentences-three-languages.ts
   var MASTER_LANGS = ["en", "fr", "es"];
   var MASTER_WORDS = {
@@ -707,7 +825,7 @@
 
   // apps/bridge/src/carried/masters-sentences-three-languages.ts
   var names = {
-    cutMastersSentencesThreeLanguages: { mastersRules: mastersRules, MASTER_LANGS: MASTER_LANGS, MASTER_WORDS: MASTER_WORDS, masterLang: masterLang, masterFill: masterFill, masterSay: masterSay }
+    cutMastersSentencesThreeLanguages: { acceptedNames: acceptedNames, mastersRules: mastersRules, MASTER_LANGS: MASTER_LANGS, MASTER_WORDS: MASTER_WORDS, masterLang: masterLang, masterFill: masterFill, masterSay: masterSay }
   };
 
   // apps/bridge/src/the-bridge.ts

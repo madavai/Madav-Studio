@@ -120,3 +120,72 @@ Only what is new beside the first one above.
 - **A check that looks for two words on one line is not whole because the made script is in its text** (`test_brand` 101): the builder writes two statements of one line on two. My own fault had both words in one statement, and so proved nothing. The reviewer laid in the other form.
 - **Whether the old file takes the rule at all is held by the whole statement** that takes it (`test_doors` 55): a part of it, ` clean = DRAWS.clean,`, would also be there over a set of one's own.
 - **How they were found**: every opening of the two old files noted (`sys.addaudithook`, each start of a program skipped), then each reader looked at by eye. A search for the file's name had found the same ones, and would not have said that there are no others.
+
+## Move 2 of 4 (step 59), its first pull request: rows 1, 2, 4, 6, 8, 9 and 10
+
+Only what is new beside the two above. Row 5 stands below it. Rows 3 and 7 have a worker each.
+
+### What moved, and what stays
+
+| Row | Moved, by hand | Stays in the old folder, and why | Goes with |
+|---|---|---|---|
+| **1**, `collect.js`, a piece of the basket | Whole (`basketPieces`) | The lines that make it, hand it to the keeping and hang `PORTAL.collect` | Step 131 |
+| **2**, `editor/hero.js`, the band as kept | In part: 8 lines of `heroDoc`, the ground made of what is kept (`bandGround`) | The rest of `heroDoc`, all of `heroAs`: they set or read the live state (`O_HERO`, `cv()`, `E`, `SL`). The way back, `heroVals`, is in no row and stays too, so the two halves meet again there | Step 119 |
+| **4**, `filters.js`, a filter | Whole (`filterCleaner`) | The lines that put the two halves together and hang them | No step yet |
+| **6**, `handle.js`, a person's marks | Whole (`movedMarks`) | The same | No step yet |
+| **8**, `judge.js`, business rules | Whole (`rulesCleaner`) | The same, with `tidy` and `header`, which ask the page | No step yet |
+| **9**, `masters.js`, accepted names | Whole (`acceptedNames`) | The same, with `nothing`, which asks the page | No step yet |
+| **10**, `newer.js`, a comparison | Whole (`keptComparison`) | The same | No step yet |
+
+- Rows 4, 6, 8, 9 and 10 joined the made script their old file asks already; each of those brings from three parts now. Row 2 joined `editor-tabletools-formula-typed-said.js`. Row 1 has a made script of its own in the tag `shell-collect`: one name that begins with `cut`, no script file, no thin line.
+- Neither the mark of the rules nor the print of the code changes by these seven. 2.03 KB more before the first screen, 1.7 of it the bridge's code in the new script. A downloaded dashboard is 147 bytes longer: the lines that hand on.
+
+### Two halves that ask each other, with no call more
+
+- A filter's cleaner asks `ends` of the counting's rules, which are handed the cleaner; a rule's cleaner asks five things the same way. A question round each (`function (v) { return MADE.ends(v); }`) would be a call more every time.
+- **The old line hands over one object and fills it a line later**: `var ASK = {}, C = filterCleaner(ASK), MADE = filterRules({ clean: C.clean … }); ASK.ends = MADE.ends;`. The piece says `ask.ends(…)`, so it reads the name as it runs and calls the very function. It holds because neither side asks the other while it is made.
+- Row 7 has the same knot with the reader (`pgBare`, `pgFile`, `pgOthers`, `pgKept`, `figForm`), and can be untied so.
+
+### What the next one has to know
+
+- **A stretch "of the screen" can hold a few lines of values.** The brief and the program said of row 2 that every line asks the editing screen. Eight did not: read the stretch line by line, and ask of each what it reads and what it sets.
+- **`pastedCells` is taken** by `ground-reading`: look for a maker's name in all parts and in the old folder before you choose it.
+- **The counts of `where-every-file-goes.md`**: "Files that have moved" said 110 where the rows said 115 (their last cell begins with "step"). It is counted from the rows since this pull request.
+- No clock, page or chance stands in the seven, and strict changes nothing: `collect.js` and `filters.js` were loose, and the made-up questions with everything frozen stop at the same places.
+
+### How it was proved
+
+- Types off, by one printer: 58 of the 70 functions and values are the very same words, 12 differ by `ask.` alone.
+- Old and new beside each other, as the page has them: 3,648,000 made-up questions, half of them frozen, none differs. A fault laid in first was seen.
+- 3,720 breaks: 3,493 are seen, none is endless, and the 227 others were read one by one and change no answer. Each of the 65 functions emptied once turns the tests red. The same tests pass on the old lines.
+- **"Is it true" and "is it there" differ where `false` is handed**, not only at a blank: `loose != null` passed every question, for the made-up ones handed `true` or nothing.
+- **A break in the one thing that remembers is not seen by a test that changes something else too.** Ask the same question twice, with nothing between but the act that lets go.
+- **In a browser, a filter kept is not where one looks for it**: `portal.saved-filters` becomes a view in `portal.widgets` at the first opening, and how a dashboard was left (`portal.left`) goes before both and is written as the page goes away.
+  Four of ten cases showed the filter of the case before, and both builds agreed. Set a case on a page of the same address that is not the app, take both records away, and read on the page which filter it has.
+
+### The time it took
+
+2 January 2027, by its clock. The cut stood in a copy, carried, built and measured, before the plan was sent, a quarter of an hour after the start, and in the branch a few minutes after the word to cut. The tests took half an hour, the browser another, beside the search of the older checks.
+The rest was waiting: a round of 173 old programs on each build, `test_budgets` alone (twelve minutes), and three programs that want the machine alone.
+What would have been quicker: to keep the breaks inside one program. Each started the test files anew, and 3,720 of them took eight minutes on four processors. And to take `main` in before the first round, for the round then holds.
+
+### Which old checks need what
+
+- **None turned red**, and no check that loads one of these files alone needs a line: each loads the made script already, or nobody loads it (`collect.js`).
+- **Right, and holding less**, each shown the fault three times (on `main`, as it is, with its line): `check-filters.mjs` 9 and `check-handle.mjs` 13 (no page, no clock in the text of the old file); for the eight lines of the band `test_dsteps` 38, `test_inserts` 29, `test_join` 46 and 52, `test_core_engine` 104, 421 and 785 (the last is the reviewer's find: a card of the right panel made by two makers).
+- **A check that reads the old file with its notes needs the part's own file beside the made script**, for the builder drops every note: a forbidden word in a note is red on `main` and passes with the made script alone.
+  So `test_cells` 116, `test_sheetface` 60, `test_dsteps` 35, `test_inserts` 27 and `test_join` 44 read both. My lines read the made script alone; I had laid in code and never a note.
+- 29 files have their lines since this pull request, with those of row 5 below. The reviewer decided each, with the fault laid in.
+- **How they were found**: every opening of an old file by a unit check was noted with its line, and the made script's beside it: what opens the one and not the other is the list. 65 places open `collect.js`, and every one opens its made script too, for all of them walk over the folder. Only the editing screen has places that do not (26).
+
+### Row 5: pasted text split into cells, its own commit
+
+- `grid.js`, whole (`typedCells`), into a made script of its own in the tag `view-lib-kpi`, right before `grid.js`: one more name that begins with `cut`, no script file, 1.74 KB more before the first screen. A downloaded dashboard is the same; a presentation carries it. The rest of `grid.js` goes with step 77.
+- **What it remembers is made once and let go from outside**: `grid.kit.pasted` is the set's own `pasted` now.
+- **`list` stands twice**, one line, here and in `grid.js`, whose other lines ask it too.
+- **The print of the code changed once**, from `81a52c7bfa` to `1a8281d1cc`. On "How to", the largest dashboard of the example, opened eight times by the two builds in turn: each build works its answers out once and finds them the next time, under a name of its own; the same words each time, and nothing is said.
+- 464 breaks, 427 seen, 12 of them endless; the 37 others change no answer. A loop that never ends was stopped by a count of its rounds, and by a limit of time where the tests run as they are written.
+- **Who loads `grid.js` by itself needs `grid-pasted-text-split.js` before it**: it makes the set as it loads, so each is red at once. 19 check programs name it, and `sourcekit.mjs`, from which four more take it; and `the-sheet-in-two-halves.test.ts` of the bridge.
+  Four name it without its ending (`"grid"` and `".js"`: `check-daycases`, `check-fillfns`, `check-hourcases`, `check-keptorder`).
+- **Right, and holding less**, each shown the fault three times: `test_cells` 53, 67, 116 and 214, `test_sheetface` 60, and five places of `check-grid`, whose line 17 reads both files as one text and is whole with that alone, but for line 162, which cuts the table's rules out of the text: it reads the part's file.
+- **A downloaded dashboard is where a filter's own rules run** (`.pz-kinds [data-k="html"]` in the Download window); the page's `reportHtml` gives another file, without them. The first comparison of mine pressed a file that held nothing of this move.
