@@ -19,27 +19,9 @@
   "use strict";
   var G = typeof window !== "undefined" ? window : globalThis;
   G.PORTAL = G.PORTAL || {};
-  var LIM = { n: 6, t: 80, w: 168, gap: 8 };
   function name(v) { var C = G.PORTAL.canvas; return C && C.partName ? C.partName(v) : ""; }
-  function words(t) {
-    if (typeof t !== "string") return "";
-    var lines = t.replace(/\r\n?/g, "\n").split("\n").map(function (l) { return l.replace(/[\u0000-\u001f<>]/g, " ").replace(/\s+/g, " ").trim(); }).filter(Boolean).slice(0, 2);
-    return lines.join("\n").slice(0, LIM.t);
-  }
-  function clean(co) {
-    if (!Array.isArray(co)) return null; var out = [], seen = {};
-    co.forEach(function (c) {
-      if (out.length >= LIM.n || !c || typeof c !== "object") return;
-      var p = name(c.p), t = words(c.t); if (!p || !t || seen[p]) return;
-      seen[p] = 1; out.push({ p: p, t: t });
-    });
-    return out.length ? out : null;
-  }
-  function ways(co, have) {
-    var H = {}; (Array.isArray(have) ? have : []).forEach(function (h) { var n = name(h); if (n) H[n] = 1; });
-    var on = [], hid = 0; (clean(co) || []).forEach(function (c, i) { if (H[c.p]) on.push({ p: c.p, t: c.t, i: i }); else hid++; });
-    return { on: on, hid: hid };
-  }
+  // what is kept of the notes, and which have their point now, stand in callouts-kept-note-notes.js (packages/ground-values): made once, here, and handed how a point is named
+  var KEPT = G.PORTAL.cutCalloutsKeptNoteNotes.notesKept({ name: name }), LIM = KEPT.LIM, clean = KEPT.clean, ways = KEPT.ways;
   function r1(v) { return Math.round(v * 10) / 10; }
   function meets(a, b) { return a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h; }
   function place(d) {

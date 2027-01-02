@@ -22,7 +22,7 @@ from engine import parts
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 read = lambda *p: open(os.path.join(ROOT, *p), encoding="utf-8").read()
 code = lambda t: re.sub(r"^\s*//.*$", "", t, flags=re.M)
-RULES = code("\n".join(read("..", "packages", *p) for p in (("ground-figures", "src", "cells-figures-dates.ts"), ("ground-sheet", "src", "cells-cleaners.ts"), ("ground-sheet", "src", "cells-table-rules.ts"))))      # a table's rules, where they have moved
+RULES = code("\n".join(read("..", "packages", *p) for p in (("ground-figures", "src", "cells-figures-dates.ts"), ("ground-values", "src", "cells-cleaners.ts"), ("ground-sheet", "src", "cells-table-rules.ts"))))      # a table's rules, where they have moved
 SHEET = code(read("..", "packages", "ground-sheet", "src", "cells.ts"))      # and the sheet itself, the half a downloaded file carries
 ALONE = code(read("..", "packages", "ground-sheet", "src", "cells-app-alone.ts"))      # and the half a downloaded file leaves out
 
@@ -211,7 +211,7 @@ class Cells(unittest.TestCase):
         rest = [l.strip()[:120] for l in cells.split("\n") if re.search(r"\btnum\((c|x|q|y|cell|R\[i\]\[j\])\.t\)", l)]
         ok = ("function tfig(", "WORKS.kin =", "function isPerCol", "function tper", "var out: Read[] = []; for (var i = B[0]")
         self.assertEqual([l for l in rest if not l.startswith(ok) and "var k = c.nf && c.nf.k, x = k ===" not in l], [])
-        for f in ("templates/canvas/tabletools.js", "templates/canvas/sheetbook.js", "templates/grid.js", "../packages/ground-reading/src/tabletools-pasted-cells.ts", "../packages/ground-reading/src/sheetbook-workbook-read.ts"):
+        for f in ("templates/canvas/tabletools.js", "templates/canvas/sheetbook.js", "templates/grid.js", "../packages/ground-reading/src/tabletools-pasted-cells.ts", "../packages/ground-reading/src/sheetbook-workbook-read.ts", "../packages/ground-values/src/tabletools-chart-cleaner.ts"):
             self.assertFalse(re.search(r"\btnum\((c|q|r\[k\])\.t\)", code(read(*f.split("/")))), "%s reads a cell's words past its form" % f)
         for f, t in self.scripts().items():
             if f not in ("templates/cells-table-rules.js", "templates/canvas/tabletools.js", "templates/canvas/sheetbook.js", "templates/tcards.js"):      # (sheetbook.js: the workbook's reader, moved out of tabletools.js by step WB1, not a line changed)
@@ -253,7 +253,7 @@ class Cells(unittest.TestCase):
         """what holds a table's rule a second time: the canvas's two files read every name from the rules and define none, no other script
         defines the table's own names"""
         out, canvas = [], src["templates/canvas/tables.js"] + src["templates/canvas/tabletools.js"]
-        cells, pasted = src["templates/cells.js"], code(read("..", "packages", "ground-reading", "src", "tabletools-pasted-cells.ts"))
+        cells, pasted = src["templates/cells.js"], code(read("..", "packages", "ground-reading", "src", "tabletools-pasted-cells.ts") + read("..", "packages", "ground-values", "src", "tabletools-chart-cleaner.ts"))
         self.assertIn("return G.PORTAL.cutCellsTableRules.cellsTableRules({", cells)
         rules, left = RULES, cells[cells.index("function tableRules("):cells.index("G.PORTAL.cells = {")]
         for name in self.T_OWN + self.T_SHARED:
